@@ -166,7 +166,8 @@ const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
   },
   {
     heading: msg("Connections"),
-    paths: ["/settings/connections", "/settings/access", "/settings/secrets"],
+    // Nowo Code is local only, so the environments and sharing pages are not listed.
+    paths: ["/settings/secrets"],
   },
   {
     heading: msg("More"),
