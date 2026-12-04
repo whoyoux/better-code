@@ -7011,23 +7011,6 @@
   "99020a2649fd8ba8": "Ge oss en stjärna på GitHub och berätta det!",
   "0bd1b8f50cb4b363": "Stjärnmärk på GitHub",
   "a9c009ddc444e832": "Stäng",
-  "0e79b7a6508a6286": "Sedan",
-  "8ff208f11034cb41": [
-    "Hoppa över installationen om du redan har ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": "better"
-    },
-    ". Om",
-    " ",
-    {
-      "t": "code",
-      "i": 2,
-      "c": "better"
-    },
-    " inte hittas efter installationen, lägg till mappen som installationsprogrammet anger i din PATH."
-  ],
   "ba27e7c4e7a7e907": "Det gick inte att öppna filen med kortkommandon",
   "36c667ef3056f8c7": "Okänt fel när filen öppnades.",
   "72a2da9567734e5e": [
@@ -7075,9 +7058,6 @@
   "c5b11890aa7f406f": "Vad ska vi jobba med?",
   "01059eb93804de5a": "Lägg till projekt",
   "dd2ac2de2ccbf08b": "Starta utan projekt",
-  "b811b5f23bd8c714": ["Behörigheterna har ändrats för ", ["label"]],
-  "84e3d9146dd3e79f": "Den här anslutningen använder fortfarande de gamla behörigheterna, så vissa åtgärder kanske inte längre är tillgängliga. Parkoppla igen med en ny länk med de behörigheter du behöver.",
-  "0456cc6a5159b7f9": "Öppna Delning och åtkomst",
   "5f1f54e42cd5b57a": "Föregående worktree",
   "68b22e747355ffc4": ["Klonar ", ["name"]],
   "744985ab3a0d1e4e": "Avbryt",
@@ -8811,9 +8791,6 @@
   "6efe47ed9a984825": "Det gick inte att städa transkriptionen",
   "7b7ed9bc0cc271f1": "Kommandot better är inte tillgängligt.",
   "f9a1e26c3d5e2680": "Det gick inte att läsa in statusen för kommandot better.",
-  "9b0bc9933df21dd0": "Skrivbordsappens nätverksåtkomst är inte tillgänglig.",
-  "cd762e21e23327b2": "Det gick inte att läsa in skrivbordsserverns exponeringsstatus.",
-  "fdc822182cb2f080": "Det gick inte att läsa in skrivbordsappens annonserade slutpunkter.",
   "ad42a5a54e037bcd": "Kunde inte kontrollera inspelningskonfigurationen",
   "b55661ec711116fa": "Identifiering av SSH-värdar i skrivbordsappen är inte tillgänglig.",
   "ce1c7cc8780d4a14": "Det gick inte att hitta SSH-värdar.",
@@ -11269,151 +11246,6 @@
   "fdf333d770d205eb": "Det gick inte att forka det här svaret.",
   "9c6f5ea8d239c0b5": "Forken skapades, men dess tråddata nådde inte den här klienten. Återanslut och försök öppna den från sidofältet.",
   "073385b60f0e5c2c": "Användningsgränser är inte tillgängliga för den här leverantören",
-  "f45ad5eea203d6a0": [
-    "Länka ett betalt Better Chat-konto för fler Better Connect-tunnlar: upp till ",
-    ["pro"],
-    " med Pro, ",
-    ["premier"],
-    " med Premier."
-  ],
-  "b585750ca136f35d": "Inte länkat",
-  "5ac79b6cb258a38f": "Du bekräftar länken på chat.bettercode.invalid.",
-  "1cfb37b6d2f91c9e": "Tar bort länk…",
-  "924e0352121dc0b3": "Ta bort länk",
-  "e544353b2d8a5979": "Öppnar…",
-  "12d25b86f75ec52d": "Länka Better Chat",
-  "047c980f665d118c": [
-    "Premier · upp till ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " tunnlar"
-  ],
-  "1679f557aabf1fac": [
-    "Pro · upp till ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " tunnlar.",
-    " ",
-    {
-      "t": "a",
-      "i": 2,
-      "c": "Uppgradera på Better Chat"
-    },
-    " ",
-    "till Premier för ",
-    {
-      "i": 3,
-      "v": "v"
-    },
-    "."
-  ],
-  "ce9acdbbfe5d960f": [
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Uppgradera på Better Chat"
-    },
-    " ",
-    "för fler tunnlar"
-  ],
-  "6455b7b290add208": "Kunde inte läsa in Better Chat-länken",
-  "af8d0700d9dd9db1": "Den här Better Connect-servern stöder inte länkning till Better Chat.",
-  "d85fa0d3fe47683f": [
-    "Bekräfta på",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "chat.bettercode.invalid"
-    },
-    " och välj sedan Uppdatera."
-  ],
-  "5f22769ea6e0ca23": "Mobilklienter",
-  "b0cce6b069689dcf": "Försök med Better Connect igen",
-  "f2d29d92abbe47cf": "Logga in på Better Connect",
-  "e6c774f715d65012": "Länkdatumet är inte tillgängligt",
-  "94faa9bf76c95da8": ["Länkad ", ["date"]],
-  "d72c13c30407b66f": "Hanterad tunnel",
-  "e05efae41456075d": "Endast aktivitetspublicering",
-  "0f5ad7a7eada5770": ["Bekräfta avregistrering av ", ["environment"]],
-  "531e92cd18322177": "Avregistrerar…",
-  "69ab232e17f6e4b2": "Avregistrera",
-  "5edb5dd2581f34f0": "Servern avregistrerades",
-  "aed3b13195fe96f3": "Åtkomsten till Better Connect återkallades och en värdplats är nu ledig.",
-  "899d14ca4313cbfc": "Kunde inte avregistrera servern.",
-  "c99e8d1021a90ea8": "Kunde inte avregistrera servern",
-  "e8205a3b0f0edb04": "Miljöer som är registrerade på ditt konto. Anslutningar på den här enheten hanteras i Inställningar.",
-  "1ff145de35f3d3d2": "Avregistrera",
-  "f46ef5a6005bb954": "Avregistrera server",
-  "1e7a0f55656d5f9e": [
-    "”",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "” tas bort från det här kontot."
-  ],
-  "dad17299f0707c05": "Åtkomsten till Better Connect återkallas, eventuella hanterade tunnlar tas bort och en värdplats blir ledig. Lokala anslutningar på dina enheter ändras inte.",
-  "bdabe72ab3ed4c19": "Uppgradera på Better Chat",
-  "aea05f196f6f78db": "Kunde inte läsa in Better Connect-miljöer",
-  "6e9c36110fff2893": "Läser in miljöer…",
-  "48d7df5f45f99e04": "Inga Better Connect-miljöer",
-  "07fbd2cb591fc89c": "Länka en miljö från dess lokala inställningar för att göra den tillgänglig via Better Connect.",
-  "4640f697bfdc6447": "godkännanden",
-  "cba84391fe8c5d31": "inmatningsbegäranden",
-  "ff97ee611373f57a": "slutföranden",
-  "637fd187f565bc6f": "fel",
-  "2c0e14bf17abcc78": "Push-aviseringar är inaktiverade på den här enheten.",
-  "d9d8a9c7240fe119": ["Aviseringar aktiverade för ", ["alerts"], "."],
-  "78ebe2cc42dcb3fa": "Push-aviseringar är aktiverade, men inga aviseringstyper är valda.",
-  "3577f8e035557271": "Uppdateringstiden är inte tillgänglig",
-  "330a7924408d8b10": ["Uppdaterad ", ["date"]],
-  "ee856ecaee625d1e": [["label"], ": På"],
-  "beda20172c27fcda": [["label"], ": Av"],
-  "d00ce5f6ca7e5cb0": "Push-aviseringar",
-  "6c0a71b163b635a6": "Liveaktiviteter",
-  "acde508d4b005bc8": "Läser in mobilklienter",
-  "e3fdf96d0915cc82": "Mobila enheter som får aviseringar från dina miljöer.",
-  "fe4e834cd36123fe": "Inga mobilklienter",
-  "346a1cba30a94528": "Installera Better Code på telefonen och logga in på Better Connect för att få push-aviseringar och liveaktiviteter.",
-  "de111af2fe5653a6": "Kunde inte läsa in mobilklienter",
-  "6b6258fca74d486e": "Better Connect-inställningar",
-  "73c8573090aab05e": "Den finns inte längre på ditt Better Connect-konto.",
-  "187b656f9e698e86": "Better Connect-inställningar",
-  "9bcc27e193d36027": [
-    "Ta bort ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " från den här enheten?"
-  ],
-  "e4881cc289fa945c": "Det här glömmer dess parkoppling, autentiseringsuppgifter och cachade trådar här.",
-  "f61cce0c353ffdec": [
-    "Den finns kvar på ditt Better Connect-konto och behåller sin värdplats. Avregistrera den under",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " för att frigöra den."
-  ],
-  "71fe1796f1126d20": [
-    "Det här ändrar inte ditt Better Connect-konto. Använd",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " för att avregistrera den där."
-  ],
-  "3bd17825c03a079e": "Ta bort från den här enheten",
-  "48beca36dbecf6fa": "Kunde inte starta länkningen",
-  "3a825d6f1c37474d": "Kunde inte ta bort länken till Better Chat",
   "7bfb673f7d47e453": "Better Connect-rutt tillagd",
   "3012aa4f77a3c1cb": "Miljön lades till",
   "10386e06b571bdac": [
@@ -11436,75 +11268,8 @@
   "26f1c8878ff5e122": "Lägger till…",
   "b7839c9072cf0aa7": "Lägg till rutt",
   "b807c0ec8ad11835": "Lägg till",
+  "aea05f196f6f78db": "Kunde inte läsa in Better Connect-miljöer",
   "c246e33dafd359cc": "Lägg till",
-  "b3a5fbbe45a4bf16": "Publicera",
-  "08f25beb431e8577": "Anslut enheter",
-  "34efa615d8a3b5a0": "Better Connect är aktiverat",
-  "b2d219b4b72f28bc": "Den här miljön är tillgänglig för dina andra enheter via Better Connect.",
-  "383fb443fa6bb964": "Den här miljön publicerar agentaktivitet till dina mobilklienter.",
-  "6f76e8877717a43c": "Konfigurera Better Connect",
-  "087be4f220cd9c0d": "Aktiverar…",
-  "f60a8d6d329437a6": "Publicera den här miljön",
-  "d883642bf7d840e2": "Gör den här miljön tillgänglig för dina andra enheter via Better Connect.",
-  "33a5b339776a29de": "Publicera agentaktivitet",
-  "61b9f342dda10bd9": "Skicka aktivitet från den här miljön till dina mobilklienter för push-aviseringar och liveaktiviteter.",
-  "597e777d938cc3f1": "Kräv godkännande för nya enheter",
-  "d90105b9ebbc1480": "Enheter som loggar in på ditt Better Connect-konto väntar tills någon som redan är ansluten här godkänner dem.",
-  "830c0d59f168e295": "Knyt ihop dina enheter. Publicera den här miljön och anslut resten, allt på ett ställe.",
-  "caaf2ca5395728f5": "Visa inte det här igen",
-  "fb4516dffeebe159": "Klar",
-  "a4461ecfdea68985": "Inga andra miljöer är publicerade på ditt konto än. Publicera en från en annan enhet så visas den här.",
-  "1a8f76b3aee18b3c": "Kontrollerar aktuell installation",
-  "eff1b91c43c2b398": "Väntar på installationsprogrammet",
-  "5e9af86ca862bfd6": "Laddar ned reläklienten",
-  "10380e725279d57a": "Verifierar nedladdningen",
-  "a6d3f13cd3487e36": "Installerar reläklienten",
-  "cc1b93a186ef9ecd": "Validerar den körbara filen",
-  "3d8d39f959fa89d0": "Aktiverar installationen",
-  "3b60fb128c3c1e17": "Installera reläklienten?",
-  "9d82477cf6e6d15a": "Better Code förbereder den här miljön för säker åtkomst via Better Connect.",
-  "410ccd2081dbde4b": "Better Code behöver reläklienten för att göra den här miljön tillgänglig via Better Connect.",
-  "6ea64dac7a097177": [["step"], " av ", ["total"]],
-  "8ad71d41ce8a808e": "Förlopp för installationen av reläklienten",
-  "ad8448cc055f4f32": "Håll Better Code öppet medan reläklienten installeras.",
-  "0932e0330e2f409d": "Hanterad reläklient",
-  "dcb123f2e34da716": [
-    "Better Code laddar ned och installerar version",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " lokalt."
-  ],
-  "f042fc0f38af7e57": "Ladda ned och installera",
-  "828f1035b529a3b0": [
-    "Länka Better Chat Pro för upp till ",
-    ["pro"],
-    " tunnlar eller Premier för upp till ",
-    ["premier"],
-    "."
-  ],
-  "8f0aa8d613349491": [
-    "Uppgradera till Better Chat Pro för upp till ",
-    ["pro"],
-    " tunnlar eller Premier för upp till ",
-    ["premier"],
-    "."
-  ],
-  "751c8b6cefa23e54": [
-    "Uppgradera till Better Chat Premier för upp till ",
-    ["premier"],
-    " tunnlar."
-  ],
-  "72ed38b42795f9db": [["used"], " av ", ["limit"], " tunnlar används"],
-  "9f40bb53301a9e61": "Better Connect-tunnlar som används",
-  "e2e23e2f7dd28bc5": "Byt till Tailscale eller få fler tunnlar genom att länka ditt Better Chat-abonnemang (förlåt!)",
-  "cc149fea9c3ff05f": "Byt till Tailscale eller få fler tunnlar genom att uppgradera ditt Better Chat-abonnemang (förlåt!)",
-  "a9a310f1ecb28055": "Byt till Tailscale eller avregistrera en miljö som du inte längre använder (förlåt!)",
-  "be8868ed89627db6": "Länka Better Chat",
-  "15d0b952ce2b6cf7": "Hantera tunnlar",
-  "2851d4a61427a90d": "Du har slut på tunnlar (de kostar oss pengar).",
   "923433741e1c10a2": "Ansluten",
   "55deb73d09aefc3a": "Väntar på godkännande…",
   "54749e4dbf685fcb": "Återansluter…",
@@ -15265,6 +15030,7 @@
   "c70997735272aa6c": "Kopiera token och parkoppla från en annan klient med den här backendens nåbara värd.",
   "13488d9b83ff07dc": "Dela",
   "be77eeb30301c795": "Kopiera kod",
+  "fb4516dffeebe159": "Klar",
   "5adbfd44f824ee4e": "Nå den här datorn via",
   "8da0cf9e4d783da6": "Kopiera bara koden",
   "ee9a4237b04b3cf5": "Ingen QR-kod för den här slutpunkten. En annan enhet som skannar en loopback-länk skulle ringa upp sig själv; kopiera URL:en för att använda den på den här datorn i stället.",
@@ -15745,41 +15511,6 @@
   "ee07cdc25d1562d0": "Uppdatera Codex",
   "c4e68ca143d1cb28": "Byt konto",
   "d356add77d113720": "Koppla från",
-  "b73710a4cf1910e0": "Better Connect-enheter",
-  "2d761e289538592f": "Kunde inte neka enheten",
-  "72291148e8383f9f": "Kunde inte godkänna enheten",
-  "24cb27df6ff1c9fc": "Godkänn",
-  "9cadf972da80c2d7": ["Återkalla ", ["name"], "?"],
-  "495adccdce09ec07": "Kunde inte återkalla enheten",
-  "485d8d60c22f0aaa": [
-    "Väntar på godkännande ·",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "03bb02ededb84783": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ". Godkänn bara om enheten framför dig visar den här koden."
-  ],
-  "7c5eb60743d53f71": "Neka",
-  "4fc92c62a4361578": [
-    "Betrodd sedan",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "7a532331d6b94268": "Ingen enhet har anslutit via Better Connect än.",
   "4de11659532e840c": "Misslyckades",
   "1bd6cbce8aeaade3": "Inte kontrollerad",
   "7c40c7c6662797ee": "Urklipps-API:t är inte tillgängligt vid kopiering av anslutningsdiagnostiken.",
@@ -15837,127 +15568,6 @@
   "318e47cb88f2b022": "Klienter på den här datorn",
   "4e8cd5d0917d4178": "den här enheten",
   "3285a72e3c54dfb1": "Okänd enhet",
-  "b09a0f4fc8e2dfd5": "Det gick inte att uppdatera nätverksexponeringen.",
-  "423906ca882e2e7a": "Kunde inte uppdatera nätverksåtkomsten",
-  "b676c03278242d7b": "Det gick inte att konfigurera Tailscale HTTPS.",
-  "4a429c57c9be8024": "Kunde inte konfigurera Tailscale HTTPS",
-  "40c0719e5564bdfa": "Det gick inte att inaktivera Tailscale HTTPS.",
-  "79cca4d998390db3": "Kunde inte inaktivera Tailscale HTTPS",
-  "013949ad896e32ac": "Det gick inte att återkalla parkopplingslänken.",
-  "dff23614ef9faa84": "Kunde inte återkalla parkopplingslänken",
-  "c0141018210d6de2": "Det gick inte att återkalla klientåtkomsten.",
-  "b7015c38581f686e": "Kunde inte återkalla klientåtkomsten",
-  "3e4b562f883d33b8": "Återkallade 1 annan klient",
-  "9c0c2b3c20e3c78b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Återkallade ", ["count"], " klient"],
-        "other": ["Återkallade ", ["count"], " klienter"]
-      }
-    ]
-  ],
-  "8d9150851ebc6c50": "Andra parkopplade klienter behöver en ny parkopplingslänk innan de kan återansluta.",
-  "9c1b99fcc371af0f": "Det gick inte att återkalla andra klienter.",
-  "316902c450bb7c62": "Kunde inte återkalla andra klienter",
-  "c769ccb88389d452": "Det gick inte att slå på backenden.",
-  "3e804a199e8fac42": "Det gick inte att stänga av backenden.",
-  "cb0f6b15004a8e41": "Kunde inte slå på backenden",
-  "1ef62094cb3f667b": "Kunde inte stänga av backenden",
-  "5323bc0a3c5da090": "Det gick inte att ta bort backenden.",
-  "530b136a993dd25b": "Kunde inte ta bort backenden",
-  "8ddea165459c1f2a": [
-    "Ta bort ",
-    ["environment"],
-    " från den här enheten?\nDet här glömmer dess parkoppling, autentiseringsuppgifter och cachade trådar här. Stäng av den i stället för att behålla den sparad."
-  ],
-  "9601411b66e0e2a4": "Återkalla alla andra klienter?",
-  "f9c7065f2fcf5c40": "Aktivera nätverksåtkomst",
-  "22bc67cd349cb76e": "Det gick inte att uppdatera WSL-backenden.",
-  "51ea846864fce77a": "Kunde inte ändra WSL-backenden",
-  "960a48b69a7e401e": "Kunde inte läsa in WSL-backendens status.",
-  "6568a6668e0f3f9d": "WSL är inte tillgängligt, så Windows körs i stället. Stäng av WSL för att rensa den här inställningen.",
-  "9ad490d9e3c5baa8": "Av",
-  "a9af05b578d4140b": "Standarddistribution",
-  "b008411ac60dead5": "Kör den valda WSL-distributionen parallellt med Windows. Projekt stannar kvar i sitt nuvarande filsystem.",
-  "4b3ae2362abf9fda": "WSL-backend",
-  "40054beb65cb31c5": "(standard)",
-  "d239ed7c6e542da6": "Endast WSL",
-  "a874a930979a1181": "Kör bara WSL-backenden. Better Code startar om när detta ändras.",
-  "ba3bf51fa2a6ae22": "Kör endast WSL",
-  "6a8d63ab52d247dd": "Använd Tailscale Serve för att exponera den här backenden via en HTTPS-URL i MagicDNS.",
-  "98d6a6eacdf5ff2b": "Aktivera Tailscale HTTPS",
-  "8eb707d9834e4ba3": ["Nås på ", ["url"]],
-  "ceb45e2895196b36": ["Exponerad på alla gränssnitt. Parkopplingslänkar använder ", ["host"], "."],
-  "366db3049be070cc": "Exponerad på alla gränssnitt.",
-  "e296d3b314d1ec4c": "Begränsad till den här datorn.",
-  "792ac45bbfe850bd": "Den här anslutningen kan inte visa eller ändra nätverksexponeringen.",
-  "95fdc73f6ac30759": "Fjärråtkomst är redan konfigurerad. Ändra nätverksexponeringen där servern startas.",
-  "a85d67300d52c648": "Bara den här datorn kan ansluta. Starta om med en värd som inte är loopback för fjärrparkoppling.",
-  "4014c9f0505a6337": "Information om nätverksexponering är inte tillgänglig.",
-  "49811d498a77ce28": "Primär miljö",
-  "7174ec78d27b54d4": "Fler åtgärder för den här datorn",
-  "32f50e2de26da758": "Version",
-  "7bc4713b617218c1": "server",
-  "a6fb12d3c1a0859c": "Försök uppdatera igen",
-  "72dea87608e4858d": ["Uppdatera till ", ["version"]],
-  "8989a7161d9ee018": "Låter andra enheter öppna den här datorns lokala servrar: webbläsarflikar som läses in på enheten, Öppna på den här enheten och portvidarebefordran. Av: webbläsarflikar strömmas från den här datorn.",
-  "5eb790ca0f90e09a": "Tillåt förhandsgranskningstunneln",
-  "a353886ba6693ab7": "Auktoriserade klienter",
-  "320abbac2c297ca3": "Aktivera nätverksåtkomst?",
-  "e3f8e8aa11137a18": "Inaktivera nätverksåtkomst?",
-  "00589f1ab1867de9": "Låt dina andra enheter ansluta till Better Code via nätverket. Parkoppla enheter för att ge dem åtkomst. Better Code startas om.",
-  "0fa76c254c6bfcc9": "Enheter som är anslutna via ditt lokala nätverk kopplas från. Befintliga tunnlar, som Better Connect eller Tailscale HTTPS, fortsätter att fungera. Better Code startas om.",
-  "cbe80eca0e698d0a": "Starta om och aktivera",
-  "2628614d596fcd69": "Starta om och inaktivera",
-  "a2d5eb6f5a1d67ea": "Stänga av WSL och byta tillbaka till Windows?",
-  "c981c96f82fbe6a5": "Inaktivera WSL-backenden?",
-  "7d5e32a4ea254394": "Byta WSL-distribution?",
-  "25514bc3306419ab": "Starta WSL-backenden",
-  "05274816cd0b8669": "Köra bara WSL-backenden?",
-  "c3e67c8230a47a12": "Aktivera Windows-backenden igen?",
-  "94d6408008daaa87": "Better Code startar om med Windows-backenden. Trådar och projekt som öppnats mot WSL finns kvar säkert i distributionen och blir tillgängliga igen när du aktiverar WSL igen.",
-  "8b0deba0dea1f9e1": "WSL-backenden stoppas. Trådar och projekt som öppnats mot WSL finns kvar säkert i distributionen, men de är inte tillgängliga i Better Code förrän du aktiverar WSL igen.",
-  "76112e4142931f68": "Better Code startar om WSL-backenden på den nya distributionen. Sessioner som fortfarande körs på den nuvarande distributionen avbryts.",
-  "bf5ef5a44a36a059": "Köra WSL-backenden parallellt med Windows-backenden, eller stoppa Windows-backenden och bara använda WSL? Du kan ändra det senare i Inställningar.",
-  "e8c9135242950eb8": "Better Code startar om och startar bara WSL-backenden. Dina projekt på Windows-sidan är inte åtkomliga förrän du stänger av det här igen.",
-  "fb57adc53b220ba4": "Better Code startar om och startar Windows-backenden igen parallellt med WSL.",
-  "033c5775e5fb5b00": "Använd endast WSL",
-  "c920939b5c6dd8af": "Kör båda backendarna",
-  "81c78109f4ae0e38": "Byt till Windows",
-  "4e69251212dcfc96": "Inaktivera WSL",
-  "1669b1e51692bd59": "Byt distribution",
-  "1164eadb66b5d232": "Väntande MagicDNS-slutpunkt",
-  "4a28b56ab348075e": "Aktivera",
-  "20c4328b8a2ecc7e": "Ingen miljö vald",
-  "732f68fd72e6c3ad": "Anslut en miljö för att visa dess inställningar och åtkomst.",
-  "e07af20313f28479": "Den här appen",
-  "26562aa6a47c090c": "Visa miljöer som",
-  "32ba54fde0d97929": "Karta",
-  "b11c890761d84354": "Lista",
-  "493685e264877b13": "Visar åtkomst för",
-  "5b2287f7b10cfa2f": "Offline",
-  "03f150efa96ec728": "Byt till Windows",
-  "afc05571f465a89b": [
-    "WSL-backenden kunde inte starta: ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "2b382086196fdd96": "Standarddistribution",
-  "dd2ebe5b11195240": "Ändringar av nätverksexponering startar om backenden och måste styras där serverprocessen startas.",
-  "5efa21c55ba2ac54": "Den här anslutningen kan skapa åtkomstlänkar men kan inte visa auktoriserade klienter.",
-  "40335d08877bc746": "Tillämpar…",
-  "84fc63fcbcce915e": "Inaktivera Tailscale HTTPS?",
-  "354bc32fbeba2ff2": "Better Code startar om den lokala backenden utan Tailscale Serve.",
-  "336b538d6e55ed78": "Startar om…",
-  "cd7ad8d91a063d09": "Konfigurera Tailscale HTTPS?",
-  "b2ba5487628bf478": "Better Code startar om den lokala backenden med Tailscale Serve aktiverat och ber Tailscale att vidarebefordra HTTPS-trafik till den här backenden.",
-  "2a0148ea9068a814": "HTTPS-port",
-  "7f4f2ba57d3d1c76": "Ange en port mellan 1 och 65535.",
-  "82af9c66caf2f40c": "HTTPS-slutpunkt",
   "7925ae502ce5cf55": "värde",
   "ed9c8f4da4edf8e3": "Valets värde",
   "05464c1206795a4e": "Valets etikett",
@@ -16265,303 +15875,6 @@
   "191fa21f1cfda1ef": "Värden nekade den här enhetens inloggning. Parkoppla adressen igen med Lägg till rutt.",
   "219bc3612d646a01": "Ta bort rutt",
   "e2095f820dbc3072": ["via ", ["route"]],
-  "b6c07ff58fac32f9": "Den här webbläsaren",
-  "8d7e603e04935522": "Skift-klicka eller Skift-dra för att välja flera",
-  "fd4641ee78daf931": "Hitta en maskin på kartan",
-  "b8a547298ca974a4": "Hitta en maskin",
-  "5993714e544d48c6": "Ingen maskin med det namnet",
-  "894004106d5efe47": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [0, " träff"],
-        "other": [0, " träffar"]
-      }
-    ]
-  ],
-  "2f57bccb65316248": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [0, " vald"],
-        "other": [0, " valda"]
-      }
-    ]
-  ],
-  "9e5076c1053ab874": "Rensa",
-  "cbe87b0ff0470f8e": "Länka flera…",
-  "41a2829acf1b4b06": ["Från ", ["source"]],
-  "e4646a16c0d24ef2": "Så använder du kartan",
-  "e53a08b8508be90d": "Välj en maskin för att hantera den.",
-  "ab83e8515a739c23": "Dra ett plus till en maskin för att länka dem.",
-  "64de9ca9d84bb8cb": "En länk når en maskin och slutar där.",
-  "f02ff57194cbeff4": "Anpassa kartan till vyn",
-  "62b4e3182bebeb65": "Så läser du linjerna",
-  "c64204c20545e11c": "Länk",
-  "4d23b5f990f701dd": "Åt båda håll",
-  "5cbab5f9826a2a0b": "Länka en med en kod…",
-  "8b13cec7d974839e": [["label"], ", vald"],
-  "19dc308cff111a9d": "Karta över dina maskiner",
-  "eecfcadd76f5b188": "Piltangenterna flyttar mellan maskiner. Enter öppnar en maskins detaljer med dess rutter och länkar. Blanksteg väljer en maskin för att länka flera på en gång. Tabb från en miljö når dess länkknapp. Plus och minus zoomar, noll anpassar kartan.",
-  "6f65538547a7a4fb": [["access"], ". ", ["reachable"], " av ", ["count"], " nåbara"],
-  "97c82934bf5a0577": [["reachable"], " av ", ["count"], " nåbara, från ", ["sources"], " miljöer"],
-  "266f294dbd384a34": [["group"], ": ", ["count"], " miljöer utan länkar, ", ["range"]],
-  "d982ce66f5d5bfba": [
-    ["range"],
-    ", ",
-    ["count"],
-    " maskiner länkade från ",
-    ["sources"],
-    ". ",
-    ["summary"]
-  ],
-  "eec4e084a65c44de": [
-    [
-      "machines",
-      "plural",
-      {
-        "one": [0, " maskin"],
-        "other": [0, " maskiner"]
-      }
-    ]
-  ],
-  "8018c1cc94c3763d": [
-    [
-      "reachable",
-      "plural",
-      {
-        "=0": "Ingen nåbar",
-        "one": [0, " nåbar"],
-        "other": [0, " nåbara"]
-      }
-    ]
-  ],
-  "c75066b2c89ad52a": "Fäll ihop de här maskinerna",
-  "c739cd986a3705a2": ["Visa de första ", ["shown"], " maskinerna på kartan"],
-  "eb48fab0ac9f351e": "Visa varje maskin på kartan",
-  "f91a794e86e68a9f": ["och ", ["count"], " till"],
-  "830c623f2e58d249": "känd endast via en länk",
-  "7a4d9af6b4d93752": ["från ", ["source"], ": ", ["summary"]],
-  "d6acc4965a198da2": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [0, " inkommande länk"],
-        "other": [0, " inkommande länkar"]
-      }
-    ]
-  ],
-  "44be1d76638f6828": [
-    ["label"],
-    ", på ditt Better Connect-konto, inte tillagd i den här appen. ",
-    ["status"]
-  ],
-  "386326d53cb75a3d": [["status"], ". Länkar okända"],
-  "c2879fcb4586a015": ["Länka ", ["label"], " till en annan maskin"],
-  "707b6166d96ab097": "Släpp på en maskin för att länka",
-  "d6d44db75e57322b": "Används",
-  "34592a8c83a457e2": "Reserv",
-  "ac1779e153e2402e": "Används inte",
-  "40f2237f3d34185f": "Inloggning nekad",
-  "6cf4ef73b9286a55": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [0, " maskin behöver en parkopplingskod"],
-        "other": [0, " maskiner behöver varsin parkopplingskod"]
-      }
-    ]
-  ],
-  "d7e8ecca12b8195f": "Länkade maskiner",
-  "211599bb644d7351": ["Länk från ", ["source"], " till ", ["target"], ": ", ["summary"]],
-  "69e9a5dbd807cdd4": [
-    "Länk åt båda håll mellan ",
-    ["source"],
-    " och ",
-    ["target"],
-    ", ",
-    ["access"],
-    ". ",
-    ["source"],
-    " till ",
-    ["target"],
-    ": ",
-    ["forward"],
-    ". ",
-    ["target"],
-    " till ",
-    ["source"],
-    ": ",
-    ["back"]
-  ],
-  "af62f47adc48f93d": "Publik",
-  "49176210c2822002": "Avstängda",
-  "0fe287ef0e9482b7": "Behöver uppdateras",
-  "b3f75956c0383b83": "Har gått ut",
-  "515e51144f464bb3": "Svarar inte",
-  "64cb46f72002c126": "Fungerar inte",
-  "b76bd86598f18228": "Nåbar",
-  "2786de6f143eba15": [
-    [
-      "days",
-      "plural",
-      {
-        "one": ["Går ut om ", ["days"], " dag"],
-        "other": ["Går ut om ", ["days"], " dagar"]
-      }
-    ]
-  ],
-  "61f6d6b3d5470ca7": "Av",
-  "f72516a40690ca9b": "Läser in länkar…",
-  "d3f32dede5097df3": "Länkarna kunde inte läsas in",
-  "f35cf967407cad8c": "Länkade miljöer är avstängt",
-  "106b99257587dee9": "Länkarna kan inte läsas härifrån",
-  "eea985e0ba09609c": [
-    [
-      "count",
-      "plural",
-      {
-        "=0": "Inga utgående länkar",
-        "one": [0, " utgående länk"],
-        "other": [0, " utgående länkar"]
-      }
-    ]
-  ],
-  "b0627a486502b587": "Går inte att länka till detta",
-  "265d3037f20e74a3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Länka till ", 0, " maskin"],
-        "other": ["Länka till ", 0, " maskiner"]
-      }
-    ]
-  ],
-  "af795bee65c3f591": ["Förnya länken till ", ["target"]],
-  "d4ed9b258c52c74c": ["Länka till ", ["target"]],
-  "85d84266c832b8af": ["Förnya länken till ", ["target"], " med en parkopplingskod"],
-  "4200d7a1377a9ab0": ["Länka till ", ["target"], " med en parkopplingskod"],
-  "c50d044a5c197a2c": "Två länkar, en åt varje håll.",
-  "7faa182e9651f8ac": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [0, " behöver åtgärdas"],
-        "other": [0, " behöver åtgärdas"]
-      }
-    ]
-  ],
-  "ff52b2b875909a63": [
-    [
-      "machines",
-      "plural",
-      {
-        "one": [0, " dator"],
-        "other": [0, " datorer"]
-      }
-    ],
-    ", ",
-    [
-      "links",
-      "plural",
-      {
-        "=0": "inga länkar",
-        "one": [0, " länk"],
-        "other": [0, " länkar"]
-      }
-    ]
-  ],
-  "373403872e2cdd1e": ["Går ut ", ["date"]],
-  "ed8940c1a077d62a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [0, " länk in"],
-        "other": [0, " länkar in"]
-      }
-    ]
-  ],
-  "48dbf3495c1f4fb6": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [0, " miljö"],
-        "other": [0, " miljöer"]
-      }
-    ]
-  ],
-  "fce3c612dd8fcf83": "Inga länkar",
-  "cf9b02151c1da7f2": "Fäll ihop",
-  "32579446d2d58b56": "Visa på kartan",
-  "5bd3710d01a7adb0": "Filtrera dessa maskiner efter namn",
-  "e8d82adfda357fd2": "Filtrera efter namn",
-  "636887a1984f3fcf": [["shown"], " av ", ["count"]],
-  "a8407ad2baaf4575": "Länka",
-  "97fbdbbff412a096": [["connected"], " av ", ["total"], " anslutna"],
-  "d4c276eefad167a3": "Varje linje härifrån är en sparad rutt till en miljö.",
-  "c1352e0a5ec0144f": [
-    [
-      "count",
-      "plural",
-      {
-        "=0": "Ingen känd dator länkar hit",
-        "one": ["Länkad från ", 0, " dator"],
-        "other": ["Länkad från ", 0, " datorer"]
-      }
-    ]
-  ],
-  "440885a7fd44b6c8": ["Lägg till ", ["label"], " i den här appen för att ansluta."],
-  "6ee680ce140df035": "Känd endast via en länk",
-  "f9e672cf5df2d078": "Inte ansluten, så dess länkar visas inte.",
-  "a5a81207a4c4b080": [
-    [
-      "count",
-      "plural",
-      {
-        "=0": "Länkar inte till någon",
-        "one": ["Länkar till ", 0, " dator"],
-        "other": ["Länkar till ", 0, " datorer"]
-      }
-    ]
-  ],
-  "68e242fbb4e1a37a": "länkar till",
-  "dcc6b032569c1cb0": "Länka tillbaka…",
-  "27f71c8c19d5b9e2": "Glömmer…",
-  "fe2704928c9f0189": "Glöm",
-  "01e73558dca53712": "Åtkomst",
-  "cc77db78ab83646f": "Status",
-  "58e23eb01b2ad23a": "Går ut",
-  "e39e295ef3422539": "Adresser",
-  "cad025754d337625": "Länkad",
-  "1348ec7fbac528d1": "Senast nådd",
-  "d9a46f4bf2c1570d": [
-    "Slå på Länkade miljöer i Labs-inställningarna på ",
-    ["label"],
-    " för att länka därifrån."
-  ],
-  "c1bca9ffd214ed5b": ["Den här appen får inte läsa länkarna som ", ["label"], " har."],
-  "33eebd6e0005965c": ["Kunde inte läsa in länkarna som ", ["label"], " har: ", ["error"]],
-  "e0817800dcff657b": "Läser in länkade miljöer…",
-  "795a90347cecb382": "Har gått ut. Länka den igen med en ny parkopplingskod.",
-  "5b60debdda719afc": "Svarar inte just nu.",
-  "8814083b2c0276ea": [
-    [
-      "days",
-      "plural",
-      {
-        "one": ["Går ut om ", ["days"], " dag. Länka den igen för att förnya."],
-        "other": ["Går ut om ", ["days"], " dagar. Länka den igen för att förnya."]
-      }
-    ]
-  ],
   "fef2638aa5e797f4": "Visa hela felet",
   "66900542779613c5": ["”", ["font"], "” är inte ett teckensnitt med fast bredd"],
   "dda62607690bac8e": "Kod och terminal kräver ett teckensnitt med fast bredd, så det aktuella teckensnittet behölls.",
@@ -16878,140 +16191,50 @@
   "03ce9bea5f88ddbd": "Appen kan inte bekräfta att det är en av dina datorer. Parkopplingskoden du klistrar in skickas dit.",
   "30b696434167411f": "Länkad",
   "80bbda74ee500b82": "Dator",
-  "613383a88d730855": "Länka flera miljöer",
-  "5b94e4df777b5267": ["Länka flera maskiner från ", ["source"]],
-  "7a06c344a44a1337": "Avmarkera allt",
-  "9dd213c5175c8eca": "Markera allt",
-  "9a39c49efb0558f8": [
-    "Det gick inte att kontrollera vilka datorer som redan är länkade, så ingen kan väljas: ",
-    ["error"]
+  "b33170f529f000d0": "This computer",
+  "84d72e038c648352": "Local server",
+  "1a52bad1eef7f7f7": "Better Code runs its server on this computer and only accepts connections from it.",
+  "22bc67cd349cb76e": "Det gick inte att uppdatera WSL-backenden.",
+  "51ea846864fce77a": "Kunde inte ändra WSL-backenden",
+  "960a48b69a7e401e": "Kunde inte läsa in WSL-backendens status.",
+  "6568a6668e0f3f9d": "WSL är inte tillgängligt, så Windows körs i stället. Stäng av WSL för att rensa den här inställningen.",
+  "9ad490d9e3c5baa8": "Av",
+  "a9af05b578d4140b": "Standarddistribution",
+  "b008411ac60dead5": "Kör den valda WSL-distributionen parallellt med Windows. Projekt stannar kvar i sitt nuvarande filsystem.",
+  "4b3ae2362abf9fda": "WSL-backend",
+  "40054beb65cb31c5": "(standard)",
+  "d239ed7c6e542da6": "Endast WSL",
+  "a874a930979a1181": "Kör bara WSL-backenden. Better Code startar om när detta ändras.",
+  "ba3bf51fa2a6ae22": "Kör endast WSL",
+  "a2d5eb6f5a1d67ea": "Stänga av WSL och byta tillbaka till Windows?",
+  "c981c96f82fbe6a5": "Inaktivera WSL-backenden?",
+  "7d5e32a4ea254394": "Byta WSL-distribution?",
+  "25514bc3306419ab": "Starta WSL-backenden",
+  "05274816cd0b8669": "Köra bara WSL-backenden?",
+  "c3e67c8230a47a12": "Aktivera Windows-backenden igen?",
+  "94d6408008daaa87": "Better Code startar om med Windows-backenden. Trådar och projekt som öppnats mot WSL finns kvar säkert i distributionen och blir tillgängliga igen när du aktiverar WSL igen.",
+  "8b0deba0dea1f9e1": "WSL-backenden stoppas. Trådar och projekt som öppnats mot WSL finns kvar säkert i distributionen, men de är inte tillgängliga i Better Code förrän du aktiverar WSL igen.",
+  "76112e4142931f68": "Better Code startar om WSL-backenden på den nya distributionen. Sessioner som fortfarande körs på den nuvarande distributionen avbryts.",
+  "bf5ef5a44a36a059": "Köra WSL-backenden parallellt med Windows-backenden, eller stoppa Windows-backenden och bara använda WSL? Du kan ändra det senare i Inställningar.",
+  "e8c9135242950eb8": "Better Code startar om och startar bara WSL-backenden. Dina projekt på Windows-sidan är inte åtkomliga förrän du stänger av det här igen.",
+  "fb57adc53b220ba4": "Better Code startar om och startar Windows-backenden igen parallellt med WSL.",
+  "033c5775e5fb5b00": "Använd endast WSL",
+  "c920939b5c6dd8af": "Kör båda backendarna",
+  "81c78109f4ae0e38": "Byt till Windows",
+  "4e69251212dcfc96": "Inaktivera WSL",
+  "1669b1e51692bd59": "Byt distribution",
+  "cbe80eca0e698d0a": "Starta om och aktivera",
+  "2628614d596fcd69": "Starta om och inaktivera",
+  "03f150efa96ec728": "Byt till Windows",
+  "afc05571f465a89b": [
+    "WSL-backenden kunde inte starta: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
   ],
-  "d62626684b0158f0": "Länkad åt båda håll",
-  "bb486e5e3f188b25": "Länkad åt ett håll",
-  "84612fadbee54841": "Länkad",
-  "aa7197da5137502b": ["Kunde inte länka tillbaka: ", ["reason"]],
-  "a9787085b681a2a1": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [0, " maskin behöver en parkopplingskod och visas därför inte i listan."],
-        "other": [0, " maskiner behöver en parkopplingskod och visas därför inte i listan."]
-      }
-    ]
-  ],
-  "dbc792cc6573e39b": [
-    [
-      "linked",
-      "plural",
-      {
-        "one": ["Länkade ", 0, " dator."],
-        "other": ["Länkade ", 0, " datorer."]
-      }
-    ]
-  ],
-  "63f700e941af192e": [
-    "Länkade ",
-    ["linked"],
-    " av ",
-    ["total"],
-    ". De som misslyckades är fortfarande markerade så att du kan försöka igen."
-  ],
-  "a2d96a546ef79c08": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [0, " maskin kunde inte länka tillbaka."],
-        "other": [0, " maskiner kunde inte länka tillbaka."]
-      }
-    ]
-  ],
-  "c604e6989b8bf55c": ["Länka även varje dator tillbaka till ", ["source"]],
-  "5a8ca4ebed2d794c": ["Agenter där kan då också arbeta på ", ["source"], "."],
-  "54aec45464f14415": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [0, " maskin förblir länkad åt ett håll."],
-        "other": [0, " maskiner förblir länkade åt ett håll."]
-      }
-    ]
-  ],
-  "d0b7b6ce548dcd16": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Länka ", 0, " dator"],
-        "other": ["Länka ", 0, " datorer"]
-      }
-    ]
-  ],
-  "8e3378b526d615f4": "Länka flera…",
-  "b550d04490078bda": "Agenter här kan sedan starta, skicka meddelanden till och vänta på trådar på varje dator du väljer. Varje länk visas under Auktoriserade klienter i den datorns Delning och åtkomst, där den kan återkallas.",
-  "e1c2c3bd84d7bcd7": "Den här appen är inte ansluten till någon av datorerna du valde.",
-  "c2553b323479499a": "Den här appen känner inte till några andra datorer. Lägg först till dem under Miljöer.",
-  "18b1d4d42b945b34": "Datorer",
-  "03860d65c4052ab5": "Kontrollerar vilka datorer som redan är länkade…",
-  "6ae265d3fb660da8": "Kunde inte läsa in länkade miljöer",
-  "0b6c86f601844b68": "Inga länkade miljöer",
-  "8846255eba4bab21": "Länka en annan dator som kör Better Code, till exempel en VPS, så att agenter här kan starta och styra trådar där.",
-  "193ef0f7d070bed2": [["via"], " kunde inte hämta en parkopplingskod från ", ["target"]],
-  "bd3cdefd7c725f7f": "Ange dess adress och en parkopplingskod därifrån i stället.",
-  "0e731b3862330fb5": "Kunde inte länka miljön",
-  "97f7b4eb0cb13847": ["Länkade ", ["source"], " och ", ["target"], " åt båda håll"],
-  "eb9b861bbe2728a8": ["Länkade ", ["label"]],
-  "f9d267be945341da": ["Kunde inte länka ", ["target"], " tillbaka till ", ["source"]],
-  "e01e1cfb9b6fd380": ["Länka ", ["source"], " till ", ["target"]],
-  "bda91b2c8428f104": [
-    ["via"],
-    " är länkad till ",
-    ["target"],
-    " med full åtkomst och hämtar därför parkopplingskoden. Ingen kod att klistra in."
-  ],
-  "af7e27efef95ad3b": "Från Delning och åtkomst där, eller better pair",
-  "6cb06b0b48367329": ["Länka även ", ["target"], " tillbaka till ", ["source"]],
-  "0af6c0790a164197": ["Agenter på ", ["target"], " kan då också arbeta på ", ["source"], "."],
-  "390b19792f7b1601": [
-    "Glöm ",
-    ["label"],
-    "? Agenter här slutar arbeta där, och deras session på ",
-    ["label"],
-    " avslutas också om den svarar."
-  ],
-  "0c2beb684fd0c722": [["label"], " svarade inte"],
-  "4a13c72341e1f4ec": [
-    "Återkalla ”Better Code · …” under Delning och åtkomst på ",
-    ["label"],
-    " för att avsluta sessionen där också."
-  ],
-  "135dc50eb50cd920": "Kunde inte glömma länken",
-  "130e51beb6cf5aad": "Länka en miljö",
-  "122c3e355699e69d": "Agenter här kan sedan starta, skicka meddelanden till och vänta på trådar där. Den visas under Auktoriserade klienter i miljöns Delning och åtkomst, där den kan återkallas.",
-  "dc9a0b68d101e904": "Redan länkad. Om du länkar igen förnyas den med den åtkomst du väljer.",
-  "9920fdb274a59504": "Föredra",
-  "ca272a649715dd4d": "Normal",
-  "796905c02c52d80b": "Mer sällan",
-  "830cff6cd71685a3": "Endast manuellt",
-  "96fd7b15a8863857": [["environment"], " föredra"],
-  "bf2c60bedab84daa": [["environment"], " mer sällan"],
-  "5013d99244264f02": [["environment"], " endast manuellt"],
-  "cba32673d613be50": "Av",
-  "7cbf6648fc51999c": "Balansera belastningen automatiskt",
-  "0437f14dc850d81d": ["Belastningsinställning för ", ["environment"]],
-  "a49a651079f9664d": "Nya trådar i delade projekt startar på den dator som har mest ledig CPU och minne, viktat efter varje dators inställning.",
-  "eee9cceb562f819c": "Det gick inte att ändra inställningen.",
-  "0f2a6bfe655263e8": "Kör agenter på den här datorn. Stäng av för att bara använda Better Code med fjärrmiljöer.",
-  "6dae9abc78e31699": "Avstängd. Agenter körs bara i fjärrmiljöer.",
-  "c876a52d35e9bda6": "Lokal miljö",
-  "98f22d2462790e6b": "Stänga av den lokala miljön?",
-  "b0923967c1b81c03": "Aktivera den lokala miljön?",
-  "036c62cc17b9f8c8": "Better Code startar om utan att köra en server på den här datorn. Agenter och terminaler som körs här stoppas, och andra enheter kan inte längre ansluta till den här datorn. Dina projekt, din historik och dina fjärrmiljöer påverkas inte.",
-  "9ab3496dfdb43ed0": "Better Code startar om och börjar köra en server på den här datorn igen.",
-  "ad4c0dc7cb149010": "Starta om och stäng av",
-  "6cf55bab5d92fa90": "Starta om och aktivera",
+  "2b382086196fdd96": "Standarddistribution",
+  "40335d08877bc746": "Tillämpar…",
   "cf6dd5eb5d624b4b": "Mikrofoner, föredragen först",
   "77ed3a8ee4c895f3": ["Flytta upp ", ["name"]],
   "efea9381e4240de0": ["Flytta ned ", ["name"]],
@@ -17628,18 +16851,6 @@
   "5970e844f127f37f": "Ta bort nedladdad körmiljö",
   "b539d9ac22f1d10e": "Försök hämta konfigurationsstatus igen",
   "47707c446d5d4f6b": "Hoppa över nu",
-  "b745d481a18e6108": "Av",
-  "66767f7dc1521327": "Läs PR",
-  "37db37a785bc7fb1": "Läs och agera",
-  "317762e783657573": [["machines"], " läser och agerar"],
-  "c82a15f54997ea5c": [["machines"], " läser PR"],
-  "db1e3734340dd332": "Kunde inte spara behörigheten för routning av pull requests",
-  "e91d7f236678f00d": ["Routning av pull requests för ", ["environment"]],
-  "ae4761ddc038b102": "Datorer du litar på här kan läsa PR-data via varandras åtkomst till versionshantering. Aktivera på båda datorerna. Läs och agera kan använda bredare behörigheter än den dator som äger dem. Gäller bara den här enheten.",
-  "e5998552f8cae195": "Det gick inte att byta namn på miljön",
-  "f0e9c50b8128116f": "Etiketten sparades inte.",
-  "7a5b4572ef7aeae7": "Byt namn på miljö",
-  "12213bee093a9859": "Etikett",
   "5316e9d9a5da0eb9": [["value"], " s"],
   "0c53d0b57b217d4b": [["value"], " min"],
   "23fe7d8dce85d3f8": [["value"], " h"],
@@ -17810,94 +17021,6 @@
   ],
   "e3f32bcf2e8f7f4e": "Logiska byte per åtgärd",
   "d21fe3623839b85a": "Inbyggda räknare visar vilken process som läser eller skriver. De här räknarna på applikationsnivå identifierar kända Better-åtgärder så att processtoppar kan kopplas till specifika lagrings- och loggningsvägar.",
-  "0258fc2b06821a0e": "Godkännande för nya enheter är avstängt, så en återkallad enhet som är inloggad på ditt Better Connect-konto kan ansluta igen på egen hand.",
-  "080160002915c666": "Kräv godkännande för nya enheter",
-  "73dd0f86f5363431": "Enheten måste godkännas här innan den kan ansluta igen.",
-  "7df42b68a7c35187": ["Återansluter: ", ["error"]],
-  "03c0131f9b8891fe": ["Anslutningen misslyckades: ", ["error"]],
-  "217b8df0fc8e3f8c": "Urklipps-API:t är inte tillgängligt vid kopiering av MCP-URL:en.",
-  "1cd9f4b9279781b9": "Kunde inte kopiera MCP-URL:en till urklipp.",
-  "874677ba5dd6e121": "MCP-URL kopierad",
-  "b39b9b90d6a5643c": [
-    "Lägg till den i en agent, t.ex. claude mcp add --transport http better ",
-    ["url"]
-  ],
-  "2fb402f2177b704f": "Kunde inte kopiera MCP-URL",
-  "98bf1d8f67015315": "Kunde inte kopiera spårnings-id",
-  "5e7f506d8ccf54bb": "Startar om",
-  "5e0da5abb10c02b6": "Avstängd",
-  "9d9a2dbc8c0ad072": ["Uppdatering tillgänglig: ", ["serverVersion"], " → ", ["clientVersion"]],
-  "7f209eb6bb209579": "Rutter",
-  "079b2bbb90b80932": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " rutt"],
-        "other": [["count"], " rutter"]
-      }
-    ]
-  ],
-  "3f3c740b663b4c20": ["Servern ", ["label"]],
-  "7c16da895b8f6c2a": "Uppdatera",
-  "b0c86b3130480d20": ["Stäng av ", ["label"]],
-  "84cc62623bcaa084": ["Slå på ", ["label"]],
-  "9e36adf4dc5897ed": "Stäng av",
-  "257f2edb4e1d924d": "Slå på",
-  "587680cf8c576047": ["Fler åtgärder för ", ["label"]],
-  "72d9ee76f49fdc3f": "Dölj rutter",
-  "ef20582ba8216c2d": "Ta bort från den här enheten…",
-  "aaa7548f8f1caed4": [
-    "Tunneln är ansluten. Ge denna URL till en molnbaserad agent, till exempel ChatGPT: ",
-    ["url"]
-  ],
-  "7595008c552487c7": [
-    "Better Connect kan inte nås just nu. En molnbaserad agent kan använda denna URL när tunneln fungerar igen: ",
-    ["url"]
-  ],
-  "1172f362d3063199": ["Ge denna URL till en molnbaserad agent, till exempel ChatGPT: ", ["url"]],
-  "f43cde9caafdd870": ["Ge denna URL till en agent som körs på den här datorn: ", ["url"]],
-  "b1c1013f48732aec": ["Ge denna URL till en agent som kan nå den här miljön: ", ["url"]],
-  "73e758137c22f202": "Aktivera Better Connect",
-  "1462a824fca3f656": "Din session har inte behörighet att hantera åtkomst till Better Connect.",
-  "a9698336bd4db2c3": ["Åtgärd: ", ["fix"]],
-  "782ae90e2d7f7b6c": "Better Connect länkat",
-  "39d10da1dcc58c6c": "Better Connect-tunneln inaktiverad",
-  "9df71efe3f065911": "Better Connect avlänkat",
-  "7325c9dcb409b621": "Miljön är tillgänglig via Better Connect.",
-  "5fe066e3511629ad": "Den hanterade tunneln togs bort. Publicering av agentaktivitet är fortfarande på.",
-  "b3a277c4b7caca9d": "Miljön är inte längre tillgänglig via Better Connect.",
-  "5039c51daa949346": "Agentaktivitet aktiverad",
-  "bb7518996f4e5b4a": "Agentaktivitet inaktiverad",
-  "1dd3bbf9648270cd": "Miljön slutar publicera agentaktivitet.",
-  "9e1e1979787e6e67": "Webhooks hålls kvar i offlineläge",
-  "2cab47bc07d1607d": "Webhooks hålls inte längre kvar",
-  "0c057c8e8643ebc1": "Better Connect behåller webhook-begäranden i upp till 24 timmar medan miljön är offline.",
-  "286fdd2dd3d73246": "Begäranden till en miljö som är offline misslyckas nu. Det som redan hålls kvar levereras ändå.",
-  "5ef786198eb61a2a": "Logga in för att göra miljön tillgänglig för dina andra enheter via Better Connect.",
-  "e17853fe589f1cb1": "Miljön togs bort från Better Connect. Slå på den för att länka den igen.",
-  "5acc0214b6ff0241": "Better Connect är på, men andra enheter kan inte nå den här miljön.",
-  "57cb9216e16368fd": "Better Connect är på. Nåbarheten har inte kontrollerats än.",
-  "47d354ab669cae04": "Better Connect är inte synkroniserat. Miljön är bara länkad för att publicera agentaktivitet, så andra enheter kan inte ansluta. Slå på Better Connect för att reparera det.",
-  "bab9e14e56c9794c": "Miljön togs bort från Better Connect. Kör `better connect link` på värden för att länka den igen.",
-  "520a12b9487e27c8": "Kör `better connect link` på värden och starta sedan om Better Code där.",
-  "6e2e0ba1e1976ebf": "Logga in för att skicka aktivitet till mobilaviseringar och liveaktiviteter.",
-  "cd06045dfe06c295": "Skicka aktivitet till mobilaviseringar och liveaktiviteter utan Better Connect.",
-  "d7034d415686736e": "Publicera agentaktivitet till mobilklienter",
-  "5c35343a84691b53": "Behåll webhook-begäranden i upp till 24 timmar medan miljön är offline och leverera dem sedan. Av: Better Connect vidarebefordrar bara begäranden och lagrar ingenting.",
-  "5f669fd5872b89f4": "Håll kvar webhook-begäranden medan miljön är offline",
-  "c99d4ac8a68fa243": "Kräv godkännande för nya Better Connect-enheter",
-  "3bcb3fc1a1c35db7": "Din session har inte behörighet att hantera åtkomst.",
-  "a1d6c2ccb20dc9b0": "Better Connect",
-  "74e07ef595e2da40": "Parkoppla den här anslutningen med både behörigheterna Visa relä och Hantera relä för att redigera de här inställningarna.",
-  "18abcafbe84daaa4": "Klicka på ”Lägg till miljö” för att parkoppla en annan miljö, eller anslut en från Better Connect.",
-  "65bd4de1da736b95": "Klicka på ”Lägg till miljö” för att parkoppla en annan miljö.",
-  "a7f525695195f5b3": "Byt namn…",
-  "579a261154e2db62": "Kopiera MCP-URL",
-  "4a1e6124e121d54f": "Kopiera spårnings-ID",
-  "ffd3cdd328e21c9d": "Kopiera",
-  "8693499e957364d1": "Skaffa fler tunnlar",
-  "903d91cbbe864b52": "Inga sparade fjärrmiljöer",
   "b7ea7dfbb8ca647c": "Sö",
   "eaa3e59bdbab5a0c": "Må",
   "e18b319fd0e2ab91": "Ti",
@@ -17969,8 +17092,6 @@
   "b8e05df72428d5ee": "Rotera den här webhook-URL:en? Den nuvarande URL:en slutar fungera.",
   "54cb3102eb65bb64": "Kunde inte rotera webhook-URL:en",
   "983199e7de9c8875": "Webhook-URL",
-  "9d9564b7dc8eb3e2": "Hålls kvar i upp till 24 timmar medan miljön är offline. ",
-  "58fca99c5b0a5f3a": "Vidarebefordras direkt. Begäranden misslyckas medan miljön är offline. ",
   "8ff45796457632f4": ["Tråd ", ["id"]],
   "9d1b5fc49478c312": "Startas av den första körningen",
   "1855d5d0f7f62b9e": "Varje körning startar en ny tråd med arbetsytan och modellen nedan.",
@@ -18075,7 +17196,6 @@
   "a2caf8e617dec086": "Inga begäranden än.",
   "97528ac911519be9": "URL:en visas när du har sparat.",
   "6402ef271989506f": "Rotera",
-  "3c09847599f21f92": "Ändra under Delning och åtkomst",
   "e5ba045957d50f0e": "Inga trådar hittades.",
   "3099b310230e538b": "Om tråden tas bort tas även den här uppgiften bort.",
   "f225597751185044": "Kör en prompt automatiskt med ett intervall, vid en fast tid, en gång vid ett visst datum eller när en webhook anropas.",
@@ -18169,10 +17289,6 @@
     },
     " och kommer att avmarkeras. Själva hemligheterna påverkas inte."
   ],
-  "1c683ad0ce1116f0": "Tillåtet",
-  "a7074e485249126d": "Inte beviljat",
-  "32659cddbd37d220": "De här behörigheterna gäller din aktiva rutt. Andra rutter kan ha andra behörigheter.",
-  "26fa470bd81ee396": "De här behörigheterna gäller den här klientens aktuella anslutning.",
   "1782dacf498be3dc": "Repokonventioner",
   "06365705636b0fb8": "Conventional Commits",
   "f9f3f5a213e56730": "Aldrig",
@@ -18666,6 +17782,7 @@
       ]
     }
   ],
+  "5b2287f7b10cfa2f": "Offline",
   "a8c2b705bbb43a80": "Inga träffar hittades.",
   "9918143fb25b59c9": "Inställningsavsnitt",
   "37f93cf8a394f529": "Sök",
@@ -18898,6 +18015,7 @@
   "4411516c61edff34": "Slutför senare",
   "9d6000103f37b142": "Uppdatera hjälpen",
   "acd359d081f9b33f": "Installera hjälpprogrammet",
+  "087be4f220cd9c0d": "Aktiverar…",
   "cb1660ea32c16e1b": "Arbetar…",
   "ce52da61e7bb0e7f": "Uppdatera tillägget",
   "1a0d358aa1047145": "Installera tillägget",
@@ -19753,6 +18871,7 @@
       }
     ]
   ],
+  "7c16da895b8f6c2a": "Uppdatera",
   "d2a72df6448d8909": [
     [
       "count",
@@ -20251,14 +19370,12 @@
   "6cc80e231e32f6d3": "Kortkommandon",
   "c1d65ff684515b18": "Schemalagda uppgifter",
   "d539069ef50b4453": "Versionshantering och ärenden",
-  "e3c934558953f8ae": "Delning och åtkomst",
   "cb42df13dee0dc91": "Hemligheter",
   "bc8eac5a8919c85d": "Underhåll",
   "65be55ab7a5695a0": "Labs",
   "b9048fe222bb7936": "Om",
   "c9fdb65e43b1029c": "Röst",
   "b9bb3d505fb6423f": "Versioner och ärenden",
-  "b5833e5aa46f8faa": "Delning och åtkomst",
   "aba29d437ae25c42": "Inställningar",
   "6eefc4a4a2fea182": "Kod",
   "b35682794f0edef1": "Anslutningar",
@@ -20310,10 +19427,6 @@
   "87826b0c9c56666e": "dölj verktygsanrop kommandon redigeringar sökningar arbetslogg aktivitet tyst chatt zen bara slutliga svar",
   "c5fe746ec731243f": "tillgänglighet a11y skärmläsare nvda jaws voiceover orca skärmläsaren tal meddela läs upp meddelanden aktivitet steg",
   "6a6e92b79568d715": "tillgänglighet a11y skärmläsare nvda jaws voiceover orca skärmläsaren fönstertitel fliktitel alt tab aktivitetsfält trådstatus ordning arbetar godkännande",
-  "8d64869059ad6f90": "Gästlänkar",
-  "d534ac4ccb5f5b22": "beta dela gäst bjud in länk kollega titta better connect tunnel",
-  "1c1929d5704758d3": "Länkade miljöer",
-  "5100b41c18d510a4": "beta länka en annan dator vps peer agenter arbetar där delegera",
   "250a9fc4b7e8bbda": "beta arbetsflöde workflow beständiga körningar automatisering steg schema webhook mapp",
   "ad9c3407cab83d7a": "arbetsflöde historik lagring ta bort gamla överhoppade körningar webhook workflow history retention skipped runs",
   "7e4e0b984dd8e00d": "beta tabb autokomplettering förutsäg nästa meddelande claude codex spöktext",
@@ -20375,6 +19488,7 @@
   "d5a157cc8a5c372f": "bekräftelse skrivbordsapp avsluta direkt håll dubbelklicka tryck två gånger",
   "2446344cc0192553": "genererade trådtitlar versionshantering innehåll standardleverantör",
   "d503b7b5c884e329": "genererade trådtitlar prompt anpassad stil namngivning byt namn generera om",
+  "32f50e2de26da758": "Version",
   "4a586e2689f2d497": "om sök efter uppdateringar ladda ner installera uppgradera version",
   "44d8a71d6a8af6ff": "versionskanal stabil latest nightly förhandsversion",
   "7a18fe6a2535008e": "Kommandot better",
@@ -20385,8 +19499,6 @@
   "52cc0414cbdbfbcf": "introduktion konfiguration första start kom igång agenter importera projekt",
   "4a235d1b7925d25e": "OTel OTLP telemetri export slutpunkter loggar spår mätvärden Grafana",
   "ed563ada609c0b4a": "loggar spår processer resurshistorik fel spans cpu minne",
-  "81db114dcfa23e26": "Återkoppling från agenter",
-  "3988fc2c4e0e9a8c": "rapport bugg problem better team skicka återkoppling agenter verktyg automatiskt när jag ber om det",
   "5201b8c26ff58c79": "kortkommandon snabbtangenter kommandon tangentbindningar json",
   "fd99201d73f2bd1d": "fönster fånga skärmbild",
   "e3a45cb8f4591ace": "Ta med apptext",
@@ -20436,28 +19548,7 @@
   "2188f8c4a49df39f": "pull request pr guidad granskning guide inställningar smak prompt anpassad",
   "e3444c0cee0accd6": "kommandon skript konfiguration kör dev-server utcheckning worktree bettercode.json importera",
   "fa837fdbe5649031": "spårade mappar multi repo arbetsyta code-workspace skanna om lägg till mapp",
-  "56530cce23d87a06": "Miljöns ikon",
-  "1101a5eddb2993e3": "dator symbol sidofält mac mini studio laptop skrivbord server moln vm",
-  "5c848638dd4603b3": "stäng av slå på inaktivera aktivera lokal server agenter bara fjärr starta om",
-  "58a065da212cdd50": "Nätverksåtkomst",
-  "9664d6196205ab00": "exponera backend fjärr parkoppling lokal dator gränssnitt värd starta om",
-  "e40a92cba662a890": "serve magicdns slutpunkt fjärr säkert nätverk",
   "da569a02e37e8e7a": "windows subsystem linux distro andra server projekt stoppa windows backend starta om bara wsl",
-  "2934b8b91ccdab96": "hanterad tunnel moln andra enheter fjärr tunnlar gräns better chat",
-  "cbd886a9eb4918dc": "MCP-URL",
-  "7d0153532b939385": "externa agenter chatgpt claude codex molnbaserad bot oauth server adress kopiera",
-  "616ea1b962d3122b": "better connect enheter godkänn neka lita på återkalla parkopplingskod säkerhet konto",
-  "8ff171e5aaff7018": "Håll kvar webhooks i offlineläge",
-  "cdfa2295c1f995cf": "webhook automatiseringar offline kö brevlåda better connect",
-  "2871d7ead7da3488": "mobil pushaviseringar liveaktiviteter live activities moln tunnel",
-  "918229b38ab2c831": "Förhandsgranskningstunnel",
-  "f3ad6fb1c4a347e5": "localhost loopback portvidarebefordran öppna på den här enheten webbläsarflikar strömma säkerhet port forwarding",
-  "c9830652a255727f": "anslutningar server backend lokal fjärråtkomst administrativa behörigheter omfång parkopplingslänkar qr-kod auktoriserade klienter sessioner återkalla slutpunkt",
-  "7a08bf5ecf7df3eb": "länka peer annan dator vps agenter arbetar där överlämning parkopplingskod",
-  "9dd32b8d7fcb9fab": "lägg till parkoppla backend värd kod ssh-konfiguration agent tunnel sparad better connect",
-  "4bfcc5874edbfbc4": "Lastbalansering",
-  "71d313d6073a3f20": "automatisk dator miljö resurser cpu minne kapacitet preferens vikt delade projekt",
-  "27c0cd860622936f": "Delning av pull requests",
   "f820aa6f07a35735": "Hemlighetsleverantörer",
   "59dec694d3e79544": "1password valv autentiseringsuppgifter api-nyckel",
   "1530004d22f67c92": "Lägg till hemlighetsleverantör",
@@ -20781,6 +19872,7 @@
       "v": "v"
     }
   ],
+  "e07af20313f28479": "Den här appen",
   "bd552766bcbbe3b3": "Skrivbordsapp",
   "d34613bf880c6c24": "Inget att uppdatera",
   "9f1635a2f4fa4dad": [

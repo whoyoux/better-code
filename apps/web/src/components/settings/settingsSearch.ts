@@ -35,7 +35,6 @@ export type SettingsPath =
   | "/settings/source-control"
   | "/settings/worktrees"
   | "/settings/connections"
-  | "/settings/access"
   | "/settings/secrets"
   | "/settings/maintenance"
   | "/settings/labs"
@@ -112,8 +111,7 @@ export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
   "/settings/scheduled-tasks": msg("Scheduled tasks"),
   "/settings/source-control": msg("Source control & issues"),
   "/settings/worktrees": msg("Worktrees"),
-  "/settings/connections": msg("Environments"),
-  "/settings/access": msg("Sharing & access"),
+  "/settings/connections": msg("This computer"),
   "/settings/secrets": msg("Secrets"),
   "/settings/maintenance": msg("Maintenance"),
   "/settings/labs": msg("Labs"),
@@ -126,7 +124,6 @@ export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
 export const SETTINGS_NAV_LABELS: Readonly<Record<SettingsPath, string | Msg>> = {
   ...SETTINGS_SECTION_LABELS,
   "/settings/source-control": msg({ context: "settings navigation item" })`Source control & issues`,
-  "/settings/access": msg({ context: "settings navigation item" })`Sharing & access`,
 };
 
 type SettingsNavGroup = {
@@ -166,8 +163,7 @@ const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
   },
   {
     heading: msg("Connections"),
-    // Better Code is local only, so the environments and sharing pages are not listed.
-    paths: ["/settings/secrets"],
+    paths: ["/settings/connections", "/settings/secrets"],
   },
   {
     heading: msg("More"),
@@ -564,20 +560,6 @@ export const SETTINGS_SEARCH_ITEMS = [
         "accessibility a11y screen reader nvda jaws voiceover orca narrator window title tab title alt tab taskbar thread status order working approval",
       ),
     ],
-  },
-  {
-    id: "guest-links",
-    title: msg("Guest links"),
-    to: "/settings/labs",
-    scope: "environment",
-    searchTerms: [msg("beta share guest invite link teammate watch better connect tunnel")],
-  },
-  {
-    id: "linked-environments-beta",
-    title: msg("Linked environments"),
-    to: "/settings/labs",
-    scope: "environment",
-    searchTerms: [msg("beta link another machine vps peer agents work there delegate")],
   },
   {
     id: "workflows-beta",
@@ -1045,16 +1027,6 @@ export const SETTINGS_SEARCH_ITEMS = [
     ],
   },
   {
-    id: "agent-feedback",
-    title: msg("Agent feedback"),
-    to: "/settings/labs",
-    scope: "environment-defaults",
-    agentFeedbackOnly: true,
-    searchTerms: [
-      msg("report bug problem better team send feedback agents tools automatic when i ask"),
-    ],
-  },
-  {
     id: "open-source-licenses",
     title: msg("Open source licenses"),
     to: "/settings/about",
@@ -1398,40 +1370,9 @@ export const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("tracked folders multi repo workspace code-workspace rescan add folder")],
   },
   {
-    id: "environment-icon",
-    title: msg("Environment icon"),
-    to: "/settings/access",
-    targetId: "connections-environment",
-    searchTerms: [msg("machine glyph sidebar mac mini studio laptop desktop server cloud vm")],
-  },
-  {
-    id: "local-environment",
-    title: msg("Local environment"),
-    to: "/settings/connections",
-    searchTerms: [msg("turn off on disable enable local server agents remote only restart")],
-    desktopOnly: true,
-  },
-  {
-    id: "network-access",
-    title: msg("Network access"),
-    to: "/settings/access",
-    targetId: "connections-environment",
-    searchTerms: [msg("expose backend remote pairing local machine interfaces host restart")],
-    localBackendManagementOnly: true,
-  },
-  {
-    id: "tailscale-https",
-    title: msg("Tailscale HTTPS"),
-    to: "/settings/access",
-    targetId: "connections-environment",
-    searchTerms: [msg("serve magicdns endpoint remote secure network")],
-    desktopOnly: true,
-    localBackendManagementOnly: true,
-  },
-  {
     id: "wsl-backend",
     title: msg("WSL backend"),
-    to: "/settings/access",
+    to: "/settings/connections",
     searchTerms: [
       msg(
         "windows subsystem linux distro second server projects stop windows backend restart wsl only",
@@ -1441,105 +1382,6 @@ export const SETTINGS_SEARCH_ITEMS = [
     windowsOnly: true,
     localBackendManagementOnly: true,
     wslAvailableOnly: true,
-  },
-  {
-    id: "better-connect",
-    localEnvironmentOnly: true,
-    title: msg("Better Connect"),
-    to: "/settings/access",
-    targetId: "connections-environment",
-    searchTerms: [msg("managed tunnel cloud other devices remote tunnels limit better chat")],
-    desktopOnly: true,
-    cloudOnly: true,
-  },
-  {
-    id: "mcp-url",
-    localEnvironmentOnly: true,
-    title: msg("MCP URL"),
-    to: "/settings/access",
-    targetId: "connections-environment",
-    searchTerms: [msg("outside agents chatgpt claude codex hosted bot oauth server address copy")],
-  },
-  {
-    id: "connect-device-approval",
-    title: msg("Require approval for new devices"),
-    to: "/settings/access",
-    targetId: "connections-environment",
-    searchTerms: [
-      msg("better connect devices approve deny trust revoke pairing code security account"),
-    ],
-    cloudOnly: true,
-    managedTunnelOnly: true,
-  },
-  {
-    id: "hold-webhooks-while-offline",
-    localEnvironmentOnly: true,
-    title: msg("Hold webhooks while offline"),
-    to: "/settings/access",
-    targetId: "connections-environment",
-    searchTerms: [msg("webhook automations offline queue mailbox better connect")],
-    cloudOnly: true,
-    managedTunnelOnly: true,
-  },
-  {
-    id: "publish-agent-activity",
-    localEnvironmentOnly: true,
-    title: msg("Publish agent activity"),
-    to: "/settings/access",
-    targetId: "connections-environment",
-    searchTerms: [msg("mobile push notifications live activities cloud tunnel")],
-    cloudOnly: true,
-  },
-  {
-    id: "preview-tunnel",
-    title: msg("Preview tunnel"),
-    to: "/settings/access",
-    targetId: "connections-environment",
-    searchTerms: [
-      msg("localhost loopback port forwarding open on this device browser tabs stream security"),
-    ],
-  },
-  {
-    id: "connections-environment",
-    title: msg("This machine"),
-    to: "/settings/access",
-    searchTerms: [
-      msg(
-        "connections server backend local remote access administrative permissions scope pairing links qr code authorized clients sessions revoke endpoint",
-      ),
-    ],
-  },
-  {
-    id: "linked-environments",
-    peerLinksOnly: true,
-    title: msg("Linked environments"),
-    to: "/settings/connections",
-    targetId: "linked-environments",
-    searchTerms: [msg("link peer another machine vps agents work there handoff pairing code")],
-  },
-  {
-    id: "remote-environments",
-    title: msg("Environments"),
-    to: "/settings/connections",
-    searchTerms: [msg("add pair backend host code ssh config agent tunnel saved better connect")],
-  },
-  {
-    id: "load-balancing",
-    title: msg("Load balancing"),
-    to: "/settings/connections",
-    searchTerms: [
-      msg(
-        "automatic machine environment resources cpu memory capacity preference weight shared projects",
-      ),
-    ],
-  },
-  {
-    id: "pull-request-routing",
-    title: msg("Pull request sharing"),
-    to: "/settings/connections",
-    searchTerms: [
-      `pull request routing trusted environments shared credentials permissions read actions source control ${SOURCE_CONTROL_HOST_LABELS}`,
-    ],
   },
   {
     id: "secret-providers",
@@ -1585,7 +1427,6 @@ const SETTINGS_CATEGORY_SCOPES: Readonly<Record<SettingsPath, SettingsSearchScop
   "/settings/source-control": "environment-defaults",
   "/settings/worktrees": "project-defaults",
   "/settings/connections": "connections",
-  "/settings/access": "connections",
   "/settings/secrets": null,
   "/settings/scheduled-tasks": null,
   "/settings/maintenance": null,
@@ -1608,7 +1449,6 @@ const SPLIT_SETTINGS_PATHS: ReadonlySet<string> = new Set([
 ]);
 // Section anchors that moved but are not search results themselves.
 const MOVED_SECTION_ANCHORS: ReadonlyMap<string, SettingsPath> = new Map([
-  ["authorized-clients", "/settings/access"],
   ["text-generation", "/settings/threads"],
   ["about", "/settings/about"],
 ]);

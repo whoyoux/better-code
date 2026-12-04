@@ -1,10 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ConnectionsSettings } from "../components/settings/ConnectionsSettings";
 
-function SettingsConnectionsRoute() {
-  return <ConnectionsSettings view="environments" />;
-}
+import { LocalServerSettings } from "../components/settings/LocalServerSettings";
 
 export const Route = createFileRoute("/_chat/settings/connections")({
-  component: SettingsConnectionsRoute,
+  component: LocalServerSettings,
 });

@@ -7135,23 +7135,6 @@
   "99020a2649fd8ba8": "Gib uns einen Stern auf GitHub und lass es uns wissen!",
   "0bd1b8f50cb4b363": "Stern auf GitHub",
   "a9c009ddc444e832": "Verwerfen",
-  "0e79b7a6508a6286": "Dann",
-  "8ff208f11034cb41": [
-    "Überspringe die Installation, wenn du ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": "better"
-    },
-    " bereits hast. Wenn",
-    " ",
-    {
-      "t": "code",
-      "i": 2,
-      "c": "better"
-    },
-    " nach der Installation nicht gefunden wird, füge den Ordner, den das Installationsprogramm nennt, zu deinem PATH hinzu."
-  ],
   "ba27e7c4e7a7e907": "Tastenkürzel-Datei kann nicht geöffnet werden",
   "36c667ef3056f8c7": "Unbekannter Fehler beim Öffnen der Datei.",
   "72a2da9567734e5e": [
@@ -7197,9 +7180,6 @@
   "c5b11890aa7f406f": "Woran sollen wir arbeiten?",
   "01059eb93804de5a": "Projekt hinzufügen",
   "dd2ac2de2ccbf08b": "Ohne Projekt starten",
-  "b811b5f23bd8c714": ["Die Berechtigungen für ", ["label"], " haben sich geändert"],
-  "84e3d9146dd3e79f": "Diese Verbindung verwendet noch die alten Berechtigungen, daher sind einige Aktionen möglicherweise nicht mehr verfügbar. Kopple erneut über einen neuen Link mit den benötigten Berechtigungen.",
-  "0456cc6a5159b7f9": "Freigabe & Zugriff öffnen",
   "5f1f54e42cd5b57a": "Vorheriger Worktree",
   "68b22e747355ffc4": [["name"], " wird geklont"],
   "744985ab3a0d1e4e": "Abbrechen",
@@ -8939,9 +8919,6 @@
   "6efe47ed9a984825": "Transkriptbereinigung fehlgeschlagen",
   "7b7ed9bc0cc271f1": "Der better-Befehl ist nicht verfügbar.",
   "f9a1e26c3d5e2680": "Der Status des better-Befehls konnte nicht geladen werden.",
-  "9b0bc9933df21dd0": "Netzwerkzugriff des Desktops ist nicht verfügbar.",
-  "cd762e21e23327b2": "Der Freigabestatus des Desktop-Servers konnte nicht geladen werden.",
-  "fdc822182cb2f080": "Die angebotenen Desktop-Endpunkte konnten nicht geladen werden.",
   "ad42a5a54e037bcd": "Aufnahme-Einrichtung konnte nicht geprüft werden",
   "b55661ec711116fa": "Die SSH-Host-Erkennung des Desktops ist nicht verfügbar.",
   "ce1c7cc8780d4a14": "SSH-Hosts konnten nicht erkannt werden.",
@@ -11440,150 +11417,6 @@
   "fdf333d770d205eb": "Diese Antwort konnte nicht geforkt werden.",
   "9c6f5ea8d239c0b5": "Der Fork wurde erstellt, aber seine Thread-Daten haben diesen Client nicht erreicht. Verbinde dich neu und versuche, ihn über die Seitenleiste zu öffnen.",
   "073385b60f0e5c2c": "Nutzungslimits sind für diesen Anbieter nicht verfügbar",
-  "f45ad5eea203d6a0": [
-    "Verknüpfe ein kostenpflichtiges Better-Chat-Konto für mehr Better-Connect-Tunnel: bis zu ",
-    ["pro"],
-    " mit Pro, ",
-    ["premier"],
-    " mit Premier."
-  ],
-  "b585750ca136f35d": "Nicht verknüpft",
-  "5ac79b6cb258a38f": "Du bestätigst die Verknüpfung auf chat.bettercode.invalid.",
-  "1cfb37b6d2f91c9e": "Verknüpfung wird gelöst…",
-  "924e0352121dc0b3": "Verknüpfung lösen",
-  "e544353b2d8a5979": "Wird geöffnet…",
-  "12d25b86f75ec52d": "Better Chat verknüpfen",
-  "047c980f665d118c": [
-    "Premier · bis zu ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " Tunnel"
-  ],
-  "1679f557aabf1fac": [
-    "Pro · bis zu ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " Tunnel.",
-    " ",
-    {
-      "t": "a",
-      "i": 2,
-      "c": "Auf Better Chat upgraden"
-    },
-    " ",
-    "auf Premier für ",
-    {
-      "i": 3,
-      "v": "v"
-    },
-    "."
-  ],
-  "ce9acdbbfe5d960f": [
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Auf Better Chat upgraden"
-    },
-    " ",
-    "für mehr Tunnel"
-  ],
-  "6455b7b290add208": "Better-Chat-Verknüpfung konnte nicht geladen werden",
-  "af8d0700d9dd9db1": "Dieser Better-Connect-Server unterstützt keine Better-Chat-Verknüpfung.",
-  "d85fa0d3fe47683f": [
-    "Bestätige auf",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "chat.bettercode.invalid"
-    },
-    " und wähle dann „Aktualisieren“."
-  ],
-  "5f22769ea6e0ca23": "Mobile Clients",
-  "b0cce6b069689dcf": "Better Connect erneut versuchen",
-  "f2d29d92abbe47cf": "Bei Better Connect anmelden",
-  "e6c774f715d65012": "Verknüpfungsdatum nicht verfügbar",
-  "94faa9bf76c95da8": ["Verknüpft ", ["date"]],
-  "d72c13c30407b66f": "Verwalteter Tunnel",
-  "e05efae41456075d": "Nur Aktivitätsveröffentlichung",
-  "0f5ad7a7eada5770": ["Abmeldung von ", ["environment"], " bestätigen"],
-  "531e92cd18322177": "Wird abgemeldet…",
-  "69ab232e17f6e4b2": "Abmelden",
-  "5edb5dd2581f34f0": "Server abgemeldet",
-  "aed3b13195fe96f3": "Der Better-Connect-Zugriff wurde widerrufen, und ein Host-Platz ist jetzt frei.",
-  "899d14ca4313cbfc": "Der Server konnte nicht abgemeldet werden.",
-  "c99e8d1021a90ea8": "Server konnte nicht abgemeldet werden",
-  "e8205a3b0f0edb04": "Umgebungen, die in deinem Konto registriert sind. Verbindungen auf diesem Gerät werden in den Einstellungen verwaltet.",
-  "1ff145de35f3d3d2": "Abmelden",
-  "f46ef5a6005bb954": "Server abmelden",
-  "1e7a0f55656d5f9e": [
-    "„",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "“ wird aus diesem Konto entfernt."
-  ],
-  "dad17299f0707c05": "Der Better-Connect-Zugriff wird widerrufen, ein verwalteter Tunnel wird entfernt, und ein Host-Platz wird frei. Lokale Verbindungen auf deinen Geräten bleiben unverändert.",
-  "bdabe72ab3ed4c19": "Auf Better Chat upgraden",
-  "aea05f196f6f78db": "Better-Connect-Umgebungen konnten nicht geladen werden",
-  "6e9c36110fff2893": "Umgebungen werden geladen…",
-  "48d7df5f45f99e04": "Keine Better-Connect-Umgebungen",
-  "07fbd2cb591fc89c": "Verknüpfe eine Umgebung in ihren lokalen Einstellungen, um sie über Better Connect verfügbar zu machen.",
-  "4640f697bfdc6447": "Genehmigungen",
-  "cba84391fe8c5d31": "Eingabeanfragen",
-  "ff97ee611373f57a": "Abschlüsse",
-  "637fd187f565bc6f": "Fehler",
-  "2c0e14bf17abcc78": "Push-Benachrichtigungen sind auf diesem Gerät deaktiviert.",
-  "d9d8a9c7240fe119": ["Hinweise aktiviert für ", ["alerts"], "."],
-  "78ebe2cc42dcb3fa": "Push-Benachrichtigungen sind aktiviert, aber keine Hinweistypen ausgewählt.",
-  "3577f8e035557271": "Aktualisierungszeit nicht verfügbar",
-  "330a7924408d8b10": ["Aktualisiert ", ["date"]],
-  "ee856ecaee625d1e": [["label"], ": An"],
-  "beda20172c27fcda": [["label"], ": Aus"],
-  "d00ce5f6ca7e5cb0": "Push-Benachrichtigungen",
-  "6c0a71b163b635a6": "Live-Aktivitäten",
-  "acde508d4b005bc8": "Mobile Clients werden geladen",
-  "e3fdf96d0915cc82": "Mobilgeräte, die Benachrichtigungen von deinen Umgebungen erhalten.",
-  "fe4e834cd36123fe": "Keine mobilen Clients",
-  "346a1cba30a94528": "Installiere Better Code auf deinem Smartphone und melde dich bei Better Connect an, um Push-Benachrichtigungen und Live-Aktivitäten zu erhalten.",
-  "de111af2fe5653a6": "Mobile Clients konnten nicht geladen werden",
-  "6b6258fca74d486e": "Better-Connect-Einstellungen",
-  "73c8573090aab05e": "Es ist nicht mehr in deinem Better-Connect-Konto.",
-  "187b656f9e698e86": "Better-Connect-Einstellungen",
-  "9bcc27e193d36027": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " von diesem Gerät entfernen?"
-  ],
-  "e4881cc289fa945c": "Dadurch werden Kopplung, Anmeldedaten und zwischengespeicherte Threads hier vergessen.",
-  "f61cce0c353ffdec": [
-    "Es bleibt in deinem Better-Connect-Konto und belegt weiter seinen Host-Platz. Melde es unter",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ab, um ihn freizugeben."
-  ],
-  "71fe1796f1126d20": [
-    "Dein Better-Connect-Konto bleibt unverändert. Um es dort abzumelden, verwende",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "."
-  ],
-  "3bd17825c03a079e": "Von diesem Gerät entfernen",
-  "48beca36dbecf6fa": "Verknüpfung konnte nicht gestartet werden",
-  "3a825d6f1c37474d": "Verknüpfung mit Better Chat konnte nicht gelöst werden",
   "7bfb673f7d47e453": "Better-Connect-Route hinzugefügt",
   "3012aa4f77a3c1cb": "Umgebung hinzugefügt",
   "10386e06b571bdac": [
@@ -11606,71 +11439,8 @@
   "26f1c8878ff5e122": "Wird hinzugefügt…",
   "b7839c9072cf0aa7": "Route hinzufügen",
   "b807c0ec8ad11835": "Hinzufügen",
+  "aea05f196f6f78db": "Better-Connect-Umgebungen konnten nicht geladen werden",
   "c246e33dafd359cc": "Hinzufügen",
-  "b3a5fbbe45a4bf16": "Veröffentlichen",
-  "08f25beb431e8577": "Geräte verbinden",
-  "34efa615d8a3b5a0": "Better Connect aktiviert",
-  "b2d219b4b72f28bc": "Diese Umgebung ist über Better Connect für deine anderen Geräte verfügbar.",
-  "383fb443fa6bb964": "Diese Umgebung veröffentlicht Agentenaktivität an deine mobilen Clients.",
-  "6f76e8877717a43c": "Better Connect einrichten",
-  "087be4f220cd9c0d": "Wird aktiviert…",
-  "f60a8d6d329437a6": "Diese Umgebung veröffentlichen",
-  "d883642bf7d840e2": "Diese Umgebung über Better Connect für deine anderen Geräte verfügbar machen.",
-  "33a5b339776a29de": "Agentenaktivität veröffentlichen",
-  "61b9f342dda10bd9": "Aktivität aus dieser Umgebung an deine mobilen Clients senden, für Push-Benachrichtigungen und Live-Aktivitäten.",
-  "597e777d938cc3f1": "Genehmigung für neue Geräte verlangen",
-  "d90105b9ebbc1480": "Geräte, die sich bei deinem Better-Connect-Konto anmelden, warten, bis jemand, der hier bereits verbunden ist, sie genehmigt.",
-  "830c0d59f168e295": "Vernetze deine Geräte. Veröffentliche diese Umgebung und verbinde die übrigen, alles an einem Ort.",
-  "caaf2ca5395728f5": "Nicht mehr anzeigen",
-  "fb4516dffeebe159": "Fertig",
-  "a4461ecfdea68985": "In deinem Konto sind noch keine anderen Umgebungen veröffentlicht. Veröffentliche eine von einem anderen Gerät, dann erscheint sie hier.",
-  "1a8f76b3aee18b3c": "Aktuelle Installation wird geprüft",
-  "eff1b91c43c2b398": "Warte auf das Installationsprogramm",
-  "5e9af86ca862bfd6": "Relay-Client wird heruntergeladen",
-  "10380e725279d57a": "Download wird überprüft",
-  "a6d3f13cd3487e36": "Relay-Client wird installiert",
-  "cc1b93a186ef9ecd": "Programmdatei wird geprüft",
-  "3d8d39f959fa89d0": "Installation wird aktiviert",
-  "3b60fb128c3c1e17": "Relay-Client installieren?",
-  "9d82477cf6e6d15a": "Better Code bereitet diese Umgebung für den sicheren Zugriff über Better Connect vor.",
-  "410ccd2081dbde4b": "Better Code braucht den Relay-Client, um diese Umgebung über Better Connect verfügbar zu machen.",
-  "6ea64dac7a097177": [["step"], " von ", ["total"]],
-  "8ad71d41ce8a808e": "Installationsfortschritt des Relay-Clients",
-  "ad8448cc055f4f32": "Lass Better Code geöffnet, während der Relay-Client installiert wird.",
-  "0932e0330e2f409d": "Verwalteter Relay-Client",
-  "dcb123f2e34da716": [
-    "Better Code lädt Version",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " herunter und installiert sie lokal."
-  ],
-  "f042fc0f38af7e57": "Herunterladen und installieren",
-  "828f1035b529a3b0": [
-    "Verknüpfe Better Chat Pro für bis zu ",
-    ["pro"],
-    " Tunnel oder Premier für bis zu ",
-    ["premier"],
-    "."
-  ],
-  "8f0aa8d613349491": [
-    "Upgrade auf Better Chat Pro für bis zu ",
-    ["pro"],
-    " Tunnel oder Premier für bis zu ",
-    ["premier"],
-    "."
-  ],
-  "751c8b6cefa23e54": ["Upgrade auf Better Chat Premier für bis zu ", ["premier"], " Tunnel."],
-  "72ed38b42795f9db": [["used"], " von ", ["limit"], " Tunneln in Gebrauch"],
-  "9f40bb53301a9e61": "Better-Connect-Tunnel in Gebrauch",
-  "e2e23e2f7dd28bc5": "Wechsle zu Tailscale oder hol dir mehr Tunnel, indem du dein Better-Chat-Abo verknüpfst (sorry!)",
-  "cc149fea9c3ff05f": "Wechsle zu Tailscale oder hol dir mehr Tunnel mit einem Upgrade deines Better-Chat-Abos (sorry!)",
-  "a9a310f1ecb28055": "Wechsle zu Tailscale oder melde eine Umgebung ab, die du nicht mehr nutzt (sorry!)",
-  "be8868ed89627db6": "Better Chat verknüpfen",
-  "15d0b952ce2b6cf7": "Tunnel verwalten",
-  "2851d4a61427a90d": "Du hast keine Tunnel mehr (sie kosten uns Geld).",
   "923433741e1c10a2": "Verbunden",
   "55deb73d09aefc3a": "Warte auf Genehmigung…",
   "54749e4dbf685fcb": "Verbinde neu…",
@@ -15370,6 +15140,7 @@
   "c70997735272aa6c": "Kopiere das Token und kopple von einem anderen Client über den erreichbaren Host dieses Backends.",
   "13488d9b83ff07dc": "Teilen",
   "be77eeb30301c795": "Code kopieren",
+  "fb4516dffeebe159": "Fertig",
   "5adbfd44f824ee4e": "Diesen Rechner erreichen über",
   "8da0cf9e4d783da6": "Nur Code kopieren",
   "ee9a4237b04b3cf5": "Kein QR-Code für diesen Endpunkt. Ein anderes Gerät, das einen Loopback-Link scannt, würde sich selbst anwählen; kopiere stattdessen die URL zur Verwendung auf diesem Rechner.",
@@ -15864,41 +15635,6 @@
   "ee07cdc25d1562d0": "Codex aktualisieren",
   "c4e68ca143d1cb28": "Konto wechseln",
   "d356add77d113720": "Trennen",
-  "b73710a4cf1910e0": "Better-Connect-Geräte",
-  "2d761e289538592f": "Das Gerät konnte nicht abgelehnt werden",
-  "72291148e8383f9f": "Das Gerät konnte nicht genehmigt werden",
-  "24cb27df6ff1c9fc": "Genehmigen",
-  "9cadf972da80c2d7": [["name"], " widerrufen?"],
-  "495adccdce09ec07": "Das Gerät konnte nicht widerrufen werden",
-  "485d8d60c22f0aaa": [
-    "Wartet auf Genehmigung ·",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "03bb02ededb84783": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ". Genehmige nur, wenn das Gerät vor dir diesen Code anzeigt."
-  ],
-  "7c5eb60743d53f71": "Ablehnen",
-  "4fc92c62a4361578": [
-    "Vertrauenswürdig seit",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "7a532331d6b94268": "Noch kein Gerät hat sich über Better Connect verbunden.",
   "4de11659532e840c": "Fehlgeschlagen",
   "1bd6cbce8aeaade3": "Nicht geprüft",
   "7c40c7c6662797ee": "Die Zwischenablage-API ist beim Kopieren der Verbindungsdiagnose nicht verfügbar.",
@@ -15956,130 +15692,6 @@
   "318e47cb88f2b022": "Clients auf diesem Rechner",
   "4e8cd5d0917d4178": "dieses Gerät",
   "3285a72e3c54dfb1": "Unbekanntes Gerät",
-  "b09a0f4fc8e2dfd5": "Die Netzwerkfreigabe konnte nicht aktualisiert werden.",
-  "423906ca882e2e7a": "Netzwerkzugriff konnte nicht aktualisiert werden",
-  "b676c03278242d7b": "Tailscale HTTPS konnte nicht konfiguriert werden.",
-  "4a429c57c9be8024": "Tailscale HTTPS konnte nicht eingerichtet werden",
-  "40c0719e5564bdfa": "Tailscale HTTPS konnte nicht deaktiviert werden.",
-  "79cca4d998390db3": "Tailscale HTTPS konnte nicht deaktiviert werden",
-  "013949ad896e32ac": "Der Kopplungslink konnte nicht widerrufen werden.",
-  "dff23614ef9faa84": "Kopplungslink konnte nicht widerrufen werden",
-  "c0141018210d6de2": "Der Client-Zugriff konnte nicht widerrufen werden.",
-  "b7015c38581f686e": "Client-Zugriff konnte nicht widerrufen werden",
-  "3e4b562f883d33b8": "1 anderer Client widerrufen",
-  "9c0c2b3c20e3c78b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Client widerrufen"],
-        "other": [["count"], " Clients widerrufen"]
-      }
-    ]
-  ],
-  "8d9150851ebc6c50": "Andere gekoppelte Clients brauchen einen neuen Kopplungslink, bevor sie sich wieder verbinden.",
-  "9c1b99fcc371af0f": "Andere Clients konnten nicht widerrufen werden.",
-  "316902c450bb7c62": "Andere Clients konnten nicht widerrufen werden",
-  "c769ccb88389d452": "Das Backend konnte nicht eingeschaltet werden.",
-  "3e804a199e8fac42": "Das Backend konnte nicht ausgeschaltet werden.",
-  "cb0f6b15004a8e41": "Backend konnte nicht eingeschaltet werden",
-  "1ef62094cb3f667b": "Backend konnte nicht ausgeschaltet werden",
-  "5323bc0a3c5da090": "Das Backend konnte nicht entfernt werden.",
-  "530b136a993dd25b": "Backend konnte nicht entfernt werden",
-  "8ddea165459c1f2a": [
-    ["environment"],
-    " von diesem Gerät entfernen?\nDadurch werden Kopplung, Anmeldedaten und zwischengespeicherte Threads hier vergessen. Schalte es stattdessen aus, um es gespeichert zu lassen."
-  ],
-  "9601411b66e0e2a4": "Alle anderen Clients widerrufen?",
-  "f9c7065f2fcf5c40": "Netzwerkzugriff aktivieren",
-  "22bc67cd349cb76e": "Das WSL-Backend konnte nicht aktualisiert werden.",
-  "51ea846864fce77a": "WSL-Backend konnte nicht geändert werden",
-  "960a48b69a7e401e": "Der Status des WSL-Backends konnte nicht geladen werden.",
-  "6568a6668e0f3f9d": "WSL ist nicht verfügbar, daher läuft stattdessen Windows. Deaktiviere WSL, um diese Einstellung zu löschen.",
-  "9ad490d9e3c5baa8": "Aus",
-  "a9af05b578d4140b": "Standard-Distribution",
-  "b008411ac60dead5": "Die ausgewählte WSL-Distribution neben Windows ausführen. Projekte bleiben in ihrem aktuellen Dateisystem.",
-  "4b3ae2362abf9fda": "WSL-Backend",
-  "40054beb65cb31c5": "(Standard)",
-  "d239ed7c6e542da6": "Nur WSL",
-  "a874a930979a1181": "Nur das WSL-Backend ausführen. Better Code startet neu, wenn sich dies ändert.",
-  "ba3bf51fa2a6ae22": "Nur WSL ausführen",
-  "6a8d63ab52d247dd": "Tailscale Serve verwenden, um dieses Backend über eine MagicDNS-HTTPS-URL freizugeben.",
-  "98d6a6eacdf5ff2b": "Tailscale HTTPS aktivieren",
-  "8eb707d9834e4ba3": ["Erreichbar unter ", ["url"]],
-  "ceb45e2895196b36": [
-    "Auf allen Schnittstellen freigegeben. Kopplungslinks verwenden ",
-    ["host"],
-    "."
-  ],
-  "366db3049be070cc": "Auf allen Schnittstellen freigegeben.",
-  "e296d3b314d1ec4c": "Auf diesen Rechner beschränkt.",
-  "792ac45bbfe850bd": "Diese Verbindung kann die Netzwerkfreigabe weder anzeigen noch ändern.",
-  "95fdc73f6ac30759": "Der Remote-Zugriff ist bereits konfiguriert. Ändere die Netzwerkfreigabe dort, wo der Server gestartet wird.",
-  "a85d67300d52c648": "Nur dieser Rechner kann sich verbinden. Starte mit einem Nicht-Loopback-Host neu, um Remote-Kopplung zu ermöglichen.",
-  "4014c9f0505a6337": "Informationen zur Netzwerkfreigabe sind nicht verfügbar.",
-  "49811d498a77ce28": "Primäre Umgebung",
-  "7174ec78d27b54d4": "Weitere Aktionen für diesen Rechner",
-  "32f50e2de26da758": "Version",
-  "7bc4713b617218c1": "Server",
-  "a6fb12d3c1a0859c": "Update wiederholen",
-  "72dea87608e4858d": ["Auf ", ["version"], " aktualisieren"],
-  "8989a7161d9ee018": "Erlaubt anderen Geräten, die lokalen Server dieses Rechners zu öffnen: auf dem Gerät geladene Browser-Tabs, Auf diesem Gerät öffnen und Portweiterleitung. Aus: Browser-Tabs werden von diesem Rechner gestreamt.",
-  "5eb790ca0f90e09a": "Vorschau-Tunnel erlauben",
-  "a353886ba6693ab7": "Autorisierte Clients",
-  "320abbac2c297ca3": "Netzwerkzugriff aktivieren?",
-  "e3f8e8aa11137a18": "Netzwerkzugriff deaktivieren?",
-  "00589f1ab1867de9": "Lass deine anderen Geräte sich über das Netzwerk mit Better Code verbinden. Kopple Geräte, um ihnen Zugriff zu geben. Better Code wird neu gestartet.",
-  "0fa76c254c6bfcc9": "Über dein lokales Netzwerk verbundene Geräte werden getrennt. Bestehende Tunnel wie Better Connect oder Tailscale HTTPS funktionieren weiter. Better Code wird neu gestartet.",
-  "cbe80eca0e698d0a": "Neu starten und aktivieren",
-  "2628614d596fcd69": "Neu starten und deaktivieren",
-  "a2d5eb6f5a1d67ea": "WSL deaktivieren und zu Windows zurückwechseln?",
-  "c981c96f82fbe6a5": "WSL-Backend deaktivieren?",
-  "7d5e32a4ea254394": "WSL-Distribution wechseln?",
-  "25514bc3306419ab": "WSL-Backend starten",
-  "05274816cd0b8669": "Nur das WSL-Backend ausführen?",
-  "c3e67c8230a47a12": "Windows-Backend wieder aktivieren?",
-  "94d6408008daaa87": "Better Code startet mit dem Windows-Backend neu. Threads und Projekte, die in WSL geöffnet wurden, bleiben sicher in der Distribution und sind wieder verfügbar, wenn du WSL erneut aktivierst.",
-  "8b0deba0dea1f9e1": "Das WSL-Backend wird gestoppt. Threads und Projekte, die in WSL geöffnet wurden, bleiben sicher in der Distribution, sind in Better Code aber nicht verfügbar, bis du WSL erneut aktivierst.",
-  "76112e4142931f68": "Better Code startet das WSL-Backend mit der neuen Distribution neu. Sitzungen, die noch in der aktuellen Distribution laufen, werden unterbrochen.",
-  "bf5ef5a44a36a059": "Das WSL-Backend neben dem Windows-Backend ausführen oder das Windows-Backend stoppen und nur WSL verwenden? Du kannst das später in den Einstellungen ändern.",
-  "e8c9135242950eb8": "Better Code startet neu und startet nur das WSL-Backend. Deine Projekte auf der Windows-Seite sind nicht zugänglich, bis du dies wieder ausschaltest.",
-  "fb57adc53b220ba4": "Better Code startet neu und bringt das Windows-Backend neben WSL wieder hoch.",
-  "033c5775e5fb5b00": "Nur WSL verwenden",
-  "c920939b5c6dd8af": "Beide Backends ausführen",
-  "81c78109f4ae0e38": "Zu Windows wechseln",
-  "4e69251212dcfc96": "WSL deaktivieren",
-  "1669b1e51692bd59": "Distribution wechseln",
-  "1164eadb66b5d232": "MagicDNS-Endpunkt ausstehend",
-  "4a28b56ab348075e": "Aktivieren",
-  "20c4328b8a2ecc7e": "Keine Umgebung ausgewählt",
-  "732f68fd72e6c3ad": "Verbinde eine Umgebung, um ihre Einstellungen und Zugriffe zu sehen.",
-  "e07af20313f28479": "Diese App",
-  "26562aa6a47c090c": "Umgebungen anzeigen als",
-  "32ba54fde0d97929": "Karte",
-  "b11c890761d84354": "Liste",
-  "493685e264877b13": "Zugriff wird angezeigt für",
-  "5b2287f7b10cfa2f": "Offline",
-  "03f150efa96ec728": "Zu Windows wechseln",
-  "afc05571f465a89b": [
-    "Das WSL-Backend konnte nicht starten: ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "2b382086196fdd96": "Standard-Distribution",
-  "dd2ebe5b11195240": "Änderungen an der Netzwerkfreigabe starten das Backend neu und müssen dort gesteuert werden, wo der Serverprozess gestartet wird.",
-  "5efa21c55ba2ac54": "Diese Verbindung kann Zugriffslinks erstellen, aber keine autorisierten Clients anzeigen.",
-  "40335d08877bc746": "Wird angewendet…",
-  "84fc63fcbcce915e": "Tailscale HTTPS deaktivieren?",
-  "354bc32fbeba2ff2": "Better Code startet das lokale Backend ohne Tailscale Serve neu.",
-  "336b538d6e55ed78": "Wird neu gestartet…",
-  "cd7ad8d91a063d09": "Tailscale HTTPS einrichten?",
-  "b2ba5487628bf478": "Better Code startet das lokale Backend mit aktiviertem Tailscale Serve neu und bittet Tailscale, HTTPS-Verkehr an dieses Backend weiterzuleiten.",
-  "2a0148ea9068a814": "HTTPS-Port",
-  "7f4f2ba57d3d1c76": "Gib einen Port von 1 bis 65535 ein.",
-  "82af9c66caf2f40c": "HTTPS-Endpunkt",
   "7925ae502ce5cf55": "Wert",
   "ed9c8f4da4edf8e3": "Auswahlwert",
   "05464c1206795a4e": "Auswahlbezeichnung",
@@ -16390,314 +16002,6 @@
   "191fa21f1cfda1ef": "Der Host hat die Anmeldung dieses Geräts abgelehnt. Kopple diese Adresse erneut über „Route hinzufügen“.",
   "219bc3612d646a01": "Route entfernen",
   "e2095f820dbc3072": ["über ", ["route"]],
-  "b6c07ff58fac32f9": "Dieser Browser",
-  "8d7e603e04935522": "Umschalt-Klick oder Umschalt-Ziehen wählt mehrere aus",
-  "fd4641ee78daf931": "Einen Rechner auf der Karte finden",
-  "b8a547298ca974a4": "Rechner finden",
-  "5993714e544d48c6": "Kein Rechner mit diesem Namen",
-  "894004106d5efe47": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [0, " Treffer"],
-        "other": [0, " Treffer"]
-      }
-    ]
-  ],
-  "2f57bccb65316248": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [0, " ausgewählt"],
-        "other": [0, " ausgewählt"]
-      }
-    ]
-  ],
-  "9e5076c1053ab874": "Auswahl aufheben",
-  "cbe87b0ff0470f8e": "Mehrere verknüpfen…",
-  "41a2829acf1b4b06": ["Von ", ["source"]],
-  "e4646a16c0d24ef2": "So funktioniert die Karte",
-  "e53a08b8508be90d": "Wähle einen Rechner aus, um ihn zu verwalten.",
-  "ab83e8515a739c23": "Ziehe ein Plus auf einen Rechner, um beide zu verknüpfen.",
-  "64de9ca9d84bb8cb": "Eine Verknüpfung reicht bis zu einem Rechner und endet dort.",
-  "f02ff57194cbeff4": "Karte einpassen",
-  "62b4e3182bebeb65": "So liest man die Linien",
-  "c64204c20545e11c": "Verknüpfung",
-  "4d23b5f990f701dd": "Beidseitig",
-  "5cbab5f9826a2a0b": "Einen mit Code verknüpfen…",
-  "8b13cec7d974839e": [["label"], ", ausgewählt"],
-  "19dc308cff111a9d": "Karte deiner Rechner",
-  "eecfcadd76f5b188": "Mit den Pfeiltasten wechselst du zwischen Rechnern. Die Eingabetaste öffnet die Details eines Rechners mit seinen Routen und Verknüpfungen. Die Leertaste wählt einen Rechner aus, um mehrere auf einmal zu verknüpfen. Tab führt von einer Umgebung zu ihrer Verknüpfen-Schaltfläche. Plus und Minus zoomen, Null passt die Karte ein.",
-  "6f65538547a7a4fb": [["access"], ". ", ["reachable"], " von ", ["count"], " erreichbar"],
-  "97c82934bf5a0577": [
-    ["reachable"],
-    " von ",
-    ["count"],
-    " erreichbar, von ",
-    ["sources"],
-    " Umgebungen"
-  ],
-  "266f294dbd384a34": [["group"], ": ", ["count"], " Umgebungen ohne Verknüpfungen, ", ["range"]],
-  "d982ce66f5d5bfba": [
-    ["range"],
-    ", ",
-    ["count"],
-    " Rechner, verknüpft von ",
-    ["sources"],
-    ". ",
-    ["summary"]
-  ],
-  "eec4e084a65c44de": [
-    [
-      "machines",
-      "plural",
-      {
-        "one": [0, " Rechner"],
-        "other": [0, " Rechner"]
-      }
-    ]
-  ],
-  "8018c1cc94c3763d": [
-    [
-      "reachable",
-      "plural",
-      {
-        "=0": "Keiner erreichbar",
-        "other": [0, " erreichbar"]
-      }
-    ]
-  ],
-  "c75066b2c89ad52a": "Diese Rechner einklappen",
-  "c739cd986a3705a2": ["Die ersten ", ["shown"], " Rechner auf der Karte zeigen"],
-  "eb48fab0ac9f351e": "Jeden Rechner auf der Karte zeigen",
-  "f91a794e86e68a9f": ["und ", ["count"], " weitere"],
-  "830c623f2e58d249": "nur über eine Verknüpfung bekannt",
-  "7a4d9af6b4d93752": ["von ", ["source"], ": ", ["summary"]],
-  "d6acc4965a198da2": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [0, " eingehende Verknüpfung"],
-        "other": [0, " eingehende Verknüpfungen"]
-      }
-    ]
-  ],
-  "44be1d76638f6828": [
-    ["label"],
-    ", in deinem Better-Connect-Konto, dieser App nicht hinzugefügt. ",
-    ["status"]
-  ],
-  "386326d53cb75a3d": [["status"], ". Verknüpfungen unbekannt"],
-  "c2879fcb4586a015": [["label"], " mit einem anderen Rechner verknüpfen"],
-  "707b6166d96ab097": "Zum Verknüpfen auf einem Rechner ablegen",
-  "d6d44db75e57322b": "In Verwendung",
-  "34592a8c83a457e2": "Bereit",
-  "ac1779e153e2402e": "Nicht in Verwendung",
-  "40f2237f3d34185f": "Anmeldung abgelehnt",
-  "6cf4ef73b9286a55": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [0, " Rechner braucht einen Kopplungscode"],
-        "other": [0, " Rechner brauchen je einen Kopplungscode"]
-      }
-    ]
-  ],
-  "d7e8ecca12b8195f": "Verknüpfte Rechner",
-  "211599bb644d7351": ["Verknüpfung von ", ["source"], " zu ", ["target"], ": ", ["summary"]],
-  "69e9a5dbd807cdd4": [
-    "Verknüpfung in beide Richtungen zwischen ",
-    ["source"],
-    " und ",
-    ["target"],
-    ", ",
-    ["access"],
-    ". ",
-    ["source"],
-    " zu ",
-    ["target"],
-    ": ",
-    ["forward"],
-    ". ",
-    ["target"],
-    " zu ",
-    ["source"],
-    ": ",
-    ["back"]
-  ],
-  "af62f47adc48f93d": "Öffentlich",
-  "49176210c2822002": "Ausgeschaltet",
-  "0fe287ef0e9482b7": "Update nötig",
-  "b3f75956c0383b83": "Abgelaufen",
-  "515e51144f464bb3": "Antwortet nicht",
-  "64cb46f72002c126": "Fehlerhaft",
-  "b76bd86598f18228": "Erreichbar",
-  "2786de6f143eba15": [
-    [
-      "days",
-      "plural",
-      {
-        "one": ["Läuft in ", ["days"], " Tag ab"],
-        "other": ["Läuft in ", ["days"], " Tagen ab"]
-      }
-    ]
-  ],
-  "61f6d6b3d5470ca7": "Aus",
-  "f72516a40690ca9b": "Verknüpfungen werden geladen…",
-  "d3f32dede5097df3": "Verknüpfungen konnten nicht geladen werden",
-  "f35cf967407cad8c": "Verknüpfte Umgebungen sind aus",
-  "106b99257587dee9": "Verknüpfungen von hier nicht lesbar",
-  "eea985e0ba09609c": [
-    [
-      "count",
-      "plural",
-      {
-        "=0": "Keine ausgehenden Verknüpfungen",
-        "one": [0, " ausgehende Verknüpfung"],
-        "other": [0, " ausgehende Verknüpfungen"]
-      }
-    ]
-  ],
-  "b0627a486502b587": "Damit ist keine Verknüpfung möglich",
-  "265d3037f20e74a3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Mit ", 0, " Rechner verknüpfen"],
-        "other": ["Mit ", 0, " Rechnern verknüpfen"]
-      }
-    ]
-  ],
-  "af795bee65c3f591": ["Verknüpfung zu ", ["target"], " erneuern"],
-  "d4ed9b258c52c74c": ["Mit ", ["target"], " verknüpfen"],
-  "85d84266c832b8af": ["Verknüpfung zu ", ["target"], " mit Kopplungscode erneuern"],
-  "4200d7a1377a9ab0": ["Mit ", ["target"], " per Kopplungscode verknüpfen"],
-  "c50d044a5c197a2c": "Zwei Verknüpfungen, eine je Richtung.",
-  "7faa182e9651f8ac": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [0, " braucht Aufmerksamkeit"],
-        "other": [0, " brauchen Aufmerksamkeit"]
-      }
-    ]
-  ],
-  "ff52b2b875909a63": [
-    [
-      "machines",
-      "plural",
-      {
-        "one": [0, " Rechner"],
-        "other": [0, " Rechner"]
-      }
-    ],
-    ", ",
-    [
-      "links",
-      "plural",
-      {
-        "=0": "keine Verknüpfungen",
-        "one": [0, " Verknüpfung"],
-        "other": [0, " Verknüpfungen"]
-      }
-    ]
-  ],
-  "373403872e2cdd1e": ["Läuft am ", ["date"], " ab"],
-  "ed8940c1a077d62a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [0, " eingehende Verknüpfung"],
-        "other": [0, " eingehende Verknüpfungen"]
-      }
-    ]
-  ],
-  "48dbf3495c1f4fb6": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [0, " Umgebung"],
-        "other": [0, " Umgebungen"]
-      }
-    ]
-  ],
-  "fce3c612dd8fcf83": "Keine Verknüpfungen",
-  "cf9b02151c1da7f2": "Einklappen",
-  "32579446d2d58b56": "Auf der Karte zeigen",
-  "5bd3710d01a7adb0": "Diese Rechner nach Namen filtern",
-  "e8d82adfda357fd2": "Nach Namen filtern",
-  "636887a1984f3fcf": [["shown"], " von ", ["count"]],
-  "a8407ad2baaf4575": "Verknüpfen",
-  "97fbdbbff412a096": [["connected"], " von ", ["total"], " verbunden"],
-  "d4c276eefad167a3": "Jede Linie von hier ist eine gespeicherte Route zu einer Umgebung.",
-  "c1352e0a5ec0144f": [
-    [
-      "count",
-      "plural",
-      {
-        "=0": "Kein bekannter Rechner ist hierher verknüpft",
-        "one": ["Von ", 0, " Rechner verknüpft"],
-        "other": ["Von ", 0, " Rechnern verknüpft"]
-      }
-    ]
-  ],
-  "440885a7fd44b6c8": ["Füge ", ["label"], " dieser App hinzu, um dich damit zu verbinden."],
-  "6ee680ce140df035": "Nur über eine Verknüpfung bekannt",
-  "f9e672cf5df2d078": "Nicht verbunden, daher werden die Verknüpfungen nicht angezeigt.",
-  "a5a81207a4c4b080": [
-    [
-      "count",
-      "plural",
-      {
-        "=0": "Mit keinem Rechner verknüpft",
-        "one": ["Verknüpft mit ", 0, " Rechner"],
-        "other": ["Verknüpft mit ", 0, " Rechnern"]
-      }
-    ]
-  ],
-  "68e242fbb4e1a37a": "ist verknüpft mit",
-  "dcc6b032569c1cb0": "Zurückverknüpfen…",
-  "27f71c8c19d5b9e2": "Wird vergessen…",
-  "fe2704928c9f0189": "Vergessen",
-  "01e73558dca53712": "Zugriff",
-  "cc77db78ab83646f": "Status",
-  "58e23eb01b2ad23a": "Läuft ab",
-  "e39e295ef3422539": "Adressen",
-  "cad025754d337625": "Verknüpft",
-  "1348ec7fbac528d1": "Zuletzt erreicht",
-  "d9a46f4bf2c1570d": [
-    "Um von ",
-    ["label"],
-    " aus zu verknüpfen, schalte dort in den Labs-Einstellungen „Verknüpfte Umgebungen“ ein."
-  ],
-  "c1bca9ffd214ed5b": ["Diese App darf die Verknüpfungen von ", ["label"], " nicht lesen."],
-  "33eebd6e0005965c": [
-    "Verknüpfungen von ",
-    ["label"],
-    " konnten nicht geladen werden: ",
-    ["error"]
-  ],
-  "e0817800dcff657b": "Verknüpfte Umgebungen werden geladen…",
-  "795a90347cecb382": "Abgelaufen. Verknüpfe es erneut mit einem neuen Kopplungscode.",
-  "5b60debdda719afc": "Antwortet gerade nicht.",
-  "8814083b2c0276ea": [
-    [
-      "days",
-      "plural",
-      {
-        "one": ["Läuft in ", ["days"], " Tag ab. Verknüpfe es erneut, um es zu verlängern."],
-        "other": ["Läuft in ", ["days"], " Tagen ab. Verknüpfe es erneut, um es zu verlängern."]
-      }
-    ]
-  ],
   "fef2638aa5e797f4": "Vollständigen Fehler anzeigen",
   "66900542779613c5": ["„", ["font"], "“ ist keine Monospace-Schrift"],
   "dda62607690bac8e": "Code und Terminal brauchen eine Schrift mit fester Breite, daher wurde die aktuelle Schrift beibehalten.",
@@ -17014,144 +16318,50 @@
   "03ce9bea5f88ddbd": "Diese App kann nicht bestätigen, dass es einer deiner Rechner ist. Der eingefügte Kopplungscode wird dorthin gesendet.",
   "30b696434167411f": "Verknüpft",
   "80bbda74ee500b82": "Rechner",
-  "613383a88d730855": "Mehrere Umgebungen verknüpfen",
-  "5b94e4df777b5267": ["Mehrere Rechner von ", ["source"], " aus verknüpfen"],
-  "7a06c344a44a1337": "Nichts auswählen",
-  "9dd213c5175c8eca": "Alles auswählen",
-  "9a39c49efb0558f8": [
-    "Es konnte nicht geprüft werden, welche Rechner bereits verknüpft sind, daher kann keiner ausgewählt werden: ",
-    ["error"]
+  "b33170f529f000d0": "This computer",
+  "84d72e038c648352": "Local server",
+  "1a52bad1eef7f7f7": "Better Code runs its server on this computer and only accepts connections from it.",
+  "22bc67cd349cb76e": "Das WSL-Backend konnte nicht aktualisiert werden.",
+  "51ea846864fce77a": "WSL-Backend konnte nicht geändert werden",
+  "960a48b69a7e401e": "Der Status des WSL-Backends konnte nicht geladen werden.",
+  "6568a6668e0f3f9d": "WSL ist nicht verfügbar, daher läuft stattdessen Windows. Deaktiviere WSL, um diese Einstellung zu löschen.",
+  "9ad490d9e3c5baa8": "Aus",
+  "a9af05b578d4140b": "Standard-Distribution",
+  "b008411ac60dead5": "Die ausgewählte WSL-Distribution neben Windows ausführen. Projekte bleiben in ihrem aktuellen Dateisystem.",
+  "4b3ae2362abf9fda": "WSL-Backend",
+  "40054beb65cb31c5": "(Standard)",
+  "d239ed7c6e542da6": "Nur WSL",
+  "a874a930979a1181": "Nur das WSL-Backend ausführen. Better Code startet neu, wenn sich dies ändert.",
+  "ba3bf51fa2a6ae22": "Nur WSL ausführen",
+  "a2d5eb6f5a1d67ea": "WSL deaktivieren und zu Windows zurückwechseln?",
+  "c981c96f82fbe6a5": "WSL-Backend deaktivieren?",
+  "7d5e32a4ea254394": "WSL-Distribution wechseln?",
+  "25514bc3306419ab": "WSL-Backend starten",
+  "05274816cd0b8669": "Nur das WSL-Backend ausführen?",
+  "c3e67c8230a47a12": "Windows-Backend wieder aktivieren?",
+  "94d6408008daaa87": "Better Code startet mit dem Windows-Backend neu. Threads und Projekte, die in WSL geöffnet wurden, bleiben sicher in der Distribution und sind wieder verfügbar, wenn du WSL erneut aktivierst.",
+  "8b0deba0dea1f9e1": "Das WSL-Backend wird gestoppt. Threads und Projekte, die in WSL geöffnet wurden, bleiben sicher in der Distribution, sind in Better Code aber nicht verfügbar, bis du WSL erneut aktivierst.",
+  "76112e4142931f68": "Better Code startet das WSL-Backend mit der neuen Distribution neu. Sitzungen, die noch in der aktuellen Distribution laufen, werden unterbrochen.",
+  "bf5ef5a44a36a059": "Das WSL-Backend neben dem Windows-Backend ausführen oder das Windows-Backend stoppen und nur WSL verwenden? Du kannst das später in den Einstellungen ändern.",
+  "e8c9135242950eb8": "Better Code startet neu und startet nur das WSL-Backend. Deine Projekte auf der Windows-Seite sind nicht zugänglich, bis du dies wieder ausschaltest.",
+  "fb57adc53b220ba4": "Better Code startet neu und bringt das Windows-Backend neben WSL wieder hoch.",
+  "033c5775e5fb5b00": "Nur WSL verwenden",
+  "c920939b5c6dd8af": "Beide Backends ausführen",
+  "81c78109f4ae0e38": "Zu Windows wechseln",
+  "4e69251212dcfc96": "WSL deaktivieren",
+  "1669b1e51692bd59": "Distribution wechseln",
+  "cbe80eca0e698d0a": "Neu starten und aktivieren",
+  "2628614d596fcd69": "Neu starten und deaktivieren",
+  "03f150efa96ec728": "Zu Windows wechseln",
+  "afc05571f465a89b": [
+    "Das WSL-Backend konnte nicht starten: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
   ],
-  "d62626684b0158f0": "In beide Richtungen verknüpft",
-  "bb486e5e3f188b25": "In eine Richtung verknüpft",
-  "84612fadbee54841": "Verknüpft",
-  "aa7197da5137502b": ["Zurückverknüpfen fehlgeschlagen: ", ["reason"]],
-  "a9787085b681a2a1": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [0, " Rechner braucht einen Kopplungscode und ist daher nicht aufgeführt."],
-        "other": [0, " Rechner brauchen einen Kopplungscode und sind daher nicht aufgeführt."]
-      }
-    ]
-  ],
-  "dbc792cc6573e39b": [
-    [
-      "linked",
-      "plural",
-      {
-        "one": [0, " Rechner verknüpft."],
-        "other": [0, " Rechner verknüpft."]
-      }
-    ]
-  ],
-  "63f700e941af192e": [
-    ["linked"],
-    " von ",
-    ["total"],
-    " verknüpft. Die fehlgeschlagenen bleiben ausgewählt, damit du es erneut versuchen kannst."
-  ],
-  "a2d96a546ef79c08": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [0, " Rechner konnte nicht zurückverknüpfen."],
-        "other": [0, " Rechner konnten nicht zurückverknüpfen."]
-      }
-    ]
-  ],
-  "c604e6989b8bf55c": ["Auch jeden Rechner zurück mit ", ["source"], " verknüpfen"],
-  "5a8ca4ebed2d794c": ["Agenten dort können dann auch auf ", ["source"], " arbeiten."],
-  "54aec45464f14415": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [0, " Rechner bleibt einseitig verknüpft."],
-        "other": [0, " Rechner bleiben einseitig verknüpft."]
-      }
-    ]
-  ],
-  "d0b7b6ce548dcd16": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [0, " Rechner verknüpfen"],
-        "other": [0, " Rechner verknüpfen"]
-      }
-    ]
-  ],
-  "8e3378b526d615f4": "Mehrere verknüpfen…",
-  "b550d04490078bda": "Agenten hier können dann auf jedem ausgewählten Rechner Threads starten, ihnen Nachrichten senden und auf sie warten. Jede Verknüpfung erscheint unter „Autorisierte Clients“ in „Freigabe & Zugriff“ des jeweiligen Rechners und kann dort widerrufen werden.",
-  "e1c2c3bd84d7bcd7": "Diese App ist mit keinem der ausgewählten Rechner verbunden.",
-  "c2553b323479499a": "Diese App kennt keine anderen Rechner. Füge sie zuerst unter „Umgebungen“ hinzu.",
-  "18b1d4d42b945b34": "Rechner",
-  "03860d65c4052ab5": "Es wird geprüft, welche Rechner bereits verknüpft sind…",
-  "6ae265d3fb660da8": "Verknüpfte Umgebungen konnten nicht geladen werden",
-  "0b6c86f601844b68": "Keine verknüpften Umgebungen",
-  "8846255eba4bab21": "Verknüpfe einen anderen Rechner mit Better Code, etwa einen VPS, damit Agenten hier dort Threads starten und steuern können.",
-  "193ef0f7d070bed2": [["via"], " konnte keinen Kopplungscode von ", ["target"], " abrufen"],
-  "bd3cdefd7c725f7f": "Gib stattdessen die Adresse und einen Kopplungscode von dort ein.",
-  "0e731b3862330fb5": "Umgebung konnte nicht verknüpft werden",
-  "97f7b4eb0cb13847": [["source"], " und ", ["target"], " in beide Richtungen verknüpft"],
-  "eb9b861bbe2728a8": [["label"], " verknüpft"],
-  "f9d267be945341da": [["target"], " konnte nicht zurück mit ", ["source"], " verknüpft werden"],
-  "e01e1cfb9b6fd380": [["source"], " mit ", ["target"], " verknüpfen"],
-  "bda91b2c8428f104": [
-    ["via"],
-    " ist mit Vollzugriff mit ",
-    ["target"],
-    " verknüpft und holt daher den Kopplungscode. Kein Code zum Einfügen nötig."
-  ],
-  "af7e27efef95ad3b": "Unter „Freigabe & Zugriff“ dort oder mit better pair",
-  "6cb06b0b48367329": ["Auch ", ["target"], " zurück mit ", ["source"], " verknüpfen"],
-  "0af6c0790a164197": [
-    "Agenten auf ",
-    ["target"],
-    " können dann auch auf ",
-    ["source"],
-    " arbeiten."
-  ],
-  "390b19792f7b1601": [
-    ["label"],
-    " vergessen? Agenten hier arbeiten dort nicht mehr, und ihre Sitzung auf ",
-    ["label"],
-    " endet ebenfalls, wenn es antwortet."
-  ],
-  "0c2beb684fd0c722": [["label"], " hat nicht geantwortet"],
-  "4a13c72341e1f4ec": [
-    "Widerrufe „Better Code · …“ unter „Freigabe & Zugriff“ auf ",
-    ["label"],
-    ", um die Sitzung auch dort zu beenden."
-  ],
-  "135dc50eb50cd920": "Verknüpfung konnte nicht vergessen werden",
-  "130e51beb6cf5aad": "Umgebung verknüpfen",
-  "122c3e355699e69d": "Agenten hier können dort dann Threads starten, ihnen Nachrichten senden und auf sie warten. Sie erscheint unter „Autorisierte Clients“ in „Freigabe & Zugriff“ dieser Umgebung und kann dort widerrufen werden.",
-  "dc9a0b68d101e904": "Bereits verknüpft. Erneutes Verknüpfen verlängert sie mit dem gewählten Zugriff.",
-  "9920fdb274a59504": "Bevorzugen",
-  "ca272a649715dd4d": "Normal",
-  "796905c02c52d80b": "Seltener",
-  "830cff6cd71685a3": "Nur manuell",
-  "96fd7b15a8863857": [["environment"], " bevorzugen"],
-  "bf2c60bedab84daa": [["environment"], " seltener"],
-  "5013d99244264f02": [["environment"], " nur manuell"],
-  "cba32673d613be50": "Aus",
-  "7cbf6648fc51999c": "Last automatisch verteilen",
-  "0437f14dc850d81d": ["Lastpräferenz für ", ["environment"]],
-  "a49a651079f9664d": "Neue Threads in gemeinsamen Projekten starten auf dem Rechner mit der meisten freien CPU und dem meisten freien Speicher, gewichtet nach der Präferenz jedes Rechners.",
-  "eee9cceb562f819c": "Diese Einstellung konnte nicht geändert werden.",
-  "0f2a6bfe655263e8": "Agenten auf diesem Computer ausführen. Ausschalten, um Better Code nur mit Remote-Umgebungen zu nutzen.",
-  "6dae9abc78e31699": "Ausgeschaltet. Agenten laufen nur in Remote-Umgebungen.",
-  "c876a52d35e9bda6": "Lokale Umgebung",
-  "98f22d2462790e6b": "Lokale Umgebung ausschalten?",
-  "b0923967c1b81c03": "Lokale Umgebung einschalten?",
-  "036c62cc17b9f8c8": "Better Code startet neu, ohne einen Server auf diesem Computer auszuführen. Hier laufende Agenten und Terminals werden beendet, und andere Geräte können sich nicht mehr mit diesem Computer verbinden. Deine Projekte, dein Verlauf und deine Remote-Umgebungen sind nicht betroffen.",
-  "9ab3496dfdb43ed0": "Better Code startet neu und führt wieder einen Server auf diesem Computer aus.",
-  "ad4c0dc7cb149010": "Neu starten und ausschalten",
-  "6cf55bab5d92fa90": "Neu starten und einschalten",
+  "2b382086196fdd96": "Standard-Distribution",
+  "40335d08877bc746": "Wird angewendet…",
   "cf6dd5eb5d624b4b": "Mikrofone, bevorzugte zuerst",
   "77ed3a8ee4c895f3": [["name"], " nach oben verschieben"],
   "efea9381e4240de0": [["name"], " nach unten verschieben"],
@@ -17772,18 +16982,6 @@
   "5970e844f127f37f": "Heruntergeladene Laufzeit entfernen",
   "b539d9ac22f1d10e": "Einrichtungsstatus erneut abrufen",
   "47707c446d5d4f6b": "Vorerst überspringen",
-  "b745d481a18e6108": "Aus",
-  "66767f7dc1521327": "PRs lesen",
-  "37db37a785bc7fb1": "Lesen und handeln",
-  "317762e783657573": [["machines"], ": lesen und handeln"],
-  "c82a15f54997ea5c": [["machines"], ": PRs lesen"],
-  "db1e3734340dd332": "Berechtigung für Pull-Request-Routing konnte nicht gespeichert werden",
-  "e91d7f236678f00d": ["Pull-Request-Routing für ", ["environment"]],
-  "ae4761ddc038b102": "Rechner, denen du hier vertraust, können PR-Daten über den Versionskontrollzugriff des jeweils anderen lesen. Aktiviere es auf beiden Rechnern. „Lesen und handeln“ kann weitergehende Berechtigungen nutzen als der Rechner, dem sie gehören. Gilt nur für dieses Gerät.",
-  "e5998552f8cae195": "Umgebung konnte nicht umbenannt werden",
-  "f0e9c50b8128116f": "Die Bezeichnung wurde nicht gespeichert.",
-  "7a5b4572ef7aeae7": "Umgebung umbenennen",
-  "12213bee093a9859": "Bezeichnung",
   "5316e9d9a5da0eb9": [["value"], " s"],
   "0c53d0b57b217d4b": [["value"], " Min."],
   "23fe7d8dce85d3f8": [["value"], " Std."],
@@ -17942,94 +17140,6 @@
   ],
   "e3f32bcf2e8f7f4e": "Logische Bytes nach Vorgang",
   "d21fe3623839b85a": "Native Zähler zeigen, welcher Prozess liest oder schreibt. Diese Zähler auf Anwendungsebene identifizieren bekannte Better-Vorgänge, sodass sich Prozessspitzen bestimmten Persistenz- und Logging-Pfaden zuordnen lassen.",
-  "0258fc2b06821a0e": "Die Genehmigung neuer Geräte ist aus, daher kann sich ein widerrufenes Gerät, das bei deinem Better-Connect-Konto angemeldet ist, von selbst wieder verbinden.",
-  "080160002915c666": "Genehmigung für neue Geräte verlangen",
-  "73dd0f86f5363431": "Das Gerät muss hier genehmigt werden, bevor es sich erneut verbinden kann.",
-  "7df42b68a7c35187": ["Verbindung wird wiederhergestellt: ", ["error"]],
-  "03c0131f9b8891fe": ["Verbindung fehlgeschlagen: ", ["error"]],
-  "217b8df0fc8e3f8c": "Die Zwischenablage-API ist beim Kopieren der MCP-URL nicht verfügbar.",
-  "1cd9f4b9279781b9": "Die MCP-URL konnte nicht in die Zwischenablage kopiert werden.",
-  "874677ba5dd6e121": "MCP-URL kopiert",
-  "b39b9b90d6a5643c": [
-    "Füge sie zu einem Agenten hinzu, z. B. claude mcp add --transport http better ",
-    ["url"]
-  ],
-  "2fb402f2177b704f": "MCP-URL konnte nicht kopiert werden",
-  "98bf1d8f67015315": "Trace-ID konnte nicht kopiert werden",
-  "5e7f506d8ccf54bb": "Wird neu gestartet",
-  "5e0da5abb10c02b6": "Ausgeschaltet",
-  "9d9a2dbc8c0ad072": ["Update verfügbar: ", ["serverVersion"], " → ", ["clientVersion"]],
-  "7f209eb6bb209579": "Routen",
-  "079b2bbb90b80932": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Route"],
-        "other": [["count"], " Routen"]
-      }
-    ]
-  ],
-  "3f3c740b663b4c20": ["Server ", ["label"]],
-  "7c16da895b8f6c2a": "Aktualisieren",
-  "b0c86b3130480d20": [["label"], " ausschalten"],
-  "84cc62623bcaa084": [["label"], " einschalten"],
-  "9e36adf4dc5897ed": "Ausschalten",
-  "257f2edb4e1d924d": "Einschalten",
-  "587680cf8c576047": ["Weitere Aktionen für ", ["label"]],
-  "72d9ee76f49fdc3f": "Routen ausblenden",
-  "ef20582ba8216c2d": "Von diesem Gerät entfernen…",
-  "aaa7548f8f1caed4": [
-    "Tunnel verbunden. Gib diese URL einem gehosteten Agenten, z. B. ChatGPT: ",
-    ["url"]
-  ],
-  "7595008c552487c7": [
-    "Better Connect ist derzeit nicht erreichbar. Ein gehosteter Agent kann diese URL verwenden, sobald der Tunnel wieder funktioniert: ",
-    ["url"]
-  ],
-  "1172f362d3063199": ["Gib diese URL einem gehosteten Agenten, z. B. ChatGPT: ", ["url"]],
-  "f43cde9caafdd870": ["Gib diese URL einem Agenten, der auf diesem Rechner läuft: ", ["url"]],
-  "b1c1013f48732aec": ["Gib diese URL einem Agenten, der diese Umgebung erreichen kann: ", ["url"]],
-  "73e758137c22f202": "Better Connect aktivieren",
-  "1462a824fca3f656": "Deine Sitzung hat keine Berechtigung, den Better-Connect-Zugriff zu verwalten.",
-  "a9698336bd4db2c3": ["Lösung: ", ["fix"]],
-  "782ae90e2d7f7b6c": "Better Connect verknüpft",
-  "39d10da1dcc58c6c": "Better-Connect-Tunnel deaktiviert",
-  "9df71efe3f065911": "Better Connect getrennt",
-  "7325c9dcb409b621": "Diese Umgebung ist über Better Connect verfügbar.",
-  "5fe066e3511629ad": "Der verwaltete Tunnel wurde entfernt. Die Veröffentlichung der Agentenaktivität bleibt aktiv.",
-  "b3a277c4b7caca9d": "Diese Umgebung ist nicht mehr über Better Connect verfügbar.",
-  "5039c51daa949346": "Agentenaktivität aktiviert",
-  "bb7518996f4e5b4a": "Agentenaktivität deaktiviert",
-  "1dd3bbf9648270cd": "Diese Umgebung veröffentlicht keine Agentenaktivität mehr.",
-  "9e1e1979787e6e67": "Webhooks werden offline zurückgehalten",
-  "2cab47bc07d1607d": "Webhooks werden nicht mehr zurückgehalten",
-  "0c057c8e8643ebc1": "Better Connect hält Webhook-Anfragen bis zu 24 Stunden zurück, solange diese Umgebung offline ist.",
-  "286fdd2dd3d73246": "Anfragen an eine Offline-Umgebung schlagen jetzt fehl. Bereits zurückgehaltene Anfragen werden trotzdem zugestellt.",
-  "5ef786198eb61a2a": "Melde dich an, um diese Umgebung über Better Connect für deine anderen Geräte verfügbar zu machen.",
-  "e17853fe589f1cb1": "Diese Umgebung wurde aus Better Connect entfernt. Schalte es ein, um sie erneut zu verknüpfen.",
-  "5acc0214b6ff0241": "Better Connect ist aktiv, aber andere Geräte erreichen diese Umgebung nicht.",
-  "57cb9216e16368fd": "Better Connect ist aktiv. Die Erreichbarkeit wurde noch nicht geprüft.",
-  "47d354ab669cae04": "Better Connect ist nicht synchron. Diese Umgebung ist nur zum Veröffentlichen der Agentenaktivität verknüpft, daher können sich andere Geräte nicht verbinden. Schalte Better Connect ein, um das zu reparieren.",
-  "bab9e14e56c9794c": "Diese Umgebung wurde aus Better Connect entfernt. Führe `better connect link` auf dem Host aus, um sie erneut zu verknüpfen.",
-  "520a12b9487e27c8": "Führe `better connect link` auf dem Host aus und starte Better Code dort neu.",
-  "6e2e0ba1e1976ebf": "Melde dich an, um Aktivität an mobile Benachrichtigungen und Live-Aktivitäten zu senden.",
-  "cd06045dfe06c295": "Aktivität ohne Better Connect an mobile Benachrichtigungen und Live-Aktivitäten senden.",
-  "d7034d415686736e": "Agentenaktivität an mobile Clients veröffentlichen",
-  "5c35343a84691b53": "Webhook-Anfragen bis zu 24 Stunden zurückhalten, solange diese Umgebung offline ist, und sie dann zustellen. Aus: Better Connect leitet Anfragen nur weiter und speichert nichts.",
-  "5f669fd5872b89f4": "Webhook-Anfragen zurückhalten, solange diese Umgebung offline ist",
-  "c99d4ac8a68fa243": "Genehmigung für neue Better-Connect-Geräte verlangen",
-  "3bcb3fc1a1c35db7": "Deine Sitzung hat keine Berechtigung, den Zugriff zu verwalten.",
-  "a1d6c2ccb20dc9b0": "Better Connect",
-  "74e07ef595e2da40": "Um diese Einstellungen zu bearbeiten, kopple diese Verbindung mit den Berechtigungen „Relay anzeigen“ und „Relay verwalten“.",
-  "18abcafbe84daaa4": "Klicke auf „Umgebung hinzufügen“, um eine weitere Umgebung zu koppeln, oder verbinde eine über Better Connect.",
-  "65bd4de1da736b95": "Klicke auf „Umgebung hinzufügen“, um eine weitere Umgebung zu koppeln.",
-  "a7f525695195f5b3": "Umbenennen…",
-  "579a261154e2db62": "MCP-URL kopieren",
-  "4a1e6124e121d54f": "Trace-ID kopieren",
-  "ffd3cdd328e21c9d": "Kopieren",
-  "8693499e957364d1": "Mehr Tunnel erhalten",
-  "903d91cbbe864b52": "Keine gespeicherten Remote-Umgebungen",
   "b7ea7dfbb8ca647c": "So",
   "eaa3e59bdbab5a0c": "Mo",
   "e18b319fd0e2ab91": "Di",
@@ -18101,8 +17211,6 @@
   "b8e05df72428d5ee": "Diese Webhook-URL rotieren? Die aktuelle URL funktioniert dann nicht mehr.",
   "54cb3102eb65bb64": "Webhook-URL konnte nicht rotiert werden",
   "983199e7de9c8875": "Webhook-URL",
-  "9d9564b7dc8eb3e2": "Wird bis zu 24 Stunden zurückgehalten, solange diese Umgebung offline ist. ",
-  "58fca99c5b0a5f3a": "Wird live weitergeleitet. Anfragen schlagen fehl, solange diese Umgebung offline ist. ",
   "8ff45796457632f4": ["Thread ", ["id"]],
   "9d1b5fc49478c312": "Wird bei der ersten Ausführung gestartet",
   "1855d5d0f7f62b9e": "Jede Ausführung startet einen neuen Thread mit dem Arbeitsbereich und Modell unten.",
@@ -18207,7 +17315,6 @@
   "a2caf8e617dec086": "Noch keine Anfragen.",
   "97528ac911519be9": "Die URL erscheint nach dem Speichern.",
   "6402ef271989506f": "Rotieren",
-  "3c09847599f21f92": "Unter „Freigabe & Zugriff“ ändern",
   "e5ba045957d50f0e": "Keine Threads gefunden.",
   "3099b310230e538b": "Beim Löschen des Threads wird auch diese Aufgabe gelöscht.",
   "f225597751185044": "Einen Prompt automatisch in einem Intervall, zu einer festen Uhrzeit, einmal zu einem bestimmten Datum oder beim Aufruf eines Webhooks ausführen.",
@@ -18300,10 +17407,6 @@
     },
     " und werden geleert. Die Geheimnisse selbst bleiben unberührt."
   ],
-  "1c683ad0ce1116f0": "Erlaubt",
-  "a7074e485249126d": "Nicht gewährt",
-  "32659cddbd37d220": "Diese Berechtigungen gelten für deine aktive Route. Andere Routen können andere Berechtigungen haben.",
-  "26fa470bd81ee396": "Diese Berechtigungen gelten für die aktuelle Verbindung dieses Clients.",
   "1782dacf498be3dc": "Repository-Konventionen",
   "06365705636b0fb8": "Conventional Commits",
   "f9f3f5a213e56730": "Nie",
@@ -18797,6 +17900,7 @@
       ]
     }
   ],
+  "5b2287f7b10cfa2f": "Offline",
   "a8c2b705bbb43a80": "Keine Treffer gefunden.",
   "9918143fb25b59c9": "Einstellungsbereiche",
   "37f93cf8a394f529": "Suchen",
@@ -19033,6 +18137,7 @@
   "4411516c61edff34": "Später abschließen",
   "9d6000103f37b142": "Hilfsprogramm aktualisieren",
   "acd359d081f9b33f": "Hilfsprogramm installieren",
+  "087be4f220cd9c0d": "Wird aktiviert…",
   "cb1660ea32c16e1b": "Wird ausgeführt…",
   "ce52da61e7bb0e7f": "Erweiterung aktualisieren",
   "1a0d358aa1047145": "Erweiterung installieren",
@@ -19898,6 +19003,7 @@
       }
     ]
   ],
+  "7c16da895b8f6c2a": "Aktualisieren",
   "d2a72df6448d8909": [
     [
       "count",
@@ -20395,14 +19501,12 @@
   "6cc80e231e32f6d3": "Tastenkürzel",
   "c1d65ff684515b18": "Geplante Aufgaben",
   "d539069ef50b4453": "Versionskontrolle & Issues",
-  "e3c934558953f8ae": "Freigabe & Zugriff",
   "cb42df13dee0dc91": "Geheimnisse",
   "bc8eac5a8919c85d": "Wartung",
   "65be55ab7a5695a0": "Labs",
   "b9048fe222bb7936": "Info",
   "c9fdb65e43b1029c": "Spracheingabe",
   "b9bb3d505fb6423f": "Versionskontrolle & Issues",
-  "b5833e5aa46f8faa": "Freigabe & Zugriff",
   "aba29d437ae25c42": "Präferenzen",
   "6eefc4a4a2fea182": "Code",
   "b35682794f0edef1": "Verbindungen",
@@ -20454,10 +19558,6 @@
   "87826b0c9c56666e": "tool-aufrufe ausblenden befehle bearbeitungen suchen arbeitsprotokoll aktivität ruhiger chat zen nur endgültige antworten",
   "c5fe746ec731243f": "barrierefreiheit a11y screenreader nvda jaws voiceover orca sprachausgabe ansagen vorlesen nachrichten aktivität schritte",
   "6a6e92b79568d715": "barrierefreiheit a11y screenreader nvda jaws voiceover orca sprachausgabe fenstertitel tab-titel alt tab taskleiste thread status reihenfolge arbeitet genehmigung",
-  "8d64869059ad6f90": "Gastlinks",
-  "d534ac4ccb5f5b22": "beta teilen gast einladen link teammitglied zuschauen better connect tunnel",
-  "1c1929d5704758d3": "Verknüpfte Umgebungen",
-  "5100b41c18d510a4": "beta anderen rechner verknüpfen vps peer agenten dort arbeiten delegieren",
   "250a9fc4b7e8bbda": "beta workflow dauerhafte läufe automatisierung schritte zeitplan webhook ordner",
   "ad9c3407cab83d7a": "workflow verlauf aufbewahrung löschen alte übersprungene läufe webhook history retention skipped runs",
   "7e4e0b984dd8e00d": "beta tab autovervollständigung nächste nachricht vorhersagen claude codex ghost text",
@@ -20519,6 +19619,7 @@
   "d5a157cc8a5c372f": "bestätigung desktop app beenden direkt halten doppelklick zweimal drücken",
   "2446344cc0192553": "generierte thread-titel versionskontrolle inhalt standard anbieter",
   "d503b7b5c884e329": "generierte thread-titel prompt benutzerdefiniert stil benennung umbenennen neu generieren",
+  "32f50e2de26da758": "Version",
   "4a586e2689f2d497": "info nach updates suchen herunterladen installieren upgrade version",
   "44d8a71d6a8af6ff": "release-kanal stabil latest nightly vorabversion",
   "7a18fe6a2535008e": "better-Befehl",
@@ -20529,8 +19630,6 @@
   "52cc0414cbdbfbcf": "onboarding einrichtung erster start erste schritte agenten import projekte",
   "4a235d1b7925d25e": "OTel OTLP telemetrie export endpunkte logs traces metriken Grafana",
   "ed563ada609c0b4a": "logs traces prozesse ressourcenverlauf fehler spans cpu speicher",
-  "81db114dcfa23e26": "Agenten-Feedback",
-  "3988fc2c4e0e9a8c": "bericht fehler problem better team senden feedback agenten tools automatisch wenn ich darum bitte",
   "5201b8c26ff58c79": "tastenkürzel hotkeys befehle tastenzuweisungen json",
   "fd99201d73f2bd1d": "fenster aufnahme bildschirmfoto",
   "e3a45cb8f4591ace": "App-Text einbeziehen",
@@ -20580,28 +19679,7 @@
   "2188f8c4a49df39f": "pull request pr geführtes review leitfaden vorlieben geschmack prompt eigener",
   "e3444c0cee0accd6": "befehle skripte setup ausführen dev-server checkout worktree bettercode.json import",
   "fa837fdbe5649031": "verfolgte ordner multi repo arbeitsbereich code-workspace neu scannen ordner hinzufügen",
-  "56530cce23d87a06": "Umgebungssymbol",
-  "1101a5eddb2993e3": "rechner symbol seitenleiste mac mini studio laptop desktop server cloud vm",
-  "5c848638dd4603b3": "ausschalten einschalten deaktivieren aktivieren lokaler server agenten nur remote neustart",
-  "58a065da212cdd50": "Netzwerkzugriff",
-  "9664d6196205ab00": "backend freigeben remote kopplung lokaler rechner schnittstellen host neustart",
-  "e40a92cba662a890": "serve magicdns endpunkt remote sicher netzwerk",
   "da569a02e37e8e7a": "windows subsystem linux distro zweiter server projekte stoppen windows backend neustart nur wsl",
-  "2934b8b91ccdab96": "verwalteter tunnel cloud andere geräte remote tunnel limit better chat",
-  "cbd886a9eb4918dc": "MCP-URL",
-  "7d0153532b939385": "externe Agenten chatgpt claude codex gehostet Bot oauth Server Adresse kopieren",
-  "616ea1b962d3122b": "better connect geräte genehmigen ablehnen vertrauen widerrufen kopplungscode sicherheit konto",
-  "8ff171e5aaff7018": "Webhooks offline zurückhalten",
-  "cdfa2295c1f995cf": "webhook automatisierungen offline warteschlange postfach better connect",
-  "2871d7ead7da3488": "mobil push-benachrichtigungen live-aktivitäten cloud tunnel",
-  "918229b38ab2c831": "Vorschau-Tunnel",
-  "f3ad6fb1c4a347e5": "localhost loopback portweiterleitung auf diesem gerät öffnen browser tabs streamen sicherheit port forwarding",
-  "c9830652a255727f": "verbindungen server backend lokal remote zugriff administrativ berechtigungen bereich kopplungslinks qr-code autorisierte clients sitzungen widerrufen endpunkt",
-  "7a08bf5ecf7df3eb": "verknüpfen peer anderer rechner vps agenten dort arbeiten übergabe kopplungscode",
-  "9dd32b8d7fcb9fab": "hinzufügen koppeln backend host code ssh konfiguration agent tunnel gespeichert better connect",
-  "4bfcc5874edbfbc4": "Lastverteilung",
-  "71d313d6073a3f20": "automatisch rechner umgebung ressourcen cpu speicher kapazität präferenz gewichtung gemeinsame projekte",
-  "27c0cd860622936f": "Pull-Request-Freigabe",
   "f820aa6f07a35735": "Geheimnisanbieter",
   "59dec694d3e79544": "1password tresor zugangsdaten api-schlüssel",
   "1530004d22f67c92": "Geheimnisanbieter hinzufügen",
@@ -20934,6 +20012,7 @@
       "v": "v"
     }
   ],
+  "e07af20313f28479": "Diese App",
   "bd552766bcbbe3b3": "Desktop-App",
   "d34613bf880c6c24": "Nichts zu aktualisieren",
   "9f1635a2f4fa4dad": [
