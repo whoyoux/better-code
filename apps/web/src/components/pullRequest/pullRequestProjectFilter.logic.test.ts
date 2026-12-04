@@ -62,7 +62,7 @@ describe("pull request project filter choices", () => {
   it("distinguishes same-named repositories on one server by checkout path", () => {
     const projects = [
       project("upstream"),
-      project("fork", nucbox, "github.com/juliusmarminge/bettercode"),
+      project("fork", nucbox, "github.com/jordandev/bettercode"),
     ];
 
     const choices = pullRequestFilterProjects(projects, labels);

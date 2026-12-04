@@ -42,7 +42,7 @@ describe("findProjectForChangeRequest", () => {
       project({
         canonicalKey: "github.com/whoyoux/better-code",
         provider: SourceControlProviderKind.make("github"),
-        owner: "whoyoux",
+        owner: "acmecorp",
         name: "bettercode",
       }),
     ];

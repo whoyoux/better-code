@@ -157,7 +157,7 @@ const fakeExpo = (
               app: {
                 byId: {
                   ownerAccount: {
-                    name: "whoyoux",
+                    name: "acmecorp",
                     accountFeatureGates: { "device-run-sessions": false },
                   },
                 },

@@ -48,7 +48,7 @@ describe("parseNewThreadLink", () => {
       value: {
         kind: "new",
         prompt: { text: "Rate me", hiddenCharacters: 0 },
-        repository: { owner: "whoyoux", name: "bettercode" },
+        repository: { owner: "acmecorp", name: "bettercode" },
         provider: "codex",
         model: "gpt-5",
       },
@@ -76,7 +76,7 @@ describe("parseNewThreadLink", () => {
         ok: true,
         value: {
           kind: "pull-request",
-          pullRequest: { owner: "whoyoux", name: "bettercode", number: 42 },
+          pullRequest: { owner: "acmecorp", name: "bettercode", number: 42 },
           prompt: null,
         },
       });
@@ -111,7 +111,7 @@ describe("link round trips", () => {
   it("builds a link that parses back to the same prompt", () => {
     const link = buildNewThreadLink({
       prompt: "Swear count & rating?",
-      repository: { owner: "whoyoux", name: "bettercode" },
+      repository: { owner: "acmecorp", name: "bettercode" },
       provider: "claudeAgent",
       model: "opus",
     });

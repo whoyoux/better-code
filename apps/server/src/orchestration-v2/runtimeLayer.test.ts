@@ -4364,7 +4364,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           commandId: CommandId.make(`branch-pr-link-${index}`),
           threadId,
           host: "GitHub.com",
-          repository: "Pingdotgg/Bettercode",
+          repository: "Acmecorp/Bettercode",
           number,
           url: `https://github.com/whoyoux/better-code/pull/${number}`,
           source: "manual",
@@ -4499,8 +4499,8 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
       });
 
       assert.deepEqual(
-        yield* linkedNumbers("repository-pr-other", { repository: "whoyoux/api", number: 7 }),
-        ["whoyoux/better-code#1", "whoyoux/api#7"],
+        yield* linkedNumbers("repository-pr-other", { repository: "acmecorp/api", number: 7 }),
+        ["whoyoux/better-code#1", "acmecorp/api#7"],
       );
       // A branch that moved on to a new pull request does not drag the old one along.
       assert.deepEqual(
@@ -4532,7 +4532,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "GitHub.com", repository: "Pingdotgg/Bettercode" };
+      const key = { host: "GitHub.com", repository: "Acmecorp/Bettercode" };
       for (const number of [1, 2]) {
         yield* orchestrator.dispatch({
           type: "thread.pull-request.link",
@@ -4694,7 +4694,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
       const key = {
         tracker: IssueTrackerKind.make("github"),
         host: "GitHub.com",
-        scope: "Pingdotgg/Bettercode",
+        scope: "Acmecorp/Bettercode",
         key: "42",
       };
       yield* orchestrator.dispatch({
@@ -4735,7 +4735,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         [
           {
             host: "github.com",
-            scope: "Pingdotgg/Bettercode",
+            scope: "Acmecorp/Bettercode",
             key: "42",
             source: "manual",
             title: "Issue links",
@@ -5581,7 +5581,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
                   state: "merged" as const,
                   mergedAt: "2026-10-02T12:00:00.000Z",
                   mergeCommitSha: "3b2f958603a51d8c42c4ede02eee7b8cb310b2d9",
-                  mergedBy: { login: "juliusmarminge", name: null, avatarUrl: null },
+                  mergedBy: { login: "jordandev", name: null, avatarUrl: null },
                 }),
               activity: () =>
                 Effect.succeed({
@@ -5607,7 +5607,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         wakes.map((message) => message.notification?.summary),
         ["#15: merged, stopped watching"],
       );
-      assert.include(wakes[0]!.text, "merged into main by juliusmarminge as 3b2f958");
+      assert.include(wakes[0]!.text, "merged into main by jordandev as 3b2f958");
     }),
   );
 
@@ -5683,7 +5683,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
                   state: "merged" as const,
                   mergedAt: "2026-10-02T12:00:00.000Z",
                   mergeCommitSha: "3b2f958603a51d8c42c4ede02eee7b8cb310b2d9",
-                  mergedBy: { login: "juliusmarminge", name: null, avatarUrl: null },
+                  mergedBy: { login: "jordandev", name: null, avatarUrl: null },
                 }).pipe(
                   Effect.tap(() => {
                     if (reference.projectId !== projectId) return Effect.void;

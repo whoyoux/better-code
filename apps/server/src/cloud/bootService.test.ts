@@ -56,8 +56,8 @@ vi.mock("node:fs", async (importOriginal) => {
 const SCHTASKS = "D:\\WinNT\\System32\\schtasks.exe";
 
 const windowsTaskOptions = {
-  userId: "PC\\theo",
-  homeDir: "C:\\Users\\theo",
+  userId: "PC\\tess",
+  homeDir: "C:\\Users\\tess",
   conhostPath: "C:\\Windows\\System32\\conhost.exe",
 };
 
@@ -66,52 +66,52 @@ it("reads the served Better home and log back out of a rendered unit, plist, or 
     program: [`${baseDir}/runtime/versions/1.2.3/better`, "__service-launcher"],
     baseDir,
     logPath: `${baseDir}/userdata/logs/boot-service.log`,
-    unitPath: "/home/theo/.config/systemd/user/bettercode.service",
+    unitPath: "/home/tess/.config/systemd/user/bettercode.service",
   });
 
   expect(
     BootService.bootServiceBaseDirOf(
-      BootService.renderBootServiceUnit(plan("/home/theo/.bettercode")),
+      BootService.renderBootServiceUnit(plan("/home/tess/.bettercode")),
     ),
-  ).toBe("/home/theo/.bettercode");
+  ).toBe("/home/tess/.bettercode");
   expect(
     BootService.bootServiceBaseDirOf(
-      BootService.renderBootServiceUnit(plan("/home/theo/Better Data/100%")),
+      BootService.renderBootServiceUnit(plan("/home/tess/Better Data/100%")),
     ),
-  ).toBe("/home/theo/Better Data/100%");
+  ).toBe("/home/tess/Better Data/100%");
   expect(
-    serviceUnitLogPathOf(BootService.renderBootServiceUnit(plan("/home/theo/Better Data/100%"))),
-  ).toBe("/home/theo/Better Data/100%/userdata/logs/boot-service.log");
+    serviceUnitLogPathOf(BootService.renderBootServiceUnit(plan("/home/tess/Better Data/100%"))),
+  ).toBe("/home/tess/Better Data/100%/userdata/logs/boot-service.log");
   expect(
     serviceUnitLogPathOf(
-      BootService.renderBootServicePlist(plan("/Users/theo/a&b"), {
-        homeDir: "/Users/theo",
+      BootService.renderBootServicePlist(plan("/Users/tess/a&b"), {
+        homeDir: "/Users/tess",
         environmentPath: "/usr/bin",
       }),
     ),
-  ).toBe("/Users/theo/a&b/userdata/logs/boot-service.log");
+  ).toBe("/Users/tess/a&b/userdata/logs/boot-service.log");
   expect(
     BootService.bootServiceBaseDirOf(
-      BootService.renderBootServicePlist(plan("/Users/theo/a&b"), {
-        homeDir: "/Users/theo",
+      BootService.renderBootServicePlist(plan("/Users/tess/a&b"), {
+        homeDir: "/Users/tess",
         environmentPath: "/usr/bin",
       }),
     ),
-  ).toBe("/Users/theo/a&b");
+  ).toBe("/Users/tess/a&b");
   expect(
     BootService.bootServiceBaseDirOf(
-      BootService.renderBootServiceTask(plan("C:\\Users\\theo\\Better a&b\\"), windowsTaskOptions),
+      BootService.renderBootServiceTask(plan("C:\\Users\\tess\\Better a&b\\"), windowsTaskOptions),
     ),
-  ).toBe("C:\\Users\\theo\\Better a&b\\");
+  ).toBe("C:\\Users\\tess\\Better a&b\\");
   expect(BootService.bootServiceBaseDirOf("[Service]\nExecStart=/x\n")).toBeUndefined();
 });
 
 it("protects the server unit from agents under CPU and memory pressure", () => {
   const unit = BootService.renderBootServiceUnit({
-    program: ["/home/theo/.bettercode/runtime/versions/1.2.3/better", "__service-launcher"],
-    baseDir: "/home/theo/.bettercode",
-    logPath: "/home/theo/.bettercode/userdata/logs/boot-service.log",
-    unitPath: "/home/theo/.config/systemd/user/bettercode.service",
+    program: ["/home/tess/.bettercode/runtime/versions/1.2.3/better", "__service-launcher"],
+    baseDir: "/home/tess/.bettercode",
+    logPath: "/home/tess/.bettercode/userdata/logs/boot-service.log",
+    unitPath: "/home/tess/.config/systemd/user/bettercode.service",
   });
   const service = unit.slice(unit.indexOf("[Service]"), unit.indexOf("[Install]"));
   for (const line of [
@@ -126,16 +126,16 @@ it("protects the server unit from agents under CPU and memory pressure", () => {
 });
 
 it.each([
-  ["a unit", "/home/theo/Better Data/100%$x", BootService.renderBootServiceUnit],
+  ["a unit", "/home/tess/Better Data/100%$x", BootService.renderBootServiceUnit],
   [
     "a plist",
-    "/Users/theo/a&b <c>",
+    "/Users/tess/a&b <c>",
     (plan: BootService.BootServicePlan) =>
-      BootService.renderBootServicePlist(plan, { homeDir: "/Users/theo", environmentPath: "" }),
+      BootService.renderBootServicePlist(plan, { homeDir: "/Users/tess", environmentPath: "" }),
   ],
   [
     "a task",
-    "C:\\Users\\theo\\Better a&b <c>",
+    "C:\\Users\\tess\\Better a&b <c>",
     (plan: BootService.BootServicePlan) =>
       BootService.renderBootServiceTask(plan, windowsTaskOptions),
   ],
@@ -150,10 +150,10 @@ it.each([
 
 // systemd rejects a unit whose executable has a control character, quote or backslash, even quoted.
 it.each([
-  ["a double quote", '/home/theo/Better "Data"'],
-  ["a single quote", "/home/theo/Theo's Better"],
-  ["a backslash", "/home/theo/Better\\Data"],
-  ["a newline", "/home/theo/Better\nData"],
+  ["a double quote", '/home/tess/Better "Data"'],
+  ["a single quote", "/home/tess/Tess's Better"],
+  ["a backslash", "/home/tess/Better\\Data"],
+  ["a newline", "/home/tess/Better\nData"],
 ])("renders a loadable unit, or refuses, for a Better home with %s", (_, baseDir) => {
   let unit: string;
   try {
@@ -161,7 +161,7 @@ it.each([
       program: [`${baseDir}/runtime/versions/1.2.3/better`, "__service-launcher"],
       baseDir,
       logPath: `${baseDir}/userdata/logs/boot-service.log`,
-      unitPath: "/home/theo/.config/systemd/user/bettercode.service",
+      unitPath: "/home/tess/.config/systemd/user/bettercode.service",
     });
   } catch {
     return;
@@ -184,7 +184,7 @@ it.each([
 });
 
 const macInstallerPath =
-  "/opt/homebrew/bin:/Users/theo/.npm-global/bin:/Users/theo/.nvm/versions/node/v22.16.0/bin:/usr/bin:/bin";
+  "/opt/homebrew/bin:/Users/tess/.npm-global/bin:/Users/tess/.nvm/versions/node/v22.16.0/bin:/usr/bin:/bin";
 
 const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
   platform: NodeJS.Platform = "linux",
@@ -423,7 +423,7 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
                 LOCALAPPDATA: path.join(home, "AppData", "Local"),
                 USERDOMAIN: "PC",
                 windir: "D:\\WinNT",
-                USERNAME: "theo",
+                USERNAME: "tess",
                 ...(environmentPath === undefined || environmentPath === ""
                   ? {}
                   : { PATH: environmentPath }),
@@ -433,7 +433,7 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
                         platform === "win32" ? "bettercode-task.xml" : "bettercode.service",
                     }
                   : {}),
-                ...(underSudo ? { SUDO_USER: "julius" } : {}),
+                ...(underSudo ? { SUDO_USER: "jordan" } : {}),
               },
             }),
           ),
@@ -1612,7 +1612,7 @@ process.disconnect();
       );
       expect(BootService.bootServiceProgramOf(task)).toBe(runtime.entryPath);
       expect(BootService.bootServiceBaseDirOf(task)).toBe(plan.baseDir);
-      expect(task).toContain("<UserId>PC\\theo</UserId>");
+      expect(task).toContain("<UserId>PC\\tess</UserId>");
       expect(task).toContain("<MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>");
       // schtasks decodes undeclared UTF-8 with the ANSI code page; UTF-16LE with a BOM is read as is.
       expect([...(yield* fs.readFile(plan.unitPath)).subarray(0, 2)]).toEqual([0xff, 0xfe]);
@@ -1621,8 +1621,8 @@ process.disconnect();
         activeVersion: "1.2.3",
       });
       expect(commands.filter((command) => command.startsWith(`${SCHTASKS} `))).toEqual([
-        `${SCHTASKS} /Create /XML ${plan.unitPath} /TN bettercode-PC-theo /F`,
-        `${SCHTASKS} /Run /TN bettercode-PC-theo`,
+        `${SCHTASKS} /Create /XML ${plan.unitPath} /TN bettercode-PC-tess /F`,
+        `${SCHTASKS} /Run /TN bettercode-PC-tess`,
       ]);
       // No launcher holds the lock here.
       expect(yield* service.status).toMatchObject({
@@ -1632,7 +1632,7 @@ process.disconnect();
       });
 
       // A task that Task Scheduler refuses to delete stays installed, so a retry finds it.
-      control.failCommand = `${SCHTASKS} /Delete /TN bettercode-PC-theo /F`;
+      control.failCommand = `${SCHTASKS} /Delete /TN bettercode-PC-tess /F`;
       expect((yield* service.uninstall.pipe(Effect.flip))._tag).toBe("BootServiceCommandError");
       expect((yield* service.status).installed).toBe(true);
       control.failCommand = undefined;
@@ -1640,9 +1640,9 @@ process.disconnect();
       commands.length = 0;
       expect(yield* service.uninstall).toBe(true);
       expect(commands).toEqual([
-        `${SCHTASKS} /Change /TN bettercode-PC-theo /DISABLE`,
-        `${SCHTASKS} /End /TN bettercode-PC-theo`,
-        `${SCHTASKS} /Delete /TN bettercode-PC-theo /F`,
+        `${SCHTASKS} /Change /TN bettercode-PC-tess /DISABLE`,
+        `${SCHTASKS} /End /TN bettercode-PC-tess`,
+        `${SCHTASKS} /Delete /TN bettercode-PC-tess /F`,
       ]);
       expect(control.task).toBeUndefined();
       expect((yield* service.status).installed).toBe(false);
@@ -1682,11 +1682,11 @@ process.disconnect();
       commands.length = 0;
       yield* service.withStopped(Effect.sync(() => commands.push("repair")));
       expect(commands.filter((command) => !command.includes("/Query"))).toEqual([
-        `${SCHTASKS} /Change /TN bettercode-PC-theo /DISABLE`,
-        `${SCHTASKS} /End /TN bettercode-PC-theo`,
+        `${SCHTASKS} /Change /TN bettercode-PC-tess /DISABLE`,
+        `${SCHTASKS} /End /TN bettercode-PC-tess`,
         "repair",
-        `${SCHTASKS} /Change /TN bettercode-PC-theo /ENABLE`,
-        `${SCHTASKS} /Run /TN bettercode-PC-theo`,
+        `${SCHTASKS} /Change /TN bettercode-PC-tess /ENABLE`,
+        `${SCHTASKS} /Run /TN bettercode-PC-tess`,
       ]);
     }),
   );
@@ -1707,9 +1707,9 @@ process.disconnect();
       const inside = yield* makeService(undefined, "1.2.4", undefined, true);
       const relayMarker = `${plan.baseDir}/runtime/${DESKTOP_UPDATE_RESTART_MARKER_FILE}`;
       const handoff = [
-        `${SCHTASKS} /Create /XML ${plan.unitPath} /TN bettercode-PC-theo /F`,
-        `${SCHTASKS} /End /TN bettercode-PC-theo`,
-        `${SCHTASKS} /Run /TN bettercode-PC-theo`,
+        `${SCHTASKS} /Create /XML ${plan.unitPath} /TN bettercode-PC-tess /F`,
+        `${SCHTASKS} /End /TN bettercode-PC-tess`,
+        `${SCHTASKS} /Run /TN bettercode-PC-tess`,
       ];
       commands.length = 0;
 
@@ -1802,7 +1802,7 @@ process.disconnect();
     Effect.gen(function* () {
       const { service, fs } = yield* makeHarness(
         "darwin",
-        "/opt/homebrew/bin:/Users/theo/\u0001invalid:/usr/bin",
+        "/opt/homebrew/bin:/Users/tess/\u0001invalid:/usr/bin",
       );
       const plan = yield* service.install();
       const plist = yield* fs.readFileString(plan.unitPath);

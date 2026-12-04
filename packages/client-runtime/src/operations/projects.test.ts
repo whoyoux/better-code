@@ -38,10 +38,10 @@ describe("add project shared logic", () => {
 
   it("asks for a repository name when GitHub input is only an owner path", () => {
     const github = SourceControlProviderKind.make("github");
-    expect(githubIncompleteOwnerRepositoryMessage(github, "whoyoux/")).toBe(
+    expect(githubIncompleteOwnerRepositoryMessage(github, "acmecorp/")).toBe(
       "Enter the full owner/repository name.",
     );
-    expect(githubIncompleteOwnerRepositoryMessage(github, "  whoyoux//  ")).toBe(
+    expect(githubIncompleteOwnerRepositoryMessage(github, "  acmecorp//  ")).toBe(
       "Enter the full owner/repository name.",
     );
     expect(githubIncompleteOwnerRepositoryMessage(github, "mona-cat_octo/")).toBe(
@@ -51,7 +51,7 @@ describe("add project shared logic", () => {
     for (const input of [
       "whoyoux/better-code",
       "mona-cat_octo/repo",
-      "whoyoux",
+      "acmecorp",
       "https://github.com/whoyoux/better-code.git",
       "git@github.com:whoyoux/better-code.git",
     ]) {

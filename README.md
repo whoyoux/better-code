@@ -36,6 +36,6 @@ vp run dist:desktop:dmg   # build a macOS installer into release/
 
 App data lives in `~/.bettercode`. The app registers the `bettercode://` URL scheme.
 
-## Origin and license
+## License
 
-Better Code is an unofficial fork based on the source code of [T3 Code](https://github.com/pingdotgg/t3code). It is not affiliated with, endorsed by, or maintained by T3 Tools, Inc. The source code is MIT licensed; see [LICENSE](./LICENSE).
+MIT. See [LICENSE](./LICENSE).

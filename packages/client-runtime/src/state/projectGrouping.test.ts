@@ -321,8 +321,8 @@ describe("buildProjectGroups", () => {
       repositoryIdentity: {
         ...repositoryIdentity,
         origin: {
-          canonicalKey: "github.com/julius/bettercode-fork",
-          displayName: "julius/bettercode-fork",
+          canonicalKey: "github.com/jordan/bettercode-fork",
+          displayName: "jordan/bettercode-fork",
         },
       },
     });
@@ -334,10 +334,10 @@ describe("buildProjectGroups", () => {
     const groups = buildProjectGroups({ projects, settings: settings("repository") });
     expect(groups.map((group) => group.key)).toEqual([
       "github.com/bettercode/bettercode",
-      "github.com/julius/bettercode-fork",
+      "github.com/jordan/bettercode-fork",
     ]);
     expect(groups[1]?.members.map((member) => member.project.id)).toEqual(["fork", "fork-2"]);
-    expect(groups[1]?.label).toBe("julius/bettercode-fork");
+    expect(groups[1]?.label).toBe("jordan/bettercode-fork");
   });
 
   // regression: #15049 a rename to the repository name snapped back to the display path

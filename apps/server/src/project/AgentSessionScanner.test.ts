@@ -1090,7 +1090,7 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
         yield* fileSystem.makeDirectory(submoduleGitDir, { recursive: true });
         yield* fileSystem.writeFileString(
           path.join(submoduleGitDir, "config"),
-          '[remote "origin"]\n\turl = ssh://gitlab.com/whoyoux/libs/vendor.git\n',
+          '[remote "origin"]\n\turl = ssh://gitlab.com/acmecorp/libs/vendor.git\n',
         );
         yield* fileSystem.writeFileString(
           path.join(submodule, ".git"),
@@ -1103,7 +1103,7 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
         yield* fileSystem.makeDirectory(worktreeOnlyGitDir, { recursive: true });
         yield* fileSystem.writeFileString(
           path.join(worktreeOnly, ".git", "config"),
-          '[remote "origin"]\n\turl = git@github.com:whoyoux/other.git\n',
+          '[remote "origin"]\n\turl = git@github.com:acmecorp/other.git\n',
         );
         yield* fileSystem.writeFileString(path.join(worktreeOnlyGitDir, "commondir"), "../..\n");
         yield* fileSystem.writeFileString(
@@ -1164,14 +1164,14 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
         ).toEqual([
           {
             path: worktreeOnly,
-            git: { remoteKey: "github.com/whoyoux/other", repository: "whoyoux/other" },
+            git: { remoteKey: "github.com/acmecorp/other", repository: "acmecorp/other" },
             threadCount: 1,
           },
           {
             path: submodule,
             git: {
-              remoteKey: "gitlab.com/whoyoux/libs/vendor",
-              repository: "whoyoux/libs/vendor",
+              remoteKey: "gitlab.com/acmecorp/libs/vendor",
+              repository: "acmecorp/libs/vendor",
             },
             threadCount: 1,
           },
@@ -3456,7 +3456,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")(
           else
             yield* fileSystem.writeFileString(
               configPath,
-              `[remote "origin"]\n\turl = git@github.com:whoyoux/repo-${index}.git\n`,
+              `[remote "origin"]\n\turl = git@github.com:acmecorp/repo-${index}.git\n`,
             );
           yield* writeTranscript({
             filePath: path.join(claudeHomePath, "projects", `-slug-${index}`, "a.jsonl"),
@@ -3490,12 +3490,12 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")(
           ).toEqual([
             {
               path: repos[2],
-              git: { remoteKey: "github.com/whoyoux/repo-2", repository: "whoyoux/repo-2" },
+              git: { remoteKey: "github.com/acmecorp/repo-2", repository: "acmecorp/repo-2" },
             },
             { path: repos[1], git: { remoteKey: null, repository: null } },
             {
               path: repos[0],
-              git: { remoteKey: "github.com/whoyoux/repo-0", repository: "whoyoux/repo-0" },
+              git: { remoteKey: "github.com/acmecorp/repo-0", repository: "acmecorp/repo-0" },
             },
           ]);
         }
@@ -3649,7 +3649,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")(
           yield* fileSystem.remove(configPath);
           yield* fileSystem.writeFileString(
             configPath,
-            `[remote "origin"]\n\turl = git@github.com:whoyoux/unblocked.git\n`,
+            `[remote "origin"]\n\turl = git@github.com:acmecorp/unblocked.git\n`,
           );
           expect(yield* gitOfScan(scanner.scan), "a blocked path is skipped for a while").toEqual([
             { remoteKey: null, repository: null },
@@ -3657,7 +3657,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")(
 
           yield* TestClock.adjust("10 minutes");
           expect(yield* gitOfScan(scanner.scan)).toEqual([
-            { remoteKey: "github.com/whoyoux/unblocked", repository: "whoyoux/unblocked" },
+            { remoteKey: "github.com/acmecorp/unblocked", repository: "acmecorp/unblocked" },
           ]);
         }).pipe(Effect.provide(layerScannerTest({ claudeHomePath, codexHomePath })));
       }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),

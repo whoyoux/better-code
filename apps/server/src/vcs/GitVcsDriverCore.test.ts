@@ -7405,12 +7405,12 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         const cwd = yield* makeTmpDir();
         const { initialBranch } = yield* initRepoWithCommit(cwd);
         const driver = yield* GitVcsDriver.GitVcsDriver;
-        yield* driver.createRef({ cwd, refName: "Julius/ABC-123" });
+        yield* driver.createRef({ cwd, refName: "Jordan/ABC-123" });
         const failed = yield* driver
           .renameBranch({
             cwd,
             oldBranch: initialBranch,
-            newBranch: "Julius/ABC-123",
+            newBranch: "Jordan/ABC-123",
             exactName: true,
           })
           .pipe(Effect.exit);
@@ -7419,10 +7419,10 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         const renamed = yield* driver.renameBranch({
           cwd,
           oldBranch: initialBranch,
-          newBranch: "Julius/ABC-124.v2",
+          newBranch: "Jordan/ABC-124.v2",
           exactName: true,
         });
-        assert.equal(renamed.branch, "Julius/ABC-124.v2");
+        assert.equal(renamed.branch, "Jordan/ABC-124.v2");
       }),
     );
 
@@ -9917,35 +9917,35 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
 
         const reusedForSsh = yield* driver.ensureRemote({
           cwd,
-          preferredName: "whoyoux",
+          preferredName: "acmecorp",
           url: "git@github.com:whoyoux/better-code.git",
         });
         assert.equal(reusedForSsh, "origin");
 
         const reusedForSshScheme = yield* driver.ensureRemote({
           cwd,
-          preferredName: "whoyoux",
+          preferredName: "acmecorp",
           url: "ssh://git@github.com/whoyoux/better-code",
         });
         assert.equal(reusedForSshScheme, "origin");
 
         const reusedForBareSshScheme = yield* driver.ensureRemote({
           cwd,
-          preferredName: "whoyoux",
+          preferredName: "acmecorp",
           url: "ssh://github.com/whoyoux/better-code",
         });
         assert.equal(reusedForBareSshScheme, "origin");
 
         const reusedForSshPort = yield* driver.ensureRemote({
           cwd,
-          preferredName: "whoyoux",
+          preferredName: "acmecorp",
           url: "ssh://git@github.com:22/whoyoux/better-code",
         });
         assert.equal(reusedForSshPort, "origin");
 
         const reusedForSshWithPort = yield* driver.ensureRemote({
           cwd,
-          preferredName: "whoyoux",
+          preferredName: "acmecorp",
           url: "ssh://git@github.com:22/whoyoux/better-code.git",
         });
         assert.equal(reusedForSshWithPort, "origin");

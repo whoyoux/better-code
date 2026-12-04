@@ -23,7 +23,7 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
 
   it("reads a GitCafe pull request at its canonical /pull/ path and the older /pulls/ path", () => {
     for (const path of ["pull", "pulls"]) {
-      const url = `https://git.cafe/PingDotGG/BetterCode/${path}/23897`;
+      const url = `https://git.cafe/AcmeCorp/BetterCode/${path}/23897`;
       expect(parse(url), path).toEqual({
         host: "git.cafe",
         repository: "whoyoux/better-code",
@@ -216,7 +216,7 @@ describe("sourceControlClients.isSameChangeRequest", () => {
     expect(
       sourceControlClients.isSameChangeRequest(
         linked,
-        "https://github.com/PingDotGG/BetterCode/pull/42/files",
+        "https://github.com/AcmeCorp/BetterCode/pull/42/files",
       ),
     ).toBe(true);
   });

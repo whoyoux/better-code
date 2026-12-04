@@ -48,7 +48,7 @@ const bitbucketPullRequest = {
     branch: { name: "main" },
     repository: {
       full_name: "whoyoux/better-code",
-      workspace: { slug: "whoyoux" },
+      workspace: { slug: "acmecorp" },
     },
   },
 };
@@ -332,7 +332,7 @@ it.effect.each([false, true])(
                   baseUrl: "https://bitbucket.org",
                 },
                 remoteName: "upstream",
-                remoteUrl: "git@bitbucket.org:PingDotGG/BetterCode.git",
+                remoteUrl: "git@bitbucket.org:AcmeCorp/BetterCode.git",
               },
             }
           : {}),

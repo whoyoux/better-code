@@ -2,7 +2,7 @@
 
 Better Code is a desktop GUI for coding agents. An Electron app bundles a local Node WebSocket server that wraps provider CLIs and agents (Codex, Claude Code, Cursor, Grok, OpenCode, Antigravity, Kiro, Pi, Muse Code, fx) and renders the React UI in `apps/web`.
 
-It is an unofficial fork of T3 Code. Better Code is local only: it has no accounts, no cloud services, no remote access, and no telemetry. Do not add network calls to third-party services without the developer asking for them.
+Better Code is local only: it has no accounts, no cloud services, no remote access, and no telemetry. Do not add network calls to third-party services without the developer asking for them.
 
 ## Principles
 

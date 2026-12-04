@@ -552,7 +552,7 @@ describe("PullRequestFiltersMenu keyboard focus", () => {
         onFilters={onFilters}
         authorOptions={[
           { actor: { login: "alice", name: null, avatarUrl: null }, count: 1, mergedCount: 0 },
-          { actor: { login: "julius", name: null, avatarUrl: null }, count: 2, mergedCount: 2 },
+          { actor: { login: "jordan", name: null, avatarUrl: null }, count: 2, mergedCount: 2 },
         ]}
         labelOptions={[
           { name: "bug", color: "d73a4a", count: 3 },
@@ -597,7 +597,7 @@ describe("PullRequestFiltersMenu keyboard focus", () => {
     await userEvent.keyboard("{ArrowRight}");
     await expect.element(authorSearch).toHaveFocus();
     await userEvent.keyboard("jul");
-    await expect.element(page.getByRole("menuitemradio", { name: /julius/ })).toBeVisible();
+    await expect.element(page.getByRole("menuitemradio", { name: /jordan/ })).toBeVisible();
     await expect
       .element(page.getByRole("menuitemradio", { name: /alice/ }))
       .not.toBeInTheDocument();
@@ -609,7 +609,7 @@ describe("PullRequestFiltersMenu keyboard focus", () => {
 
     await userEvent.keyboard("{ArrowDown}{ArrowDown}{Enter}");
     await vi.waitFor(() => {
-      expect(onFilters).toHaveBeenLastCalledWith({ author: "julius" });
+      expect(onFilters).toHaveBeenLastCalledWith({ author: "jordan" });
     });
 
     await userEvent.keyboard("{Escape}");

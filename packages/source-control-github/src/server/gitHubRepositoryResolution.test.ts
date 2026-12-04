@@ -189,7 +189,7 @@ describe("gitHubApiHostForRemote", () => {
         }),
         {
           host: "github.com",
-          locator: { host: "github.com", owner: "whoyoux", name: "bettercode" },
+          locator: { host: "github.com", owner: "acmecorp", name: "bettercode" },
         },
         url,
       );

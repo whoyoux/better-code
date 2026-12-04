@@ -545,7 +545,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
       assert.deepStrictEqual(release.publish, [
         {
           provider: "github",
-          owner: "whoyoux",
+          owner: "acmecorp",
           repo: "bettercode",
           releaseType: "release",
         },

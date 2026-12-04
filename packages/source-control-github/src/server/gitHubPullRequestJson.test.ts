@@ -938,7 +938,7 @@ describe("review thread decoding", () => {
                         committedDate: "2026-07-05T00:00:00Z",
                         additions: 18,
                         deletions: 7,
-                        authors: { nodes: [{ name: "Julius", user: { login: "julius" } }] },
+                        authors: { nodes: [{ name: "Jordan", user: { login: "jordan" } }] },
                       },
                     },
                     {
@@ -962,7 +962,7 @@ describe("review thread decoding", () => {
         oid: "abc123",
         messageHeadline: "Ship the timeline",
         committedDate: "2026-07-05T00:00:00Z",
-        authors: [{ login: "julius", name: "Julius", avatarUrl: null }],
+        authors: [{ login: "jordan", name: "Jordan", avatarUrl: null }],
       },
       {
         oid: "def456",
@@ -977,8 +977,8 @@ describe("review thread decoding", () => {
     const result = expectSuccess(
       decodeReviewThreadsJson(
         reviewJson({
-          requested: [{ login: "julius", avatarUrl: "https://avatars/j.png" }],
-          reviewed: [{ login: "julius", avatarUrl: "https://avatars/j.png" }],
+          requested: [{ login: "jordan", avatarUrl: "https://avatars/j.png" }],
+          reviewed: [{ login: "jordan", avatarUrl: "https://avatars/j.png" }],
         }),
       ),
     );
@@ -992,7 +992,7 @@ describe("review thread decoding", () => {
         reviewJson({
           requested: [
             {
-              combinedSlug: "whoyoux/ping-devs",
+              combinedSlug: "acmecorp/ping-devs",
               teamName: "Ping Devs",
               teamAvatarUrl: "https://avatars.githubusercontent.com/t/6692390?s=400&v=4",
             },
@@ -1006,7 +1006,7 @@ describe("review thread decoding", () => {
 
     expect(result.reviewers).toEqual([
       {
-        login: "whoyoux/ping-devs",
+        login: "acmecorp/ping-devs",
         name: "Ping Devs",
         avatarUrl: "https://avatars.githubusercontent.com/t/6692390?s=400&v=4",
       },
@@ -1021,14 +1021,14 @@ describe("review thread decoding", () => {
         reviewJson({
           requested: [
             { __typename: "Mannequin" },
-            { login: "julius", avatarUrl: "https://avatars/j.png" },
+            { login: "jordan", avatarUrl: "https://avatars/j.png" },
           ],
         }),
       ),
     );
 
     expect(result.reviewers).toEqual([
-      { login: "julius", name: null, avatarUrl: "https://avatars/j.png" },
+      { login: "jordan", name: null, avatarUrl: "https://avatars/j.png" },
     ]);
   });
 
@@ -1198,7 +1198,7 @@ describe("reaction decoding", () => {
           {
             content: "THUMBS_UP",
             viewerHasReacted: true,
-            reactors: { totalCount: 2, nodes: [{ login: "julius" }, { login: "bilal" }] },
+            reactors: { totalCount: 2, nodes: [{ login: "jordan" }, { login: "bilal" }] },
           },
           {
             content: "PARTY_PARROT",
@@ -1214,7 +1214,7 @@ describe("reaction decoding", () => {
     );
 
     expect(decoded.comments[0]?.reactions).toEqual([
-      { content: "thumbs-up", count: 2, actors: ["julius", "bilal"], viewerHasReacted: true },
+      { content: "thumbs-up", count: 2, actors: ["jordan", "bilal"], viewerHasReacted: true },
       { content: "rocket", count: 140, actors: ["a", "b", "c"], viewerHasReacted: false },
     ]);
   });
@@ -1527,7 +1527,7 @@ describe("review thread decoding", () => {
                   {
                     content: "HEART",
                     viewerHasReacted: true,
-                    reactors: { totalCount: 2, nodes: [{ login: "bilal" }, { login: "julius" }] },
+                    reactors: { totalCount: 2, nodes: [{ login: "bilal" }, { login: "jordan" }] },
                   },
                 ],
               },
@@ -1538,7 +1538,7 @@ describe("review thread decoding", () => {
     );
 
     expect(result.reactions).toEqual([
-      { content: "heart", count: 2, actors: ["julius"], viewerHasReacted: true },
+      { content: "heart", count: 2, actors: ["jordan"], viewerHasReacted: true },
     ]);
   });
 });

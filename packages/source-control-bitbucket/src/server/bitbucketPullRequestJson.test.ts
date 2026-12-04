@@ -122,7 +122,7 @@ describe("decodePullRequestJson", () => {
           pullRequest({
             participants: [
               {
-                user: { nickname: "julius", display_name: "Julius" },
+                user: { nickname: "jordan", display_name: "Jordan" },
                 role: "REVIEWER",
                 approved: true,
                 state: "approved",
@@ -144,7 +144,7 @@ describe("decodePullRequestJson", () => {
     expect(decoded.reviews).toHaveLength(1);
     expect(decoded.reviews[0]).toMatchObject({
       kind: "review",
-      author: { login: "julius" },
+      author: { login: "jordan" },
       reviewState: "approved",
       createdAt: "2026-06-17T09:00:00.000Z",
     });

@@ -337,9 +337,9 @@ describe("pull request toolkit handlers", () => {
       for (const host of ["git.cafe", "staging.git.cafe"]) {
         for (const project of [makeProject(), makeProject(null)]) {
           for (const target of [
-            { host, repository: "PingDotGG/BetterCode", number: 21353 },
-            { url: `https://${host}/PingDotGG/BetterCode/pull/21353` },
-            { url: `https://${host}/PingDotGG/BetterCode/pulls/21353` },
+            { host, repository: "AcmeCorp/BetterCode", number: 21353 },
+            { url: `https://${host}/AcmeCorp/BetterCode/pull/21353` },
+            { url: `https://${host}/AcmeCorp/BetterCode/pulls/21353` },
           ]) {
             const harness = yield* makeHarness({ project });
             const result = yield* harness.call("link_pull_request", target);

@@ -90,7 +90,7 @@ vi.mock(import("~/state/issues"), async (original) => {
       ],
       assignees: [
         { id: "1", login: "alice", name: null, avatarUrl: null },
-        { id: "2", login: "julius", name: null, avatarUrl: null },
+        { id: "2", login: "jordan", name: null, avatarUrl: null },
       ],
       error: null,
       isPending: false,
@@ -401,13 +401,13 @@ describe("IssueFiltersMenu keyboard focus", () => {
     const assigneeSearch = page.getByPlaceholder("Search people");
     await expect.element(assigneeSearch).toHaveFocus();
     await userEvent.keyboard("jul");
-    await expect.element(page.getByRole("menuitemradio", { name: /julius/ })).toBeVisible();
+    await expect.element(page.getByRole("menuitemradio", { name: /jordan/ })).toBeVisible();
     await expect
       .element(page.getByRole("menuitemradio", { name: /alice/ }))
       .not.toBeInTheDocument();
     await userEvent.keyboard("{ArrowDown}{ArrowDown}{Enter}");
     await vi.waitFor(() => {
-      expect(onAssignee).toHaveBeenLastCalledWith("julius");
+      expect(onAssignee).toHaveBeenLastCalledWith("jordan");
     });
 
     await userEvent.keyboard("{Escape}");

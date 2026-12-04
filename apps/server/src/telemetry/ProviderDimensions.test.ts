@@ -104,7 +104,7 @@ it("reports only identifier-shaped failure codes and known delivery values", () 
   expect(
     toolOutcome({
       isError: true,
-      structuredContent: { code: "ENOENT: no such file '/Users/julius/secret'" },
+      structuredContent: { code: "ENOENT: no such file '/Users/jordan/secret'" },
     }),
   ).toEqual({ outcome: "error", errorCode: "unknown" });
   // A declared failure's result is its message alone, so the handler's code names it.
@@ -127,5 +127,5 @@ it("reports only identifier-shaped failure codes and known delivery values", () 
   expect(handoffSettings("better_thread_send", {}, { delivery: "queued" })).toEqual({
     delivery: "queued",
   });
-  expect(handoffSettings("better_thread_send", {}, { delivery: "/Users/julius" })).toEqual({});
+  expect(handoffSettings("better_thread_send", {}, { delivery: "/Users/jordan" })).toEqual({});
 });

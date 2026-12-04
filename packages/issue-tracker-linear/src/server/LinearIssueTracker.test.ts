@@ -18,8 +18,8 @@ const user = (id: string, displayName: string) => ({
   email: `${displayName}@acme.test`,
   avatarUrl: null,
 });
-const JULIUS = user("usr_julius", "julius");
-const THEO = user("usr_theo", "theo");
+const JORDAN = user("usr_jordan", "jordan");
+const THEO = user("usr_theo", "tess");
 
 const state = (name: string, type: string, position = 0) => ({
   id: `st_${name.toLowerCase().replaceAll(" ", "-")}`,
@@ -55,7 +55,7 @@ const issue = (
       ],
     },
   },
-  creator: JULIUS,
+  creator: JORDAN,
   botActor: null,
   assignee: THEO,
   labels: { nodes: [{ id: "lbl_bug", name: "Bug", color: "#f00" }] },
@@ -239,7 +239,7 @@ describe("LinearIssueTracker", () => {
     Effect.gen(function* () {
       const { tracker, requests } = fakeLinear({
         BetterViewer: () => ({
-          viewer: JULIUS,
+          viewer: JORDAN,
           organization: { urlKey: "acme" },
           teams: { nodes: [] },
         }),
@@ -248,9 +248,9 @@ describe("LinearIssueTracker", () => {
             team: { key: { eq: "ENG" } },
             state: { type: { nin: ["completed", "canceled", "duplicate"] } },
             // "Assigned to me" survives an assignee filter: both must hold.
-            assignee: { displayName: { eq: "julius" } },
+            assignee: { displayName: { eq: "jordan" } },
             and: [
-              { assignee: { displayName: { eq: "theo" } } },
+              { assignee: { displayName: { eq: "tess" } } },
               { labels: { some: { name: { eq: "Bug" } } } },
             ],
           });
@@ -277,9 +277,9 @@ describe("LinearIssueTracker", () => {
         ...target,
         state: "open",
         involvement: "assigned",
-        viewer: "julius",
+        viewer: "jordan",
         labels: ["Bug"],
-        assignee: "theo",
+        assignee: "tess",
         sort: "created",
         limit: 50,
       });
@@ -292,8 +292,8 @@ describe("LinearIssueTracker", () => {
       expect(page.items.map((item) => item.commentCount)).toEqual([0, 0]);
       expect(page.items[0]).toMatchObject({
         closedAt: "2026-07-03T00:00:00.000Z",
-        author: { login: "julius", name: "julius" },
-        assignees: [{ login: "theo", name: "theo" }],
+        author: { login: "jordan", name: "jordan" },
+        assignees: [{ login: "tess", name: "tess" }],
         labels: [{ name: "Bug", color: "#f00" }],
       });
       // The stored key goes in as-is, not as a bearer token.
@@ -332,7 +332,7 @@ describe("LinearIssueTracker", () => {
       const deleted: Array<unknown> = [];
       const { tracker } = fakeLinear({
         BetterViewer: () => ({
-          viewer: JULIUS,
+          viewer: JORDAN,
           organization: { urlKey: "acme" },
           teams: { nodes: [] },
         }),
@@ -344,7 +344,7 @@ describe("LinearIssueTracker", () => {
         BetterCommentReactions: (variables) => ({
           comment: {
             issue: { id: variables.id === "cmt_own" ? "iss_ENG-1" : "iss_OPS-9" },
-            reactions: [{ id: "r1", emoji: "+1", user: JULIUS }],
+            reactions: [{ id: "r1", emoji: "+1", user: JORDAN }],
           },
         }),
         BetterReactionCreate: (variables) => {
@@ -387,7 +387,7 @@ describe("LinearIssueTracker", () => {
                   url: "https://linear.app/acme/issue/ENG-7#comment-cmt_1",
                   user: THEO,
                   botActor: null,
-                  reactions: after === "reacted" ? [{ id: "r1", emoji: "+1", user: JULIUS }] : [],
+                  reactions: after === "reacted" ? [{ id: "r1", emoji: "+1", user: JORDAN }] : [],
                 },
               ],
               pageInfo: { hasNextPage: false, endCursor: null },
@@ -395,7 +395,7 @@ describe("LinearIssueTracker", () => {
           },
         }),
         BetterViewer: () => ({
-          viewer: JULIUS,
+          viewer: JORDAN,
           organization: { urlKey: "acme" },
           teams: { nodes: [] },
         }),
@@ -418,7 +418,7 @@ describe("LinearIssueTracker", () => {
     Effect.gen(function* () {
       const { tracker } = fakeLinear({
         BetterViewer: () => ({
-          viewer: JULIUS,
+          viewer: JORDAN,
           organization: { urlKey: "acme" },
           teams: { nodes: [] },
         }),
@@ -433,14 +433,14 @@ describe("LinearIssueTracker", () => {
                   url: "https://linear.app/acme/issue/ENG-7#comment-cmt_1",
                   user: THEO,
                   botActor: null,
-                  reactions: [{ id: "r1", emoji: "+1", user: JULIUS }],
+                  reactions: [{ id: "r1", emoji: "+1", user: JORDAN }],
                 },
               ],
               pageInfo: { hasNextPage: true, endCursor: "cmt_cur" },
             },
             reactions: [
               { id: "r2", emoji: "🚀", user: THEO },
-              { id: "r3", emoji: "rocket", user: JULIUS },
+              { id: "r3", emoji: "rocket", user: JORDAN },
               { id: "r4", emoji: "🤷", user: THEO },
             ],
             attachments: {
@@ -465,7 +465,7 @@ describe("LinearIssueTracker", () => {
                   fromState: state("Todo", "unstarted"),
                   toState: state("Done", "completed"),
                   fromAssignee: null,
-                  toAssignee: JULIUS,
+                  toAssignee: JORDAN,
                   addedLabels: [{ id: "lbl_bug", name: "Bug", color: "#f00" }],
                   removedLabels: null,
                   fromTitle: null,
@@ -478,7 +478,7 @@ describe("LinearIssueTracker", () => {
       });
       const api = yield* tracker;
       const detail = yield* api.getIssue({ ...target, key: "eng-7" });
-      expect(detail.viewer).toBe("julius");
+      expect(detail.viewer).toBe("jordan");
       expect(detail.body).toBe("body");
       expect((yield* api.probeCredential({ token: "token", fields: {} })).workspace).toBe("acme");
       // The team's own workflow, in Linear's order, with the category each state falls in.
@@ -494,12 +494,12 @@ describe("LinearIssueTracker", () => {
       ]);
       // Grouped per emoji, the viewer left out of the names; an emoji outside the vocabulary is dropped.
       expect(detail.reactions).toEqual([
-        { content: "rocket", count: 2, actors: ["theo"], viewerHasReacted: true },
+        { content: "rocket", count: 2, actors: ["tess"], viewerHasReacted: true },
       ]);
       expect(detail.events.map((event) => [event.kind, event.detail])).toEqual([
         ["closed", "Done"],
         ["labeled", "Bug"],
-        ["assigned", "julius"],
+        ["assigned", "jordan"],
       ]);
       expect(detail.events[0]?.actor).toEqual({
         isBot: true,

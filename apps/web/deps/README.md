@@ -1,4 +1,4 @@
-The Words tarball comes from the [`fork/better-words` branch](https://github.com/whoyoux/pierre/tree/fork/better-words) of our fork of [pierrecomputer/pierre](https://github.com/pierrecomputer/pierre). Its `better-fork.json` records the source commit and the upstream base. The fork adds opt-in options, all off by default so default output stays byte-identical to upstream:
+The Words tarball is a patched build of [pierrecomputer/pierre](https://github.com/pierrecomputer/pierre). A JSON file inside the tarball records the source commit and the upstream base. The patches add opt-in options, all off by default so default output stays byte-identical to upstream:
 
 - `singleTilde: false`: only `~~` strikes.
 - `windowsPaths`: backslashes in Windows drive paths stay.
@@ -10,6 +10,4 @@ The Words tarball comes from the [`fork/better-words` branch](https://github.com
 - `texDelimiters`: with `math`, `\(…\)` and `\[…\]` are math, as Better's llm-math reads them.
 - `autolinkBoundaries`: end ASCII bare URLs before CJK/Arabic punctuation and keep trailing `_`/`~` when not closing emphasis.
 
-To replace it, commit the change on `fork/better-words`, bump `packages/words/package.json` to the next `0.2.2-better.N` and update `better-fork.json`'s `source`, then run `moon run words:build` (or `node scripts/build.ts && tsdown`) and `npm pack` in `packages/words`. Name the archive with the first eight characters of the source commit, such as `pierre-words-0.2.2-better.4-7c04b7f1.tgz`, update the path in `apps/web/package.json`, and run `vp i`.
-
-Change it through the fork, never with a pnpm patch: the next tarball would drop the patch without a trace.
+To change it, rebuild the patched package and replace the tarball. Never patch it with pnpm: the next tarball would drop the patch without a trace.

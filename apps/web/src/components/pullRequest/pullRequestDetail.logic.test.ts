@@ -893,7 +893,7 @@ describe("findings that cannot be attached", () => {
   const review: PullRequestComment = {
     id: "r1",
     kind: "review",
-    author: { login: "julius", name: null, avatarUrl: null },
+    author: { login: "jordan", name: null, avatarUrl: null },
     body: "This breaks SSO auth, revert the middleware change.",
     createdAt: "2026-07-01T00:00:00Z",
     url: null,
@@ -938,7 +938,7 @@ describe("findings that cannot be attached", () => {
           comments: [
             {
               id: attachedId,
-              author: { login: "julius", name: null, avatarUrl: null },
+              author: { login: "jordan", name: null, avatarUrl: null },
               body: "rename the helper",
               createdAt: "2026-07-01T00:00:00Z",
               url: null,
@@ -1744,7 +1744,7 @@ describe("pull request panel context beside a thread", () => {
   it("recognizes an unsynced manual link, and matches host and repository case-insensitively", () => {
     const thread = { projectId: "proj-a", pullRequests: [link(7, { host: "GitHub.com" })] };
     expect(
-      pullRequestPanelContext(thread, surface(7, { repository: "PingDotGG/BetterCode" })),
+      pullRequestPanelContext(thread, surface(7, { repository: "AcmeCorp/BetterCode" })),
     ).toBe("thread");
     expect(pullRequestPanelContext(thread, surface(7, { host: undefined }))).toBe("thread");
     expect(pullRequestPanelContext(thread, surface(7, { host: "gitlab.com" }))).toBe("page");
@@ -1767,7 +1767,7 @@ describe("pull request panel context beside a thread", () => {
     };
     const mixedCaseLegacy = {
       ...legacy,
-      repository: "PingDotGG/BetterCode",
+      repository: "AcmeCorp/BetterCode",
     };
     expect(
       pullRequestPanelContext({ projectId: "proj-a", linkedPullRequest: legacy }, surface(3)),
@@ -1778,7 +1778,7 @@ describe("pull request panel context beside a thread", () => {
     expect(
       pullRequestPanelContext(
         { projectId: "proj-a", linkedPullRequest: legacy },
-        surface(3, { repository: "PingDotGG/BetterCode" }),
+        surface(3, { repository: "AcmeCorp/BetterCode" }),
       ),
     ).toBe("thread");
     expect(

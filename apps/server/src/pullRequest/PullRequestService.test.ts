@@ -1371,7 +1371,7 @@ it.effect("reads a repository once when several worktrees share it", () =>
           id: "p2",
           title: "bettercode worktree",
           workspaceRoot: "/b",
-          repository: "PingDotGG/BetterCode",
+          repository: "AcmeCorp/BetterCode",
         }),
       ],
       providers: [
@@ -1434,12 +1434,12 @@ it.effect("keeps healthy repositories when one of them cannot be read", () =>
           workspaceRoot: "/a",
           repository: "whoyoux/better-code",
         }),
-        project({ id: "p2", title: "broken", workspaceRoot: "/b", repository: "whoyoux/broken" }),
+        project({ id: "p2", title: "broken", workspaceRoot: "/b", repository: "acmecorp/broken" }),
       ],
       providers: [
         fakePullRequestProvider(SourceControlProviderKind.make("github"), {
           listChangeRequests: (input) =>
-            input.repository === "whoyoux/broken"
+            input.repository === "acmecorp/broken"
               ? Effect.fail(requestFailed)
               : Effect.succeed({
                   items: [changeRequest(1, "2026-07-02T00:00:00Z")],
@@ -1481,9 +1481,9 @@ it.effect("offers each label once across repositories, despite one that cannot b
           id: "p2",
           title: "uploadthing",
           workspaceRoot: "/b",
-          repository: "whoyoux/ut",
+          repository: "acmecorp/ut",
         }),
-        project({ id: "p3", title: "broken", workspaceRoot: "/c", repository: "whoyoux/broken" }),
+        project({ id: "p3", title: "broken", workspaceRoot: "/c", repository: "acmecorp/broken" }),
         project({
           id: "p4",
           title: "elsewhere",
@@ -1496,7 +1496,7 @@ it.effect("offers each label once across repositories, despite one that cannot b
         fakePullRequestProvider(SourceControlProviderKind.make("github"), {
           listRepositoryLabels: (input) => {
             reads.push(input.repository);
-            return input.repository === "whoyoux/broken"
+            return input.repository === "acmecorp/broken"
               ? Effect.fail(requestFailed)
               : Effect.succeed({
                   items:
@@ -1547,10 +1547,10 @@ it.effect("puts the author a query names exactly ahead of those it only begins",
             queries.push(input.query);
             return Effect.succeed({
               items: [
-                { login: "theo-browne", name: null, avatarUrl: null },
-                { login: "octocat", name: "Theo", avatarUrl: null },
-                { login: "julius", name: "Julius", avatarUrl: null },
-                { login: "betterdotgg", name: "theo", avatarUrl: null },
+                { login: "tess-browne", name: null, avatarUrl: null },
+                { login: "octocat", name: "Tess", avatarUrl: null },
+                { login: "jordan", name: "Jordan", avatarUrl: null },
+                { login: "betterdotgg", name: "tess", avatarUrl: null },
               ],
               truncated: true,
             });
@@ -1559,12 +1559,12 @@ it.effect("puts the author a query names exactly ahead of those it only begins",
       ],
     });
 
-    const result = yield* service.filterOptions({ kind: "authors", query: "theo" });
+    const result = yield* service.filterOptions({ kind: "authors", query: "tess" });
 
-    assert.deepStrictEqual(queries, ["theo"]);
+    assert.deepStrictEqual(queries, ["tess"]);
     assert.deepStrictEqual(
       result.authors.map((author) => author.login),
-      ["octocat", "betterdotgg", "theo-browne"],
+      ["octocat", "betterdotgg", "tess-browne"],
     );
     assert.strictEqual(result.truncated, true);
   }),

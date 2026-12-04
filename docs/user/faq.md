@@ -21,10 +21,6 @@ Yes.
 
 Nothing. You pay your own model/agent providers. Better Connect is free for up to 3 connected host machines per account (phones and browsers don't count). You can also self-host or use LAN/Tailscale.
 
-## Can I fork or redistribute Better Code?
-
-Yes, for the source code. The [MIT License](https://github.com/whoyoux/better-code/blob/main/LICENSE) covers source code only—not Better Code's trademarks, name, wordmark, logos, or icons. Any public fork or build must use its own branding and clearly state that it is unofficial and not affiliated with whoyoux See [TRADEMARK.md](https://github.com/whoyoux/better-code/blob/main/TRADEMARK.md).
-
 ## Can I connect more than 3 machines with Better Connect?
 
 Yes. Link a paid Better Chat account from your account menu → **Better Chat → Link Better Chat**: Better Chat Pro raises the limit to 10 machines, and Premier raises it to 100. See [More machines with Better Chat](./remote-access.md#more-machines-with-better-chat).

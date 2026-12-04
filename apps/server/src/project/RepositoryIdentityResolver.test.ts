@@ -469,7 +469,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         });
 
         yield* git(cwd, ["init"]);
-        yield* git(cwd, ["remote", "add", "origin", "git@github.com:julius/bettercode.git"]);
+        yield* git(cwd, ["remote", "add", "origin", "git@github.com:jordan/bettercode.git"]);
         if (change === "replace") {
           yield* git(cwd, ["remote", "add", "upstream", "git@github.com:BetterCode/previous.git"]);
         }
@@ -477,7 +477,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
         const initialIdentity = yield* resolver.resolve(cwd);
         expect(initialIdentity?.canonicalKey).toBe(
-          change === "add" ? "github.com/julius/bettercode" : "github.com/bettercode/previous",
+          change === "add" ? "github.com/jordan/bettercode" : "github.com/bettercode/previous",
         );
 
         yield* git(cwd, [
@@ -505,7 +505,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       });
 
       yield* git(cwd, ["init"]);
-      yield* git(cwd, ["remote", "add", "origin", "git@github.com:julius/bettercode-fork.git"]);
+      yield* git(cwd, ["remote", "add", "origin", "git@github.com:jordan/bettercode-fork.git"]);
       yield* git(cwd, ["remote", "add", "upstream", "git@github.com:BetterCode/bettercode.git"]);
 
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
@@ -514,9 +514,9 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       expect(identity?.canonicalKey).toBe("github.com/bettercode/bettercode");
       expect(identity?.displayName).toBe("BetterCode/bettercode");
       expect(identity?.origin).toEqual({
-        canonicalKey: "github.com/julius/bettercode-fork",
-        remoteUrl: "git@github.com:julius/bettercode-fork.git",
-        displayName: "julius/bettercode-fork",
+        canonicalKey: "github.com/jordan/bettercode-fork",
+        remoteUrl: "git@github.com:jordan/bettercode-fork.git",
+        displayName: "jordan/bettercode-fork",
       });
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
@@ -529,14 +529,14 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       });
 
       yield* git(cwd, ["init"]);
-      yield* git(cwd, ["remote", "add", "origin", "git@github.com:julius/bettercode-fork.git"]);
+      yield* git(cwd, ["remote", "add", "origin", "git@github.com:jordan/bettercode-fork.git"]);
       yield* git(cwd, ["remote", "add", "upstream", "git@github.com:BetterCode/bettercode.git"]);
       yield* git(cwd, ["config", "remote.origin.gh-resolved", "base"]);
 
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(cwd);
 
-      expect(identity?.canonicalKey).toBe("github.com/julius/bettercode-fork");
+      expect(identity?.canonicalKey).toBe("github.com/jordan/bettercode-fork");
       expect(identity?.locator.remoteName).toBe("origin");
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
@@ -551,7 +551,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       const resolveFresh = () => resolver.resolve(cwd, { refresh: true });
 
       yield* git(cwd, ["init"]);
-      yield* git(cwd, ["remote", "add", "fork", "https://github.com/julius/bettercode-fork.git"]);
+      yield* git(cwd, ["remote", "add", "fork", "https://github.com/jordan/bettercode-fork.git"]);
       yield* git(cwd, ["remote", "add", "main", "https://github.com/BetterCode/bettercode.git"]);
       yield* git(cwd, ["remote", "add", "upstream", "https://github.com/other/bettercode.git"]);
       yield* git(cwd, ["config", "remote.fork.gh-resolved", "bettercode/bettercode"]);
@@ -593,7 +593,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       });
 
       yield* git(cwd, ["init"]);
-      yield* git(cwd, ["remote", "add", "origin", "git@github.com:julius/bettercode-fork.git"]);
+      yield* git(cwd, ["remote", "add", "origin", "git@github.com:jordan/bettercode-fork.git"]);
       yield* git(cwd, ["remote", "add", "upstream", "git@github.com:BetterCode/bettercode.git"]);
       yield* git(cwd, ["config", "remote.origin.gh-resolved", "base"]);
       yield* git(other, ["init"]);
@@ -605,7 +605,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(cwd);
 
-      expect(identity?.canonicalKey).toBe("github.com/julius/bettercode-fork");
+      expect(identity?.canonicalKey).toBe("github.com/jordan/bettercode-fork");
       expect(identity?.locator.remoteName).toBe("origin");
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );

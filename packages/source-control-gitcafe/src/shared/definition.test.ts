@@ -52,11 +52,11 @@ describe("GitCafe change request URLs", () => {
 
   it("reads its canonical /pull/ path and the older /pulls/ path on its own hosts", () => {
     for (const path of ["pull", "pulls"]) {
-      expect(parse(`https://git.cafe/PingDotGG/BetterCode/${path}/23897`), path).toEqual({
+      expect(parse(`https://git.cafe/AcmeCorp/BetterCode/${path}/23897`), path).toEqual({
         host: "git.cafe",
         repository: "whoyoux/better-code",
         number: 23897,
-        repositoryUrl: "https://git.cafe/PingDotGG/BetterCode",
+        repositoryUrl: "https://git.cafe/AcmeCorp/BetterCode",
       });
     }
     expect(parse("https://staging.git.cafe/team/repo/pull/7/files")).toMatchObject({
