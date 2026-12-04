@@ -1,0 +1,128 @@
+# Builds the desktop installers and publishes them as a GitHub Release.
+# Push a tag such as v0.2.0 to release. Installed apps update from the latest release.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, without the leading v (for example 0.2.0)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  VERSION: ${{ inputs.version || github.ref_name }}
+
+jobs:
+  build:
+    name: Build ${{ matrix.platform }} ${{ matrix.arch }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, platform: mac, target: dmg, arch: arm64, rust: aarch64-apple-darwin }
+          - { os: macos-latest, platform: mac, target: dmg, arch: x64, rust: x86_64-apple-darwin }
+          - { os: windows-latest, platform: win, target: nsis, arch: x64, rust: x86_64-pc-windows-msvc }
+          - { os: ubuntu-latest, platform: linux, target: AppImage, arch: x64, rust: x86_64-unknown-linux-gnu }
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve version
+        id: version
+        shell: bash
+        run: echo "value=${VERSION#v}" >> "$GITHUB_OUTPUT"
+
+      - uses: voidzero-dev/setup-vp@v1
+        with:
+          node-version-file: package.json
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust }}
+
+      - name: Install Linux build dependencies
+        if: matrix.platform == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y patchelf libdbus-1-dev pkg-config
+
+      - name: Install dependencies
+        run: vp i
+
+      - name: Set release version
+        run: node scripts/update-release-package-versions.ts "${{ steps.version.outputs.value }}"
+
+      - name: Build installer
+        env:
+          NOWOCODEXD_DESKTOP_UPDATE_REPOSITORY: ${{ github.repository }}
+        run: >-
+          node scripts/build-desktop-artifact.ts
+          --platform ${{ matrix.platform }}
+          --target ${{ matrix.target }}
+          --arch ${{ matrix.arch }}
+          --build-version ${{ steps.version.outputs.value }}
+          --output-dir release
+
+      # The arm64 and x64 macOS builds each write latest-mac.yml; keep both apart until merged.
+      - name: Name macOS updater manifest by arch
+        if: matrix.platform == 'mac'
+        shell: bash
+        run: mv release/latest-mac.yml "release/latest-mac-${{ matrix.arch }}.yml"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.platform }}-${{ matrix.arch }}
+          path: |
+            release/*.dmg
+            release/*.zip
+            release/*.exe
+            release/*.AppImage
+            release/*.blockmap
+            release/*.yml
+            !release/builder-debug.yml
+          if-no-files-found: error
+
+  publish:
+    name: Publish release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: voidzero-dev/setup-vp@v1
+        with:
+          node-version-file: package.json
+
+      - name: Install dependencies
+        run: vp i
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      # electron-updater reads one latest-mac.yml and picks the file for the running arch.
+      - name: Merge macOS updater manifests
+        run: |
+          node scripts/merge-update-manifests.ts --platform mac \
+            release-assets/latest-mac-arm64.yml release-assets/latest-mac-x64.yml release-assets/latest-mac.yml
+          rm release-assets/latest-mac-arm64.yml release-assets/latest-mac-x64.yml
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          tag="v${VERSION#v}"
+          gh release create "$tag" release-assets/* \
+            --repo "${{ github.repository }}" \
+            --title "Nowo Code ${tag#v}" \
+            --generate-notes \
+            --target "${{ github.sha }}"
