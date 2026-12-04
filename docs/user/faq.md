@@ -19,27 +19,11 @@ Yes.
 
 ## How much does Better Code cost?
 
-Nothing. You pay your own model/agent providers. Better Connect is free for up to 3 connected host machines per account (phones and browsers don't count). You can also self-host or use LAN/Tailscale.
-
-## Can I connect more than 3 machines with Better Connect?
-
-Yes. Link a paid Better Chat account from your account menu → **Better Chat → Link Better Chat**: Better Chat Pro raises the limit to 10 machines, and Premier raises it to 100. See [More machines with Better Chat](./remote-access.md#more-machines-with-better-chat).
+Nothing. You pay your own model/agent providers.
 
 ## Why is my Claude 5-hour limit draining so fast?
 
 Since v0.1.7, Claude in Better Code drains your 5-hour limit at the same rate as Claude Code directly (an earlier Anthropic Agent SDK discrepancy has been resolved). If you still see it, [update Better Code](./updating.md) on the machine running your agents.
-
-## How do I use Better Code remotely?
-
-Your agents run wherever the Better Code server runs (desktop, server, or VPS). Run `better up` on that machine and connect via Better Connect, LAN, Tailscale, or [app.bettercode.invalid](https://app.bettercode.invalid). See [Remote access](./remote-access.md).
-
-## How do I use Better Code on my phone?
-
-Install the [iOS](https://apps.apple.com/us/app/better-code-remote-claude-more/id6787819824) or [Android](https://play.google.com/store/apps/details?id=dev.whxx.bettercode) app and connect it to your computer with Better Connect or a pairing link. The phone is a remote control—your host computer runs the agents and must stay on. See [Mobile app](./install.md#mobile-app) and [Remote access](./remote-access.md).
-
-## Why does Better Connect keep disconnecting?
-
-Open **Settings → Environments**, select the machine, and choose **Details**—the first failed check identifies the cause. See [Better Connect troubleshooting](./better-connect-troubleshooting.md). Tailscale also works great as a direct fallback.
 
 ## Will I get banned for using my subscription?
 

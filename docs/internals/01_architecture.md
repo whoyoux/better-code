@@ -12,7 +12,7 @@ but its renderer follows the same boundary.
 - **Client runtime (`packages/client-runtime`).** Owns shared connection management and domain
   state across web, desktop, and mobile so reconnect and multi-environment behavior do not diverge.
   Clients supply platform services and UI. See [connection runtime](./09_connection-runtime.md) and
-  [remote environments](./05_remote.md).
+  remote environments.
 - **Contracts (`packages/contracts`).** The typed wire boundary between independently versioned
   clients and servers. Subscriptions send only the state a client needs. Authentication of a socket
   does not authorize every method on it; see [environment auth](./04_environment-auth.md).

@@ -6,8 +6,8 @@ The rest of this file is for agents and maintainers auditing Better Code or tria
 reports. It defines who is trusted with what, which boundaries a real finding
 crosses, and what is intended. The reasoning behind each boundary lives in
 [environment auth](docs/internals/04_environment-auth.md),
-[Better Connect](docs/internals/06_better-connect.md), and
-[remote environments](docs/internals/05_remote.md); read those before reporting
+Better Connect, and
+remote environments; read those before reporting
 in their area.
 
 ## The model in one paragraph
