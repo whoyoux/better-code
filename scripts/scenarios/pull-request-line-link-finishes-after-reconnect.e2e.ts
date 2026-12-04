@@ -7,20 +7,20 @@ import {
   type PullRequestActivity,
   type PullRequestDetail,
   type PullRequestDiffResult,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import { FetchHttpClient } from "effect/http";
 import * as HttpApiClient from "effect/http-api/HttpApiClient";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { environmentId, makeState, runPromise, test, WEB } from "./nowo.ts";
+import { environmentId, makeState, runPromise, test, WEB } from "./better.ts";
 
 test(
   "A pull request line link finishes jumping after the connection returns",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
+  async ({ better, app, browser, screen }) => {
     const path = "notes.txt";
     const original = Array.from({ length: 60 }, (_, index) => `Note ${index + 1}`);
     const changed = original.with(0, "Edited first note").with(59, "Edited last note");
@@ -46,7 +46,7 @@ test(
       "+Edited last note",
       "",
     ].join("\n");
-    const workspace = await nowo.project("demo", { [path]: contents.oldContents });
+    const workspace = await better.project("demo", { [path]: contents.oldContents });
     await runPromise(
       run("git", ["remote", "add", "origin", "https://github.com/scenario/demo.git"], {
         cwd: workspace,
@@ -56,7 +56,7 @@ test(
     const environment = await runPromise(environmentId(origin));
     const project = await runPromise(
       Effect.gen(function* () {
-        const { stdout } = yield* makeState(NOWO_HOME).cli([
+        const { stdout } = yield* makeState(BETTER_HOME).cli([
           "auth",
           "session",
           "issue",
@@ -199,7 +199,7 @@ test(
       selectedHost: "github.com",
       selectedUrl: `${detail.url}/files#diff-${digest}R30`,
     });
-    await nowo.open(`/pull-requests?${query}`);
+    await better.open(`/pull-requests?${query}`);
     await browser
       .locator("html[data-pr-connected-again][data-pr-patch-reloaded]")
       .waitFor({ state: "attached" });

@@ -4,7 +4,7 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { runPromise, test, WEB } from "./nowo.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 // One raw-mode process logs every byte the terminal sends to `received` and steps on exact
 // input: DECRQM replies mark when 1004 is on or off, and `x` ends it.
@@ -37,9 +37,9 @@ const DISABLED = "\x1b[?1004;2$y";
 test(
   "The web terminal reports focus changes only while a program enables DEC 1004",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo", { "focus-probe.mjs": PROBE });
-    const thread = await nowo.thread({ project, title: "Focus", messages: ["hello"] });
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo", { "focus-probe.mjs": PROBE });
+    const thread = await better.thread({ project, title: "Focus", messages: ["hello"] });
     const read = (file: string) =>
       runPromise(
         Effect.gen(function* () {
@@ -47,12 +47,12 @@ test(
           return yield* fs.readFileString(`${project}/${file}`);
         }).pipe(Effect.orElseSucceed(() => "")),
       );
-    await nowo.open(thread);
+    await better.open(thread);
     await browser.evaluate(() => {
-      localStorage.setItem("nowocodexd:theme", "dark");
+      localStorage.setItem("bettercode:theme", "dark");
       return null;
     });
-    await nowo.open(thread);
+    await better.open(thread);
 
     await screen.getByRole("button", "Toggle terminal drawer").tap();
     const terminal = screen.getByLabel("Terminal input");

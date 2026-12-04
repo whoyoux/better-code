@@ -6,28 +6,28 @@ import {
   getQuestionTextPreview,
   hasQuestionAnswer,
   userInputRequestQuestions,
-} from "@nowo-code-xd/client-runtime/work-log/user-input";
+} from "@better-code/client-runtime/work-log/user-input";
 import {
   ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE,
   type EnvironmentId,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+} from "@better-code/contracts";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
 import { useSyncLayout } from "@legendapp/list/react";
 import { Link } from "@tanstack/react-router";
-import { notificationChildThreadId } from "@nowo-code-xd/client-runtime/state/thread-execution";
+import { notificationChildThreadId } from "@better-code/client-runtime/state/thread-execution";
 import {
   resolveViewedImageAsset,
   resolveWorkEntryToolPresentation,
   toolGroupAction,
   workEntryViewedImagePath,
-} from "@nowo-code-xd/client-runtime/work-log/presentation";
-import { nowoToolResultIndicatesFailure } from "@nowo-code-xd/client-runtime/nowoToolSummary";
+} from "@better-code/client-runtime/work-log/presentation";
+import { betterToolResultIndicatesFailure } from "@better-code/client-runtime/betterToolSummary";
 import {
   threadReadTarget,
   turnItemNeedsDetailFetch,
-} from "@nowo-code-xd/client-runtime/work-log/item-detail";
-import { claudeSkillInvocation } from "@nowo-code-xd/shared/toolActivity";
+} from "@better-code/client-runtime/work-log/item-detail";
+import { claudeSkillInvocation } from "@better-code/shared/toolActivity";
 import { msg, T, useGT, useMessages, Var, select, part } from "gt-react";
 import { memo, use, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
@@ -145,7 +145,7 @@ function threadReadStatus(
 ): ThreadReadStatus | null {
   const payload = entry.structuredPayload;
   if (payload?.type !== "dynamic_tool") return null;
-  if (nowoToolResultIndicatesFailure(payload.output)) return "failed";
+  if (betterToolResultIndicatesFailure(payload.output)) return "failed";
   for (const resolver of [resolve, undefined]) {
     for (const status of THREAD_READ_STATUSES) {
       const presentation = resolveWorkEntryToolPresentation(
@@ -401,7 +401,7 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
   const labelOnly = item !== undefined && inspectorRepeatsLabel(item, previewText);
   const labelRef = useRef<HTMLSpanElement>(null);
   const [labelCutOff, setLabelCutOff] = useState(false);
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- only layout knows whether the collapsed label fits
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- only layout knows whether the collapsed label fits
   useLayoutEffect(() => {
     const label = labelRef.current;
     if (!label || !labelOnly || expanded || !previewText) return;
@@ -837,7 +837,7 @@ function QuestionAnswerHistory({
   answer,
   questions,
 }: {
-  answer: import("@nowo-code-xd/contracts").UserInputAttachmentAnswerPayload;
+  answer: import("@better-code/contracts").UserInputAttachmentAnswerPayload;
   questions: ReturnType<typeof userInputRequestQuestions>;
 }) {
   const { activeThreadEnvironmentId } = use(TimelineRowCtx);

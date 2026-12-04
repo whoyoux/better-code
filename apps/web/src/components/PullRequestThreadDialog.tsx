@@ -2,12 +2,12 @@ import {
   AuthOrchestrationOperateScope,
   type EnvironmentId,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+} from "@better-code/client-runtime/state/runtime";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { m } from "../i18n/messages";
 import { useDebouncedValue } from "@tanstack/react-pacer";
 import { useRef, useState } from "react";
@@ -20,7 +20,7 @@ import {
   usePullRequestResolutionState,
 } from "~/state/sourceControlActions";
 import { cn } from "~/lib/utils";
-import { parsePullRequestReference } from "@nowo-code-xd/client-runtime/pull-request-link-input";
+import { parsePullRequestReference } from "@better-code/client-runtime/pull-request-link-input";
 import { getSourceControlPresentation } from "~/sourceControlPresentation";
 import { useEnvironmentQuery } from "~/state/query";
 import { readEnvironmentScope, useEnvironmentScope } from "~/state/session";

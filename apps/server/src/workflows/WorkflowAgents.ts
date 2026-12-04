@@ -3,8 +3,8 @@ import type {
   OrchestrationV2ThreadLaunchWorkspaceStrategy,
   ProviderInteractionMode,
   RuntimeMode,
-} from "@nowo-code-xd/contracts";
-import { isWindowsDrivePath } from "@nowo-code-xd/shared/path";
+} from "@better-code/contracts";
+import { isWindowsDrivePath } from "@better-code/shared/path";
 import * as Context from "effect/Context";
 import type * as Duration from "effect/Duration";
 import type * as Effect from "effect/Effect";
@@ -28,7 +28,7 @@ export interface AgentModel {
   readonly options?: ModelSelection["options"];
 }
 
-/** How a new thread starts, as `nowo_thread_launch` takes it. Unset fields follow the project. */
+/** How a new thread starts, as `better_thread_launch` takes it. Unset fields follow the project. */
 export interface AgentLaunch {
   /** Where its files are: the project's checkout by default, or a worktree of its own. */
   readonly workspace?: OrchestrationV2ThreadLaunchWorkspaceStrategy | undefined;
@@ -119,4 +119,4 @@ export class WorkflowAgents extends Context.Service<
       options?: { readonly once?: boolean },
     ) => Effect.Effect<"stopped" | "ended", WorkflowAgentError>;
   }
->()("nowo/workflows/WorkflowAgents") {}
+>()("better-code/workflows/WorkflowAgents") {}

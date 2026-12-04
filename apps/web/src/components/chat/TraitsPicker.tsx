@@ -5,7 +5,7 @@ import {
   replaceDescriptorCurrentValue,
   selectableProviderOptionChoices,
   isReasoningSelect,
-} from "@nowo-code-xd/client-runtime/model-traits";
+} from "@better-code/client-runtime/model-traits";
 import {
   type ModelSelection,
   type ProviderDriverKind,
@@ -14,14 +14,14 @@ import {
   type ProviderOptionSelection,
   type ScopedThreadRef,
   type ServerProviderModel,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   buildProviderOptionSelectionsFromDescriptors,
   getProviderOptionCurrentLabel,
   getProviderOptionDescriptors,
   isClaudeUltrathinkPrompt,
   resolveSelectableModel,
-} from "@nowo-code-xd/shared/model";
+} from "@better-code/shared/model";
 import { msg, T, useMessages, type Msg } from "gt-react";
 import { memo } from "react";
 import { GaugeIcon } from "lucide-react";

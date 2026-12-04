@@ -34,7 +34,7 @@ import {
   type WorkflowRunProgress,
   type WorkflowRunsUpdate,
   workflowQuestionKey,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import { checkOutput, rejectionText } from "../orchestration-v2/runOutput.ts";
 import * as ServerSettings from "../serverSettings.ts";
@@ -82,7 +82,7 @@ import {
   Workflows,
 } from "./Workflows.ts";
 import * as WorkflowStore from "./WorkflowStore.ts";
-import { routineSpan, withoutRoutineSpans } from "@nowo-code-xd/shared/observability";
+import { routineSpan, withoutRoutineSpans } from "@better-code/shared/observability";
 
 const SWEEP_EVERY = Duration.seconds(15);
 const STOP_RETRY_EVERY = Duration.seconds(30);

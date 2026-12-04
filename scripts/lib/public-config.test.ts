@@ -19,42 +19,42 @@ describe("loadRepoEnv", () => {
     const repoRoot = makeTemporaryDirectory();
     NodeFS.writeFileSync(
       NodePath.join(repoRoot, ".env"),
-      "NOWOCODEXD_CLERK_PUBLISHABLE_KEY=pk_root\nNOWOCODEXD_CLERK_JWT_TEMPLATE=template_root\nNOWOCODEXD_CLERK_CLI_OAUTH_CLIENT_ID=oauth_root\nNOWOCODEXD_RELAY_URL=https://root.example.test\n",
+      "BETTERCODE_CLERK_PUBLISHABLE_KEY=pk_root\nBETTERCODE_CLERK_JWT_TEMPLATE=template_root\nBETTERCODE_CLERK_CLI_OAUTH_CLIENT_ID=oauth_root\nBETTERCODE_RELAY_URL=https://root.example.test\n",
     );
     NodeFS.writeFileSync(
       NodePath.join(repoRoot, ".env.local"),
-      "NOWOCODEXD_CLERK_PUBLISHABLE_KEY=pk_local\nNOWOCODEXD_CLERK_JWT_TEMPLATE=template_local\nNOWOCODEXD_CLERK_CLI_OAUTH_CLIENT_ID=oauth_local\nNOWOCODEXD_RELAY_URL=https://local.example.test\n",
+      "BETTERCODE_CLERK_PUBLISHABLE_KEY=pk_local\nBETTERCODE_CLERK_JWT_TEMPLATE=template_local\nBETTERCODE_CLERK_CLI_OAUTH_CLIENT_ID=oauth_local\nBETTERCODE_RELAY_URL=https://local.example.test\n",
     );
 
-    expect(loadRepoEnv({ baseEnv: {}, repoRoot }).NOWOCODEXD_RELAY_URL).toBe(
+    expect(loadRepoEnv({ baseEnv: {}, repoRoot }).BETTERCODE_RELAY_URL).toBe(
       "https://local.example.test",
     );
     expect(
       loadRepoEnv({
         baseEnv: {
-          NOWOCODEXD_CLERK_PUBLISHABLE_KEY: "pk_ci",
-          NOWOCODEXD_CLERK_JWT_TEMPLATE: "template_ci",
-          NOWOCODEXD_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
-          NOWOCODEXD_RELAY_URL: "https://ci.example.test",
+          BETTERCODE_CLERK_PUBLISHABLE_KEY: "pk_ci",
+          BETTERCODE_CLERK_JWT_TEMPLATE: "template_ci",
+          BETTERCODE_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
+          BETTERCODE_RELAY_URL: "https://ci.example.test",
         },
         repoRoot,
       }),
     ).toMatchObject({
-      NOWOCODEXD_CLERK_PUBLISHABLE_KEY: "pk_ci",
-      NOWOCODEXD_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
+      BETTERCODE_CLERK_PUBLISHABLE_KEY: "pk_ci",
+      BETTERCODE_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
       VITE_CLERK_PUBLISHABLE_KEY: "pk_ci",
       EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_ci",
-      NOWOCODEXD_CLERK_JWT_TEMPLATE: "template_ci",
+      BETTERCODE_CLERK_JWT_TEMPLATE: "template_ci",
       VITE_CLERK_JWT_TEMPLATE: "template_ci",
       EXPO_PUBLIC_CLERK_JWT_TEMPLATE: "template_ci",
-      NOWOCODEXD_RELAY_URL: "https://ci.example.test",
-      VITE_NOWOCODEXD_RELAY_URL: "https://ci.example.test",
+      BETTERCODE_RELAY_URL: "https://ci.example.test",
+      VITE_BETTERCODE_RELAY_URL: "https://ci.example.test",
     });
   });
 });
 
 function makeTemporaryDirectory() {
-  const directory = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "nowocodexd-public-config-"));
+  const directory = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "bettercode-public-config-"));
   temporaryDirectories.push(directory);
   return directory;
 }

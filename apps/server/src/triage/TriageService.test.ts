@@ -1,6 +1,6 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { GitCommandError } from "@nowo-code-xd/contracts";
+import { GitCommandError } from "@better-code/contracts";
 import { assert, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -38,7 +38,7 @@ it("falls back to main when the server's version has no tag", () => {
 });
 
 const TestLayer = GitVcsDriver.layer.pipe(
-  Layer.provideMerge(ServerConfig.layerTest(process.cwd(), { prefix: "nowo-triage-service-" })),
+  Layer.provideMerge(ServerConfig.layerTest(process.cwd(), { prefix: "better-triage-service-" })),
   Layer.provideMerge(VcsProcess.layer),
   Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
 );

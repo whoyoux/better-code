@@ -5,8 +5,8 @@ import {
   duoHoldOrientation,
   type DuoCommand,
   type DuoControlState,
-} from "@nowo-code-xd/client-runtime/device/duo-control";
-import type { DeviceScreenSize } from "@nowo-code-xd/client-runtime/device/stream";
+} from "@better-code/client-runtime/device/duo-control";
+import type { DeviceScreenSize } from "@better-code/client-runtime/device/stream";
 import { DeviceDuoGlyph } from "./DeviceDuoGlyph";
 import { Button } from "~/components/ui/button";
 import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";

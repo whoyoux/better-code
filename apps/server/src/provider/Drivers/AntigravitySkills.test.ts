@@ -5,7 +5,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
 import { discoverAntigravitySkills } from "./AntigravitySkills.ts";
-import { symlinksSupported } from "@nowo-code-xd/shared/testing/symlinks";
+import { symlinksSupported } from "@better-code/shared/testing/symlinks";
 
 const writeSkill = Effect.fn("writeSkill")(function* (directory: string, contents: string) {
   const fileSystem = yield* FileSystem.FileSystem;
@@ -20,7 +20,7 @@ const makeWorkspace = Effect.fn("makeWorkspace")(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const temporaryDirectory = yield* fileSystem.makeTempDirectoryScoped({
-    prefix: "nowo-antigravity-skills-",
+    prefix: "better-antigravity-skills-",
   });
   return {
     cwd: path.join(temporaryDirectory, "workspace"),
@@ -101,7 +101,7 @@ it.layer(NodeServices.layer)("discoverAntigravitySkills", (it) => {
       const workspace = yield* makeWorkspace();
       const profileDirectory = path.join(
         workspace.userHome,
-        "nowo",
+        "better",
         "providers",
         "antigravity",
         "p",

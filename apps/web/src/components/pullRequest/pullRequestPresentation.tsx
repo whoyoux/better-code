@@ -9,8 +9,8 @@ import type {
   PullRequestReviewDecision,
   PullRequestState,
   ScopedThreadRef,
-} from "@nowo-code-xd/contracts";
-import { formatDiffCount } from "@nowo-code-xd/client-runtime/diff-count";
+} from "@better-code/contracts";
+import { formatDiffCount } from "@better-code/client-runtime/diff-count";
 import {
   CircleCheckIcon,
   CircleDashedIcon,

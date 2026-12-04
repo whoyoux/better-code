@@ -1,5 +1,5 @@
-import type { SecretReference, SecretSourceCheckResult } from "@nowo-code-xd/contracts";
-import * as SecretResolver from "@nowo-code-xd/secret-provider-core/server/SecretResolver";
+import type { SecretReference, SecretSourceCheckResult } from "@better-code/contracts";
+import * as SecretResolver from "@better-code/secret-provider-core/server/SecretResolver";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -15,7 +15,7 @@ export class SecretCheck extends Context.Service<
      */
     readonly check: (reference: SecretReference) => Effect.Effect<SecretSourceCheckResult>;
   }
->()("nowo/secrets/SecretCheck") {}
+>()("better-code/secrets/SecretCheck") {}
 
 const make = Effect.gen(function* () {
   const resolver = yield* SecretResolver.SecretResolver;

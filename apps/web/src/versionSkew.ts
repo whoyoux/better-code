@@ -3,9 +3,9 @@ import type {
   ServerConfig,
   ServerInstallation,
   ServerSelfUpdateCapability,
-} from "@nowo-code-xd/contracts";
-import type { ServerUpdateState } from "@nowo-code-xd/client-runtime/state/server";
-import { compareSemverVersions, parseSemver } from "@nowo-code-xd/shared/semver";
+} from "@better-code/contracts";
+import type { ServerUpdateState } from "@better-code/client-runtime/state/server";
+import { compareSemverVersions, parseSemver } from "@better-code/shared/semver";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 
@@ -19,7 +19,7 @@ export interface VersionMismatch {
   readonly hint: string;
 }
 
-const VERSION_MISMATCH_DISMISSALS_STORAGE_KEY = "nowocodexd:version-mismatch-dismissals:v1";
+const VERSION_MISMATCH_DISMISSALS_STORAGE_KEY = "bettercode:version-mismatch-dismissals:v1";
 
 const dismissedServerUpdateFailures = new WeakSet<ServerUpdateState>();
 
@@ -77,7 +77,7 @@ export function resolveVersionMismatch(
     clientVersion: normalizedClientVersion,
     serverVersion: normalizedServerVersion,
     hint: resolve(
-      msg("Version mismatch. Try syncing the client and server to the same Nowo Code version."),
+      msg("Version mismatch. Try syncing the client and server to the same Better Code version."),
     ),
   };
 }
@@ -107,15 +107,15 @@ export function manualServerUpdateCommand(
 ): string {
   const quote = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
   if (installation?.kind === "npm-global") {
-    return `npm install --global --prefix ${quote(installation.prefix)} nowo@${targetVersion}`;
+    return `npm install --global --prefix ${quote(installation.prefix)} better@${targetVersion}`;
   }
-  if (installation?.kind === "nowo-launcher") {
-    // An inherited NOWOCODEXD_HOME would otherwise send the update to a home the launcher is not in.
+  if (installation?.kind === "better-launcher") {
+    // An inherited BETTERCODE_HOME would otherwise send the update to a home the launcher is not in.
     return `${quote(installation.launcher)} update --base-dir ${quote(installation.baseDir)} ${targetVersion}`;
   }
   const runner =
     installation?.kind === "pnpm-dlx" ? "pnpm dlx" : installation?.kind === "bunx" ? "bunx" : "npx";
-  return `${runner} nowo@${targetVersion}`;
+  return `${runner} better@${targetVersion}`;
 }
 
 export function buildVersionMismatchDismissalKey(

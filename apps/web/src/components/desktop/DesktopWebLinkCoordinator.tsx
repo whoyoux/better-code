@@ -1,14 +1,14 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { m } from "~/i18n/messages";
-import { scopeProjectRef, scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+import { scopeProjectRef, scopeThreadRef } from "@better-code/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import type { EnvironmentId, ScopedThreadRef } from "@nowo-code-xd/contracts";
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
-import { promptLinkAppPath } from "@nowo-code-xd/shared/promptLinks";
-import { readPairingAppLink, resolveRemotePairingTarget } from "@nowo-code-xd/shared/remote";
+} from "@better-code/client-runtime/state/runtime";
+import type { EnvironmentId, ScopedThreadRef } from "@better-code/contracts";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
+import { promptLinkAppPath } from "@better-code/shared/promptLinks";
+import { readPairingAppLink, resolveRemotePairingTarget } from "@better-code/shared/remote";
 import { useRouter } from "@tanstack/react-router";
 import * as Effect from "effect/Effect";
 import { AtomRegistry } from "effect/reactivity";
@@ -252,7 +252,7 @@ export function DesktopWebLinkCoordinator() {
     });
   });
 
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- subscribes to desktop web link opens over the bridge and marks the renderer ready
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- subscribes to desktop web link opens over the bridge and marks the renderer ready
   useEffect(() => {
     if (!ready || webLinks === undefined) return;
     let subscribed = true;

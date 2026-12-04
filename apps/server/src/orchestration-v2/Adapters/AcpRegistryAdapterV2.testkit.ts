@@ -1,7 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { AcpRegistrySettings } from "@nowo-code-xd/provider-acp-registry/settings";
-import { resolveSelfInvocation } from "@nowo-code-xd/shared/nodeRuntime";
+import { AcpRegistrySettings } from "@better-code/provider-acp-registry/settings";
+import { resolveSelfInvocation } from "@better-code/shared/nodeRuntime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -9,10 +9,10 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as TestProviderHost from "@nowo-code-xd/provider-testing/TestProviderHost";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
+import * as TestProviderHost from "@better-code/provider-testing/TestProviderHost";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
-import type { ProviderReplayGate } from "@nowo-code-xd/provider-testing/replayGate";
+import type { ProviderReplayGate } from "@better-code/provider-testing/replayGate";
 import type { OrchestratorV2ProviderReplayHarness } from "../testkit/ProviderReplayHarness.ts";
 import {
   type AcpReplayTranscript,
@@ -25,8 +25,8 @@ import {
   ACP_REGISTRY_DEFAULT_INSTANCE_ID,
   ACP_REGISTRY_PROVIDER,
   makeAcpRegistryAdapterV2,
-} from "@nowo-code-xd/provider-acp-registry/testing";
-import * as AcpRegistrySupport from "@nowo-code-xd/provider-acp-registry/server/AcpRegistrySupport";
+} from "@better-code/provider-acp-registry/testing";
+import * as AcpRegistrySupport from "@better-code/provider-acp-registry/server/AcpRegistrySupport";
 
 const REPLAY_SETTINGS = Schema.decodeSync(AcpRegistrySettings)({
   agentId: "replay-agent",
@@ -49,7 +49,7 @@ function layerAcpRegistryProviderAdapterRegistryReplay(
       const replayGate = options.replayGate;
       const replayDir = yield* fileSystem
         .makeTempDirectoryScoped({
-          prefix: `nowo-orchestration-v2-acp-registry-replay-${transcript.scenario}-`,
+          prefix: `better-orchestration-v2-acp-registry-replay-${transcript.scenario}-`,
         })
         .pipe(Effect.orDie);
       const statusPath = path.join(replayDir, "status.json");

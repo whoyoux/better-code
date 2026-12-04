@@ -1,13 +1,13 @@
-import { resolvePullRequestDetailChecks } from "@nowo-code-xd/client-runtime/pull-request-checks";
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
+import { resolvePullRequestDetailChecks } from "@better-code/client-runtime/pull-request-checks";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../pullRequest/changeRequestTerm";
 import { T, useGT, useMessages, Var, select, plural, part as gtPart } from "gt-react";
 import { PullRequestChangeBreakdownRows } from "../pullRequest/PullRequestChangeBreakdownStat";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
-import { selectEnvironmentQueryData } from "@nowo-code-xd/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
-import type { EnvironmentId, ProjectId, PullRequestRef } from "@nowo-code-xd/contracts";
+import { selectEnvironmentQueryData } from "@better-code/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/shell";
+import type { EnvironmentId, ProjectId, PullRequestRef } from "@better-code/contracts";
 import {
   ArrowUpRightIcon,
   EyeIcon,

@@ -3,7 +3,7 @@ import {
   RunAttemptId,
   RunId,
   type ScreenReaderAnnouncements,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -315,10 +315,10 @@ describe("nextTurnDetailAnnouncement", () => {
 
   it.each<{ level: ScreenReaderAnnouncements; spoken: ReadonlyArray<string> }>([
     { level: "status", spoken: [] },
-    { level: "messages", spoken: ["Nowo Code: first", "Nowo Code: second"] },
+    { level: "messages", spoken: ["Better Code: first", "Better Code: second"] },
     {
       level: "everything",
-      spoken: ["Running git", "Nowo Code: first", "Reading a.ts", "Nowo Code: second"],
+      spoken: ["Running git", "Better Code: first", "Reading a.ts", "Better Code: second"],
     },
   ])("says each message and step once at the $level level", ({ level, spoken }) => {
     expect(speak(level, turn)).toEqual(spoken);
@@ -331,7 +331,7 @@ describe("nextTurnDetailAnnouncement", () => {
         frame("Running git", [said("first")]),
         frame("Reading a.ts", [said("first"), said("second", true, true)]),
       ]),
-    ).toEqual(["Nowo Code: second", "Reading a.ts"]);
+    ).toEqual(["Better Code: second", "Reading a.ts"]);
   });
 
   it("stays silent about history loaded above the messages it knows", () => {
@@ -354,7 +354,7 @@ describe("nextTurnDetailAnnouncement", () => {
         frame(null),
         frame(null, [first, { ...said("empty", true, true), text: "<!-- note -->" }]),
       ]),
-    ).toEqual(["Nowo Code: Tests pass in web. See the docs"]);
+    ).toEqual(["Better Code: Tests pass in web. See the docs"]);
   });
 
   it("cuts a long message without splitting an emoji", () => {

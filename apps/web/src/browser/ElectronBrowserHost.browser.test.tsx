@@ -1,4 +1,4 @@
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
 import {
   DEFAULT_CLIENT_SETTINGS,
   EnvironmentId,
@@ -6,7 +6,7 @@ import {
   type ClientSettings,
   type DesktopPreviewBridge,
   type PreviewSessionSnapshot,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { act, fakeTimers, render } from "../../test/render";
@@ -105,7 +105,7 @@ function setup(): Disposable {
   mocks.closeTab.mockReset().mockResolvedValue(undefined);
   mocks.registerWebview.mockReset().mockResolvedValue(undefined);
   mocks.getPreviewConfig.mockReset().mockResolvedValue({
-    partition: "persist:nowo-preview-default",
+    partition: "persist:better-preview-default",
     webPreferences: "contextIsolation=yes",
     preloadUrl: null,
   });

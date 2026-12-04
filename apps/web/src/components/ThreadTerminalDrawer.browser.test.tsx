@@ -1,7 +1,7 @@
 import {
   applyTerminalAttachStreamEvent,
   EMPTY_TERMINAL_SESSION_STATE,
-} from "@nowo-code-xd/client-runtime/state/terminal";
+} from "@better-code/client-runtime/state/terminal";
 import {
   EnvironmentId,
   ThreadId,
@@ -10,12 +10,12 @@ import {
   type FilesystemEntryMetadata,
   type ResolvedKeybindingsConfig,
   type TerminalSummary,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { Cause } from "effect";
 import {
   compileResolvedKeybindingsConfig,
   DEFAULT_KEYBINDINGS,
-} from "@nowo-code-xd/shared/keybindings";
+} from "@better-code/shared/keybindings";
 import { Atom, AsyncResult } from "effect/reactivity";
 import type { GhosttyTerminalSurfaceOptions } from "~/terminal/ghostty/surface";
 import { AppAtomRegistryProvider, appAtomRegistry } from "../rpc/atomRegistry";
@@ -251,7 +251,7 @@ vi.mock("../editorPreferences", () => ({ useOpenInPreferredEditor: () => () => {
 vi.mock("./preview/openTerminalLinkInPreview", () => ({ openTerminalLinkInPreview: () => {} }));
 vi.mock("~/localApi", () => ({ readLocalApi: () => null }));
 vi.mock("../hooks/useSettings", async () => {
-  const { DEFAULT_CLIENT_SETTINGS } = await import("@nowo-code-xd/contracts/settings");
+  const { DEFAULT_CLIENT_SETTINGS } = await import("@better-code/contracts/settings");
   return {
     useClientSettings: <T,>(select: (settings: typeof DEFAULT_CLIENT_SETTINGS) => T) =>
       select(DEFAULT_CLIENT_SETTINGS),
@@ -534,7 +534,7 @@ it("only activates terminal paths confirmed to exist on their environment", asyn
     act(() => fixture.surfaceOptions.at(-1)!.onLinkHover!(text, fallback));
 
   expect(canActivate("https://example.com")).toBe(true);
-  for (const branch of ["nowo/fix-html-image-details", "nowo/fix-html-…mage-details"]) {
+  for (const branch of ["better/fix-html-image-details", "better/fix-html-…mage-details"]) {
     const candidates = extractTerminalLinks(branch);
     expect(candidates.length).toBeGreaterThan(0);
     for (const candidate of candidates) {

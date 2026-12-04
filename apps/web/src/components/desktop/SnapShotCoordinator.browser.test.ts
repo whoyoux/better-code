@@ -1,5 +1,5 @@
-import { scopeProjectRef, scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import { type DesktopBridge, EnvironmentId, ProjectId, ThreadId } from "@nowo-code-xd/contracts";
+import { scopeProjectRef, scopeThreadRef } from "@better-code/client-runtime/environment";
+import { type DesktopBridge, EnvironmentId, ProjectId, ThreadId } from "@better-code/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import {

@@ -1,3 +1,3 @@
 # Server
 
-Node.js WebSocket server for the Nowo Code app.
+Node.js WebSocket server for the Better Code app.

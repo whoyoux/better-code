@@ -2,7 +2,7 @@ import type {
   DesktopHostTelemetrySnapshot,
   ResourceMonitorProcessSample,
   ResourceMonitorSnapshotEvent,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -82,8 +82,8 @@ function nativeSnapshot(input: {
       pid: MONITOR_PID,
       ppid: SERVER_PID,
       startTimeMs: 400,
-      name: "nowo-resource-monitor",
-      command: "nowo-resource-monitor",
+      name: "better-resource-monitor",
+      command: "better-resource-monitor",
       cpuTimeMs: input.sequence * 5,
     }),
   ];

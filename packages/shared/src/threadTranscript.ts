@@ -1,4 +1,4 @@
-import type { EnvironmentId, OrchestrationV2ThreadTranscript } from "@nowo-code-xd/contracts";
+import type { EnvironmentId, OrchestrationV2ThreadTranscript } from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 
 export function threadTranscriptHeader(

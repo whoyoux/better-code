@@ -1,15 +1,15 @@
-import { managedCapabilityDenial } from "@nowo-code-xd/client-runtime/contract-labels";
+import { managedCapabilityDenial } from "@better-code/client-runtime/contract-labels";
 import {
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import {
   AuthFilesystemReadScope,
   AuthTerminalOperateScope,
   type EnvironmentId,
   type ProjectId,
   type WorktreeLayoutCommand,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { msg } from "gt-react";
 
 import { m } from "./i18n/messages";

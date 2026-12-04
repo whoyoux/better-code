@@ -26,7 +26,7 @@ import * as HttpRouter from "effect/http/HttpRouter";
 import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
 
-import { buildConnectAuthorizeRequestUrl } from "@nowo-code-xd/shared/connectAuth";
+import { buildConnectAuthorizeRequestUrl } from "@better-code/shared/connectAuth";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as ExternalLauncher from "../process/externalLauncher.ts";
@@ -51,7 +51,7 @@ const boldTerminalText = (value: string): string => `\u001b[1m${value}\u001b[22m
 
 function formatLoopbackAuthorizationPrompt(authorizationUrl: string): string {
   return [
-    "Open this URL to authorize Nowo Connect:",
+    "Open this URL to authorize Better Connect:",
     `  ${authorizationUrl}`,
     "",
     `Press ${boldTerminalText("Enter")} to open it in your browser.`,
@@ -198,7 +198,7 @@ export class CloudCliCredentialRemovalError extends Schema.TaggedError<CloudCliC
   { cause: Schema.Defect() },
 ) {
   override get message(): string {
-    return "Could not remove the stored Nowo Connect CLI credential.";
+    return "Could not remove the stored Better Connect CLI credential.";
   }
 }
 
@@ -216,10 +216,10 @@ export class CloudCliCredentialRefreshError extends Schema.TaggedError<CloudCliC
 
   override get message(): string {
     return this.requiresLogin
-      ? `Could not refresh the Nowo Connect CLI credential${
+      ? `Could not refresh the Better Connect CLI credential${
           this.oauthErrorCode === undefined ? "" : ` (OAuth error: ${this.oauthErrorCode})`
-        }. Run \`nowo connect login\` to authorize again.`
-      : "Could not refresh the Nowo Connect CLI credential.";
+        }. Run \`better connect login\` to authorize again.`
+      : "Could not refresh the Better Connect CLI credential.";
   }
 }
 
@@ -230,7 +230,7 @@ export class CloudCliCredentialReadError extends Schema.TaggedError<CloudCliCred
   { cause: Schema.Defect() },
 ) {
   override get message(): string {
-    return "Could not read the stored Nowo Connect CLI credential.";
+    return "Could not read the stored Better Connect CLI credential.";
   }
 }
 
@@ -239,7 +239,7 @@ export class CloudCliAuthorizationError extends Schema.TaggedError<CloudCliAutho
   { cause: Schema.Defect() },
 ) {
   override get message(): string {
-    return "Could not authorize the Nowo Connect CLI.";
+    return "Could not authorize the Better Connect CLI.";
   }
 }
 
@@ -248,7 +248,7 @@ export class CloudCliAuthorizationTimeoutError extends Schema.TaggedError<CloudC
   { cause: Schema.Defect() },
 ) {
   override get message(): string {
-    return "Timed out waiting for Nowo Connect authorization.";
+    return "Timed out waiting for Better Connect authorization.";
   }
 }
 
@@ -257,7 +257,7 @@ export class CloudCliAuthorizationDeniedError extends Schema.TaggedError<CloudCl
   {},
 ) {
   override get message(): string {
-    return "Nowo Connect authorization was denied in the browser.";
+    return "Better Connect authorization was denied in the browser.";
   }
 }
 
@@ -285,7 +285,7 @@ export class CloudCliTokenManager extends Context.Service<
     readonly store: (token: PersistedToken) => Effect.Effect<void, CloudCliTokenManagerError>;
     readonly clear: Effect.Effect<void, CloudCliTokenManagerError>;
   }
->()("nowo/cloud/CliTokenManager/CloudCliTokenManager") {}
+>()("better-code/cloud/CliTokenManager/CloudCliTokenManager") {}
 
 function stringToBytes(value: string): Uint8Array {
   return new TextEncoder().encode(value);
@@ -523,7 +523,7 @@ export const make = Effect.gen(function* () {
         const url = new URL(request.originalUrl, metadata.redirectUri);
         const code = url.searchParams.get("code");
         if (url.searchParams.get("state") !== state || !code) {
-          return HttpServerResponse.text("Invalid Nowo Connect authorization callback.", {
+          return HttpServerResponse.text("Invalid Better Connect authorization callback.", {
             status: 400,
           });
         }

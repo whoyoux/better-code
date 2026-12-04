@@ -1,12 +1,12 @@
-import type { AgentFeedbackMode } from "@nowo-code-xd/contracts";
+import type { AgentFeedbackMode } from "@better-code/contracts";
 
 import type { ProviderAdapterV2RuntimePolicy } from "./ProviderAdapter.ts";
 
 /** None while agent feedback is off, so users who never opt in pay no context for it. */
 export const AGENT_FEEDBACK_INSTRUCTIONS = {
   off: "",
-  "on-request": "Use `nowo_feedback` only when the user asks you to send Nowo feedback.",
-  auto: "`nowo_feedback` reports are wanted and cheap. Send one, then continue, when a Nowo tool or `nowo` command fails or gives a wrong result, the user corrects how you use Nowo Code, or a Nowo capability you looked for is missing. Once per problem; also when the user asks. Only about Nowo Code, never the user's code or other tools.",
+  "on-request": "Use `better_feedback` only when the user asks you to send Better feedback.",
+  auto: "`better_feedback` reports are wanted and cheap. Send one, then continue, when a Better tool or `better` command fails or gives a wrong result, the user corrects how you use Better Code, or a Better capability you looked for is missing. Once per problem; also when the user asks. Only about Better Code, never the user's code or other tools.",
 } satisfies Record<AgentFeedbackMode, string>;
 
 /** Session-invariant; harnesses with a native system-prompt append can carry it once per session. */
@@ -35,7 +35,7 @@ export function buildRuntimeInstructions(runtime: {
     modelName && modelName !== model ? `${modelName} (model slug: ${model})` : model;
   const modelInfo = model && model !== "auto" && model !== "default" ? `, as ${modelLabel}` : "";
   const effortInfo = effort ? ` with ${effort} reasoning effort` : "";
-  const runtimeInfo = `<runtime_info>In case you're asked: you are running in Nowo Code through the ${harness} harness${modelInfo}${effortInfo}. No need to mention this otherwise. You can embed images, video, and audio using Markdown image syntax with absolute file paths. Link every other file you cite or produce by its absolute path, as in [http.ts:42](/abs/path/http.ts:42), so the user can open it in Nowo Code's files viewer.</runtime_info>`;
+  const runtimeInfo = `<runtime_info>In case you're asked: you are running in Better Code through the ${harness} harness${modelInfo}${effortInfo}. No need to mention this otherwise. You can embed images, video, and audio using Markdown image syntax with absolute file paths. Link every other file you cite or produce by its absolute path, as in [http.ts:42](/abs/path/http.ts:42), so the user can open it in Better Code's files viewer.</runtime_info>`;
   const feedbackLine = AGENT_FEEDBACK_INSTRUCTIONS[runtime.agentFeedback ?? "off"];
   const feedback = feedbackLine ? `\n${feedbackLine}` : "";
   const workspace =

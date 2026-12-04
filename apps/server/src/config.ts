@@ -8,7 +8,7 @@ import * as Path from "effect/Path";
 import type * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
-import type { OtlpEndpointSource } from "@nowo-code-xd/contracts";
+import type { OtlpEndpointSource } from "@better-code/contracts";
 import { sweepStalePendingAttachments } from "./attachmentStore.ts";
 import { markNoCopyOnWrite } from "./noCopyOnWrite.ts";
 import {
@@ -16,21 +16,21 @@ import {
   nodeProcessRuntimeAttributes,
   processServiceInstanceId,
   type SignalExport,
-} from "@nowo-code-xd/shared/observability";
-import * as OtelEnvironment from "@nowo-code-xd/shared/otelEnvironment";
+} from "@better-code/shared/observability";
+import * as OtelEnvironment from "@better-code/shared/otelEnvironment";
 import {
   type ReleaseChannel,
   releaseResourceAttributes,
-} from "@nowo-code-xd/shared/releaseResource";
+} from "@better-code/shared/releaseResource";
 import packageJson from "../package.json" with { type: "json" };
 
 // Official release workflows set this telemetry channel; other builds report dev.
-// Unlike __NOWOCODEXD_BUILD_CHANNEL__, this is not the sign-in page's latest/nightly channel.
-declare const __NOWOCODEXD_TELEMETRY_CHANNEL__: ReleaseChannel | undefined;
+// Unlike __BETTERCODE_BUILD_CHANNEL__, this is not the sign-in page's latest/nightly channel.
+declare const __BETTERCODE_TELEMETRY_CHANNEL__: ReleaseChannel | undefined;
 export const telemetryChannel: ReleaseChannel =
-  typeof __NOWOCODEXD_TELEMETRY_CHANNEL__ === "undefined"
+  typeof __BETTERCODE_TELEMETRY_CHANNEL__ === "undefined"
     ? "dev"
-    : __NOWOCODEXD_TELEMETRY_CHANNEL__;
+    : __BETTERCODE_TELEMETRY_CHANNEL__;
 
 export const DEFAULT_PORT = 3773;
 
@@ -118,7 +118,7 @@ export class ServerConfig extends Context.Service<
     readonly tailscaleServeEnabled: boolean;
     readonly tailscaleServePort: number;
   }
->()("nowo/config/ServerConfig") {
+>()("better-code/config/ServerConfig") {
   static readonly layerTest = (
     cwd: string,
     baseDirOrPrefix: string | { readonly prefix: string },
@@ -131,12 +131,12 @@ export const otlpResource = (
   config: Pick<ServerConfig["Service"], "mode" | "otelEnvironment">,
   hostName: string,
 ) => ({
-  serviceName: "nowocodexd-server",
+  serviceName: "bettercode-server",
   serviceVersion: packageJson.version,
   attributes: {
-    "service.namespace": "nowocodexd",
-    "service.runtime": "nowo-server",
-    "nowocodexd.server.managed_by": config.mode === "desktop" ? "desktop" : "standalone",
+    "service.namespace": "bettercode",
+    "service.runtime": "better-server",
+    "bettercode.server.managed_by": config.mode === "desktop" ? "desktop" : "standalone",
     "service.instance.id": processServiceInstanceId(config.otelEnvironment.resourceAttributes),
     ...releaseResourceAttributes(telemetryChannel, config.otelEnvironment.resourceAttributes),
     "host.name": config.otelEnvironment.resourceAttributes["host.name"] || hostName,

@@ -21,7 +21,7 @@ export interface ConnectDeviceRevokeRequest {
 }
 
 /**
- * With approval off, a revoked Nowo Connect device signs straight back in, so revoking offers to
+ * With approval off, a revoked Better Connect device signs straight back in, so revoking offers to
  * turn approval on first.
  */
 export function RevokeConnectDeviceDialog({
@@ -82,7 +82,7 @@ function RevokeConnectDeviceDialogPopup({
         <AlertDialogTitle>{request.title}</AlertDialogTitle>
         <AlertDialogDescription>
           <T>
-            Approval for new devices is off, so a revoked device signed in to your Nowo Connect
+            Approval for new devices is off, so a revoked device signed in to your Better Connect
             account can connect again on its own.
           </T>
         </AlertDialogDescription>

@@ -32,7 +32,7 @@ import {
   type ThreadPullRequestLink,
   isLiveSubagentShell,
   isListedThreadLineage,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";
@@ -44,8 +44,8 @@ import * as Schema from "effect/Schema";
 import * as Tracer from "effect/Tracer";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as Statement from "effect/sql/Statement";
-import { projectThreadAwarenessV2 } from "@nowo-code-xd/shared/agentAwareness";
-import { MCP_APP_OUTPUT_KEY } from "@nowo-code-xd/shared/mcpApp";
+import { projectThreadAwarenessV2 } from "@better-code/shared/agentAwareness";
+import { MCP_APP_OUTPUT_KEY } from "@better-code/shared/mcpApp";
 
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import { CodexProviderCapabilitiesV2 } from "./Adapters/CodexAdapterV2.ts";
@@ -1870,7 +1870,7 @@ it.effect("SQL queue readiness skips held runs without bypassing active work", (
   }).pipe(Effect.provide(layerTest)),
 );
 
-it.effect("SQL shells flag only an active turn blocked solely on Nowo thread waits", () =>
+it.effect("SQL shells flag only an active turn blocked solely on Better thread waits", () =>
   Effect.gen(function* () {
     const store = yield* ProjectionStore.ProjectionStoreV2;
     const threadId = yield* addRolledBackRecoveryCandidate("thread-wait");
@@ -1930,7 +1930,7 @@ it.effect("SQL shells flag only an active turn blocked solely on Nowo thread wai
       id: TurnItemId.make("item:thread-wait:active"),
       runId: run.id,
       type: "dynamic_tool" as const,
-      toolName: "mcp__nowo_code__nowo_thread_wait",
+      toolName: "mcp__better_code__better_thread_wait",
       input: { threadId: "child-thread" },
       status: "running" as const,
     };
@@ -1944,7 +1944,7 @@ it.effect("SQL shells flag only an active turn blocked solely on Nowo thread wai
     const foreign = {
       ...wait,
       id: TurnItemId.make("item:thread-wait:foreign"),
-      toolName: "weather.nowo_thread_wait",
+      toolName: "weather.better_thread_wait",
     };
     yield* updateItem(foreign);
     yield* assertBlocked(false);
@@ -2026,7 +2026,7 @@ it.effect("SQL shells flag only an active turn blocked solely on Nowo thread wai
     const delegation = {
       ...wait,
       id: TurnItemId.make("item:thread-wait:delegation"),
-      toolName: "nowo-code-thread_opencode2-adapter_delegate_task",
+      toolName: "better-code-thread_opencode2-adapter_delegate_task",
       input: { task: "Review", mode: "async" },
     };
     yield* updateItem(delegation);
@@ -2528,7 +2528,7 @@ const commandReadsSkipSettledLeafNodes = Effect.gen(function* () {
       parentCheckpointId: null,
       ordinalWithinScope: 1,
       appRunOrdinal: 1,
-      ref: CheckpointRef.make("refs/nowo/settled-leaf-nodes/1"),
+      ref: CheckpointRef.make("refs/better/settled-leaf-nodes/1"),
       status: "ready",
       files: [],
       capturedAt: now,
@@ -3501,7 +3501,7 @@ it.effect("SQL shells read a subagent family and a worktree's threads", () =>
     const store = yield* ProjectionStore.ProjectionStoreV2;
     const now = yield* DateTime.now;
     const projectId = ProjectId.make("project:family");
-    const worktreePath = "/repo/.nowocodexd/worktrees/family";
+    const worktreePath = "/repo/.bettercode/worktrees/family";
     const id = (name: string) => ThreadId.make(`thread:family:${name}`);
     const payloadOf = (input: {
       readonly name: string;
@@ -4713,7 +4713,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
           parentCheckpointId: null,
           ordinalWithinScope: 0,
           appRunOrdinal: null,
-          ref: CheckpointRef.make("refs/nowo/bounded-sql-history/0"),
+          ref: CheckpointRef.make("refs/better/bounded-sql-history/0"),
           status: "ready",
           files: [],
           capturedAt: now,
@@ -4759,7 +4759,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
           parentCheckpointId: null,
           ordinalWithinScope: 1_000,
           appRunOrdinal: null,
-          ref: CheckpointRef.make("refs/nowo/bounded-sql-history/repository/1000"),
+          ref: CheckpointRef.make("refs/better/bounded-sql-history/repository/1000"),
           status: "ready",
           files: [{ path: "src/main.ts", kind: "modified", additions: 1, deletions: 0 }],
           capturedAt: now,
@@ -5388,12 +5388,12 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
           payload: item,
         });
       for (const inline of [
-        { toolName: "nowo-code.delegate_task" },
-        { toolName: "mcp__nowo_code__delegate_task" },
+        { toolName: "better-code.delegate_task" },
+        { toolName: "mcp__better_code__delegate_task" },
         { toolName: "mcp__docs__search", output: { next: "Delegate-Task" } },
         { toolName: "view_image", viewedImagePath: "/repo/screenshot.png" },
         { toolName: "mcp__docs__chart", output: { [MCP_APP_OUTPUT_KEY]: { uri: "ui://chart" } } },
-        { toolName: "mcp__nowo-code__send_to_user" },
+        { toolName: "mcp__better-code__send_to_user" },
         // OpenCode Code Mode reports a nested send_to_user call as one `execute` item.
         { toolName: "execute", output: JSON.stringify({ sentMessage: "Draft" }) },
       ]) {
@@ -5444,7 +5444,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
       }
       // A cursor on inline output must resolve to its own row, even inside a work group.
       yield* sql`UPDATE orchestration_v2_projection_turn_items SET type = 'dynamic_tool',
-        payload_json = json_set(payload_json, '$.type', 'dynamic_tool', '$.toolName', 'nowo-code.delegate_task'),
+        payload_json = json_set(payload_json, '$.type', 'dynamic_tool', '$.toolName', 'better-code.delegate_task'),
         inline_work_output = 1 WHERE thread_id = ${threadId} AND ordinal = 4`;
       const sharedRunId = "run:bounded-sql-history:1";
       // A work page of rows that have no run leaves their inline output out too.
@@ -5506,7 +5506,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
             '$.runId', CASE WHEN ordinal <= 700 THEN 'run:bounded-sql-history:300' ELSE ${sharedRunId} END)
         WHERE thread_id = ${threadId} AND ordinal >= 100`;
       yield* sql`UPDATE orchestration_v2_projection_turn_items SET type = 'dynamic_tool',
-        payload_json = json_set(payload_json, '$.type', 'dynamic_tool', '$.toolName', 'nowo-code.delegate_task'),
+        payload_json = json_set(payload_json, '$.type', 'dynamic_tool', '$.toolName', 'better-code.delegate_task'),
         inline_work_output = 1 WHERE thread_id = ${threadId} AND ordinal = 720`;
       const beforeMissingCursor = yield* historyPage(
         threadId,
@@ -8803,7 +8803,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
   );
 
   it.effect.each([
-    ["Nowo Code's idle compaction", "agent", "server", undefined, true, "/compact"],
+    ["Better Code's idle compaction", "agent", "server", undefined, true, "/compact"],
     ["compacting on return", "user", "web", "onReturn", true, "/compact"],
     ["a typed /compact", "user", "mobile", undefined, false, "/compact"],
     ["a normalized idle command", "agent", "server", undefined, true, " \t\u00a0/COMPACT\u3000\n"],
@@ -12643,9 +12643,9 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
       });
       const link = {
         host: "github.com",
-        repository: "whoyoux/nowo-code-xd",
+        repository: "whoyoux/better-code",
         number: 7,
-        url: "https://github.com/whoyoux/nowo-code-xd/pull/7",
+        url: "https://github.com/whoyoux/better-code/pull/7",
         source: "agent" as const,
         linkedAt: DateTime.formatIso(at),
         snapshot: null,
@@ -12689,7 +12689,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
       ]);
       assert.deepEqual((yield* store.getThreadShell(threadId))?.pendingBackgroundTasks, [
         {
-          taskId: "pull-request-watch:github.com/whoyoux/nowo-code-xd#7",
+          taskId: "pull-request-watch:github.com/whoyoux/better-code#7",
           description: "Watching pull request #7",
           kind: "monitor",
           awaited: true,

@@ -1,20 +1,20 @@
 /**
  * Records an fx ACP replay transcript through the real orchestrator and FxAdapterV2.
- * Run from apps/server with fx on PATH (or NOWO_FX_BIN), signed in under HOME:
+ * Run from apps/server with fx on PATH (or BETTER_FX_BIN), signed in under HOME:
  *   node scripts/record-fx-acp-replay-fixture.ts --scenario simple
  * fx 0.0.14+ saves each recorded mode as the default in ~/.fx/settings.json; restore it after.
  */
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ProviderInstanceId, type ProviderReplayEntry } from "@nowo-code-xd/contracts";
-import { FxSettings } from "@nowo-code-xd/provider-fx/settings";
+import { ProviderInstanceId, type ProviderReplayEntry } from "@better-code/contracts";
+import { FxSettings } from "@better-code/provider-fx/settings";
 import {
   FX_DRIVER_KIND,
   makeFxAcpRuntime,
   makeFxAdapterV2,
-} from "@nowo-code-xd/provider-fx/testing";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { resolveSelfInvocation } from "@nowo-code-xd/shared/nodeRuntime";
+} from "@better-code/provider-fx/testing";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { resolveSelfInvocation } from "@better-code/shared/nodeRuntime";
 import * as Clock from "effect/Clock";
 import * as Console from "effect/Console";
 import * as Config from "effect/Config";
@@ -26,12 +26,12 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import type * as EffectAcpProtocol from "effect-acp/protocol";
 
-import { ACP_PROTOCOL } from "@nowo-code-xd/provider-acp/server/adapter";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import type * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
-import { buildRuntimeInstructions } from "@nowo-code-xd/provider-core/server/runtimeInstructions";
-import * as TestProviderHost from "@nowo-code-xd/provider-testing/TestProviderHost";
-import { checkpointWorkspace } from "@nowo-code-xd/provider-testing/replayWorkspace";
+import { ACP_PROTOCOL } from "@better-code/provider-acp/server/adapter";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import type * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
+import { buildRuntimeInstructions } from "@better-code/provider-core/server/runtimeInstructions";
+import * as TestProviderHost from "@better-code/provider-testing/TestProviderHost";
+import { checkpointWorkspace } from "@better-code/provider-testing/replayWorkspace";
 import * as ProviderAdapterRegistry from "../src/orchestration-v2/ProviderAdapterRegistry.ts";
 import { provideDeterministicTestRuntime } from "../src/orchestration-v2/testkit/DeterministicRuntime.ts";
 import { ORCHESTRATOR_REPLAY_FIXTURES } from "../src/orchestration-v2/testkit/fixtures/index.ts";
@@ -45,7 +45,8 @@ const encodeJson = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
 const decodeJson = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Unknown));
 const HOME_PLACEHOLDER = "/home/fx-replay";
 const FX_INSTANCE_ID = ProviderInstanceId.make("fx");
-const NOWO_INSTRUCTIONS_BODY = /<nowo_code_instructions>\n[\s\S]*?\n<\/nowo_code_instructions>/u;
+const BETTER_INSTRUCTIONS_BODY =
+  /<better_code_instructions>\n[\s\S]*?\n<\/better_code_instructions>/u;
 const EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/giu;
 const TOKEN = /\b(?:sk-|gho_|ghp_|xai-|vercel_)[A-Za-z0-9_-]{8,}\b/gu;
 
@@ -136,7 +137,7 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
   readonly droppedFrames: number;
 } {
   const entries: Array<ProviderReplayEntry> = [];
-  const nowoRequests = new Map<string, string>();
+  const betterRequests = new Map<string, string>();
   const agentRequests = new Map<string, string>();
   let droppedFrames = 0;
   for (const { direction, message } of wire) {
@@ -144,7 +145,7 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
     if (typeof message.method === "string") {
       const isRequest = message.id !== undefined && message.id !== null;
       if (isRequest) {
-        (direction === "outgoing" ? nowoRequests : agentRequests).set(
+        (direction === "outgoing" ? betterRequests : agentRequests).set(
           String(message.id),
           message.method,
         );
@@ -161,7 +162,7 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
       });
       continue;
     }
-    const pending = direction === "outgoing" ? agentRequests : nowoRequests;
+    const pending = direction === "outgoing" ? agentRequests : betterRequests;
     const method = pending.get(String(message.id));
     if (method === undefined) {
       droppedFrames += 1;
@@ -182,7 +183,7 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
   return { entries, droppedFrames };
 }
 
-/** Replaces Nowo-owned request content. User prompt text, clientCapabilities, and _meta stay. */
+/** Replaces Better-owned request content. User prompt text, clientCapabilities, and _meta stay. */
 function normalizeOutboundFrame(frame: Record<string, unknown>, runtimeInstructions: string) {
   const params = isRecord(frame.params) ? frame.params : undefined;
   if (params === undefined) return frame;
@@ -217,8 +218,8 @@ function normalizeOutboundFrame(frame: Record<string, unknown>, runtimeInstructi
               ? {
                   ...part,
                   text: part.text.replace(
-                    NOWO_INSTRUCTIONS_BODY,
-                    "<nowo_code_instructions>\n<any>\n</nowo_code_instructions>",
+                    BETTER_INSTRUCTIONS_BODY,
+                    "<better_code_instructions>\n<any>\n</better_code_instructions>",
                   ),
                 }
               : part,
@@ -330,7 +331,10 @@ function normalizeEntries(input: {
 const DEFAULT_FX_SETTINGS = Schema.decodeSync(FxSettings)({});
 
 const RecorderEnv = Config.all({
-  NOWO_FX_BIN: Config.String("NOWO_FX_BIN").pipe(Config.option, Config.map(Option.getOrUndefined)),
+  BETTER_FX_BIN: Config.String("BETTER_FX_BIN").pipe(
+    Config.option,
+    Config.map(Option.getOrUndefined),
+  ),
   HOME: Config.String("HOME").pipe(Config.option, Config.map(Option.getOrUndefined)),
   USER: Config.String("USER").pipe(Config.option, Config.map(Option.getOrUndefined)),
   AI_GATEWAY_API_KEY: Config.String("AI_GATEWAY_API_KEY").pipe(
@@ -378,7 +382,7 @@ const recordScenario = Effect.fn("recordFxScenario")(function* (fixtureName: str
   };
 
   const tee = makeWireTee();
-  const settings = { ...DEFAULT_FX_SETTINGS, binaryPath: recorderEnv.NOWO_FX_BIN ?? "fx" };
+  const settings = { ...DEFAULT_FX_SETTINGS, binaryPath: recorderEnv.BETTER_FX_BIN ?? "fx" };
   const layerRegistry = ProviderAdapterRegistry.layerFromAdaptersEffect(
     Effect.gen(function* () {
       const environment = yield* HostProcess.Environment;
@@ -484,7 +488,7 @@ const recordScenario = Effect.fn("recordFxScenario")(function* (fixtureName: str
       generatedBy: "live-fx-recorder",
       fxVersion: initializeAgent.version ?? "unknown",
       normalization:
-        "Session ids are fx-session-NN, the workspace is <workspace>, HOME is /home/fx-replay and the recording user is fx-replay. Nowo-owned prompt text, MCP servers and initialize params other than clientCapabilities and _meta are <any>. User skill names, emails and token-shaped strings are removed. Timestamps are kept as recorded.",
+        "Session ids are fx-session-NN, the workspace is <workspace>, HOME is /home/fx-replay and the recording user is fx-replay. Better-owned prompt text, MCP servers and initialize params other than clientCapabilities and _meta are <any>. User skill names, emails and token-shaped strings are removed. Timestamps are kept as recorded.",
       droppedFrames,
     },
     entries: [

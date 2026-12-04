@@ -1,4 +1,4 @@
-import { NOWOCHAT_PLAN_TUNNEL_LIMITS } from "@nowo-code-xd/contracts/relay";
+import { BETTERCHAT_PLAN_TUNNEL_LIMITS } from "@better-code/contracts/relay";
 import { TriangleAlertIcon } from "lucide-react";
 import { msg, T, useGT } from "gt-react";
 import type { ReactNode } from "react";
@@ -13,25 +13,25 @@ import { Skeleton } from "../ui/skeleton";
 // Above this, one slot per tunnel is too thin to read, so the bar fills instead.
 const MAX_SEGMENTS = 10;
 
-export const NOWOCHAT_SUBSCRIPTION_URL = "https://chat.nowocodexd.invalid/settings/subscription";
+export const BETTERCHAT_SUBSCRIPTION_URL = "https://chat.bettercode.invalid/settings/subscription";
 
 /** Components pass `useMessages()` so the copy follows a language switch. */
 export function tunnelUpgradeCopy(
   upgrade: Exclude<ManagedTunnelUpgrade, null>,
   resolve: MessageResolver = m,
 ): string {
-  const { pro, premier } = NOWOCHAT_PLAN_TUNNEL_LIMITS;
+  const { pro, premier } = BETTERCHAT_PLAN_TUNNEL_LIMITS;
   switch (upgrade) {
     case "link":
       return resolve(
-        msg`Link Nowo Chat Pro for up to ${{ pro }} tunnels, or Premier for up to ${{ premier }}.`,
+        msg`Link Better Chat Pro for up to ${{ pro }} tunnels, or Premier for up to ${{ premier }}.`,
       );
     case "pro":
       return resolve(
-        msg`Upgrade to Nowo Chat Pro for up to ${{ pro }} tunnels, or Premier for up to ${{ premier }}.`,
+        msg`Upgrade to Better Chat Pro for up to ${{ pro }} tunnels, or Premier for up to ${{ premier }}.`,
       );
     case "premier":
-      return resolve(msg`Upgrade to Nowo Chat Premier for up to ${{ premier }} tunnels.`);
+      return resolve(msg`Upgrade to Better Chat Premier for up to ${{ premier }} tunnels.`);
   }
 }
 
@@ -72,7 +72,7 @@ export function TunnelUsageMeter({
       </div>
       <div
         role="meter"
-        aria-label={gt`Nowo Connect tunnels in use`}
+        aria-label={gt`Better Connect tunnels in use`}
         aria-valuemin={0}
         aria-valuemax={limit}
         aria-valuenow={used}
@@ -101,25 +101,25 @@ export function TunnelUsageMeter({
 /** Shown when the relay refuses a new tunnel because the account is at its cap. */
 export function TunnelLimitAlert({
   upgrade,
-  onLinkNowoChat,
+  onLinkBetterChat,
   onManageTunnels,
 }: {
   readonly upgrade: ManagedTunnelUpgrade;
-  readonly onLinkNowoChat: (() => void) | null;
+  readonly onLinkBetterChat: (() => void) | null;
   readonly onManageTunnels: (() => void) | null;
 }) {
   const gt = useGT();
   const action =
-    upgrade === "link" && onLinkNowoChat ? (
-      <Button size="sm" onClick={onLinkNowoChat}>
-        <T>Link Nowo Chat</T>
+    upgrade === "link" && onLinkBetterChat ? (
+      <Button size="sm" onClick={onLinkBetterChat}>
+        <T>Link Better Chat</T>
       </Button>
     ) : upgrade === "pro" || upgrade === "premier" ? (
       <Button
         size="sm"
-        render={<a href={NOWOCHAT_SUBSCRIPTION_URL} target="_blank" rel="noopener noreferrer" />}
+        render={<a href={BETTERCHAT_SUBSCRIPTION_URL} target="_blank" rel="noopener noreferrer" />}
       >
-        <T>Upgrade on Nowo Chat</T>
+        <T>Upgrade on Better Chat</T>
       </Button>
     ) : onManageTunnels ? (
       <Button size="sm" variant="outline" onClick={onManageTunnels}>
@@ -134,9 +134,9 @@ export function TunnelLimitAlert({
       </AlertTitle>
       <AlertDescription>
         {upgrade === "link"
-          ? gt`Switch to Tailscale or get more tunnels by linking your Nowo Chat sub (sorry!)`
+          ? gt`Switch to Tailscale or get more tunnels by linking your Better Chat sub (sorry!)`
           : upgrade
-            ? gt`Switch to Tailscale or get more tunnels by upgrading your Nowo Chat sub (sorry!)`
+            ? gt`Switch to Tailscale or get more tunnels by upgrading your Better Chat sub (sorry!)`
             : gt`Switch to Tailscale or deregister an environment you no longer use (sorry!)`}
       </AlertDescription>
       {action ? <AlertAction>{action}</AlertAction> : null}

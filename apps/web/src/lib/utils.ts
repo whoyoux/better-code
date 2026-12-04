@@ -1,5 +1,5 @@
-import { MessageId, ProjectId, ThreadId } from "@nowo-code-xd/contracts";
-import { isMacPlatform } from "@nowo-code-xd/shared/keybindings";
+import { MessageId, ProjectId, ThreadId } from "@better-code/contracts";
+import { isMacPlatform } from "@better-code/shared/keybindings";
 import { type CxOptions, cx } from "class-variance-authority";
 import * as Hex from "effect/encoding/Hex";
 import { msg } from "gt-react";

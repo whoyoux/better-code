@@ -1,15 +1,12 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
-import type { ScopedThreadRef } from "@nowo-code-xd/contracts";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
+import type { ScopedThreadRef } from "@better-code/contracts";
 import {
   pullRequestLinkProject,
   resolveLinkPullRequestInput,
-} from "@nowo-code-xd/client-runtime/pull-request-link-input";
-import { scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
+} from "@better-code/client-runtime/pull-request-link-input";
+import { scopedThreadKey } from "@better-code/client-runtime/environment";
 import { useAtomValue } from "@effect/atom-react";
-import {
-  settlePromise,
-  squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { useRef, useState } from "react";
 import { m } from "~/i18n/messages";

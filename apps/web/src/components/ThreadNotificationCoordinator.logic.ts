@@ -1,7 +1,7 @@
 import {
   effectiveSnoozed,
   type ThreadSnoozeShell,
-} from "@nowo-code-xd/client-runtime/state/thread-settled";
+} from "@better-code/client-runtime/state/thread-settled";
 
 export type ThreadNotificationKind = "input" | "completion";
 

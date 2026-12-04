@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { EnvironmentId, ProviderInstanceId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ProviderInstanceId } from "@better-code/contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { useGT } from "gt-react";

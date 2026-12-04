@@ -10,14 +10,14 @@ import {
   type OrchestrationV2RunAttempt,
   type OrchestrationV2Subagent,
   type OrchestrationV2TurnItem,
-} from "@nowo-code-xd/contracts";
-import { subagentHoldsCompletion } from "@nowo-code-xd/provider-core/server/subagentProjection";
-import { backgroundWorkHoldsCompletion } from "@nowo-code-xd/shared/orchestrationV2PendingBackgroundWork";
+} from "@better-code/contracts";
+import { subagentHoldsCompletion } from "@better-code/provider-core/server/subagentProjection";
+import { backgroundWorkHoldsCompletion } from "@better-code/shared/orchestrationV2PendingBackgroundWork";
 import * as DateTime from "effect/DateTime";
 import {
   latestRootProviderFailure,
   runRanAfter,
-} from "@nowo-code-xd/shared/orchestrationV2ThreadError";
+} from "@better-code/shared/orchestrationV2ThreadError";
 
 type Work = OrchestrationV2RestartCancelledBackgroundWork;
 type Attempt = Pick<OrchestrationV2RunAttempt, "id" | "runId">;
@@ -138,7 +138,7 @@ export function cancelledRosterTaskWork(task: OrchestrationV2PendingBackgroundTa
 
 const MAX_NOTE_ENTRIES = 10;
 
-/** Why background work stopped: a Nowo server restart, or the provider process exiting under a live server. */
+/** Why background work stopped: a Better server restart, or the provider process exiting under a live server. */
 export type BackgroundWorkLossCause = "server_restart" | "provider_exit";
 
 /** Bounds entries and labels to protect the context budget. */
@@ -148,7 +148,7 @@ export function restartCancelledBackgroundWorkNote(
 ): string {
   const omitted = work.length - MAX_NOTE_ENTRIES;
   return [
-    `Note: ${cause === "provider_exit" ? "the agent runtime process exited" : "the Nowo server restarted"}, and this background work was cancelled before it finished. It will not report back on its own, so resume or restart what you still need and wait for its result:`,
+    `Note: ${cause === "provider_exit" ? "the agent runtime process exited" : "the Better server restarted"}, and this background work was cancelled before it finished. It will not report back on its own, so resume or restart what you still need and wait for its result:`,
     ...work.slice(0, MAX_NOTE_ENTRIES).map((entry) => `- ${entry.kind}: ${entry.label}`),
     ...(omitted > 0 ? [`- and ${omitted} more`] : []),
   ].join("\n");

@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { SourceControlProviderKind } from "@better-code/contracts";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -7,11 +7,11 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Result from "effect/Result";
 import * as Semaphore from "effect/Semaphore";
-import { SourceControlProviderError } from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
+import { SourceControlProviderError } from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
 import * as ForgejoCli from "./ForgejoCli.ts";
-import * as SourceControlProvider from "@nowo-code-xd/source-control-core/server/SourceControlProvider";
+import * as SourceControlProvider from "@better-code/source-control-core/server/SourceControlProvider";
 import {
   combinedAuthOutput,
   firstSafeAuthLine,
@@ -21,11 +21,11 @@ import {
   type SourceControlAuthProbeInput,
   type SourceControlCliDiscoverySpec,
   type SourceControlManagedCliDiscoverySpec,
-} from "@nowo-code-xd/source-control-core/server/discovery";
+} from "@better-code/source-control-core/server/discovery";
 import {
   parseGitRemoteHost,
   unknownRemoteProvider,
-} from "@nowo-code-xd/source-control-core/shared/definition";
+} from "@better-code/source-control-core/shared/definition";
 import { ForgejoPullRequestSchema, toForgejoChangeRequest } from "./forgejoPullRequests.ts";
 import * as ForgejoChangeRequestTemplate from "./forgejoChangeRequestTemplate.ts";
 

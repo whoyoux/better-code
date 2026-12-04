@@ -14,12 +14,12 @@ import * as Semaphore from "effect/Semaphore";
 import * as NodePath from "node:path";
 import { FetchHttpClient, HttpClient, HttpClientError, HttpClientRequest } from "effect/http";
 import { ChildProcessSpawner } from "effect/process";
-import { VcsProcessExitError } from "@nowo-code-xd/contracts";
-import { decodeJsonResult } from "@nowo-code-xd/shared/schemaJson";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
-import { collectUint8StreamText } from "@nowo-code-xd/provider-core/server/collectStreamText";
-import type { SourceControlProviderContext } from "@nowo-code-xd/source-control-core/server/SourceControlProvider";
+import { VcsProcessExitError } from "@better-code/contracts";
+import { decodeJsonResult } from "@better-code/shared/schemaJson";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
+import { collectUint8StreamText } from "@better-code/provider-core/server/collectStreamText";
+import type { SourceControlProviderContext } from "@better-code/source-control-core/server/SourceControlProvider";
 
 // A Gitea list page can hold 50 pull request bodies; gt's output is otherwise capped at 1 MB.
 const API_MAX_OUTPUT_BYTES = 16 * 1024 * 1024;
@@ -219,7 +219,7 @@ export class ForgejoCli extends Context.Service<
       input: ForgejoApiInput,
     ) => Effect.Effect<SourceControlHost.SourceControlProcessOutput, ForgejoCliError>;
   }
->()("@nowo-code-xd/source-control-forgejo/server/ForgejoCli") {}
+>()("@better-code/source-control-forgejo/server/ForgejoCli") {}
 
 export const NO_DEFAULT_GT_SERVER =
   "Several gt servers are signed in and gt's default server has no account. Choose one with `gt config set default_host <server-url>`.";
@@ -450,7 +450,8 @@ export const make = Effect.gen(function* () {
         return yield* new ForgejoCliError({
           command: "gt",
           cwd: input.cwd,
-          detail: "`gt auth status` failed. Run it on the Nowo Code server to see what gt reports.",
+          detail:
+            "`gt auth status` failed. Run it on the Better Code server to see what gt reports.",
         });
       // Only a rejected command says so; a gt that could not be asked fails as it did.
       if (!isVcsProcessExitError(version.failure.cause)) return yield* version.failure;

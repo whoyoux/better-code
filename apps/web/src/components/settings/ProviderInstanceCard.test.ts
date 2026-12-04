@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { SecretProviderId, type ServerProviderModel } from "@nowo-code-xd/contracts";
+import { SecretProviderId, type ServerProviderModel } from "@better-code/contracts";
 
 import {
   deriveProviderModelsForDisplay,

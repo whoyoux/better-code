@@ -1,5 +1,5 @@
-import { GitCommandError } from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { GitCommandError } from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
@@ -190,7 +190,7 @@ export const removeLinkedWorktree = Effect.fn("WorktreeRemoval.removeLinkedWorkt
   );
   if (!pointsBack || !(yield* samePath(path.dirname(adminDir), path.join(commonDir, "worktrees"))))
     return yield* notAWorktree;
-  // Git counts the file's existence as a lock. Nowo passes at most one
+  // Git counts the file's existence as a lock. Better passes at most one
   // `--force`, which never removes a locked worktree. Anything but a
   // confirmed absence refuses.
   const lockFile = path.join(adminDir, "locked");

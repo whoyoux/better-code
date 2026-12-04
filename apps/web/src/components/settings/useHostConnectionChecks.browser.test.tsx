@@ -1,4 +1,4 @@
-import { DeviceHostUnavailableError, EnvironmentId } from "@nowo-code-xd/contracts";
+import { DeviceHostUnavailableError, EnvironmentId } from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { describe, expect, it, vi } from "vite-plus/test";

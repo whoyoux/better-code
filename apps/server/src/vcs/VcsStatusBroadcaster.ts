@@ -28,11 +28,11 @@ import type {
   VcsStatusResult,
   VcsStatusStreamEvent,
   VcsStatusSubscriptionInput,
-} from "@nowo-code-xd/contracts";
-import { DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL } from "@nowo-code-xd/contracts";
-import { mergeGitStatusParts } from "@nowo-code-xd/shared/git";
-import * as KeyedLock from "@nowo-code-xd/shared/KeyedLock";
-import { resolveProjectSettings } from "@nowo-code-xd/shared/projectSettings";
+} from "@better-code/contracts";
+import { DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL } from "@better-code/contracts";
+import { mergeGitStatusParts } from "@better-code/shared/git";
+import * as KeyedLock from "@better-code/shared/KeyedLock";
+import { resolveProjectSettings } from "@better-code/shared/projectSettings";
 
 import * as BackgroundPolicy from "../background/BackgroundPolicy.ts";
 import * as GitWorkflowService from "../git/GitWorkflowService.ts";
@@ -176,7 +176,7 @@ interface ActiveRemotePoller {
 
 export class VcsAutoPullPolicy extends Context.Reference<{
   readonly isEnabled: (cwd: string) => Effect.Effect<boolean, never>;
-}>("nowo/vcs/VcsAutoPullPolicy", {
+}>("better/vcs/VcsAutoPullPolicy", {
   defaultValue: () => ({ isEnabled: () => Effect.succeed(false) }),
 }) {}
 
@@ -248,7 +248,7 @@ export class VcsStatusBroadcaster extends Context.Service<
       input: VcsStatusSubscriptionInput,
     ) => Stream.Stream<VcsStatusStreamEvent, GitManagerServiceError>;
   }
->()("nowo/vcs/VcsStatusBroadcaster") {}
+>()("better-code/vcs/VcsStatusBroadcaster") {}
 
 function fingerprintStatusPart(status: unknown): string {
   return JSON.stringify(status);
@@ -1135,7 +1135,7 @@ export const make = Effect.gen(function* () {
       ),
   );
 
-  // A checkout outside Nowo Code, such as `git switch` in the terminal, calls no refresh RPC.
+  // A checkout outside Better Code, such as `git switch` in the terminal, calls no refresh RPC.
   // Rereading remote too, without a fetch, sends the new branch with its own PR and counts.
   const publishCheckedOutRef = Effect.fn("VcsStatusBroadcaster.publishCheckedOutRef")(function* (
     cwd: string,

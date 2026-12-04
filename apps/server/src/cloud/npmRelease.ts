@@ -2,9 +2,9 @@ import {
   ServerNpmReleaseError,
   ServerNpmReleaseInput,
   type ServerNpmRelease,
-} from "@nowo-code-xd/contracts";
-import { npmReleaseDatabaseMigration } from "@nowo-code-xd/shared/cliRelease";
-import { resolveCommandPath } from "@nowo-code-xd/shared/shell";
+} from "@better-code/contracts";
+import { npmReleaseDatabaseMigration } from "@better-code/shared/cliRelease";
+import { resolveCommandPath } from "@better-code/shared/shell";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -20,9 +20,9 @@ import * as ProcessRunner from "../processRunner.ts";
 const Version = Schema.String.check(Schema.isPattern(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/));
 const Manifest = Schema.Struct({
   version: Version,
-  nowocodexd: Schema.optionalKey(Schema.Unknown),
+  bettercode: Schema.optionalKey(Schema.Unknown),
 });
-// npm prints a bare version string when the release has no `nowocodexd` field.
+// npm prints a bare version string when the release has no `bettercode` field.
 const decodeManifest = Schema.decodeUnknownOption(
   Schema.fromJsonString(Schema.Union([Manifest, Schema.Tuple([Manifest]), Version])),
 );
@@ -38,7 +38,7 @@ export class NpmRelease extends Context.Service<
       input: ServerNpmReleaseInput,
     ) => Effect.Effect<ServerNpmRelease | null, ServerNpmReleaseError>;
   }
->()("nowo/cloud/npmRelease") {}
+>()("better-code/cloud/npmRelease") {}
 
 function toRelease(spec: string, json: string) {
   const decoded = Option.getOrUndefined(decodeManifest(json));
@@ -66,7 +66,7 @@ export const make = Effect.fn("NpmRelease.make")(function* () {
       reason: "npm is not installed and the public npm registry could not be reached.",
     });
     const json = yield* Effect.gen(function* () {
-      const response = yield* http.get(`https://registry.npmjs.org/nowo/${spec}`);
+      const response = yield* http.get(`https://registry.npmjs.org/better/${spec}`);
       if (response.status === 404) return Option.none<string>();
       if (response.status < 200 || response.status >= 300) return yield* unreachable;
       return Option.some(yield* response.text);
@@ -90,7 +90,7 @@ export const make = Effect.fn("NpmRelease.make")(function* () {
           runner.run({
             command: npmPath,
             // Named fields keep the output small; the full package document grows with every release.
-            args: ["view", "--global", "--json", `nowo@${spec}`, "version", "nowocodexd"],
+            args: ["view", "--global", "--json", `better@${spec}`, "version", "bettercode"],
             timeout: Duration.seconds(15),
             maxOutputBytes: 256 * 1024,
           }),

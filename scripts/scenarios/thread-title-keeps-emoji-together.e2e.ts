@@ -1,10 +1,10 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
-test("A new thread title does not split a joined emoji", WEB, async ({ nowo, app, screen }) => {
-  await nowo.project("demo");
-  await nowo.open();
+test("A new thread title does not split a joined emoji", WEB, async ({ better, app, screen }) => {
+  await better.project("demo");
+  await better.open();
 
   const prefix = "Please review the changes we made in this module";
   const composer = screen.getByRole("textbox");

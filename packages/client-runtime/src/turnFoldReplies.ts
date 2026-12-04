@@ -1,5 +1,5 @@
-import type { OrchestrationV2TurnItem } from "@nowo-code-xd/contracts";
-import { looksLikeInterimNarration } from "@nowo-code-xd/shared/orchestrationV2Timeline";
+import type { OrchestrationV2TurnItem } from "@better-code/contracts";
+import { looksLikeInterimNarration } from "@better-code/shared/orchestrationV2Timeline";
 
 type AssistantMessagePhase = Extract<
   OrchestrationV2TurnItem,
@@ -29,7 +29,7 @@ const QUESTION_TOOL_RE = /(?:^|[._:/-])(?:askuserquestion|ask_question)$/i;
 const INTERACTIVE_PAUSE_TOOL_RE = /(?:^|[._:/-])(?:askuserquestion|ask_question|request_secret)$/i;
 // Tools an agent calls to wait or tidy up after it has already answered.
 const HOUSEKEEPING_TOOL_RE =
-  /(?:^|[._:/-])(?:watch_pull_request|unwatch_pull_request|link_pull_requests?|link_issue|nowo_background_wait|taskstop|manage_task|nowo_preview_close|preview_close|device_close|nowo_thread_organize)$/i;
+  /(?:^|[._:/-])(?:watch_pull_request|unwatch_pull_request|link_pull_requests?|link_issue|better_background_wait|taskstop|manage_task|better_preview_close|preview_close|device_close|better_thread_organize)$/i;
 const MAX_HOUSEKEEPING_TOOLS = 4;
 const MIN_ANSWER_LENGTH = 180;
 

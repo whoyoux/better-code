@@ -6,7 +6,7 @@ import type {
   ResourceTelemetryHistoryBucket,
   ResourceTelemetryProcess,
   ResourceTelemetryProcessSummary,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 
@@ -255,9 +255,9 @@ export function buildResourceTelemetryHistory(
     );
     aggregateSamples.push({
       sampledAtMs: snapshot.sampledAtUnixMs,
-      cpuPercent: merged.groups.allNowo.currentCpuPercent,
-      rssBytes: merged.groups.allNowo.currentRssBytes,
-      processCount: merged.groups.allNowo.processCount,
+      cpuPercent: merged.groups.allBetter.currentCpuPercent,
+      rssBytes: merged.groups.allBetter.currentRssBytes,
+      processCount: merged.groups.allBetter.processCount,
       ioReadBytes: deltas.reduce((total, process) => total + process.ioReadBytes, 0),
       ioWriteBytes: deltas.reduce((total, process) => total + process.ioWriteBytes, 0),
     });

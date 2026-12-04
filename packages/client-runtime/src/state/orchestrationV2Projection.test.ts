@@ -15,7 +15,7 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 
 import { applyOrchestrationV2ProjectionEvent } from "./orchestrationV2Projection.ts";
@@ -110,9 +110,9 @@ describe("applyOrchestrationV2ProjectionEvent", () => {
   it("applies a compact PR sync without replacing other links or thread metadata", () => {
     const link = (number: number): ThreadPullRequestLink => ({
       host: "github.com",
-      repository: "whoyoux/nowo-code-xd",
+      repository: "whoyoux/better-code",
       number,
-      url: `https://github.com/whoyoux/nowo-code-xd/pull/${number}`,
+      url: `https://github.com/whoyoux/better-code/pull/${number}`,
       source: "manual",
       linkedAt: DateTime.formatIso(now),
       snapshot: null,

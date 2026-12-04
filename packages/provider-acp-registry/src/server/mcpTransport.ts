@@ -9,8 +9,8 @@ const COMMAND_CODE_ENTRY_POINTS = [
 ];
 
 /**
- * Agents that take Nowo's MCP endpoint over ACP HTTP: Command Code cannot start the stdio
- * bridge on Windows, where it spawns MCP commands through cmd.exe and the unquoted Nowo
+ * Agents that take Better's MCP endpoint over ACP HTTP: Command Code cannot start the stdio
+ * bridge on Windows, where it spawns MCP commands through cmd.exe and the unquoted Better
  * executable path splits at the space.
  */
 export function prefersHttpMcpTransport(settings: AcpRegistrySettings): boolean {

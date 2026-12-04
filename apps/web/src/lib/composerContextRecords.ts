@@ -1,13 +1,13 @@
 import {
   capitalizeTerm,
   sourceControlClients,
-} from "@nowo-code-xd/client-runtime/source-control-clients";
+} from "@better-code/client-runtime/source-control-clients";
 import {
   COMPOSER_CONTEXT_PREVIEW_COMMENT_MAX_CHARS,
   COMPOSER_CONTEXT_REVIEW_DIFF_MAX_CHARS,
   COMPOSER_CONTEXT_REVIEW_TEXT_MAX_CHARS,
   COMPOSER_CONTEXT_TERMINAL_TEXT_MAX_CHARS,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type {
   ChatFileAttachment,
   ChatImageAttachment,
@@ -27,15 +27,15 @@ import type {
   TerminalContextRecord,
   ThreadContextRecord,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { mFallback, msg, plural as gtPlural, part, select } from "gt-react";
-import { upgradeLegacyContextMessage } from "@nowo-code-xd/shared/composerContextLegacy";
-import { encodeComposerContextFragment } from "@nowo-code-xd/shared/composerContextClipboard";
+import { upgradeLegacyContextMessage } from "@better-code/shared/composerContextLegacy";
+import { encodeComposerContextFragment } from "@better-code/shared/composerContextClipboard";
 import {
   collectComposerContextReferences,
   sanitizeComposerContextLabel,
   toKindScopedComposerContextId,
-} from "@nowo-code-xd/shared/composerContextReferences";
+} from "@better-code/shared/composerContextReferences";
 
 import {
   type ComposerContextReference,

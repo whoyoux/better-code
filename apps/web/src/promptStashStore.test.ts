@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { EnvironmentId, MessageId, ThreadId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, MessageId, ThreadId } from "@better-code/contracts";
 import {
   collectAssistantCitations,
   serializeAssistantCitation,
-} from "@nowo-code-xd/shared/assistantCitations";
+} from "@better-code/shared/assistantCitations";
 
 import { removeLocalStorageItem } from "./hooks/useLocalStorage";
 import { createMemoryStorage } from "./lib/storage";
@@ -386,7 +386,7 @@ describe("prompt stash context records", () => {
             {
               id: "entry-records",
               createdAt: "2026-01-01T00:00:00.000Z",
-              prompt: "see [Terminal 1 line 4](nowo-context://v1/terminal/ctx-1)",
+              prompt: "see [Terminal 1 line 4](better-context://v1/terminal/ctx-1)",
               attachments: [],
               droppedImageNames: [],
               records,

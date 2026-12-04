@@ -4,9 +4,9 @@ import * as NodePath from "node:path";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { NodeHttpServer } from "@effect/platform-node";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import type { ExecutionEnvironmentDescriptor } from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as NetService from "@nowo-code-xd/shared/Net";
+import type { ExecutionEnvironmentDescriptor } from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as NetService from "@better-code/shared/Net";
 import { expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -41,7 +41,7 @@ it.effect("links a file of environments, reports each line, and fails when one d
   Effect.scoped(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-environment-cli-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "better-environment-cli-" });
       const { settingsPath } = yield* ServerConfig.deriveServerPaths(baseDir, undefined);
       yield* fs.makeDirectory(NodePath.dirname(settingsPath), { recursive: true });
       yield* fs.writeFileString(settingsPath, JSON.stringify({ linkedEnvironmentsEnabled: true }));
@@ -149,7 +149,7 @@ it.effect(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const baseDir = yield* fs.makeTempDirectoryScoped({
-          prefix: "nowo-environment-unlink-cli-",
+          prefix: "better-environment-unlink-cli-",
         });
 
         const error = yield* runCli(["environment", "unlink", "--base-dir", baseDir, " "]).pipe(

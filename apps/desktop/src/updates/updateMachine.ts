@@ -3,7 +3,7 @@ import type {
   DesktopUpdateChannel,
   DesktopUpdateReleaseNote,
   DesktopUpdateState,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 function nextStatusAfterDownloadFailure(
   currentState: DesktopUpdateState,

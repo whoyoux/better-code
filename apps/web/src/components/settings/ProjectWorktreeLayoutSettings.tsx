@@ -1,10 +1,10 @@
-import { managedCapabilityDenial } from "@nowo-code-xd/client-runtime/contract-labels";
-import { squashAtomCommandFailure } from "@nowo-code-xd/client-runtime/state/runtime";
+import { managedCapabilityDenial } from "@better-code/client-runtime/contract-labels";
+import { squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
 import {
   AuthTerminalOperateScope,
   type WorktreeLayoutCommand,
   type WorktreeLayoutCommandKind,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 
@@ -26,7 +26,7 @@ const COMMAND_TITLES: Record<WorktreeLayoutCommandKind, string> = {
   remove: msg("Remove command"),
 };
 
-/** The `worktreeLayout` commands each checkout's `nowocodexd.json` declares, and whether they may run. */
+/** The `worktreeLayout` commands each checkout's `bettercode.json` declares, and whether they may run. */
 export function ProjectWorktreeLayoutSettings({
   members,
 }: {
@@ -119,7 +119,7 @@ function CheckoutWorktreeLayout({
       <p className="px-3 py-2.5 text-xs text-muted-foreground sm:px-4">
         {policyDenial ?? (
           <T>
-            This project's <code>nowocodexd.json</code> sets up worktree threads with its own
+            This project's <code>bettercode.json</code> sets up worktree threads with its own
             commands. They run on this environment's machine with your permissions, and only as
             approved here: a command whose text changes needs approval again.
           </T>

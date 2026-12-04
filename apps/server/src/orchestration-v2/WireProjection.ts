@@ -10,18 +10,18 @@ import type {
   OrchestrationV2ThreadProjection,
   OrchestrationV2ThreadStreamItem,
   OrchestrationV2TurnItem,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   dedupeSubagentBodies,
   dedupeTurnItemBodies,
-} from "@nowo-code-xd/shared/orchestrationV2DedupedBodies";
-import { MCP_APP_OUTPUT_KEY, readMcpAppReference } from "@nowo-code-xd/shared/mcpApp";
+} from "@better-code/shared/orchestrationV2DedupedBodies";
+import { MCP_APP_OUTPUT_KEY, readMcpAppReference } from "@better-code/shared/mcpApp";
 import {
   commandIndicatesFailure,
   compactDynamicToolOutput,
   omitToolOutputImageData,
   toolOutputImages,
-} from "@nowo-code-xd/shared/toolOutput";
+} from "@better-code/shared/toolOutput";
 
 // A checkpoint over vendored or generated trees can list 15k+ files; the card needs a prefix.
 const MAX_WIRE_CHECKPOINT_FILES = 200;

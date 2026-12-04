@@ -1,9 +1,5 @@
 import { resolveManagedCodexHomeLayout } from "./CodexManagedHome.ts";
-import {
-  CodexSettings,
-  ProviderSetupError,
-  type ProviderInstanceId,
-} from "@nowo-code-xd/contracts";
+import { CodexSettings, ProviderSetupError, type ProviderInstanceId } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -12,7 +8,7 @@ import * as ServerConfig from "../config.ts";
 import { resolveLocalOrigin } from "../startupAccess.ts";
 import * as CodexManagedTokenBroker from "./CodexManagedTokenBroker.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
-import { resolveSelfInvocation, selfInvocationArgs } from "@nowo-code-xd/shared/nodeRuntime";
+import { resolveSelfInvocation, selfInvocationArgs } from "@better-code/shared/nodeRuntime";
 import * as CodexInstallation from "./CodexInstallation.ts";
 import { makeCodexChatGptAuth } from "./CodexChatGptAuth.ts";
 import { COMMAND_TIMEOUT_MS } from "./CodexManagedTokenProtocol.ts";
@@ -74,7 +70,7 @@ export const makeCodexManagedRuntime = Effect.fn("makeCodexManagedRuntime")(func
             instanceId: options.instanceId,
             operation: "runtime",
             detail:
-              "Could not prepare the private managed Codex token listener. Restart Nowo and retry.",
+              "Could not prepare the private managed Codex token listener. Restart Better and retry.",
             cause,
           }),
       ),
@@ -120,13 +116,13 @@ export const makeCodexManagedRuntime = Effect.fn("makeCodexManagedRuntime")(func
           }),
       ),
     );
-    // Ambient CLI overrides cannot redirect a Nowo-owned token to a different provider.
+    // Ambient CLI overrides cannot redirect a Better-owned token to a different provider.
     const environment: NodeJS.ProcessEnv = {
       ...options.environment,
       CODEX_HOME: homePath,
     };
     delete environment.ACCESS_TOKEN;
-    delete environment.NOWOCODEXD_CODEX_LAUNCH_ARGS;
+    delete environment.BETTERCODE_CODEX_LAUNCH_ARGS;
     delete environment.OPENAI_API_KEY;
     delete environment.OPENAI_BASE_URL;
     return {

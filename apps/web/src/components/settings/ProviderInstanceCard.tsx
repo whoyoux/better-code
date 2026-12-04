@@ -31,13 +31,13 @@ import {
   type SecretReference,
   type ServerProvider,
   type ServerProviderModel,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import {
   type CustomModelDefinition,
   readCustomModelEntries,
   toCustomModelSetting,
-} from "@nowo-code-xd/shared/model";
+} from "@better-code/shared/model";
 import { cn } from "../../lib/utils";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import { useStableCallback } from "../../hooks/useStableCallback";
@@ -50,12 +50,12 @@ import { Popover, PopoverPopup, PopoverTrigger } from "../ui/popover";
 import { Switch } from "../ui/switch";
 import { ManagedControl, ManagedNotice } from "../ManagedPolicy";
 import { managedInstanceLocks, useManagedPolicy } from "../../state/managedPolicy";
-import { disallowedProviderMessage, isManagedDriverAllowed } from "@nowo-code-xd/contracts";
+import { disallowedProviderMessage, isManagedDriverAllowed } from "@better-code/contracts";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import type {
   ProviderClientDefinition,
   ProviderEnvironmentField,
-} from "@nowo-code-xd/provider-core/client";
+} from "@better-code/provider-core/client";
 import {
   deriveProviderSettingsFields,
   ProviderSettingsForm,

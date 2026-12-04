@@ -4,7 +4,7 @@ import type {
   PullRequestFilterOptions,
   PullRequestReferenceCandidate,
   PullRequestReferenceSigil,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import { replaceTextRange } from "./composerTrigger.ts";
 

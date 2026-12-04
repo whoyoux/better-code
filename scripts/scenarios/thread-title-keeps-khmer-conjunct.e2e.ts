@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "An automatic thread title keeps a Khmer conjunct intact",
   WEB,
-  async ({ nowo, app, screen }) => {
-    await nowo.project("demo");
-    await nowo.open();
+  async ({ better, app, screen }) => {
+    await better.project("demo");
+    await better.open();
     const prefix = "a".repeat(47);
     const composer = screen.getByRole("textbox");
     await composer.waitFor({ timeout: 120_000 });

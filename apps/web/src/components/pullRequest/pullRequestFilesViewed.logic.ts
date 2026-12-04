@@ -1,7 +1,7 @@
 import type {
   PullRequestFileViewedState,
   PullRequestFilesViewedResult,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 export type FileViewedStates = ReadonlyMap<string, PullRequestFileViewedState>;
 

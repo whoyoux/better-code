@@ -2,7 +2,7 @@ import {
   GitCommandError,
   type OrchestrationV2ThreadShell,
   type ProjectId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 
 import * as GitWorkflowService from "./GitWorkflowService.ts";

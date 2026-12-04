@@ -4,14 +4,14 @@ import {
   EditorId,
   EnvironmentAuthorizationError,
   EnvironmentId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   mapAtomCommandResult,
   type AtomCommandFailure,
   type AtomCommandResult,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import { parseFileUrlHref, splitFilePathPosition } from "@nowo-code-xd/shared/fileLinks";
-import { safeDecodeURIComponent } from "@nowo-code-xd/shared/markdownLinks";
+} from "@better-code/client-runtime/state/runtime";
+import { parseFileUrlHref, splitFilePathPosition } from "@better-code/shared/fileLinks";
+import { safeDecodeURIComponent } from "@better-code/shared/markdownLinks";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import { AsyncResult } from "effect/reactivity";
@@ -22,7 +22,7 @@ import { shellEnvironment } from "./state/shell";
 import { useAtomCommand } from "./state/use-atom-command";
 import { readEnvironmentScope } from "./state/session";
 
-const LAST_EDITOR_KEY = "nowocodexd:last-editor";
+const LAST_EDITOR_KEY = "bettercode:last-editor";
 
 export class PreferredEditorEnvironmentRequiredError extends Schema.TaggedError<PreferredEditorEnvironmentRequiredError>()(
   "PreferredEditorEnvironmentRequiredError",

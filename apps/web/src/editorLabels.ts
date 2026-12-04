@@ -1,4 +1,4 @@
-import { EDITORS, type EditorId } from "@nowo-code-xd/contracts";
+import { EDITORS, type EditorId } from "@better-code/contracts";
 
 import { getLocalFileManagerName } from "~/lib/utils";
 import { msg } from "gt-react";

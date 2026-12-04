@@ -5,7 +5,7 @@ import {
   resolveEnvironmentMachineKind,
   type ServerSettings,
   type WorktreeSubmodules,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { CheckIcon, ChevronRightIcon, LayersIcon } from "lucide-react";
 import * as Equal from "effect/Equal";
 import { msg, T, useGT, useMessages, plural, part, type Msg } from "gt-react";
@@ -26,7 +26,7 @@ import { settingsScopeEnvironmentLabels } from "./settingsScopeAxis";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
 interface InheritanceLayer {
-  readonly key: "project" | "environment" | "nowocodexd.json" | "built-in";
+  readonly key: "project" | "environment" | "bettercode.json" | "built-in";
   readonly label: string;
   readonly value: string;
   readonly effective: boolean;
@@ -165,14 +165,14 @@ export function settingInheritanceLayers(
   });
   if (fileBacked && target.projectId !== null) {
     layers.push({
-      key: "nowocodexd.json",
-      label: "nowocodexd.json",
+      key: "bettercode.json",
+      label: "bettercode.json",
       value:
-        source === "nowocodexd.json"
+        source === "bettercode.json"
           ? formatValue(key, target.settings[key], resolve)
           : resolve(msg("Inherits")),
-      effective: source === "nowocodexd.json",
-      set: source === "nowocodexd.json",
+      effective: source === "bettercode.json",
+      set: source === "bettercode.json",
     });
   }
   // File-backed defaults come from the resolver, not the schema's decoded null.

@@ -12,17 +12,17 @@ import {
   linkRequestTarget,
   linkRequestTargetName,
   rankMachinesByHint,
-} from "@nowo-code-xd/client-runtime/link-request";
+} from "@better-code/client-runtime/link-request";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import {
   AuthAccessWriteScope,
   type AuthMcpClientAccess,
   type EnvironmentId,
   type OrchestrationV2ProjectedTurnItem,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import { T, useGT, useMessages, Var } from "gt-react";

@@ -1,5 +1,5 @@
-import type { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
-import type { ClientSettings } from "@nowo-code-xd/contracts/settings";
+import type { EnvironmentId, ThreadId } from "@better-code/contracts";
+import type { ClientSettings } from "@better-code/contracts/settings";
 import { msg, type Msg } from "gt-react";
 
 import completionUrl from "./assets/notification-completion.mp3";

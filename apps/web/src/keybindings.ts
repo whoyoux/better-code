@@ -8,7 +8,7 @@ import {
   THREAD_JUMP_KEYBINDING_COMMANDS,
   type ModelPickerJumpKeybindingCommand,
   type ThreadJumpKeybindingCommand,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   isMacPlatform,
   matchesKeybindingShortcut,
@@ -19,13 +19,13 @@ import {
   type ShortcutModifierStateLike,
   type ShortcutKeyboardLayoutMap,
   shortcutKeyFromEvent as sharedShortcutKeyFromEvent,
-} from "@nowo-code-xd/shared/keybindings";
+} from "@better-code/shared/keybindings";
 import { isElectron } from "./env";
 import { isEditableFocused } from "./lib/editableFocus";
 import { projectScriptIdFromCommand } from "./projectScripts";
 import { getKeyboardLayoutMap } from "./keyboardLayout";
 
-export type { ShortcutModifierStateLike } from "@nowo-code-xd/shared/keybindings";
+export type { ShortcutModifierStateLike } from "@better-code/shared/keybindings";
 export function shortcutKeyFromEvent(
   event: Pick<ShortcutEventLike, "key" | "code" | "shiftKey" | "altKey">,
   platform: string,

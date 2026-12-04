@@ -1,4 +1,4 @@
-import type { OrchestrationV2Subagent } from "@nowo-code-xd/contracts";
+import type { OrchestrationV2Subagent } from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 
 const ACTIVE_SUBAGENT_STATUSES = new Set<OrchestrationV2Subagent["status"]>([

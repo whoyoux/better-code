@@ -1,5 +1,5 @@
 // @effect-diagnostics nodeBuiltinImport:off - Drives the real shell installer against a local GitHub fixture.
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as NodeChildProcess from "node:child_process";
 import * as NodeCrypto from "node:crypto";
 import * as NodeFSP from "node:fs/promises";
@@ -8,7 +8,7 @@ import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import { describe, expect, it } from "vite-plus/test";
 
-/** The launcher install.sh, `nowo install`, and `nowo update` write; exec by absolute path. */
+/** The launcher install.sh, `better install`, and `better update` write; exec by absolute path. */
 const launcherScript = (executable: string) =>
   `#!/bin/sh\nexec '${executable.replaceAll("'", "'\\''")}' "$@"\n`;
 
@@ -19,30 +19,34 @@ const nightlies = Array.from({ length: 100 }, (_, index) => ({
 describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer home", () => {
   it("installs a relative home from a directory ending in a newline", async () => {
     const temporaryRoot = await NodeFSP.realpath(
-      await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "nowo-install-home-")),
+      await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "better-install-home-")),
     );
     const root = NodePath.join(temporaryRoot, "cwd\n");
     const homeName = "-custom home\\home\n";
     const home = NodePath.join(root, homeName);
     const version = "1.2.3";
     const target = NodePath.join(home, "runtime/versions", version);
-    const launcher = NodePath.join(root, "bin/nowo");
+    const launcher = NodePath.join(root, "bin/better");
     try {
       await NodeFSP.mkdir(target, { recursive: true });
       await NodeFSP.writeFile(NodePath.join(target, ".install-complete"), `${version}\n`);
-      await NodeFSP.writeFile(NodePath.join(target, "nowo"), "#!/bin/sh\necho 'nowo v1.2.3'\n", {
-        mode: 0o755,
-      });
+      await NodeFSP.writeFile(
+        NodePath.join(target, "better"),
+        "#!/bin/sh\necho 'better v1.2.3'\n",
+        {
+          mode: 0o755,
+        },
+      );
       const install = () =>
         NodeChildProcess.spawnSync("sh", [NodePath.resolve(import.meta.dirname, "install.sh")], {
           cwd: root,
           env: {
             ...process.env,
             HOME: root,
-            NOWOCODEXD_HOME: homeName,
-            NOWOCODEXD_VERSION: version,
-            NOWOCODEXD_INSTALL_BIN_DIR: NodePath.dirname(launcher),
-            NOWOCODEXD_RELEASE_BASE_URL: "http://127.0.0.1:1",
+            BETTERCODE_HOME: homeName,
+            BETTERCODE_VERSION: version,
+            BETTERCODE_INSTALL_BIN_DIR: NodePath.dirname(launcher),
+            BETTERCODE_RELEASE_BASE_URL: "http://127.0.0.1:1",
           },
           encoding: "utf8",
         });
@@ -51,16 +55,16 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer home
       expect(first.status, first.stdout + first.stderr).toBe(0);
       const { status, stdout, stderr } = install();
       expect(status, stdout + stderr).toBe(0);
-      expect(stderr).toContain(`Installed Nowo Code ${version}`);
+      expect(stderr).toContain(`Installed Better Code ${version}`);
       expect(await NodeFSP.readFile(launcher, "utf8")).toBe(
-        launcherScript(NodePath.join(target, "nowo")),
+        launcherScript(NodePath.join(target, "better")),
       );
       expect(
         NodeChildProcess.execFileSync(launcher, ["--version"], {
           cwd: NodeOS.tmpdir(),
           encoding: "utf8",
         }).trim(),
-      ).toBe("nowo v1.2.3");
+      ).toBe("better v1.2.3");
     } finally {
       await NodeFSP.rm(temporaryRoot, { recursive: true, force: true });
     }
@@ -74,16 +78,16 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer chan
     ["stable", "1.2.3", 1],
     ["preview", "1.2.4-preview.20261019.50", 0],
   ])("finds %s %s behind nightlies and %i HTTP 504s", async (channel, version, failures) => {
-    const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "nowo-install-index-"));
+    const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "better-install-index-"));
     const target = NodePath.join(root, "home/runtime/versions", version);
     const server = NodeHttp.createServer((request, response) => {
       if (failures-- > 0) return response.writeHead(504).end();
       const url = new URL(request.url ?? "/", "http://fixture");
       const body =
-        url.pathname === "/whoyoux/nowo-code-xd/releases/latest" &&
+        url.pathname === "/whoyoux/better-code/releases/latest" &&
         request.headers.accept === "application/json"
           ? { tag_name: "v1.2.3" }
-          : url.pathname === "/repos/whoyoux/nowo-code-xd/releases"
+          : url.pathname === "/repos/whoyoux/better-code/releases"
             ? { "1": nightlies, "2": [{ tag_name: `v${version}` }, { tag_name: "v1.2.3" }] }[
                 url.searchParams.get("page") ?? ""
               ]
@@ -111,12 +115,12 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer chan
           const child = NodeChildProcess.spawn("sh", [installer], {
             env: {
               ...process.env,
-              NOWOCODEXD_VERSION: "",
-              NOWOCODEXD_CHANNEL: channel,
-              NOWOCODEXD_HOME: NodePath.join(root, "home"),
-              NOWOCODEXD_INSTALL_BIN_DIR: NodePath.join(root, "bin"),
+              BETTERCODE_VERSION: "",
+              BETTERCODE_CHANNEL: channel,
+              BETTERCODE_HOME: NodePath.join(root, "home"),
+              BETTERCODE_INSTALL_BIN_DIR: NodePath.join(root, "bin"),
               // A wrong version must fail here instead of downloading a real release.
-              NOWOCODEXD_RELEASE_BASE_URL: origin,
+              BETTERCODE_RELEASE_BASE_URL: origin,
             },
             stdio: ["ignore", "pipe", "pipe"],
           });
@@ -128,7 +132,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer chan
         },
       );
       expect(code, output).toBe(0);
-      expect(output).toContain(`Installed Nowo Code ${version}`);
+      expect(output).toContain(`Installed Better Code ${version}`);
     } finally {
       server.closeAllConnections();
       await new Promise<void>((resolve) => server.close(() => resolve()));
@@ -142,9 +146,9 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")(
   "installer archive download",
   () => {
     it("names the archive when it returns 404", async () => {
-      const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "nowo-install-archive-"));
+      const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "better-install-archive-"));
       const arch = HostProcess.Architecture.defaultValue() === "arm64" ? "arm64" : "x64";
-      const archive = `nowo-1.2.3-linux-${arch}.tar.gz`;
+      const archive = `better-1.2.3-linux-${arch}.tar.gz`;
       const server = NodeHttp.createServer((request, response) => {
         if (request.url === "/v1.2.3/SHA256SUMS")
           return response.end(`${"0".repeat(64)}  ${archive}\n`);
@@ -162,11 +166,11 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")(
               {
                 env: {
                   ...process.env,
-                  NOWOCODEXD_CHANNEL: "",
-                  NOWOCODEXD_VERSION: "1.2.3",
-                  NOWOCODEXD_HOME: NodePath.join(root, "home"),
-                  NOWOCODEXD_INSTALL_BIN_DIR: NodePath.join(root, "bin"),
-                  NOWOCODEXD_RELEASE_BASE_URL: `http://127.0.0.1:${address.port}`,
+                  BETTERCODE_CHANNEL: "",
+                  BETTERCODE_VERSION: "1.2.3",
+                  BETTERCODE_HOME: NodePath.join(root, "home"),
+                  BETTERCODE_INSTALL_BIN_DIR: NodePath.join(root, "bin"),
+                  BETTERCODE_RELEASE_BASE_URL: `http://127.0.0.1:${address.port}`,
                 },
                 stdio: ["ignore", "pipe", "pipe"],
               },
@@ -179,7 +183,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")(
           },
         );
         expect(code, output).not.toBe(0);
-        expect(output).toMatch(new RegExp(`nowo install: .*${archive.replaceAll(".", "\\.")}`));
+        expect(output).toMatch(new RegExp(`better install: .*${archive.replaceAll(".", "\\.")}`));
       } finally {
         server.closeAllConnections();
         await new Promise<void>((resolve) => server.close(() => resolve()));
@@ -189,7 +193,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")(
   },
 );
 
-/** Runs an installer for a version that is already unpacked, so only the nowo command step runs. */
+/** Runs an installer for a version that is already unpacked, so only the better command step runs. */
 async function installOver(input: {
   readonly script: "install.sh" | "install.ps1";
   readonly home: string;
@@ -210,234 +214,241 @@ async function installOver(input: {
     ...(input.cwd === undefined ? {} : { cwd: input.cwd }),
     env: {
       ...process.env,
-      NOWOCODEXD_CHANNEL: "",
-      NOWOCODEXD_VERSION: "1.2.3",
-      NOWOCODEXD_HOME: input.home,
-      NOWOCODEXD_INSTALL_BIN_DIR: input.binDir,
-      NOWOCODEXD_RELEASE_BASE_URL: "http://127.0.0.1:9",
+      BETTERCODE_CHANNEL: "",
+      BETTERCODE_VERSION: "1.2.3",
+      BETTERCODE_HOME: input.home,
+      BETTERCODE_INSTALL_BIN_DIR: input.binDir,
+      BETTERCODE_RELEASE_BASE_URL: "http://127.0.0.1:9",
       ...input.env,
     },
   });
   return { code: result.status, output: `${result.stdout}${result.stderr}`, target };
 }
 
-describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("install.sh nowo command", () => {
-  it("replaces only this home's own launchers and prints a PATH command", async () => {
-    const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "nowo-install-link-"));
-    try {
-      const home = NodePath.join(root, "home");
-      const binDir = NodePath.join(root, "bin");
-      const link = NodePath.join(binDir, "nowo");
-      await NodeFSP.mkdir(binDir, { recursive: true });
+describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")(
+  "install.sh better command",
+  () => {
+    it("replaces only this home's own launchers and prints a PATH command", async () => {
+      const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "better-install-link-"));
+      try {
+        const home = NodePath.join(root, "home");
+        const binDir = NodePath.join(root, "bin");
+        const link = NodePath.join(binDir, "better");
+        await NodeFSP.mkdir(binDir, { recursive: true });
 
-      await NodeFSP.writeFile(link, "#!/bin/sh\necho mine\n");
-      const foreign = await installOver({ script: "install.sh", home, binDir });
-      expect(foreign.code).not.toBe(0);
-      expect(foreign.output).toContain(`another nowo is already at ${link}`);
-      expect(await NodeFSP.readFile(link, "utf8")).toBe("#!/bin/sh\necho mine\n");
-      // Not even from inside the versions folder, where `.` would resolve into it.
-      const fromVersions = await installOver({
-        script: "install.sh",
-        home,
-        binDir,
-        cwd: foreign.target,
-      });
-      expect(fromVersions.code).not.toBe(0);
-      expect(await NodeFSP.readFile(link, "utf8")).toBe("#!/bin/sh\necho mine\n");
+        await NodeFSP.writeFile(link, "#!/bin/sh\necho mine\n");
+        const foreign = await installOver({ script: "install.sh", home, binDir });
+        expect(foreign.code).not.toBe(0);
+        expect(foreign.output).toContain(`another better is already at ${link}`);
+        expect(await NodeFSP.readFile(link, "utf8")).toBe("#!/bin/sh\necho mine\n");
+        // Not even from inside the versions folder, where `.` would resolve into it.
+        const fromVersions = await installOver({
+          script: "install.sh",
+          home,
+          binDir,
+          cwd: foreign.target,
+        });
+        expect(fromVersions.code).not.toBe(0);
+        expect(await NodeFSP.readFile(link, "utf8")).toBe("#!/bin/sh\necho mine\n");
 
-      // A link that only looks like it points into versions (join() would normalize the ..).
-      await NodeFSP.rm(link);
-      await NodeFSP.mkdir(NodePath.join(home, "other"), { recursive: true });
-      await NodeFSP.writeFile(NodePath.join(home, "other/nowo"), "#!/bin/sh\n");
-      await NodeFSP.symlink(`${home}/runtime/versions/../../other/nowo`, link);
-      const climbing = await installOver({ script: "install.sh", home, binDir });
-      expect(climbing.code).not.toBe(0);
-      expect(await NodeFSP.readlink(link)).toBe(`${home}/runtime/versions/../../other/nowo`);
+        // A link that only looks like it points into versions (join() would normalize the ..).
+        await NodeFSP.rm(link);
+        await NodeFSP.mkdir(NodePath.join(home, "other"), { recursive: true });
+        await NodeFSP.writeFile(NodePath.join(home, "other/better"), "#!/bin/sh\n");
+        await NodeFSP.symlink(`${home}/runtime/versions/../../other/better`, link);
+        const climbing = await installOver({ script: "install.sh", home, binDir });
+        expect(climbing.code).not.toBe(0);
+        expect(await NodeFSP.readlink(link)).toBe(`${home}/runtime/versions/../../other/better`);
 
-      // Only `<version>/nowo` counts, not another program inside a version.
-      await NodeFSP.rm(link);
-      await NodeFSP.symlink(NodePath.join(home, "runtime/versions/1.0.0/helper"), link);
-      const sibling = await installOver({ script: "install.sh", home, binDir });
-      expect(sibling.code).not.toBe(0);
-      expect(await NodeFSP.readlink(link)).toBe(
-        NodePath.join(home, "runtime/versions/1.0.0/helper"),
-      );
+        // Only `<version>/better` counts, not another program inside a version.
+        await NodeFSP.rm(link);
+        await NodeFSP.symlink(NodePath.join(home, "runtime/versions/1.0.0/helper"), link);
+        const sibling = await installOver({ script: "install.sh", home, binDir });
+        expect(sibling.code).not.toBe(0);
+        expect(await NodeFSP.readlink(link)).toBe(
+          NodePath.join(home, "runtime/versions/1.0.0/helper"),
+        );
 
-      // An upgrade over an older version's link, written through a symlinked Nowo home.
-      await NodeFSP.rm(link);
-      await NodeFSP.symlink(NodePath.join(home, "runtime/versions/1.0.0/nowo"), link);
-      await NodeFSP.symlink(home, NodePath.join(root, "alias"));
-      const upgrade = await installOver({
-        script: "install.sh",
-        home: NodePath.join(root, "alias"),
-        binDir,
-        env: { HOME: root, SHELL: "/bin/zsh", PATH: "/usr/bin:/bin" },
-      });
-      expect(upgrade.code, upgrade.output).toBe(0);
-      expect(await NodeFSP.readFile(link, "utf8")).toBe(
-        launcherScript(NodePath.join(root, "alias/runtime/versions/1.2.3/nowo")),
-      );
-      expect(upgrade.output).toContain(
-        `printf '\\n%s\\n' 'export PATH="$PATH:$HOME/bin"' >> ~/.zshrc`,
-      );
+        // An upgrade over an older version's link, written through a symlinked Better home.
+        await NodeFSP.rm(link);
+        await NodeFSP.symlink(NodePath.join(home, "runtime/versions/1.0.0/better"), link);
+        await NodeFSP.symlink(home, NodePath.join(root, "alias"));
+        const upgrade = await installOver({
+          script: "install.sh",
+          home: NodePath.join(root, "alias"),
+          binDir,
+          env: { HOME: root, SHELL: "/bin/zsh", PATH: "/usr/bin:/bin" },
+        });
+        expect(upgrade.code, upgrade.output).toBe(0);
+        expect(await NodeFSP.readFile(link, "utf8")).toBe(
+          launcherScript(NodePath.join(root, "alias/runtime/versions/1.2.3/better")),
+        );
+        expect(upgrade.output).toContain(
+          `printf '\\n%s\\n' 'export PATH="$PATH:$HOME/bin"' >> ~/.zshrc`,
+        );
 
-      // Containers and CI often have no SHELL; `set -u` must not stop the installer there.
-      const noShell = await installOver({
-        script: "install.sh",
-        home,
-        binDir,
-        env: { HOME: root, SHELL: undefined, PATH: "/usr/bin:/bin" },
-      });
-      expect(noShell.code, noShell.output).toBe(0);
-      expect(noShell.output).toContain(`Add ${binDir} to your PATH`);
+        // Containers and CI often have no SHELL; `set -u` must not stop the installer there.
+        const noShell = await installOver({
+          script: "install.sh",
+          home,
+          binDir,
+          env: { HOME: root, SHELL: undefined, PATH: "/usr/bin:/bin" },
+        });
+        expect(noShell.code, noShell.output).toBe(0);
+        expect(noShell.output).toContain(`Add ${binDir} to your PATH`);
 
-      // Its folder on PATH with a trailing slash is still this nowo, not another one.
-      const slashed = await installOver({
-        script: "install.sh",
-        home,
-        binDir,
-        env: { HOME: root, PATH: `${binDir}/:/usr/bin:/bin` },
-      });
-      expect(slashed.code, slashed.output).toBe(0);
-      expect(slashed.output).toContain("Run nowo to use Nowo Code here");
+        // Its folder on PATH with a trailing slash is still this better, not another one.
+        const slashed = await installOver({
+          script: "install.sh",
+          home,
+          binDir,
+          env: { HOME: root, PATH: `${binDir}/:/usr/bin:/bin` },
+        });
+        expect(slashed.code, slashed.output).toBe(0);
+        expect(slashed.output).toContain("Run better to use Better Code here");
 
-      // A relative folder is made absolute, so the PATH command never follows the working directory.
-      const relative = await installOver({
-        script: "install.sh",
-        home,
-        binDir: "bin",
-        cwd: root,
-        env: { HOME: root, SHELL: "/bin/zsh", PATH: "/usr/bin:/bin" },
-      });
-      expect(relative.code, relative.output).toBe(0);
-      expect(relative.output).toContain(`'export PATH="$PATH:$HOME/bin"'`);
+        // A relative folder is made absolute, so the PATH command never follows the working directory.
+        const relative = await installOver({
+          script: "install.sh",
+          home,
+          binDir: "bin",
+          cwd: root,
+          env: { HOME: root, SHELL: "/bin/zsh", PATH: "/usr/bin:/bin" },
+        });
+        expect(relative.code, relative.output).toBe(0);
+        expect(relative.output).toContain(`'export PATH="$PATH:$HOME/bin"'`);
 
-      // A launcher script someone edited is theirs now.
-      const edited = `${launcherScript(NodePath.join(home, "runtime/versions/1.2.3/nowo"))}# mine\n`;
-      await NodeFSP.writeFile(link, edited);
-      const overEdited = await installOver({ script: "install.sh", home, binDir });
-      expect(overEdited.code).not.toBe(0);
-      expect(await NodeFSP.readFile(link, "utf8")).toBe(edited);
+        // A launcher script someone edited is theirs now.
+        const edited = `${launcherScript(NodePath.join(home, "runtime/versions/1.2.3/better"))}# mine\n`;
+        await NodeFSP.writeFile(link, edited);
+        const overEdited = await installOver({ script: "install.sh", home, binDir });
+        expect(overEdited.code).not.toBe(0);
+        expect(await NodeFSP.readFile(link, "utf8")).toBe(edited);
 
-      await NodeFSP.rm(link);
-      await NodeFSP.symlink(NodePath.join(home, "bin/nowo"), link);
-      const overDesktop = await installOver({
-        script: "install.sh",
-        home: `${home}//`,
-        binDir: `${binDir}/`,
-      });
-      expect(overDesktop.code, overDesktop.output).toBe(0);
-      expect(await NodeFSP.readFile(link, "utf8")).toBe(
-        launcherScript(NodePath.join(home, "runtime/versions/1.2.3/nowo")),
-      );
-    } finally {
-      await NodeFSP.rm(root, { recursive: true, force: true });
-    }
-  });
+        await NodeFSP.rm(link);
+        await NodeFSP.symlink(NodePath.join(home, "bin/better"), link);
+        const overDesktop = await installOver({
+          script: "install.sh",
+          home: `${home}//`,
+          binDir: `${binDir}/`,
+        });
+        expect(overDesktop.code, overDesktop.output).toBe(0);
+        expect(await NodeFSP.readFile(link, "utf8")).toBe(
+          launcherScript(NodePath.join(home, "runtime/versions/1.2.3/better")),
+        );
+      } finally {
+        await NodeFSP.rm(root, { recursive: true, force: true });
+      }
+    });
 
-  it("prints a shell-ready launcher command when another nowo runs first", async () => {
-    const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "nowo-install-shadow-"));
-    try {
-      const otherBin = NodePath.join(root, "old-bin");
-      const binDir = NodePath.join(root, "new bin");
-      await NodeFSP.mkdir(otherBin, { recursive: true });
-      await NodeFSP.writeFile(NodePath.join(otherBin, "nowo"), "#!/bin/sh\n", { mode: 0o755 });
-      const shadowed = await installOver({
-        script: "install.sh",
-        home: NodePath.join(root, "home"),
-        binDir,
-        env: { HOME: root, PATH: `${otherBin}:${binDir}:/usr/bin:/bin` },
-      });
-      expect(shadowed.code, shadowed.output).toBe(0);
-      expect(shadowed.output).toContain(`so run '${binDir}/nowo' to use this one.`);
-    } finally {
-      await NodeFSP.rm(root, { recursive: true, force: true });
-    }
-  });
-});
+    it("prints a shell-ready launcher command when another better runs first", async () => {
+      const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "better-install-shadow-"));
+      try {
+        const otherBin = NodePath.join(root, "old-bin");
+        const binDir = NodePath.join(root, "new bin");
+        await NodeFSP.mkdir(otherBin, { recursive: true });
+        await NodeFSP.writeFile(NodePath.join(otherBin, "better"), "#!/bin/sh\n", { mode: 0o755 });
+        const shadowed = await installOver({
+          script: "install.sh",
+          home: NodePath.join(root, "home"),
+          binDir,
+          env: { HOME: root, PATH: `${otherBin}:${binDir}:/usr/bin:/bin` },
+        });
+        expect(shadowed.code, shadowed.output).toBe(0);
+        expect(shadowed.output).toContain(`so run '${binDir}/better' to use this one.`);
+      } finally {
+        await NodeFSP.rm(root, { recursive: true, force: true });
+      }
+    });
+  },
+);
 
-describe.skipIf(HostProcess.Platform.defaultValue() !== "win32")("install.ps1 nowo command", () => {
-  it("replaces only its own nowo.cmd, also in non-ASCII and bracketed paths", async () => {
-    const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "nowo-install-ps1-"));
-    try {
-      // Windows PowerShell 5.1 reads files as ANSI by default and expands wildcards in paths.
-      const home = NodePath.join(root, "José", ".nowocodexd");
-      const binDir = NodePath.join(root, "bin[nowo]");
-      const shim = NodePath.join(binDir, "nowo.cmd");
-      await NodeFSP.mkdir(binDir, { recursive: true });
+describe.skipIf(HostProcess.Platform.defaultValue() !== "win32")(
+  "install.ps1 better command",
+  () => {
+    it("replaces only its own better.cmd, also in non-ASCII and bracketed paths", async () => {
+      const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "better-install-ps1-"));
+      try {
+        // Windows PowerShell 5.1 reads files as ANSI by default and expands wildcards in paths.
+        const home = NodePath.join(root, "José", ".bettercode");
+        const binDir = NodePath.join(root, "bin[better]");
+        const shim = NodePath.join(binDir, "better.cmd");
+        await NodeFSP.mkdir(binDir, { recursive: true });
 
-      const desktopShim = '@echo off\r\n"C:\\Program Files\\Nowo Code\\Nowo Code.exe" "x" %*\r\n';
-      await NodeFSP.writeFile(shim, desktopShim);
-      const foreign = await installOver({ script: "install.ps1", home, binDir });
-      expect(foreign.code).not.toBe(0);
-      expect(foreign.output).toContain("another nowo is already at");
-      expect(await NodeFSP.readFile(shim, "utf8")).toBe(desktopShim);
+        const desktopShim =
+          '@echo off\r\n"C:\\Program Files\\Better Code\\Better Code.exe" "x" %*\r\n';
+        await NodeFSP.writeFile(shim, desktopShim);
+        const foreign = await installOver({ script: "install.ps1", home, binDir });
+        expect(foreign.code).not.toBe(0);
+        expect(foreign.output).toContain("another better is already at");
+        expect(await NodeFSP.readFile(shim, "utf8")).toBe(desktopShim);
 
-      // A hand-edited wrapper may set its own environment; replacing it would drop that.
-      const edited = `@echo off\r\nset "NOWOCODEXD_HOME=D:\\other"\r\n"${NodePath.join(home, "runtime", "versions", "1.0.0", "nowo.exe")}" %*`;
-      await NodeFSP.writeFile(shim, edited, "utf8");
-      const wrapper = await installOver({ script: "install.ps1", home, binDir });
-      expect(wrapper.code).not.toBe(0);
-      expect(await NodeFSP.readFile(shim, "utf8")).toBe(edited);
+        // A hand-edited wrapper may set its own environment; replacing it would drop that.
+        const edited = `@echo off\r\nset "BETTERCODE_HOME=D:\\other"\r\n"${NodePath.join(home, "runtime", "versions", "1.0.0", "better.exe")}" %*`;
+        await NodeFSP.writeFile(shim, edited, "utf8");
+        const wrapper = await installOver({ script: "install.ps1", home, binDir });
+        expect(wrapper.code).not.toBe(0);
+        expect(await NodeFSP.readFile(shim, "utf8")).toBe(edited);
 
-      const climbing = `@echo off\r\n"${NodePath.join(home, "runtime", "versions")}\\..\\other\\nowo.exe" %*`;
-      await NodeFSP.writeFile(shim, climbing, "utf8");
-      const outside = await installOver({ script: "install.ps1", home, binDir });
-      expect(outside.code).not.toBe(0);
-      expect(await NodeFSP.readFile(shim, "utf8")).toBe(climbing);
+        const climbing = `@echo off\r\n"${NodePath.join(home, "runtime", "versions")}\\..\\other\\better.exe" %*`;
+        await NodeFSP.writeFile(shim, climbing, "utf8");
+        const outside = await installOver({ script: "install.ps1", home, binDir });
+        expect(outside.code).not.toBe(0);
+        expect(await NodeFSP.readFile(shim, "utf8")).toBe(climbing);
 
-      const older = NodePath.join(home, "runtime", "versions", "1.0.0", "nowo.exe");
-      await NodeFSP.writeFile(shim, `@echo off\r\n"${older}" %*`, "utf8");
-      const upgrade = await installOver({ script: "install.ps1", home, binDir });
-      expect(upgrade.code, upgrade.output).toBe(0);
-      expect(await NodeFSP.readFile(shim, "utf8")).toContain(
-        NodePath.join(upgrade.target, "nowo.exe"),
-      );
+        const older = NodePath.join(home, "runtime", "versions", "1.0.0", "better.exe");
+        await NodeFSP.writeFile(shim, `@echo off\r\n"${older}" %*`, "utf8");
+        const upgrade = await installOver({ script: "install.ps1", home, binDir });
+        expect(upgrade.code, upgrade.output).toBe(0);
+        expect(await NodeFSP.readFile(shim, "utf8")).toContain(
+          NodePath.join(upgrade.target, "better.exe"),
+        );
 
-      const again = await installOver({ script: "install.ps1", home, binDir });
-      expect(again.code, again.output).toBe(0);
+        const again = await installOver({ script: "install.ps1", home, binDir });
+        expect(again.code, again.output).toBe(0);
 
-      // Another nowo first on PATH still runs, so the installer names this one in full.
-      const otherBin = NodePath.join(root, "other");
-      await NodeFSP.mkdir(otherBin);
-      await NodeFSP.writeFile(NodePath.join(otherBin, "nowo.cmd"), "@echo off\r\n");
-      // Windows spells it Path; a second PATH key would be ambiguous.
-      const pathKey =
-        Object.keys(process.env).find((key) => key.toUpperCase() === "PATH") ?? "PATH";
-      const shadowed = await installOver({
-        script: "install.ps1",
-        home,
-        binDir,
-        env: { [pathKey]: `${otherBin};${process.env[pathKey] ?? ""}` },
-      });
-      expect(shadowed.code, shadowed.output).toBe(0);
-      expect(shadowed.output).toContain(
-        `Another nowo at ${NodePath.join(otherBin, "nowo.cmd")} runs first`,
-      );
+        // Another better first on PATH still runs, so the installer names this one in full.
+        const otherBin = NodePath.join(root, "other");
+        await NodeFSP.mkdir(otherBin);
+        await NodeFSP.writeFile(NodePath.join(otherBin, "better.cmd"), "@echo off\r\n");
+        // Windows spells it Path; a second PATH key would be ambiguous.
+        const pathKey =
+          Object.keys(process.env).find((key) => key.toUpperCase() === "PATH") ?? "PATH";
+        const shadowed = await installOver({
+          script: "install.ps1",
+          home,
+          binDir,
+          env: { [pathKey]: `${otherBin};${process.env[pathKey] ?? ""}` },
+        });
+        expect(shadowed.code, shadowed.output).toBe(0);
+        expect(shadowed.output).toContain(
+          `Another better at ${NodePath.join(otherBin, "better.cmd")} runs first`,
+        );
 
-      // Its own folder on PATH with a trailing separator is already on PATH.
-      const slashed = await installOver({
-        script: "install.ps1",
-        home,
-        binDir,
-        env: { [pathKey]: `${binDir}\\;${process.env[pathKey] ?? ""}` },
-      });
-      expect(slashed.code, slashed.output).toBe(0);
-      expect(slashed.output).toContain("to use Nowo Code here");
-      // The same when the install folder itself is given with a trailing separator.
-      const bothSlashed = await installOver({
-        script: "install.ps1",
-        home,
-        binDir: `${binDir}\\`,
-        env: { [pathKey]: `${binDir}\\;${process.env[pathKey] ?? ""}` },
-      });
-      expect(bothSlashed.code, bothSlashed.output).toBe(0);
-      expect(bothSlashed.output).toContain("to use Nowo Code here");
-    } finally {
-      await NodeFSP.rm(root, { recursive: true, force: true });
-    }
-  });
-});
+        // Its own folder on PATH with a trailing separator is already on PATH.
+        const slashed = await installOver({
+          script: "install.ps1",
+          home,
+          binDir,
+          env: { [pathKey]: `${binDir}\\;${process.env[pathKey] ?? ""}` },
+        });
+        expect(slashed.code, slashed.output).toBe(0);
+        expect(slashed.output).toContain("to use Better Code here");
+        // The same when the install folder itself is given with a trailing separator.
+        const bothSlashed = await installOver({
+          script: "install.ps1",
+          home,
+          binDir: `${binDir}\\`,
+          env: { [pathKey]: `${binDir}\\;${process.env[pathKey] ?? ""}` },
+        });
+        expect(bothSlashed.code, bothSlashed.output).toBe(0);
+        expect(bothSlashed.output).toContain("to use Better Code here");
+      } finally {
+        await NodeFSP.rm(root, { recursive: true, force: true });
+      }
+    });
+  },
+);
 
 describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer checksum", () => {
   it.each(
@@ -454,11 +465,11 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer chec
       expect(availableTools.length).toBeGreaterThan(0);
       for (const checksumTool of availableTools) {
         const root = await NodeFSP.mkdtemp(
-          NodePath.join(NodeOS.tmpdir(), "nowo-install-checksum-"),
+          NodePath.join(NodeOS.tmpdir(), "better-install-checksum-"),
         );
         const home = NodePath.join(root, homeName);
         const version = "1.2.3";
-        const stem = `nowo-${version}-linux-${HostProcess.Architecture.defaultValue()}`;
+        const stem = `better-${version}-linux-${HostProcess.Architecture.defaultValue()}`;
         const archiveName = `${stem}.tar.gz`;
         const server = NodeHttp.createServer();
         try {
@@ -490,8 +501,8 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer chec
           }
           await NodeFSP.mkdir(NodePath.join(root, stem));
           await NodeFSP.writeFile(
-            NodePath.join(root, stem, "nowo"),
-            "#!/bin/sh\necho 'nowo v1.2.3'\n",
+            NodePath.join(root, stem, "better"),
+            "#!/bin/sh\necho 'better v1.2.3'\n",
             { mode: 0o755 },
           );
           const archivePath = NodePath.join(root, archiveName);
@@ -517,10 +528,10 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer chec
                   env: {
                     ...process.env,
                     PATH: tools,
-                    NOWOCODEXD_VERSION: version,
-                    NOWOCODEXD_HOME: home,
-                    NOWOCODEXD_INSTALL_BIN_DIR: NodePath.join(root, "bin"),
-                    NOWOCODEXD_RELEASE_BASE_URL: `http://127.0.0.1:${address.port}`,
+                    BETTERCODE_VERSION: version,
+                    BETTERCODE_HOME: home,
+                    BETTERCODE_INSTALL_BIN_DIR: NodePath.join(root, "bin"),
+                    BETTERCODE_RELEASE_BASE_URL: `http://127.0.0.1:${address.port}`,
                   },
                   stdio: ["ignore", "pipe", "pipe"],
                 },
@@ -539,14 +550,14 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer chec
               await NodeFSP.readFile(NodePath.join(versions, version, ".install-complete"), "utf8"),
             ).toBe("1.2.3\n");
             expect(
-              NodeChildProcess.execFileSync(NodePath.join(root, "bin/nowo"), ["--version"], {
+              NodeChildProcess.execFileSync(NodePath.join(root, "bin/better"), ["--version"], {
                 encoding: "utf8",
               }).trim(),
-            ).toBe("nowo v1.2.3");
+            ).toBe("better v1.2.3");
           } else {
             expect(code).not.toBe(0);
             expect(output).toContain("checksum mismatch");
-            expect(output).not.toContain("Installed Nowo Code");
+            expect(output).not.toContain("Installed Better Code");
             expect(await NodeFSP.readdir(versions)).toEqual([]);
           }
         } finally {
@@ -562,9 +573,11 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer chec
 // regression: #38234
 describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("concurrent installers", () => {
   it("publishes one runtime without nesting the other install's staging directory", async () => {
-    const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "nowo-install-concurrent-"));
+    const root = await NodeFSP.mkdtemp(
+      NodePath.join(NodeOS.tmpdir(), "better-install-concurrent-"),
+    );
     const version = "1.2.3";
-    const stem = `nowo-${version}-linux-${HostProcess.Architecture.defaultValue()}`;
+    const stem = `better-${version}-linux-${HostProcess.Architecture.defaultValue()}`;
     const archiveName = `${stem}.tar.gz`;
     const target = NodePath.join(root, "home/runtime/versions", version);
     const waiting = new Map<string, NodeHttp.ServerResponse>();
@@ -574,8 +587,8 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("concurrent ins
       await NodeFSP.mkdir(tools);
       await NodeFSP.mkdir(NodePath.join(root, stem));
       await NodeFSP.writeFile(
-        NodePath.join(root, stem, "nowo"),
-        "#!/bin/sh\necho 'nowo v1.2.3'\n",
+        NodePath.join(root, stem, "better"),
+        "#!/bin/sh\necho 'better v1.2.3'\n",
         {
           mode: 0o755,
         },
@@ -610,9 +623,9 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("concurrent ins
         wrapper,
         `
 import { execFileSync } from 'node:child_process';
-await fetch(process.env.NOWO_TEST_ORIGIN + '/ready/' + process.env.NOWO_TEST_INSTALLER);
+await fetch(process.env.BETTER_TEST_ORIGIN + '/ready/' + process.env.BETTER_TEST_INSTALLER);
 execFileSync(${JSON.stringify(realMv)}, process.argv.slice(2));
-if (process.env.NOWO_TEST_INSTALLER === 'first') await fetch(process.env.NOWO_TEST_ORIGIN + '/published');
+if (process.env.BETTER_TEST_INSTALLER === 'first') await fetch(process.env.BETTER_TEST_ORIGIN + '/published');
 `,
       );
       await NodeFSP.writeFile(
@@ -629,12 +642,12 @@ if (process.env.NOWO_TEST_INSTALLER === 'first') await fetch(process.env.NOWO_TE
               env: {
                 ...process.env,
                 PATH: `${tools}:${process.env.PATH}`,
-                NOWOCODEXD_VERSION: version,
-                NOWOCODEXD_HOME: NodePath.join(root, "home"),
-                NOWOCODEXD_INSTALL_BIN_DIR: NodePath.join(root, "bin", id),
-                NOWOCODEXD_RELEASE_BASE_URL: origin,
-                NOWO_TEST_ORIGIN: origin,
-                NOWO_TEST_INSTALLER: id,
+                BETTERCODE_VERSION: version,
+                BETTERCODE_HOME: NodePath.join(root, "home"),
+                BETTERCODE_INSTALL_BIN_DIR: NodePath.join(root, "bin", id),
+                BETTERCODE_RELEASE_BASE_URL: origin,
+                BETTER_TEST_ORIGIN: origin,
+                BETTER_TEST_INSTALLER: id,
               },
               stdio: ["ignore", "pipe", "pipe"],
             },

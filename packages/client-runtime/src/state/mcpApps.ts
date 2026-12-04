@@ -1,4 +1,4 @@
-import { WS_METHODS } from "@nowo-code-xd/contracts";
+import { WS_METHODS } from "@better-code/contracts";
 import type { Atom } from "effect/reactivity";
 
 import type { EnvironmentRegistry } from "../connection/registry.ts";

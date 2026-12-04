@@ -117,11 +117,11 @@ describe("cloneUrlForProtocol", () => {
   });
 
   it("switches between scp-style SSH and HTTPS", () => {
-    expect(cloneUrlForProtocol("git@github.com:whoyoux/nowo-code-xd.git", "https")).toBe(
-      "https://github.com/whoyoux/nowo-code-xd.git",
+    expect(cloneUrlForProtocol("git@github.com:whoyoux/better-code.git", "https")).toBe(
+      "https://github.com/whoyoux/better-code.git",
     );
-    expect(cloneUrlForProtocol("https://github.com/whoyoux/nowo-code-xd.git", "ssh")).toBe(
-      "git@github.com:whoyoux/nowo-code-xd.git",
+    expect(cloneUrlForProtocol("https://github.com/whoyoux/better-code.git", "ssh")).toBe(
+      "git@github.com:whoyoux/better-code.git",
     );
     expect(cloneUrlForProtocol("ssh://git@gitlab.com/group/sub/repo.git", "https")).toBe(
       "https://gitlab.com/group/sub/repo.git",

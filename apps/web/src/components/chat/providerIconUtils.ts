@@ -1,5 +1,5 @@
-import type { ProviderDriverKind } from "@nowo-code-xd/contracts";
-import { resolveModelShortName } from "@nowo-code-xd/client-runtime/provider-clients";
+import type { ProviderDriverKind } from "@better-code/contracts";
+import { resolveModelShortName } from "@better-code/client-runtime/provider-clients";
 
 export type ModelEsque = {
   slug: string;

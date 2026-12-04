@@ -3,8 +3,8 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 const decodeSettings = Schema.decodeSync(
   Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown)),
@@ -13,12 +13,12 @@ const decodeSettings = Schema.decodeSync(
 test(
   "Maintenance reflects edits to a symlinked settings file after restoring its directory",
   WEB,
-  async ({ nowo, app, screen }) => {
-    await nowo.project("settings-restore");
-    const settingsPath = `${NOWO_HOME}/userdata/settings.json`;
-    const active = `${NOWO_HOME}/active-settings`;
-    const previous = `${NOWO_HOME}/old-settings`;
-    const restored = `${NOWO_HOME}/restored-settings`;
+  async ({ better, app, screen }) => {
+    await better.project("settings-restore");
+    const settingsPath = `${BETTER_HOME}/userdata/settings.json`;
+    const active = `${BETTER_HOME}/active-settings`;
+    const previous = `${BETTER_HOME}/old-settings`;
+    const restored = `${BETTER_HOME}/restored-settings`;
     const original = await runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
@@ -44,7 +44,7 @@ test(
       }),
     );
     try {
-      await nowo.open("/settings/maintenance");
+      await better.open("/settings/maintenance");
       const days = screen.getByLabel("Delete old rotated logs in days");
       await days.scrollIntoView();
       await expect(days).toHaveValue("5");

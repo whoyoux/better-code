@@ -1,12 +1,12 @@
 import { expect } from "e2e";
 import JSZip from "jszip";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "An ODT preview keeps the first item's explicit number",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
+  async ({ better, app, screen, browser }) => {
     const odt = await new JSZip()
       .file("mimetype", "application/vnd.oasis.opendocument.text", { compression: "STORE" })
       .file(
@@ -20,9 +20,9 @@ test(
       </office:document-content>`,
       )
       .generateAsync({ type: "uint8array" });
-    const project = await nowo.project("demo", { "steps.odt": odt });
-    const thread = await nowo.thread({ project, title: "Review steps", messages: ["Start"] });
-    await nowo.open(thread);
+    const project = await better.project("demo", { "steps.odt": odt });
+    const thread = await better.thread({ project, title: "Review steps", messages: ["Start"] });
+    await better.open(thread);
     await screen.getByText("fixture turn complete", { exact: false }).waitFor({ state: "visible" });
 
     await browser.keyboard.press("Control+p");

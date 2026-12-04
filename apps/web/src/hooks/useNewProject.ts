@@ -1,14 +1,14 @@
-import { scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
+import { scopeProjectRef } from "@better-code/client-runtime/environment";
 import {
   getNewProjectRepository,
   type NewProjectPublishTarget,
-} from "@nowo-code-xd/client-runtime/operations/projects";
+} from "@better-code/client-runtime/operations/projects";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
-import type { EnvironmentId, ScopedProjectRef } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/shell";
+import type { EnvironmentId, ScopedProjectRef } from "@better-code/contracts";
 import { msg } from "gt-react";
 
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";

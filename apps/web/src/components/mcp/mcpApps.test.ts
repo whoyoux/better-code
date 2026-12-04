@@ -2,19 +2,19 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { MCP_APPS, mcpHandoffAction } from "./mcpApps";
 
-const MCP_URL = "https://prod-a1.nowocodexdrelay.com/mcp?x=1&y=two words";
+const MCP_URL = "https://prod-a1.bettercoderelay.com/mcp?x=1&y=two words";
 
 describe("MCP app links", () => {
-  it("fill in Nowo Code and the encoded URL", () => {
+  it("fill in Better Code and the encoded URL", () => {
     const opened = (id: string) => {
       const app = MCP_APPS.find((candidate) => candidate.id === id)!;
       return new URL(mcpHandoffAction(app, MCP_URL)!.link);
     };
     const poke = opened("poke");
-    expect(poke.searchParams.get("name")).toBe("Nowo Code");
+    expect(poke.searchParams.get("name")).toBe("Better Code");
     expect(poke.searchParams.get("url")).toBe(MCP_URL);
     const claude = opened("claude");
-    expect(claude.searchParams.get("connectorName")).toBe("Nowo Code");
+    expect(claude.searchParams.get("connectorName")).toBe("Better Code");
     expect(claude.searchParams.get("connectorUrl")).toBe(MCP_URL);
   });
 

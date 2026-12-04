@@ -2,8 +2,8 @@ import type {
   PreviewAutomationResizeInput,
   PreviewViewportPresetId,
   PreviewViewportSetting,
-} from "@nowo-code-xd/contracts";
-import { PREVIEW_VIEWPORT_PRESET_IDS } from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
+import { PREVIEW_VIEWPORT_PRESET_IDS } from "@better-code/contracts";
 
 export interface PreviewViewportPreset {
   readonly id: PreviewViewportPresetId;

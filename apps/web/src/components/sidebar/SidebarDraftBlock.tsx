@@ -1,9 +1,9 @@
 import { discardComposerDraft } from "../../lib/discardComposerDraft";
-import type { ContextMenuSource } from "@nowo-code-xd/contracts";
+import type { ContextMenuSource } from "@better-code/contracts";
 import { contextMenuSourceOf } from "../../contextMenuSource";
-import { assistantCitationsToPlainText } from "@nowo-code-xd/shared/assistantCitations";
-import { replaceComposerContextReferences } from "@nowo-code-xd/shared/composerContextReferences";
-import { composerFileLinksToPlainText } from "@nowo-code-xd/shared/composerInlineTokens";
+import { assistantCitationsToPlainText } from "@better-code/shared/assistantCitations";
+import { replaceComposerContextReferences } from "@better-code/shared/composerContextReferences";
+import { composerFileLinksToPlainText } from "@better-code/shared/composerInlineTokens";
 import { T, useGT, useMessages, plural, part } from "gt-react";
 import { SquarePenIcon, XIcon } from "lucide-react";
 import {
@@ -13,8 +13,8 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
-import type { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/shell";
+import type { EnvironmentId, ThreadId } from "@better-code/contracts";
 import { useShallow } from "zustand/react/shallow";
 import { terminalContextDisplayLabels } from "~/lib/terminalContext";
 import { cn } from "~/lib/utils";

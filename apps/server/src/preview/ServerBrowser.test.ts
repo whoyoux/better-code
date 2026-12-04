@@ -5,7 +5,7 @@ import * as NodeFSP from "node:fs/promises";
 
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import { it } from "@effect/vitest";
 import {
   type BrowserRecordingFrameRate,
@@ -18,7 +18,7 @@ import {
   type PreviewAutomationSnapshot,
   type PreviewAutomationStatus,
   type PreviewViewportSetting,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -131,9 +131,9 @@ function makeSession(
       if (method === "Page.getFrameTree") return { frameTree: { frame: { id: "main" } } };
       if (method === "Page.createIsolatedWorld") {
         const worldContexts: Record<string, number> = {
-          "nowo-preview-viewport": 9,
-          "nowo-preview-title": 11,
-          "nowo-preview": 1,
+          "better-preview-viewport": 9,
+          "better-preview-title": 11,
+          "better-preview": 1,
         };
         return {
           executionContextId: worldContexts[(input as { worldName: string }).worldName] ?? 7,
@@ -553,7 +553,7 @@ const dependencies = Layer.mergeAll(
   }),
   PreviewAgentActivity.layer,
 ).pipe(
-  Layer.provideMerge(ServerConfig.layerTest(process.cwd(), { prefix: "nowo-server-browser-" })),
+  Layer.provideMerge(ServerConfig.layerTest(process.cwd(), { prefix: "better-server-browser-" })),
   Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
 );
 const layer = ServerBrowser.layer.pipe(Layer.provideMerge(dependencies));
@@ -1380,7 +1380,7 @@ it.effect.each([{ truncated: false }, { truncated: true }])(
         let stagedPath: string | undefined;
         const download = Promise.withResolvers<{ saveAs: (path: string) => Promise<void> }>();
         const sandbox = NodeVM.createContext({
-          __nowoRecorder: {
+          __betterRecorder: {
             frame: async () => true,
             stop: async () => ({ mimeType: "video/webm", count: 1, bytes }),
             chunk: async () => {

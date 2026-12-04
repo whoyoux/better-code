@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 const ARABIC = "مرحبا بالعالم.";
 const ENGLISH = "Hello world.";
@@ -12,10 +12,10 @@ const MESSAGE = ["Draft:", "", "```md", ARABIC, "**ملاحظة**: هذا سطر
 test(
   "Arabic lines in a markdown fence read right to left beside English ones",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
-    const thread = await nowo.thread({ project, title: "Arabic fence", messages: [MESSAGE] });
-    await nowo.open(thread);
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
+    const thread = await better.thread({ project, title: "Arabic fence", messages: [MESSAGE] });
+    await better.open(thread);
     // A message sent through the CLI shows collapsed under its sender.
     await screen.getByRole("button", /^Agent Draft/).tap();
     await screen.getByText(ENGLISH, { exact: false }).waitFor({ timeout: 120_000 });

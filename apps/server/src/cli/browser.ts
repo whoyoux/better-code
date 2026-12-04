@@ -1,4 +1,4 @@
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -39,10 +39,10 @@ const runStep = Effect.fn("browserSetup.runStep")(function* (
   }
 });
 
-/** Under sudo, an unspecified home uses the invoking user's ~/.nowocodexd. */
+/** Under sudo, an unspecified home uses the invoking user's ~/.bettercode. */
 const setupBaseDir = Effect.fn("browserSetup.baseDir")(function* (explicit: Option.Option<string>) {
   const env = yield* HostProcess.Environment;
-  const raw = Option.getOrUndefined(explicit) ?? env.NOWOCODEXD_HOME;
+  const raw = Option.getOrUndefined(explicit) ?? env.BETTERCODE_HOME;
   if (raw !== undefined || env.SUDO_USER === undefined) return yield* resolveBaseDir(raw);
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const entry = yield* spawner
@@ -52,7 +52,7 @@ const setupBaseDir = Effect.fn("browserSetup.baseDir")(function* (explicit: Opti
     .pipe(Effect.orElseSucceed(() => ""));
   const home = entry.trim().split(":")[5];
   const path = yield* Path.Path;
-  return home ? path.join(home, ".nowocodexd") : yield* resolveBaseDir(undefined);
+  return home ? path.join(home, ".bettercode") : yield* resolveBaseDir(undefined);
 });
 
 const aptOffers = Effect.fn("browserSetup.aptOffers")(function* (name: string) {
@@ -112,12 +112,12 @@ const FONT_PACKAGES = ["fontconfig", "fonts-liberation"];
 
 const browserSetupCommand = Command.make("setup", { baseDir: baseDirFlag }).pipe(
   Command.withDescription(
-    "Set up this Linux host for Nowo's browser: allow Chrome's sandbox and install its libraries and fonts.",
+    "Set up this Linux host for Better's browser: allow Chrome's sandbox and install its libraries and fonts.",
   ),
   Command.withHandler(({ baseDir }) =>
     Effect.gen(function* () {
       if ((yield* HostProcess.Platform) !== "linux") {
-        return yield* Console.log("Nothing to set up: Nowo's browser runs as is on this system.");
+        return yield* Console.log("Nothing to set up: Better's browser runs as is on this system.");
       }
       const fs = yield* FileSystem.FileSystem;
       const isRoot = (yield* HostProcess.UserId) === 0;
@@ -126,7 +126,7 @@ const browserSetupCommand = Command.make("setup", { baseDir: baseDirFlag }).pipe
       // sudo resets the environment, so a chosen home has to be on the command line.
       const setupCommand = yield* resolveRootCliCommand(
         PreviewBrowserHost.SETUP_SUBCOMMAND,
-        Option.isSome(baseDir) || env.NOWOCODEXD_HOME !== undefined
+        Option.isSome(baseDir) || env.BETTERCODE_HOME !== undefined
           ? ["--base-dir", baseDirPath]
           : [],
       );
@@ -155,8 +155,8 @@ const browserSetupCommand = Command.make("setup", { baseDir: baseDirFlag }).pipe
         return yield* Console.log(
           rootWarning ??
             (Option.isSome(browser)
-              ? "This host is ready for Nowo's browser."
-              : "Chrome's sandbox is allowed here. Nowo's browser installs on first use; if it then reports missing libraries, run this again.") +
+              ? "This host is ready for Better's browser."
+              : "Chrome's sandbox is allowed here. Better's browser installs on first use; if it then reports missing libraries, run this again.") +
               reloadHint,
         );
       }
@@ -164,17 +164,17 @@ const browserSetupCommand = Command.make("setup", { baseDir: baseDirFlag }).pipe
       if (!isRoot) {
         if (needsProfile) {
           yield* Console.log(
-            `This host blocks the sandbox Nowo's browser runs in. Setup installs an AppArmor profile at ${PreviewBrowserHost.APPARMOR_PROFILE_PATH} that allows it.`,
+            `This host blocks the sandbox Better's browser runs in. Setup installs an AppArmor profile at ${PreviewBrowserHost.APPARMOR_PROFILE_PATH} that allows it.`,
           );
         }
         if (missing.length > 0) {
           yield* Console.log(
-            `Nowo's browser is missing ${missing.join(", ")}; setup installs them.`,
+            `Better's browser is missing ${missing.join(", ")}; setup installs them.`,
           );
         }
         if (needsFonts) {
           yield* Console.log(
-            "Nowo's browser needs fontconfig and system fonts; setup installs them.",
+            "Better's browser needs fontconfig and system fonts; setup installs them.",
           );
         }
         return yield* Console.log(`\nThis needs root. Run:\n\n  ${setupCommand}\n`);
@@ -207,20 +207,20 @@ const browserSetupCommand = Command.make("setup", { baseDir: baseDirFlag }).pipe
         ]);
         yield* Console.log(
           profileOnDisk
-            ? `Reloaded the AppArmor profile at ${PreviewBrowserHost.APPARMOR_PROFILE_PATH} that allows Chrome's sandbox for Nowo's browser.`
-            : `Wrote and loaded the AppArmor profile at ${PreviewBrowserHost.APPARMOR_PROFILE_PATH} that allows Chrome's sandbox for Nowo's browser.`,
+            ? `Reloaded the AppArmor profile at ${PreviewBrowserHost.APPARMOR_PROFILE_PATH} that allows Chrome's sandbox for Better's browser.`
+            : `Wrote and loaded the AppArmor profile at ${PreviewBrowserHost.APPARMOR_PROFILE_PATH} that allows Chrome's sandbox for Better's browser.`,
         );
       }
 
       if ((missing.length > 0 || needsFonts) && !hasApt) {
         if (missing.length > 0) {
           yield* Console.log(
-            `Nowo's browser is missing ${missing.join(", ")}. Install them with your package manager, then run this again.`,
+            `Better's browser is missing ${missing.join(", ")}. Install them with your package manager, then run this again.`,
           );
         }
         if (needsFonts) {
           yield* Console.log(
-            "Nowo's browser needs fontconfig and system fonts. Install them with your package manager, then run this again.",
+            "Better's browser needs fontconfig and system fonts. Install them with your package manager, then run this again.",
           );
         }
         return;
@@ -255,16 +255,16 @@ const browserSetupCommand = Command.make("setup", { baseDir: baseDirFlag }).pipe
           );
         }
         yield* Console.log(
-          "Installed the browser's fonts. Restart the Nowo server if browser tabs were already open.",
+          "Installed the browser's fonts. Restart the Better server if browser tabs were already open.",
         );
       }
 
-      yield* Console.log(rootWarning ?? "This host is ready for Nowo's browser.");
+      yield* Console.log(rootWarning ?? "This host is ready for Better's browser.");
     }),
   ),
 );
 
 export const browserCommand = Command.make("browser").pipe(
-  Command.withDescription("Manage Nowo's headless browser on this host."),
+  Command.withDescription("Manage Better's headless browser on this host."),
   Command.withSubcommands([browserSetupCommand]),
 );

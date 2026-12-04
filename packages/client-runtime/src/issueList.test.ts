@@ -5,7 +5,7 @@ import type {
   IssueTrackerKind,
   IssueTrackerSummary,
   ProjectId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

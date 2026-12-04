@@ -1,12 +1,12 @@
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
-import { EnvironmentId, ProjectId } from "@nowo-code-xd/contracts";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
+import { EnvironmentId, ProjectId } from "@better-code/contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 
 const state = vi.hoisted(() => ({ detail: "", sent: [] as unknown[] }));
 
 vi.mock(import("~/state/use-atom-command"), async () => {
-  const { PullRequestOperationError } = await import("@nowo-code-xd/contracts");
+  const { PullRequestOperationError } = await import("@better-code/contracts");
   const { Cause } = await import("effect");
   const { AsyncResult } = await import("effect/reactivity");
   return {

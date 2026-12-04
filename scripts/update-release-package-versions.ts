@@ -10,7 +10,7 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import { Argument, Command, Flag } from "effect/cli";
-import { fromJsonStringPretty } from "@nowo-code-xd/shared/schemaJson";
+import { fromJsonStringPretty } from "@better-code/shared/schemaJson";
 
 import { releasePackageFiles } from "./lib/tagged-source-version.ts";
 

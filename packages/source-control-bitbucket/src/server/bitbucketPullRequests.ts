@@ -1,8 +1,8 @@
-import { trimOptionalString } from "@nowo-code-xd/source-control-core/server/pullRequestUtils";
+import { trimOptionalString } from "@better-code/source-control-core/server/pullRequestUtils";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { GitRefName, PositiveInt, TrimmedNonEmptyString } from "@nowo-code-xd/contracts";
+import { GitRefName, PositiveInt, TrimmedNonEmptyString } from "@better-code/contracts";
 
 export interface NormalizedBitbucketPullRequestRecord {
   readonly number: number;

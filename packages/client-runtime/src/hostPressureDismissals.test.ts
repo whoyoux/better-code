@@ -3,7 +3,7 @@ import {
   EnvironmentId,
   type HostPressure,
   severeHostPressureKinds,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { hideHostPressure, shownHostPressureKinds } from "./hostPressureDismissals.ts";

@@ -1,4 +1,4 @@
-import type { DesktopPreviewRecordingFrame } from "@nowo-code-xd/contracts";
+import type { DesktopPreviewRecordingFrame } from "@better-code/contracts";
 import { contextBridge, ipcRenderer } from "electron";
 
 import { PREVIEW_PICTURE_IN_PICTURE_FRAME_CHANNEL } from "./ipc/channels.ts";

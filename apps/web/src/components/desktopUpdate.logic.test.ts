@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { DesktopUpdateState } from "@nowo-code-xd/contracts";
+import type { DesktopUpdateState } from "@better-code/contracts";
 
 import {
   canCheckForUpdate,
@@ -156,10 +156,10 @@ describe("desktop update UI helpers", () => {
     "falls back to upstream for an invalid configured repository: %s",
     (repository) => {
       expect(getDesktopUpdateReleaseHistoryUrl(repository)).toBe(
-        "https://github.com/whoyoux/nowo-code-xd/releases",
+        "https://github.com/whoyoux/better-code/releases",
       );
       expect(getDesktopUpdateReleaseUrl("1.2.3", repository)).toBe(
-        "https://github.com/whoyoux/nowo-code-xd/releases/tag/v1.2.3",
+        "https://github.com/whoyoux/better-code/releases/tag/v1.2.3",
       );
     },
   );

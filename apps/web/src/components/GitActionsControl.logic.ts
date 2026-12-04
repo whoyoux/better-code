@@ -4,13 +4,13 @@ import type {
   PullRequestChangeBreakdown,
   ReviewDiffPreviewSource,
   VcsStatusResult,
-} from "@nowo-code-xd/contracts";
-import { summarizeChangedFiles } from "@nowo-code-xd/shared/changedFileKind";
-import { isTemporaryWorktreeBranch } from "@nowo-code-xd/shared/git";
+} from "@better-code/contracts";
+import { summarizeChangedFiles } from "@better-code/shared/changedFileKind";
+import { isTemporaryWorktreeBranch } from "@better-code/shared/git";
 import { msg, select } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
 import { changeRequestTermKind } from "./pullRequest/changeRequestTerm";
-import type { ChangeRequestTerminology } from "@nowo-code-xd/client-runtime/source-control-clients";
+import type { ChangeRequestTerminology } from "@better-code/client-runtime/source-control-clients";
 import {
   changeRequestTerminologyFor,
   type DefaultBranchActionDialogCopy,
@@ -18,13 +18,13 @@ import {
   type GitActionIconName,
   type GitDialogAction,
   vcsActionLabelText,
-} from "@nowo-code-xd/client-runtime/state/vcs";
+} from "@better-code/client-runtime/state/vcs";
 
 export {
   requiresDefaultBranchConfirmation,
   type DefaultBranchConfirmableAction,
   type GitActionIconName,
-} from "@nowo-code-xd/client-runtime/state/vcs";
+} from "@better-code/client-runtime/state/vcs";
 
 export interface GitActionMenuItem {
   id: "commit" | "push" | "pr";

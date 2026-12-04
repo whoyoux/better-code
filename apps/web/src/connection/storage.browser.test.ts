@@ -1,6 +1,6 @@
-import { Persistence } from "@nowo-code-xd/client-runtime/platform";
-import { EnvironmentQueryStore } from "@nowo-code-xd/client-runtime/state/query-persistence";
-import { EnvironmentId } from "@nowo-code-xd/contracts";
+import { Persistence } from "@better-code/client-runtime/platform";
+import { EnvironmentQueryStore } from "@better-code/client-runtime/state/query-persistence";
+import { EnvironmentId } from "@better-code/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

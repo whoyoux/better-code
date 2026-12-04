@@ -1,17 +1,17 @@
 import { useAtomValue } from "@effect/atom-react";
 import { useAuth } from "@clerk/react";
-import { findErrorTraceId, thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { findErrorTraceId, thrownErrorMessage } from "@better-code/client-runtime/errors";
 import {
   AuthRelayReadScope,
   AuthRelayWriteScope,
   type EnvironmentId,
-} from "@nowo-code-xd/contracts";
-import { ManagedRelay } from "@nowo-code-xd/client-runtime/relay";
+} from "@better-code/contracts";
+import { ManagedRelay } from "@better-code/client-runtime/relay";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import * as Schema from "effect/Schema";
 import { useState } from "react";
 import { msg } from "gt-react";
@@ -36,7 +36,7 @@ import {
 } from "./linkEnvironmentAtoms";
 import { readCachedCloudLinkState, useCloudLinkState } from "./cloudLinkState";
 import { resolveRelayClerkTokenOptions } from "./publicConfig";
-import { cloudChangeReplacesLink, isManagedTunnelActive } from "./nowoConnectState";
+import { cloudChangeReplacesLink, isManagedTunnelActive } from "./betterConnectState";
 
 export interface CloudLinkDesiredState {
   readonly managedTunnel: boolean;
@@ -80,14 +80,15 @@ export function useCloudLinkController(environmentId: EnvironmentId | null) {
   const [tunnelLimit, setTunnelLimit] = useState<number | null>(null);
 
   const reportUpdateFailure = (cause: unknown, reason?: string) => {
-    const message = thrownErrorMessage(cause, m) ?? m(msg("Could not update Nowo Connect access."));
+    const message =
+      thrownErrorMessage(cause, m) ?? m(msg("Could not update Better Connect access."));
     const traceId = findErrorTraceId(cause);
-    console.error("[nowo-connect] Could not update Nowo Connect", { message, traceId, cause });
+    console.error("[better-connect] Could not update Better Connect", { message, traceId, cause });
     setOperationError(traceId ? m(msg`${{ message }} Trace ID: ${{ traceId }}`) : message);
     toastManager.add(
       stackedThreadToast({
         type: "error",
-        title: m(msg("Could not update Nowo Connect")),
+        title: m(msg("Could not update Better Connect")),
         description: reason ?? relayFailureReason(cause) ?? message,
         ...(traceId
           ? {
@@ -133,7 +134,7 @@ export function useCloudLinkController(environmentId: EnvironmentId | null) {
       ) {
         reportUpdateFailure(
           new Error(
-            m(msg("This connection needs permission to view and manage Nowo Connect settings.")),
+            m(msg("This connection needs permission to view and manage Better Connect settings.")),
           ),
         );
         return false;
@@ -144,7 +145,7 @@ export function useCloudLinkController(environmentId: EnvironmentId | null) {
       const state = readCachedCloudLinkState(target);
       if (state === null) {
         reportUpdateFailure(
-          new Error(m(msg("Wait until the current Nowo Connect settings can be read."))),
+          new Error(m(msg("Wait until the current Better Connect settings can be read."))),
         );
       }
       return state;
@@ -172,7 +173,11 @@ export function useCloudLinkController(environmentId: EnvironmentId | null) {
           reportUpdateFailure(
             cause,
             relayKeptLink
-              ? m(msg("Disconnected here, but Nowo Connect still lists it. Remove it in Account."))
+              ? m(
+                  msg(
+                    "Disconnected here, but Better Connect still lists it. Remove it in Account.",
+                  ),
+                )
               : undefined,
           );
         }
@@ -189,7 +194,7 @@ export function useCloudLinkController(environmentId: EnvironmentId | null) {
       }
       const clerkToken = tokenResult.value;
       if (!clerkToken) {
-        reportUpdateFailure(new Error(m(msg("Sign in to Nowo Connect before enabling this."))));
+        reportUpdateFailure(new Error(m(msg("Sign in to Better Connect before enabling this."))));
         return false;
       }
       if (cloudChangeReplacesLink(currentLinkState, relayProviderKind, desired)) {
@@ -198,7 +203,7 @@ export function useCloudLinkController(environmentId: EnvironmentId | null) {
             new Error(
               m(
                 msg(
-                  "This connection needs the relay configuration permission to configure Nowo Connect.",
+                  "This connection needs the relay configuration permission to configure Better Connect.",
                 ),
               ),
             ),

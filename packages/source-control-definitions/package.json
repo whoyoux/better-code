@@ -1,5 +1,5 @@
 {
-  "name": "@nowo-code-xd/source-control-definitions",
+  "name": "@better-code/source-control-definitions",
   "private": true,
   "type": "module",
   "exports": {
@@ -12,14 +12,14 @@
     "typecheck": "effect-tsgo tsrs --noEmit"
   },
   "dependencies": {
-    "@nowo-code-xd/source-control-azure-devops": "workspace:*",
-    "@nowo-code-xd/source-control-bitbucket": "workspace:*",
-    "@nowo-code-xd/source-control-core": "workspace:*",
-    "@nowo-code-xd/source-control-cursor-origin": "workspace:*",
-    "@nowo-code-xd/source-control-forgejo": "workspace:*",
-    "@nowo-code-xd/source-control-gitcafe": "workspace:*",
-    "@nowo-code-xd/source-control-github": "workspace:*",
-    "@nowo-code-xd/source-control-gitlab": "workspace:*",
-    "@nowo-code-xd/source-control-tanstack-source": "workspace:*"
+    "@better-code/source-control-azure-devops": "workspace:*",
+    "@better-code/source-control-bitbucket": "workspace:*",
+    "@better-code/source-control-core": "workspace:*",
+    "@better-code/source-control-cursor-origin": "workspace:*",
+    "@better-code/source-control-forgejo": "workspace:*",
+    "@better-code/source-control-gitcafe": "workspace:*",
+    "@better-code/source-control-github": "workspace:*",
+    "@better-code/source-control-gitlab": "workspace:*",
+    "@better-code/source-control-tanstack-source": "workspace:*"
   }
 }

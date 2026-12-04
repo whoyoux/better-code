@@ -1,10 +1,10 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import {
   AcpRegistryOperationError,
   AuthOrchestrationOperateScope,
   AuthProvidersManageScope,
   AuthOrchestrationReadScope,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { useEnvironmentScope, readEnvironmentScope } from "~/state/session";
 import type {
   AcpRegistryConfigurableProvider,
@@ -13,12 +13,12 @@ import type {
   ProjectId,
   ProviderInstanceId,
   ServerProvider,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import * as Schema from "effect/Schema";
 import { useLayoutEffect, useRef, useState } from "react";
 import { msg, T, useGT } from "gt-react";
@@ -128,7 +128,7 @@ function InstanceSessionManagement(
   const projectGeneration = useRef(0);
   const deletionsDuringList = useRef<Set<string> | null>(null);
   const ownershipDuringList = useRef<Map<string, SessionOwnership> | null>(null);
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- Late continuations must not act on a replaced project scope.
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- Late continuations must not act on a replaced project scope.
   useLayoutEffect(() => {
     return () => {
       projectGeneration.current += 1;
@@ -440,7 +440,7 @@ function InstanceSessionManagement(
     <div className="grid gap-3">
       <SettingsRow
         title={gt`Native sessions`}
-        description={gt`Resume agent-owned conversations as Nowo threads.`}
+        description={gt`Resume agent-owned conversations as Better threads.`}
         status={
           canList && props.projects.length === 0
             ? gt`Add a project before importing sessions.`

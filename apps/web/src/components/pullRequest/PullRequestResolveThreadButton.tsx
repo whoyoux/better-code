@@ -3,8 +3,8 @@ import type {
   PullRequestDetailView,
   PullRequestRef,
   PullRequestConversationThread,
-} from "@nowo-code-xd/contracts";
-import { canResolvePullRequestThread } from "@nowo-code-xd/client-runtime/pull-request-editing";
+} from "@better-code/contracts";
+import { canResolvePullRequestThread } from "@better-code/client-runtime/pull-request-editing";
 import { msg, useGT } from "gt-react";
 import { useState } from "react";
 

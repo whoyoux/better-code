@@ -2,7 +2,7 @@
 import {
   phoneWheelNavigation,
   type createPhoneInteraction,
-} from "@nowo-code-xd/client-runtime/device/phone-interaction";
+} from "@better-code/client-runtime/device/phone-interaction";
 
 /** Safari reports cumulative pinch scale instead of Ctrl-wheel. */
 export function bindPhoneTrackpad(

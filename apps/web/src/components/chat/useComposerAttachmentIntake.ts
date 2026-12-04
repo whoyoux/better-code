@@ -7,7 +7,7 @@ import {
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   type ComposerContextReference,
   collectInlineContextIds,
@@ -38,14 +38,14 @@ import {
 import {
   fileAttachmentTooLargeMessage,
   formatAttachmentSize,
-} from "@nowo-code-xd/client-runtime/state/attachments";
+} from "@better-code/client-runtime/state/attachments";
 import { fileContextReference, imageContextReference } from "~/lib/composerContextRecords";
 import { isMacPlatform, randomUUID } from "~/lib/utils";
 import {
   nextPastedTextFileName,
   pastedTextDisposition,
   wouldTextPasteExceedLimit,
-} from "@nowo-code-xd/client-runtime/text-paste";
+} from "@better-code/client-runtime/text-paste";
 import {
   inheritComposerImageThumbnail,
   prepareImageForAttachment,

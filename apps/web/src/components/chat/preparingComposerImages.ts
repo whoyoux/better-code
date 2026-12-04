@@ -1,5 +1,5 @@
-import { scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
-import type { ScopedThreadRef } from "@nowo-code-xd/contracts";
+import { scopedThreadKey } from "@better-code/client-runtime/environment";
+import type { ScopedThreadRef } from "@better-code/contracts";
 import * as Equal from "effect/Equal";
 import { useEffect, useRef } from "react";
 import { create } from "zustand";
@@ -290,7 +290,7 @@ export function useSubmitAfterPreparingImages(
     readonly attachmentIds: ReadonlySet<string>;
     readonly submit: () => void;
   } | null>(null);
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- sends only after the render where the compressed images joined the draft
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- sends only after the render where the compressed images joined the draft
   useEffect(() => {
     const pending = pendingRef.current;
     if (!pending) return;

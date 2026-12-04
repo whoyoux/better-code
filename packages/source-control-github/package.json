@@ -1,5 +1,5 @@
 {
-  "name": "@nowo-code-xd/source-control-github",
+  "name": "@better-code/source-control-github",
   "private": true,
   "type": "module",
   "exports": {
@@ -18,18 +18,18 @@
     "generate": "graphqlgen"
   },
   "dependencies": {
+    "@better-code/contracts": "workspace:*",
+    "@better-code/provider-core": "workspace:*",
+    "@better-code/shared": "workspace:*",
+    "@better-code/source-control-core": "workspace:*",
     "@effect/platform-node": "catalog:",
-    "@nowo-code-xd/contracts": "workspace:*",
-    "@nowo-code-xd/provider-core": "workspace:*",
-    "@nowo-code-xd/shared": "workspace:*",
-    "@nowo-code-xd/source-control-core": "workspace:*",
     "effect": "catalog:",
     "yaml": "catalog:"
   },
   "devDependencies": {
+    "@better-code/source-control-testing": "workspace:*",
     "@effect/graphql-generator": "catalog:",
     "@effect/vitest": "catalog:",
-    "@nowo-code-xd/source-control-testing": "workspace:*",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }

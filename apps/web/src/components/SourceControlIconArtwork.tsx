@@ -1,4 +1,4 @@
-import type { SourceControlIcon } from "@nowo-code-xd/client-runtime/source-control-clients";
+import type { SourceControlIcon } from "@better-code/client-runtime/source-control-clients";
 import { useId, type SVGProps } from "react";
 
 /** Draws a host's mark from its definition's artwork. */

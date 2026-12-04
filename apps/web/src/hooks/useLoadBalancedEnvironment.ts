@@ -1,7 +1,7 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { chooseLoadBalancedEnvironment } from "@nowo-code-xd/client-runtime/load-balancing";
-import { executeAtomQuery } from "@nowo-code-xd/client-runtime/state/runtime";
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
+import { chooseLoadBalancedEnvironment } from "@better-code/client-runtime/load-balancing";
+import { executeAtomQuery } from "@better-code/client-runtime/state/runtime";
+import type { EnvironmentId } from "@better-code/contracts";
 import { Atom } from "effect/reactivity";
 import { useContext } from "react";
 

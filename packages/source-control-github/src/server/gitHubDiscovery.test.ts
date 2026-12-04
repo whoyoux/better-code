@@ -1,5 +1,5 @@
-import { ServerSettings, SourceControlProviderKind } from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { ServerSettings, SourceControlProviderKind } from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -8,8 +8,8 @@ import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as TestSourceControlHost from "@nowo-code-xd/source-control-testing/TestSourceControlHost";
-import * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@better-code/source-control-testing/TestSourceControlHost";
+import * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
 
 import * as GitHubCredentials from "./GitHubCredentials.ts";
 import * as GitHubAppSignIn from "./GitHubAppSignIn.ts";

@@ -1,4 +1,4 @@
-import type { UsageSource } from "@nowo-code-xd/contracts";
+import type { UsageSource } from "@better-code/contracts";
 import { mFallback, msg, plural, part } from "gt-i18n";
 import type { M } from "gt-i18n";
 

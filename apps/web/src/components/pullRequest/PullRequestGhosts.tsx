@@ -2,7 +2,7 @@ import type {
   PullRequestListEntry,
   PullRequestSummary,
   ScopedThreadRef,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   ArrowLeftIcon,
   ChevronRightIcon,
@@ -18,7 +18,7 @@ import type { ReactNode } from "react";
 import {
   sourceControlClients,
   type ChangeRequestTerminology,
-} from "@nowo-code-xd/client-runtime/source-control-clients";
+} from "@better-code/client-runtime/source-control-clients";
 
 import { useOpenLink } from "~/browser/useOpenLink";
 import { cn } from "~/lib/utils";

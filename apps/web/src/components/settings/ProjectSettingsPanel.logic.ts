@@ -1,4 +1,4 @@
-import type { ProjectIconOverride } from "@nowo-code-xd/contracts";
+import type { ProjectIconOverride } from "@better-code/contracts";
 
 import type {
   SidebarProjectGroupMember,

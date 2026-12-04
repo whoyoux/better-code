@@ -34,17 +34,17 @@ it("keeps clipped repository error details valid Unicode across surrogate bounda
 });
 
 it.each([
-  ["git@github.com:NowoCodeXd/nowocodexd.git", "NowoCodeXd/nowocodexd"],
-  ["git@github.com:/NowoCodeXd/nowocodexd.git", "NowoCodeXd/nowocodexd"],
-  ["github.com:NowoCodeXd/nowocodexd.git", "NowoCodeXd/nowocodexd"],
-  ["github.com:/NowoCodeXd/nowocodexd.git", "NowoCodeXd/nowocodexd"],
-  ["gitlab.com:NowoCodeXd/platform/nowocodexd", "NowoCodeXd/platform/nowocodexd"],
+  ["git@github.com:BetterCode/bettercode.git", "BetterCode/bettercode"],
+  ["git@github.com:/BetterCode/bettercode.git", "BetterCode/bettercode"],
+  ["github.com:BetterCode/bettercode.git", "BetterCode/bettercode"],
+  ["github.com:/BetterCode/bettercode.git", "BetterCode/bettercode"],
+  ["gitlab.com:BetterCode/platform/bettercode", "BetterCode/platform/bettercode"],
   ["hg::user@host:Owner/Repo.git", null],
-  ["https://github.com/NowoCodeXd/nowocodexd.git", "NowoCodeXd/nowocodexd"],
-  ["https://github.com/NowoCodeXd/nowocodexd.git?view=compact", "NowoCodeXd/nowocodexd"],
-  ["https://github.com/NowoCodeXd/nowocodexd.git#section", "NowoCodeXd/nowocodexd"],
-  ["C:/repos/nowocodexd", null],
-  ["file:///tmp/NowoCodeXd/nowocodexd.git", null],
+  ["https://github.com/BetterCode/bettercode.git", "BetterCode/bettercode"],
+  ["https://github.com/BetterCode/bettercode.git?view=compact", "BetterCode/bettercode"],
+  ["https://github.com/BetterCode/bettercode.git#section", "BetterCode/bettercode"],
+  ["C:/repos/bettercode", null],
+  ["file:///tmp/BetterCode/bettercode.git", null],
 ])("reads the repository path of %s", (remoteUrl, expected) => {
   assert.strictEqual(repositoryPathFromRemoteUrl(remoteUrl), expected);
 });

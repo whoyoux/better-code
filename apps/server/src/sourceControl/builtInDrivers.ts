@@ -1,9 +1,9 @@
 import type {
   SourceControlDriver,
   SourceControlDriverInstance,
-} from "@nowo-code-xd/source-control-core/server/driver";
-import * as SourceControlRateLimit from "@nowo-code-xd/source-control-core/server/SourceControlRateLimit";
-import * as FeatureFlags from "@nowo-code-xd/shared/FeatureFlags";
+} from "@better-code/source-control-core/server/driver";
+import * as SourceControlRateLimit from "@better-code/source-control-core/server/SourceControlRateLimit";
+import * as FeatureFlags from "@better-code/shared/FeatureFlags";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -20,7 +20,7 @@ export interface SourceControlDriverEntry {
 export class SourceControlDrivers extends Context.Service<
   SourceControlDrivers,
   ReadonlyArray<SourceControlDriverEntry>
->()("nowo/sourceControl/builtInDrivers/SourceControlDrivers") {}
+>()("better-code/sourceControl/builtInDrivers/SourceControlDrivers") {}
 
 /** Drivers offered only while their feature flag is on. */
 const FLAGGED_DRIVERS: Readonly<Record<string, "tanstackSource">> = {

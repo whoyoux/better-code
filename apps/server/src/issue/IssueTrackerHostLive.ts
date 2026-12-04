@@ -9,12 +9,12 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import type { IssueTrackerAccountId, IssueTrackerKind } from "@nowo-code-xd/contracts";
+import type { IssueTrackerAccountId, IssueTrackerKind } from "@better-code/contracts";
 import {
   IssueTrackerError,
   type IssueTrackerCredential,
-} from "@nowo-code-xd/source-control-core/server/IssueTracker";
-import * as IssueTrackerHost from "@nowo-code-xd/source-control-core/server/IssueTrackerHost";
+} from "@better-code/source-control-core/server/IssueTracker";
+import * as IssueTrackerHost from "@better-code/source-control-core/server/IssueTrackerHost";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 

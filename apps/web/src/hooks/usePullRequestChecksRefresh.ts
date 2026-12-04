@@ -1,5 +1,5 @@
-import { pullRequestChecksRefreshIntervalMs } from "@nowo-code-xd/client-runtime/pull-request-checks";
-import type { PullRequestCheck } from "@nowo-code-xd/contracts";
+import { pullRequestChecksRefreshIntervalMs } from "@better-code/client-runtime/pull-request-checks";
+import type { PullRequestCheck } from "@better-code/contracts";
 
 import { useLiveRefresh } from "./useLiveRefresh";
 

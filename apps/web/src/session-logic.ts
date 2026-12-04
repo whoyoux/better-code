@@ -1,9 +1,9 @@
 import type {
   ThreadStructure,
   ThreadStructureRuntime,
-} from "@nowo-code-xd/client-runtime/state/shell";
+} from "@better-code/client-runtime/state/shell";
 import { msg, plural, part } from "gt-react";
-import { resolveThreadWorkingStartedAt } from "@nowo-code-xd/client-runtime/state/models";
+import { resolveThreadWorkingStartedAt } from "@better-code/client-runtime/state/models";
 import {
   type AssetResource,
   type OrchestrationV2Checkpoint,
@@ -19,38 +19,38 @@ import {
   type ToolActivitySource,
   type ThreadId,
   type TurnItemId,
-} from "@nowo-code-xd/contracts";
-import { extractToolActivityPresentation } from "@nowo-code-xd/client-runtime/work-log/tool-presentation";
-import { classifyToolActivity, collectToolFilePaths } from "@nowo-code-xd/shared/toolActivity";
-import { formatReadToolLabel, formatSearchToolLabel } from "@nowo-code-xd/shared/toolActivityCopy";
-import type { HtmlRenderReference } from "@nowo-code-xd/shared/htmlRender";
-import { turnItemDetailRevision } from "@nowo-code-xd/client-runtime/work-log/item-detail";
-import type { McpAppReference } from "@nowo-code-xd/shared/mcpApp";
+} from "@better-code/contracts";
+import { extractToolActivityPresentation } from "@better-code/client-runtime/work-log/tool-presentation";
+import { classifyToolActivity, collectToolFilePaths } from "@better-code/shared/toolActivity";
+import { formatReadToolLabel, formatSearchToolLabel } from "@better-code/shared/toolActivityCopy";
+import type { HtmlRenderReference } from "@better-code/shared/htmlRender";
+import { turnItemDetailRevision } from "@better-code/client-runtime/work-log/item-detail";
+import type { McpAppReference } from "@better-code/shared/mcpApp";
 import {
   htmlRenderFromToolItem,
   mcpAppFromToolItem,
   sentMessageFromToolItem,
-} from "@nowo-code-xd/shared/toolOutput";
+} from "@better-code/shared/toolOutput";
 import {
   contextCompactionLabel,
   workEntryIndicatesToolFailure,
-} from "@nowo-code-xd/client-runtime/work-log/presentation";
-import type { ThreadCheckpointSummary } from "@nowo-code-xd/client-runtime/state/thread-checkpoints";
-import type { ThreadHistoryGapSeam } from "@nowo-code-xd/client-runtime/state/threads";
-import { repositoryCheckpointScopeIds } from "@nowo-code-xd/client-runtime/state/thread-repositories";
+} from "@better-code/client-runtime/work-log/presentation";
+import type { ThreadCheckpointSummary } from "@better-code/client-runtime/state/thread-checkpoints";
+import type { ThreadHistoryGapSeam } from "@better-code/client-runtime/state/threads";
+import { repositoryCheckpointScopeIds } from "@better-code/client-runtime/state/thread-repositories";
 import type {
   ThreadPendingApproval,
   ThreadPendingUserInput,
-} from "@nowo-code-xd/client-runtime/state/thread-requests";
+} from "@better-code/client-runtime/state/thread-requests";
 import type {
   ThreadRunSummary,
   ThreadRuntimeSummary,
-} from "@nowo-code-xd/client-runtime/state/shell";
-import { threadRuntimeHasInterruptibleRun } from "@nowo-code-xd/client-runtime/state/thread-execution";
+} from "@better-code/client-runtime/state/shell";
+import { threadRuntimeHasInterruptibleRun } from "@better-code/client-runtime/state/thread-execution";
 import {
   turnItemIsWithdrawnReply,
   turnItemIsWorkspacePreparation,
-} from "@nowo-code-xd/client-runtime/state/turn-item-presentation";
+} from "@better-code/client-runtime/state/turn-item-presentation";
 
 import {
   isImageAttachment,
@@ -68,7 +68,7 @@ import { shallow } from "zustand/vanilla/shallow";
 export {
   workEntryDisplayIndicatesToolFailure,
   workEntryIndicatesToolFailure,
-} from "@nowo-code-xd/client-runtime/work-log/presentation";
+} from "@better-code/client-runtime/work-log/presentation";
 
 export type WorkLogToolLifecycleStatus =
   | "idle"
@@ -79,7 +79,7 @@ export type WorkLogToolLifecycleStatus =
   | "stopped";
 
 export interface WorkLogEntry {
-  readonly questionAnswer?: import("@nowo-code-xd/contracts").UserInputAttachmentAnswerPayload;
+  readonly questionAnswer?: import("@better-code/contracts").UserInputAttachmentAnswerPayload;
   readonly id: string;
   readonly createdAt: string;
   readonly runId?: RunId | null;

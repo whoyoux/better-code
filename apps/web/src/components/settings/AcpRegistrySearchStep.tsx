@@ -3,18 +3,18 @@ import {
   ACP_REGISTRY_MAX_AGENTS,
   ACP_REGISTRY_SEARCH_QUERY_MAX_LENGTH,
   AuthProvidersManageScope,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import type {
   AcpRegistryPrepareResult,
   AcpRegistrySearchAgent,
   EnvironmentId,
   ProviderInstanceConfig,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { ExternalLinkIcon, SearchIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { type FormEvent, useState } from "react";
@@ -29,7 +29,7 @@ import { Button } from "../ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group";
 import { ScrollArea } from "../ui/scroll-area";
 import { isConfiguredAcpRegistryAgent } from "./AddProviderInstanceDialog.logic";
-import { ProviderDriverKind } from "@nowo-code-xd/contracts";
+import { ProviderDriverKind } from "@better-code/contracts";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import { providerClients } from "./providerDriverMeta";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";

@@ -1,28 +1,25 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import { visibleLinkedThreads } from "@nowo-code-xd/client-runtime/state/threads";
-import {
-  settlePromise,
-  squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
+import { visibleLinkedThreads } from "@better-code/client-runtime/state/threads";
+import { settlePromise, squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
 import type {
   EnvironmentId,
   PullRequestRef,
   ScopedThreadRef,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { MessageSquareIcon } from "lucide-react";
 import { Select, msg, T, useGT, select, plural, part } from "gt-react";
 import { useState } from "react";
 
 import { m } from "~/i18n/messages";
-import { threadPullRequestLinkMode } from "@nowo-code-xd/client-runtime/thread-pull-request-compatibility";
+import { threadPullRequestLinkMode } from "@better-code/client-runtime/thread-pull-request-compatibility";
 import { usePullRequestLinking } from "~/hooks/usePullRequestLinking";
 
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
-import { normalizeThreadPullRequestKey } from "@nowo-code-xd/client-runtime/thread-pull-requests";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
+import { normalizeThreadPullRequestKey } from "@better-code/client-runtime/thread-pull-requests";
 import {
   useAnyEnvironmentHiding,
   useEnvironmentThreadRefs,

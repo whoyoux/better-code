@@ -1,29 +1,29 @@
-import { ProviderDriverKind, TextGenerationError } from "@nowo-code-xd/contracts";
+import { ProviderDriverKind, TextGenerationError } from "@better-code/contracts";
 import { KiroSettings } from "../settings.ts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import type * as ProviderHost from "@nowo-code-xd/provider-core/server/ProviderHost";
+import type * as ProviderHost from "@better-code/provider-core/server/ProviderHost";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@nowo-code-xd/provider-core/server/driver";
-import { ProviderDriverError } from "@nowo-code-xd/provider-core/server/errors";
-import { mergeProviderInstanceEnvironment } from "@nowo-code-xd/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@nowo-code-xd/provider-core/server/pathExpansion";
-import { withInstanceIdentity } from "@nowo-code-xd/provider-core/server/instanceIdentity";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@nowo-code-xd/provider-core/server/maintenanceResolver";
-import { makeManagedServerProvider } from "@nowo-code-xd/provider-core/server/managedProvider";
+} from "@better-code/provider-core/server/driver";
+import { ProviderDriverError } from "@better-code/provider-core/server/errors";
+import { mergeProviderInstanceEnvironment } from "@better-code/provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@better-code/provider-core/server/pathExpansion";
+import { withInstanceIdentity } from "@better-code/provider-core/server/instanceIdentity";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@better-code/provider-core/server/maintenanceResolver";
+import { makeManagedServerProvider } from "@better-code/provider-core/server/managedProvider";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@nowo-code-xd/provider-core/server/snapshotSettings";
-import type { ProviderTextGeneration } from "@nowo-code-xd/provider-core/server/textGeneration";
+} from "@better-code/provider-core/server/snapshotSettings";
+import type { ProviderTextGeneration } from "@better-code/provider-core/server/textGeneration";
 import { type KiroAdapterV2DriverEnv, makeKiroAdapterV2Driver } from "./adapter.ts";
 import {
   buildInitialKiroProviderSnapshot,
@@ -34,7 +34,7 @@ import {
 const DRIVER_KIND = ProviderDriverKind.make("kiro");
 const decodeKiroSettings = Schema.decodeSync(KiroSettings);
 // Kiro updates itself in the background (`kiro-cli update` reports only), so
-// Nowo offers no one-click update.
+// Better offers no one-click update.
 const MAINTENANCE = makeManualOnlyProviderMaintenanceCapabilities({
   provider: DRIVER_KIND,
   packageName: null,

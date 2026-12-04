@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vite-plus/test";
-import type { EnvironmentId, ProjectId, RuntimeMode } from "@nowo-code-xd/contracts";
+import type { EnvironmentId, ProjectId, RuntimeMode } from "@better-code/contracts";
 
 const testState = vi.hoisted(() => {
   type ProjectFile = { readonly defaultThreadEnvMode?: "local" | "worktree" } | null;
@@ -171,17 +171,17 @@ vi.mock("@effect/atom-react", () => ({
       ? { newWorktreesStartFromOrigin: !testState.targetSettings.newWorktreesStartFromOrigin }
       : testServerConfigs(),
 }));
-vi.mock("@nowo-code-xd/client-runtime/environment", () => ({
+vi.mock("@better-code/client-runtime/environment", () => ({
   scopedProjectKey: (ref: { environmentId: string; projectId: string }) =>
     `${ref.environmentId}:${ref.projectId}`,
   scopeProjectRef: (environmentId: string, projectId: string) => ({ environmentId, projectId }),
   scopeThreadRef: (environmentId: string, threadId: string) => ({ environmentId, threadId }),
 }));
-vi.mock("@nowo-code-xd/contracts", () => ({
+vi.mock("@better-code/contracts", () => ({
   DEFAULT_RUNTIME_MODE: "default",
   DEFAULT_SERVER_SETTINGS: {},
 }));
-vi.mock("@nowo-code-xd/shared/projectSettings", () => ({
+vi.mock("@better-code/shared/projectSettings", () => ({
   resolveProjectSettings: (
     settings: Record<string, unknown>,
     _projectId: unknown,
@@ -231,15 +231,15 @@ vi.mock("../lib/chatThreadActions", async (importOriginal) => ({
   resolveNewThreadModelSelectionOverride: () => ({ instanceId: "codex", model: "project-model" }),
 }));
 vi.mock("../providerInstances", () => ({ resolveDefaultProviderModelSelection: () => null }));
-vi.mock("../lib/nowoProjectFileDefaults", () => ({
-  readNowoProjectFile: () => testState.projectFileRead,
-  peekNowoProjectFile: () => undefined,
+vi.mock("../lib/betterProjectFileDefaults", () => ({
+  readBetterProjectFile: () => testState.projectFileRead,
+  peekBetterProjectFile: () => undefined,
 }));
 vi.mock("../lib/utils", () => ({
   newDraftId: () => "draft-delayed",
   newThreadId: () => "thread-delayed",
 }));
-vi.mock("@nowo-code-xd/client-runtime/state/project-grouping", () => ({
+vi.mock("@better-code/client-runtime/state/project-grouping", () => ({
   deriveLogicalProjectKeyFromSettings: () => "remote-project",
   getProjectOrderKey: () => "remote-project",
   selectProjectGroupingSettings: () => ({}),

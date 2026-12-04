@@ -1,4 +1,4 @@
-import { DEFAULT_UNIFIED_SETTINGS } from "@nowo-code-xd/contracts/settings";
+import { DEFAULT_UNIFIED_SETTINGS } from "@better-code/contracts/settings";
 import { useGT } from "gt-react";
 
 import { AdvancedSettings } from "./AdvancedSettings";

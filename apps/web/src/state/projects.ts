@@ -1,13 +1,13 @@
-import { createEnvironmentProjectAtoms } from "@nowo-code-xd/client-runtime/state/projects";
-import { createProjectEnvironmentAtoms } from "@nowo-code-xd/client-runtime/state/projects";
-import { createEnvironmentRpcQueryAtomFamily } from "@nowo-code-xd/client-runtime/state/runtime";
-import { WS_METHODS } from "@nowo-code-xd/contracts";
+import { createEnvironmentProjectAtoms } from "@better-code/client-runtime/state/projects";
+import { createProjectEnvironmentAtoms } from "@better-code/client-runtime/state/projects";
+import { createEnvironmentRpcQueryAtomFamily } from "@better-code/client-runtime/state/runtime";
+import { WS_METHODS } from "@better-code/contracts";
 
 import { environmentCatalog } from "../connection/catalog";
 import { connectionAtomRuntime } from "../connection/runtime";
 import { environmentShell, environmentSnapshotAtom, expectsPrimaryEnvironment } from "./shell";
-import { parseScopedProjectKey } from "@nowo-code-xd/client-runtime/environment";
-import { AVAILABLE_CONNECTION_STATE } from "@nowo-code-xd/client-runtime/connection";
+import { parseScopedProjectKey } from "@better-code/client-runtime/environment";
+import { AVAILABLE_CONNECTION_STATE } from "@better-code/client-runtime/connection";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { serverEnvironment } from "./server";
 

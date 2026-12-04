@@ -4,8 +4,8 @@ import {
   type DiscoveredLocalServer,
   type EnvironmentId,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
-import { isLoopbackHost } from "@nowo-code-xd/shared/preview";
+} from "@better-code/contracts";
+import { isLoopbackHost } from "@better-code/shared/preview";
 
 import { previewEnvironment } from "./state/preview";
 import { useEnvironmentQuery } from "./state/query";

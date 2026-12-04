@@ -4,7 +4,7 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { runPromise, test, WEB } from "./nowo.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 const chmod = (path: string, mode: number) =>
   runPromise(Effect.flatMap(FileSystem.FileSystem, (fs) => fs.chmod(path, mode)));
@@ -12,7 +12,7 @@ const chmod = (path: string, mode: number) =>
 test(
   "A saved file shows a later external edit after its post-save read failed",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
+  async ({ better, app, browser, screen }) => {
     // Logs each file RPC's outcome in order, so the test can wait for the read after the save.
     await browser.addInitScript(() => {
       const log: Array<string> = [];
@@ -69,10 +69,10 @@ test(
         return null;
       });
 
-    const project = await nowo.project("demo", { "notes.txt": "before save" });
+    const project = await better.project("demo", { "notes.txt": "before save" });
     const notes = `${project}/notes.txt`;
-    const thread = await nowo.thread({ project, title: "Notes", messages: ["first"] });
-    await nowo.open(thread);
+    const thread = await better.thread({ project, title: "Notes", messages: ["first"] });
+    await better.open(thread);
     await expect(screen.getByText("first fixture turn complete", { exact: false })).toBeVisible();
     await screen.getByRole("button", "Toggle right panel").tap();
     await screen.getByText("Files").tap();

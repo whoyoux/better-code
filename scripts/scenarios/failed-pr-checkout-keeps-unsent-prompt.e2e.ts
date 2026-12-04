@@ -2,7 +2,7 @@
 import { expect } from "e2e";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./nowo.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 declare global {
   interface Window {
@@ -16,9 +16,9 @@ declare global {
 test(
   "A prompt submitted during a failed pull request checkout stays in the composer",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo", {
-      "nowocodexd.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo", {
+      "bettercode.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
     });
     await runPromise(
       run("git", ["remote", "add", "origin", "https://github.com/example/demo.git"], {
@@ -71,7 +71,7 @@ test(
       };
     });
 
-    await nowo.open("/new?pr=example/demo/42");
+    await better.open("/new?pr=example/demo/42");
     await screen.getByRole("button", "Check out", { exact: true }).tap();
     const composer = screen.getByRole("textbox");
     const prompt = "Explain the pull request changes";

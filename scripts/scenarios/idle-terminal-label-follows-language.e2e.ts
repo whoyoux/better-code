@@ -1,21 +1,21 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "An idle numbered terminal shows its name in the app's language after switching threads",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
-    const thread = await nowo.thread({ project, title: "Terminal work", messages: ["Start"] });
-    await nowo.thread({ project, title: "Other work", messages: ["Start"] });
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
+    const thread = await better.thread({ project, title: "Terminal work", messages: ["Start"] });
+    await better.thread({ project, title: "Other work", messages: ["Start"] });
 
-    await nowo.open("/settings/general");
+    await better.open("/settings/general");
     await screen.getByLabel("Language", { exact: true }).tap();
     await screen.getByText("日本語", { exact: true }).tap();
     await screen.getByLabel("言語", { exact: true }).waitFor();
 
-    await nowo.open(thread);
+    await better.open(thread);
     const drawerToggle = screen.getByRole("button", "ターミナルドロワーの切り替え");
     await drawerToggle.tap();
     const input = browser.locator('[aria-label="ターミナルの入力"][data-workspace-focus-default]');

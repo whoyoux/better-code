@@ -1,8 +1,8 @@
 /// <reference lib="dom" />
-import type { EnvironmentSpeechModel, EnvironmentSpeechStatus } from "@nowo-code-xd/contracts";
+import type { EnvironmentSpeechModel, EnvironmentSpeechStatus } from "@better-code/contracts";
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 declare global {
   interface Window {
@@ -18,9 +18,9 @@ declare global {
 test(
   "Voice setup keeps the current microphone after an older refresh finishes",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
-    const thread = await nowo.thread({ project, title: "Voice notes", messages: ["first"] });
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
+    const thread = await better.thread({ project, title: "Voice notes", messages: ["first"] });
 
     const model = {
       id: "scenario-speech",
@@ -103,7 +103,7 @@ test(
       };
     });
 
-    await nowo.open(thread);
+    await better.open(thread);
     const threadPath = new URL(await browser.url()).pathname;
     const voice = screen.getByRole("button", "Start voice input");
     await voice.tap();

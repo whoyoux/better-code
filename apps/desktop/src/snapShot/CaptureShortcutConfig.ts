@@ -10,7 +10,7 @@ import type {
   DesktopCaptureConfigApplied,
   DesktopCaptureConfigPreview,
   DesktopCaptureConfigRequest,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   captureConfigKeys,
   editCaptureConfig,
@@ -237,7 +237,7 @@ export class CaptureShortcutConfig {
     const directory = NodePath.dirname(root.resolvedPath);
     const temporary = NodePath.join(
       directory,
-      `.nowocodexd-capture-${NodeCrypto.randomUUID()}.tmp`,
+      `.bettercode-capture-${NodeCrypto.randomUUID()}.tmp`,
     );
     let staged = false;
     try {
@@ -295,7 +295,7 @@ export class CaptureShortcutConfig {
         }
       }
       await unchanged();
-      const backupPath = `${root.resolvedPath}.nowocodexd-capture-backup-${NodeCrypto.randomUUID()}`;
+      const backupPath = `${root.resolvedPath}.bettercode-capture-backup-${NodeCrypto.randomUUID()}`;
       await NodeFSP.writeFile(backupPath, root.bytes, { flag: "wx", mode: 0o600 });
       await NodeFSP.rename(temporary, root.resolvedPath);
       staged = false;

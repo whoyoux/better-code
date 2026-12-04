@@ -25,9 +25,9 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@nowo-code-xd/contracts";
-import * as NodeSqliteClient from "@nowo-code-xd/shared/nodeSqliteClient";
-import type * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
+} from "@better-code/contracts";
+import * as NodeSqliteClient from "@better-code/shared/nodeSqliteClient";
+import type * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Queue from "effect/Queue";
 import * as Arr from "effect/Array";
@@ -67,7 +67,7 @@ import * as EffectWorker from "./EffectWorker.ts";
 import * as EventSink from "./EventSink.ts";
 import * as ThreadViewers from "./ThreadViewers.ts";
 import * as EventStore from "./EventStore.ts";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
 import * as ProjectionMaintenance from "./ProjectionMaintenance.ts";
 import * as ProjectionReplay from "./testkit/ProjectionReplay.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
@@ -830,7 +830,7 @@ it.effect.each(
       Effect.withTracerEnabled(true),
       Effect.provideService(
         ConfigProvider.ConfigProvider,
-        ConfigProvider.fromUnknown({ NOWOCODEXD_PROVIDER_COMMIT_BATCHING: true }),
+        ConfigProvider.fromUnknown({ BETTERCODE_PROVIDER_COMMIT_BATCHING: true }),
       ),
     );
   },
@@ -1336,7 +1336,7 @@ it.layer(layerTest)("orchestration V2 foundation persistence", (it) => {
       });
 
       let afterSequence = created[0]!.sequence;
-      // oxlint-disable-next-line nowocodexd/no-polling-loop-in-tests -- Fixed-count writes exercise the catch-up/live handoff; each iteration awaits its event rather than polling.
+      // oxlint-disable-next-line bettercode/no-polling-loop-in-tests -- Fixed-count writes exercise the catch-up/live handoff; each iteration awaits its event rather than polling.
       for (let index = 1; index <= 32; index += 1) {
         const nextEvent = {
           id: EventId.make(`event:foundation-stream-race:${index}`),

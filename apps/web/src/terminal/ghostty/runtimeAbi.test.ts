@@ -46,7 +46,7 @@ describe("vendored libghostty-vt WebAssembly", () => {
       decodeWasmDataUrl(writePtyWasmDataUrl).buffer as ArrayBuffer,
       {
         env: {
-          nowo_write_pty: (
+          better_write_pty: (
             _terminal: number,
             _userdata: number,
             pointer: number,

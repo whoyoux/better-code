@@ -4,14 +4,14 @@ import type {
   SourceControlSignInError,
   SourceControlSignInPrompt,
   SourceControlSignInResult,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";
 import type { HttpClient, HttpClientError, HttpClientResponse } from "effect/http";
 import * as Layer from "effect/Layer";
 import type * as Scope from "effect/Scope";
-import type * as FeatureFlags from "@nowo-code-xd/shared/FeatureFlags";
+import type * as FeatureFlags from "@better-code/shared/FeatureFlags";
 
 import type { SourceControlDefinition } from "../shared/definition.ts";
 

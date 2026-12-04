@@ -2,15 +2,15 @@ import {
   type AntigravitySettings,
   ProviderInstanceId,
   UsageReadError,
-} from "@nowo-code-xd/contracts";
-import { expandHomePath } from "@nowo-code-xd/provider-core/server/pathExpansion";
-import * as ProviderHost from "@nowo-code-xd/provider-core/server/ProviderHost";
+} from "@better-code/contracts";
+import { expandHomePath } from "@better-code/provider-core/server/pathExpansion";
+import * as ProviderHost from "@better-code/provider-core/server/ProviderHost";
 import type {
   ProviderUsageInstance,
   ProviderUsageReader,
   ProviderUsageScan,
-} from "@nowo-code-xd/provider-core/server/usage";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+} from "@better-code/provider-core/server/usage";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
@@ -30,12 +30,12 @@ export class AntigravityUsage extends Context.Service<
   {
     readonly scan: (input: {
       readonly instances: ReadonlyArray<ProviderUsageInstance<AntigravitySettings>>;
-      /** Configured instances that are off or not allowed; their Nowo-managed profiles stay unread. */
+      /** Configured instances that are off or not allowed; their Better-managed profiles stay unread. */
       readonly unreadInstanceIds: ReadonlyArray<ProviderInstanceId>;
       readonly windowStartMs: number;
     }) => Effect.Effect<ReadonlyArray<ProviderUsageScan>, UsageReadError>;
   }
->()("nowo/provider/Drivers/AntigravityUsage") {}
+>()("better-code/provider/Drivers/AntigravityUsage") {}
 
 const make = Effect.gen(function* () {
   const digest = yield* Digest.Digest;
@@ -88,7 +88,7 @@ const make = Effect.gen(function* () {
     unreadInstanceIds,
     windowStartMs,
   }) {
-    // No allowed instance means nothing to count, not even Nowo's own Antigravity profiles.
+    // No allowed instance means nothing to count, not even Better's own Antigravity profiles.
     if (instances.length === 0) return [];
     const roots: Array<string> = [];
     for (const instance of instances) roots.push(...(yield* dataRoots(instance.environment)));

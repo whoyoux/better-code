@@ -1,7 +1,7 @@
 import {
   makeSourceControlDefinitionRegistry,
   recognizeRemoteWith,
-} from "@nowo-code-xd/source-control-core/shared/definition";
+} from "@better-code/source-control-core/shared/definition";
 import { describe, expect, it } from "vite-plus/test";
 
 import { definition } from "./definition.ts";

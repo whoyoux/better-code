@@ -1,6 +1,6 @@
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { resolveSelfInvocation, type SelfInvocation } from "@nowo-code-xd/shared/nodeRuntime";
-import { type OrchestrationV2ProviderCapabilities } from "@nowo-code-xd/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { resolveSelfInvocation, type SelfInvocation } from "@better-code/shared/nodeRuntime";
+import { type OrchestrationV2ProviderCapabilities } from "@better-code/contracts";
 import { FxSettings } from "../settings.ts";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -13,9 +13,9 @@ import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import type * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
-import type * as ProviderHost from "@nowo-code-xd/provider-core/server/ProviderHost";
-import { makeAcpNativeLoggerFactory } from "@nowo-code-xd/provider-acp/server/nativeLogging";
+import type * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
+import type * as ProviderHost from "@better-code/provider-core/server/ProviderHost";
+import { makeAcpNativeLoggerFactory } from "@better-code/provider-acp/server/nativeLogging";
 import {
   applyFxEffortDefault,
   applyFxModelSelection,
@@ -29,23 +29,23 @@ import {
   makeFxAcpRuntime,
   withFxSessionMode,
 } from "./acpSupport.ts";
-import { mergeProviderInstanceEnvironment } from "@nowo-code-xd/provider-core/server/instanceEnvironment";
-import type * as AcpSessionRuntime from "@nowo-code-xd/provider-acp/server/AcpSessionRuntime";
-import * as ProviderEventLoggers from "@nowo-code-xd/provider-core/server/ProviderEventLoggers";
-import type * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
+import { mergeProviderInstanceEnvironment } from "@better-code/provider-core/server/instanceEnvironment";
+import type * as AcpSessionRuntime from "@better-code/provider-acp/server/AcpSessionRuntime";
+import * as ProviderEventLoggers from "@better-code/provider-core/server/ProviderEventLoggers";
+import type * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@nowo-code-xd/provider-core/server/adapterDriver";
+} from "@better-code/provider-core/server/adapterDriver";
 import {
   AcpProviderCapabilitiesV2,
   makeAcpAdapterV2,
   type AcpAdapterV2Flavor,
   type AcpAdapterV2RuntimeInput,
   type AcpAdapterV2SubagentUpdate,
-} from "@nowo-code-xd/provider-acp/server/adapter";
-import type { AcpToolCallState } from "@nowo-code-xd/provider-acp/server/runtimeModel";
+} from "@better-code/provider-acp/server/adapter";
+import type { AcpToolCallState } from "@better-code/provider-acp/server/runtimeModel";
 
 export { FX_DRIVER_KIND } from "./acpSupport.ts";
 

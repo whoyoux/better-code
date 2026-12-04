@@ -1,5 +1,5 @@
-import type { ThreadPullRequestLink } from "@nowo-code-xd/contracts";
-import { ProjectId } from "@nowo-code-xd/contracts";
+import type { ThreadPullRequestLink } from "@better-code/contracts";
+import { ProjectId } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import { savedPullRequestStack, pullRequestStackView } from "./pullRequestStackSnapshot";
 

@@ -1,5 +1,5 @@
-import type { WorkspaceFolder } from "@nowo-code-xd/contracts";
-import { EnvironmentId, ProjectId } from "@nowo-code-xd/contracts";
+import type { WorkspaceFolder } from "@better-code/contracts";
+import { EnvironmentId, ProjectId } from "@better-code/contracts";
 import { expect, it, vi } from "vite-plus/test";
 
 import { act, fakeTimers, render } from "../../test/render";

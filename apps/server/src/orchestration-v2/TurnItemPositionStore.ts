@@ -1,4 +1,4 @@
-import { OrchestrationV2TurnItem, RunId, ThreadId, TurnItemId } from "@nowo-code-xd/contracts";
+import { OrchestrationV2TurnItem, RunId, ThreadId, TurnItemId } from "@better-code/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -38,7 +38,7 @@ export interface TurnItemPositionStoreV2Shape {
 export class TurnItemPositionStoreV2 extends Context.Service<
   TurnItemPositionStoreV2,
   TurnItemPositionStoreV2Shape
->()("nowo/orchestration-v2/TurnItemPositionStore/TurnItemPositionStoreV2") {}
+>()("better-code/orchestration-v2/TurnItemPositionStore/TurnItemPositionStoreV2") {}
 
 export const layer: Layer.Layer<TurnItemPositionStoreV2, never, SqlClient.SqlClient> = Layer.effect(
   TurnItemPositionStoreV2,

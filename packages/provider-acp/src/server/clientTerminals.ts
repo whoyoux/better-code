@@ -12,8 +12,8 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as NodeBuffer from "node:buffer";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { gitForWindowsBash, SpawnExecutableResolution } from "@nowo-code-xd/shared/shell";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { gitForWindowsBash, SpawnExecutableResolution } from "@better-code/shared/shell";
 
 const MAX_LIVE_TERMINALS = 16;
 const MAX_UNRELEASED_TERMINALS = 64;
@@ -250,8 +250,8 @@ export const makeAcpClientTerminals = Effect.fn("makeAcpClientTerminals")(functi
           const inheritedEnvironment = Object.fromEntries(
             Object.entries(options.environment ?? (yield* HostProcess.Environment)).filter(
               ([name]) =>
-                !name.toUpperCase().startsWith("NOWO_ACP_MCP_") &&
-                name.toUpperCase() !== "NOWOCODEXD_THREAD_ID",
+                !name.toUpperCase().startsWith("BETTER_ACP_MCP_") &&
+                name.toUpperCase() !== "BETTERCODE_THREAD_ID",
             ),
           );
           const sessionEnvironment = options.environmentForSession?.(request.sessionId);
@@ -295,7 +295,7 @@ export const makeAcpClientTerminals = Effect.fn("makeAcpClientTerminals")(functi
             ),
           );
 
-          const terminalId = `nowo-term-${nextTerminalNumber}`;
+          const terminalId = `better-term-${nextTerminalNumber}`;
           nextTerminalNumber += 1;
           const record: ManagedAcpTerminal = {
             terminalId,

@@ -3,7 +3,7 @@ import {
   ProjectId,
   type PullRequestFilesViewedResult,
   type PullRequestRef,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { Cause } from "effect";
 import { AsyncResult } from "effect/reactivity";
 import { describe, expect, it, vi } from "vite-plus/test";
@@ -16,7 +16,7 @@ import {
 
 const reference = (number: number): PullRequestRef => ({
   projectId: ProjectId.make("project"),
-  repository: "nowo/code",
+  repository: "better/code",
   number,
 });
 

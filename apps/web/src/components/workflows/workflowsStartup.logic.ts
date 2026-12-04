@@ -1,4 +1,4 @@
-import type { EnvironmentConnectionPhase } from "@nowo-code-xd/client-runtime/connection";
+import type { EnvironmentConnectionPhase } from "@better-code/client-runtime/connection";
 
 /**
  * Whether an environment is still coming up for the first time since the app started, so nothing

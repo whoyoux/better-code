@@ -1,10 +1,10 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import {
   type DeviceHostSummary,
   type DevicePlatformAvailability,
   type EnvironmentId,
   SshDeviceHostConfig,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 

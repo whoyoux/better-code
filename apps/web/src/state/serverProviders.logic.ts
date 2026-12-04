@@ -1,4 +1,4 @@
-import type { ServerProvider } from "@nowo-code-xd/contracts";
+import type { ServerProvider } from "@better-code/contracts";
 
 const CHECKED_AT_ONLY_KEYS = new Set(["usageLimits", "versionAdvisory"]);
 

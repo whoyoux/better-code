@@ -14,7 +14,7 @@ import {
   RunId,
   ThreadId,
   type ThreadPullRequestLink,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 

@@ -4,10 +4,10 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
-import type { ThreadId } from "@nowo-code-xd/contracts";
-import type * as ProviderEventLoggers from "@nowo-code-xd/provider-core/server/ProviderEventLoggers";
-import { makeAsyncRotatingFileSink, rotationSidecarBase } from "@nowo-code-xd/shared/logging";
-import { errorTag } from "@nowo-code-xd/shared/observability";
+import type { ThreadId } from "@better-code/contracts";
+import type * as ProviderEventLoggers from "@better-code/provider-core/server/ProviderEventLoggers";
+import { makeAsyncRotatingFileSink, rotationSidecarBase } from "@better-code/shared/logging";
+import { errorTag } from "@better-code/shared/observability";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

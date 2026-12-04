@@ -1,14 +1,14 @@
-import * as AzureDevOps from "@nowo-code-xd/source-control-azure-devops/shared/definition";
-import * as Bitbucket from "@nowo-code-xd/source-control-bitbucket/shared/definition";
-import { makeSourceControlDefinitionRegistry } from "@nowo-code-xd/source-control-core/shared/definition";
-import * as CursorOrigin from "@nowo-code-xd/source-control-cursor-origin/shared/definition";
-import * as Forgejo from "@nowo-code-xd/source-control-forgejo/shared/definition";
-import * as GitCafe from "@nowo-code-xd/source-control-gitcafe/shared/definition";
-import * as GitHub from "@nowo-code-xd/source-control-github/shared/definition";
-import * as GitLab from "@nowo-code-xd/source-control-gitlab/shared/definition";
-import * as TanStackSource from "@nowo-code-xd/source-control-tanstack-source/shared/definition";
+import * as AzureDevOps from "@better-code/source-control-azure-devops/shared/definition";
+import * as Bitbucket from "@better-code/source-control-bitbucket/shared/definition";
+import { makeSourceControlDefinitionRegistry } from "@better-code/source-control-core/shared/definition";
+import * as CursorOrigin from "@better-code/source-control-cursor-origin/shared/definition";
+import * as Forgejo from "@better-code/source-control-forgejo/shared/definition";
+import * as GitCafe from "@better-code/source-control-gitcafe/shared/definition";
+import * as GitHub from "@better-code/source-control-github/shared/definition";
+import * as GitLab from "@better-code/source-control-gitlab/shared/definition";
+import * as TanStackSource from "@better-code/source-control-tanstack-source/shared/definition";
 
-export { canonicalizePullRequestUrl as canonicalizeGitCafePullRequestUrl } from "@nowo-code-xd/source-control-gitcafe/shared/definition";
+export { canonicalizePullRequestUrl as canonicalizeGitCafePullRequestUrl } from "@better-code/source-control-gitcafe/shared/definition";
 
 /**
  * GitHub comes first as the client default for unknown hosts. GitCafe, TanStack Source and Origin

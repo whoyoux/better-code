@@ -1,15 +1,15 @@
 import * as NodeNet from "node:net";
-import { writeFakeCli } from "@nowo-code-xd/provider-testing/fakeCli";
-import { ThreadId } from "@nowo-code-xd/contracts";
+import { writeFakeCli } from "@better-code/provider-testing/fakeCli";
+import { ThreadId } from "@better-code/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./better.ts";
 
 const decodeThread = Schema.decodeUnknownSync(
   Schema.fromJsonString(Schema.Struct({ threadId: ThreadId })),
@@ -18,8 +18,8 @@ const decodeThread = Schema.decodeUnknownSync(
 test(
   "Continuing after stopping checkout recovery initializes its submodule",
   WEB,
-  async ({ nowo, app, screen }) => {
-    const project = await nowo.project("demo");
+  async ({ better, app, screen }) => {
+    const project = await better.project("demo");
     const dependency = `${project}/../dependency`;
     const fs = await runPromise(FileSystem.FileSystem);
     const git = (cwd: string, ...args: string[]) => runPromise(run("git", args, { cwd }));
@@ -31,10 +31,10 @@ test(
     await git(dependency, ...author, "commit", "-m", "Dependency");
     await git(project, "-c", "protocol.file.allow=always", "submodule", "add", dependency, "dep");
     await git(project, ...author, "commit", "-m", "Add dependency");
-    const { cli } = makeState(NOWO_HOME);
+    const { cli } = makeState(BETTER_HOME);
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl);
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl);
         yield* client.subscribeServerConfig({}).pipe(
           Stream.filter((event) => {
             const providers =
@@ -72,7 +72,7 @@ test(
     const thread = decodeThread(started.stdout);
     const worktreePath = await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl);
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl);
         const { thread: projection } = yield* client["orchestration.getThreadProjection"](thread);
         if (!projection.worktreePath) throw new Error("The thread has no linked worktree");
         return projection.worktreePath;
@@ -108,7 +108,7 @@ test(
     const pause = `${project}/../pause-submodule`;
     await runPromise(fs.writeFileString(pause, ""));
     const wrapper = writeFakeCli({
-      directory: `${NOWO_HOME}/bin`,
+      directory: `${BETTER_HOME}/bin`,
       name: "git",
       source: `
         import { spawnSync } from "node:child_process";
@@ -126,7 +126,7 @@ test(
       `,
     });
     try {
-      await nowo.open(thread);
+      await better.open(thread);
       const composer = screen.getByRole("textbox");
       await composer.fill("Continue here");
       await composer.press("Enter");

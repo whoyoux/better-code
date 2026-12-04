@@ -3,7 +3,7 @@ import type {
   PreviewCloseInput,
   PreviewSessionSnapshot,
   ScopedThreadRef,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { Atom, AsyncResult } from "effect/reactivity";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 

@@ -1,6 +1,6 @@
-// nowo-apple-speech available                      -> {"value":"en-US,fr-FR,..."}
-// nowo-apple-speech prepare <locale>               -> {"value":"en-US"}  (resolved locale)
-// nowo-apple-speech transcribe <locale> <wav-path> -> {"value":"..."}    (transcript)
+// better-apple-speech available                      -> {"value":"en-US,fr-FR,..."}
+// better-apple-speech prepare <locale>               -> {"value":"en-US"}  (resolved locale)
+// better-apple-speech transcribe <locale> <wav-path> -> {"value":"..."}    (transcript)
 // Exit codes are consumed by AppleSpeech.ts; failures print one message line to stderr.
 
 import Foundation

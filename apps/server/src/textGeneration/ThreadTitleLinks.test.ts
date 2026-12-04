@@ -1,9 +1,9 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { SourceControlProviderKind } from "@better-code/contracts";
 import { expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Layer from "effect/Layer";
-import { SourceControlProviderError } from "@nowo-code-xd/contracts";
+import { SourceControlProviderError } from "@better-code/contracts";
 import { resolveThreadTitleLinks } from "./ThreadTitleLinks.ts";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
 

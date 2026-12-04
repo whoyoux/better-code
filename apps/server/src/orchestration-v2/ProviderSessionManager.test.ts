@@ -2,8 +2,8 @@ import * as NetAddress from "effect/net/NetAddress";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { AgentScope } from "@nowo-code-xd/shared/AgentScope";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { AgentScope } from "@better-code/shared/AgentScope";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import {
   EnvironmentId,
   MessageId,
@@ -29,7 +29,7 @@ import {
   type McpServerProjectOverrides,
   missingWorkspaceMessage,
   type ServerSettings as ServerSettingsType,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -48,8 +48,8 @@ import { HttpServer } from "effect/http";
 import { ProviderWorkspaceMissingError } from "../provider/Errors.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as ProjectService from "../project/ProjectService.ts";
-import * as McpProviderSession from "@nowo-code-xd/provider-core/server/mcpSession";
-import * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
+import * as McpProviderSession from "@better-code/provider-core/server/mcpSession";
+import * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
 import * as McpSessionRegistry from "../mcp/McpSessionRegistry.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as ServerSettings from "../serverSettings.ts";
@@ -60,7 +60,7 @@ import {
 import * as EffectOutbox from "./EffectOutbox.ts";
 import * as EventSink from "./EventSink.ts";
 import * as EventStore from "./EventStore.ts";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import * as ProviderAdapterRegistry from "./ProviderAdapterRegistry.ts";
 import * as ProviderEventIngestor from "./ProviderEventIngestor.ts";
@@ -70,11 +70,11 @@ import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
 import * as ThreadCommandExecutor from "./ThreadCommandExecutor.ts";
 import * as ProviderSessionManager from "./ProviderSessionManager.ts";
 import * as CommandOutputHub from "./CommandOutputHub.ts";
-import * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
+import * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
 import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
-} from "@nowo-code-xd/provider-core/server/failure";
+} from "@better-code/provider-core/server/failure";
 
 const layerTestDatabase = SqlitePersistence.layerMemory;
 const layerTestStores = Layer.merge(EventStore.layer, ProjectionStore.layer).pipe(
@@ -3864,7 +3864,7 @@ const openSessionWithBackgroundCommand = (fixtureName: string) =>
         completedAt: status === "completed" ? startedAt : null,
         updatedAt: startedAt,
         type: "dynamic_tool",
-        toolName: "mcp__nowo-code__nowo_worktree_handoff",
+        toolName: "mcp__better-code__better_worktree_handoff",
         input: {},
       }) satisfies OrchestrationV2TurnItem;
     const cutOffNodeId = idAllocator.derive.nodeFromProviderItem({
@@ -4107,7 +4107,7 @@ it.effect.each(["detach", "stream failure", "provider stop", "early close"] as c
         assert.equal(
           Exit.isFailure(consumed)
             ? (Cause.squash(consumed.cause) as ProviderAdapter.ProviderAdapterEventStreamError)
-                .raisedByNowo
+                .raisedByBetter
             : undefined,
           Exit.isFailure(consumed) ? true : undefined,
         );
@@ -4221,7 +4221,7 @@ it.effect.each(["stream failure", "detach"] as const)(
           },
           {
             kind: "task",
-            label: "mcp__nowo-code__nowo_worktree_handoff",
+            label: "mcp__better-code__better_worktree_handoff",
             id: seededToolCalls.cutOff.id,
           },
         ];

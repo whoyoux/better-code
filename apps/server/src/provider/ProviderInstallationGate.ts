@@ -1,4 +1,4 @@
-import type { ProviderInstanceId } from "@nowo-code-xd/contracts";
+import type { ProviderInstanceId } from "@better-code/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -27,7 +27,7 @@ export class ProviderInstallationGate extends Context.Service<
       effect: Effect.Effect<A, E, R>,
     ) => Effect.Effect<A, E, R>;
   }
->()("nowo/provider/ProviderInstallationGate") {}
+>()("better-code/provider/ProviderInstallationGate") {}
 
 export const layer = Layer.sync(ProviderInstallationGate, () => {
   // Instances are few and configured, so their gates are kept for the server's lifetime.

@@ -8,7 +8,7 @@ import {
   ThreadId,
   type OrchestrationV2Checkpoint,
   type OrchestrationV2ConversationMessage,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

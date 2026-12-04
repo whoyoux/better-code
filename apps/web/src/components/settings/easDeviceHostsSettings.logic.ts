@@ -1,7 +1,7 @@
 import {
   EasDeviceHostConfig,
   type EasDeviceHostConfig as EasDeviceHostConfigType,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 import { msg, plural, part } from "gt-react";
 

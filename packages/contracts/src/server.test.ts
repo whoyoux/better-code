@@ -114,7 +114,7 @@ describe("ServerObservability", () => {
   it("rejects an unknown endpoint source", () => {
     expect(() =>
       decodeServerObservability({
-        logsDirectoryPath: "/tmp/nowo/logs",
+        logsDirectoryPath: "/tmp/better/logs",
         localTracingEnabled: true,
         otlpTracesUrl: "https://collector.example.com/v1/traces",
         otlpTracesSource: "cli",

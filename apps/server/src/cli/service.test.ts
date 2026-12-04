@@ -1,7 +1,7 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as NetService from "@nowo-code-xd/shared/Net";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as NetService from "@better-code/shared/Net";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -21,8 +21,8 @@ const status = {
   supported: true,
   installed: true,
   current: true,
-  unitPath: "/home/me/.config/systemd/user/nowocodexd.service",
-  logPath: "/home/me/.nowocodexd/userdata/logs/boot-service.log",
+  unitPath: "/home/me/.config/systemd/user/bettercode.service",
+  logPath: "/home/me/.bettercode/userdata/logs/boot-service.log",
 } as const;
 
 const newerServiceStatus = { ...status, current: false, installedVersion: "999.0.0" };
@@ -45,8 +45,8 @@ function makeTestService(
       Effect.sync(() => {
         installOptions.push(options);
         return {
-          program: ["/test/nowo/runtime/versions/1.0.0/nowo", "__service-launcher"],
-          baseDir: "/test/nowo",
+          program: ["/test/better/runtime/versions/1.0.0/better", "__service-launcher"],
+          baseDir: "/test/better",
           unitPath: serviceStatus.unitPath,
           logPath: serviceStatus.logPath,
         };
@@ -76,8 +76,8 @@ it.layer(Layer.mergeAll(NodeServices.layer, NetService.layer))("service commands
       {
         command,
         label: "another home's service",
-        status: { ...newerServiceStatus, otherBaseDir: "/srv/nowo" },
-        error: { _tag: "BootServiceOtherBaseDirError", installedBaseDir: "/srv/nowo" },
+        status: { ...newerServiceStatus, otherBaseDir: "/srv/better" },
+        error: { _tag: "BootServiceOtherBaseDirError", installedBaseDir: "/srv/better" },
       },
     ]),
   )(
@@ -85,7 +85,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NetService.layer))("service commands
     ({ command, status: serviceStatus, error: expected }) =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-service-cli-test-" });
+        const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "better-service-cli-test-" });
         const { service, installOptions } = makeTestService(serviceStatus);
         vi.spyOn(BootService, "layer").mockReturnValue(
           Layer.succeed(BootService.BootService, service),
@@ -107,25 +107,25 @@ it.layer(Layer.mergeAll(NodeServices.layer, NetService.layer))("service commands
   );
 
   it.effect.each([
-    { label: "a new service", installed: false, env: "", expected: "NOWOCODEXD_LAN=false\n" },
-    // Services installed before NOWOCODEXD_LAN existed keep listening on the local network.
+    { label: "a new service", installed: false, env: "", expected: "BETTERCODE_LAN=false\n" },
+    // Services installed before BETTERCODE_LAN existed keep listening on the local network.
     { label: "an older service", installed: true, env: "", expected: "" },
     {
       label: "a set host",
       installed: false,
-      env: "NOWOCODEXD_HOST=::\n",
-      expected: "NOWOCODEXD_HOST=::\n",
+      env: "BETTERCODE_HOST=::\n",
+      expected: "BETTERCODE_HOST=::\n",
     },
     {
       label: "a quoted multiline value",
       installed: false,
-      env: 'CUSTOM="first\nNOWOCODEXD_LAN=example\nlast"\n',
-      expected: 'CUSTOM="first\nNOWOCODEXD_LAN=example\nlast"\nNOWOCODEXD_LAN=false\n',
+      env: 'CUSTOM="first\nBETTERCODE_LAN=example\nlast"\n',
+      expected: 'CUSTOM="first\nBETTERCODE_LAN=example\nlast"\nBETTERCODE_LAN=false\n',
     },
   ])("install keeps $label off the local network only when it is new", (input) =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-service-cli-test-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "better-service-cli-test-" });
       yield* fs.writeFileString(`${baseDir}/service.env`, input.env);
       const { service } = makeTestService({
         ...status,
@@ -162,7 +162,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NetService.layer))("service commands
   it.effect("restart says a service whose home it cannot determine was not restarted", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-service-cli-test-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "better-service-cli-test-" });
       vi.spyOn(BootService, "layer").mockReturnValue(
         Layer.succeed(
           BootService.BootService,
@@ -185,16 +185,16 @@ it.layer(Layer.mergeAll(NodeServices.layer, NetService.layer))("service commands
           ),
         ),
       );
-      expect(output).toContain("Nowo home could not be determined, so it was not restarted");
+      expect(output).toContain("Better home could not be determined, so it was not restarted");
       expect(output).toContain(status.unitPath);
     }),
   );
 
-  it.effect("protect refuses root before creating any Nowo directories", () =>
+  it.effect("protect refuses root before creating any Better directories", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const parent = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-service-cli-test-" });
-      const baseDir = `${parent}/nowo`;
+      const parent = yield* fs.makeTempDirectoryScoped({ prefix: "better-service-cli-test-" });
+      const baseDir = `${parent}/better`;
       vi.spyOn(BootService, "layer").mockReturnValue(
         Layer.succeed(BootService.BootService, makeTestService(status).service),
       );
@@ -227,13 +227,13 @@ it.layer(Layer.mergeAll(NodeServices.layer, NetService.layer))("service commands
     (command) =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-service-cli-test-" });
+        const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "better-service-cli-test-" });
         const { service, installOptions } = makeTestService(status);
         vi.spyOn(BootService, "layer").mockReturnValue(
           Layer.succeed(BootService.BootService, service),
         );
         const node = "/home/me/.nvm/versions/node/v26.8.2/bin/node";
-        const script = "/home/me/.nvm/versions/node/v26.8.2/lib/node_modules/nowo/dist/bin.mjs";
+        const script = "/home/me/.nvm/versions/node/v26.8.2/lib/node_modules/better/dist/bin.mjs";
 
         const output = yield* Command.runWith(serviceCommand, { version: packageJson.version })([
           command,
@@ -253,7 +253,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NetService.layer))("service commands
             ),
           ),
         );
-        expect(output).toContain(`nowo@${packageJson.version}`);
+        expect(output).toContain(`better@${packageJson.version}`);
         expect(output).toContain(script);
         expect(installOptions).toEqual([]);
       }),
@@ -282,7 +282,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NetService.layer))("service commands
   ])("status of $label names its next step with --base-dir", (input) =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-service-cli-test-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "better-service-cli-test-" });
       vi.spyOn(BootService, "layer").mockReturnValue(
         Layer.succeed(BootService.BootService, makeTestService(input.status).service),
       );
@@ -315,11 +315,11 @@ it.layer(Layer.mergeAll(NodeServices.layer, NetService.layer))("service commands
   ])("uninstall removes only $label", (input) =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-service-cli-test-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "better-service-cli-test-" });
       const { service, uninstalls } = makeTestService({
         ...status,
-        installedBaseDir: input.otherHome ? "/home/me/.nowocodexd" : baseDir,
-        ...(input.otherHome ? { otherBaseDir: "/home/me/.nowocodexd" } : {}),
+        installedBaseDir: input.otherHome ? "/home/me/.bettercode" : baseDir,
+        ...(input.otherHome ? { otherBaseDir: "/home/me/.bettercode" } : {}),
       });
       vi.spyOn(BootService, "layer").mockReturnValue(
         Layer.succeed(
@@ -349,7 +349,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NetService.layer))("service commands
         ),
       );
       expect(uninstalls).toEqual(input.removed);
-      expect(output).toContain(input.otherHome ? "--base-dir '/home/me/.nowocodexd'" : "Removed");
+      expect(output).toContain(input.otherHome ? "--base-dir '/home/me/.bettercode'" : "Removed");
     }),
   );
 });

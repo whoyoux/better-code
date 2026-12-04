@@ -1,9 +1,9 @@
 import type {
   PullRequestReviewGuideExcerpt,
   PullRequestReviewGuideStop,
-} from "@nowo-code-xd/contracts";
-import type { ReviewGuideGenerationResult } from "@nowo-code-xd/provider-core/server/textGeneration";
-import { unquoteGitPatchPath } from "@nowo-code-xd/shared/gitPatchPath";
+} from "@better-code/contracts";
+import type { ReviewGuideGenerationResult } from "@better-code/provider-core/server/textGeneration";
+import { unquoteGitPatchPath } from "@better-code/shared/gitPatchPath";
 
 const MAX_EXCERPT_LINES = 25;
 

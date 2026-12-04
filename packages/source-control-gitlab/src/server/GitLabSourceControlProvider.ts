@@ -1,17 +1,17 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { SourceControlProviderKind } from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import { SourceControlProviderError, type ChangeRequest } from "@nowo-code-xd/contracts";
+import { SourceControlProviderError, type ChangeRequest } from "@better-code/contracts";
 import {
   parseGitRemoteHost,
   unknownRemoteProvider as unknownHostProvider,
-} from "@nowo-code-xd/source-control-core/shared/definition";
+} from "@better-code/source-control-core/shared/definition";
 
 import * as GitLabCli from "./GitLabCli.ts";
 import * as GitLabChangeRequestTemplate from "./gitLabChangeRequestTemplate.ts";
-import * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
-import * as SourceControlProvider from "@nowo-code-xd/source-control-core/server/SourceControlProvider";
+import * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
+import * as SourceControlProvider from "@better-code/source-control-core/server/SourceControlProvider";
 import {
   combinedAuthOutput,
   firstSafeAuthLine,
@@ -21,7 +21,7 @@ import {
   type SourceControlAuthProbeInput,
   type SourceControlCliDiscoverySpec,
   type SourceControlUnknownRemoteRefinementInput,
-} from "@nowo-code-xd/source-control-core/server/discovery";
+} from "@better-code/source-control-core/server/discovery";
 import { findAuthenticatedGitLabHost, parseGitLabAuthStatusHosts } from "./gitLabAuthStatus.ts";
 
 const decodeLinkSubject = Schema.decodeUnknownEffect(

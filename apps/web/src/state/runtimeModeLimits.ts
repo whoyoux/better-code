@@ -2,7 +2,7 @@ import type {
   EnvironmentId,
   ProviderInstanceId,
   ProviderRuntimeModeLimit,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { createContext } from "react";
 
 import { useEnvironmentQuery } from "./query";

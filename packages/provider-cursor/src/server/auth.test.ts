@@ -7,7 +7,7 @@ import {
   ProviderInstanceId,
   ProviderSetupError,
   type ProviderAuthState,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";
@@ -205,7 +205,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("CursorAuth", (it
   it.effect("discards a credential rejected by verification and permits a fresh login", () =>
     Effect.gen(function* () {
       const rejectionMessage =
-        "Grok Build needs a paid plan to run in Nowo Code. Upgrade this account or sign in with a different one.";
+        "Grok Build needs a paid plan to run in Better Code. Upgrade this account or sign in with a different one.";
       let rejected = true;
       const harness = yield* makeHarness({
         onChanged: (signedIn) =>

@@ -1,4 +1,4 @@
-import type { PreviewAnnotationPoint } from "@nowo-code-xd/contracts";
+import type { PreviewAnnotationPoint } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

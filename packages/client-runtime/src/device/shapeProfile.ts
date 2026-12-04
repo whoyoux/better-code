@@ -1,4 +1,4 @@
-import type { DevicePlatform } from "@nowo-code-xd/contracts";
+import type { DevicePlatform } from "@better-code/contracts";
 
 export interface DeviceShapeProfile {
   readonly id: "ios-phone" | "ios-tablet" | "android-phone" | "android-tablet";

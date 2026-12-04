@@ -1,9 +1,9 @@
 import { assert } from "@effect/vitest";
-import type { ProviderReplayTranscript } from "@nowo-code-xd/contracts";
+import type { ProviderReplayTranscript } from "@better-code/contracts";
 import {
   normalizeTerminalOutput,
   terminalOutputPlainText,
-} from "@nowo-code-xd/shared/terminalOutput";
+} from "@better-code/shared/terminalOutput";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import {

@@ -1,4 +1,4 @@
-import type { PickedElementPayload, PreviewAnnotationPayload } from "@nowo-code-xd/contracts";
+import type { PickedElementPayload, PreviewAnnotationPayload } from "@better-code/contracts";
 
 function isStringOrNull(value: unknown): value is string | null {
   return value === null || typeof value === "string";

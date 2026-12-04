@@ -1,7 +1,7 @@
 import {
   formatComposerContextReference,
   toComposerContextId,
-} from "@nowo-code-xd/shared/composerContextReferences";
+} from "@better-code/shared/composerContextReferences";
 import { describe, expect, it } from "vite-plus/test";
 
 import { stashEntrySnippet } from "./ComposerStashMenu";

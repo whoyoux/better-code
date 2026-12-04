@@ -1,5 +1,5 @@
-import { mediaKindFromPath } from "@nowo-code-xd/shared/mediaPreview";
-import { mediaUrlReference } from "@nowo-code-xd/client-runtime/media-reference";
+import { mediaKindFromPath } from "@better-code/shared/mediaPreview";
+import { mediaUrlReference } from "@better-code/client-runtime/media-reference";
 import type { ExpandedImageItem, ExpandedImagePreview } from "./ExpandedImagePreview";
 import { resolveExternalWebLinkHost } from "./externalLinkContextMenu";
 import { resolveProtocolRelativeMediaUrl } from "../media/mediaContent";

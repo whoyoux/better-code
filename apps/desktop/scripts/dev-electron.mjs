@@ -49,8 +49,8 @@ const watchedDirectories = [
 const forcedShutdownTimeoutMs = 1_500;
 const restartDebounceMs = 120;
 const childTreeGracePeriodMs = 1_200;
-const remoteDebuggingPort = process.env.NOWOCODEXD_DESKTOP_REMOTE_DEBUGGING_PORT?.trim();
-// oxlint-disable-next-line nowocodexd/no-global-process-runtime -- Standalone dev script has no Effect runtime.
+const remoteDebuggingPort = process.env.BETTERCODE_DESKTOP_REMOTE_DEBUGGING_PORT?.trim();
+// oxlint-disable-next-line bettercode/no-global-process-runtime -- Standalone dev script has no Effect runtime.
 const hostPlatform = NodeOS.platform();
 const parentPid = process.ppid;
 const parentWatchIntervalMs = 1_000;
@@ -77,8 +77,8 @@ const childEnv = { ...process.env };
 delete childEnv.ELECTRON_RUN_AS_NODE;
 const devProtocolClient = resolveDevProtocolClient();
 if (devProtocolClient) {
-  childEnv.NOWOCODEXD_DESKTOP_APP_USER_MODEL_ID = devProtocolClient.appBundleId;
-  childEnv.NOWOCODEXD_DESKTOP_PROTOCOL_REGISTRATION_MANAGED = "1";
+  childEnv.BETTERCODE_DESKTOP_APP_USER_MODEL_ID = devProtocolClient.appBundleId;
+  childEnv.BETTERCODE_DESKTOP_PROTOCOL_REGISTRATION_MANAGED = "1";
 }
 
 let shuttingDown = false;
@@ -104,7 +104,7 @@ function cleanupStaleDevApps() {
   const escapedDesktopDir = desktopDir.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   NodeChildProcess.spawnSync(
     "pkill",
-    ["-f", "--", `(^| )--nowocodexd-dev-root=${escapedDesktopDir}( |$)`],
+    ["-f", "--", `(^| )--bettercode-dev-root=${escapedDesktopDir}( |$)`],
     {
       stdio: "ignore",
     },
@@ -121,7 +121,7 @@ function startApp() {
     : [];
   const launchArgs = devProtocolClient
     ? electronArgs
-    : [...electronArgs, `--nowocodexd-dev-root=${desktopDir}`, "dist-electron/main.cjs"];
+    : [...electronArgs, `--bettercode-dev-root=${desktopDir}`, "dist-electron/main.cjs"];
   const electronCommand = resolveElectronLaunchCommand(launchArgs);
   const app = NodeChildProcess.spawn(electronCommand.electronPath, electronCommand.args, {
     cwd: desktopDir,

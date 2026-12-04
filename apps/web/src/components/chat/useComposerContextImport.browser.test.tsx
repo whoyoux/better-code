@@ -1,12 +1,12 @@
 import {
   threadContextRecord,
   toKindScopedComposerContextId,
-} from "@nowo-code-xd/shared/composerContextReferences";
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+} from "@better-code/shared/composerContextReferences";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
 import {
   makeThreadRequestsResolvedAnnouncer,
   type PendingThreadRequests,
-} from "@nowo-code-xd/client-runtime/state/thread-requests";
+} from "@better-code/client-runtime/state/thread-requests";
 import { Atom } from "effect/reactivity";
 import { useEffect } from "react";
 import {
@@ -16,7 +16,7 @@ import {
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   RuntimeRequestId,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { expect, it, vi } from "vite-plus/test";
 
 import { act, render, stubGlobal } from "../../../test/render";

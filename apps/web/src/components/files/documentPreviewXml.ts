@@ -1,4 +1,4 @@
-import { readImageDimensions } from "@nowo-code-xd/shared/imageDimensions";
+import { readImageDimensions } from "@better-code/shared/imageDimensions";
 import { XMLParser, XMLValidator } from "fast-xml-parser";
 import { decodeHTMLStrict as decodeEntities } from "entities";
 import { PreviewError } from "./previewFailure";

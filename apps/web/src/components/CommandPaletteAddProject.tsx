@@ -1,9 +1,9 @@
 import {
   type AddProjectRemoteSource,
   type NewProjectPublishTarget,
-} from "@nowo-code-xd/client-runtime/operations/projects";
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
-import type { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/operations/projects";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
+import type { SourceControlProviderKind } from "@better-code/contracts";
 import { FolderGit2Icon, LinkIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { T, useGT } from "gt-react";

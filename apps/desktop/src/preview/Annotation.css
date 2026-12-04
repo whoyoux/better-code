@@ -1,56 +1,56 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--nowo-font-sans);
-  --font-mono: var(--nowo-font-mono);
-  --color-background: var(--nowo-background);
-  --color-foreground: var(--nowo-foreground);
-  --color-popover: var(--nowo-popover);
-  --color-popover-foreground: var(--nowo-popover-foreground);
-  --color-primary: var(--nowo-primary);
-  --color-primary-foreground: var(--nowo-primary-foreground);
-  --color-muted: var(--nowo-muted);
-  --color-muted-foreground: var(--nowo-muted-foreground);
-  --color-accent: var(--nowo-accent);
-  --color-accent-foreground: var(--nowo-accent-foreground);
-  --color-border: var(--nowo-border);
-  --color-input: var(--nowo-input);
-  --color-ring: var(--nowo-ring);
-  --radius-sm: calc(var(--nowo-radius) - 4px);
-  --radius-md: calc(var(--nowo-radius) - 2px);
-  --radius-lg: var(--nowo-radius);
-  --radius-xl: calc(var(--nowo-radius) + 4px);
-  --radius-2xl: calc(var(--nowo-radius) + 8px);
+  --font-sans: var(--better-font-sans);
+  --font-mono: var(--better-font-mono);
+  --color-background: var(--better-background);
+  --color-foreground: var(--better-foreground);
+  --color-popover: var(--better-popover);
+  --color-popover-foreground: var(--better-popover-foreground);
+  --color-primary: var(--better-primary);
+  --color-primary-foreground: var(--better-primary-foreground);
+  --color-muted: var(--better-muted);
+  --color-muted-foreground: var(--better-muted-foreground);
+  --color-accent: var(--better-accent);
+  --color-accent-foreground: var(--better-accent-foreground);
+  --color-border: var(--better-border);
+  --color-input: var(--better-input);
+  --color-ring: var(--better-ring);
+  --radius-sm: calc(var(--better-radius) - 4px);
+  --radius-md: calc(var(--better-radius) - 2px);
+  --radius-lg: var(--better-radius);
+  --radius-xl: calc(var(--better-radius) + 4px);
+  --radius-2xl: calc(var(--better-radius) + 8px);
 }
 
 :host {
-  --nowo-font-sans:
+  --better-font-sans:
     "DM Sans Variable", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
     sans-serif;
-  --nowo-font-mono:
+  --better-font-mono:
     "SF Mono", "SFMono-Regular", "JetBrains Mono", Consolas, "Liberation Mono", Menlo, monospace;
-  --nowo-radius: 0.625rem;
-  --nowo-background: white;
-  --nowo-foreground: oklch(0.269 0 0);
-  --nowo-popover: white;
-  --nowo-popover-foreground: oklch(0.269 0 0);
-  --nowo-primary: oklch(0.488 0.217 264);
-  --nowo-primary-foreground: white;
-  --nowo-destructive: oklch(0.577 0.245 27.325);
-  --nowo-muted: rgb(0 0 0 / 4%);
-  --nowo-muted-foreground: oklch(0.556 0 0);
-  --nowo-accent: rgb(0 0 0 / 4%);
-  --nowo-accent-foreground: oklch(0.269 0 0);
-  --nowo-border: rgb(0 0 0 / 8%);
-  --nowo-input: rgb(0 0 0 / 10%);
-  --nowo-ring: oklch(0.488 0.217 264);
-  color: var(--nowo-foreground);
-  font-family: var(--nowo-font-sans);
+  --better-radius: 0.625rem;
+  --better-background: white;
+  --better-foreground: oklch(0.269 0 0);
+  --better-popover: white;
+  --better-popover-foreground: oklch(0.269 0 0);
+  --better-primary: oklch(0.488 0.217 264);
+  --better-primary-foreground: white;
+  --better-destructive: oklch(0.577 0.245 27.325);
+  --better-muted: rgb(0 0 0 / 4%);
+  --better-muted-foreground: oklch(0.556 0 0);
+  --better-accent: rgb(0 0 0 / 4%);
+  --better-accent-foreground: oklch(0.269 0 0);
+  --better-border: rgb(0 0 0 / 8%);
+  --better-input: rgb(0 0 0 / 10%);
+  --better-ring: oklch(0.488 0.217 264);
+  color: var(--better-foreground);
+  font-family: var(--better-font-sans);
 }
 
 * {
   box-sizing: border-box;
-  border-color: var(--nowo-border);
+  border-color: var(--better-border);
 }
 
 button,
@@ -64,7 +64,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--nowo-ring) 72%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--better-ring) 72%, transparent);
   outline-offset: -2px;
 }
 

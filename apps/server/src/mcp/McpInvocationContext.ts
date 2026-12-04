@@ -10,13 +10,13 @@ import {
   type OrchestrationV2LinkedSender,
   type RuntimeMode,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Context from "effect/Context";
 import type * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
-import type { McpToolExposureMode } from "@nowo-code-xd/provider-core/server/mcpSession";
-import { formatThreadLink, hostedThreadLink } from "@nowo-code-xd/shared/threadLinks";
+import type { McpToolExposureMode } from "@better-code/provider-core/server/mcpSession";
+import { formatThreadLink, hostedThreadLink } from "@better-code/shared/threadLinks";
 
 const ALL_MCP_CAPABILITIES = [
   "preview",
@@ -42,43 +42,43 @@ export interface McpClientCaller {
   readonly label: string;
   readonly access: AuthMcpClientAccess;
   /**
-   * Another Nowo Code environment's peer link. What it starts here carries its
+   * Another Better Code environment's peer link. What it starts here carries its
    * session as `linkOrigin`, and it changes only that work (`linkOrigin.ts`).
    */
   readonly linked?: boolean | undefined;
-  /** When a peer link's session ends unless it is used again, answered as `Nowo-Link-Expires-At`. */
+  /** When a peer link's session ends unless it is used again, answered as `Better-Link-Expires-At`. */
   readonly linkExpiresAt?: DateTime.Utc | undefined;
   /**
-   * Narrower modes the client asked for on this request (`Nowo-Mode-Limit`):
+   * Narrower modes the client asked for on this request (`Better-Mode-Limit`):
    * another environment passing on the limits of the agent it calls for.
    */
   readonly narrowedTo?: ClientModes | undefined;
-  /** A linked environment's thread this request is made for (`Nowo-Sender-Thread`). */
+  /** A linked environment's thread this request is made for (`Better-Sender-Thread`). */
   readonly senderThread?: OrchestrationV2LinkedSender | undefined;
   /** An outside client's thread links go through this hosted app, as Copy thread's do. */
   readonly hostedAppUrl?: string | undefined;
 }
 
 /**
- * `Nowo-Mode-Limit: <runtimeMode>/<interactionMode>` lets an OAuth client cap
+ * `Better-Mode-Limit: <runtimeMode>/<interactionMode>` lets an OAuth client cap
  * a request below what it was approved with: another environment passes on
  * the limits of the agent it calls for. It can only narrow (see
  * `clientModeCeiling`), so a client gains nothing by sending a broad one.
  */
-export const MODE_LIMIT_HEADER = "nowo-mode-limit";
+export const MODE_LIMIT_HEADER = "better-mode-limit";
 
 /**
- * `Nowo-Link-Expires-At: <ISO time>` answers a peer link's request with when its
+ * `Better-Link-Expires-At: <ISO time>` answers a peer link's request with when its
  * session now ends. Using a link renews it, so the linking side keeps this.
  */
-export const LINK_EXPIRES_AT_HEADER = "nowo-link-expires-at";
+export const LINK_EXPIRES_AT_HEADER = "better-link-expires-at";
 
 /**
- * `Nowo-Sender-Thread: <environmentId>/<threadId>/<title>`, each URI-encoded: the
+ * `Better-Sender-Thread: <environmentId>/<threadId>/<title>`, each URI-encoded: the
  * thread another environment makes a request for, so what it sends here can name
  * it. Read only from a linked client.
  */
-export const SENDER_THREAD_HEADER = "nowo-sender-thread";
+export const SENDER_THREAD_HEADER = "better-sender-thread";
 
 export interface ClientModes {
   readonly runtimeMode: RuntimeMode;
@@ -163,18 +163,18 @@ export interface McpInvocationScope {
   /** True while Labs → Workflows is on here; `/mcp` reads it per request. Unset is off. */
   readonly workflows?: boolean;
   /**
-   * The origin this `/mcp` request reached, e.g. a Nowo Connect tunnel. Hosted clients cannot
+   * The origin this `/mcp` request reached, e.g. a Better Connect tunnel. Hosted clients cannot
    * see the URL they were configured with, so links they must fetch carry it. Unset in-process.
    */
   readonly origin?: string | undefined;
-  /** False when the calling thread's project is on no forge Nowo reads; `/mcp` reads it per request. */
+  /** False when the calling thread's project is on no forge Better reads; `/mcp` reads it per request. */
   readonly forge?: boolean;
-  /** Set from `nowo-tool-exposure` when an ACP client defers optional Nowo MCP tools. */
+  /** Set from `better-tool-exposure` when an ACP client defers optional Better MCP tools. */
   readonly toolExposure?: McpToolExposureMode | undefined;
 }
 
 /**
- * Nowo Code renders `nowo-thread://` links as thread chips. Other MCP clients cannot open them, so
+ * Better Code renders `better-thread://` links as thread chips. Other MCP clients cannot open them, so
  * they get the hosted link Copy thread copies, which opens the thread in either app or a browser.
  * A known `title` labels the chip for clients that cannot load this environment's threads.
  */
@@ -193,11 +193,11 @@ export const threadLinkFor = (
 export class McpInvocationContext extends Context.Service<
   McpInvocationContext,
   McpInvocationScope
->()("nowo/mcp/McpInvocationContext") {}
+>()("better-code/mcp/McpInvocationContext") {}
 
 /**
  * `McpSchema.EnabledWhen` for tools a delegated child must not see or call.
- * EnabledWhen only receives the MCP client profile, so read the Nowo caller from the request fiber.
+ * EnabledWhen only receives the MCP client profile, so read the Better caller from the request fiber.
  */
 export const hiddenFromSubagents = (): boolean => {
   const fiber = Fiber.getCurrent();
@@ -249,7 +249,7 @@ export const hiddenWhileLinksOff = (): boolean => {
   return scope?.linkedEnvironments !== false;
 };
 
-/** `McpSchema.EnabledWhen` for agent feedback tools, for every client including `nowo feedback`. */
+/** `McpSchema.EnabledWhen` for agent feedback tools, for every client including `better feedback`. */
 export const hiddenWhileFeedbackOff = (): boolean => {
   const fiber = Fiber.getCurrent();
   const scope = fiber && Context.getOrUndefined(fiber.context, McpInvocationContext);
@@ -319,7 +319,7 @@ export const requireThreadMcpCapability = <const C extends "preview" | "device">
 const threadCallerRequired = (operation: string) =>
   new OrchestratorMcpFailure({
     code: "thread_credential_required",
-    message: `${operation} acts as the calling Nowo thread, so it needs an agent running inside Nowo Code. This MCP client signed in from outside a thread.`,
+    message: `${operation} acts as the calling Better thread, so it needs an agent running inside Better Code. This MCP client signed in from outside a thread.`,
   });
 
 export type McpThreadInvocationScope = McpInvocationScope & { readonly thread: McpThreadCaller };

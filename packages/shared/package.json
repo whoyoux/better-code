@@ -1,5 +1,5 @@
 {
-  "name": "@nowo-code-xd/shared",
+  "name": "@better-code/shared",
   "private": true,
   "type": "module",
   "exports": {
@@ -211,9 +211,9 @@
       "types": "./src/projectSettings.ts",
       "import": "./src/projectSettings.ts"
     },
-    "./nowoProjectFile": {
-      "types": "./src/nowoProjectFile.ts",
-      "import": "./src/nowoProjectFile.ts"
+    "./betterProjectFile": {
+      "types": "./src/betterProjectFile.ts",
+      "import": "./src/betterProjectFile.ts"
     },
     "./orchestrationTiming": {
       "types": "./src/orchestrationTiming.ts",
@@ -487,13 +487,13 @@
       "types": "./src/orchestrationV2Timeline.ts",
       "import": "./src/orchestrationV2Timeline.ts"
     },
-    "./nowoMcpToolPresentation": {
-      "types": "./src/nowoMcpToolPresentation.ts",
-      "import": "./src/nowoMcpToolPresentation.ts"
+    "./betterMcpToolPresentation": {
+      "types": "./src/betterMcpToolPresentation.ts",
+      "import": "./src/betterMcpToolPresentation.ts"
     },
-    "./nowoMcpToolPresentationCopy": {
-      "types": "./src/nowoMcpToolPresentationCopy.ts",
-      "import": "./src/nowoMcpToolPresentationCopy.ts"
+    "./betterMcpToolPresentationCopy": {
+      "types": "./src/betterMcpToolPresentationCopy.ts",
+      "import": "./src/betterMcpToolPresentationCopy.ts"
     },
     "./Array": {
       "types": "./src/Array.ts",
@@ -713,9 +713,9 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
+    "@better-code/contracts": "workspace:*",
     "@noble/curves": "catalog:",
     "@noble/hashes": "catalog:",
-    "@nowo-code-xd/contracts": "workspace:*",
     "effect": "catalog:",
     "ffi-rs": "1.3.2",
     "get-east-asian-width": "^1.6.0",

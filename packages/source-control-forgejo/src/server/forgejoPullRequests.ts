@@ -1,7 +1,7 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { SourceControlProviderKind } from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 import * as Option from "effect/Option";
-import type { ChangeRequest } from "@nowo-code-xd/contracts";
+import type { ChangeRequest } from "@better-code/contracts";
 
 const Repository = Schema.Struct({
   full_name: Schema.String,

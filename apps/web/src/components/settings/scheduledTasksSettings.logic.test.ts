@@ -7,7 +7,7 @@ import {
   ScheduledTaskId,
   type ScheduledTask,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import type {
@@ -39,7 +39,7 @@ function member(id: string, environmentId: EnvironmentId): SidebarProjectGroupMe
   return {
     id: ProjectId.make(id),
     environmentId,
-    title: "Nowo Code",
+    title: "Better Code",
     workspaceRoot: `/repos/${id}`,
     physicalProjectKey: `${environmentId}:/repos/${id}`,
     environmentLabel:
@@ -82,7 +82,7 @@ function group(
 
 const sameIdElsewhere = member("first", serverId);
 const groups = [
-  group("nowocodexd", [first, second, third]),
+  group("bettercode", [first, second, third]),
   group("other", [other, sameIdElsewhere]),
 ];
 const tasks = [first, second, third, other, sameIdElsewhere].map((project, index) => ({
@@ -95,15 +95,15 @@ describe("scheduled task settings scope", () => {
   it.each<{ search: SettingsScopeSearch; expected: string[] }>([
     { search: {}, expected: ["task-0", "task-1", "task-2", "task-3", "task-4"] },
     { search: { machine: laptopId }, expected: ["task-0", "task-1"] },
-    { search: { project: "nowocodexd" }, expected: ["task-0", "task-1", "task-2"] },
-    { search: { project: "nowocodexd", machine: serverId }, expected: ["task-2"] },
+    { search: { project: "bettercode" }, expected: ["task-0", "task-1", "task-2"] },
+    { search: { project: "bettercode", machine: serverId }, expected: ["task-2"] },
     {
-      search: { project: "nowocodexd", checkout: second.physicalProjectKey },
+      search: { project: "bettercode", checkout: second.physicalProjectKey },
       expected: ["task-1"],
     },
     { search: { project: "missing" }, expected: [] },
     { search: { machine: "removed" }, expected: [] },
-    { search: { project: "nowocodexd", checkout: "removed" }, expected: [] },
+    { search: { project: "bettercode", checkout: "removed" }, expected: [] },
     { search: { project: "other", machine: laptopId }, expected: [] },
   ])("lists only matching tasks for $search", ({ search, expected }) => {
     const scope = resolveSettingsScope(search, groups, environments);
@@ -122,7 +122,7 @@ describe("scheduled task settings scope", () => {
       archivedAt,
     });
     const all = resolveSettingsScope({}, groups, environments);
-    const scoped = resolveSettingsScope({ project: "nowocodexd" }, groups, environments);
+    const scoped = resolveSettingsScope({ project: "bettercode" }, groups, environments);
     expect(
       defaultScheduledTaskProjectId([project("a", null, null), project("b", at, null)], all),
     ).toBe("b");
@@ -141,7 +141,7 @@ describe("scheduled task settings scope", () => {
     ).toBe(true);
     expect(
       matchesScheduledTaskScope(
-        resolveSettingsScope({ project: "nowocodexd" }, groups, environments),
+        resolveSettingsScope({ project: "bettercode" }, groups, environments),
         laptopId,
         removedProject,
       ),

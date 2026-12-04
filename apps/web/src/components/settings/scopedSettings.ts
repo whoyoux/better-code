@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@nowo-code-xd/client-runtime/errors";
+import { errorDisplayMessage } from "@better-code/client-runtime/errors";
 import {
   ClientSettingsSchema,
   type ClientSettingsPatch,
@@ -12,17 +12,17 @@ import {
   type ProjectScopedServerSettingKey,
   type ProjectSettingsOverrides,
   ServerSettings,
-  type NowoProjectFile,
+  type BetterProjectFile,
   type ServerSettingsPatch,
-} from "@nowo-code-xd/contracts";
-import type { EnvironmentConnectionPhase } from "@nowo-code-xd/client-runtime/connection";
+} from "@better-code/contracts";
+import type { EnvironmentConnectionPhase } from "@better-code/client-runtime/connection";
 import {
   clearProjectSettingsOverrides,
   resolveProjectSettings,
   resolveWorktreeCleanup,
   type ProjectSettingSource,
-} from "@nowo-code-xd/shared/projectSettings";
-import { applyServerSettingsPatch } from "@nowo-code-xd/shared/serverSettings";
+} from "@better-code/shared/projectSettings";
+import { applyServerSettingsPatch } from "@better-code/shared/serverSettings";
 import * as Equal from "effect/Equal";
 import * as Cause from "effect/Cause";
 import { Atom } from "effect/reactivity";
@@ -154,7 +154,7 @@ export function resolveScopedSettingsTargets(
   scope: ResolvedSettingsScope,
   connectedEnvironments: readonly ScopedSettingsEnvironment[],
   // A member absent here has no file tier yet; null is a missing or invalid file.
-  projectFiles?: ReadonlyMap<string, NowoProjectFile | null>,
+  projectFiles?: ReadonlyMap<string, BetterProjectFile | null>,
 ): readonly ScopedSettingsTarget[] {
   const byId = new Map(
     connectedEnvironments.map((environment) => [environment.environmentId, environment]),
@@ -243,8 +243,8 @@ export function scopedSettingsSource(
     ? "mixed"
     : sources.has("project")
       ? "project"
-      : sources.has("nowocodexd.json")
-        ? "nowocodexd.json"
+      : sources.has("bettercode.json")
+        ? "bettercode.json"
         : "environment";
 }
 
@@ -688,7 +688,7 @@ async function persistScopedSettingsPlan(
         {
           ...environment,
           message: m(
-            msg("This environment does not support this setting. Update Nowo Code on it."),
+            msg("This environment does not support this setting. Update Better Code on it."),
           ),
         },
       ];

@@ -1,14 +1,14 @@
 import { HOSTED_APP_CHANNEL } from "~/branding";
 import { isElectron } from "~/env";
 import { isMacPlatform, isWindowsPlatform, normalizeSearchText } from "~/lib/utils";
-import { STATIC_KEYBINDING_COMMANDS, type KeybindingCommand } from "@nowo-code-xd/contracts";
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
-import type { EnvironmentConnectionPhase } from "@nowo-code-xd/client-runtime/connection";
+import { STATIC_KEYBINDING_COMMANDS, type KeybindingCommand } from "@better-code/contracts";
+import type { EnvironmentId } from "@better-code/contracts";
+import type { EnvironmentConnectionPhase } from "@better-code/client-runtime/connection";
 import {
   sourceControlClients,
   type SourceControlDefinition,
-} from "@nowo-code-xd/client-runtime/source-control-clients";
-import { DEFAULT_KEYBINDINGS } from "@nowo-code-xd/shared/keybindings";
+} from "@better-code/client-runtime/source-control-clients";
+import { DEFAULT_KEYBINDINGS } from "@better-code/shared/keybindings";
 import * as Schema from "effect/Schema";
 import { mFallback, msg, useMessages, type Msg } from "gt-react";
 import { TYPOGRAPHY_ADVANCED_STORAGE_KEY } from "../../appearanceFonts";
@@ -166,7 +166,7 @@ const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
   },
   {
     heading: msg("Connections"),
-    // Nowo Code is local only, so the environments and sharing pages are not listed.
+    // Better Code is local only, so the environments and sharing pages are not listed.
     paths: ["/settings/secrets"],
   },
   {
@@ -570,7 +570,7 @@ export const SETTINGS_SEARCH_ITEMS = [
     title: msg("Guest links"),
     to: "/settings/labs",
     scope: "environment",
-    searchTerms: [msg("beta share guest invite link teammate watch nowo connect tunnel")],
+    searchTerms: [msg("beta share guest invite link teammate watch better connect tunnel")],
   },
   {
     id: "linked-environments-beta",
@@ -922,7 +922,7 @@ export const SETTINGS_SEARCH_ITEMS = [
     title: msg("Submodules"),
     to: "/settings/worktrees",
     scope: "project-defaults",
-    searchTerms: [msg("git submodule init recursive top-level none worktree nowocodexd.json")],
+    searchTerms: [msg("git submodule init recursive top-level none worktree bettercode.json")],
   },
   {
     id: "start-from-origin",
@@ -1005,7 +1005,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "cli-command",
-    title: msg("nowo command"),
+    title: msg("better command"),
     to: "/settings/about",
     searchTerms: [msg("cli terminal shell path install command line")],
     desktopOnly: true,
@@ -1051,7 +1051,7 @@ export const SETTINGS_SEARCH_ITEMS = [
     scope: "environment-defaults",
     agentFeedbackOnly: true,
     searchTerms: [
-      msg("report bug problem nowo team send feedback agents tools automatic when i ask"),
+      msg("report bug problem better team send feedback agents tools automatic when i ask"),
     ],
   },
   {
@@ -1253,7 +1253,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "pull-request-links-open-in-app",
-    title: msg("Open pull requests in Nowo Code"),
+    title: msg("Open pull requests in Better Code"),
     to: "/settings/diffs",
     searchTerms: [
       `pr commit links ${SOURCE_CONTROL_HOST_LABELS} browser external click default pull request view panel`,
@@ -1388,7 +1388,7 @@ export const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/projects",
     scope: "project-defaults",
     searchTerms: [
-      msg("commands scripts setup run dev server checkout worktree nowocodexd.json import"),
+      msg("commands scripts setup run dev server checkout worktree bettercode.json import"),
     ],
   },
   {
@@ -1443,12 +1443,12 @@ export const SETTINGS_SEARCH_ITEMS = [
     wslAvailableOnly: true,
   },
   {
-    id: "nowo-connect",
+    id: "better-connect",
     localEnvironmentOnly: true,
-    title: msg("Nowo Connect"),
+    title: msg("Better Connect"),
     to: "/settings/access",
     targetId: "connections-environment",
-    searchTerms: [msg("managed tunnel cloud other devices remote tunnels limit nowo chat")],
+    searchTerms: [msg("managed tunnel cloud other devices remote tunnels limit better chat")],
     desktopOnly: true,
     cloudOnly: true,
   },
@@ -1466,7 +1466,7 @@ export const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/access",
     targetId: "connections-environment",
     searchTerms: [
-      msg("nowo connect devices approve deny trust revoke pairing code security account"),
+      msg("better connect devices approve deny trust revoke pairing code security account"),
     ],
     cloudOnly: true,
     managedTunnelOnly: true,
@@ -1477,7 +1477,7 @@ export const SETTINGS_SEARCH_ITEMS = [
     title: msg("Hold webhooks while offline"),
     to: "/settings/access",
     targetId: "connections-environment",
-    searchTerms: [msg("webhook automations offline queue mailbox nowo connect")],
+    searchTerms: [msg("webhook automations offline queue mailbox better connect")],
     cloudOnly: true,
     managedTunnelOnly: true,
   },
@@ -1521,7 +1521,7 @@ export const SETTINGS_SEARCH_ITEMS = [
     id: "remote-environments",
     title: msg("Environments"),
     to: "/settings/connections",
-    searchTerms: [msg("add pair backend host code ssh config agent tunnel saved nowo connect")],
+    searchTerms: [msg("add pair backend host code ssh config agent tunnel saved better connect")],
   },
   {
     id: "load-balancing",

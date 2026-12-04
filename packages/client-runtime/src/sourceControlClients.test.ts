@@ -1,4 +1,4 @@
-import { ProjectId, SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { ProjectId, SourceControlProviderKind } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { appSignInTargetForRemote, sourceControlClients } from "./sourceControlClients.ts";
@@ -14,19 +14,19 @@ const kindOf = (url: string) => sourceControlClients.parseChangeRequestUrl(url)?
 
 describe("sourceControlClients.parseChangeRequestUrl", () => {
   it("reads a GitHub pull request, lower-casing the repository", () => {
-    expect(parse("https://github.com/NowoCodeXd/NowoCode/pull/123")).toEqual({
+    expect(parse("https://github.com/BetterCode/BetterCode/pull/123")).toEqual({
       host: "github.com",
-      repository: "nowocodexd/nowocodexd",
+      repository: "bettercode/bettercode",
       number: 123,
     });
   });
 
   it("reads a GitCafe pull request at its canonical /pull/ path and the older /pulls/ path", () => {
     for (const path of ["pull", "pulls"]) {
-      const url = `https://git.cafe/PingDotGG/NowoCode/${path}/23897`;
+      const url = `https://git.cafe/PingDotGG/BetterCode/${path}/23897`;
       expect(parse(url), path).toEqual({
         host: "git.cafe",
-        repository: "whoyoux/nowo-code-xd",
+        repository: "whoyoux/better-code",
         number: 23897,
       });
       expect(kindOf(url), path).toBe("gitcafe");
@@ -96,9 +96,9 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
   });
 
   it("reads a GitLab merge request on any host, nested groups and all", () => {
-    expect(parse("https://gitlab.com/nowocodexd/platform/nowocodexd/-/merge_requests/42")).toEqual({
+    expect(parse("https://gitlab.com/bettercode/platform/bettercode/-/merge_requests/42")).toEqual({
       host: "gitlab.com",
-      repository: "nowocodexd/platform/nowocodexd",
+      repository: "bettercode/platform/bettercode",
       number: 42,
     });
     expect(parse("https://code.acme.test/team/project/-/merge_requests/9")).toEqual({
@@ -126,14 +126,14 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
       repository: "workspace/repo",
       number: 5,
     });
-    expect(parse("https://dev.azure.com/acme/platform/_git/nowocodexd/pullrequest/17")).toEqual({
+    expect(parse("https://dev.azure.com/acme/platform/_git/bettercode/pullrequest/17")).toEqual({
       host: "dev.azure.com",
-      repository: "acme/platform/_git/nowocodexd",
+      repository: "acme/platform/_git/bettercode",
       number: 17,
     });
-    expect(parse("https://acme.visualstudio.com/platform/_git/nowocodexd/pullrequest/17")).toEqual({
+    expect(parse("https://acme.visualstudio.com/platform/_git/bettercode/pullrequest/17")).toEqual({
       host: "acme.visualstudio.com",
-      repository: "platform/_git/nowocodexd",
+      repository: "platform/_git/bettercode",
       number: 17,
     });
   });
@@ -172,28 +172,28 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
   });
 
   it("survives trailing segments, a trailing slash and a query string", () => {
-    expect(parse("https://github.com/nowocodexd/nowocodexd/pull/123/files?w=1")).toEqual({
+    expect(parse("https://github.com/bettercode/bettercode/pull/123/files?w=1")).toEqual({
       host: "github.com",
-      repository: "nowocodexd/nowocodexd",
+      repository: "bettercode/bettercode",
       number: 123,
     });
-    expect(parse("https://github.com/nowocodexd/nowocodexd/pull/123/")).toEqual({
+    expect(parse("https://github.com/bettercode/bettercode/pull/123/")).toEqual({
       host: "github.com",
-      repository: "nowocodexd/nowocodexd",
+      repository: "bettercode/bettercode",
       number: 123,
     });
   });
 
   it("claims nothing it cannot be sure of", () => {
     for (const link of [
-      "https://github.com/nowocodexd/nowocodexd/issues/123",
-      "https://git.cafe/whoyoux/nowo-code-xd/issues/23897",
-      "https://git.cafe/whoyoux/nowo-code-xd/pull/abc",
-      "https://git.cafe/whoyoux/nowo-code-xd",
-      "https://github.com/nowocodexd/nowocodexd/commit/0a1b2c3",
-      "https://github.com/nowocodexd/nowocodexd",
-      "https://github.com/nowocodexd/nowocodexd/pull/abc",
-      "https://gitlab.com/nowocodexd/nowocodexd/-/issues/12",
+      "https://github.com/bettercode/bettercode/issues/123",
+      "https://git.cafe/whoyoux/better-code/issues/23897",
+      "https://git.cafe/whoyoux/better-code/pull/abc",
+      "https://git.cafe/whoyoux/better-code",
+      "https://github.com/bettercode/bettercode/commit/0a1b2c3",
+      "https://github.com/bettercode/bettercode",
+      "https://github.com/bettercode/bettercode/pull/abc",
+      "https://gitlab.com/bettercode/bettercode/-/issues/12",
       "https://blog.example.test/2026/updates/archive/pull/3",
       "https://scm.example.test/tfs/Collection/Project/_git/Repo",
       "https://scm.example.test/tfs/Collection/Project/pullrequest/123",
@@ -201,7 +201,7 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
       "https://scm.example.test/tfs/Collection/Project/_git/Repo/pullrequest/0",
       "https://scm.example.test/tfs/Collection/Project/_git/Repo/pullrequest/9007199254740992",
       "ftp://scm.example.test/tfs/Collection/Project/_git/Repo/pullrequest/123",
-      "javascript:alert(1)//github.com/nowocodexd/nowocodexd/pull/1",
+      "javascript:alert(1)//github.com/bettercode/bettercode/pull/1",
       "not a url",
     ]) {
       expect(parse(link), link).toBeNull();
@@ -210,13 +210,13 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
 });
 
 describe("sourceControlClients.isSameChangeRequest", () => {
-  const linked = "https://github.com/whoyoux/nowo-code-xd/pull/42";
+  const linked = "https://github.com/whoyoux/better-code/pull/42";
 
   it("matches the same pull request whatever its case or trailing path", () => {
     expect(
       sourceControlClients.isSameChangeRequest(
         linked,
-        "https://github.com/PingDotGG/NowoCode/pull/42/files",
+        "https://github.com/PingDotGG/BetterCode/pull/42/files",
       ),
     ).toBe(true);
   });
@@ -294,7 +294,7 @@ describe("sourceControlClients.recognizeRemote", () => {
     expect(kindOfRemote("https://gitlab.github.example/o/r")).toBe("github");
     expect(kindOfRemote("https://bitbucket.gitlab.example/o/r")).toBe("gitlab");
     expect(kindOfRemote("https://bitbucket.visualstudio.com/p/_git/r")).toBe("azure-devops");
-    expect(kindOfRemote("git@git.cafe:whoyoux/nowo-code-xd.git")).toBe("gitcafe");
+    expect(kindOfRemote("git@git.cafe:whoyoux/better-code.git")).toBe("gitcafe");
     expect(kindOfRemote("https://origin.cursor.com/acme/web.git")).toBe("cursor-origin");
     expect(kindOfRemote("https://source.tanstack.com/@TanStack/router.git")).toBe(
       "tanstack-source",
@@ -323,19 +323,19 @@ describe("sourceControlClients.recognizeRemote", () => {
 describe("sourceControlClients repository keys", () => {
   // Persisted as `repositoryIdentity.canonicalKey` and in thread pull request keys.
   it.each([
-    ["git@github.com:NowoCodeXd/NowoCode.git", "github.com/nowocodexd/nowocodexd"],
+    ["git@github.com:BetterCode/BetterCode.git", "github.com/bettercode/bettercode"],
     ["ssh://git@gitlab.company.com:2222/team/project.git", "gitlab.company.com/team/project"],
     [
-      "git@ssh.dev.azure.com:v3/NowoCodeXd/Platform/NowoCode",
-      "dev.azure.com/nowocodexd/platform/_git/nowocodexd",
+      "git@ssh.dev.azure.com:v3/BetterCode/Platform/BetterCode",
+      "dev.azure.com/bettercode/platform/_git/bettercode",
     ],
     [
-      "NowoCodeXd@vs-ssh.visualstudio.com:v3/NowoCodeXd/Platform/NowoCode",
-      "nowocodexd.visualstudio.com/platform/_git/nowocodexd",
+      "BetterCode@vs-ssh.visualstudio.com:v3/BetterCode/Platform/BetterCode",
+      "bettercode.visualstudio.com/platform/_git/bettercode",
     ],
     [
-      "https://NowoCodeXd.visualstudio.com/DefaultCollection/Platform/_git/NowoCode",
-      "nowocodexd.visualstudio.com/defaultcollection/platform/_git/nowocodexd",
+      "https://BetterCode.visualstudio.com/DefaultCollection/Platform/_git/BetterCode",
+      "bettercode.visualstudio.com/defaultcollection/platform/_git/bettercode",
     ],
     ["git@ssh.dev.azure.com:v3/o/p", "ssh.dev.azure.com/v3/o/p"],
     ["ssh.dev.azure.com/v3/o/p/r", "ssh.dev.azure.com/v3/o/p/r"],

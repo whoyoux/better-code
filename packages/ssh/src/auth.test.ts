@@ -11,8 +11,8 @@ import * as Path from "effect/Path";
 import * as Sink from "effect/Sink";
 import * as Stream from "effect/Stream";
 import { ChildProcessSpawner } from "effect/process";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { symlinksSupported } from "@nowo-code-xd/shared/testing/symlinks";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { symlinksSupported } from "@better-code/shared/testing/symlinks";
 
 import { buildSshChildEnvironment, isSshAgentSigningFailure, isSshAuthFailure } from "./auth.ts";
 
@@ -70,7 +70,7 @@ describe("ssh auth", () => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-ssh-askpass-test-" });
+      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "better-ssh-askpass-test-" });
       const env = yield* buildSshChildEnvironment({
         authSecret: "super-secret",
         interactiveAuth: true,
@@ -81,12 +81,12 @@ describe("ssh auth", () => {
       const askpassPath = path.join(directory, "ssh-askpass.sh");
       assert.equal(env.SSH_ASKPASS, askpassPath);
       assert.equal(env.SSH_ASKPASS_REQUIRE, "force");
-      assert.equal(env.NOWO_SSH_AUTH_SECRET, "super-secret");
-      assert.equal(env.DISPLAY, "nowocodexd");
+      assert.equal(env.BETTER_SSH_AUTH_SECRET, "super-secret");
+      assert.equal(env.DISPLAY, "bettercode");
       assert.equal(yield* fs.exists(askpassPath), true);
       assert.include(
         yield* fs.readFileString(askpassPath),
-        'printf "%s\\n" "$NOWO_SSH_AUTH_SECRET"',
+        'printf "%s\\n" "$BETTER_SSH_AUTH_SECRET"',
       );
     }).pipe(
       Effect.provide(Layer.merge(NodeServices.layer, Layer.succeed(HostProcess.Platform, "linux"))),
@@ -97,7 +97,7 @@ describe("ssh auth", () => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const temp = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-ssh-askpass-test-" });
+      const temp = yield* fs.makeTempDirectoryScoped({ prefix: "better-ssh-askpass-test-" });
       const dir = path.join(temp, "askpass");
       const cases = [
         {
@@ -172,14 +172,14 @@ describe("ssh auth", () => {
         assert.equal(env.NODE_OPTIONS, testCase.nodeOptions);
         assert.equal(env.ELECTRON_RUN_AS_NODE, testCase.runAsNode);
         assert.equal(env.SSH_ASKPASS_REQUIRE, "force");
-        assert.equal(env.NOWO_SSH_AUTH_SECRET, "super-secret");
+        assert.equal(env.BETTER_SSH_AUTH_SECRET, "super-secret");
       }
 
       assert.equal(yield* fs.exists(`${dir}\\ssh-askpass.cmd`), false);
       assert.notInclude(yield* fs.readFileString(`${dir}\\ssh-askpass.cjs`), "process.argv");
       assert.include(
         yield* fs.readFileString(`${dir}\\ssh-askpass.sh`),
-        'printf "%s\\n" "$NOWO_SSH_AUTH_SECRET"',
+        'printf "%s\\n" "$BETTER_SSH_AUTH_SECRET"',
       );
     }).pipe(
       Effect.provide(Layer.merge(NodeServices.layer, Layer.succeed(HostProcess.Platform, "win32"))),
@@ -234,14 +234,14 @@ describe("ssh auth", () => {
 
         const first = yield* askpassPath();
         const ownedTarget = yield* fs.makeTempDirectory({
-          prefix: "nowocodexd-ssh-symlink-target-",
+          prefix: "bettercode-ssh-symlink-target-",
         });
         yield* fs.remove(runtimeDirectoryOf(first), { recursive: true });
         yield* fs.symlink(ownedTarget, runtimeDirectoryOf(first));
 
         const next = yield* askpassPath();
         assert.notEqual(next, first);
-        assert.equal(yield* fs.exists(path.join(ownedTarget, "nowocodexd-ssh-askpass")), false);
+        assert.equal(yield* fs.exists(path.join(ownedTarget, "bettercode-ssh-askpass")), false);
 
         yield* fs.remove(runtimeDirectoryOf(first));
         yield* fs.remove(ownedTarget, { recursive: true });
@@ -346,7 +346,7 @@ describe("ssh auth", () => {
       assert.equal(yield* Fiber.join(next), first);
       assert.equal(callsDuringCancellation, callsBeforeCancellation);
       assert.equal(helperWrites, 3);
-      assert.include(yield* fs.readFileString(first), 'printf "%s\\n" "$NOWO_SSH_AUTH_SECRET"');
+      assert.include(yield* fs.readFileString(first), 'printf "%s\\n" "$BETTER_SSH_AUTH_SECRET"');
     }).pipe(
       Effect.provide(Layer.merge(NodeServices.layer, Layer.succeed(HostProcess.Platform, "linux"))),
     ),

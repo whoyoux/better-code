@@ -1,9 +1,9 @@
 import * as ProviderRegistry from "../ProviderRegistry.ts";
-import type { ServerProvider } from "@nowo-code-xd/contracts";
+import type { ServerProvider } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@nowo-code-xd/provider-core/server/maintenanceResolver";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@better-code/provider-core/server/maintenanceResolver";
 
 const makeProviderRegistryMock = (
   providers: ReadonlyArray<ServerProvider> = [],

@@ -1,4 +1,4 @@
-import type { ClientSettings } from "@nowo-code-xd/contracts";
+import type { ClientSettings } from "@better-code/contracts";
 import { StrictMode } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
@@ -443,9 +443,9 @@ it("names a duplicated theme in the UI language", async () => {
     { locale: "de" },
   );
 
-  await page.getByRole("button", { name: "Nowo Code duplizieren" }).click();
+  await page.getByRole("button", { name: "Better Code duplizieren" }).click();
 
-  expect(useThemeEditorStore.getState().session?.seedName).toBe("Nowo Code Kopie");
+  expect(useThemeEditorStore.getState().session?.seedName).toBe("Better Code Kopie");
 });
 
 it.each(["failed read", "batch install"])(

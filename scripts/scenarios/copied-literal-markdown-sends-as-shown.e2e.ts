@@ -2,7 +2,7 @@
 // The DOM lib types the function this scenario runs in the page.
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 const MESSAGE = "Type \\*word\\* and \\[label](https://example.com) literally.";
 const SHOWN = "Type *word* and [label](https://example.com) literally.";
@@ -10,10 +10,10 @@ const SHOWN = "Type *word* and [label](https://example.com) literally.";
 test(
   "A copied message with literal Markdown characters sends as it was shown",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
-    const thread = await nowo.thread({ project, title: "Literal", messages: [MESSAGE] });
-    await nowo.open(thread);
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
+    const thread = await better.thread({ project, title: "Literal", messages: [MESSAGE] });
+    await better.open(thread);
     // A message sent through the CLI shows collapsed under its sender.
     await screen.getByRole("button", /^Agent Type/).tap();
     await expect(screen.getByText(SHOWN)).toBeVisible();

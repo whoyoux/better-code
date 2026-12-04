@@ -1,5 +1,5 @@
-import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@nowo-code-xd/contracts";
-import { recommendSpeechModels } from "@nowo-code-xd/shared/speech";
+import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@better-code/contracts";
+import { recommendSpeechModels } from "@better-code/shared/speech";
 
 export type SpeechModelSort = "recommended" | "size" | "accuracy" | "speed";
 

@@ -7,7 +7,7 @@ import {
   pickWorkspaceBasenameMatch,
   pickWorkspaceLinkMatch,
   workspaceLinkLookupQuery,
-} from "@nowo-code-xd/client-runtime/workspace-basename-lookup";
+} from "@better-code/client-runtime/workspace-basename-lookup";
 
 describe("pickWorkspaceBasenameMatch", () => {
   const entries = [

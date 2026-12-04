@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import { EnvironmentId, type AuthSessionState } from "@nowo-code-xd/contracts";
+import { EnvironmentId, type AuthSessionState } from "@better-code/contracts";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -42,7 +42,7 @@ const SESSION = {
     policy: "remote-reachable",
     bootstrapMethods: [],
     sessionMethods: [],
-    sessionCookieName: "nowo_session",
+    sessionCookieName: "better_session",
   },
   scopes: ["orchestration:read"],
 } satisfies AuthSessionState;

@@ -2,8 +2,8 @@ import {
   parseScopedThreadKey,
   scopedThreadKey,
   scopeThreadRef,
-} from "@nowo-code-xd/client-runtime/environment";
-import { EnvironmentId, RunId, ThreadId, type ScopedThreadRef } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/environment";
+import { EnvironmentId, RunId, ThreadId, type ScopedThreadRef } from "@better-code/contracts";
 import { msg } from "gt-react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
@@ -11,7 +11,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import { useClosedViewStore } from "./closedViewStore";
 import { m } from "./i18n/messages";
 import { resolveStorage } from "./lib/storage";
-import type { LinkedThreadTarget } from "@nowo-code-xd/client-runtime/linked-thread";
+import type { LinkedThreadTarget } from "@better-code/client-runtime/linked-thread";
 import {
   decodeLinkedThreadSurface,
   linkedThreadSurface,
@@ -138,7 +138,7 @@ export function decodeThreadSurface(surface: object): ThreadSurface | null {
   return threadId === "" ? null : threadSurface(ThreadId.make(threadId));
 }
 
-const RIGHT_PANEL_STORAGE_KEY = "nowocodexd:right-panel-state:v2";
+const RIGHT_PANEL_STORAGE_KEY = "bettercode:right-panel-state:v2";
 const RIGHT_PANEL_STORAGE_VERSION = 16;
 
 export const PULL_REQUESTS_PANEL_REF = scopeThreadRef(

@@ -6,8 +6,8 @@ import * as TestClock from "effect/testing/TestClock";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodePath from "@effect/platform-node/NodePath";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ProviderInstanceId } from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { ProviderInstanceId } from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -18,7 +18,7 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as Ndjson from "effect/encoding/Ndjson";
 import * as AcpErrors from "effect-acp/errors";
-import { symlinksSupported } from "@nowo-code-xd/shared/testing/symlinks";
+import { symlinksSupported } from "@better-code/shared/testing/symlinks";
 
 import {
   ANTIGRAVITY_AUTH_BROWSER_MARKER,
@@ -49,9 +49,9 @@ const decodeJson = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Unknown
 describe("Antigravity process environment", () => {
   const profile: AntigravityProfile = {
     platform: "linux",
-    geminiHome: "/nowo/userdata/providers/antigravity/profile",
-    acpDirectory: "/nowo/userdata/providers/antigravity/profile/antigravity-acp",
-    tokenPath: "/nowo/userdata/providers/antigravity/profile/antigravity-acp/acp_token.json",
+    geminiHome: "/better/userdata/providers/antigravity/profile",
+    acpDirectory: "/better/userdata/providers/antigravity/profile/antigravity-acp",
+    tokenPath: "/better/userdata/providers/antigravity/profile/antigravity-acp/acp_token.json",
     browserCommand: "managed-browser-helper",
   };
 
@@ -536,11 +536,11 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
         profileDirectory: path.join(directory, "profile"),
         baseEnv: { PATH: path.dirname(process.execPath) },
       });
-      expect(profile.browserCommand).not.toContain("/packaged/nowo");
+      expect(profile.browserCommand).not.toContain("/packaged/better");
       expect(yield* fs.exists(profile.acpDirectory)).toBe(true);
     }).pipe(
       Effect.provideService(HostProcess.IsExecutable, true),
-      Effect.provideService(HostProcess.ExecutablePath, "/packaged/nowo"),
+      Effect.provideService(HostProcess.ExecutablePath, "/packaged/better"),
     ),
   );
 
@@ -809,7 +809,7 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
           stdout: Stream.empty,
           stderr: Stream.encodeText(
             Stream.make(
-              `${ANTIGRAVITY_AUTH_BROWSER_MARKER}"https://example.invalid/nowo-antigravity-browser-preflight"\n`,
+              `${ANTIGRAVITY_AUTH_BROWSER_MARKER}"https://example.invalid/better-antigravity-browser-preflight"\n`,
             ),
           ),
           all: Stream.empty,

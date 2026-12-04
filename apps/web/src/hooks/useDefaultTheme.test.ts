@@ -1,4 +1,4 @@
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@nowo-code-xd/contracts";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@better-code/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 const server = vi.hoisted(() => ({
@@ -6,7 +6,7 @@ const server = vi.hoisted(() => ({
 }));
 vi.mock(import("../state/server"), async () => {
   const { Atom } = await import("effect/reactivity");
-  const { DEFAULT_SERVER_SETTINGS } = await import("@nowo-code-xd/contracts");
+  const { DEFAULT_SERVER_SETTINGS } = await import("@better-code/contracts");
   server.settings = Atom.make<ServerSettings>(DEFAULT_SERVER_SETTINGS);
   const nightfall = {
     id: "nightfall",
@@ -134,7 +134,7 @@ describe("adopting both defaults together", () => {
   it("defers theme adoption when persisting the mode generation fails", () => {
     let failOnce = true;
     stubWindowStorage((store, key, value) => {
-      if (failOnce && key.startsWith("nowocodexd:default-appearance-applied:v1:")) {
+      if (failOnce && key.startsWith("bettercode:default-appearance-applied:v1:")) {
         failOnce = false;
         throw new Error("storage write failed");
       }

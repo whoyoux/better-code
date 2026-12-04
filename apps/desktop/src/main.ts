@@ -19,8 +19,8 @@ import * as Layer from "effect/Layer";
 
 import * as Electron from "electron";
 
-import * as NetService from "@nowo-code-xd/shared/Net";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as NetService from "@better-code/shared/Net";
+import * as HostProcess from "@better-code/shared/HostProcess";
 
 import * as DesktopIpc from "./ipc/DesktopIpc.ts";
 import * as ElectronApp from "./electron/ElectronApp.ts";

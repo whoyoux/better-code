@@ -1,5 +1,5 @@
-import type { ConnectionTarget } from "@nowo-code-xd/client-runtime/connection";
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
+import type { ConnectionTarget } from "@better-code/client-runtime/connection";
+import type { EnvironmentId } from "@better-code/contracts";
 import { Atom } from "effect/reactivity";
 import { isLoopbackHostname } from "../environments/primary/target";
 import { environmentPresentations } from "./presentation";

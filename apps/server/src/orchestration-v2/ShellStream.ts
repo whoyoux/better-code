@@ -10,16 +10,16 @@ import type {
   OrchestrationV2StoredEvent,
   ProjectId,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   isListedThreadLineage,
   isLiveSubagentShell,
   isOlderSettledThreadShell,
   OrchestrationProjectShell as ProjectShellSchema,
   OrchestrationV2ThreadShell as ThreadShellSchema,
-} from "@nowo-code-xd/contracts";
-import { turnItemCanChangeUserWait } from "@nowo-code-xd/shared/agentAwareness";
-import * as NodeSqliteClient from "@nowo-code-xd/shared/nodeSqliteClient";
+} from "@better-code/contracts";
+import { turnItemCanChangeUserWait } from "@better-code/shared/agentAwareness";
+import * as NodeSqliteClient from "@better-code/shared/nodeSqliteClient";
 // @effect-diagnostics-next-line nodeBuiltinImport:off - a synchronous digest of a few project rows.
 import * as NodeCrypto from "node:crypto";
 import type * as Arr from "effect/Array";

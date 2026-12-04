@@ -5,7 +5,7 @@ import {
   SpeechStreamCommand,
   SPEECH_MAX_OPTIONS_BYTES,
   type SpeechStreamEvent,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";

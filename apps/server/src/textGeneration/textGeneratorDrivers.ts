@@ -1,4 +1,4 @@
-import type { TextGeneratorKind, TextGeneratorModel } from "@nowo-code-xd/contracts";
+import type { TextGeneratorKind, TextGeneratorModel } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import {
@@ -107,7 +107,7 @@ const sendJson = Effect.fn("TextGenerator.sendJson")(function* <S extends Schema
     Effect.mapError(
       (cause) =>
         new TextGeneratorRequestError({
-          detail: `${label} returned a reply Nowo Code couldn't read.`,
+          detail: `${label} returned a reply Better Code couldn't read.`,
           cause,
         }),
     ),

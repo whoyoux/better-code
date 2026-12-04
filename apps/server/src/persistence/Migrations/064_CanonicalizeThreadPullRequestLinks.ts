@@ -1,4 +1,4 @@
-import { ThreadLinkedPullRequest, ThreadPullRequestLink } from "@nowo-code-xd/contracts";
+import { ThreadLinkedPullRequest, ThreadPullRequestLink } from "@better-code/contracts";
 import { legacyThreadPullRequestKey } from "./legacyThreadPullRequestKey.ts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

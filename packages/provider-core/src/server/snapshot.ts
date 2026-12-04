@@ -2,7 +2,7 @@ import type {
   ProviderUsageLimitsUpdate,
   ServerProvider,
   ServerSettingsError,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type * as Effect from "effect/Effect";
 import type * as Stream from "effect/Stream";
 import type { ProviderMaintenanceCapabilities } from "./maintenance.ts";

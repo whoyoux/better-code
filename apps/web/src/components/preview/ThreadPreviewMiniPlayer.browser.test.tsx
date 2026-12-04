@@ -1,13 +1,13 @@
 import "~/index.css";
 
 import { RegistryContext } from "@effect/atom-react";
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
 import {
   type DeviceServiceState,
   type EnvironmentId,
   type ScopedThreadRef,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { useState } from "react";
 import { expect, it, vi } from "vite-plus/test";

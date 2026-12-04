@@ -10,8 +10,8 @@ import {
   ProjectId,
   ProviderInstanceId,
   ThreadId,
-} from "@nowo-code-xd/contracts";
-import { resolveProjectSettings } from "@nowo-code-xd/shared/projectSettings";
+} from "@better-code/contracts";
+import { resolveProjectSettings } from "@better-code/shared/projectSettings";
 import * as Cause from "effect/Cause";
 import * as Console from "effect/Console";
 import * as Context from "effect/Context";
@@ -78,7 +78,7 @@ export class ServerRuntimeStartup extends Context.Service<
       effect: Effect.Effect<A, E>,
     ) => Effect.Effect<A, E | ServerRuntimeStartupError>;
   }
->()("nowo/serverRuntimeStartup") {}
+>()("better-code/serverRuntimeStartup") {}
 
 interface QueuedCommand {
   readonly run: Effect.Effect<void, never>;
@@ -344,7 +344,7 @@ const resolveStartupBrowserTarget = Effect.gen(function* () {
 
 /** Prints the one-time admin pairing URL to stdout only; logger records reach trace files and collectors. */
 export const announceStartupPairingUrl = (pairingUrl: string) =>
-  Effect.logInfo("Authentication required. Open Nowo Code using the pairing URL.").pipe(
+  Effect.logInfo("Authentication required. Open Better Code using the pairing URL.").pipe(
     Effect.andThen(Console.log(`  pairingUrl: ${pairingUrl}`)),
   );
 

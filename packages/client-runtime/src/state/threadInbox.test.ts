@@ -1,4 +1,4 @@
-import { EnvironmentId, ProviderInstanceId, RunId, ThreadId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ProviderInstanceId, RunId, ThreadId } from "@better-code/contracts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import {

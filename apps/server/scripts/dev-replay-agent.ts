@@ -290,12 +290,12 @@ function runAgent(): void {
             promptCapabilities: { image: false, audio: false, embeddedContext: true },
           },
           authMethods: [],
-          agentInfo: { name: "nowo-dev-replay", version: "1" },
+          agentInfo: { name: "better-dev-replay", version: "1" },
         };
       case "session/new":
       case "session/load": {
-        // Nowo starts one agent process per thread, so ids must be unique across processes.
-        // Loading after a restart keeps the thread usable; Nowo already holds its history.
+        // Better starts one agent process per thread, so ids must be unique across processes.
+        // Loading after a restart keeps the thread usable; Better already holds its history.
         const sessionId =
           message.method === "session/load" ? String(params.sessionId) : NodeCrypto.randomUUID();
         const cwd = typeof params.cwd === "string" ? params.cwd : process.cwd();

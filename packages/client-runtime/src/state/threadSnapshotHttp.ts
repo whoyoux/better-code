@@ -1,4 +1,4 @@
-import type { OrchestrationV2ThreadDetailSnapshot, ThreadId } from "@nowo-code-xd/contracts";
+import type { OrchestrationV2ThreadDetailSnapshot, ThreadId } from "@better-code/contracts";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 
@@ -27,4 +27,4 @@ export class ThreadSnapshotLoader extends Context.Service<
       threadId: ThreadId,
     ) => Effect.Effect<ThreadSnapshotLoadResult>;
   }
->()("@nowo-code-xd/client-runtime/state/threadSnapshotHttp/ThreadSnapshotLoader") {}
+>()("@better-code/client-runtime/state/threadSnapshotHttp/ThreadSnapshotLoader") {}

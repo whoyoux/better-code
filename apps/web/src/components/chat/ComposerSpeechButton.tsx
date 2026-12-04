@@ -1,5 +1,5 @@
-import type { VoiceInputState } from "@nowo-code-xd/client-runtime/voice-input";
-import { speechModelDownloadPercent } from "@nowo-code-xd/shared/speech";
+import type { VoiceInputState } from "@better-code/client-runtime/voice-input";
+import { speechModelDownloadPercent } from "@better-code/shared/speech";
 import { msg, useGT, useMessages } from "gt-react";
 import { CheckIcon, MicIcon, XIcon } from "lucide-react";
 import { useEffect, useState, type PointerEvent, type ReactElement } from "react";
@@ -68,7 +68,7 @@ function RecordingStatus(props: {
     recordingStartedAt ? Math.max(0, Math.floor((Date.now() - recordingStartedAt) / 1_000)) : 0,
   );
 
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- owns the timer displaying the native recording duration
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- owns the timer displaying the native recording duration
   useEffect(() => {
     if (preparing) return;
     const startedAt = recordingStartedAt ?? Date.now();

@@ -1,4 +1,4 @@
-import type { EnvironmentId, EnvironmentMachineKind } from "@nowo-code-xd/contracts";
+import type { EnvironmentId, EnvironmentMachineKind } from "@better-code/contracts";
 import { useGT } from "gt-react";
 
 import type { SidebarProjectSnapshot } from "~/sidebarProjectGrouping";

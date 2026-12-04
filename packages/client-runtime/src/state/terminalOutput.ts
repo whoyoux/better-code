@@ -5,7 +5,7 @@ import {
   type TerminalSessionSnapshot,
   terminalSequenceEnd,
   terminalSequenceStateAfter,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 export interface TerminalOutputChunk {
   readonly startOffset: number;

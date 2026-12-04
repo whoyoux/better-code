@@ -4,9 +4,9 @@ import {
   resolveV2ItemSupport,
   v2ItemSupportEqual,
   type V2ItemSupport,
-} from "@nowo-code-xd/client-runtime/state/item-support";
-import type { EnvironmentId, ThreadId, TurnItemId } from "@nowo-code-xd/contracts";
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+} from "@better-code/client-runtime/state/item-support";
+import type { EnvironmentId, ThreadId, TurnItemId } from "@better-code/contracts";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
 import { Atom } from "effect/reactivity";
 
 import { environmentThreadDetails } from "./threads";

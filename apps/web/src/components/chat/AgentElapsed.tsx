@@ -1,6 +1,6 @@
-import type { RuntimeSubagent } from "@nowo-code-xd/client-runtime/state/subagentRuntime";
-import { isOrchestrationV2WorkActive } from "@nowo-code-xd/contracts";
-import { deriveSubagentElapsedMs } from "@nowo-code-xd/shared/orchestrationTiming";
+import type { RuntimeSubagent } from "@better-code/client-runtime/state/subagentRuntime";
+import { isOrchestrationV2WorkActive } from "@better-code/contracts";
+import { deriveSubagentElapsedMs } from "@better-code/shared/orchestrationTiming";
 import { msg, useMessages } from "gt-react";
 import type { MessageResolver } from "~/i18n/messages";
 import { tickTextContent } from "~/lib/tickTextContent";

@@ -1,4 +1,4 @@
-import { createSourceControlEnvironmentAtoms } from "@nowo-code-xd/client-runtime/state/source-control";
+import { createSourceControlEnvironmentAtoms } from "@better-code/client-runtime/state/source-control";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

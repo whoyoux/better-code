@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 declare global {
   interface Window {
@@ -12,13 +12,13 @@ declare global {
 test(
   "A failed project action import preserves a manual action draft",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo", {
-      "nowocodexd.json": JSON.stringify({
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo", {
+      "bettercode.json": JSON.stringify({
         scripts: [{ name: "Shared build", command: "echo build" }],
       }),
     });
-    const thread = await nowo.thread({ project, title: "Action import", messages: ["Start"] });
+    const thread = await better.thread({ project, title: "Action import", messages: ["Start"] });
     await browser.setViewport({ width: 1920, height: 1000 });
 
     await browser.addInitScript(() => {
@@ -64,7 +64,7 @@ test(
       };
     });
 
-    await nowo.open(thread);
+    await better.open(thread);
     const actions = screen.getByRole("button", "Choose project action", { exact: true });
     await actions.tap();
     await screen.getByRole("menuitem", /Shared build/).tap();

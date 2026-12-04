@@ -1,5 +1,5 @@
 import { sha1 } from "@noble/hashes/legacy";
-import { parseUrl } from "@nowo-code-xd/shared/url";
+import { parseUrl } from "@better-code/shared/url";
 import type JSZip from "jszip";
 import {
   archivePath,

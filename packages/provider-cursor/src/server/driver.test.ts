@@ -12,7 +12,7 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
@@ -28,15 +28,15 @@ import * as Deferred from "effect/Deferred";
 import {
   DEFAULT_HANDOFF_TOKEN_CAP,
   handoffBudget,
-} from "@nowo-code-xd/provider-core/server/handoffBudget";
-import * as ProviderEventLoggers from "@nowo-code-xd/provider-core/server/ProviderEventLoggers";
-import * as TestProviderHost from "@nowo-code-xd/provider-testing/TestProviderHost";
+} from "@better-code/provider-core/server/handoffBudget";
+import * as ProviderEventLoggers from "@better-code/provider-core/server/ProviderEventLoggers";
+import * as TestProviderHost from "@better-code/provider-testing/TestProviderHost";
 import { CursorDriver } from "./driver.ts";
 import * as CursorAgentSdk from "./CursorAgentSdk.ts";
 import * as CursorSdk from "./CursorSdk.ts";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
 import { loadCursorSdk } from "./sdk.ts";
 
 const { Cursor } = loadCursorSdk();
@@ -91,7 +91,7 @@ it.layer(layerTest)("CursorDriver", (it) => {
               Response.json(
                 request.url.endsWith("/v1/me")
                   ? {
-                      apiKeyName: "Nowo Code",
+                      apiKeyName: "Better Code",
                       createdAt: "2026-01-01T00:00:00.000Z",
                       userEmail: "cursor@example.com",
                     }
@@ -201,7 +201,7 @@ it.layer(layerTest)("CursorDriver", (it) => {
               Response.json(
                 failUser
                   ? { error: { message: "Cursor is unreachable" } }
-                  : { apiKeyName: "Nowo Code", createdAt: "2026-01-01T00:00:00.000Z" },
+                  : { apiKeyName: "Better Code", createdAt: "2026-01-01T00:00:00.000Z" },
                 { status: failUser ? 503 : 200 },
               ),
             );

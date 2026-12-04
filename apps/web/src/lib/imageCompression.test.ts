@@ -11,7 +11,7 @@ import {
   readComposerImageThumbnail,
 } from "./imageCompression";
 
-import type { SnapShotSource } from "@nowo-code-xd/contracts";
+import type { SnapShotSource } from "@better-code/contracts";
 import { hydrateImagesFromPersisted } from "../composerDraftStore";
 import { readImageColorSpace } from "./imageCanvas";
 import { resizeSnapShotSource } from "./snapShotSource";

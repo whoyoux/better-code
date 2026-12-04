@@ -1,6 +1,6 @@
-import type { EnvironmentSpeechModel } from "@nowo-code-xd/contracts";
+import type { EnvironmentSpeechModel } from "@better-code/contracts";
 import { expect, it } from "vite-plus/test";
-import { recommendSpeechModels } from "@nowo-code-xd/shared/speech";
+import { recommendSpeechModels } from "@better-code/shared/speech";
 
 import { filterSpeechModels } from "./speechModelBrowser";
 

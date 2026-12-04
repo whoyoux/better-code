@@ -4,29 +4,29 @@ import {
   selectRetainedTurnFoldAssistantIds,
   turnItemFoldReplyEntry,
   type TurnFoldReplyEntry,
-} from "@nowo-code-xd/client-runtime/turn-fold-replies";
+} from "@better-code/client-runtime/turn-fold-replies";
 import {
   worktreeSetupAgentStarted,
   worktreeSetupSettledTurn,
-} from "@nowo-code-xd/client-runtime/worktree-setup";
-import { resolveUserMessagePresentation } from "@nowo-code-xd/client-runtime/user-message";
+} from "@better-code/client-runtime/worktree-setup";
+import { resolveUserMessagePresentation } from "@better-code/client-runtime/user-message";
 import {
   isLiveSubagentTurnItem,
   waitingOnSubagentsLabel,
-} from "@nowo-code-xd/client-runtime/state/subagentRuntime";
+} from "@better-code/client-runtime/state/subagentRuntime";
 import * as Equal from "effect/Equal";
 import { shallow } from "zustand/vanilla/shallow";
-import { claudeResumeCompactionAge } from "@nowo-code-xd/shared/claudeCompaction";
+import { claudeResumeCompactionAge } from "@better-code/shared/claudeCompaction";
 import {
   IDLE_COMPACTING_LABELS,
   IDLE_COMPACTION_TITLES,
-} from "@nowo-code-xd/client-runtime/user-message";
-import type { HandoffTimelineRun } from "@nowo-code-xd/client-runtime/handoff";
+} from "@better-code/client-runtime/user-message";
+import type { HandoffTimelineRun } from "@better-code/client-runtime/handoff";
 import { renderCodexDirectivesForCopy } from "~/markdown/markdownText";
 import {
   commandDisplayText,
   commandProgramName,
-} from "@nowo-code-xd/client-runtime/work-log/command-label";
+} from "@better-code/client-runtime/work-log/command-label";
 import {
   commandlessCommandLabel,
   genericCommandStatusLabel,
@@ -42,7 +42,7 @@ import {
   type ViewedImage,
   liveThoughtLine,
   workEntryHiddenByToolCallVisibility,
-} from "@nowo-code-xd/client-runtime/work-log/presentation";
+} from "@better-code/client-runtime/work-log/presentation";
 import {
   deriveRevertTurnCountByUserMessageId,
   isStreamingMessageTextUpdate,
@@ -69,27 +69,27 @@ import {
   RunId,
   type ThreadId,
   type TurnItemId,
-} from "@nowo-code-xd/contracts";
-import type { ThreadRunSummary } from "@nowo-code-xd/client-runtime/state/shell";
-import type { ThreadHistoryGapSeam } from "@nowo-code-xd/client-runtime/state/threads";
-import type { ToolCallVisibility } from "@nowo-code-xd/contracts/settings";
-import { resolveNowoMcpToolDefinition } from "@nowo-code-xd/shared/nowoMcpToolPresentation";
-import { compactDynamicToolOutput } from "@nowo-code-xd/shared/toolOutput";
+} from "@better-code/contracts";
+import type { ThreadRunSummary } from "@better-code/client-runtime/state/shell";
+import type { ThreadHistoryGapSeam } from "@better-code/client-runtime/state/threads";
+import type { ToolCallVisibility } from "@better-code/contracts/settings";
+import { resolveBetterMcpToolDefinition } from "@better-code/shared/betterMcpToolPresentation";
+import { compactDynamicToolOutput } from "@better-code/shared/toolOutput";
 import {
   htmlRenderReferencesEqual,
   type HtmlRenderReference,
-} from "@nowo-code-xd/shared/htmlRender";
-import { mcpAppReferencesEqual, type McpAppReference } from "@nowo-code-xd/shared/mcpApp";
-import { formatDuration } from "@nowo-code-xd/shared/orchestrationTimingCopy";
+} from "@better-code/shared/htmlRender";
+import { mcpAppReferencesEqual, type McpAppReference } from "@better-code/shared/mcpApp";
+import { formatDuration } from "@better-code/shared/orchestrationTimingCopy";
 import { formatWorkspaceRelativePath } from "../../filePathDisplay";
 import { m, type MessageResolver } from "../../i18n/messages";
-import { collectToolFilePaths } from "@nowo-code-xd/shared/toolActivity";
+import { collectToolFilePaths } from "@better-code/shared/toolActivity";
 import {
   dynamicToolTitle,
   formatReadToolLabel,
   formatSearchToolLabel,
-} from "@nowo-code-xd/shared/toolActivityCopy";
-import { isHostPath } from "@nowo-code-xd/shared/path";
+} from "@better-code/shared/toolActivityCopy";
+import { isHostPath } from "@better-code/shared/path";
 
 export function timelineEntryRunId(entry: TimelineEntry): RunId | null {
   if (entry.kind === "message") {
@@ -651,7 +651,7 @@ type MessagesTimelineRowContent =
       label: string;
       tokenCounts: ReturnType<typeof contextCompactionTokenCounts>;
       active: boolean;
-      /** Replaces "Context compacted" when Nowo Code compacted without being asked. */
+      /** Replaces "Context compacted" when Better Code compacted without being asked. */
       title?: string;
       /** The compaction finished, so `title` names it. */
       compacted?: true;
@@ -1552,7 +1552,7 @@ function withoutSubagentDelegationRows(entries: ReadonlyArray<TimelineEntry>) {
       item?.type !== "dynamic_tool" ||
       item.runId === null ||
       (item.status !== "running" && item.status !== "completed") ||
-      resolveNowoMcpToolDefinition(item.toolName)?.summaryAction !== "delegate"
+      resolveBetterMcpToolDefinition(item.toolName)?.summaryAction !== "delegate"
     )
       return true;
     const output = compactDynamicToolOutput(item.output);

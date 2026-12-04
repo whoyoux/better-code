@@ -1,24 +1,24 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
-import { PrimaryConnectionTarget } from "@nowo-code-xd/client-runtime/connection";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/shell";
+import { PrimaryConnectionTarget } from "@better-code/client-runtime/connection";
 import * as Option from "effect/Option";
-import type { VcsListRefsInput, VcsRef } from "@nowo-code-xd/contracts";
+import type { VcsListRefsInput, VcsRef } from "@better-code/contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 import type { EnvironmentPresentation } from "../../state/environments";
-import type { ProjectReadFileResult, ServerProvider } from "@nowo-code-xd/contracts";
+import type { ProjectReadFileResult, ServerProvider } from "@better-code/contracts";
 import {
   scopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@nowo-code-xd/client-runtime/environment";
-import { createModelSelection } from "@nowo-code-xd/shared/model";
-import { DEFAULT_UNIFIED_SETTINGS } from "@nowo-code-xd/contracts/settings";
+} from "@better-code/client-runtime/environment";
+import { createModelSelection } from "@better-code/shared/model";
+import { DEFAULT_UNIFIED_SETTINGS } from "@better-code/contracts/settings";
 import {
   EnvironmentId,
   ProjectId,
   ProviderDriverKind,
   ProviderInstanceId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { expect, it, vi } from "vite-plus/test";
 
 import { act, render } from "../../../test/render";
@@ -122,7 +122,7 @@ vi.mock(import("../files/projectFilesQueryState"), async (original) => ({
 
 function projectFileResult(contents: string) {
   return AsyncResult.success<ProjectReadFileResult>({
-    relativePath: "nowocodexd.json",
+    relativePath: "bettercode.json",
     byteLength: new TextEncoder().encode(contents).byteLength,
     contents,
     truncated: false,

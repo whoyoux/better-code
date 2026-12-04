@@ -12,7 +12,7 @@ import {
   type AuthSessionState,
   type PullRequestListInput,
   type PullRequestListEntry,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { expect, it } from "@effect/vitest";
 import * as Schema from "effect/Schema";
 import * as Deferred from "effect/Deferred";

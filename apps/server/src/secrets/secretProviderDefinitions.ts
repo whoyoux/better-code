@@ -1,5 +1,5 @@
-import { builtInSecretProviderDefinitions } from "@nowo-code-xd/secret-provider-definitions/registry";
-import * as OnePasswordDriver from "@nowo-code-xd/secret-provider-onepassword/server/driver";
+import { builtInSecretProviderDefinitions } from "@better-code/secret-provider-definitions/registry";
+import * as OnePasswordDriver from "@better-code/secret-provider-onepassword/server/driver";
 
 /** In the shared registry's order. */
 export const BUILT_IN_SECRET_PROVIDER_DRIVER_LIST = [OnePasswordDriver.driver] as const;

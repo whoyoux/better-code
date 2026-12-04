@@ -1,9 +1,9 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { describe, expect, it } from "@effect/vitest";
-import { SecretProviderId } from "@nowo-code-xd/contracts";
+import { SecretProviderId } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as Path from "effect/Path";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 
 import { mergeProviderInstanceEnvironment } from "./instanceEnvironment.ts";
 
@@ -86,7 +86,7 @@ describe("mergeProviderInstanceEnvironment", () => {
     }),
   );
 
-  const appDir = "/tmp/.mount_Nowo-CodXXXX";
+  const appDir = "/tmp/.mount_Better-CodXXXX";
   const systemLibraryPath = "/home/ada/lib:/home/ada/.local/lib";
   it.effect.each([
     {
@@ -110,17 +110,17 @@ describe("mergeProviderInstanceEnvironment", () => {
     {
       label: "when mount entries contain redundant separators or dot segments",
       environment: undefined,
-      libraryPath: `/tmp/./.mount_Nowo-CodXXXX//usr/./lib;/tmp/link/../.mount_Nowo-CodXXXX/lib;${appDir}/../../opt/lib`,
-      keptLibraryPath: `/tmp/link/../.mount_Nowo-CodXXXX/lib:${appDir}/../../opt/lib`,
+      libraryPath: `/tmp/./.mount_Better-CodXXXX//usr/./lib;/tmp/link/../.mount_Better-CodXXXX/lib;${appDir}/../../opt/lib`,
+      keptLibraryPath: `/tmp/link/../.mount_Better-CodXXXX/lib:${appDir}/../../opt/lib`,
     },
   ])(
     "drops the AppImage runtime from the inherited environment $label",
     ({ environment, libraryPath, keptLibraryPath }) =>
       Effect.gen(function* () {
         const merged = yield* mergeProviderInstanceEnvironment(environment, {
-          APPIMAGE: "/home/ada/Nowo-Code.AppImage",
+          APPIMAGE: "/home/ada/Better-Code.AppImage",
           APPDIR: appDir,
-          ARGV0: "/home/ada/Nowo-Code.AppImage",
+          ARGV0: "/home/ada/Better-Code.AppImage",
           OWD: "/home/ada",
           PATH: `${appDir}:${appDir}/usr/sbin::/usr/bin`,
           LD_LIBRARY_PATH: libraryPath,

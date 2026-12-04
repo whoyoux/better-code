@@ -1,313 +1,4 @@
 {
-  "58340a699c9ec941": "Nebenchat",
-  "ee478f4526b4ca8f": "Thread",
-  "e059497cb4d3306a": ["Thread auf ", ["machine"]],
-  "921d084f1108785b": "Rechner",
-  "246f4ced8ab2303e": "Basis-Branch fetchen",
-  "3086508951da85a5": "Dateien auschecken",
-  "fcf990eb937638a9": "Submodule initialisieren",
-  "42b05b340a956216": "Setup-Skript ausführen",
-  "aeeabf2cdf4cabc9": "Agent starten",
-  "c3190af064a382a4": "Vom Benutzer gestoppt",
-  "0d152217ba893473": "Vom Anbieter gestoppt",
-  "85d9772349b69d25": "Verbindung wird hergestellt",
-  "24356fad345e8d70": "Objekte werden gezählt",
-  "e737c118a8c08369": "Objekte werden empfangen",
-  "ece7c59acc26a52f": "Deltas werden aufgelöst",
-  "72ff7998c0bc5796": "Dateien werden ausgecheckt",
-  "f999afca00c8768e": "Stockt",
-  "6a87f18291212e58": [["organization"], " verwaltet die Updates von Nowo Code."],
-  "6f701bed386c5bbd": [
-    ["organization"],
-    " verwaltet die Updates von Nowo Code. Nur stabile Versionen können installiert werden."
-  ],
-  "78f24f0bffc911e5": [["organization"], " beschränkt Threads auf „Beaufsichtigt“."],
-  "3d01047596ba4f86": [
-    ["organization"],
-    " beschränkt Threads auf „Änderungen automatisch annehmen“."
-  ],
-  "82c17aed007413e9": [["organization"], " beschränkt Threads auf „Auto“."],
-  "aa7a3de97e94ec43": [["organization"], " beschränkt Threads auf „Vollzugriff“."],
-  "c1e039b61ec84041": "Die Claude-Einstellungen deiner Organisation schalten den Auto-Modus ab.",
-  "d9d985895fec59a3": "Deine Claude-Einstellungen schalten den Auto-Modus ab.",
-  "ee9ff58cbf4e181d": "Die Claude-Einstellungen dieses Projekts schalten den Auto-Modus ab.",
-  "4066a6fa46581d96": "Die Claude-Einstellungen schalten den Auto-Modus ab.",
-  "38a44e5419e8155a": [
-    "Die Richtlinie von ",
-    ["organization"],
-    " erlaubt keine Verbindungen von anderen Geräten."
-  ],
-  "31fe84891dd81f9a": ["Die Richtlinie von ", ["organization"], " erlaubt Nowo Connect nicht."],
-  "ce3cd163937e0408": ["Die Richtlinie von ", ["organization"], " erlaubt keine Webhook-Aufgaben."],
-  "dd55ffa14363ed2b": [
-    "Die Richtlinie von ",
-    ["organization"],
-    " erlaubt keinen Import von Browser-Cookies."
-  ],
-  "dd955cc248d3f3c2": [
-    "Die Richtlinie von ",
-    ["organization"],
-    " erlaubt nicht, die lokalen Server dieses Rechners auf anderen Geräten zu öffnen."
-  ],
-  "dd51c3de69b95eeb": [
-    "Die Richtlinie von ",
-    ["organization"],
-    " erlaubt keine Worktree-Layout-Befehle von Projekten."
-  ],
-  "5d32a2f2dc3fa825": "Standard verwenden",
-  "9166fb07e13f1ba7": "Wenn du zurückkommst",
-  "6df173423afc9e8e": "Bevor der Cache abläuft (Beta)",
-  "1606ea78606fccb5": "Nie",
-  "173fdc5b4643db9d": "Auf diesem Rechner nicht installiert.",
-  "844111bf06abda7b": "Benötigt Zugriff auf den Schlüsselbund, um die Cookies zu lesen.",
-  "5200d1e06ba2b6af": "Kein Verschlüsselungsschlüssel in deinem Schlüsselbund. Melde dich einmal in diesem Browser an und versuche es dann erneut.",
-  "5fd9bde52f3c1320": "Gib Nowo Code in Systemeinstellungen → Datenschutz & Sicherheit den Festplattenvollzugriff und versuche es dann erneut.",
-  "0014fd338f658c7e": "Beende zuerst den Browser, damit seine Cookie-Datenbank gelesen werden kann.",
-  "a9c9b92f663fa340": "Der Import aus diesem Browser ist auf dieser Plattform nicht möglich.",
-  "d8429a8868b599d8": "Auf den System-Schlüsselbund konnte nicht zugegriffen werden. Stelle sicher, dass der Schlüsselbund deines Desktops läuft und entsperrt ist, und versuche es dann erneut.",
-  "a243612ac78996e2": "Aus diesem Browser kann nicht mehr importiert werden.",
-  "9079cb6102d596dd": "Dieses Browserprofil existiert nicht mehr.",
-  "170738dcd2f8ec5b": "Das Zielprofil konnte nicht geöffnet werden.",
-  "b9180a40ba90af63": "Die Cookies wurden importiert, aber das neue Profil konnte nicht gespeichert werden. Versuche es erneut.",
-  "912e399e7987bff4": "Du hast das Profillimit erreicht. Lösche ein Profil oder importiere in ein bestehendes.",
-  "809440738e384f2e": "Die Cookie-Datenbank des Browsers konnte nicht gelesen werden.",
-  "4fe3f14368dcf0d5": ["Installiere Git von ", ["url"], " oder mit deinem Paketmanager."],
-  "bf2f724f147bb77a": ["Installiere Jujutsu mit ", ["command"], " oder von ", ["url"], "."],
-  "defd1e4eedbc1afe": [
-    "Installiere das GitHub-Kommandozeilentool (",
-    ["cli"],
-    ") über ",
-    ["url"],
-    " oder deinen Paketmanager (zum Beispiel ",
-    ["command"],
-    ")."
-  ],
-  "6f62a89b8062fabc": [
-    "Installiere das GitLab-Kommandozeilentool (",
-    ["cli"],
-    ") über ",
-    ["url"],
-    " oder deinen Paketmanager (zum Beispiel ",
-    ["command"],
-    ")."
-  ],
-  "d5cc844bdcc7fde5": [
-    "Installiere die Azure-Kommandozeilentools (",
-    ["cli"],
-    ") und aktiviere dann die Azure-DevOps-Unterstützung mit ",
-    ["command"],
-    "."
-  ],
-  "9596ea2497ab3328": "Füge unter Einstellungen → Versionskontrolle & Issues ein Bitbucket-Token hinzu.",
-  "6af062189346cfa1": [
-    "Installiere die Origin CLI mit ",
-    ["install"],
-    " und führe dann ",
-    ["login"],
-    " aus."
-  ],
-  "795d518c8f085157": [
-    "Installiere ",
-    ["fj"],
-    " 0.6 oder neuer von ",
-    ["fjUrl"],
-    " und führe ",
-    ["fjLogin"],
-    " aus, oder installiere ",
-    ["gt"],
-    " 2.0 oder neuer von ",
-    ["gtUrl"],
-    " und führe ",
-    ["gtLogin"],
-    " für jeden Forgejo- oder Gitea-Server aus."
-  ],
-  "b7670144df114730": [
-    "Installiere die GitCafe CLI mit ",
-    ["install"],
-    " und führe dann ",
-    ["login"],
-    " aus, speichere ein Token in den Einstellungen oder setze ",
-    ["variable"],
-    " auf dem Server."
-  ],
-  "95195e5e89d4070e": [
-    "Installiere die TanStack Source CLI mit ",
-    ["install"],
-    " und führe dann ",
-    ["login"],
-    " aus, speichere ein Token in den Einstellungen oder setze ",
-    ["variable"],
-    " auf dem Server."
-  ],
-  "a279312cbf1d834e": "Wartet im ursprünglichen Thread",
-  "ba8d5d38bac36bdf": "Gesendet",
-  "d9fb5f81e4193e31": "Nicht gesendet",
-  "f41c35d5ff8f3efe": "Ohne Senden geschlossen",
-  "d71f604a01deec35": "Fehler",
-  "000365af57580164": "Unverständlich",
-  "a76918a50ac00025": "Fehlende Funktion",
-  "394b8854a9fa8262": "Falsche Dokumentation",
-  "1ba73c78066f8f9d": "Sonstiges",
-  "9dcc6e2b130570c0": "Art",
-  "54fd6e1ac343fa04": "Betreff",
-  "4f7ce0311aa2eebb": "Erwartet",
-  "1e2bc318e2c6a87e": "Tatsächlich passiert",
-  "5c8950f0d328c8dd": "Stattdessen getan",
-  "e8dda92caec01b81": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["speaker"], " · ", ["count"], " Zeichen"],
-        "other": [["speaker"], " · ", ["count"], " Zeichen"]
-      }
-    ]
-  ],
-  "aafff7419638bdb2": "Du",
-  "a0ad371da6de2f3a": "Agent",
-  "0138afc38349e6f1": ["Runde ", ["turn"], " · ", ["what"]],
-  "002e57c78faf6dad": [
-    "Übersicht über ",
-    [
-      "turns",
-      "plural",
-      {
-        "one": [["turns"], " letzte Runde"],
-        "other": [["turns"], " letzte Runden"]
-      }
-    ],
-    ", ",
-    [
-      "textTurns",
-      "plural",
-      {
-        "=0": "ohne Nachrichtentext",
-        "one": "mit dem Nachrichtentext der letzten Runde",
-        "other": ["mit den Nachrichtentexten der letzten ", ["textTurns"], " Runden"]
-      }
-    ],
-    [
-      "truncated",
-      "select",
-      {
-        "other": "",
-        "yes": ", passend gekürzt"
-      }
-    ]
-  ],
-  "3f8711cdeceda043": [
-    "Fügt den Text deiner Nachrichten und der Antworten des Agenten aus ",
-    [
-      "textTurns",
-      "plural",
-      {
-        "one": "der letzten Runde",
-        "other": ["den letzten ", ["textTurns"], " Runden"]
-      }
-    ],
-    " hinzu."
-  ],
-  "064af21492c230de": "Deine Antwort konnte nicht gesendet werden. Versuche es erneut.",
-  "d07e2b7e8fb4477a": "Die Datei konnte nicht geladen werden. Verbinde dich erneut und versuch es noch einmal.",
-  "efae3b7c2acd13c8": "Vorschau abgebrochen.",
-  "3e707505cd7d6d4c": "Streamende Dateivorschauen sind in dieser Laufzeitumgebung nicht verfügbar.",
-  "f2fb5b61a63f3149": "Angenommen",
-  "883d489d2c10e9c0": ["Für ", ["machine"], " angenommen"],
-  "9438f05ee269d191": "Abgelehnt",
-  "d507ee6caf81d7fd": "Geschlossen",
-  "cd1f04ec5213bc69": ["hat dies als ", ["reason"], " geschlossen"],
-  "37e7b53aa3d58048": "hat dies geschlossen",
-  "1dde5015333c008e": "hat dies wieder geöffnet",
-  "5e7879b0689aad4c": ["hat das Label ", ["label"], " hinzugefügt"],
-  "9ab86e201b2ca9e1": "hat ein Label hinzugefügt",
-  "37c363ef09a08a15": ["hat das Label ", ["label"], " entfernt"],
-  "01fbee32560fd36f": "hat ein Label entfernt",
-  "c014d27805c34e8e": ["hat ", ["person"], " zugewiesen"],
-  "6e23c5cd99081fc7": "hat jemanden zugewiesen",
-  "c07d95e14410bb8b": ["hat die Zuweisung von ", ["person"], " aufgehoben"],
-  "007d60ba5506e8a4": "hat eine Zuweisung aufgehoben",
-  "ed297ef8e7dfae31": ["hat dies in „", ["title"], "“ umbenannt"],
-  "64629676edaa5096": "hat dies umbenannt",
-  "701de6101d333379": ["hat hierauf aus ", ["source"], " verwiesen"],
-  "3a5a0fec59ad0d3d": "hat hierauf verwiesen",
-  "89925bf629ed0b61": ["hat dies nach ", ["state"], " verschoben"],
-  "1436d705d1050f37": "hat den Status geändert",
-  "1076a1951e6b3b7a": "Zum Schreiben in diesen Tracker ist die Schreibberechtigung für die Versionskontrolle nötig.",
-  "926484cbb3c88023": "Dieses Issue liegt außerhalb des Bereichs aller Projekte und ist hier daher schreibgeschützt.",
-  "9cc3c721b0c8d818": "Noch nicht bekannt, ob er verknüpft ist",
-  "e4a5c813644623b8": "Bereits verknüpft",
-  "925784e5630d12ab": "Diese App ist nicht damit verbunden",
-  "e4e3a0e32860a38a": "Deine Sitzung dort kann keine Kopplungscodes erstellen",
-  "82410ee7e0b0a43f": "Keine Adresse, die ein anderer Rechner erreichen kann",
-  "16dce40186d05bc8": [
-    ["target"],
-    " kann nicht zurückverknüpfen: Verknüpfte Umgebungen sind dort aus."
-  ],
-  "84ba1ade86e347d3": [
-    ["target"],
-    " kann nicht zurückverknüpfen: Deine Sitzung dort kann keine Verknüpfungen erstellen."
-  ],
-  "8568ddd1a91a3dc7": [
-    ["target"],
-    " kann nicht zurückverknüpfen: Deine Sitzung auf ",
-    ["source"],
-    " kann keine Kopplungscodes erstellen."
-  ],
-  "228db7a2da45aef5": [
-    ["target"],
-    " kann nicht zurückverknüpfen: Diese App kennt keine Adresse, unter der ",
-    ["source"],
-    " erreichbar ist."
-  ],
-  "4cc505ac3795d0e4": "Nicht erreichbar",
-  "9734646e5b74dc5a": "Kopplungscode abgelehnt",
-  "b85b2b5b53c9a874": "Eine andere Umgebung hat geantwortet",
-  "8e4409d2062d8f3d": "Dort konnte kein Kopplungscode erstellt werden",
-  "123b603bb41f3798": "Verknüpfen fehlgeschlagen",
-  "778771cda9fabf61": "einen Rechner",
-  "3286abe604774ebb": "Wartet auf eine Antwort im ursprünglichen Thread",
-  "c2214771bde36125": "Rechner verknüpft",
-  "2cf067643b7be5e5": [["target"], " verknüpft"],
-  "19b00cde38765136": ["Rechner verknüpft · ", ["access"]],
-  "e6555a3c44282e13": [["target"], " verknüpft · ", ["access"]],
-  "20f581223726cde5": "Verknüpfen fehlgeschlagen: Die andere Umgebung hat abgelehnt",
-  "d68415f421614d0b": ["Verknüpfen fehlgeschlagen: ", ["failure"]],
-  "008aed57fa05dfe6": "Anfrage beendet",
-  "27fa584b3d179633": "Die Anfrage konnte nicht beantwortet werden. Versuche es erneut.",
-  "19f516bedbfd712b": ["Dieser Thread konnte nicht über ", ["via"], " gelesen werden"],
-  "7f700cec3baf64a3": [
-    ["via"],
-    " braucht möglicherweise ein Update, bevor es verknüpfte Threads lesen kann."
-  ],
-  "7e59fcb08a09e02e": ["Verknüpfte Umgebungen ist auf ", ["via"], " deaktiviert"],
-  "568fddcf0fabb55d": [
-    "Aktiviere es in den Einstellungen → Labs von ",
-    ["via"],
-    ", um Threads auf den damit verknüpften Rechnern zu lesen."
-  ],
-  "8c390d604223f58f": [["via"], " ist nicht mehr mit ", ["label"], " verknüpft"],
-  "3a6f11d4be6c0bfe": [
-    "Verknüpfe es erneut in den Einstellungen → Verbindungen von ",
-    ["via"],
-    ", um seine Threads von hier aus zu lesen."
-  ],
-  "47719334d5ef34c0": ["Die Verknüpfung von ", ["via"], " zu ", ["label"], " ist abgelaufen"],
-  "35cbc86f31fe3919": [
-    "Verknüpfe es erneut in den Einstellungen → Verbindungen von ",
-    ["via"],
-    " mit einem neuen Kopplungscode."
-  ],
-  "f77fafdba4d1a4d0": [["label"], " hat das Lesen abgelehnt"],
-  "0d6574bb41b3c877": ["Dieser Thread ist nicht mehr auf ", ["label"]],
-  "c60676440f8e2566": "Möglicherweise wurde er dort gelöscht.",
-  "0127d42a4267b052": [["label"], " braucht ein Update"],
-  "f1db5aba0c2017ff": [["label"], " antwortet ", ["via"], " nicht"],
-  "961568ec31c542e9": [["first"], " und ", ["second"]],
-  "ece098da718ddc46": [["first"], " und ", ["last"]],
-  "4a6cef2560bb9a7d": [["first"], ", ", ["rest"]],
-  "ecc6d3027eee509d": "Normal",
-  "4d4fa2e9cff279f9": [["label"], " an"],
-  "c3ebf54d06929c29": [["label"], " aus"],
   "449bdf8b5897d197": [
     [
       "count",
@@ -2403,6 +2094,315 @@
       }
     ]
   ],
+  "58340a699c9ec941": "Nebenchat",
+  "ee478f4526b4ca8f": "Thread",
+  "e059497cb4d3306a": ["Thread auf ", ["machine"]],
+  "921d084f1108785b": "Rechner",
+  "246f4ced8ab2303e": "Basis-Branch fetchen",
+  "3086508951da85a5": "Dateien auschecken",
+  "fcf990eb937638a9": "Submodule initialisieren",
+  "42b05b340a956216": "Setup-Skript ausführen",
+  "aeeabf2cdf4cabc9": "Agent starten",
+  "c3190af064a382a4": "Vom Benutzer gestoppt",
+  "0d152217ba893473": "Vom Anbieter gestoppt",
+  "85d9772349b69d25": "Verbindung wird hergestellt",
+  "24356fad345e8d70": "Objekte werden gezählt",
+  "e737c118a8c08369": "Objekte werden empfangen",
+  "ece7c59acc26a52f": "Deltas werden aufgelöst",
+  "72ff7998c0bc5796": "Dateien werden ausgecheckt",
+  "f999afca00c8768e": "Stockt",
+  "1c0306e1884f432b": [["organization"], " verwaltet die Updates von Better Code."],
+  "d03ab65a330febe0": [
+    ["organization"],
+    " verwaltet die Updates von Better Code. Nur stabile Versionen können installiert werden."
+  ],
+  "78f24f0bffc911e5": [["organization"], " beschränkt Threads auf „Beaufsichtigt“."],
+  "3d01047596ba4f86": [
+    ["organization"],
+    " beschränkt Threads auf „Änderungen automatisch annehmen“."
+  ],
+  "82c17aed007413e9": [["organization"], " beschränkt Threads auf „Auto“."],
+  "aa7a3de97e94ec43": [["organization"], " beschränkt Threads auf „Vollzugriff“."],
+  "c1e039b61ec84041": "Die Claude-Einstellungen deiner Organisation schalten den Auto-Modus ab.",
+  "d9d985895fec59a3": "Deine Claude-Einstellungen schalten den Auto-Modus ab.",
+  "ee9ff58cbf4e181d": "Die Claude-Einstellungen dieses Projekts schalten den Auto-Modus ab.",
+  "4066a6fa46581d96": "Die Claude-Einstellungen schalten den Auto-Modus ab.",
+  "38a44e5419e8155a": [
+    "Die Richtlinie von ",
+    ["organization"],
+    " erlaubt keine Verbindungen von anderen Geräten."
+  ],
+  "32c1f9f9a1edc15d": ["Die Richtlinie von ", ["organization"], " erlaubt Better Connect nicht."],
+  "ce3cd163937e0408": ["Die Richtlinie von ", ["organization"], " erlaubt keine Webhook-Aufgaben."],
+  "dd55ffa14363ed2b": [
+    "Die Richtlinie von ",
+    ["organization"],
+    " erlaubt keinen Import von Browser-Cookies."
+  ],
+  "dd955cc248d3f3c2": [
+    "Die Richtlinie von ",
+    ["organization"],
+    " erlaubt nicht, die lokalen Server dieses Rechners auf anderen Geräten zu öffnen."
+  ],
+  "dd51c3de69b95eeb": [
+    "Die Richtlinie von ",
+    ["organization"],
+    " erlaubt keine Worktree-Layout-Befehle von Projekten."
+  ],
+  "5d32a2f2dc3fa825": "Standard verwenden",
+  "9166fb07e13f1ba7": "Wenn du zurückkommst",
+  "6df173423afc9e8e": "Bevor der Cache abläuft (Beta)",
+  "1606ea78606fccb5": "Nie",
+  "173fdc5b4643db9d": "Auf diesem Rechner nicht installiert.",
+  "844111bf06abda7b": "Benötigt Zugriff auf den Schlüsselbund, um die Cookies zu lesen.",
+  "5200d1e06ba2b6af": "Kein Verschlüsselungsschlüssel in deinem Schlüsselbund. Melde dich einmal in diesem Browser an und versuche es dann erneut.",
+  "973ef43a8d85b047": "Gib Better Code in Systemeinstellungen → Datenschutz & Sicherheit den Festplattenvollzugriff und versuche es dann erneut.",
+  "0014fd338f658c7e": "Beende zuerst den Browser, damit seine Cookie-Datenbank gelesen werden kann.",
+  "a9c9b92f663fa340": "Der Import aus diesem Browser ist auf dieser Plattform nicht möglich.",
+  "d8429a8868b599d8": "Auf den System-Schlüsselbund konnte nicht zugegriffen werden. Stelle sicher, dass der Schlüsselbund deines Desktops läuft und entsperrt ist, und versuche es dann erneut.",
+  "a243612ac78996e2": "Aus diesem Browser kann nicht mehr importiert werden.",
+  "9079cb6102d596dd": "Dieses Browserprofil existiert nicht mehr.",
+  "170738dcd2f8ec5b": "Das Zielprofil konnte nicht geöffnet werden.",
+  "b9180a40ba90af63": "Die Cookies wurden importiert, aber das neue Profil konnte nicht gespeichert werden. Versuche es erneut.",
+  "912e399e7987bff4": "Du hast das Profillimit erreicht. Lösche ein Profil oder importiere in ein bestehendes.",
+  "809440738e384f2e": "Die Cookie-Datenbank des Browsers konnte nicht gelesen werden.",
+  "4fe3f14368dcf0d5": ["Installiere Git von ", ["url"], " oder mit deinem Paketmanager."],
+  "bf2f724f147bb77a": ["Installiere Jujutsu mit ", ["command"], " oder von ", ["url"], "."],
+  "defd1e4eedbc1afe": [
+    "Installiere das GitHub-Kommandozeilentool (",
+    ["cli"],
+    ") über ",
+    ["url"],
+    " oder deinen Paketmanager (zum Beispiel ",
+    ["command"],
+    ")."
+  ],
+  "6f62a89b8062fabc": [
+    "Installiere das GitLab-Kommandozeilentool (",
+    ["cli"],
+    ") über ",
+    ["url"],
+    " oder deinen Paketmanager (zum Beispiel ",
+    ["command"],
+    ")."
+  ],
+  "d5cc844bdcc7fde5": [
+    "Installiere die Azure-Kommandozeilentools (",
+    ["cli"],
+    ") und aktiviere dann die Azure-DevOps-Unterstützung mit ",
+    ["command"],
+    "."
+  ],
+  "9596ea2497ab3328": "Füge unter Einstellungen → Versionskontrolle & Issues ein Bitbucket-Token hinzu.",
+  "6af062189346cfa1": [
+    "Installiere die Origin CLI mit ",
+    ["install"],
+    " und führe dann ",
+    ["login"],
+    " aus."
+  ],
+  "795d518c8f085157": [
+    "Installiere ",
+    ["fj"],
+    " 0.6 oder neuer von ",
+    ["fjUrl"],
+    " und führe ",
+    ["fjLogin"],
+    " aus, oder installiere ",
+    ["gt"],
+    " 2.0 oder neuer von ",
+    ["gtUrl"],
+    " und führe ",
+    ["gtLogin"],
+    " für jeden Forgejo- oder Gitea-Server aus."
+  ],
+  "b7670144df114730": [
+    "Installiere die GitCafe CLI mit ",
+    ["install"],
+    " und führe dann ",
+    ["login"],
+    " aus, speichere ein Token in den Einstellungen oder setze ",
+    ["variable"],
+    " auf dem Server."
+  ],
+  "95195e5e89d4070e": [
+    "Installiere die TanStack Source CLI mit ",
+    ["install"],
+    " und führe dann ",
+    ["login"],
+    " aus, speichere ein Token in den Einstellungen oder setze ",
+    ["variable"],
+    " auf dem Server."
+  ],
+  "a279312cbf1d834e": "Wartet im ursprünglichen Thread",
+  "ba8d5d38bac36bdf": "Gesendet",
+  "d9fb5f81e4193e31": "Nicht gesendet",
+  "f41c35d5ff8f3efe": "Ohne Senden geschlossen",
+  "d71f604a01deec35": "Fehler",
+  "000365af57580164": "Unverständlich",
+  "a76918a50ac00025": "Fehlende Funktion",
+  "394b8854a9fa8262": "Falsche Dokumentation",
+  "1ba73c78066f8f9d": "Sonstiges",
+  "9dcc6e2b130570c0": "Art",
+  "54fd6e1ac343fa04": "Betreff",
+  "4f7ce0311aa2eebb": "Erwartet",
+  "1e2bc318e2c6a87e": "Tatsächlich passiert",
+  "5c8950f0d328c8dd": "Stattdessen getan",
+  "e8dda92caec01b81": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["speaker"], " · ", ["count"], " Zeichen"],
+        "other": [["speaker"], " · ", ["count"], " Zeichen"]
+      }
+    ]
+  ],
+  "aafff7419638bdb2": "Du",
+  "a0ad371da6de2f3a": "Agent",
+  "0138afc38349e6f1": ["Runde ", ["turn"], " · ", ["what"]],
+  "002e57c78faf6dad": [
+    "Übersicht über ",
+    [
+      "turns",
+      "plural",
+      {
+        "one": [["turns"], " letzte Runde"],
+        "other": [["turns"], " letzte Runden"]
+      }
+    ],
+    ", ",
+    [
+      "textTurns",
+      "plural",
+      {
+        "=0": "ohne Nachrichtentext",
+        "one": "mit dem Nachrichtentext der letzten Runde",
+        "other": ["mit den Nachrichtentexten der letzten ", ["textTurns"], " Runden"]
+      }
+    ],
+    [
+      "truncated",
+      "select",
+      {
+        "other": "",
+        "yes": ", passend gekürzt"
+      }
+    ]
+  ],
+  "3f8711cdeceda043": [
+    "Fügt den Text deiner Nachrichten und der Antworten des Agenten aus ",
+    [
+      "textTurns",
+      "plural",
+      {
+        "one": "der letzten Runde",
+        "other": ["den letzten ", ["textTurns"], " Runden"]
+      }
+    ],
+    " hinzu."
+  ],
+  "064af21492c230de": "Deine Antwort konnte nicht gesendet werden. Versuche es erneut.",
+  "d07e2b7e8fb4477a": "Die Datei konnte nicht geladen werden. Verbinde dich erneut und versuch es noch einmal.",
+  "efae3b7c2acd13c8": "Vorschau abgebrochen.",
+  "3e707505cd7d6d4c": "Streamende Dateivorschauen sind in dieser Laufzeitumgebung nicht verfügbar.",
+  "f2fb5b61a63f3149": "Angenommen",
+  "883d489d2c10e9c0": ["Für ", ["machine"], " angenommen"],
+  "9438f05ee269d191": "Abgelehnt",
+  "d507ee6caf81d7fd": "Geschlossen",
+  "cd1f04ec5213bc69": ["hat dies als ", ["reason"], " geschlossen"],
+  "37e7b53aa3d58048": "hat dies geschlossen",
+  "1dde5015333c008e": "hat dies wieder geöffnet",
+  "5e7879b0689aad4c": ["hat das Label ", ["label"], " hinzugefügt"],
+  "9ab86e201b2ca9e1": "hat ein Label hinzugefügt",
+  "37c363ef09a08a15": ["hat das Label ", ["label"], " entfernt"],
+  "01fbee32560fd36f": "hat ein Label entfernt",
+  "c014d27805c34e8e": ["hat ", ["person"], " zugewiesen"],
+  "6e23c5cd99081fc7": "hat jemanden zugewiesen",
+  "c07d95e14410bb8b": ["hat die Zuweisung von ", ["person"], " aufgehoben"],
+  "007d60ba5506e8a4": "hat eine Zuweisung aufgehoben",
+  "ed297ef8e7dfae31": ["hat dies in „", ["title"], "“ umbenannt"],
+  "64629676edaa5096": "hat dies umbenannt",
+  "701de6101d333379": ["hat hierauf aus ", ["source"], " verwiesen"],
+  "3a5a0fec59ad0d3d": "hat hierauf verwiesen",
+  "89925bf629ed0b61": ["hat dies nach ", ["state"], " verschoben"],
+  "1436d705d1050f37": "hat den Status geändert",
+  "1076a1951e6b3b7a": "Zum Schreiben in diesen Tracker ist die Schreibberechtigung für die Versionskontrolle nötig.",
+  "926484cbb3c88023": "Dieses Issue liegt außerhalb des Bereichs aller Projekte und ist hier daher schreibgeschützt.",
+  "9cc3c721b0c8d818": "Noch nicht bekannt, ob er verknüpft ist",
+  "e4a5c813644623b8": "Bereits verknüpft",
+  "925784e5630d12ab": "Diese App ist nicht damit verbunden",
+  "e4e3a0e32860a38a": "Deine Sitzung dort kann keine Kopplungscodes erstellen",
+  "82410ee7e0b0a43f": "Keine Adresse, die ein anderer Rechner erreichen kann",
+  "16dce40186d05bc8": [
+    ["target"],
+    " kann nicht zurückverknüpfen: Verknüpfte Umgebungen sind dort aus."
+  ],
+  "84ba1ade86e347d3": [
+    ["target"],
+    " kann nicht zurückverknüpfen: Deine Sitzung dort kann keine Verknüpfungen erstellen."
+  ],
+  "8568ddd1a91a3dc7": [
+    ["target"],
+    " kann nicht zurückverknüpfen: Deine Sitzung auf ",
+    ["source"],
+    " kann keine Kopplungscodes erstellen."
+  ],
+  "228db7a2da45aef5": [
+    ["target"],
+    " kann nicht zurückverknüpfen: Diese App kennt keine Adresse, unter der ",
+    ["source"],
+    " erreichbar ist."
+  ],
+  "4cc505ac3795d0e4": "Nicht erreichbar",
+  "9734646e5b74dc5a": "Kopplungscode abgelehnt",
+  "b85b2b5b53c9a874": "Eine andere Umgebung hat geantwortet",
+  "8e4409d2062d8f3d": "Dort konnte kein Kopplungscode erstellt werden",
+  "123b603bb41f3798": "Verknüpfen fehlgeschlagen",
+  "778771cda9fabf61": "einen Rechner",
+  "3286abe604774ebb": "Wartet auf eine Antwort im ursprünglichen Thread",
+  "c2214771bde36125": "Rechner verknüpft",
+  "2cf067643b7be5e5": [["target"], " verknüpft"],
+  "19b00cde38765136": ["Rechner verknüpft · ", ["access"]],
+  "e6555a3c44282e13": [["target"], " verknüpft · ", ["access"]],
+  "20f581223726cde5": "Verknüpfen fehlgeschlagen: Die andere Umgebung hat abgelehnt",
+  "d68415f421614d0b": ["Verknüpfen fehlgeschlagen: ", ["failure"]],
+  "008aed57fa05dfe6": "Anfrage beendet",
+  "27fa584b3d179633": "Die Anfrage konnte nicht beantwortet werden. Versuche es erneut.",
+  "19f516bedbfd712b": ["Dieser Thread konnte nicht über ", ["via"], " gelesen werden"],
+  "7f700cec3baf64a3": [
+    ["via"],
+    " braucht möglicherweise ein Update, bevor es verknüpfte Threads lesen kann."
+  ],
+  "7e59fcb08a09e02e": ["Verknüpfte Umgebungen ist auf ", ["via"], " deaktiviert"],
+  "568fddcf0fabb55d": [
+    "Aktiviere es in den Einstellungen → Labs von ",
+    ["via"],
+    ", um Threads auf den damit verknüpften Rechnern zu lesen."
+  ],
+  "8c390d604223f58f": [["via"], " ist nicht mehr mit ", ["label"], " verknüpft"],
+  "3a6f11d4be6c0bfe": [
+    "Verknüpfe es erneut in den Einstellungen → Verbindungen von ",
+    ["via"],
+    ", um seine Threads von hier aus zu lesen."
+  ],
+  "47719334d5ef34c0": ["Die Verknüpfung von ", ["via"], " zu ", ["label"], " ist abgelaufen"],
+  "35cbc86f31fe3919": [
+    "Verknüpfe es erneut in den Einstellungen → Verbindungen von ",
+    ["via"],
+    " mit einem neuen Kopplungscode."
+  ],
+  "f77fafdba4d1a4d0": [["label"], " hat das Lesen abgelehnt"],
+  "0d6574bb41b3c877": ["Dieser Thread ist nicht mehr auf ", ["label"]],
+  "c60676440f8e2566": "Möglicherweise wurde er dort gelöscht.",
+  "0127d42a4267b052": [["label"], " braucht ein Update"],
+  "f1db5aba0c2017ff": [["label"], " antwortet ", ["via"], " nicht"],
+  "961568ec31c542e9": [["first"], " und ", ["second"]],
+  "ece098da718ddc46": [["first"], " und ", ["last"]],
+  "4a6cef2560bb9a7d": [["first"], ", ", ["rest"]],
+  "ecc6d3027eee509d": "Normal",
+  "4d4fa2e9cff279f9": [["label"], " an"],
+  "c3ebf54d06929c29": [["label"], " aus"],
   "a4656c0da1840e7b": [
     ["names"],
     " erfordert ",
@@ -2578,9 +2578,9 @@
   "01072a167f10eb08": "Wird komprimiert…",
   "cd7b04b6cf312a8e": "Vor Ablauf des Caches automatisch komprimiert",
   "29996e99c60908c9": "Kontext vor dem Senden komprimiert",
-  "859010360f0ec508": "Verknüpfe diese Umgebung mit Nowo Connect, um eine öffentliche URL zu erhalten.",
-  "339e2834116b6ded": "Nur dieser Computer kann diese Adresse aufrufen. Verknüpfe Nowo Connect für eine öffentliche URL.",
-  "e9b3e090d3694188": "Funktioniert überall, wo die Adresse dieser Umgebung erreichbar ist, zum Beispiel über Tailscale oder deinen eigenen Proxy. Verknüpfe Nowo Connect für eine öffentliche URL.",
+  "b3a9de4f316b4700": "Verknüpfe diese Umgebung mit Better Connect, um eine öffentliche URL zu erhalten.",
+  "dfd165b4cedd5372": "Nur dieser Computer kann diese Adresse aufrufen. Verknüpfe Better Connect für eine öffentliche URL.",
+  "0271cc97c4320be2": "Funktioniert überall, wo die Adresse dieser Umgebung erreichbar ist, zum Beispiel über Tailscale oder deinen eigenen Proxy. Verknüpfe Better Connect für eine öffentliche URL.",
   "50bf2c8a1914d74d": "Auf diesem Server nicht mehr registriert",
   "ff740b9a85183f7a": "Läuft als Teil anderer Workflows",
   "3a22d6e521b377c5": "Wird von Hand gestartet",
@@ -2618,7 +2618,7 @@
   ],
   "f2364cf2e915fb11": "Der Autorisierungsnachweis für die WebSocket-Verbindung konnte nicht erstellt werden.",
   "fa218ed09d743bea": "Deine Cloud-Anmeldung hat sich geändert. Melde dich erneut an, um die Umgebung zu autorisieren.",
-  "d79a5ecb1603ee30": "Warte, bis die Anmeldung bei Nowo Connect geladen ist.",
+  "dbe9254020d09873": "Warte, bis die Anmeldung bei Better Connect geladen ist.",
   "84d2e00915e85ac4": "Der Autorisierungsnachweis für die Umgebung konnte nicht erstellt werden.",
   "bb92b468263bf828": "Der Autorisierungsschlüssel der Umgebung konnte nicht geladen werden.",
   "10a08bee0ec77b65": "Zeitüberschreitung beim Erneuern der Zugangsdaten der Umgebung.",
@@ -2627,46 +2627,46 @@
     ["host"],
     " zu verbinden."
   ],
-  "5a02931592307cdd": [
-    "Dieser Client benötigt einen neueren Server. Aktualisiere Nowo Code auf ",
+  "4421ccc0d70a2a99": [
+    "Dieser Client benötigt einen neueren Server. Aktualisiere Better Code auf ",
     ["host"],
     ", um dich zu verbinden."
   ],
   "061db4286660c980": "Dieses Gerät ist offline",
-  "1b580918e0e5fddc": "Dieses Gerät lädt noch seine Nowo-Connect-Anmeldung",
+  "4e8f346f1dacb237": "Dieses Gerät lädt noch seine Better-Connect-Anmeldung",
   "bc1e9f13486ec3a5": [["host"], " wartet darauf, dass jemand dieses Gerät genehmigt"],
-  "bde447076e4bf4ca": [["host"], " verwendet eine ältere Nowo-Code-Version"],
+  "8c3cf687c9b5918c": [["host"], " verwendet eine ältere Better-Code-Version"],
   "1264a8595d7f54c0": "Die Uhr dieses Geräts geht falsch",
-  "b849f8e9507bf6cd": [["host"], " ist nicht mit deinem Nowo-Connect-Konto verknüpft"],
-  "5faf9d3cc09584ea": "Nowo Connect hat einen Fehler zurückgegeben",
+  "c7ef5adb4d046913": [["host"], " ist nicht mit deinem Better-Connect-Konto verknüpft"],
+  "b650119d2545c208": "Better Connect hat einen Fehler zurückgegeben",
   "9cb566bb725d2984": ["Der Tunnel von ", ["host"], " wird noch eingerichtet"],
-  "0b1be84d47a3b5b2": ["Nowo Connect ist für ", ["host"], " nicht aktiviert"],
+  "79ee4aacca49191e": ["Better Connect ist für ", ["host"], " nicht aktiviert"],
   "ec84381209552a7a": ["Der Tunnel von ", ["host"], " ist offline"],
-  "a9af993d099743ec": [
-    "Der Tunnel funktioniert, aber Nowo Code auf ",
+  "e42b18ee175127e0": [
+    "Der Tunnel funktioniert, aber Better Code auf ",
     ["host"],
     " hat nicht geantwortet"
   ],
-  "23ec14e5ed5eb7ae": ["Nowo Code auf ", ["host"], " hat eine unerwartete Antwort gesendet"],
+  "5ec97231f583c0d5": ["Better Code auf ", ["host"], " hat eine unerwartete Antwort gesendet"],
   "1eaee247ae41504e": ["Die Tunneladresse von ", ["host"], " konnte nicht aufgelöst werden"],
   "e10f24b8aaffb6cc": ["Sichere Verbindung zum Tunnel von ", ["host"], " fehlgeschlagen"],
   "89afd6fd3f7e1da0": ["Der Tunnel von ", ["host"], " hat die Verbindung abgelehnt"],
   "b55a208cde6310e5": [["host"], " hat nicht rechtzeitig geantwortet"],
   "0e7c41f9168ff3d4": "Dieses Gerät konnte die Verbindung nicht vorbereiten",
-  "9869a607881f2071": "Nowo Connect hat die Anmeldung dieses Geräts nicht akzeptiert",
-  "2d0c67b59adfdb99": "Dieses Gerät kann Nowo Connect nicht erreichen",
+  "7b4fa863775bd4dc": "Better Connect hat die Anmeldung dieses Geräts nicht akzeptiert",
+  "3b8ef50d7da44f92": "Dieses Gerät kann Better Connect nicht erreichen",
   "8f820ec6dbabefd2": ["Dieses Gerät kann den Tunnel von ", ["host"], " nicht erreichen"],
-  "4f5a7867613bcd0c": ["Nowo Connect konnte den Tunnel von ", ["host"], " nicht erreichen"],
-  "9310a1c3c75a6ab4": ["Nowo Code auf ", ["host"], " hat dieses Gerät nicht akzeptiert"],
-  "6b740bbb0321c16a": ["Nowo Code auf ", ["host"], " hat nicht geantwortet"],
-  "13cfa34f86d5938d": [
+  "83e45e8e5e2b57c9": ["Better Connect konnte den Tunnel von ", ["host"], " nicht erreichen"],
+  "ffdfa25483536f2c": ["Better Code auf ", ["host"], " hat dieses Gerät nicht akzeptiert"],
+  "7f264bc53ff37535": ["Better Code auf ", ["host"], " hat nicht geantwortet"],
+  "9418c04a1edb0198": [
     "Prüfe auf ",
     ["host"],
-    " Einstellungen > Freigabe & Zugriff oder führe `nowo connect status` aus."
+    " Einstellungen > Freigabe & Zugriff oder führe `better connect status` aus."
   ],
-  "0fd79e41b66dcfce": "Verbinde dieses Gerät mit dem Internet. Nowo Code verbindet sich von selbst neu.",
-  "fab1ae73b34ef792": "Warte einen Moment. Nowo Code versucht es von selbst erneut.",
-  "85a3f64c35c8d329": "Wenn es weiter wartet, lade Nowo Code auf diesem Gerät neu oder starte es neu.",
+  "1ec21006299bdb58": "Verbinde dieses Gerät mit dem Internet. Better Code verbindet sich von selbst neu.",
+  "daffde9fb09db771": "Warte einen Moment. Better Code versucht es von selbst erneut.",
+  "b95a7791f7faff22": "Wenn es weiter wartet, lade Better Code auf diesem Gerät neu oder starte es neu.",
   "d8acbd125d2486c5": [
     "Öffne auf einem Gerät, das bereits mit ",
     ["host"],
@@ -2679,45 +2679,45 @@
     ["host"],
     " verbunden ist, Einstellungen > Freigabe & Zugriff und genehmige dieses Gerät."
   ],
-  "2b510d66b273be7c": [
-    "Oder führe `nowo auth connect-device approve ",
+  "5a6957bf9c5e5969": [
+    "Oder führe `better auth connect-device approve ",
     ["code"],
     "` auf ",
     ["host"],
     " aus."
   ],
-  "3f71e21db003071c": ["Aktualisiere Nowo Code auf ", ["host"], "."],
+  "bbc1dc7c9614d293": ["Aktualisiere Better Code auf ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Aktiviere automatisches Datum und Uhrzeit auf diesem Gerät und auf ",
     ["host"],
     " und versuche es dann erneut."
   ],
-  "bbe291a141ed3ec1": "Prüfe, ob dieses Gerät beim selben Nowo-Connect-Konto angemeldet ist wie der Host.",
-  "dd233d545818c09d": [
+  "122eecc0d1129e14": "Prüfe, ob dieses Gerät beim selben Better-Connect-Konto angemeldet ist wie der Host.",
+  "7570738789a221dd": [
     "Öffne auf ",
     ["host"],
-    " Einstellungen > Freigabe & Zugriff und aktiviere Nowo Connect."
+    " Einstellungen > Freigabe & Zugriff und aktiviere Better Connect."
   ],
-  "ffd08a358cf6fec1": "Warte eine Minute. Nowo Code versucht es von selbst erneut.",
-  "93ce5fb69ce43e02": "Warte ein paar Minuten. Nowo Code versucht es von selbst erneut.",
+  "6110fd746069a535": "Warte eine Minute. Better Code versucht es von selbst erneut.",
+  "bdac558ff37f27df": "Warte ein paar Minuten. Better Code versucht es von selbst erneut.",
   "e3f82d69d5f4af68": "Wenn es weiter fehlschlägt, kopiere die Diagnosedaten und melde den Fehler.",
-  "2470cceea93df39e": ["Stelle sicher, dass ", ["host"], " wach ist und Nowo Code darauf läuft."],
+  "c033d80d29902ce2": ["Stelle sicher, dass ", ["host"], " wach ist und Better Code darauf läuft."],
   "39eb7a38b5f05efa": [
     "Ein VPN oder Tailscale-Exit-Node auf ",
     ["host"],
     " kann den Tunnel blockieren (Port 7844). Deaktiviere ihn oder lass den Tunnel zu."
   ],
-  "bdf74620904ffb0e": ["Öffne Nowo Code auf ", ["host"], " oder starte es neu."],
+  "3ec0e324e044534b": ["Öffne Better Code auf ", ["host"], " oder starte es neu."],
   "9bf7e48e6694d2cf": ["Stelle sicher, dass ", ["host"], " wach und online ist."],
-  "36aade5b309ca45b": "Starte Nowo Code auf diesem Gerät neu.",
+  "6ceb3088af480aa3": "Starte Better Code auf diesem Gerät neu.",
   "a06bdd94d9a766d7": [
     "Wenn es weiter fehlschlägt, entferne ",
     ["host"],
     " von diesem Gerät und füge es erneut hinzu."
   ],
-  "9d4390f5321fdbc7": "Melde dich bei Nowo Connect ab und wieder an.",
+  "02a03c3bcbbff2c8": "Melde dich bei Better Connect ab und wieder an.",
   "e074b845dd506894": "Prüfe die Internetverbindung dieses Geräts.",
-  "41af89ca358ca822": "Ein VPN, eine Firewall oder ein Werbeblocker auf diesem Gerät kann Nowo Connect blockieren.",
+  "a492ca835d5d0ee7": "Ein VPN, eine Firewall oder ein Werbeblocker auf diesem Gerät kann Better Connect blockieren.",
   "78e71c35396e1200": "Ein VPN, eine Firewall oder ein DNS-Filter auf diesem Gerät kann den Tunnel blockieren.",
   "1a91e028fcc66d25": "Versuche ein anderes Netzwerk oder füge eine direkte Route hinzu, etwa eine Tailscale-Adresse.",
   "a13e24621d73dee1": [
@@ -2727,11 +2727,11 @@
     ["host"],
     "."
   ],
-  "94af88680e5b3421": ["Stelle sicher, dass Nowo Code auf ", ["host"], " läuft."],
+  "172461589386b023": ["Stelle sicher, dass Better Code auf ", ["host"], " läuft."],
   "908211dc25baaa25": "Versuche es erneut. Wenn es weiter fehlschlägt, kopiere die Diagnosedaten.",
   "d794ec1b0592d85a": "Dieses Gerät",
   "febd60fc49e52e52": ["Tunnel von ", ["host"]],
-  "078813ddb87634e1": ["Nowo Code auf ", ["host"]],
+  "de00465480d43a18": ["Better Code auf ", ["host"]],
   "19525502f7f9d83d": "Ursache",
   "142615b813f083e3": "HTTP-Status",
   "5097e97ca9105f0b": "Versuche",
@@ -2745,8 +2745,8 @@
   "1a0b465bc6ae14a6": [["host"], " hat auf keiner gespeicherten Route geantwortet."],
   "f5ab5f07f6647836": ["Verbindungsprofil ", ["connectionId"], " ist nicht verfügbar."],
   "1b71a62f4551088c": ["Zugangsdaten der Verbindung ", ["connectionId"], " sind nicht verfügbar."],
-  "a50a1ef801a60efc": [
-    "Unter dieser Adresse läuft jetzt eine andere Nowo Code-Installation (",
+  "577a46680578d07c": [
+    "Unter dieser Adresse läuft jetzt eine andere Better Code-Installation (",
     ["actual"],
     ", nicht ",
     ["expected"],
@@ -2773,7 +2773,7 @@
     ],
     ")."
   ],
-  "d350579dd60be8f7": ["Nowo Code auf ", ["host"], " war zu beschäftigt, um zu antworten."],
+  "3c05ff338f788a4d": ["Better Code auf ", ["host"], " war zu beschäftigt, um zu antworten."],
   "8abbb805af80b2a5": "Die Kopplungsdaten sind ungültig.",
   "f0d1a3ad1f6a872f": [
     "Diese Adresse führt zu ",
@@ -2784,14 +2784,14 @@
   "78b74c9039fcde9a": "Nur gespeicherte Bearer-Umgebungen können bearbeitet werden.",
   "3aebd53b885b54da": "Die gespeicherten Bearer-Zugangsdaten sind nicht verfügbar.",
   "91944040850cf263": "Die Bezeichnung der Umgebung darf nicht leer sein.",
-  "2c4c517c8c4ad36b": [
-    "Aktualisiere Nowo Code auf ",
+  "3486fe1e3d90eb7f": [
+    "Aktualisiere Better Code auf ",
     ["host"],
     " manuell; es kann sich nicht selbst aktualisieren."
   ],
-  "753c1aa7ce7d765f": [
+  "846970c1d540d891": [
     ["host"],
-    " ist nicht mit einer kompatiblen Nowo-Code-Version zurückgekommen."
+    " ist nicht mit einer kompatiblen Better-Code-Version zurückgekommen."
   ],
   "967e098b5f1cd486": "Verfügbar",
   "7ca97056e5a14fad": "Offline",
@@ -2813,7 +2813,7 @@
     " aus, das bereits gespeichert ist. Füge sie stattdessen in den Einstellungen dieser Umgebung als Route hinzu."
   ],
   "dbd54874f8c4c135": "Die Routenreihenfolge muss jede gespeicherte Route genau einmal enthalten.",
-  "0ac8298415bb6ca2": "Nowo Connect-Umgebungen können hier nicht umbenannt werden.",
+  "2b350b2217a80d96": "Better Connect-Umgebungen können hier nicht umbenannt werden.",
   "35ae3cbd471897be": ["Verbindungsprofil ", ["connectionId"], " ist keine Bearer-Verbindung."],
   "da5aa1c1c5cb3638": ["Verbindungsprofil ", ["connectionId"], " ist keine SSH-Verbindung."],
   "05d5d32d5a866e9e": "Tailscale HTTPS",
@@ -2858,7 +2858,7 @@
   "4f334daae8d6f5fd": "Dieser Browser kann den WebRTC-Stream des Geräts nicht empfangen.",
   "f1b60a28c714227b": "Dieser Browser kann den Android-Stream nicht decodieren (WebCodecs nicht verfügbar).",
   "65dacd78e64ee408": "Dieser Browser kann den Stream dieses Geräts nicht decodieren (WebCodecs nicht verfügbar).",
-  "48f1f033b4fcf381": "Dein DNS oder deine Firewall blockiert möglicherweise Nowo Connect. Versuche ein anderes Netzwerk, etwa ein anderes WLAN oder mobile Daten.",
+  "d874df88b45e1e09": "Dein DNS oder deine Firewall blockiert möglicherweise Better Connect. Versuche ein anderes Netzwerk, etwa ein anderes WLAN oder mobile Daten.",
   "6fe2a1d2cdd2b639": "Er ist möglicherweise überlastet, im Ruhezustand oder nicht im Netzwerk.",
   "94bf1f38fc8b649e": [["host"], " hat die Nachricht nicht innerhalb von 60 Sekunden bestätigt."],
   "43f8b64a91308514": "Git-URL",
@@ -2899,9 +2899,9 @@
     ["reason"],
     ")."
   ],
-  "5e0b71bc109883a7": "Das Relay hat keine aktive Verknüpfung für diese Umgebung. Falls sie bei Nowo Connect abgemeldet wurde, verknüpfe sie auf diesem Rechner erneut.",
-  "d413bda126260853": "Der Nowo-Connect-Tunnel der Umgebung wird noch eingerichtet.",
-  "e90291adefe394f5": "Diese Umgebung ist nur zum Veröffentlichen von Agentenaktivität verknüpft und kann daher keine Verbindungen annehmen. Öffne auf diesem Computer Einstellungen > Freigabe & Zugriff und aktiviere Nowo Connect.",
+  "ee7006f21a7463e0": "Das Relay hat keine aktive Verknüpfung für diese Umgebung. Falls sie bei Better Connect abgemeldet wurde, verknüpfe sie auf diesem Rechner erneut.",
+  "5b5c456210928297": "Der Better-Connect-Tunnel der Umgebung wird noch eingerichtet.",
+  "5c5bce05638b3542": "Diese Umgebung ist nur zum Veröffentlichen von Agentenaktivität verknüpft und kann daher keine Verbindungen annehmen. Öffne auf diesem Computer Einstellungen > Freigabe & Zugriff und aktiviere Better Connect.",
   "0185144978496216": [
     "Das Relay hat die Verbindungsanfrage der Umgebung abgelehnt (",
     ["reason"],
@@ -2927,10 +2927,10 @@
     ["reason"],
     ")."
   ],
-  "fbdcf98ab6755fb6": [
+  "317ab4a35799d62d": [
     "Das Relay hat die Verknüpfung abgelehnt: Dieses Konto hat bereits das Maximum von ",
     ["maxTunnels"],
-    " verwalteten Tunneln. Löse eine Umgebung oder verknüpfe ein kostenpflichtiges Nowo-Chat-Konto in deinen Nowo-Connect-Kontoeinstellungen im Web oder auf dem Desktop. Pro hebt das Standardlimit auf ",
+    " verwalteten Tunneln. Löse eine Umgebung oder verknüpfe ein kostenpflichtiges Better-Chat-Konto in deinen Better-Connect-Kontoeinstellungen im Web oder auf dem Desktop. Pro hebt das Standardlimit auf ",
     ["pro"],
     " an, Premier auf ",
     ["premier"],
@@ -2950,7 +2950,7 @@
   "95690dfe04bff138": ["Im Relay ist ein interner Fehler aufgetreten (", ["reason"], ")."],
   "451052f59781a678": "Zeitüberschreitung des Relays vor Abschluss der Anfrage (HTTP 504). Versuche es in ein paar Minuten erneut. Wenn es weiter fehlschlägt, kopiere beim Melden die Trace-ID.",
   "cd1b7f7fe4209f60": ["Das Relay hat unerwartet HTTP ", ["status"], " zurückgegeben."],
-  "a9d88bc3720fb5c4": "Eine Weile offline, daher wurde der Nowo-Connect-Tunnel entfernt. Starte Nowo Code auf diesem Computer und aktualisiere es auf die neueste Version, um die Verbindung wiederherzustellen.",
+  "efb6d4d34d6bc45f": "Eine Weile offline, daher wurde der Better-Connect-Tunnel entfernt. Starte Better Code auf diesem Computer und aktualisiere es auf die neueste Version, um die Verbindung wiederherzustellen.",
   "2047a3b7ca77f365": "Der DPoP-Nachweisschlüssel des Relays konnte nicht geladen werden.",
   "9516251633488486": "Zeitüberschreitung beim Austausch des DPoP-Zugriffstokens des Relays.",
   "1860144bdea16f13": "Zeitüberschreitung beim Auflisten der Relay-Umgebungen.",
@@ -2964,9 +2964,9 @@
   "fb761922741fe1c4": "Zeitüberschreitung beim Abmelden des Mobilgeräts vom Relay.",
   "3f2f592f75954336": "Zeitüberschreitung bei der Registrierung der Live-Aktivität beim Relay.",
   "0cf612f686bb2491": "Zeitüberschreitung beim Abruf des Agentenaktivitäts-Snapshots vom Relay.",
-  "27374657914a4a22": "Zeitüberschreitung bei der Suche nach der Nowo-Chat-Verknüpfung über das Relay.",
-  "d953918a6a7d150e": "Zeitüberschreitung bei der Nowo-Chat-Verknüpfungsanfrage über das Relay.",
-  "b9bf98994a09c08c": "Zeitüberschreitung beim Trennen von Nowo Chat über das Relay.",
+  "c051709b85d45575": "Zeitüberschreitung bei der Suche nach der Better-Chat-Verknüpfung über das Relay.",
+  "3a7e3b424551a465": "Zeitüberschreitung bei der Better-Chat-Verknüpfungsanfrage über das Relay.",
+  "38e5edcc1919cd58": "Zeitüberschreitung beim Trennen von Better Chat über das Relay.",
   "3972e190f347696f": "Die Relay-URL muss ein sicherer, absoluter HTTPS-Origin sein.",
   "ea5ada135b0ccf17": "Das DPoP-Zugriffstoken des Relays konnte nicht ausgetauscht werden.",
   "737d3906ffff5cc6": "Das DPoP-Zugriffstoken des Relays konnte nicht ausgetauscht werden:",
@@ -2992,23 +2992,23 @@
   "ec24a20f52d9a3a9": "Die Live-Aktivität konnte nicht beim Relay registriert werden:",
   "3b970dd08cd01ad7": "Der Agentenaktivitäts-Snapshot des Relays konnte nicht gelesen werden.",
   "07e22f29bc10acdc": "Der Agentenaktivitäts-Snapshot des Relays konnte nicht gelesen werden:",
-  "8a57d0c686380922": "Das verknüpfte Nowo-Chat-Konto konnte nicht gelesen werden.",
-  "ccf8d5ade16cb66b": "Das verknüpfte Nowo-Chat-Konto konnte nicht gelesen werden:",
-  "776a18819cba1b1e": "Die Verknüpfung mit Nowo Chat konnte nicht gestartet werden.",
-  "34efa8481128e28a": "Die Verknüpfung mit Nowo Chat konnte nicht gestartet werden:",
-  "ce9fafa77d53df0f": "Das Nowo-Chat-Konto konnte nicht getrennt werden.",
-  "4e23a7c2344f8a4b": "Das Nowo-Chat-Konto konnte nicht getrennt werden:",
+  "18610de203a985c0": "Das verknüpfte Better-Chat-Konto konnte nicht gelesen werden.",
+  "32a0b183d742bba5": "Das verknüpfte Better-Chat-Konto konnte nicht gelesen werden:",
+  "8e5823a3669ce032": "Die Verknüpfung mit Better Chat konnte nicht gestartet werden.",
+  "c817c13ba49ad5fc": "Die Verknüpfung mit Better Chat konnte nicht gestartet werden:",
+  "a8a12f7583aa4cef": "Das Better-Chat-Konto konnte nicht getrennt werden.",
+  "99de3123d76df36d": "Das Better-Chat-Konto konnte nicht getrennt werden:",
   "732a89aba392f0e2": "Das Relay hat unerwartete Berechtigungen für das DPoP-Zugriffstoken gewährt.",
   "5f452876d6f22e93": "Der DPoP-Nachweis für das Relay-Token konnte nicht erstellt werden.",
   "5ccb5d6ac62fb4c4": "Der DPoP-Nachweis für die Relay-Anfrage konnte nicht erstellt werden.",
-  "2d3990ffe4bdf5cf": "Das Sitzungstoken für Nowo Connect konnte nicht abgerufen werden.",
-  "9641cd3cdf3090ef": "Zeitüberschreitung beim Abrufen des Sitzungstokens für Nowo Connect.",
-  "ef23f6a7bf3c7b15": "Das Sitzungstoken für Nowo Connect ist nicht verfügbar.",
-  "c21ec341ff981006": "Melde dich bei Nowo Connect an, bevor du eine Umgebung abmeldest.",
-  "534c5af411d90f33": "Melde dich bei Nowo Connect an, bevor du Nowo Chat verknüpfst.",
-  "b619517499834d62": "Melde dich bei Nowo Connect an, bevor du Nowo Chat trennst.",
-  "7e58896842e223c8": "Melde dich bei Nowo Connect an, bevor du Relay-Daten lädst.",
-  "638d18406dfe2406": "Nowo-Connect-Daten konnten nicht geladen werden.",
+  "5110c9fabebe189f": "Das Sitzungstoken für Better Connect konnte nicht abgerufen werden.",
+  "44340952eb191b22": "Zeitüberschreitung beim Abrufen des Sitzungstokens für Better Connect.",
+  "2cac07568f31051b": "Das Sitzungstoken für Better Connect ist nicht verfügbar.",
+  "5a7d28d2f86abe0d": "Melde dich bei Better Connect an, bevor du eine Umgebung abmeldest.",
+  "b5ada8980c08074c": "Melde dich bei Better Connect an, bevor du Better Chat verknüpfst.",
+  "a7890c0a29f7bc82": "Melde dich bei Better Connect an, bevor du Better Chat trennst.",
+  "1d0d8143d8babe1f": "Melde dich bei Better Connect an, bevor du Relay-Daten lädst.",
+  "7e317c8d36ccf6df": "Better-Connect-Daten konnten nicht geladen werden.",
   "3d04fa76db44a4c8": ["Diese Verbindung erfordert ", ["scope"], "."],
   "849d98121b8e81c5": [["host"], " ist nicht verbunden."],
   "0521142bfed308ba": [
@@ -3063,7 +3063,7 @@
     ]
   ],
   "5906e2d9c2a37c35": ["„", ["name"], "“ überschreitet das Anhanglimit von ", ["size"], "."],
-  "567da395948ebc65": "Diese Umgebung war mit diesem Konto über Nowo Connect nicht erreichbar.",
+  "9db032a884623578": "Diese Umgebung war mit diesem Konto über Better Connect nicht erreichbar.",
   "2cab5cc58b8bf952": "Die Versionen der Geräte-Tools wurden nicht geprüft.",
   "faf9a54c3da0cfa0": "Geräte-Hub",
   "dd60f32ec278b01d": "Agenten-Tools",
@@ -3089,7 +3089,7 @@
   "805d4132c9755233": "Die Versionen wurden nicht geprüft. Verbinde den Host neu und prüfe die Versionen.",
   "ee8f10f9673d9aa2": "Update ausstehend. Die erforderlichen Tools werden bei der nächsten Verwendung automatisch installiert. Der Host braucht Netzwerkzugriff; eine ältere Installation wird nicht als Ersatz verwendet.",
   "97ecf466ac79272d": "Erforderliche Tools werden bei Bedarf automatisch installiert. Das Prüfen der Versionen installiert oder startet nichts.",
-  "78b0a831f0a9b5ed": "Der Nowo-Server dieser Umgebung wählt die Versionen der Geräte-Tools für sich und seine SSH-Hosts selbst. Aktualisiere diesen Server, um neuere Tool-Versionen zu erhalten; ein Update nur deines Browsers oder der mobilen App aktualisiert keinen Remote-Server.",
+  "5b6f9bd60fc904d6": "Der Better-Server dieser Umgebung wählt die Versionen der Geräte-Tools für sich und seine SSH-Hosts selbst. Aktualisiere diesen Server, um neuere Tool-Versionen zu erhalten; ein Update nur deines Browsers oder der mobilen App aktualisiert keinen Remote-Server.",
   "eb6ece736b73c30b": "Kein DPoP-Signierer verfügbar, um die Anfrage an die Umgebung zu autorisieren.",
   "1cc3606699b32265": "Der Autorisierungsnachweis für die Anfrage an die Umgebung konnte nicht erstellt werden.",
   "80f2e896f90df81a": "Die Umgebung ist nicht verbunden.",
@@ -3345,32 +3345,32 @@
   "94e485621988ab44": ["Pfad: ", ["path"]],
   "ff56417bdb195448": ["Umgebung: ", ["environment"]],
   "d4c2ae84e841347e": ["Dadurch werden ", ["count"], " gruppierte Projekteinträge entfernt."],
-  "c77f85a171525d00": "Diese Threads und alle archivierten Threads werden aus Nowo Code gelöscht. Anbietersitzungen bleiben erhalten.",
-  "9b06643edddf2b0b": "Alle archivierten Threads werden aus Nowo Code gelöscht. Anbietersitzungen bleiben erhalten.",
+  "08aa126792e4de60": "Diese Threads und alle archivierten Threads werden aus Better Code gelöscht. Anbietersitzungen bleiben erhalten.",
+  "4ca6e7692dbe532c": "Alle archivierten Threads werden aus Better Code gelöscht. Anbietersitzungen bleiben erhalten.",
   "bebcd316dae945d9": "Dadurch werden nur die Projekteinträge entfernt, nicht die Dateien auf der Festplatte.",
   "35dbd4fa0d95b57e": "Andere Einträge in diesem gruppierten Projekt sind nicht betroffen.",
   "0e54bead1984a4c7": "Diese Aktion kann nicht rückgängig gemacht werden.",
-  "eeff33979d8ac184": "Diese Umgebungssitzung ist nicht mehr gültig (invalid_credential). Lade die Seite neu oder beende Nowo Code und öffne es erneut.",
+  "817372ec944b7d08": "Diese Umgebungssitzung ist nicht mehr gültig (invalid_credential). Lade die Seite neu oder beende Better Code und öffne es erneut.",
   "f35ed412353e4761": "Die Umgebung hat nicht auf die PR-Anfrage geantwortet.",
   "fbd8f6c6e68baa18": "Die Umgebung wurde entfernt.",
   "d08ccb18ce9f350f": "Die HTTP-Verbindung der Umgebung ist nicht bereit.",
   "bc5b3e98befaf0e5": ["Umgebung ", ["environmentId"], " ist offline."],
   "a73d2c3ed489108b": ["Umgebung ", ["environmentId"], " ist blockiert."],
   "c1600e511e771dce": ["Umgebung ", ["environmentId"], " ist nicht verbunden."],
-  "d191f66b3ae841eb": [
-    "Es konnte nicht bestätigt werden, dass der Server mit nowo@",
+  "4b2b20bc2e17ca98": [
+    "Es konnte nicht bestätigt werden, dass der Server mit better@",
     ["version"],
     " weiterläuft. Verbinde dich erneut, um das Ergebnis des Updates zu prüfen."
   ],
-  "d9da2e8679b5f040": [
-    "Das Update auf nowo@",
+  "edfbe4afaeaa5911": [
+    "Das Update auf better@",
     ["version"],
     " wurde beendet, bevor der Server den Neustart angenommen hat."
   ],
   "a21dc78925a16ea3": "Die Desktop-App wurde fortgesetzt, ohne das vorbereitete Update zu installieren.",
-  "da1c4c0151e512d6": ["Das Update auf nowo@", ["version"], " wurde übernommen."],
-  "d1a46b2f16a13a54": ["Das Update auf nowo@", ["version"], " wurde zurückgerollt."],
-  "a053da1927e25819": ["Das Update auf nowo@", ["version"], " ist fehlgeschlagen."],
+  "166300db47cdf248": ["Das Update auf better@", ["version"], " wurde übernommen."],
+  "deb808e31a217112": ["Das Update auf better@", ["version"], " wurde zurückgerollt."],
+  "db0c880155e8b99f": ["Das Update auf better@", ["version"], " ist fehlgeschlagen."],
   "271334d88b8554f9": "Server-Update fehlgeschlagen.",
   "65a0c52354e19a48": [
     "Dieser ",
@@ -3590,7 +3590,7 @@
   "86fd5e56fce46f08": "Konfigurierter Hook",
   "983f531acc51c3c2": "Warum werde ich das gefragt?",
   "2f74dfe54d8347e3": "Vollzugriff überspringt Genehmigungen, aber eine Nachfrageregel in den Einstellungen des Agenten trifft auf diese Aktion zu, daher fragt er trotzdem. Entferne diese Regel oder schränke sie ein, um diese Nachfragen zu beenden.",
-  "fc771b6c4a10aa14": "Vollzugriff überspringt Genehmigungen, aber der Agent hält trotzdem für einige eigene Sicherheitsprüfungen an, die keine Einstellung überspringen kann, etwa beim Löschen eines Pfads, den er nicht prüfen kann. Nowo Code kann diese nicht abschalten. Prüfe also die Anfrage und genehmige sie, wenn sie deinen Erwartungen entspricht.",
+  "096505f103751546": "Vollzugriff überspringt Genehmigungen, aber der Agent hält trotzdem für einige eigene Sicherheitsprüfungen an, die keine Einstellung überspringen kann, etwa beim Löschen eines Pfads, den er nicht prüfen kann. Better Code kann diese nicht abschalten. Prüfe also die Anfrage und genehmige sie, wenn sie deinen Erwartungen entspricht.",
   "1c7d050a23500052": [
     [
       "count",
@@ -4257,87 +4257,87 @@
       }
     ]
   ],
-  "466ada8379c7aa5b": [
+  "2dcf2d7a81ee8d92": [
     [
       "status",
       "select",
       {
-        "completed": "Nowo-Threads erstellt",
-        "declined": "Erstellen von Nowo-Threads abgelehnt",
-        "failed": "Nowo-Threads konnten nicht erstellt werden",
-        "inProgress": "Nowo-Threads werden erstellt",
-        "other": "Nowo-Threads werden erstellt",
-        "stopped": "Erstellen von Nowo-Threads abgebrochen"
+        "completed": "Better-Threads erstellt",
+        "declined": "Erstellen von Better-Threads abgelehnt",
+        "failed": "Better-Threads konnten nicht erstellt werden",
+        "inProgress": "Better-Threads werden erstellt",
+        "other": "Better-Threads werden erstellt",
+        "stopped": "Erstellen von Better-Threads abgebrochen"
       }
     ]
   ],
-  "e4fdd78969383d88": [
+  "cde370ed3b2676c3": [
     [
       "status",
       "select",
       {
-        "completed": "Nowo-Thread gestartet",
-        "declined": "Starten eines Nowo-Threads abgelehnt",
-        "failed": "Nowo-Thread konnte nicht gestartet werden",
-        "inProgress": "Nowo-Thread wird gestartet",
-        "other": "Nowo-Thread wird gestartet",
-        "stopped": "Starten eines Nowo-Threads abgebrochen"
+        "completed": "Better-Thread gestartet",
+        "declined": "Starten eines Better-Threads abgelehnt",
+        "failed": "Better-Thread konnte nicht gestartet werden",
+        "inProgress": "Better-Thread wird gestartet",
+        "other": "Better-Thread wird gestartet",
+        "stopped": "Starten eines Better-Threads abgebrochen"
       }
     ]
   ],
-  "1c91d5e9f032b7ab": [
+  "e1dbfd627777658b": [
     [
       "status",
       "select",
       {
-        "completed": "Nowo-Threads aufgelistet",
-        "declined": "Auflisten von Nowo-Threads abgelehnt",
-        "failed": "Nowo-Threads konnten nicht aufgelistet werden",
-        "inProgress": "Nowo-Threads werden aufgelistet",
-        "other": "Nowo-Threads werden aufgelistet",
-        "stopped": "Auflisten von Nowo-Threads abgebrochen"
+        "completed": "Better-Threads aufgelistet",
+        "declined": "Auflisten von Better-Threads abgelehnt",
+        "failed": "Better-Threads konnten nicht aufgelistet werden",
+        "inProgress": "Better-Threads werden aufgelistet",
+        "other": "Better-Threads werden aufgelistet",
+        "stopped": "Auflisten von Better-Threads abgebrochen"
       }
     ]
   ],
-  "2b26100f896f486a": [
+  "2bcd3b8d24c13b33": [
     [
       "status",
       "select",
       {
-        "completed": "Nowo-Thread gelesen",
-        "declined": "Lesen eines Nowo-Threads abgelehnt",
-        "failed": "Nowo-Thread konnte nicht gelesen werden",
-        "inProgress": "Nowo-Thread wird gelesen",
-        "other": "Nowo-Thread wird gelesen",
-        "stopped": "Lesen eines Nowo-Threads abgebrochen"
+        "completed": "Better-Thread gelesen",
+        "declined": "Lesen eines Better-Threads abgelehnt",
+        "failed": "Better-Thread konnte nicht gelesen werden",
+        "inProgress": "Better-Thread wird gelesen",
+        "other": "Better-Thread wird gelesen",
+        "stopped": "Lesen eines Better-Threads abgebrochen"
       }
     ]
   ],
-  "6ac16d7553b5b715": [
+  "15d8d3c6cd4b7348": [
     [
       "status",
       "select",
       {
-        "completed": "An einen Nowo-Thread gesendet",
-        "declined": "Senden an einen Nowo-Thread abgelehnt",
-        "failed": "Senden an einen Nowo-Thread fehlgeschlagen",
-        "inProgress": "Wird an einen Nowo-Thread gesendet",
-        "other": "Wird an einen Nowo-Thread gesendet",
-        "stopped": "Senden an einen Nowo-Thread abgebrochen"
+        "completed": "An einen Better-Thread gesendet",
+        "declined": "Senden an einen Better-Thread abgelehnt",
+        "failed": "Senden an einen Better-Thread fehlgeschlagen",
+        "inProgress": "Wird an einen Better-Thread gesendet",
+        "other": "Wird an einen Better-Thread gesendet",
+        "stopped": "Senden an einen Better-Thread abgebrochen"
       }
     ]
   ],
-  "e8df361121d17a4b": [
+  "2bdb81a990d22c64": [
     [
       "status",
       "select",
       {
-        "completed": "Auf einen Nowo-Thread gewartet",
-        "declined": "Warten auf einen Nowo-Thread abgelehnt",
-        "failed": "Warten auf einen Nowo-Thread fehlgeschlagen",
-        "inProgress": "Wartet auf einen Nowo-Thread",
-        "other": "Wartet auf einen Nowo-Thread",
-        "stopped": "Warten auf einen Nowo-Thread abgebrochen"
+        "completed": "Auf einen Better-Thread gewartet",
+        "declined": "Warten auf einen Better-Thread abgelehnt",
+        "failed": "Warten auf einen Better-Thread fehlgeschlagen",
+        "inProgress": "Wartet auf einen Better-Thread",
+        "other": "Wartet auf einen Better-Thread",
+        "stopped": "Warten auf einen Better-Thread abgebrochen"
       }
     ]
   ],
@@ -4369,17 +4369,17 @@
       }
     ]
   ],
-  "fc589cdcf9282758": [
+  "e68a2f5b522643c0": [
     [
       "status",
       "select",
       {
-        "completed": "Unterbrechung eines Nowo-Threads angefordert",
-        "declined": "Unterbrechen eines Nowo-Threads abgelehnt",
-        "failed": "Nowo-Thread konnte nicht unterbrochen werden",
-        "inProgress": "Nowo-Thread wird unterbrochen",
-        "other": "Nowo-Thread wird unterbrochen",
-        "stopped": "Unterbrechen eines Nowo-Threads abgebrochen"
+        "completed": "Unterbrechung eines Better-Threads angefordert",
+        "declined": "Unterbrechen eines Better-Threads abgelehnt",
+        "failed": "Better-Thread konnte nicht unterbrochen werden",
+        "inProgress": "Better-Thread wird unterbrochen",
+        "other": "Better-Thread wird unterbrochen",
+        "stopped": "Unterbrechen eines Better-Threads abgebrochen"
       }
     ]
   ],
@@ -5027,17 +5027,17 @@
       }
     ]
   ],
-  "d6043acd2c51cf21": [
+  "4fdffaceb174739a": [
     [
       "status",
       "select",
       {
-        "completed": "Metadaten des Nowo-Threads aktualisiert",
-        "declined": "Aktualisieren der Metadaten des Nowo-Threads abgelehnt",
-        "failed": "Metadaten des Nowo-Threads konnten nicht aktualisiert werden",
-        "inProgress": "Metadaten des Nowo-Threads werden aktualisiert",
-        "other": "Metadaten des Nowo-Threads werden aktualisiert",
-        "stopped": "Aktualisieren der Metadaten des Nowo-Threads abgebrochen"
+        "completed": "Metadaten des Better-Threads aktualisiert",
+        "declined": "Aktualisieren der Metadaten des Better-Threads abgelehnt",
+        "failed": "Metadaten des Better-Threads konnten nicht aktualisiert werden",
+        "inProgress": "Metadaten des Better-Threads werden aktualisiert",
+        "other": "Metadaten des Better-Threads werden aktualisiert",
+        "stopped": "Aktualisieren der Metadaten des Better-Threads abgebrochen"
       }
     ]
   ],
@@ -5521,23 +5521,13 @@
   "db5c97ba37b447fc": "Relay ansehen",
   "ab1791be94df42b5": "Die Konnektivität des verwalteten Relays prüfen.",
   "c4753af3e09f2b90": "Relay verwalten",
-  "6727437e475c7121": "Relay-Einstellungen ändern oder Nowo Connect trennen.",
+  "815dba098741df5f": "Relay-Einstellungen ändern oder Better Connect trennen.",
   "131302c65dab486f": "Relay konfigurieren (Admin)",
-  "c14d7a9da89dd5cd": "Nowo Connect einrichten oder ersetzen, einschließlich der vertrauenswürdigen Stelle, die Kopplungsdaten ausstellt.",
+  "adae4a575055cf85": "Better Connect einrichten oder ersetzen, einschließlich der vertrauenswürdigen Stelle, die Kopplungsdaten ausstellt.",
   "b71c623f6b725126": "Verbinde dich mit dieser Umgebung, um die Berechtigungen dieser Sitzung zu sehen.",
   "e15223b5e89cdd51": "Diese Umgebung hat deine Sitzung nicht akzeptiert. Verbinde dich erneut, um es noch einmal zu versuchen.",
   "599f8a0035749616": "Deine Berechtigungen konnten nicht überprüft werden. Wird automatisch erneut versucht.",
   "1b394c980ee7868d": "Berechtigungen werden geprüft…",
-  "25d6c1f546c3d157": "Dokumentvorlage",
-  "b95a220c0339e4a2": "Präsentationsvorlage",
-  "4d102d9038bd645c": "Tabellenvorlage",
-  "9bc76e2b0ed0d8cf": "Website-Vorlage",
-  "36372bd5ec7f80c7": "Google-Docs-Vorlage",
-  "b483d6674dcd9068": "Google-Slides-Vorlage",
-  "6ae8c9dc23f19912": "Google-Sheets-Vorlage",
-  "099eef32a2cf82a1": "Bildvorlage",
-  "26916b8f5cd2d44b": "E-Mail-Vorlage",
-  "06b52c7c27f85367": "Slack-Vorlage",
   "dd12e4956281f080": "Pull Request verknüpfen",
   "ed7f90b692b42cde": "Pull Requests verknüpfen",
   "766eecc1c2a407e8": "Verknüpfung eines Pull Requests aufheben",
@@ -5574,15 +5564,15 @@
   "40c8e225eed10ca7": "Geplante Aufgabe aktualisieren",
   "0e50139ae52e8574": "Geplante Aufgabe löschen",
   "426e688beafeafb5": "Nach einem Geheimnis fragen",
-  "1c7ee6fec2b4ba60": "Nowo-Threads erstellen",
-  "6fad74a2c8f23498": "Nowo-Thread starten",
-  "54266703c774bb6c": "Nowo-Threads auflisten",
-  "53291d386cb00e98": "Nowo-Thread lesen",
-  "e4f3cab7532663ff": "An einen Nowo-Thread senden",
-  "f4b4628d37be9a82": "Auf einen Nowo-Thread warten",
+  "421df42311f72330": "Better-Threads erstellen",
+  "63144e1e06a01fdb": "Better-Thread starten",
+  "9028cbe9ab5227aa": "Better-Threads auflisten",
+  "6169a34298459d6b": "Better-Thread lesen",
+  "74a8563d573f4c46": "An einen Better-Thread senden",
+  "0ef37ef90b65d7c2": "Auf einen Better-Thread warten",
   "6c0f36e93d8e8707": "Workflow stoppen",
   "ad9eee7524568002": "Hintergrund-Wartevorgänge aktualisieren",
-  "1538014eda0aed61": "Nowo-Thread unterbrechen",
+  "117b17ccbad8f2fc": "Better-Thread unterbrechen",
   "c2df5bdda884d8bc": "Thread an einen Git-Worktree übergeben",
   "d27ed5407327d529": "Worktree-Status des Threads abrufen",
   "fc504215ae399b8d": "Status des Vorschaubrowsers abrufen",
@@ -5629,7 +5619,7 @@
   "b8f026420851a65e": "Thread-Inhalte durchsuchen",
   "5f92fd5ae0997594": "Thread-Übertragungen lesen",
   "51dba0dc3fafe4af": "Thread organisieren",
-  "12d5fba40ec0c041": "Metadaten des Nowo-Threads aktualisieren",
+  "5355eff45fee7196": "Metadaten des Better-Threads aktualisieren",
   "bfe15d7f26aa7012": "Branches des Arbeitsbereichs auflisten",
   "509b376752a0aaac": "Vorschau-Tabs auflisten",
   "289a225a6b746ff3": "Vorschau-Tab schließen",
@@ -5653,6 +5643,16 @@
   "80aef62df7099103": "Vorschau einer HTML-Seite anzeigen",
   "adc1435d48c7bf60": "HTML-Seite rendern",
   "badd5d18a9ce67c5": "Nachricht senden",
+  "25d6c1f546c3d157": "Dokumentvorlage",
+  "b95a220c0339e4a2": "Präsentationsvorlage",
+  "4d102d9038bd645c": "Tabellenvorlage",
+  "9bc76e2b0ed0d8cf": "Website-Vorlage",
+  "36372bd5ec7f80c7": "Google-Docs-Vorlage",
+  "b483d6674dcd9068": "Google-Slides-Vorlage",
+  "6ae8c9dc23f19912": "Google-Sheets-Vorlage",
+  "099eef32a2cf82a1": "Bildvorlage",
+  "26916b8f5cd2d44b": "E-Mail-Vorlage",
+  "06b52c7c27f85367": "Slack-Vorlage",
   "a9fc75232c0c5868": [["ms"], " ms"],
   "e52d745db2bfc09c": [["minutes"], " Min. ", ["seconds"], " s"],
   "69643c4709fff61e": [["hours"], " Std. ", ["minutes"], " Min. ", ["seconds"], " s"],
@@ -5664,19 +5664,19 @@
   "b6696b946a92478c": [["name"], " (Setup, beim Erledigen)"],
   "28876a1af0f91aaf": [["name"], " (Setup)"],
   "88cabe9d3d76aa3c": [["name"], " (beim Erledigen)"],
-  "4757d4a5692958ad": [
+  "f0e9b80669239db7": [
     "Dieser Prompt ist länger als ",
     ["maxLength"],
-    " Zeichen, daher hat Nowo Code ihn nicht geöffnet."
+    " Zeichen, daher hat Better Code ihn nicht geöffnet."
   ],
-  "19f876ab6ddd0c8b": "Dieser Prompt enthielt nur unsichtbare Zeichen und ist daher möglicherweise schädlich. Nowo Code hat ihn nicht geöffnet.",
-  "977cc75e470a1d23": "Dieser Link verweist auf einen Pull Request, den Nowo Code nicht lesen kann.",
+  "cc13c6abfc3450f9": "Dieser Prompt enthielt nur unsichtbare Zeichen und ist daher möglicherweise schädlich. Better Code hat ihn nicht geöffnet.",
+  "9a712623f0d1efd4": "Dieser Link verweist auf einen Pull Request, den Better Code nicht lesen kann.",
   "7e2a2a42f64ae9aa": "Dieser Link enthält keinen Prompt.",
-  "c3d25f4f57cb0b54": "Dieser Link verweist auf ein Repository, das Nowo Code nicht lesen kann.",
-  "c54e9a774e751514": [
+  "f56f0a3f6a237296": "Dieser Link verweist auf ein Repository, das Better Code nicht lesen kann.",
+  "15107a2ced2cf885": [
     "Wenn du stoppst, sendet ",
     ["environment"],
-    " die Aufnahme an OpenRouter. OpenRouter wählt aus, wer dein Modell ausführt. Nowo fordert keine Datenspeicherung an; dein OpenRouter-Konto erlaubt möglicherweise eine Speicherung aus Sicherheitsgründen."
+    " die Aufnahme an OpenRouter. OpenRouter wählt aus, wer dein Modell ausführt. Better fordert keine Datenspeicherung an; dein OpenRouter-Konto erlaubt möglicherweise eine Speicherung aus Sicherheitsgründen."
   ],
   "3dddfb8a85fbfab9": [
     "Wenn du stoppst, sendet ",
@@ -6045,7 +6045,7 @@
   "6d29eb163aa86dc7": ["Läuft in ", ["duration"], " ab"],
   "33097b99f6ffff3b": "Die Datei ist auf diesem Computer nicht verfügbar.",
   "5e082ee6394012c0": "Datei kann nicht gezogen werden",
-  "abac17367cecee30": "Versionskonflikt. Bringe Client und Server auf dieselbe Nowo-Code-Version.",
+  "1cd67c2bb3238c3f": "Versionskonflikt. Bringe Client und Server auf dieselbe Better-Code-Version.",
   "5a9071da109c45cb": "Diese Design-Datei ist kein gültiges JSON.",
   "891e0ec4c7b45484": "VS-Code-Design",
   "a7bcc4ed3e4e3383": "Dieses VS-Code-Design hat keine Farbe „editor.background“, daher lässt sich keine Palette daraus erstellen.",
@@ -6108,7 +6108,7 @@
     ["port"],
     " läuft auf einem anderen Rechner, und Portweiterleitung ist dafür gerade nicht verfügbar."
   ],
-  "8e239c8b7c8b3fa3": "Der Verknüpfungsstatus von Nowo Connect konnte nicht gelesen werden.",
+  "e2b650c1b9473774": "Der Verknüpfungsstatus von Better Connect konnte nicht gelesen werden.",
   "1bd3d2043eeca3bf": "Der DPoP-Schlüsselspeicher konnte nicht geöffnet werden.",
   "2921b05cd53a6a10": "Der DPoP-Schlüssel konnte nicht gelesen werden.",
   "5794512fbf5eb6cb": "Der DPoP-Schlüssel konnte nicht geschrieben werden.",
@@ -6120,8 +6120,8 @@
   "71ef516a6e88d519": "Der DPoP-Nachweisschlüssel konnte nicht geladen werden.",
   "3f9563182b529c14": "Der DPoP-Nachweis konnte nicht signiert werden.",
   "ff1dd4ea3170126c": "Die Verfügbarkeit des Relay-Clients konnte nicht geprüft werden.",
-  "560e3578b3540a12": [
-    "Nowo Code kann den Relay-Client unter ",
+  "46327b2528095fad": [
+    "Better Code kann den Relay-Client unter ",
     ["platform"],
     "-",
     ["arch"],
@@ -6142,8 +6142,8 @@
     "Cloud-Verknüpfungsstatus der Umgebung konnte nicht gelesen werden: ",
     ["detail"]
   ],
-  "2a4ea2b9e1b04d62": "Nowo Connect konnte nicht geprüft werden.",
-  "c872a7f427d0555b": ["Nowo Connect konnte nicht geprüft werden: ", ["detail"]],
+  "d1040b4162b8ceb4": "Better Connect konnte nicht geprüft werden.",
+  "e33cf870b7c23145": ["Better Connect konnte nicht geprüft werden: ", ["detail"]],
   "b2c710b504122c28": "Die Cloud-Einstellungen der Umgebung konnten nicht aktualisiert werden.",
   "8a14edbbeff4ced8": [
     "Cloud-Einstellungen der Umgebung konnten nicht aktualisiert werden: ",
@@ -6154,7 +6154,7 @@
     "Die Cloud-Verknüpfung der Umgebung konnte nicht aufgehoben werden: ",
     ["detail"]
   ],
-  "a0ea5e1aa4970d06": "Lokal getrennt, aber Nowo Connect hat nicht bestätigt, dass diese Umgebung entfernt wurde",
+  "30c9664a500254c0": "Lokal getrennt, aber Better Connect hat nicht bestätigt, dass diese Umgebung entfernt wurde",
   "49976d69bc531856": [["name"], " ist nicht konfiguriert."],
   "8644905e6409f91f": [["url"], " fehlgeschlagen"],
   "f8df23da823ee450": "Der Nachweis für die Umgebungsverknüpfung konnte nicht abgerufen werden.",
@@ -6164,19 +6164,19 @@
   ],
   "e2899c8054fbb173": "Der Relay-Zugriff der Umgebung konnte nicht konfiguriert werden.",
   "c378c8beacc25fb8": ["Relay-Zugriff der Umgebung konnte nicht konfiguriert werden: ", ["detail"]],
-  "b93fd7998586074b": "Zeitüberschreitung bei Nowo Connect. Versuche es erneut.",
-  "baa5a35b6c1da609": "Nowo Connect ist nicht erreichbar. Prüfe dein Netzwerk.",
-  "4d704c7c6dc42cfc": "Nowo Connect ist nicht verfügbar. Versuche es erneut.",
-  "0f1c258794d8090a": "Der Zugriff auf Nowo Connect konnte nicht aktualisiert werden.",
+  "f4b5613057bbb9f8": "Zeitüberschreitung bei Better Connect. Versuche es erneut.",
+  "71b3eb536450e0f8": "Better Connect ist nicht erreichbar. Prüfe dein Netzwerk.",
+  "734861505b75f168": "Better Connect ist nicht verfügbar. Versuche es erneut.",
+  "8425b2297149b7e0": "Der Zugriff auf Better Connect konnte nicht aktualisiert werden.",
   "385a9f8ad88f5675": [["message"], " Trace-ID: ", ["traceId"]],
-  "c385e97a2ffaba87": "Nowo Connect konnte nicht aktualisiert werden",
+  "bc1a6282397662a0": "Better Connect konnte nicht aktualisiert werden",
   "2ca15ba9ec14d00b": "Trace-ID kopieren",
   "a5f88f29cfa6eec8": "Wähle zuerst eine Umgebung.",
-  "08c4c4293ec0a672": "Diese Verbindung braucht die Berechtigung, Nowo-Connect-Einstellungen anzuzeigen und zu verwalten.",
-  "65068a81b55e9081": "Warte, bis die aktuellen Nowo-Connect-Einstellungen gelesen werden können.",
-  "a9eba0a88fffa076": "Hier getrennt, aber Nowo Connect führt sie noch. Entferne sie unter Konto.",
-  "2ec47ce96c35675f": "Melde dich bei Nowo Connect an, bevor du dies aktivierst.",
-  "1a6c4020c2c95329": "Diese Verbindung benötigt die Berechtigung zur Relay-Konfiguration, um Nowo Connect einzurichten.",
+  "fbb58c4be4f165fb": "Diese Verbindung braucht die Berechtigung, Better-Connect-Einstellungen anzuzeigen und zu verwalten.",
+  "fe72315e85596db7": "Warte, bis die aktuellen Better-Connect-Einstellungen gelesen werden können.",
+  "526cd65a04ded315": "Hier getrennt, aber Better Connect führt sie noch. Entferne sie unter Konto.",
+  "385ac54956e5cba6": "Melde dich bei Better Connect an, bevor du dies aktivierst.",
+  "732f86252601cb1f": "Diese Verbindung benötigt die Berechtigung zur Relay-Konfiguration, um Better Connect einzurichten.",
   "4dab407e4b5bb516": "Wähle einen Ordner auf dem anderen Rechner.",
   "36ece9a6a959f73c": "Das Klonen konnte nicht gestartet werden.",
   "26ae99e654c28a70": "Dieser Rechner",
@@ -6441,7 +6441,7 @@
   "a3bf0c85c10be78d": "Nebenchats können keine Nebenchats starten.",
   "809d0e3585ae77f9": "Subagenten-Threads können keine Nebenchats starten.",
   "2bf8fbd744403f7e": "Nebenchats sind noch nicht bereit. Versuche es gleich noch einmal.",
-  "ce66794b3722053d": "Aktualisiere den Nowo-Code-Server dieser Umgebung, um Nebenchats zu nutzen.",
+  "9c50fbba9e147fca": "Aktualisiere den Better-Code-Server dieser Umgebung, um Nebenchats zu nutzen.",
   "04c97ae61f290b83": "Nebenchats sind nach der ersten Nachricht verfügbar.",
   "48b6684ebd5e0190": "Verfügbar, sobald der Worktree des Threads eingerichtet ist.",
   "f8abce94738017ae": "Kontext konnte nicht komprimiert werden.",
@@ -6507,7 +6507,7 @@
   "7ad1ff3a368cfe88": "Neuer Thread in...",
   "571ffaa4bc0b1432": "Neuer Thread ohne Projekt",
   "9a9813c9ac981d18": "Ein Issue einordnen",
-  "ffd577533f7ea885": "Ein Agent untersucht ein Problem mit Nowo Code und hilft beim Erstellen eines Issues",
+  "866d2a5d9d46f375": "Ein Agent untersucht ein Problem mit Better Code und hilft beim Erstellen eines Issues",
   "f6386ab1adfc0f0a": "Im aktuellen Thread suchen",
   "0a11016604287688": "Auf der Seite im Browser suchen",
   "1e4799a24780496c": "Prompt-Link kopieren",
@@ -6525,7 +6525,7 @@
   "5e80a98bcdfca4b7": "WSL-Ordner öffnen",
   "62b66356b58cb841": "Pull Requests öffnen",
   "6e63446be265174c": "Issues öffnen",
-  "b61a8fd26b9082d5": "Nowo Code in einer anderen App verwenden (MCP)",
+  "faf2e300dc7c13cc": "Better Code in einer anderen App verwenden (MCP)",
   "c4a57796810f295b": "Workflows öffnen",
   "cb786d50180baabf": "Nutzung öffnen",
   "43bf8f748f083289": "Nächsten Arbeitsbereich fokussieren",
@@ -6829,7 +6829,7 @@
   "2c7dd1701c1e4878": "Der Anbieter hat Dateiinhalt ohne Diff aufgezeichnet.",
   "7af7238975f15a8f": "Code wird geladen...",
   "0b9f7b7a24d4faf3": ["Rechner, ", ["label"]],
-  "a78ace1559913793": "Nowo-Code-Umgebung",
+  "c91bf126edb384a4": "Better-Code-Umgebung",
   "6f06b922ea9c03e7": "Rechner nicht in dieser App",
   "ad68fc61081a248e": "Cloud-VM",
   "4d1054ac404cc03d": "Linux/WSL",
@@ -7157,9 +7157,9 @@
   "809d74fd98dd8b0f": "Feature-Branch auschecken & fortfahren",
   "cfb1a85746fe42a4": "Stern wird vergeben…",
   "567b7f461cf778d0": "Danke für den Stern!",
-  "5b76e57722da9960": "Das hilft Nowo Code wirklich beim Wachsen.",
+  "bf9fb5091e287dfb": "Das hilft Better Code wirklich beim Wachsen.",
   "3c5be802ccc64b05": "GitHub öffnen",
-  "427328cd9b302c7d": "Gefällt dir Nowo Code?",
+  "dba19d52c6c1dadd": "Gefällt dir Better Code?",
   "99020a2649fd8ba8": "Gib uns einen Stern auf GitHub und lass es uns wissen!",
   "0bd1b8f50cb4b363": "Stern auf GitHub",
   "a9c009ddc444e832": "Verwerfen",
@@ -7167,7 +7167,7 @@
   "ae659281075cedc6": "Kein Computer verbunden",
   "3ad17519c118edf8": "Schalte ihn wieder ein oder verbinde einen anderen Computer.",
   "1fa714c0c7855545": "Deine Agenten laufen auf deinem Computer.",
-  "ba5ed93a4ddbe946": "Deine Agenten laufen auf deinem Computer. Starte dort zuerst Nowo Code.",
+  "7ecdce499277e0ec": "Deine Agenten laufen auf deinem Computer. Starte dort zuerst Better Code.",
   "0e2f68b7c6915c72": "Umgebungen öffnen",
   "6b4bbecf3df324fa": "Anmeldung wiederholen",
   "83be7aade7ff6360": "Angemeldet",
@@ -7177,19 +7177,19 @@
   "bc8ab792af1d656f": "Auf deinem Computer ausführen:",
   "0ba14e4e920cfa00": "Oder lade die Desktop-App herunter",
   "0e79b7a6508a6286": "Dann",
-  "bfb4b4eea24141a8": [
+  "8ff208f11034cb41": [
     "Überspringe die Installation, wenn du ",
     {
       "t": "code",
       "i": 1,
-      "c": "nowo"
+      "c": "better"
     },
     " bereits hast. Wenn",
     " ",
     {
       "t": "code",
       "i": 2,
-      "c": "nowo"
+      "c": "better"
     },
     " nach der Installation nicht gefunden wird, füge den Ordner, den das Installationsprogramm nennt, zu deinem PATH hinzu."
   ],
@@ -7260,7 +7260,7 @@
   "6e30afb274560bad": [["action"], " (", ["shortcut"], ")"],
   "f1dbe77128fab63a": [["name"], " konnte nicht importiert werden."],
   "4cd9e3c9e76dcc21": "Aktion konnte nicht importiert werden.",
-  "b0046d5114ee4c5f": "Importieren",
+  "425e904b4ad65f49": "Importieren",
   "3245c3d5a462059a": [["name"], " bearbeiten"],
   "4c40c9be772c27e6": "Projektskript hinzufügen",
   "f551cf1d56d50a62": "Aktion hinzufügen",
@@ -7508,7 +7508,7 @@
   "d71dae2d1974f886": ["Drücke ", ["shortcut"], " erneut zum Beenden"],
   "95edd468c7119d8f": "Ansicht konnte nicht wieder geöffnet werden",
   "158a785cabe10dda": "Arbeitsbereichspanel",
-  "0e6c78a21003e5a7": "Browservorschauen sind nur in der Nowo-Code-Desktop-App verfügbar.",
+  "681e916c7171a0c8": "Browservorschauen sind nur in der Better-Code-Desktop-App verfügbar.",
   "0391227db64b87f9": "Terminals sind nur aus einem Projekt-Thread verfügbar.",
   "102c7f0fb471514a": "Dateien sind nur verfügbar, wenn ein Projekt geöffnet ist.",
   "f50dec606ae09c8d": "Diffs sind nur für Server-Threads in Git-Repositorys verfügbar.",
@@ -7618,36 +7618,36 @@
   "ec8df24926ead85a": ["Update von ", ["serverLabel"], " fehlgeschlagen"],
   "29a18fcd5f9d57b0": [["serverLabel"], " aktualisiert"],
   "4b827101f8a6eebf": ["Desktop-App mit ", ["version"], " neu gestartet."],
-  "f8f35f254e4205cd": ["Mit nowo@", ["version"], " neu verbunden."],
+  "fc538ae67072d246": ["Mit better@", ["version"], " neu verbunden."],
   "90d7f42565532a9d": "Die Zwischenablage-API ist beim Kopieren des Update-Befehls nicht verfügbar.",
   "a44c52a5872e5f6a": "Der Update-Befehl konnte nicht in die Zwischenablage kopiert werden.",
   "d301890d58e8e79d": "Die Zwischenablage-API ist beim Kopieren des Neustart-Befehls nicht verfügbar.",
   "2bf4d5fc40e2f0fa": "Der Neustart-Befehl konnte nicht in die Zwischenablage kopiert werden.",
-  "4a84ffe55c770c09": [
-    "Die Nowo-Code-Desktop-Apps auf ",
+  "b25de0b11aa3054e": [
+    "Die Better-Code-Desktop-Apps auf ",
     ["servers"],
     " aktualisieren? Sie werden auf diesen Rechnern geschlossen und neu gestartet."
   ],
   "4b615738deb70c94": "Alle aktualisieren",
   "fcd997c4fbc229c5": "Update-Befehl kopiert",
   "8b21f11b7c0996f8": "Neustart-Befehl kopiert",
-  "61a660f361ef2ccd": [
+  "f6c9164921a4b90e": [
     "Führe `",
     ["command"],
     "` auf ",
     ["serverLabel"],
-    " aus und starte nowo dann mit deinen üblichen Optionen neu."
+    " aus und starte better dann mit deinen üblichen Optionen neu."
   ],
-  "0bb54794de5a3521": [
-    "Stoppe nowo auf ",
+  "ce30b949d84fe35b": [
+    "Stoppe better auf ",
     ["serverLabel"],
     " und starte es dann mit `",
     ["command"],
-    "` und demselben Unterbefehl und denselben Optionen neu. Ein installierter nowo-Befehl wird dadurch nicht aktualisiert."
+    "` und demselben Unterbefehl und denselben Optionen neu. Ein installierter better-Befehl wird dadurch nicht aktualisiert."
   ],
   "bb3c0629dd10fa7b": "Update-Befehl konnte nicht kopiert werden",
-  "55ff118827b8cc72": [
-    "Die Nowo-Code-Desktop-App aktualisieren, auf der ",
+  "f8660d3c9390da01": [
+    "Die Better-Code-Desktop-App aktualisieren, auf der ",
     ["serverLabel"],
     " läuft? Sie wird auf diesem Rechner geschlossen und neu gestartet."
   ],
@@ -8212,7 +8212,7 @@
   "f49a87f1d9610d58": "Läuft, wenn ein Worktree-Thread startet und wenn sein Ordner wiederhergestellt wird",
   "98afc858aabb8604": "Läuft, wenn der Worktree eines Threads entfernt wird",
   "7e8476e7306acabe": "Darf dieses Projekt seine Worktree-Befehle ausführen?",
-  "e71da7c7bbcfe711": [
+  "f7427e7890e69bb6": [
     {
       "i": 1,
       "v": "v"
@@ -8221,7 +8221,7 @@
     {
       "t": "code",
       "i": 2,
-      "c": "nowocodexd.json"
+      "c": "bettercode.json"
     },
     " ein. Sie laufen auf dem Rechner dieser Umgebung mit deinen Berechtigungen, außerhalb jeder Agenten-Sandbox. Du wirst erneut gefragt, sobald sich ihr Text ändert."
   ],
@@ -8295,9 +8295,9 @@
   "d8b012879dd4aea8": ["Bildanhang, ", ["name"], ", ", ["size"]],
   "c8cd74c7315ff2e9": ["Nicht verfügbarer Kontext, ", ["label"]],
   "37f1cbba3275d771": "Diese Installation verwendet die richtige Architektur.",
-  "00a773438ca170e2": "Dieser Mac hat Apple Silicon, aber Nowo Code läuft noch als Intel-Build unter Rosetta. Lade das verfügbare Update herunter, um zum nativen Apple-Silicon-Build zu wechseln.",
-  "a2742313cb0fca44": "Dieser Mac hat Apple Silicon, aber Nowo Code läuft noch als Intel-Build unter Rosetta. Starte neu, um den heruntergeladenen Apple-Silicon-Build zu installieren.",
-  "490a13176340b84f": "Dieser Mac hat Apple Silicon, aber Nowo Code läuft noch als Intel-Build unter Rosetta. Das nächste App-Update ersetzt ihn durch den nativen Apple-Silicon-Build.",
+  "390d383c7282b6d1": "Dieser Mac hat Apple Silicon, aber Better Code läuft noch als Intel-Build unter Rosetta. Lade das verfügbare Update herunter, um zum nativen Apple-Silicon-Build zu wechseln.",
+  "3b05b196cdc0726d": "Dieser Mac hat Apple Silicon, aber Better Code läuft noch als Intel-Build unter Rosetta. Starte neu, um den heruntergeladenen Apple-Silicon-Build zu installieren.",
+  "a8063b7fdd067c0f": "Dieser Mac hat Apple Silicon, aber Better Code läuft noch als Intel-Build unter Rosetta. Das nächste App-Update ersetzt ihn durch den nativen Apple-Silicon-Build.",
   "58403ab5a809153d": [
     "Update ",
     ["version"],
@@ -8334,12 +8334,12 @@
   "da7dbb06eb0521bc": "Auf dem neuesten Stand",
   "1d45e88138b4a837": "Update bereit zum Herunterladen",
   "f44a122983fb1952": "Update bereit zum Installieren",
-  "d816c201186ed6e7": [
+  "dee7fc3a05ee1b68": [
     "Update ",
     ["version"],
-    " installieren und Nowo Code neu starten?\n\nLaufende Aufgaben werden unterbrochen. Stelle sicher, dass du bereit bist, bevor du fortfährst."
+    " installieren und Better Code neu starten?\n\nLaufende Aufgaben werden unterbrochen. Stelle sicher, dass du bereit bist, bevor du fortfährst."
   ],
-  "e3c3a3b2cf158f65": "Update installieren und Nowo Code neu starten?\n\nLaufende Aufgaben werden unterbrochen. Stelle sicher, dass du bereit bist, bevor du fortfährst.",
+  "b9b749d587ed5c30": "Update installieren und Better Code neu starten?\n\nLaufende Aufgaben werden unterbrochen. Stelle sicher, dass du bereit bist, bevor du fortfährst.",
   "592fa6b64e637926": "Automatische Updates sind in diesem Build nicht verfügbar.",
   "21f3082feec7a4a3": "Updates nicht verfügbar",
   "785d723afe13e35d": "Nach Updates suchen",
@@ -8471,20 +8471,20 @@
     ["label"],
     ", einen anderen Rechner. Füge ihn stattdessen als eigene Umgebung hinzu."
   ],
-  "a556f5adeb8c4e4d": [
+  "b1a2e244c7768748": [
     ["label"],
-    " verwendet Nowo Code ",
+    " verwendet Better Code ",
     ["serverVersion"],
     ", dieser Desktop aber ",
     ["appVersion"],
-    ", und der Server konnte die Kopplung nicht annehmen. Starte den Nowo-Server auf ",
+    ", und der Server konnte die Kopplung nicht annehmen. Starte den Better-Server auf ",
     ["label"],
     " neu, damit er ",
     ["appVersion"],
     " verwendet, und versuche es dann erneut."
   ],
-  "e03925f5f9cc282b": "Melde dich bei Nowo Connect an, um diese Umgebung zu verbinden.",
-  "8240fb91478b2168": "Die Nowo-Connect-Sitzung ist nicht verfügbar.",
+  "971a261e208e956e": "Melde dich bei Better Connect an, um diese Umgebung zu verbinden.",
+  "776d51929c01cb80": "Die Better-Connect-Sitzung ist nicht verfügbar.",
   "584160a2f4e6cbc8": [
     "Die primären Anmeldedaten des Desktops konnten nicht geladen werden: ",
     ["cause"]
@@ -8677,7 +8677,7 @@
     ["error"],
     " Es erscheint in der Seitenleiste, sobald dieser Client aufgeholt hat."
   ],
-  "dc64a4cc713123c4": "Nowo Code konnte das Projekt nicht hinzufügen.",
+  "1cf284780137ba2b": "Better Code konnte das Projekt nicht hinzufügen.",
   "fb68ae7ea4686b5e": "Verbinde die ausgewählte Umgebung und versuche es erneut.",
   "12c17fc60b42a941": ["Verbinde ", ["environment"], " und versuche es erneut."],
   "03a98c96b3759e56": [["title"], " in der aktuellen Umgebung"],
@@ -8716,7 +8716,7 @@
     ["command"],
     " in einem Terminal auf diesem Rechner aus."
   ],
-  "765b4851fbb4f2fe": "Nowo Code konnte keinen neuen Thread öffnen.",
+  "e08866d876c38dae": "Better Code konnte keinen neuen Thread öffnen.",
   "6e01e12de3f3f856": "Dieser Rechner kann keine Threads ohne Projekt starten.",
   "2154e532c4f5d9e7": "Einordnung wird gestartet…",
   "73a5d7d37a9886ae": "Thread-Aktionen nicht verfügbar",
@@ -8944,7 +8944,7 @@
     " neu, um die Einstellungen zu ändern."
   ],
   "886648d451e3a22e": "Vorschau nur auf dem Desktop",
-  "05bcc8f2eb5217e2": "Öffne Nowo Code in der Desktop-App, um die App-Vorschau zu nutzen.",
+  "93ae38d6d5a36811": "Öffne Better Code in der Desktop-App, um die App-Vorschau zu nutzen.",
   "ea57f4b5a0a6b25f": [
     [
       "mode",
@@ -8977,8 +8977,8 @@
   "1b97c33e42a717f1": "Die Umgebung des Entwurfs ist für die Transkriptbereinigung nicht verfügbar.",
   "1db011556ef33d67": "Das ursprüngliche Transkript wurde eingefügt.",
   "6efe47ed9a984825": "Transkriptbereinigung fehlgeschlagen",
-  "cb8884e62834472e": "Der nowo-Befehl ist nicht verfügbar.",
-  "f3d4565a06b1001b": "Der Status des nowo-Befehls konnte nicht geladen werden.",
+  "7b7ed9bc0cc271f1": "Der better-Befehl ist nicht verfügbar.",
+  "f9a1e26c3d5e2680": "Der Status des better-Befehls konnte nicht geladen werden.",
   "9b0bc9933df21dd0": "Netzwerkzugriff des Desktops ist nicht verfügbar.",
   "cd762e21e23327b2": "Der Freigabestatus des Desktop-Servers konnte nicht geladen werden.",
   "fdc822182cb2f080": "Die angebotenen Desktop-Endpunkte konnten nicht geladen werden.",
@@ -9022,12 +9022,12 @@
   "47ab21883dc618d5": "Diese Seite in einem eigenen Fenster öffnen",
   "9da717fbc5b08a6d": "Zu deiner Sicherheit können Agenten-Anmeldungen nicht innerhalb einer anderen Website genehmigt werden.",
   "292e4d639a9c548c": "Anmeldung konnte nicht geladen werden",
-  "42489ffe334d5849": "Die Nowo-Connect-Anmeldung wurde nicht geladen. Prüfe deine Verbindung und versuche es erneut.",
+  "70a28b7514d166ca": "Die Better-Connect-Anmeldung wurde nicht geladen. Prüfe deine Verbindung und versuche es erneut.",
   "8083855caa76e0e9": "Agenten-Anmeldung",
-  "746f77aa6ee9988e": "Verbindung mit Nowo Connect",
+  "d27524a65cc1833b": "Verbindung mit Better Connect",
   "c676da8becd21c5a": "Einen Moment, dein Konto wird geladen.",
   "d6c43dfe20214413": "Zum Genehmigen anmelden",
-  "f7073c2eed4fb748": "Melde dich bei Nowo Connect mit dem Konto an, mit dem diese Umgebung verknüpft ist.",
+  "d5a5043f6234777d": "Melde dich bei Better Connect mit dem Konto an, mit dem diese Umgebung verknüpft ist.",
   "f1002e7e5d33605c": "Stattdessen einen Anmeldecode verwenden",
   "5913b58cf86d9b58": "Anderes Konto verwenden",
   "cbb0ab0547a749c5": "Nur lesen",
@@ -9114,13 +9114,13 @@
   ],
   "c54cc9c75db9dc58": "Genehmige nur eine Anmeldung, die du gerade selbst gestartet hast.",
   "e9f4b93c4ec30453": "Anmeldecode",
-  "31414214feb348f2": [
-    "Hol dir einen über „Nowo Code in einer anderen App verwenden (MCP)“, Einstellungen → Freigabe & Zugriff oder",
+  "a43d549d7b060172": [
+    "Hol dir einen über „Better Code in einer anderen App verwenden (MCP)“, Einstellungen → Freigabe & Zugriff oder",
     " ",
     {
       "t": "code",
       "i": 1,
-      "c": "nowo auth pairing create"
+      "c": "better auth pairing create"
     },
     " auf diesem Rechner."
   ],
@@ -9631,8 +9631,8 @@
   "2b36dc7c5be8ad4e": "Nächstes Medium",
   "49e543f73bb88d18": "Verbinde dich erneut mit dieser Umgebung und öffne das Medium noch einmal.",
   "d6b607cda6d4b09c": "Die Umgebung hat eine ungültige Medien-URL zurückgegeben.",
-  "33a887b4a5538304": "Feedback für das Nowo-Team",
-  "25629361f60cb1d0": "Diesen Bericht an das Nowo-Team senden?",
+  "8fcc8e4ea3ddf651": "Feedback für das Better-Team",
+  "2ed87ff46ad39960": "Diesen Bericht an das Better-Team senden?",
   "87d0ae0723ba75d1": "Das ist alles, was deinen Rechner verlässt. Erst wenn du auf Senden klickst, wird etwas gesendet.",
   "bf19826f81484328": "Unterhaltung mitsenden",
   "ddb7e6f8ce99e657": "Nur wer auf diesem Rechner Agenten ausführen kann, kann den Bericht senden oder ablehnen.",
@@ -10187,13 +10187,13 @@
   "0a390286be34ef82": "Wird gespeichert",
   "aa48b4d278b7fae5": "Wird im Eingabefeld bearbeitet",
   "49414ffb9aed57ab": "Aus der Warteschlange entfernen",
-  "4d36f1bf5a324ad6": "Von Nowo Code gesendet",
+  "8a876427edc93f03": "Von Better Code gesendet",
   "ded43a280aed9f20": "Thread öffnen",
   "7635dd64bbbe10ec": "Automatisierung öffnen",
   "6f0e108a57a89d78": "Pull Requests nicht verfügbar",
-  "8c484da9de3455f7": "Aktualisiere den Nowo-Code-Server dieser Umgebung, um Pull Requests zu durchsuchen.",
+  "4f4775efc8e7ad4e": "Aktualisiere den Better-Code-Server dieser Umgebung, um Pull Requests zu durchsuchen.",
   "9d4dd7d1d3c2c1bf": "Issues nicht verfügbar",
-  "7c3656a532068043": "Aktualisiere den Nowo-Code-Server dieser Umgebung, um Issues zu durchsuchen.",
+  "51bd35fbd0e9fb0d": "Aktualisiere den Better-Code-Server dieser Umgebung, um Issues zu durchsuchen.",
   "d11234c744676a1e": [["label"], " anzeigen"],
   "993dcd04611f9571": "Sicher speichern",
   "c4e024a0269050de": ["Nebenchat „", ["title"], "“ löschen?"],
@@ -10369,7 +10369,7 @@
   "2a38ecc77815d9a8": "Agents warten immer wieder, während das System Arbeitsspeicher freigibt.",
   "b4d3e3d43fd03323": "Festplatte",
   "76e2fbdd0af19a6b": [["free"], " frei"],
-  "ec76ffa5d53baa2d": "Wo Nowo Code seine Daten und Worktrees speichert",
+  "4e6e8673c04fe922": "Wo Better Code seine Daten und Worktrees speichert",
   "8ab1235557b08956": "Wähle, was angezeigt wird",
   "f3e7ef7251a8e6f4": "Zum Eingabefeld hinzugefügt",
   "14f9582ca9470f21": "Die Aufgabe steht im Eingabefeld. Lies sie durch und sende sie dann.",
@@ -10948,7 +10948,7 @@
   "75cdbffdefbbae3a": "Ultrafast-Modus an",
   "79c3a186139f8c86": "Fast-Modus an",
   "a772b49a38a3db40": "Was ist schiefgelaufen?",
-  "e12b618e923c3ce5": "Der Agent liest hier die Logs und den Quellcode von Nowo Code und fragt nach, bevor er eine Korrektur anwendet oder etwas veröffentlicht.",
+  "b65127a725bd608f": "Der Agent liest hier die Logs und den Quellcode von Better Code und fragt nach, bevor er eine Korrektur anwendet oder etwas veröffentlicht.",
   "b29e1856c4aab31f": "Dieser Rechner",
   "275a97b4af3c6482": "Befehl für ein Terminal kopieren",
   "e7588632064e0364": "Kopiert",
@@ -11501,7 +11501,7 @@
   "491887c4084c9d9a": "Server konnte nicht getrennt werden",
   "edf6969e56e3b571": "Trennen fehlgeschlagen.",
   "bc57fdef2cf44507": ["Server ", ["environment"]],
-  "87aeadebd86696ab": "Server",
+  "04213306c7873c78": "Server",
   "d64269d2c1506700": "Threads dieses Servers ausblenden. Schalte ihn unter Umgebungen wieder ein.",
   "b06850d51cab5711": [["environment"], " wartet darauf, dieses Gerät zu genehmigen"],
   "a6528cf818473317": [["environment"], " verbindet sich neu"],
@@ -11533,6 +11533,100 @@
   "fdf333d770d205eb": "Diese Antwort konnte nicht geforkt werden.",
   "9c6f5ea8d239c0b5": "Der Fork wurde erstellt, aber seine Thread-Daten haben diesen Client nicht erreicht. Verbinde dich neu und versuche, ihn über die Seitenleiste zu öffnen.",
   "073385b60f0e5c2c": "Nutzungslimits sind für diesen Anbieter nicht verfügbar",
+  "f45ad5eea203d6a0": [
+    "Verknüpfe ein kostenpflichtiges Better-Chat-Konto für mehr Better-Connect-Tunnel: bis zu ",
+    ["pro"],
+    " mit Pro, ",
+    ["premier"],
+    " mit Premier."
+  ],
+  "b585750ca136f35d": "Nicht verknüpft",
+  "5ac79b6cb258a38f": "Du bestätigst die Verknüpfung auf chat.bettercode.invalid.",
+  "1cfb37b6d2f91c9e": "Verknüpfung wird gelöst…",
+  "924e0352121dc0b3": "Verknüpfung lösen",
+  "e544353b2d8a5979": "Wird geöffnet…",
+  "12d25b86f75ec52d": "Better Chat verknüpfen",
+  "047c980f665d118c": [
+    "Premier · bis zu ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " Tunnel"
+  ],
+  "1679f557aabf1fac": [
+    "Pro · bis zu ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " Tunnel.",
+    " ",
+    {
+      "t": "a",
+      "i": 2,
+      "c": "Auf Better Chat upgraden"
+    },
+    " ",
+    "auf Premier für ",
+    {
+      "i": 3,
+      "v": "v"
+    },
+    "."
+  ],
+  "ce9acdbbfe5d960f": [
+    {
+      "t": "a",
+      "i": 1,
+      "c": "Auf Better Chat upgraden"
+    },
+    " ",
+    "für mehr Tunnel"
+  ],
+  "6455b7b290add208": "Better-Chat-Verknüpfung konnte nicht geladen werden",
+  "af8d0700d9dd9db1": "Dieser Better-Connect-Server unterstützt keine Better-Chat-Verknüpfung.",
+  "d85fa0d3fe47683f": [
+    "Bestätige auf",
+    " ",
+    {
+      "t": "a",
+      "i": 1,
+      "c": "chat.bettercode.invalid"
+    },
+    " und wähle dann „Aktualisieren“."
+  ],
+  "5f22769ea6e0ca23": "Mobile Clients",
+  "b0cce6b069689dcf": "Better Connect erneut versuchen",
+  "f2d29d92abbe47cf": "Bei Better Connect anmelden",
+  "e6c774f715d65012": "Verknüpfungsdatum nicht verfügbar",
+  "94faa9bf76c95da8": ["Verknüpft ", ["date"]],
+  "d72c13c30407b66f": "Verwalteter Tunnel",
+  "e05efae41456075d": "Nur Aktivitätsveröffentlichung",
+  "0f5ad7a7eada5770": ["Abmeldung von ", ["environment"], " bestätigen"],
+  "531e92cd18322177": "Wird abgemeldet…",
+  "69ab232e17f6e4b2": "Abmelden",
+  "5edb5dd2581f34f0": "Server abgemeldet",
+  "aed3b13195fe96f3": "Der Better-Connect-Zugriff wurde widerrufen, und ein Host-Platz ist jetzt frei.",
+  "899d14ca4313cbfc": "Der Server konnte nicht abgemeldet werden.",
+  "c99e8d1021a90ea8": "Server konnte nicht abgemeldet werden",
+  "e8205a3b0f0edb04": "Umgebungen, die in deinem Konto registriert sind. Verbindungen auf diesem Gerät werden in den Einstellungen verwaltet.",
+  "1ff145de35f3d3d2": "Abmelden",
+  "f46ef5a6005bb954": "Server abmelden",
+  "1e7a0f55656d5f9e": [
+    "„",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "“ wird aus diesem Konto entfernt."
+  ],
+  "dad17299f0707c05": "Der Better-Connect-Zugriff wird widerrufen, ein verwalteter Tunnel wird entfernt, und ein Host-Platz wird frei. Lokale Verbindungen auf deinen Geräten bleiben unverändert.",
+  "bdabe72ab3ed4c19": "Auf Better Chat upgraden",
+  "aea05f196f6f78db": "Better-Connect-Umgebungen konnten nicht geladen werden",
+  "6e9c36110fff2893": "Umgebungen werden geladen…",
+  "48d7df5f45f99e04": "Keine Better-Connect-Umgebungen",
+  "07fbd2cb591fc89c": "Verknüpfe eine Umgebung in ihren lokalen Einstellungen, um sie über Better Connect verfügbar zu machen.",
   "4640f697bfdc6447": "Genehmigungen",
   "cba84391fe8c5d31": "Eingabeanfragen",
   "ff97ee611373f57a": "Abschlüsse",
@@ -11547,107 +11641,13 @@
   "d00ce5f6ca7e5cb0": "Push-Benachrichtigungen",
   "6c0a71b163b635a6": "Live-Aktivitäten",
   "acde508d4b005bc8": "Mobile Clients werden geladen",
-  "5f22769ea6e0ca23": "Mobile Clients",
   "e3fdf96d0915cc82": "Mobilgeräte, die Benachrichtigungen von deinen Umgebungen erhalten.",
   "fe4e834cd36123fe": "Keine mobilen Clients",
-  "1609d292b81215b6": "Installiere Nowo Code auf deinem Smartphone und melde dich bei Nowo Connect an, um Push-Benachrichtigungen und Live-Aktivitäten zu erhalten.",
+  "346a1cba30a94528": "Installiere Better Code auf deinem Smartphone und melde dich bei Better Connect an, um Push-Benachrichtigungen und Live-Aktivitäten zu erhalten.",
   "de111af2fe5653a6": "Mobile Clients konnten nicht geladen werden",
-  "3953f295f18e49ab": [
-    "Verknüpfe ein kostenpflichtiges Nowo-Chat-Konto für mehr Nowo-Connect-Tunnel: bis zu ",
-    ["pro"],
-    " mit Pro, ",
-    ["premier"],
-    " mit Premier."
-  ],
-  "b585750ca136f35d": "Nicht verknüpft",
-  "cbe7147cc9338617": "Du bestätigst die Verknüpfung auf chat.nowocodexd.invalid.",
-  "1cfb37b6d2f91c9e": "Verknüpfung wird gelöst…",
-  "924e0352121dc0b3": "Verknüpfung lösen",
-  "e544353b2d8a5979": "Wird geöffnet…",
-  "8a5286cdcf7f5e51": "Nowo Chat verknüpfen",
-  "047c980f665d118c": [
-    "Premier · bis zu ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " Tunnel"
-  ],
-  "aae5be01c56da7b4": [
-    "Pro · bis zu ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " Tunnel.",
-    " ",
-    {
-      "t": "a",
-      "i": 2,
-      "c": "Auf Nowo Chat upgraden"
-    },
-    " ",
-    "auf Premier für ",
-    {
-      "i": 3,
-      "v": "v"
-    },
-    "."
-  ],
-  "592e430025e97e81": [
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Auf Nowo Chat upgraden"
-    },
-    " ",
-    "für mehr Tunnel"
-  ],
-  "96fd5d39e85c5fd9": "Nowo-Chat-Verknüpfung konnte nicht geladen werden",
-  "e2924b815006546f": "Dieser Nowo-Connect-Server unterstützt keine Nowo-Chat-Verknüpfung.",
-  "c3abd3db711fee57": [
-    "Bestätige auf",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "chat.nowocodexd.invalid"
-    },
-    " und wähle dann „Aktualisieren“."
-  ],
-  "2d6bc098652951e6": "Nowo Connect erneut versuchen",
-  "3e20363ecc4e79b8": "Bei Nowo Connect anmelden",
-  "e6c774f715d65012": "Verknüpfungsdatum nicht verfügbar",
-  "94faa9bf76c95da8": ["Verknüpft ", ["date"]],
-  "d72c13c30407b66f": "Verwalteter Tunnel",
-  "e05efae41456075d": "Nur Aktivitätsveröffentlichung",
-  "0f5ad7a7eada5770": ["Abmeldung von ", ["environment"], " bestätigen"],
-  "531e92cd18322177": "Wird abgemeldet…",
-  "69ab232e17f6e4b2": "Abmelden",
-  "5edb5dd2581f34f0": "Server abgemeldet",
-  "84bb1fa1a8851996": "Der Nowo-Connect-Zugriff wurde widerrufen, und ein Host-Platz ist jetzt frei.",
-  "899d14ca4313cbfc": "Der Server konnte nicht abgemeldet werden.",
-  "c99e8d1021a90ea8": "Server konnte nicht abgemeldet werden",
-  "e8205a3b0f0edb04": "Umgebungen, die in deinem Konto registriert sind. Verbindungen auf diesem Gerät werden in den Einstellungen verwaltet.",
-  "1ff145de35f3d3d2": "Abmelden",
-  "f46ef5a6005bb954": "Server abmelden",
-  "1e7a0f55656d5f9e": [
-    "„",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "“ wird aus diesem Konto entfernt."
-  ],
-  "d39f03eaae9b2fce": "Der Nowo-Connect-Zugriff wird widerrufen, ein verwalteter Tunnel wird entfernt, und ein Host-Platz wird frei. Lokale Verbindungen auf deinen Geräten bleiben unverändert.",
-  "bc84c121688664d1": "Auf Nowo Chat upgraden",
-  "db37daecc2a2be0e": "Nowo-Connect-Umgebungen konnten nicht geladen werden",
-  "6e9c36110fff2893": "Umgebungen werden geladen…",
-  "61dbb8f1d183f6cb": "Keine Nowo-Connect-Umgebungen",
-  "b63452d60d151034": "Verknüpfe eine Umgebung in ihren lokalen Einstellungen, um sie über Nowo Connect verfügbar zu machen.",
-  "88b4a8a9fbe87b05": "Nowo-Connect-Einstellungen",
-  "c9604d8221d1ed07": "Es ist nicht mehr in deinem Nowo-Connect-Konto.",
-  "db678f87021650b0": "Nowo-Connect-Einstellungen",
+  "6b6258fca74d486e": "Better-Connect-Einstellungen",
+  "73c8573090aab05e": "Es ist nicht mehr in deinem Better-Connect-Konto.",
+  "187b656f9e698e86": "Better-Connect-Einstellungen",
   "9bcc27e193d36027": [
     {
       "i": 1,
@@ -11656,8 +11656,8 @@
     " von diesem Gerät entfernen?"
   ],
   "e4881cc289fa945c": "Dadurch werden Kopplung, Anmeldedaten und zwischengespeicherte Threads hier vergessen.",
-  "10be1ae4517eb914": [
-    "Es bleibt in deinem Nowo-Connect-Konto und belegt weiter seinen Host-Platz. Melde es unter",
+  "f61cce0c353ffdec": [
+    "Es bleibt in deinem Better-Connect-Konto und belegt weiter seinen Host-Platz. Melde es unter",
     " ",
     {
       "i": 1,
@@ -11665,8 +11665,8 @@
     },
     " ab, um ihn freizugeben."
   ],
-  "7546abf5a0862979": [
-    "Dein Nowo-Connect-Konto bleibt unverändert. Um es dort abzumelden, verwende",
+  "71fe1796f1126d20": [
+    "Dein Better-Connect-Konto bleibt unverändert. Um es dort abzumelden, verwende",
     " ",
     {
       "i": 1,
@@ -11676,18 +11676,18 @@
   ],
   "3bd17825c03a079e": "Von diesem Gerät entfernen",
   "48beca36dbecf6fa": "Verknüpfung konnte nicht gestartet werden",
-  "0b5a106e05763465": "Verknüpfung mit Nowo Chat konnte nicht gelöst werden",
-  "6f870bc44959b06e": "Nowo-Connect-Route hinzugefügt",
+  "3a825d6f1c37474d": "Verknüpfung mit Better Chat konnte nicht gelöst werden",
+  "7bfb673f7d47e453": "Better-Connect-Route hinzugefügt",
   "3012aa4f77a3c1cb": "Umgebung hinzugefügt",
-  "169edf56d8431160": [
+  "10386e06b571bdac": [
     ["environment"],
-    " weicht auf Nowo Connect aus, wenn die anderen Routen nicht erreichbar sind."
+    " weicht auf Better Connect aus, wenn die anderen Routen nicht erreichbar sind."
   ],
-  "539a553e681179ca": ["Verbindung mit ", ["environment"], " über Nowo Connect."],
-  "dc7a0fb616b5d00e": "Die Nowo-Connect-Umgebung konnte nicht verbunden werden.",
+  "d3b6c10403bf91ec": ["Verbindung mit ", ["environment"], " über Better Connect."],
+  "8758b5f1efc783e0": "Die Better-Connect-Umgebung konnte nicht verbunden werden.",
   "2b8428279389cdb2": "Umgebung konnte nicht verbunden werden",
   "a96f5ab812199261": "Du scheinst offline zu sein.",
-  "d98198cdca7f3ea0": "Ohne Nowo Connect gespeichert",
+  "f33b775c90172be9": "Ohne Better Connect gespeichert",
   "3f8d665962f5a2a4": "Nicht hinzugefügt",
   "129078f5268de503": "Relay online",
   "05ef30f104d234b1": "Relay offline",
@@ -11702,24 +11702,24 @@
   "c246e33dafd359cc": "Hinzufügen",
   "6e9c8c936d00accd": "Autorisierungsanfrage",
   "574d77de110f6229": "Dieser Verbindungslink ist unvollständig",
-  "811ef9bde47c727c": "Dem Link fehlt die Autorisierungsanfrage. Führe `nowo connect` in deinem Terminal erneut aus und öffne die neu ausgegebene URL.",
+  "ecafa6f3a1ae9899": "Dem Link fehlt die Autorisierungsanfrage. Führe `better connect` in deinem Terminal erneut aus und öffne die neu ausgegebene URL.",
   "07f8d431b51259fc": "Browser-Autorisierung",
   "4875506ed308b0d1": "Dein Terminal wird verbunden",
-  "7317fc712bc70046": "Weiterleitung zur Autorisierung von Nowo Connect für deine CLI…",
-  "eb79ba436f787892": "Melde dich an, um mit der Autorisierung von Nowo Connect für deine CLI fortzufahren.",
+  "41a8ff55a065f6b2": "Weiterleitung zur Autorisierung von Better Connect für deine CLI…",
+  "9c45743bff14d81f": "Melde dich an, um mit der Autorisierung von Better Connect für deine CLI fortzufahren.",
   "b3a5fbbe45a4bf16": "Veröffentlichen",
   "08f25beb431e8577": "Geräte verbinden",
-  "d625df555e00df87": "Nowo Connect aktiviert",
-  "90eb915b4822b4b5": "Diese Umgebung ist über Nowo Connect für deine anderen Geräte verfügbar.",
+  "34efa615d8a3b5a0": "Better Connect aktiviert",
+  "b2d219b4b72f28bc": "Diese Umgebung ist über Better Connect für deine anderen Geräte verfügbar.",
   "383fb443fa6bb964": "Diese Umgebung veröffentlicht Agentenaktivität an deine mobilen Clients.",
-  "c7d33908740a914f": "Nowo Connect einrichten",
+  "6f76e8877717a43c": "Better Connect einrichten",
   "087be4f220cd9c0d": "Wird aktiviert…",
   "f60a8d6d329437a6": "Diese Umgebung veröffentlichen",
-  "70ea8bffcf821482": "Diese Umgebung über Nowo Connect für deine anderen Geräte verfügbar machen.",
+  "d883642bf7d840e2": "Diese Umgebung über Better Connect für deine anderen Geräte verfügbar machen.",
   "33a5b339776a29de": "Agentenaktivität veröffentlichen",
   "61b9f342dda10bd9": "Aktivität aus dieser Umgebung an deine mobilen Clients senden, für Push-Benachrichtigungen und Live-Aktivitäten.",
   "597e777d938cc3f1": "Genehmigung für neue Geräte verlangen",
-  "034151e4d115d396": "Geräte, die sich bei deinem Nowo-Connect-Konto anmelden, warten, bis jemand, der hier bereits verbunden ist, sie genehmigt.",
+  "d90105b9ebbc1480": "Geräte, die sich bei deinem Better-Connect-Konto anmelden, warten, bis jemand, der hier bereits verbunden ist, sie genehmigt.",
   "830c0d59f168e295": "Vernetze deine Geräte. Veröffentliche diese Umgebung und verbinde die übrigen, alles an einem Ort.",
   "caaf2ca5395728f5": "Nicht mehr anzeigen",
   "fb4516dffeebe159": "Fertig",
@@ -11732,14 +11732,14 @@
   "cc1b93a186ef9ecd": "Programmdatei wird geprüft",
   "3d8d39f959fa89d0": "Installation wird aktiviert",
   "3b60fb128c3c1e17": "Relay-Client installieren?",
-  "7f86b5ab2d247455": "Nowo Code bereitet diese Umgebung für den sicheren Zugriff über Nowo Connect vor.",
-  "bf488140bb2defa5": "Nowo Code braucht den Relay-Client, um diese Umgebung über Nowo Connect verfügbar zu machen.",
+  "9d82477cf6e6d15a": "Better Code bereitet diese Umgebung für den sicheren Zugriff über Better Connect vor.",
+  "410ccd2081dbde4b": "Better Code braucht den Relay-Client, um diese Umgebung über Better Connect verfügbar zu machen.",
   "6ea64dac7a097177": [["step"], " von ", ["total"]],
   "8ad71d41ce8a808e": "Installationsfortschritt des Relay-Clients",
-  "7c4d4d7e17124bed": "Lass Nowo Code geöffnet, während der Relay-Client installiert wird.",
+  "ad8448cc055f4f32": "Lass Better Code geöffnet, während der Relay-Client installiert wird.",
   "0932e0330e2f409d": "Verwalteter Relay-Client",
-  "a29fc2bd54bd45dd": [
-    "Nowo Code lädt Version",
+  "dcb123f2e34da716": [
+    "Better Code lädt Version",
     " ",
     {
       "i": 1,
@@ -11748,27 +11748,27 @@
     " herunter und installiert sie lokal."
   ],
   "f042fc0f38af7e57": "Herunterladen und installieren",
-  "4d4b614aca1b58a2": [
-    "Verknüpfe Nowo Chat Pro für bis zu ",
+  "828f1035b529a3b0": [
+    "Verknüpfe Better Chat Pro für bis zu ",
     ["pro"],
     " Tunnel oder Premier für bis zu ",
     ["premier"],
     "."
   ],
-  "75ea9441e835ba80": [
-    "Upgrade auf Nowo Chat Pro für bis zu ",
+  "8f0aa8d613349491": [
+    "Upgrade auf Better Chat Pro für bis zu ",
     ["pro"],
     " Tunnel oder Premier für bis zu ",
     ["premier"],
     "."
   ],
-  "942f45429c2da7a5": ["Upgrade auf Nowo Chat Premier für bis zu ", ["premier"], " Tunnel."],
+  "751c8b6cefa23e54": ["Upgrade auf Better Chat Premier für bis zu ", ["premier"], " Tunnel."],
   "72ed38b42795f9db": [["used"], " von ", ["limit"], " Tunneln in Gebrauch"],
-  "f7c16975d3b26ba2": "Nowo-Connect-Tunnel in Gebrauch",
-  "57e6c7df639f791b": "Wechsle zu Tailscale oder hol dir mehr Tunnel, indem du dein Nowo-Chat-Abo verknüpfst (sorry!)",
-  "a373dcac788652b2": "Wechsle zu Tailscale oder hol dir mehr Tunnel mit einem Upgrade deines Nowo-Chat-Abos (sorry!)",
+  "9f40bb53301a9e61": "Better-Connect-Tunnel in Gebrauch",
+  "e2e23e2f7dd28bc5": "Wechsle zu Tailscale oder hol dir mehr Tunnel, indem du dein Better-Chat-Abo verknüpfst (sorry!)",
+  "cc149fea9c3ff05f": "Wechsle zu Tailscale oder hol dir mehr Tunnel mit einem Upgrade deines Better-Chat-Abos (sorry!)",
   "a9a310f1ecb28055": "Wechsle zu Tailscale oder melde eine Umgebung ab, die du nicht mehr nutzt (sorry!)",
-  "740bf2f1cba523ed": "Nowo Chat verknüpfen",
+  "be8868ed89627db6": "Better Chat verknüpfen",
   "15d0b952ce2b6cf7": "Tunnel verwalten",
   "2851d4a61427a90d": "Du hast keine Tunnel mehr (sie kosten uns Geld).",
   "923433741e1c10a2": "Verbunden",
@@ -11791,7 +11791,7 @@
   "be40f211fbbc30c2": "SSH-Verifizierungsabfrage fehlgeschlagen.",
   "525b4957642458df": "Diese SSH-Verifizierungsabfrage ist abgelaufen. Versuche erneut, dich zu verbinden.",
   "f76ea65218a25f9f": "SSH-Verifizierung erforderlich",
-  "5bf95dd3fed579b1": [
+  "aa4faf7aa0ce2059": [
     "Gib das Passwort oder den Verifizierungscode ein, den",
     " ",
     {
@@ -11802,7 +11802,7 @@
         "v": "v"
       }
     },
-    " verlangt. Nowo Code gibt deine Antwort an den lokalen SSH-Prozess weiter und hält sie im Arbeitsspeicher, um sie für diesen Host wiederzuverwenden. Nowo Code schreibt sie nicht auf die Festplatte."
+    " verlangt. Better Code gibt deine Antwort an den lokalen SSH-Prozess weiter und hält sie im Arbeitsspeicher, um sie für diesen Host wiederzuverwenden. Better Code schreibt sie nicht auf die Festplatte."
   ],
   "1c26f62937f27d39": "SSH-Schlüssel können ein Passwort ersetzen, aber dein Server kann trotzdem einen Verifizierungscode verlangen.",
   "542ef10ed251b050": "Zeitüberschreitung beim Faltbefehl.",
@@ -12721,7 +12721,7 @@
   "e97ae06dbdd1bb66": "Zugriff",
   "11940688ec3a7047": "Verbinden",
   "f5ccb1b5c018dcf4": "Verbinde dich zuerst mit einer Umgebung.",
-  "1c6c341032742db7": "Nowo Connect ist in diesem Build nicht verfügbar.",
+  "c20df37d388501fb": "Better Connect ist in diesem Build nicht verfügbar.",
   "3086b6040d9dca6a": "Was kann die App?",
   "b3ef59c48894e675": ["Was darf ", ["app"], " tun?"],
   "d3be0244005cb3ff": "Führt Befehle aus und bearbeitet Dateien, ohne zu fragen",
@@ -12731,28 +12731,28 @@
     "."
   ],
   "cf4ca2ac7999d102": ["Dieses Gerät kann dies auf ", ["environment"], " nicht erteilen."],
-  "a783d2b95b2b36d8": ["Nowo Connect von ", ["environment"], " ist offline"],
-  "0aac4a44dcab72e5": ["Nowo Connect auf ", ["environment"], " kann nicht geprüft werden"],
-  "13f3ee50dc08b3e0": "Bei Nowo Connect anmelden",
+  "5ad3dd1baee46d6a": ["Better Connect von ", ["environment"], " ist offline"],
+  "c362894ddd4cb973": ["Better Connect auf ", ["environment"], " kann nicht geprüft werden"],
+  "d79f4bf8257812a1": "Bei Better Connect anmelden",
   "4f22714726648d59": [
     "Apps wie Poke und Claude laufen in der Cloud. Sie brauchen eine öffentliche Adresse, um ",
     ["environment"],
     " zu erreichen."
   ],
-  "c9f51818dc78938c": [
-    "Nowo Connect gibt ",
+  "05eccc7717548c93": [
+    "Better Connect gibt ",
     ["environment"],
     " diese Adresse. Jede App braucht trotzdem deine Genehmigung."
   ],
   "0433d09e488ada99": ["Verbinde dich zuerst mit ", ["environment"], "."],
-  "8fed9fc3f52160fb": ["Nowo Code auf ", ["environment"], " aktualisieren"],
+  "ff14456696803a39": ["Better Code auf ", ["environment"], " aktualisieren"],
   "77270e69fabec88c": [
     "Dieses Gerät braucht die Berechtigung „Relay anzeigen“ auf ",
     ["environment"],
     "."
   ],
   "a9698336bd4db2c3": ["Lösung: ", ["fix"]],
-  "4ea7aec877dcfb9f": ["Nowo Connect für ", ["environment"], " aktivieren"],
+  "380c20b80e56dcbd": ["Better Connect für ", ["environment"], " aktivieren"],
   "764176096fdf8d5b": [
     ["environment"],
     " erhält eine öffentliche https-Adresse, ohne Router-Einrichtung."
@@ -12760,11 +12760,11 @@
   "8997cba2abc2b94f": "Nur von dir genehmigte Apps können sie nutzen. Du kannst sie in den Einstellungen abschalten.",
   "e0ba31a8b02bd1a8": "Aktivieren",
   "92fb7ae87f357ba8": "Tunnel verwalten",
-  "4d8170990c26f1c4": "Wenn die App die Anmeldeseite öffnet, wähle aus, was sie darf, und genehmige es mit deinem Nowo-Connect-Konto.",
-  "1111453c3902665d": [
+  "d4a85b22688b1d82": "Wenn die App die Anmeldeseite öffnet, wähle aus, was sie darf, und genehmige es mit deinem Better-Connect-Konto.",
+  "be9d6b8ea7b691d2": [
     "Wenn ",
     ["app"],
-    " die Anmeldeseite öffnet, wähle, was es tun darf, und genehmige mit deinem Nowo-Connect-Konto."
+    " die Anmeldeseite öffnet, wähle, was es tun darf, und genehmige mit deinem Better-Connect-Konto."
   ],
   "c9891dc3d7c338f5": "URL",
   "1f2cb8dd96ddd135": "Nachricht",
@@ -12789,10 +12789,10 @@
   "a25aa3b0fd78e5ae": [["label"], " kopieren"],
   "af036929f69c9eca": ["Verknüpft: ", ["environments"]],
   "9ec433045537acfc": "Erneut prüfen",
-  "a0f2f10ada1c5ec4": "Nowo Connect wird geprüft…",
-  "0cafedae4673091c": "Dein Nowo-Connect-Konto hat keine Tunnel mehr.",
-  "9d52a0d91fc70677": [
-    "Starte Nowo Code auf ",
+  "c8d0dec5e22160de": "Better Connect wird geprüft…",
+  "9e9ec2a09cb84241": "Dein Better-Connect-Konto hat keine Tunnel mehr.",
+  "cf1a38313a752391": [
+    "Starte Better Code auf ",
     {
       "i": 1,
       "v": "v"
@@ -12833,15 +12833,15 @@
   "6241613a3f318352": "Öffne die Control UI, dann + und „Plugins“, und wähle „Add MCP server“.",
   "32d4f2bfe10b233d": "Füge die URL ein und wähle Streamable HTTP und OAuth.",
   "5788fa069068d1f3": "Wähle dafür „Sign in“ unter Settings → MCP.",
-  "b9d7757ad3cb44c8": "Füge nowocodexd unter mcp_servers in ~/.hermes/config.yaml hinzu, mit der URL und auth: oauth.",
-  "e8d0caad602cc4a0": "Führe hermes mcp login nowocodexd aus.",
+  "f06849877f66933f": "Füge bettercode unter mcp_servers in ~/.hermes/config.yaml hinzu, mit der URL und auth: oauth.",
+  "6a8a26fc11a48f27": "Führe hermes mcp login bettercode aus.",
   "6ab787ab74ebe25a": "Auf einem Remote-Host füge die finale URL wieder ein, wenn du danach gefragt wirst.",
   "e6f1128f8a926ccc": "Füge einen Remote-MCP-Server mit OAuth hinzu.",
   "40c30cb1f107e528": ["URL kopieren und ", ["app"], " öffnen"],
   "aad799ddb3be5d22": "URL kopiert",
   "066001599b487d19": ["Nachricht kopieren und ", ["app"], " öffnen"],
   "f4b1dbf0f214c2f8": "Nachricht kopiert",
-  "73fd84ad2a6aee25": "Nowo Connect ist nicht erreichbar.",
+  "4e9785c1b21ccd55": "Better Connect ist nicht erreichbar.",
   "78a3e2dfa09aa9e0": "Dieses Medium ist nicht verfügbar. Öffne die Vorschau erneut.",
   "8d312dd412580772": "Verbinde dich erneut mit dieser Umgebung und versuche es noch einmal.",
   "8a46b319e4725444": "Bilder können nicht kopiert werden. Verwende eine sichere Browserverbindung oder speichere das Bild.",
@@ -12886,7 +12886,7 @@
   "4c55f95d7bf70897": "Einstellungen konnten nicht gelesen werden",
   "a88b5d1676f9a308": "Verbindung wird noch hergestellt",
   "a57764994115b134": "Deine gespeicherten Einstellungen konnten nicht geladen werden.",
-  "5bfc088458a7ed01": "Nowo Code konnte diesen Arbeitsbereich nicht bestätigen.",
+  "28bb3680402c3d9e": "Better Code konnte diesen Arbeitsbereich nicht bestätigen.",
   "cc423ba542c74378": "Neu laden",
   "d3552539c76d387a": "Suchlimit erreicht. Einige Projekte oder Unterhaltungen fehlen möglicherweise.",
   "27e2c59b9e59f246": "Diese Verbindung kann keine Projekte oder Thread-Verläufe importieren.",
@@ -12969,9 +12969,9 @@
   ],
   "7f07dbeb56cf7789": ["Projekte konnten nicht erneut geprüft werden. ", ["error"]],
   "37594e7aadec2c39": "Smartphone",
-  "c027d67cf6d4aaa1": "Nowo-Code-App für iPhone und Android",
-  "a70408a41414910d": "Nowo Connect prüfen",
-  "050ec4fbbcd88db6": "Nowo Connect ist aktiv, aber die App kann diesen Computer nicht erreichen.",
+  "54edf45e40c317ab": "Better-Code-App für iPhone und Android",
+  "31180f615b49375a": "Better Connect prüfen",
+  "77cb889b9bd3e23c": "Better Connect ist aktiv, aber die App kann diesen Computer nicht erreichen.",
   "2a87380f9cfca8b4": "Angemeldet. Gib diesen Computer frei, damit die App ihn erreichen kann.",
   "1f756cddcf5cbbd2": "Codex-Einrichtung konnte nicht gespeichert werden",
   "cbd74fb932556cd7": "Prüfe den Befehl und drücke dann Enter, um ihn auszuführen.",
@@ -13026,7 +13026,7 @@
     ]
   ],
   "e91952ce5869d80c": "jetzt",
-  "0e8aadbea01a582c": "Willkommen bei Nowo Code",
+  "510e1df47c9639bb": "Willkommen bei Better Code",
   "85e54785ad23f0a9": [
     {
       "t": "span",
@@ -13052,8 +13052,8 @@
   "41c978af6006ea19": "Weitere Agenten in der ACP Registry",
   "2e2db5059c528f47": "Durchsuchen",
   "53d6f3510e1d2505": "Bring deine Projekte mit",
-  "b00e0cff679fc8f5": [
-    "Nowo Code kann deinen ",
+  "fd9c794f91a812f2": [
+    "Better Code kann deinen ",
     {
       "i": 1,
       "v": "v"
@@ -13078,12 +13078,12 @@
     },
     "-Verlauf"
   ],
-  "1d37eb3b7ec8b5e5": "Nowo Code auf dem Smartphone nutzen",
+  "80221935e0590702": "Better Code auf dem Smartphone nutzen",
   "37c66042ce1906da": "Scanne mit deinem Smartphone, um die App zu holen.",
-  "c204b8e24114ec62": "Nowo Connect konnte nicht geprüft werden.",
+  "a0f4a9cae48fe4e5": "Better Connect konnte nicht geprüft werden.",
   "7b10d40dd15938e5": "Dein Smartphone kann diesen Computer erreichen. Melde dich in der App mit demselben Konto an.",
-  "7efd912e4c4563bf": "Nowo Connect ist für diesen Computer aktiv. Melde dich in der App mit demselben Konto an.",
-  "c104542396911463": "Melde dich hier bei Nowo Connect an und dann in der App mit demselben Konto.",
+  "b7f59f6072edd45c": "Better Connect ist für diesen Computer aktiv. Melde dich in der App mit demselben Konto an.",
+  "c72a6d56ca034298": "Melde dich hier bei Better Connect an und dann in der App mit demselben Konto.",
   "2eb756ce7da7d95d": "Bereit",
   "fc05a3512bf05489": "Wird geprüft…",
   "8ea6b18a95b11d41": [
@@ -13101,7 +13101,7 @@
     "in diesem Terminal aus."
   ],
   "9d9b9624c7bd95df": "Andere Ordner",
-  "522c3e6e9311e162": [
+  "3cac6c8f78b4c662": [
     "Zu ",
     {
       "i": 1,
@@ -13112,16 +13112,16 @@
     {
       "t": "code",
       "i": 2,
-      "c": "nowo"
+      "c": "better"
     },
     " zu verwenden."
   ],
-  "4ca72a62ed481c8c": [
+  "26fe94f644c7d0d1": [
     "Verwende ",
     {
       "t": "code",
       "i": 1,
-      "c": "nowo"
+      "c": "better"
     },
     " in jedem Terminal. Fügt eine Zeile zu",
     " ",
@@ -13183,7 +13183,7 @@
   ],
   "ea8745cfdf25286d": "Cookies löschen",
   "2f7b5572591cd41e": "Cache leeren",
-  "20d0b9289fe5267a": "Die Vorschau ist nur in der Nowo-Code-Desktop-App verfügbar.",
+  "bef1871aaba9d53e": "Die Vorschau ist nur in der Better-Code-Desktop-App verfügbar.",
   "4c3c081c81a78125": "Kopple diesen Client erneut mit Vorschauzugriff, um Browservorschauen zu steuern.",
   "62b5ae473fdf126c": [["url"], " aus dem Verlauf entfernen"],
   "88520f583bd9918c": "Details ausblenden",
@@ -13252,7 +13252,7 @@
   "b0a1af4e89b4e8f3": "Das ausgewählte Element konnte nicht erfasst werden",
   "41ac21fdaa637d6d": "Die Anmerkung wurde ohne Screenshot behalten.",
   "9549a160004549ab": "Die Seite wurde nicht geladen. Auswählen ist erst möglich, wenn die Seite gerendert ist",
-  "ee27b35f1e0534fc": "Dieser Tab ist in der Nowo-Code-Desktop-App geöffnet.",
+  "8374b5d1fa27b2f6": "Dieser Tab ist in der Better-Code-Desktop-App geöffnet.",
   "f106196e1bc1a00a": "Vorschau kann nicht ausgelagert werden",
   "0e3e43dd1a4b9723": "Schwebende Browservorschau",
   "8e68e7854bab1b9f": "Ausgelagerte Vorschau schließen",
@@ -13283,23 +13283,23 @@
   "38227f5b6b4c543f": "Diesen Prompt öffnen",
   "167cf684e9d85641": "Er öffnet sich als Entwurf. Nichts läuft, bevor du auf Senden drückst.",
   "7c0f0bd5e505a698": "Diesen Thread öffnen",
-  "edf06efc7904753b": "Er öffnet sich in Nowo Code, wenn du mit dem Rechner verbunden bist, auf dem er läuft.",
+  "c8dda51bf17470ce": "Er öffnet sich in Better Code, wenn du mit dem Rechner verbunden bist, auf dem er läuft.",
   "cbc73ea0c2e9b6cb": "Öffnet einen deiner Threads.",
   "368639f5fb5b6e49": ["Pull Request ", ["pullRequest"]],
   "b70691c3397cbb6f": ["Repository ", ["repository"]],
   "cd186c9e57ca07aa": ["Modell ", ["model"]],
-  "0e89f0cd65e42cab": [
+  "849670a4c111752f": [
     [
       "count",
       "plural",
       {
         "one": [
-          "Nowo Code hat ",
+          "Better Code hat ",
           ["count"],
           " verstecktes Zeichen entfernt. Lies den Prompt, bevor du ihn sendest."
         ],
         "other": [
-          "Nowo Code hat ",
+          "Better Code hat ",
           ["count"],
           " versteckte Zeichen entfernt. Lies den Prompt, bevor du ihn sendest."
         ]
@@ -13310,7 +13310,7 @@
   "60abb7032bfcfda5": "In der Desktop-App öffnen",
   "74da45ffb53c3ab1": "Dieser Prompt enthielt versteckte Zeichen und ist möglicherweise bösartig",
   "2053d7c11214c657": "Hier fortfahren",
-  "a211282e3e629f39": "Nowo Code holen",
+  "b986678d484ad219": "Better Code holen",
   "d2e48075c05360e5": "Meine Auswahl merken",
   "f3498c9e655a4498": [
     "Der Link verlangte ",
@@ -13325,7 +13325,7 @@
     " hier nicht anbietet, daher wird dessen Standardmodell verwendet."
   ],
   "4b20f4873b1cf837": "Keiner deiner Rechner kann gerade einen Thread ohne Projekt starten.",
-  "c35024217b9d9323": "Dieser Rechner kann nicht über einen Link klonen. Aktualisiere Nowo Code darauf oder klone das Repository über die Befehlspalette.",
+  "89e69e6a68db27d2": "Dieser Rechner kann nicht über einen Link klonen. Aktualisiere Better Code darauf oder klone das Repository über die Befehlspalette.",
   "d15324f768b3e25e": "Das Klonen wurde gestartet, aber das Projekt ist nicht erschienen.",
   "59be9c259fa76f57": [["repository"], " wird geklont"],
   "1fe57bd1a1dcff23": "Öffne diesen Link erneut, wenn das Klonen abgeschlossen ist.",
@@ -14927,7 +14927,7 @@
   "a29603c0eaad2794": "Pull Requests durchsuchen oder label:bug",
   "15ee8bc75c1646fe": "Wähle zuerst einen Pull Request",
   "73b5306b70c02abc": "Pull Requests werden geladen…",
-  "64dbea97c3fef861": "Aktualisiere deine Nowo-Code-Server, um Pull Requests zu durchsuchen.",
+  "ccb45eb58b47a0f0": "Aktualisiere deine Better-Code-Server, um Pull Requests zu durchsuchen.",
   "afacf4f25b6a2a2a": [["error"], " Die zuletzt geladenen Pull Requests werden angezeigt."],
   "0dbb6316a2cd3f42": "Pull Requests werden aktualisiert",
   "46980a32845968e2": "Weitere werden geladen",
@@ -15334,7 +15334,7 @@
   "20f3cb39c1f669d7": "ACP-Anbieter konnte nicht deaktiviert werden",
   "47d6ece51d3ebbb2": "Abmelden vom ACP-Agenten fehlgeschlagen",
   "d625821545e3ae43": "Native Sitzungen",
-  "42b57cb9aa4b464f": "Unterhaltungen des Agenten als Nowo-Threads fortsetzen.",
+  "cad5e7eb471fbb22": "Unterhaltungen des Agenten als Better-Threads fortsetzen.",
   "e516960215bf709e": "Füge ein Projekt hinzu, bevor du Sitzungen importierst.",
   "8b3cdd5bc557db66": "Wird abgemeldet",
   "5271f62a8c9e39ef": "Abmelden",
@@ -15383,18 +15383,18 @@
   "5cfe84c84ebab779": ["Mit ", ["environment"], " verbinden"],
   "92d06a062c5b5236": "Umgebung hinzufügen",
   "57523972fdd8efe5": "Kopple diesen Rechner erneut über eine andere Adresse, etwa seinen Tailscale-Namen. Er wird den vorhandenen Routen hinzugefügt, statt einen zweiten Rechner anzulegen.",
-  "244b7ece631973b6": [
+  "79cc64fc3ab81b79": [
     "Erstelle auf ",
     ["environment"],
-    " einen Kopplungscode, in dessen Einstellungen → Freigabe & Zugriff oder mit `nowo auth pairing create`, und gib ihn hier ein."
+    " einen Kopplungscode, in dessen Einstellungen → Freigabe & Zugriff oder mit `better auth pairing create`, und gib ihn hier ein."
   ],
   "b8202934a70c3f04": "Eine weitere Umgebung mit diesem Client koppeln.",
   "6376c778fad07067": "Gib einen Backend-Host und einen Kopplungscode ein.",
   "b9ef8b708adba03c": "Lokale SSH-Konfiguration, Agent und Tunnel für das Backend verwenden.",
   "e147ee6a5a38e6cd": "Host",
   "5e11277c0af743da": "Füge hier eine vollständige Kopplungs-URL ein, um beide Felder automatisch auszufüllen.",
-  "302dda27f02eb8d7": "Dieser Rechner ist in deinem Nowo-Connect-Konto. Verwende ihn als Ausweichroute.",
-  "9e22a905ea496b4e": "Nowo Connect hinzufügen",
+  "539f6430be841ff1": "Dieser Rechner ist in deinem Better-Connect-Konto. Verwende ihn als Ausweichroute.",
+  "ef2a67aae7021c44": "Better Connect hinzufügen",
   "5cb52026e1ff75f1": "SSH-Host oder Alias",
   "41f365a84e96f8ec": "Hosts werden geladen…",
   "1c39480bc32ff60c": [
@@ -15678,7 +15678,7 @@
   "5247ed94e26abd56": "Branch-Benennung auf Standard zurücksetzen",
   "9a835a956650e76e": "Benennung von Worktree-Branches",
   "74676ac4a7cd9524": "Branch-Präfix",
-  "739a6d81d676cd86": "Zum Beispiel ergibt nowo oder nowo/ den Namen nowo/add-search. Leer lassen für kein Präfix.",
+  "3414890b894f8467": "Zum Beispiel ergibt better oder better/ den Namen better/add-search. Leer lassen für kein Präfix.",
   "d6f4fc131b68cf58": "Branch-Präfix auf Standard zurücksetzen",
   "b61b6fd318d4cd4c": "Kein Präfix",
   "ea59a37d51ad7dd7": "Anweisungen zur Branch-Benennung",
@@ -15701,8 +15701,8 @@
   "cd5e05a529847cb4": "Systemeinstellungen konnten nicht geöffnet werden. Versuche „Erlauben“ erneut.",
   "47fc369e9a4a7dd4": "Festplattenvollzugriff",
   "a7d90441942c4c42": ["Cookies von ", ["browser"], " für diesen Import lesen."],
-  "8ba859956dde30e3": "Der Zugriff ist weiterhin erforderlich. Beende Nowo Code und öffne es erneut, falls du ihn gerade erlaubt hast, und wiederhole dann den Import.",
-  "891f45c4fb433bc8": "Falls der Zugriff nach dem Erlauben nicht übernommen wird, beende Nowo Code, öffne es erneut und wiederhole dann den Import.",
+  "07d128729be99802": "Der Zugriff ist weiterhin erforderlich. Beende Better Code und öffne es erneut, falls du ihn gerade erlaubt hast, und wiederhole dann den Import.",
+  "e051ce6a8242ef2f": "Falls der Zugriff nach dem Erlauben nicht übernommen wird, beende Better Code, öffne es erneut und wiederhole dann den Import.",
   "e4955b221bd7c8ed": "Du hast das Profillimit erreicht. Wähle ein vorhandenes Profil für den Import.",
   "85ad4f28189b521f": "Von",
   "d61bde17529b8cf1": "Nach",
@@ -15778,21 +15778,21 @@
     " ist geöffnet, daher können seine Cookies noch nicht gelesen werden. Beende es und fahre dann fort."
   ],
   "33e46d95a6e43975": "Ich habe es beendet",
-  "ca441ec29a16a99e": [
-    "Nowo Code die Cookies von ",
+  "1daeb4bdf7284c6c": [
+    "Better Code die Cookies von ",
     {
       "i": 1,
       "v": "v"
     },
     " lesen lassen"
   ],
-  "dee19fe75bfff440": [
+  "b8631f83842c5591": [
     "Um Cookies aus ",
     {
       "i": 1,
       "v": "v"
     },
-    " zu importieren, braucht Nowo Code Festplattenvollzugriff. Aktiviere ihn in den Systemeinstellungen und kehre dann zurück, um den Import abzuschließen. Nach dem Import kannst du ihn wieder entziehen."
+    " zu importieren, braucht Better Code Festplattenvollzugriff. Aktiviere ihn in den Systemeinstellungen und kehre dann zurück, um den Import abzuschließen. Nach dem Import kannst du ihn wieder entziehen."
   ],
   "defcbc970d66a405": [
     "Aus ",
@@ -15849,7 +15849,7 @@
   "23c1cb8450787fa4": "Änderungen werden vorbereitet…",
   "e5303c69b96c06dc": "Änderungen prüfen",
   "c2ab637b0bf64772": "Verbindung mit deinem Desktop…",
-  "b15ab3427577993a": "Starte Nowo Code neu, um die Einrichtung des Tastenkürzels abzuschließen.",
+  "2aeb553485d53c0d": "Starte Better Code neu, um die Einrichtung des Tastenkürzels abzuschließen.",
   "85474a0da7454f91": "Verwende die Tastenkürzel-Einstellungsdatei deines Desktops. Ein eigenes --config oder NIRI_CONFIG kann ihren Ort ändern.",
   "b62fb1454a000d47": "Verwende die Tastenkürzel-Einstellungsdatei deines Desktops. Unter Omarchy verwende deine eigene Bindings-Datei, nicht die Standarddatei.",
   "1fea9b88e86bfcea": ["Sicherung: ", ["path"]],
@@ -15863,10 +15863,10 @@
   "256a718904049152": "Tastenkürzel",
   "8e69f303e7e62311": "Drücke dein Tastenkürzel. Esc bricht ab.",
   "8ab8ef3dc5c9ccbe": "Nur diese Änderungen werden gespeichert. Wir behalten eine Sicherung.",
-  "a21c641e8e17a37d": "Erlaube Nowo Code, deine Desktop-Einstellungen zu lesen. Du prüfst alle Änderungen hier, bevor sie gespeichert werden.",
+  "fff1138b3a6dcbf0": "Erlaube Better Code, deine Desktop-Einstellungen zu lesen. Du prüfst alle Änderungen hier, bevor sie gespeichert werden.",
   "0f3ce8b38a3b806f": "Fehlerbehebung",
   "b472a7b2482b54bf": "Einstellungsdatei",
-  "7402d7c5b7d3c100": "Nowo Code liest auch alle Dateien, die diese Datei einbindet.",
+  "f3952415a46157be": "Better Code liest auch alle Dateien, die diese Datei einbindet.",
   "527020f2ae8b43af": [
     "Verknüpft mit ",
     {
@@ -15879,14 +15879,14 @@
   "e1fcc4b74faaae02": "Tastenkürzel entfernen…",
   "efa55bbb1d3aa45e": "Änderungen prüfen",
   "3e02b74615e20d82": "Manuelle Einrichtung",
-  "20bb96cce88b2d08": [
-    "Deaktiviere die Aufnahme in Nowo Code, um sie zu beenden. Entferne das Tastenkürzel aus ",
+  "8323cdb3ef354a25": [
+    "Turn capture off in Better Code to stop it. Remove the shortcut from",
+    " ",
     {
       "i": 1,
       "v": "v"
     },
-    ", ",
-    "um die Tasten freizugeben."
+    " to free up the keys."
   ],
   "4bf700ad94c0c486": "Ich habe das Tastenkürzel hinzugefügt",
   "cfbbe439fd61d6dd": "Zu verbindendes ChatGPT-Konto",
@@ -15896,7 +15896,7 @@
   "647aa17e2ff223b1": "Verbindung entfernen",
   "182883a609f139c2": "Mit ChatGPT fortfahren",
   "6b9b6ebc5d641bc1": "Dein ChatGPT-Abo ist verbunden",
-  "69783a032233149e": "Berechtigte Nutzung in Nowo Code läuft über dein ChatGPT-Abo. Verwalte deine geteilte Nutzung und Guthabeneinstellungen in ChatGPT.",
+  "ee7ba65347e2e5cf": "Berechtigte Nutzung in Better Code läuft über dein ChatGPT-Abo. Verwalte deine geteilte Nutzung und Guthabeneinstellungen in ChatGPT.",
   "9fab133b45263f32": [
     {
       "i": 1,
@@ -15908,15 +15908,15 @@
       "v": "v"
     }
   ],
-  "6bdd04882bec9fe1": "nowo konnte nicht installiert werden",
-  "d26fac6ad90f0d2b": "nowo konnte nicht entfernt werden",
-  "d16b1a35c3e559fb": "nowo konnte nicht zu PATH hinzugefügt werden",
-  "95d7e4b0d36d0f8a": [
-    "Ein anderes nowo unter ",
+  "ab02427f6be91b90": "better konnte nicht installiert werden",
+  "97a26f466c0f0b66": "better konnte nicht entfernt werden",
+  "35c166b1c84b445f": "better konnte nicht zu PATH hinzugefügt werden",
+  "8c003206fc440c18": [
+    "Ein anderes better unter ",
     ["path"],
-    " wird in einem neuen Terminal zuerst ausgeführt. Entferne es, um das von Nowo Code zu verwenden."
+    " wird in einem neuen Terminal zuerst ausgeführt. Entferne es, um das von Better Code zu verwenden."
   ],
-  "fba63881eab3bca3": "Die CLI von Nowo Code als `nowo` in jedem Terminal ausführen.",
+  "7fc83ea2d59302b6": "Die CLI von Better Code als `better` in jedem Terminal ausführen.",
   "497204e7b2dfae2d": [
     "Installiert unter ",
     ["path"],
@@ -15930,13 +15930,13 @@
     " zu PATH hinzugefügt. Öffne ein neues Terminal, um es zu verwenden."
   ],
   "0f4950bf5da43e32": ["Installiert unter ", ["path"], ", das noch nicht in deinem PATH ist."],
-  "35e337ae6941bd1e": [
+  "d6800475e47c6131": [
     "Installiert unter ",
     ["path"],
-    ", das noch nicht in deinem PATH ist. Füge den Ordner zu deinem PATH hinzu, um `nowo` auszuführen."
+    ", das noch nicht in deinem PATH ist. Füge den Ordner zu deinem PATH hinzu, um `better` auszuführen."
   ],
-  "8424bc23895145e0": "Entfernen",
-  "eaad94b6a2e93e79": "Installieren",
+  "79240fdb76ca83da": "Entfernen",
+  "94e03f1c9903f8f9": "Installieren",
   "73076e4b1abe7154": "OpenRouter-Modell",
   "3dd684fce2f7fd48": "Transkriptionsmodelle durchsuchen",
   "d6a83a50104ff552": "Diese Änderung konnte nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.",
@@ -16042,10 +16042,10 @@
   "73e395d4cb08ad28": "Codex wird installiert.",
   "2d911c334e9f2a0d": "Codex wird geprüft.",
   "cbbe7293960a5d6f": ["Verwendet dein installiertes Codex · v", ["version"], "."],
-  "66848ca77ac8d3d7": ["Verwaltet von Nowo Code · v", ["version"], "."],
+  "a3746ede039cd3a3": ["Verwaltet von Better Code · v", ["version"], "."],
   "ce84e0c74d921247": "Verwendet dein installiertes Codex.",
-  "e33e01e581c3d3ac": "Verwaltet von Nowo Code.",
-  "02ac16d7a00ef5df": "Nowo Code lädt Codex für dich herunter und verwaltet es.",
+  "18173ef441309d7f": "Verwaltet von Better Code.",
+  "141337e3c55d0458": "Better Code lädt Codex für dich herunter und verwaltet es.",
   "66f98835467ce801": "Anmeldung wird abgeschlossen...",
   "222f13f4adfb81ed": ["Fahre bei OpenAI als ", ["email"], " fort."],
   "ba40572040ee5f0f": "Schließe die Anmeldung in deinem Browser ab.",
@@ -16065,7 +16065,7 @@
   "9556324c52e143d4": "Codex-Einrichtung",
   "564d9e9e3de4ea8d": "Der Einrichtungsstatus von Codex konnte nicht gelesen werden. Verbinde dich neu und versuche es erneut.",
   "9a12ec418f919ea5": "Programmpfad",
-  "faf66e2eee3df336": "Von Nowo Code ausgewählt.",
+  "f8ff657bf415f3b6": "Von Better Code ausgewählt.",
   "5154ad8f04662671": "Codex-Programmpfad",
   "3dade534f028d632": "Laufzeitpfad konnte nicht gelesen werden",
   "9fe8ab688d5a67b8": "CODEX_HOME-Pfad",
@@ -16091,15 +16091,15 @@
   "71adc93e24141120": "Wird geprüft...",
   "adb02e7b08c65a4a": "Mit ChatGPT fortfahren",
   "ad6392ce4488c5dc": "Vorhandene CLI verwenden",
-  "fe1e8e8ec3af1cc4": "Wenn die Anmeldung nicht zu Nowo Code zurückkehrt, füge die URL der letzten localhost-Seite ein.",
+  "ed620e0a541cf402": "Wenn die Anmeldung nicht zu Better Code zurückkehrt, füge die URL der letzten localhost-Seite ein.",
   "90f46dbf8782cfde": "Verbinden",
   "2c2103f711ffceb5": "Anmeldung im Browser versuchen",
   "f2400365e53495c3": "Andere Verbindungswege",
-  "b75613377cd1e126": "Nowo Desktop für automatische Rückkehr verwenden",
+  "7313ccfe1c65f335": "Better Desktop für automatische Rückkehr verwenden",
   "ee07cdc25d1562d0": "Codex aktualisieren",
   "c4e68ca143d1cb28": "Konto wechseln",
   "d356add77d113720": "Trennen",
-  "35fd397585902764": "Nowo-Connect-Geräte",
+  "b73710a4cf1910e0": "Better-Connect-Geräte",
   "9cadf972da80c2d7": [["name"], " widerrufen?"],
   "495adccdce09ec07": "Das Gerät konnte nicht widerrufen werden",
   "485d8d60c22f0aaa": [
@@ -16130,7 +16130,7 @@
       "v": "v"
     }
   ],
-  "3699fd44949dff87": "Noch kein Gerät hat sich über Nowo Connect verbunden.",
+  "7a532331d6b94268": "Noch kein Gerät hat sich über Better Connect verbunden.",
   "4de11659532e840c": "Fehlgeschlagen",
   "1bd6cbce8aeaade3": "Nicht geprüft",
   "7c40c7c6662797ee": "Die Zwischenablage-API ist beim Kopieren der Verbindungsdiagnose nicht verfügbar.",
@@ -16234,7 +16234,7 @@
   "4b3ae2362abf9fda": "WSL-Backend",
   "40054beb65cb31c5": "(Standard)",
   "d239ed7c6e542da6": "Nur WSL",
-  "7b098e9f4f483640": "Nur das WSL-Backend ausführen. Nowo Code startet neu, wenn sich dies ändert.",
+  "a874a930979a1181": "Nur das WSL-Backend ausführen. Better Code startet neu, wenn sich dies ändert.",
   "ba3bf51fa2a6ae22": "Nur WSL ausführen",
   "6a8d63ab52d247dd": "Tailscale Serve verwenden, um dieses Backend über eine MagicDNS-HTTPS-URL freizugeben.",
   "98d6a6eacdf5ff2b": "Tailscale HTTPS aktivieren",
@@ -16261,8 +16261,8 @@
   "a353886ba6693ab7": "Autorisierte Clients",
   "320abbac2c297ca3": "Netzwerkzugriff aktivieren?",
   "e3f8e8aa11137a18": "Netzwerkzugriff deaktivieren?",
-  "9d974fd3147b4ff9": "Lass deine anderen Geräte sich über das Netzwerk mit Nowo Code verbinden. Kopple Geräte, um ihnen Zugriff zu geben. Nowo Code wird neu gestartet.",
-  "ede6f4a5b62d9eb2": "Über dein lokales Netzwerk verbundene Geräte werden getrennt. Bestehende Tunnel wie Nowo Connect oder Tailscale HTTPS funktionieren weiter. Nowo Code wird neu gestartet.",
+  "00589f1ab1867de9": "Lass deine anderen Geräte sich über das Netzwerk mit Better Code verbinden. Kopple Geräte, um ihnen Zugriff zu geben. Better Code wird neu gestartet.",
+  "0fa76c254c6bfcc9": "Über dein lokales Netzwerk verbundene Geräte werden getrennt. Bestehende Tunnel wie Better Connect oder Tailscale HTTPS funktionieren weiter. Better Code wird neu gestartet.",
   "cbe80eca0e698d0a": "Neu starten und aktivieren",
   "2628614d596fcd69": "Neu starten und deaktivieren",
   "a2d5eb6f5a1d67ea": "WSL deaktivieren und zu Windows zurückwechseln?",
@@ -16271,12 +16271,12 @@
   "25514bc3306419ab": "WSL-Backend starten",
   "05274816cd0b8669": "Nur das WSL-Backend ausführen?",
   "c3e67c8230a47a12": "Windows-Backend wieder aktivieren?",
-  "3e7daffda88a1233": "Nowo Code startet mit dem Windows-Backend neu. Threads und Projekte, die in WSL geöffnet wurden, bleiben sicher in der Distribution und sind wieder verfügbar, wenn du WSL erneut aktivierst.",
-  "aae02fb65b5f1b60": "Das WSL-Backend wird gestoppt. Threads und Projekte, die in WSL geöffnet wurden, bleiben sicher in der Distribution, sind in Nowo Code aber nicht verfügbar, bis du WSL erneut aktivierst.",
-  "2b77c4ae8d7fea59": "Nowo Code startet das WSL-Backend mit der neuen Distribution neu. Sitzungen, die noch in der aktuellen Distribution laufen, werden unterbrochen.",
+  "94d6408008daaa87": "Better Code startet mit dem Windows-Backend neu. Threads und Projekte, die in WSL geöffnet wurden, bleiben sicher in der Distribution und sind wieder verfügbar, wenn du WSL erneut aktivierst.",
+  "8b0deba0dea1f9e1": "Das WSL-Backend wird gestoppt. Threads und Projekte, die in WSL geöffnet wurden, bleiben sicher in der Distribution, sind in Better Code aber nicht verfügbar, bis du WSL erneut aktivierst.",
+  "76112e4142931f68": "Better Code startet das WSL-Backend mit der neuen Distribution neu. Sitzungen, die noch in der aktuellen Distribution laufen, werden unterbrochen.",
   "bf5ef5a44a36a059": "Das WSL-Backend neben dem Windows-Backend ausführen oder das Windows-Backend stoppen und nur WSL verwenden? Du kannst das später in den Einstellungen ändern.",
-  "aa692a58529e4767": "Nowo Code startet neu und startet nur das WSL-Backend. Deine Projekte auf der Windows-Seite sind nicht zugänglich, bis du dies wieder ausschaltest.",
-  "8beaaa6739bf46de": "Nowo Code startet neu und bringt das Windows-Backend neben WSL wieder hoch.",
+  "e8c9135242950eb8": "Better Code startet neu und startet nur das WSL-Backend. Deine Projekte auf der Windows-Seite sind nicht zugänglich, bis du dies wieder ausschaltest.",
+  "fb57adc53b220ba4": "Better Code startet neu und bringt das Windows-Backend neben WSL wieder hoch.",
   "033c5775e5fb5b00": "Nur WSL verwenden",
   "c920939b5c6dd8af": "Beide Backends ausführen",
   "81c78109f4ae0e38": "Zu Windows wechseln",
@@ -16305,10 +16305,10 @@
   "5efa21c55ba2ac54": "Diese Verbindung kann Zugriffslinks erstellen, aber keine autorisierten Clients anzeigen.",
   "40335d08877bc746": "Wird angewendet…",
   "84fc63fcbcce915e": "Tailscale HTTPS deaktivieren?",
-  "cd3659b700a36fa1": "Nowo Code startet das lokale Backend ohne Tailscale Serve neu.",
+  "354bc32fbeba2ff2": "Better Code startet das lokale Backend ohne Tailscale Serve neu.",
   "336b538d6e55ed78": "Wird neu gestartet…",
   "cd7ad8d91a063d09": "Tailscale HTTPS einrichten?",
-  "f935d48b45fb0e28": "Nowo Code startet das lokale Backend mit aktiviertem Tailscale Serve neu und bittet Tailscale, HTTPS-Verkehr an dieses Backend weiterzuleiten.",
+  "b2ba5487628bf478": "Better Code startet das lokale Backend mit aktiviertem Tailscale Serve neu und bittet Tailscale, HTTPS-Verkehr an dieses Backend weiterzuleiten.",
   "2a0148ea9068a814": "HTTPS-Port",
   "7f4f2ba57d3d1c76": "Gib einen Port von 1 bis 65535 ein.",
   "82af9c66caf2f40c": "HTTPS-Endpunkt",
@@ -16340,13 +16340,13 @@
   "60edca873aeab5aa": "Diese Datenbanken belegen noch Speicher, der durch die Verlaufsbereinigung frei wurde. Führe den Befehl auf jedem Rechner aus, um ihn zurückzugewinnen. Dabei wird der Hintergrunddienst neu gestartet. Beende zuerst die Desktop-App, falls sie die Umgebung hostet.",
   "63e94f9165c2d8be": [["amount"], " auf ", ["environment"]],
   "5e566004b35a229c": [["amount"], " auf ", ["environment"], " wird zurückgewonnen"],
-  "aadece5e53a5f6e1": [
-    "Nowo Code wird dort neu gestartet und ist in etwa ",
+  "50024851b4ae739e": [
+    "Better Code wird dort neu gestartet und ist in etwa ",
     ["minutes"],
     " Min. wieder da."
   ],
   "891e6a0042a5823d": ["Speicher auf ", ["environment"], " konnte nicht zurückgewonnen werden"],
-  "0dba1e87257ed78a": ["Startet Nowo Code dort neu. Es ist etwa ", ["minutes"], " Min. offline."],
+  "b419bb3e267063fc": ["Startet Better Code dort neu. Es ist etwa ", ["minutes"], " Min. offline."],
   "127d03b4d22e1c7e": ["Der letzte Versuch ist fehlgeschlagen: ", ["reason"]],
   "2b083cdcf213ce2f": "Zurückgewinnen",
   "32441d85d8403ba4": "Befehl kopieren",
@@ -16362,8 +16362,8 @@
     },
     " zurückgewinnen?"
   ],
-  "dd83451a2c5d85da": [
-    "Nowo Code auf ",
+  "5efeee49abc9aa0d": [
+    "Better Code auf ",
     {
       "i": 1,
       "v": "v"
@@ -16482,7 +16482,7 @@
   "e2ac02a6e1c73828": [["signal"], " konnte nicht gesendet werden."],
   "ce6972cd8f367f64": [["signal"], " konnte nicht gesendet werden"],
   "ffdd21efa04271ce": "Prozess wurde bereits beendet",
-  "804cee9525964204": "Der Prozess ist kein Unterprozess des Nowo-Servers. Er wurde möglicherweise bereits beendet.",
+  "04aae1f9da03a467": "Der Prozess ist kein Unterprozess des Better-Servers. Er wurde möglicherweise bereits beendet.",
   "ed33043f6024489c": "Verbinde eine Umgebung, um die Diagnose zu sehen.",
   "09dcfad3da6317c4": "Diagnosezugriff wird geprüft…",
   "3eb589386105b027": "Laufende Prozesse",
@@ -16497,7 +16497,7 @@
   "d489f6ab9a0ef0cd": "Ressourcenverlauf",
   "2f19f17367b3ab23": "Ressourcenverlauf aktualisieren",
   "cb4cf9fd738f6d4d": "CPU-Zeit",
-  "3a078eeaff5703a1": "Ungefähre aktive CPU-Zeit des Nowo-Server-Stammprozesses und seiner Unterprozesse im gewählten Zeitraum. Sie wächst nur, solange erfasste Prozesse CPU nutzen, und ältere Messwerte fallen heraus, wenn sich das Zeitfenster verschiebt.",
+  "9baafbf393b2ce3b": "Ungefähre aktive CPU-Zeit des Better-Server-Stammprozesses und seiner Unterprozesse im gewählten Zeitraum. Sie wächst nur, solange erfasste Prozesse CPU nutzen, und ältere Messwerte fallen heraus, wenn sich das Zeitfenster verschiebt.",
   "683c45c1912cd9de": "Messwerte",
   "c3b9d0afcb711282": "Vom Server im Speicher gehaltene Prozessmesswerte. Der Server misst nur, solange die Diagnose geöffnet ist, und die Werte werden beim Neustart des Servers zurückgesetzt.",
   "6fc1033f8bf7f4ed": "Intervall",
@@ -16717,9 +16717,9 @@
       }
     ]
   ],
-  "773e45dec4945135": [
+  "44be1d76638f6828": [
     ["label"],
-    ", in deinem Nowo-Connect-Konto, dieser App nicht hinzugefügt. ",
+    ", in deinem Better-Connect-Konto, dieser App nicht hinzugefügt. ",
     ["status"]
   ],
   "386326d53cb75a3d": [["status"], ". Verknüpfungen unbekannt"],
@@ -16974,9 +16974,9 @@
   "82af8a0e0d14fc69": "Benutzerdefinierte Such-URL",
   "31d7676b713825e4": "Setze %s an die Stelle der Suchbegriffe.",
   "a34a786b38317a5a": "Gib eine http- oder https-URL mit %s ein. Bis dahin wird DuckDuckGo verwendet.",
-  "90bc35e827ed7904": "Ein Klick auf einen Pull-Request-Link öffnet ihn in Nowo Code. Schalte das aus, um Pull-Request-Links wie andere Links bei deinem Git-Host zu öffnen.",
-  "1f7d6e0c5b48ff35": "Pull Requests in Nowo Code öffnen auf Standard zurücksetzen",
-  "3d2e6484ac746c8a": "Pull Requests in Nowo Code öffnen",
+  "7fbb2721808985fc": "Ein Klick auf einen Pull-Request-Link öffnet ihn in Better Code. Schalte das aus, um Pull-Request-Links wie andere Links bei deinem Git-Host zu öffnen.",
+  "b62b21b550992b55": "Pull Requests in Better Code öffnen auf Standard zurücksetzen",
+  "da39662e7cbeb76a": "Pull Requests in Better Code öffnen",
   "62017ef7b25bf4cd": "Geräteeinstellungen nicht in allen Umgebungen gespeichert",
   "1fa14cc049b3d8bc": [["environments"], " konnte nicht aktualisiert werden."],
   "b54d5742ca89d371": "Aktualisieren",
@@ -17197,7 +17197,7 @@
   "0d1271defa812dae": "keybindings.json öffnen",
   "ba861fd9cbf4595e": "Verbinde eine Umgebung, um Tastenkürzel zu ändern.",
   "d2579ef5c9a5da83": "Diese Verbindung kann Tastenkürzel anzeigen, aber nicht ändern.",
-  "6bcc7072f575b0ae": "Nowo Code erkennt diese Bedingung noch nicht. Sie kann trotzdem gespeichert werden, greift aber möglicherweise nicht, sofern die Laufzeit sie nicht bereitstellt.",
+  "89d1a64ee728e97c": "Better Code erkennt diese Bedingung noch nicht. Sie kann trotzdem gespeichert werden, greift aber möglicherweise nicht, sofern die Laufzeit sie nicht bereitstellt.",
   "be1f3ea0fa490562": "Wenn beide Bedingungen zutreffen können, gewinnt die zuletzt passende Zuweisung.",
   "bc73d7a0c9ccc021": "Korrigiere den Ausdruck oben, um visuell weiterzubearbeiten.",
   "7189314b73d9fe61": "Nicht zugewiesen",
@@ -17208,18 +17208,18 @@
   "30744965b7824336": "Aus",
   "67b629d0f2dcabdb": "Wenn ich darum bitte",
   "7649181bd2173f19": "Automatisch",
-  "5779cbfffd440031": "Agenten senden kein Feedback an das Nowo-Team.",
-  "e40e986cc2f8d862": "Wenn du darum bittest, zeigen Agenten dir einen kurzen Bericht über Nowo Code und senden ihn mit deiner Zustimmung an das Nowo-Team.",
-  "0ef9f9c8126a1207": "Agenten melden auch selbstständig Probleme mit Nowo Code, auf die sie stoßen, etwa ein fehlgeschlagenes Nowo-Tool.",
+  "c0d6b2060e40b993": "Agenten senden kein Feedback an das Better-Team.",
+  "c7a1c819b538dd83": "Wenn du darum bittest, zeigen Agenten dir einen kurzen Bericht über Better Code und senden ihn mit deiner Zustimmung an das Better-Team.",
+  "edb059c7107099de": "Agenten melden auch selbstständig Probleme mit Better Code, auf die sie stoßen, etwa ein fehlgeschlagenes Better-Tool.",
   "9d32746c0e493ffb": "Beta",
   "305873990baf4738": "Threads in der Seitenleiste in Projektordnern gruppieren. Angeheftete Threads bleiben oben, Zurückgestellte und Erledigte bleiben unter den Ordnern.",
   "ccc1e5c173b087a2": "Schlichte Seitenleiste (nach Projekt gruppieren)",
   "d15c3375b72fa1de": "Ordner-Threads in zwei Zeilen anzeigen: der Titel, darunter die Elemente, die du in „Darstellung“ auf der Thread-Karte der Seitenleiste platzierst.",
   "6601877529f4e924": "Zweizeilige Ordnerzeilen",
-  "8526ec84392ca477": "Teile einen Thread mit einem Gast, der ihn live im Browser verfolgt und Nachrichten sendet, die du genehmigst. Melde dich bei Nowo Connect an, um Gastlinks zu nutzen.",
+  "b54bffb5774cd33d": "Teile einen Thread mit einem Gast, der ihn live im Browser verfolgt und Nachrichten sendet, die du genehmigst. Melde dich bei Better Connect an, um Gastlinks zu nutzen.",
   "8d64869059ad6f90": "Gastlinks",
   "1c1929d5704758d3": "Verknüpfte Umgebungen",
-  "ab251bf6cfe2531b": "Führe mehrstufige Workflows aus Dateien im Ordner workflows des Nowo-Home dieses Servers aus. Öffne sie über die Befehlspalette. Solange es aus ist, läuft nichts aus diesem Ordner; Läufe warten, bis es wieder an ist.",
+  "35d51a3b53a8b8bd": "Führe mehrstufige Workflows aus Dateien im Ordner workflows des Better-Home dieses Servers aus. Öffne sie über die Befehlspalette. Solange es aus ist, läuft nichts aus diesem Ordner; Läufe warten, bis es wieder an ist.",
   "b43641ed4dc3539a": "Workflows",
   "1740c3938dd7faa9": "Wie viele übersprungene Läufe jeder Workflow in seinem Verlauf behält. Ältere übersprungene Läufe werden gelöscht; Läufe, die etwas getan haben, bleiben immer erhalten.",
   "a8db80235fa5f820": "Behaltene übersprungene Läufe auf Standard zurücksetzen",
@@ -17228,12 +17228,12 @@
   "1fdf38562bbcf86e": "Nach einer Claude- oder Codex-Runde eine vorhergesagte nächste Nachricht im leeren Eingabefeld anzeigen. Tab übernimmt sie. Jede ist eine zusätzliche gecachte Anfrage in deinem Tarif. Erfordert Codex 0.165+. Claude-Threads werden nach einem Neustart aktualisiert.",
   "ab8c13ed56c1c28b": "Nächsten Prompt vorschlagen",
   "a9a30551ce8c448f": "Simlock-Geräte-Hosts",
-  "5f58ba8c74934d79": "Auf einem Mac neue Worktrees aus einem im Nowo-Home-Ordner zwischengespeicherten Checkout klonen, statt jede Datei zu schreiben. Verwendet den normalen Git-Checkout, wenn das nicht geht. Beim Ausschalten wird der Cache gelöscht.",
+  "ed35d56ac06c34fe": "Auf einem Mac neue Worktrees aus einem im Better-Home-Ordner zwischengespeicherten Checkout klonen, statt jede Datei zu schreiben. Verwendet den normalen Git-Checkout, wenn das nicht geht. Beim Ausschalten wird der Cache gelöscht.",
   "eaa192350a5a77de": "Schneller Worktree-Checkout",
   "c883c4e2a030429c": "Die ausgewählten Rechner verwenden unterschiedliche Modi für Agenten-Feedback.",
   "81db114dcfa23e26": "Agenten-Feedback",
-  "f7a274d638f80a2a": [
-    "Teile einen Thread mit einem Gast, der ihn live im Browser verfolgt und Nachrichten sendet, die du genehmigst. Erfordert Nowo Connect: Melde dich an und verknüpfe diesen Rechner unter",
+  "06396fc621bd45f9": [
+    "Teile einen Thread mit einem Gast, der ihn live im Browser verfolgt und Nachrichten sendet, die du genehmigst. Erfordert Better Connect: Melde dich an und verknüpfe diesen Rechner unter",
     " ",
     {
       "t": "Link",
@@ -17252,7 +17252,7 @@
     },
     ". Solange es aus ist, startet nichts Neues über eine Verknüpfung; laufende Aufgaben werden beendet."
   ],
-  "ce7fe9b66097388b": [
+  "fcabe077986b6fb8": [
     "Lass den Gerätebereich Simulatoren und Emulatoren aus deinem eigenen",
     " ",
     {
@@ -17268,7 +17268,7 @@
       "i": 2,
       "c": "Geräte"
     },
-    ". Eine Alpha-Version, die sich ändern oder kaputtgehen kann. Nowo Code installiert Simlock nie."
+    ". Eine Alpha-Version, die sich ändern oder kaputtgehen kann. Better Code installiert Simlock nie."
   ],
   "3836976622328d61": "Was Agenten von hier dort tun dürfen",
   "b20c269e7ad96f42": "Ein Agent bekommt dort nie mehr Zugriff als sein eigener Modus hier. Unterhalb von Vollzugriff kann er nur Threads ändern, die diese Verknüpfung gestartet hat, nicht die eigenen Threads, Projekte oder Einstellungen dieses Rechners.",
@@ -17355,7 +17355,7 @@
   "03860d65c4052ab5": "Es wird geprüft, welche Rechner bereits verknüpft sind…",
   "6ae265d3fb660da8": "Verknüpfte Umgebungen konnten nicht geladen werden",
   "0b6c86f601844b68": "Keine verknüpften Umgebungen",
-  "038b0e49818e3074": "Verknüpfe einen anderen Rechner mit Nowo Code, etwa einen VPS, damit Agenten hier dort Threads starten und steuern können.",
+  "8846255eba4bab21": "Verknüpfe einen anderen Rechner mit Better Code, etwa einen VPS, damit Agenten hier dort Threads starten und steuern können.",
   "193ef0f7d070bed2": [["via"], " konnte keinen Kopplungscode von ", ["target"], " abrufen"],
   "bd3cdefd7c725f7f": "Gib stattdessen die Adresse und einen Kopplungscode von dort ein.",
   "0e731b3862330fb5": "Umgebung konnte nicht verknüpft werden",
@@ -17369,7 +17369,7 @@
     ["target"],
     " verknüpft und holt daher den Kopplungscode. Kein Code zum Einfügen nötig."
   ],
-  "73df4b6fdd547a07": "Unter „Freigabe & Zugriff“ dort oder mit nowo pair",
+  "af7e27efef95ad3b": "Unter „Freigabe & Zugriff“ dort oder mit better pair",
   "6cb06b0b48367329": ["Auch ", ["target"], " zurück mit ", ["source"], " verknüpfen"],
   "0af6c0790a164197": [
     "Agenten auf ",
@@ -17385,8 +17385,8 @@
     " endet ebenfalls, wenn es antwortet."
   ],
   "0c2beb684fd0c722": [["label"], " hat nicht geantwortet"],
-  "9734ca799c10a973": [
-    "Widerrufe „Nowo Code · …“ unter „Freigabe & Zugriff“ auf ",
+  "4a13c72341e1f4ec": [
+    "Widerrufe „Better Code · …“ unter „Freigabe & Zugriff“ auf ",
     ["label"],
     ", um die Sitzung auch dort zu beenden."
   ],
@@ -17406,13 +17406,13 @@
   "0437f14dc850d81d": ["Lastpräferenz für ", ["environment"]],
   "a49a651079f9664d": "Neue Threads in gemeinsamen Projekten starten auf dem Rechner mit der meisten freien CPU und dem meisten freien Speicher, gewichtet nach der Präferenz jedes Rechners.",
   "eee9cceb562f819c": "Diese Einstellung konnte nicht geändert werden.",
-  "629f084c3dce9f9d": "Agenten auf diesem Computer ausführen. Ausschalten, um Nowo Code nur mit Remote-Umgebungen zu nutzen.",
+  "0f2a6bfe655263e8": "Agenten auf diesem Computer ausführen. Ausschalten, um Better Code nur mit Remote-Umgebungen zu nutzen.",
   "6dae9abc78e31699": "Ausgeschaltet. Agenten laufen nur in Remote-Umgebungen.",
   "c876a52d35e9bda6": "Lokale Umgebung",
   "98f22d2462790e6b": "Lokale Umgebung ausschalten?",
   "b0923967c1b81c03": "Lokale Umgebung einschalten?",
-  "706043e369f52d1a": "Nowo Code startet neu, ohne einen Server auf diesem Computer auszuführen. Hier laufende Agenten und Terminals werden beendet, und andere Geräte können sich nicht mehr mit diesem Computer verbinden. Deine Projekte, dein Verlauf und deine Remote-Umgebungen sind nicht betroffen.",
-  "a361c40e4a8cea46": "Nowo Code startet neu und führt wieder einen Server auf diesem Computer aus.",
+  "036c62cc17b9f8c8": "Better Code startet neu, ohne einen Server auf diesem Computer auszuführen. Hier laufende Agenten und Terminals werden beendet, und andere Geräte können sich nicht mehr mit diesem Computer verbinden. Deine Projekte, dein Verlauf und deine Remote-Umgebungen sind nicht betroffen.",
+  "9ab3496dfdb43ed0": "Better Code startet neu und führt wieder einen Server auf diesem Computer aus.",
   "ad4c0dc7cb149010": "Neu starten und ausschalten",
   "6cf55bab5d92fa90": "Neu starten und einschalten",
   "cf6dd5eb5d624b4b": "Mikrofone, bevorzugte zuerst",
@@ -17442,13 +17442,13 @@
   "9c44d877725e13a7": "Verbinde dich von deinem Smartphone oder Tablet mit deinem Server.",
   "a70037f5ab490816": [["store"], "-Link"],
   "cdcdc54a444a3636": "Mit der Kamera deines Smartphones scannen.",
-  "b7cf25922ba007e7": [
+  "509273a5cd04e421": [
     "Wir raten davon ab, mehrere ",
     {
       "i": 1,
       "v": "v"
     },
-    "-Konten in Nowo Code zu verwalten.",
+    "-Konten in Better Code zu verwalten.",
     " ",
     {
       "t": "a",
@@ -17456,7 +17456,7 @@
       "c": "Mehr Infos"
     }
   ],
-  "5255de905d578f32": "Systembenachrichtigungen, wenn ein Thread fertig ist, fehlschlägt oder auf Eingabe oder Genehmigung wartet. Gilt für dieses Gerät, solange Nowo Code geöffnet ist.",
+  "cb519566f5d0eac9": "Systembenachrichtigungen, wenn ein Thread fertig ist, fehlschlägt oder auf Eingabe oder Genehmigung wartet. Gilt für dieses Gerät, solange Better Code geöffnet ist.",
   "8f3543ce0f2efc8f": "Benachrichtigungen erfordern einen unterstützten Browser über HTTPS oder die Desktop-App. Nur Ton ist weiterhin verfügbar.",
   "ef17f1556922239b": "Benachrichtigungen sind in diesem Browser nicht verfügbar. Nur Ton ist weiterhin verfügbar.",
   "9ee6f063bf6f5ed6": "Erlaube Benachrichtigungen in deinen Browser- oder Systemeinstellungen und wähle diese Option dann erneut. Nur Ton ist weiterhin verfügbar.",
@@ -17504,10 +17504,10 @@
   "1b183aaa62d2de13": "Befehle, die im Checkout dieses Projekts oder seinem Worktree laufen, mit optionalen Tastenkürzeln.",
   "ad1f1aefc728e522": "Unterschiedliche Aktionen in den Checkouts",
   "05cca2c86b13b183": "Grenze die Auswahl oben auf einen Checkout ein, um dessen Liste zu bearbeiten. Eine hier hinzugefügte Aktion wird jedem ausgewählten Checkout hinzugefügt.",
-  "a64f5d2a59c2f4a8": "nowocodexd.json ist ungültig",
-  "85449e42a527c51e": "In diesem Checkout gibt es eine nowocodexd.json, die sich nicht parsen lässt, daher werden alle darin deklarierten Aktionen und Symbole ignoriert. Prüfe die JSON-Syntax und die Symbolwerte.",
+  "1fcd0ab2cdeae548": "bettercode.json ist ungültig",
+  "da1dca48ee426d36": "In diesem Checkout gibt es eine bettercode.json, die sich nicht parsen lässt, daher werden alle darin deklarierten Aktionen und Symbole ignoriert. Prüfe die JSON-Syntax und die Symbolwerte.",
   "df4cf566c6d08a4b": "Skripte importieren",
-  "51100147602d8db4": "Aus nowocodexd.json importieren",
+  "c95363de1cb2d0cc": "Aus bettercode.json importieren",
   "84f1752d64c3152e": "Von diesem Checkout deklarierte Aktionen hinzufügen, ohne sie vorher zu bearbeiten.",
   "3b893da0373ab50e": "Aktion hinzufügen",
   "7802c1a28d81ded4": "Dieser Anbieter ist in dieser Umgebung nicht verfügbar.",
@@ -17524,7 +17524,7 @@
   "0f9de8001f153304": "Automatisch (gemischt)",
   "3ce0179b0a9e5c69": "Keine Anbieter verfügbar",
   "aee9e20e0eff89be": "Wo neue Threads in diesem Projekt starten.",
-  "35f7d04da9628a83": "Wo neue Threads starten. Projekte und ihre nowocodexd.json können das überschreiben.",
+  "16a4249dc6d2298c": "Wo neue Threads starten. Projekte und ihre bettercode.json können das überschreiben.",
   "7e8a1d4610743a59": "Standard-Arbeitsbereich auf Standard zurücksetzen",
   "8a0d63098b57730b": "Standard-Arbeitsbereich",
   "8c7ad7f810c97e18": "Nicht verfügbar",
@@ -17555,7 +17555,7 @@
   "2d16a9e7dc76fa4f": "Standard-Merge-Methode für Pull Requests",
   "6654edf7c3238f59": "Zuletzt ausgewählt",
   "79f4de2e5f7f5a95": "Wie neue Worktrees in diesem Projekt Git-Submodule befüllen.",
-  "b58cd08bb6c0ed7b": "Wie neue Worktrees Git-Submodule befüllen. Projekte und ihre nowocodexd.json können das überschreiben.",
+  "3f80796fe550e60e": "Wie neue Worktrees Git-Submodule befüllen. Projekte und ihre bettercode.json können das überschreiben.",
   "cd0d6666e9f8a577": "Worktree-Submodule auf Standard zurücksetzen",
   "c6cf90f7bf8cd51f": "Worktree-Submodule",
   "2c2b437431e4cd1d": "Keine Anbieter verfügbar",
@@ -17672,12 +17672,12 @@
   "010aab97503c9cb2": "Die Genehmigung konnte nicht widerrufen werden",
   "4a9a62174b3b0632": ["Genehmigung des Befehls ", ["kind"], " widerrufen"],
   "6bf1a44aeca7a170": ["Befehl ", ["kind"], " genehmigen"],
-  "39fe03a0ac420c02": [
+  "56169605dca3a202": [
     "Die ",
     {
       "t": "code",
       "i": 1,
-      "c": "nowocodexd.json"
+      "c": "bettercode.json"
     },
     " dieses Projekts richtet Worktree-Threads mit eigenen Befehlen ein. Sie laufen auf dem Rechner dieser Umgebung mit deinen Berechtigungen und nur so, wie sie hier genehmigt wurden: Ändert sich der Text eines Befehls, muss er erneut genehmigt werden."
   ],
@@ -17917,7 +17917,7 @@
   "49c842ce00271970": "Pfad zur Kiro-CLI-Binärdatei.",
   "8c50f508a32ef536": "Pfad zur Muse-Code-Binärdatei in dieser Umgebung. Melde dich auf diesem Host mit muse login an.",
   "55c5e772a15a272b": "Pfad zur OpenCode-Binärdatei.",
-  "c4668714e8951496": "Leer lassen, damit Nowo Code den Server bei Bedarf startet.",
+  "20bd9e87de4d5f41": "Leer lassen, damit Better Code den Server bei Bedarf startet.",
   "85ed7d87f9d82e97": "Wird separat auf dem Host gespeichert.",
   "05100e67460b0231": "Pfad zur Binärdatei des Pi-Coding-Agenten.",
   "0cd1d572e8d4d0de": "Zusätzliche CLI-Argumente, die beim Sitzungsstart an pi --mode rpc übergeben werden.",
@@ -17965,7 +17965,7 @@
   "e466d65f3252de93": [["provider"], " konnte nicht aktualisiert werden"],
   "f3d22b20bb1626fd": "Der Update-Befehl des Anbieters konnte nicht gestartet werden.",
   "bf8dc75bfb03ff52": "Anbieterinstanz konnte nicht aktualisiert werden",
-  "ce5c6bf3f44985f0": "Diese Umgebung unterstützt diese Einstellung nicht. Aktualisiere Nowo Code dort.",
+  "a92b44ba863a8780": "Diese Umgebung unterstützt diese Einstellung nicht. Aktualisiere Better Code dort.",
   "169deb753849aaea": ["Die Anbieterinstanz ", ["provider"], " entfernen?"],
   "c7cbf68c5346e288": "Anbieterinstanz konnte nicht gelöscht werden",
   "e2b388715f77b641": "Anbieter gelöscht, aber verwaltete Dateien sind noch vorhanden",
@@ -18068,7 +18068,7 @@
   "400a0f9306c4cf67": "Renderer",
   "c087e1da0dc9378b": "Electron Utility",
   "3cbac41eddac50a5": "Monitor",
-  "bff9d5ebfdbd3658": "Nowo-Prozess",
+  "7d92039e689df08c": "Better-Prozess",
   "addc78bb457301d6": "Speicher-Bytes",
   "dbcb24b060cb8669": "Logische Bytes",
   "002cdca641ce0cb6": "Alle I/O-Bytes",
@@ -18186,7 +18186,7 @@
   "cd6fd6913adfa373": "Anzahl",
   "4d05417a58dd4fc2": "Es wurden noch keine instrumentierten Anwendungs-I/O erfasst.",
   "ca04162de1fbce83": "Telemetrie-Snapshot aktualisieren",
-  "caee7a21f7c49855": "Systembedarf von Nowo",
+  "6057f1e4db8776e3": "Systembedarf von Better",
   "68adbf70a881158a": "Native Live-Zähler für den Server, Anbieter, Terminals, Desktop-Prozesse und den Monitor selbst.",
   "d8aa38c63052c605": "Monitor erneut versuchen",
   "1486685f8451aff4": "Host-Zustand",
@@ -18203,8 +18203,8 @@
     }
   ],
   "e3f32bcf2e8f7f4e": "Logische Bytes nach Vorgang",
-  "0a503108f1be9dbb": "Native Zähler zeigen, welcher Prozess liest oder schreibt. Diese Zähler auf Anwendungsebene identifizieren bekannte Nowo-Vorgänge, sodass sich Prozessspitzen bestimmten Persistenz- und Logging-Pfaden zuordnen lassen.",
-  "56a297fb9988c64e": "Die Genehmigung neuer Geräte ist aus, daher kann sich ein widerrufenes Gerät, das bei deinem Nowo-Connect-Konto angemeldet ist, von selbst wieder verbinden.",
+  "d21fe3623839b85a": "Native Zähler zeigen, welcher Prozess liest oder schreibt. Diese Zähler auf Anwendungsebene identifizieren bekannte Better-Vorgänge, sodass sich Prozessspitzen bestimmten Persistenz- und Logging-Pfaden zuordnen lassen.",
+  "0258fc2b06821a0e": "Die Genehmigung neuer Geräte ist aus, daher kann sich ein widerrufenes Gerät, das bei deinem Better-Connect-Konto angemeldet ist, von selbst wieder verbinden.",
   "080160002915c666": "Genehmigung für neue Geräte verlangen",
   "73dd0f86f5363431": "Das Gerät muss hier genehmigt werden, bevor es sich erneut verbinden kann.",
   "7df42b68a7c35187": ["Verbindung wird wiederhergestellt: ", ["error"]],
@@ -18212,8 +18212,8 @@
   "217b8df0fc8e3f8c": "Die Zwischenablage-API ist beim Kopieren der MCP-URL nicht verfügbar.",
   "1cd9f4b9279781b9": "Die MCP-URL konnte nicht in die Zwischenablage kopiert werden.",
   "874677ba5dd6e121": "MCP-URL kopiert",
-  "92704459308a72fe": [
-    "Füge sie zu einem Agenten hinzu, z. B. claude mcp add --transport http nowo ",
+  "b39b9b90d6a5643c": [
+    "Füge sie zu einem Agenten hinzu, z. B. claude mcp add --transport http better ",
     ["url"]
   ],
   "2fb402f2177b704f": "MCP-URL konnte nicht kopiert werden",
@@ -18232,7 +18232,7 @@
       }
     ]
   ],
-  "fe539ca34dea0bc8": ["Server ", ["label"]],
+  "3f3c740b663b4c20": ["Server ", ["label"]],
   "7c16da895b8f6c2a": "Aktualisieren",
   "b0c86b3130480d20": [["label"], " ausschalten"],
   "84cc62623bcaa084": [["label"], " einschalten"],
@@ -18245,45 +18245,45 @@
     "Tunnel verbunden. Gib diese URL einem gehosteten Agenten, z. B. ChatGPT: ",
     ["url"]
   ],
-  "bacf4508415bf8ea": [
-    "Nowo Connect ist derzeit nicht erreichbar. Ein gehosteter Agent kann diese URL verwenden, sobald der Tunnel wieder funktioniert: ",
+  "7595008c552487c7": [
+    "Better Connect ist derzeit nicht erreichbar. Ein gehosteter Agent kann diese URL verwenden, sobald der Tunnel wieder funktioniert: ",
     ["url"]
   ],
   "1172f362d3063199": ["Gib diese URL einem gehosteten Agenten, z. B. ChatGPT: ", ["url"]],
   "f43cde9caafdd870": ["Gib diese URL einem Agenten, der auf diesem Rechner läuft: ", ["url"]],
   "b1c1013f48732aec": ["Gib diese URL einem Agenten, der diese Umgebung erreichen kann: ", ["url"]],
-  "581fbad802c1c151": "Nowo Connect aktivieren",
-  "ceb3b15b2911d58c": "Deine Sitzung hat keine Berechtigung, den Nowo-Connect-Zugriff zu verwalten.",
-  "ef5b3bf47112389a": "Nowo Connect verknüpft",
-  "76438a1475a25d6c": "Nowo-Connect-Tunnel deaktiviert",
-  "d4e04db652c76807": "Nowo Connect getrennt",
-  "9e6684a6ad6c8bc7": "Diese Umgebung ist über Nowo Connect verfügbar.",
+  "73e758137c22f202": "Better Connect aktivieren",
+  "1462a824fca3f656": "Deine Sitzung hat keine Berechtigung, den Better-Connect-Zugriff zu verwalten.",
+  "782ae90e2d7f7b6c": "Better Connect verknüpft",
+  "39d10da1dcc58c6c": "Better-Connect-Tunnel deaktiviert",
+  "9df71efe3f065911": "Better Connect getrennt",
+  "7325c9dcb409b621": "Diese Umgebung ist über Better Connect verfügbar.",
   "5fe066e3511629ad": "Der verwaltete Tunnel wurde entfernt. Die Veröffentlichung der Agentenaktivität bleibt aktiv.",
-  "0225d67c78c49cd6": "Diese Umgebung ist nicht mehr über Nowo Connect verfügbar.",
+  "b3a277c4b7caca9d": "Diese Umgebung ist nicht mehr über Better Connect verfügbar.",
   "5039c51daa949346": "Agentenaktivität aktiviert",
   "bb7518996f4e5b4a": "Agentenaktivität deaktiviert",
   "1dd3bbf9648270cd": "Diese Umgebung veröffentlicht keine Agentenaktivität mehr.",
   "9e1e1979787e6e67": "Webhooks werden offline zurückgehalten",
   "2cab47bc07d1607d": "Webhooks werden nicht mehr zurückgehalten",
-  "99e526eb432f811d": "Nowo Connect hält Webhook-Anfragen bis zu 24 Stunden zurück, solange diese Umgebung offline ist.",
+  "0c057c8e8643ebc1": "Better Connect hält Webhook-Anfragen bis zu 24 Stunden zurück, solange diese Umgebung offline ist.",
   "286fdd2dd3d73246": "Anfragen an eine Offline-Umgebung schlagen jetzt fehl. Bereits zurückgehaltene Anfragen werden trotzdem zugestellt.",
-  "effff1da54ae35e1": "Melde dich an, um diese Umgebung über Nowo Connect für deine anderen Geräte verfügbar zu machen.",
-  "a02db13cb07c3e70": "Diese Umgebung wurde aus Nowo Connect entfernt. Schalte es ein, um sie erneut zu verknüpfen.",
-  "d3a29dcc4270d5ff": "Nowo Connect ist aktiv, aber andere Geräte erreichen diese Umgebung nicht.",
-  "bc1de2f1cbcbf9c5": "Nowo Connect ist aktiv. Die Erreichbarkeit wurde noch nicht geprüft.",
-  "355896834d5c1685": "Nowo Connect ist nicht synchron. Diese Umgebung ist nur zum Veröffentlichen der Agentenaktivität verknüpft, daher können sich andere Geräte nicht verbinden. Schalte Nowo Connect ein, um das zu reparieren.",
-  "026684246a00f983": "Diese Umgebung wurde aus Nowo Connect entfernt. Führe `nowo connect link` auf dem Host aus, um sie erneut zu verknüpfen.",
-  "149749d782869273": "Führe `nowo connect link` auf dem Host aus und starte Nowo Code dort neu.",
+  "5ef786198eb61a2a": "Melde dich an, um diese Umgebung über Better Connect für deine anderen Geräte verfügbar zu machen.",
+  "e17853fe589f1cb1": "Diese Umgebung wurde aus Better Connect entfernt. Schalte es ein, um sie erneut zu verknüpfen.",
+  "5acc0214b6ff0241": "Better Connect ist aktiv, aber andere Geräte erreichen diese Umgebung nicht.",
+  "57cb9216e16368fd": "Better Connect ist aktiv. Die Erreichbarkeit wurde noch nicht geprüft.",
+  "47d354ab669cae04": "Better Connect ist nicht synchron. Diese Umgebung ist nur zum Veröffentlichen der Agentenaktivität verknüpft, daher können sich andere Geräte nicht verbinden. Schalte Better Connect ein, um das zu reparieren.",
+  "bab9e14e56c9794c": "Diese Umgebung wurde aus Better Connect entfernt. Führe `better connect link` auf dem Host aus, um sie erneut zu verknüpfen.",
+  "520a12b9487e27c8": "Führe `better connect link` auf dem Host aus und starte Better Code dort neu.",
   "6e2e0ba1e1976ebf": "Melde dich an, um Aktivität an mobile Benachrichtigungen und Live-Aktivitäten zu senden.",
-  "b68f48077f9c94d6": "Aktivität ohne Nowo Connect an mobile Benachrichtigungen und Live-Aktivitäten senden.",
+  "cd06045dfe06c295": "Aktivität ohne Better Connect an mobile Benachrichtigungen und Live-Aktivitäten senden.",
   "d7034d415686736e": "Agentenaktivität an mobile Clients veröffentlichen",
-  "97617e8f9c54748e": "Webhook-Anfragen bis zu 24 Stunden zurückhalten, solange diese Umgebung offline ist, und sie dann zustellen. Aus: Nowo Connect leitet Anfragen nur weiter und speichert nichts.",
+  "5c35343a84691b53": "Webhook-Anfragen bis zu 24 Stunden zurückhalten, solange diese Umgebung offline ist, und sie dann zustellen. Aus: Better Connect leitet Anfragen nur weiter und speichert nichts.",
   "5f669fd5872b89f4": "Webhook-Anfragen zurückhalten, solange diese Umgebung offline ist",
-  "290a6defd109be3f": "Genehmigung für neue Nowo-Connect-Geräte verlangen",
+  "c99d4ac8a68fa243": "Genehmigung für neue Better-Connect-Geräte verlangen",
   "3bcb3fc1a1c35db7": "Deine Sitzung hat keine Berechtigung, den Zugriff zu verwalten.",
-  "0899f6d5af853881": "Nowo Connect",
+  "a1d6c2ccb20dc9b0": "Better Connect",
   "74e07ef595e2da40": "Um diese Einstellungen zu bearbeiten, kopple diese Verbindung mit den Berechtigungen „Relay anzeigen“ und „Relay verwalten“.",
-  "3a463b5018dd31aa": "Klicke auf „Umgebung hinzufügen“, um eine weitere Umgebung zu koppeln, oder verbinde eine über Nowo Connect.",
+  "18abcafbe84daaa4": "Klicke auf „Umgebung hinzufügen“, um eine weitere Umgebung zu koppeln, oder verbinde eine über Better Connect.",
   "65bd4de1da736b95": "Klicke auf „Umgebung hinzufügen“, um eine weitere Umgebung zu koppeln.",
   "a7f525695195f5b3": "Umbenennen…",
   "579a261154e2db62": "MCP-URL kopieren",
@@ -18383,7 +18383,7 @@
   "4f24fa4f183c947d": "Ungültiges Intervall",
   "20ff7cde5d7004c3": "Gib ein Intervall von mindestens einer Minute ein.",
   "5e234c337a1af33b": "„Einmal“ ist hier nicht verfügbar",
-  "c3d6cf0f7bc9b3a1": "Diese Umgebung verwendet eine ältere Version von Nowo Code. Aktualisiere sie, um eine einmalige Aufgabe zu planen, oder wähle einen anderen Zeitplan.",
+  "b6544e50f32962aa": "Diese Umgebung verwendet eine ältere Version von Better Code. Aktualisiere sie, um eine einmalige Aufgabe zu planen, oder wähle einen anderen Zeitplan.",
   "99799e968e7056d2": "Checkout-Pfad ist erforderlich",
   "cab08d42617e77cc": "Gib den Pfad des Checkouts ein, in dem die Aufgabe laufen soll.",
   "e9cb2528597b7ea5": "Geplante Aufgabe konnte nicht gespeichert werden",
@@ -18527,8 +18527,8 @@
   "64f4418aeb64d5dc": "Füge ein 1Password-Konto hinzu und wähle es dann als Quelle einer Anbietervariable.",
   "89f807b5e63060fe": "Kontosichtbarkeit umschalten",
   "c65abbd37077ac5b": ["Nicht unterstützter Anbieter (", ["kind"], ")"],
-  "63d2629f7ced9596": [
-    "Aktualisiere Nowo Code auf ",
+  "4288eb11a1da18b2": [
+    "Aktualisiere Better Code auf ",
     {
       "i": 1,
       "v": "v"
@@ -18860,7 +18860,7 @@
   ],
   "f21837892a7c1322": "Sieh deine Agenten, importiere Projekte und richte dein Smartphone ein.",
   "4caaafb5bd6e5556": "Rechtliches",
-  "172087de7459d198": "Hinweise zu Abhängigkeiten, Assets und optionalen Tools, die Nowo Code verwendet.",
+  "76ffbb857ff31c48": "Hinweise zu Abhängigkeiten, Assets und optionalen Tools, die Better Code verwendet.",
   "e39a57514be028e9": "Review",
   "7c0512387c3a42ea": "Stable",
   "3476687eaa175b32": "Nightly",
@@ -19211,7 +19211,7 @@
   "7c4ba57761477cff": "Textaufnahme aus Apps konnte nicht erlaubt werden",
   "f39eb68f8fe1edc6": "Dieses Tastenkürzel konnte nicht geprüft werden.",
   "33de3826e1268c6a": "Drücke dein Tastenkürzel. Esc bricht ab.",
-  "d447cd5efab01bfb": ["Nowo Code verwendet das bereits für „", ["command"], "“."],
+  "b1b49b158960df0c": ["Better Code verwendet das bereits für „", ["command"], "“."],
   "eb34ce091b425e55": "Tastenkürzel wird geprüft…",
   "8babdbdd84de9c84": "Bereit zum Speichern.",
   "3f6cbae9912730a2": "Versuch ein Tastenkürzel wie Ctrl+Shift+2.",
@@ -19250,7 +19250,7 @@
   "2d192f49e02b8859": "Zugriff",
   "17c269657b2c23a1": "Tastenkürzel",
   "1815b62081d354ef": "Erweiterung installieren",
-  "ec2416edd91bd272": "Mit der GNOME-Erweiterung von Nowo Code kannst du andere Fenster aufnehmen und in deinen Entwurf übernehmen. Melde dich nach der Installation einmal ab.",
+  "33ad229789e13e23": "Mit der GNOME-Erweiterung von Better Code kannst du andere Fenster aufnehmen und in deinen Entwurf übernehmen. Melde dich nach der Installation einmal ab.",
   "08a52827eb121ee5": "Erweiterung installiert",
   "82803d4b15897dd5": "Speichere deine Arbeit und melde dich dann ab und wieder an. Deine Einrichtung wartet hier auf dich.",
   "7fa9827113b721e0": "Erweiterung aktualisieren",
@@ -19258,13 +19258,13 @@
   "c0b46f14d6e28750": "GNOME-Erweiterungen erlauben",
   "18d968335ebca0e2": "Öffne GNOME-Erweiterungen, schalte Erweiterungen ein und prüfe dann erneut.",
   "9f3f07294dea7d56": "Erweiterung aktivieren",
-  "006fc64a8f5ecbd0": "Aktiviere Nowo Code SnapShots, um Fenster aufzunehmen.",
+  "9a43ac261929139f": "Aktiviere Better Code SnapShots, um Fenster aufzunehmen.",
   "a89203266254bb69": "Aufnahme ist bereit",
   "f9e09253d998c3a3": "Wähle als Nächstes dein Tastenkürzel.",
   "76a265aaea458a65": "Automatische Aufnahme ist nicht verfügbar",
   "a34017c7bb90d72b": "Verwende „Snapshot aufnehmen“ in der Befehlspalette, um ein Fenster zu wählen.",
   "9368ba432b822921": "Erweiterung konnte nicht eingerichtet werden",
-  "45b8cc5290d49e58": "Prüfe Nowo Code SnapShots in GNOME-Erweiterungen und versuch es dann erneut.",
+  "3267fb5c1bc9f3d1": "Prüfe Better Code SnapShots in GNOME-Erweiterungen und versuch es dann erneut.",
   "b330a212b79494e3": "Versuchen wir es noch einmal",
   "b2ade4e31e35e148": "Snapshots konnten nicht geprüft werden. Versuch es erneut, um fortzufahren.",
   "40ad1b4baf743921": "Aufnahmezugriff prüfen",
@@ -19273,7 +19273,7 @@
   "0cc7fef8947a1735": "Installiere das Aufnahme-Hilfsprogramm neu und prüfe dann erneut.",
   "09b4a36d585552d2": "Aufnahme-Hilfsprogramm aktualisieren",
   "b360e6afc4560223": "Snapshots erlauben",
-  "1d61bd819a8b363f": "Mit dem Aufnahme-Hilfsprogramm von Nowo Code kannst du andere Apps aufnehmen und zu deinem Entwurf zurückkehren. Es ist in Nowo Code enthalten.",
+  "b09d1b7f0c48feb5": "Mit dem Aufnahme-Hilfsprogramm von Better Code kannst du andere Apps aufnehmen und zu deinem Entwurf zurückkehren. Es ist in Better Code enthalten.",
   "1c17416799e52ded": "Jedes Mal ein Fenster wählen",
   "83c414f0c86928ae": "Dein Desktop unterstützt keine automatische Aufnahme. Du wählst stattdessen das aufzunehmende Fenster.",
   "f23678ed61f02362": "Dein Desktop fragt bei der ersten Aufnahme möglicherweise nach einer Berechtigung.",
@@ -19304,7 +19304,7 @@
   "065d4e8c98bf7fd1": "Hilfsprogramm neu installieren",
   "96f626130ea0ccc5": "Aufnahme erfordert Aufmerksamkeit. Geh zurück, um den Zugriff zu prüfen.",
   "435b1ca4e061c17d": "Dieser Schritt konnte nicht abgeschlossen werden. Versuch es erneut oder sieh unter „Erweitert“ nach Hilfe.",
-  "1be8a7a902d6a4bf": "In Nowo Code enthalten. Kein Download nötig.",
+  "ea4a7d6064c26541": "In Better Code enthalten. Kein Download nötig.",
   "e67452f247cc5272": "Erweiterung deaktivieren",
   "199401965e68b97b": "Aufnahme-Hilfsprogramm entfernen",
   "1da20f6040c60f86": [
@@ -19722,7 +19722,7 @@
   "4d6851557ad60082": "Nicht committete Änderungen",
   "768b9a26068535b1": "Bearbeitete versionierte Dateien",
   "80efb3b748eec039": [["counts"], " auf jedem Rechner"],
-  "0afdd9e46b3804db": "Ordner, in dem neue Worktrees erstellt werden, auf einem beliebigen Laufwerk, etwa D:\\worktrees oder ~/worktrees. Bestehende Worktrees bleiben, wo sie sind. Leer lassen, um den Nowo-Home-Ordner zu verwenden.",
+  "68c91b4a6987051a": "Ordner, in dem neue Worktrees erstellt werden, auf einem beliebigen Laufwerk, etwa D:\\worktrees oder ~/worktrees. Bestehende Worktrees bleiben, wo sie sind. Leer lassen, um den Better-Home-Ordner zu verwenden.",
   "d8db23c37e3b4683": "Worktree-Speicherort auf Standard zurücksetzen",
   "06488e13efb35ebc": "Worktree-Speicherort",
   "95e2dbc011342486": [["label"], " verringern"],
@@ -20124,7 +20124,7 @@
   "2d5c2ae988aab0e2": "Diese Design-Datei ist ungültig.",
   "e0dba26c06830eb7": "Dateien auswählen",
   "7a0519cb192a9918": "Wird gelesen…",
-  "4481972ca9867a91": "Nowo-Code- oder VS-Code-.json-Dateien hier ablegen",
+  "15a1abb87716df90": "Better-Code- oder VS-Code-.json-Dateien hier ablegen",
   "d9b33fc9ec6e71e5": "Design hinzufügen",
   "bd980445dcea2bc1": "oder eine Datei importieren",
   "00980f2deaad3a4c": "Design-JSON",
@@ -20313,7 +20313,7 @@
   ],
   "203b0c7de6b8a59b": ["Zu ", ["label"], " wechseln?"],
   "b12bea69716ccd10": "Updates dieser App sind hier deaktiviert, daher musst du sie selbst neu installieren, um zu wechseln.",
-  "003c4f32aaa6c824": "Falls sich Nowo Code nach dem Neustart nicht wieder öffnet, öffne es erneut.",
+  "e6a33ff7d8fccd85": "Falls sich Better Code nach dem Neustart nicht wieder öffnet, öffne es erneut.",
   "af1ffbe630449b72": ["Zu ", ["label"], " wechseln"],
   "3f2a49a89d19f97d": [
     "Zu ",
@@ -20575,7 +20575,7 @@
   "d0e96f3fe761fab8": "Eigener API-Endpunkt",
   "8666717172688da8": "Anbieterstatus wird geprüft",
   "e855a298a345f695": "Warte darauf, dass der Server Installations- und Authentifizierungsdetails meldet.",
-  "21ce13c5aea4112e": "Dieser Anbieter ist installiert, aber in Nowo Code für neue Sitzungen deaktiviert.",
+  "c02a47fb2e072e1c": "Dieser Anbieter ist installiert, aber in Better Code für neue Sitzungen deaktiviert.",
   "0e32cc7d63961210": "Nicht gefunden",
   "f07b905ec4f8c3cb": "CLI nicht im PATH gefunden.",
   "08edaeb8f59af541": ["Nicht authentifiziert · ", ["method"]],
@@ -20638,7 +20638,7 @@
   "ef28651b439c7ef2": "Auf diesem Gerät gespeichert. Wähle „Alle Projekte“, um sie zu ändern.",
   "4bec371d2bc40155": "Unterschiedlich in den ausgewählten Umgebungen",
   "3e5dfaef8d5cc08a": "Für dieses Projekt überschrieben",
-  "5998b49e81286362": "Aus der nowocodexd.json des Repositorys übernommen",
+  "70e09c1c7d763338": "Aus der bettercode.json des Repositorys übernommen",
   "c4477849dc0359c1": "Von der Umgebung übernommen",
   "84fa83b8efce4497": ["Von ", ["environment"], " übernommen"],
   "c57cf74f4032f4ac": "In der Umgebung festgelegt",
@@ -20714,7 +20714,7 @@
   "87826b0c9c56666e": "tool-aufrufe ausblenden befehle bearbeitungen suchen arbeitsprotokoll aktivität ruhiger chat zen nur endgültige antworten",
   "c5fe746ec731243f": "barrierefreiheit a11y screenreader nvda jaws voiceover orca sprachausgabe ansagen vorlesen nachrichten aktivität schritte",
   "6a6e92b79568d715": "barrierefreiheit a11y screenreader nvda jaws voiceover orca sprachausgabe fenstertitel tab-titel alt tab taskleiste thread status reihenfolge arbeitet genehmigung",
-  "9685014dbc68b1c5": "beta teilen gast einladen link teammitglied zuschauen nowo connect tunnel",
+  "d534ac4ccb5f5b22": "beta teilen gast einladen link teammitglied zuschauen better connect tunnel",
   "5100b41c18d510a4": "beta anderen rechner verknüpfen vps peer agenten dort arbeiten delegieren",
   "250a9fc4b7e8bbda": "beta workflow dauerhafte läufe automatisierung schritte zeitplan webhook ordner",
   "ad9c3407cab83d7a": "workflow verlauf aufbewahrung löschen alte übersprungene läufe webhook history retention skipped runs",
@@ -20765,7 +20765,7 @@
   "97da9f198299a802": "ausgewogen leistung akku sparen erweitert git fetch anbieter zustand aktualisieren host energie überwachen inaktiv richtlinie",
   "2daed4667c7dad3b": "standard arbeitsbereich modus entwurf lokal worktree",
   "bc2c491bd598d957": "Submodule",
-  "1f0ceb8bafb3480a": "git submodule init rekursiv oberste ebene keine worktree nowocodexd.json",
+  "408742b3f3a78358": "git submodule init rekursiv oberste ebene keine worktree bettercode.json",
   "1e665270ce85b8a5": "Vom Remote starten",
   "67470327cb21eb7f": "neue worktrees starten remote origin neuester gefetchter branch lokal",
   "00c6864b8b2efc98": "„Projekt hinzufügen“ startet in",
@@ -20779,7 +20779,7 @@
   "d503b7b5c884e329": "generierte thread-titel prompt benutzerdefiniert stil benennung umbenennen neu generieren",
   "4a586e2689f2d497": "info nach updates suchen herunterladen installieren upgrade version",
   "44d8a71d6a8af6ff": "release-kanal stabil latest nightly vorabversion",
-  "85633d87a99a9dfe": "nowo-Befehl",
+  "7a18fe6a2535008e": "better-Befehl",
   "53950e7deed2d40e": "cli terminal shell pfad installieren kommandozeile",
   "91b2507cf21becbe": "Mobile App",
   "9fd00997254ee3c0": "telefon tablet iPhone iPad iOS Android App Store Google Play QR",
@@ -20787,7 +20787,7 @@
   "52cc0414cbdbfbcf": "onboarding einrichtung erster start erste schritte agenten import projekte",
   "4a235d1b7925d25e": "OTel OTLP telemetrie export endpunkte logs traces metriken Grafana",
   "ed563ada609c0b4a": "logs traces prozesse ressourcenverlauf fehler spans cpu speicher",
-  "9baab804b22dceed": "bericht fehler problem nowo team senden feedback agenten tools automatisch wenn ich darum bitte",
+  "3988fc2c4e0e9a8c": "bericht fehler problem better team senden feedback agenten tools automatisch wenn ich darum bitte",
   "5201b8c26ff58c79": "tastenkürzel hotkeys befehle tastenzuweisungen json",
   "fd99201d73f2bd1d": "fenster aufnahme bildschirmfoto",
   "e3a45cb8f4591ace": "App-Text einbeziehen",
@@ -20835,7 +20835,7 @@
   "6dcb9d27a381bc78": "pull request pr geführtes review leitfaden tour beta experimentell",
   "e8e2f9a0ecbe0493": "pull request pr geführtes review leitfaden kurzfassung maintainer",
   "2188f8c4a49df39f": "pull request pr geführtes review leitfaden vorlieben geschmack prompt eigener",
-  "c76a063023188471": "befehle skripte setup ausführen dev-server checkout worktree nowocodexd.json import",
+  "e3444c0cee0accd6": "befehle skripte setup ausführen dev-server checkout worktree bettercode.json import",
   "fa837fdbe5649031": "verfolgte ordner multi repo arbeitsbereich code-workspace neu scannen ordner hinzufügen",
   "56530cce23d87a06": "Umgebungssymbol",
   "1101a5eddb2993e3": "rechner symbol seitenleiste mac mini studio laptop desktop server cloud vm",
@@ -20844,18 +20844,18 @@
   "9664d6196205ab00": "backend freigeben remote kopplung lokaler rechner schnittstellen host neustart",
   "e40a92cba662a890": "serve magicdns endpunkt remote sicher netzwerk",
   "da569a02e37e8e7a": "windows subsystem linux distro zweiter server projekte stoppen windows backend neustart nur wsl",
-  "f34c4fd7652320ea": "verwalteter tunnel cloud andere geräte remote tunnel limit nowo chat",
+  "2934b8b91ccdab96": "verwalteter tunnel cloud andere geräte remote tunnel limit better chat",
   "cbd886a9eb4918dc": "MCP-URL",
   "7d0153532b939385": "externe Agenten chatgpt claude codex gehostet Bot oauth Server Adresse kopieren",
-  "c660da2ee1927bfa": "nowo connect geräte genehmigen ablehnen vertrauen widerrufen kopplungscode sicherheit konto",
+  "616ea1b962d3122b": "better connect geräte genehmigen ablehnen vertrauen widerrufen kopplungscode sicherheit konto",
   "8ff171e5aaff7018": "Webhooks offline zurückhalten",
-  "c28f63a2c6f0c068": "webhook automatisierungen offline warteschlange postfach nowo connect",
+  "cdfa2295c1f995cf": "webhook automatisierungen offline warteschlange postfach better connect",
   "2871d7ead7da3488": "mobil push-benachrichtigungen live-aktivitäten cloud tunnel",
   "918229b38ab2c831": "Vorschau-Tunnel",
   "f3ad6fb1c4a347e5": "localhost loopback portweiterleitung auf diesem gerät öffnen browser tabs streamen sicherheit port forwarding",
   "c9830652a255727f": "verbindungen server backend lokal remote zugriff administrativ berechtigungen bereich kopplungslinks qr-code autorisierte clients sitzungen widerrufen endpunkt",
   "7a08bf5ecf7df3eb": "verknüpfen peer anderer rechner vps agenten dort arbeiten übergabe kopplungscode",
-  "2647c8e7a296c84d": "hinzufügen koppeln backend host code ssh konfiguration agent tunnel gespeichert nowo connect",
+  "9dd32b8d7fcb9fab": "hinzufügen koppeln backend host code ssh konfiguration agent tunnel gespeichert better connect",
   "4bfcc5874edbfbc4": "Lastverteilung",
   "71d313d6073a3f20": "automatisch rechner umgebung ressourcen cpu speicher kapazität präferenz gewichtung gemeinsame projekte",
   "27c0cd860622936f": "Pull-Request-Freigabe",
@@ -20945,7 +20945,7 @@
   "5d79960ab601b701": "Tastenkürzel wählen",
   "2fbd421139ce3c29": "Zurück",
   "c4828c33d09ed09c": "Vorwärts",
-  "b7a02c051afe9dee": "Nowo-Code-Startseite",
+  "9c695e62b4b985d0": "Better-Code-Startseite",
   "b1b6544a2908aef6": "Issues",
   "883cb1fd1467ce6f": "Nutzung",
   "aba2fe3ecdb4e1ed": [
@@ -20965,7 +20965,7 @@
   "559c03ba240f117f": "Der Server dieses Computers ist noch nicht verbunden",
   "4f9941ad8ed5c541": "Versuch es erneut, wenn er verbunden ist.",
   "9a31dcf7a4717ebd": ["„", ["name"], "“ konnte nicht hinzugefügt werden"],
-  "b2215d35af940274": "Nowo Code konnte den Pfad des Ordners nicht lesen.",
+  "e8105b0edef39731": "Better Code konnte den Pfad des Ordners nicht lesen.",
   "975137f883225ea8": "Nur Ordner können als Projekte hinzugefügt werden",
   "b1334089f58d4000": "Lege Dateien auf einem Thread ab, um sie anzuhängen.",
   "ba96aa0a018ba351": "Ordner ablegen, um Projekte hinzuzufügen",
@@ -20983,10 +20983,10 @@
   "20de429f218cecde": [["name"], " ist überlastet"],
   "cc68f10e6c5a1150": "Agents warten immer wieder, während das System Arbeitsspeicher freigibt, und reagieren eventuell nicht mehr. Den größten Agent zu stoppen hilft den übrigen.",
   "86bfd4007360f1b2": "Agents schlagen fehl, sobald die Festplatte voll ist. Entferne Worktrees, die du nicht mehr brauchst.",
-  "b2bc6c00c85d92d8": [
+  "620db7101bec1036": [
     "Noch ",
     ["free"],
-    " frei, wo Nowo Code seine Daten und Worktrees speichert. Agents schlagen fehl, sobald der Speicher voll ist. Entferne Worktrees, die du nicht mehr brauchst."
+    " frei, wo Better Code seine Daten und Worktrees speichert. Agents schlagen fehl, sobald der Speicher voll ist. Entferne Worktrees, die du nicht mehr brauchst."
   ],
   "79c1175191d93fb9": "Die Arbeit wartet die meiste Zeit auf eine freie CPU, daher laufen Agents und Builds langsam.",
   "a6932d527b6e3772": "Die Arbeit wartet die meiste Zeit auf Lese- und Schreibzugriffe der Festplatte, daher laufen Agents langsam.",
@@ -21276,7 +21276,7 @@
   "3d9a2f6b9c114039": "Anbieter",
   "f4baf8deafbb227d": "Übersprungen",
   "f938bb483eb3d189": "startet zuletzt neu",
-  "f9446218140474d0": "Nowo Code auf diesem Rechner aktualisieren",
+  "25c5cc0c461e70f5": "Better Code auf diesem Rechner aktualisieren",
   "4a537961b4c9ed6d": "nicht verbunden",
   "b65827a0bb2842d9": "erfordert manuelles Update",
   "034c3b83bc55849a": ["im Kanal ", ["channel"]],
@@ -21532,8 +21532,8 @@
   "ef55990f7990c126": [["machine"], ": ", ["failure"]],
   "a7be9c004ebea0fa": ["Nach ", ["minutes"], " Minuten nicht zurück"],
   "2d7f09fb99b5c4a9": "Update wurde nicht angewendet",
-  "5356ea1e35f93c18": [
-    "Nowo Code ist noch auf ",
+  "19bd2d7574c8bba2": [
+    "Better Code ist noch auf ",
     ["current"],
     ". Installiere ",
     ["version"],
@@ -21565,13 +21565,13 @@
   "e7bc1ae8c3cc7ad1": [["step"], ", Schritt ", ["number"], ", ", ["summary"]],
   "714f828e9d55616b": [["step"], ", Schritt ", ["number"]],
   "8d802467f2a7f93b": "Agenten-Nutzung anzeigen?",
-  "569ec263d97d4d04": "Nowo Code liest das systemweit von jedem Agenten. Wähle, welche Agenten du erlaubst.",
+  "02b381d87c4678eb": "Better Code liest das systemweit von jedem Agenten. Wähle, welche Agenten du erlaubst.",
   "d0eb90f0a42166b7": "Nicht erlauben",
   "c23c1f8ee3808edb": "Erlauben",
   "bdce0ad68690fdc1": "Liest den Sitzungsverlauf und die Anmeldung, um Limits deinem Konto zuzuordnen und bei Anthropic deine Reset-Guthaben abzufragen.",
   "693a46777fff9c2c": "Liest die Nutzungsdatenbank und den Go-Schlüssel, um bei OpenCode deine Go-Limits abzufragen.",
   "53e3445f40979e50": "Liest den Gesprächsverlauf.",
-  "3c57446debafb907": "Fragt bei Grok Build die Nutzung deines Kontos ab, mit dem API-Schlüssel, den du Nowo Code gegeben hast.",
+  "6da4725043bcab62": "Fragt bei Grok Build die Nutzung deines Kontos ab, mit dem API-Schlüssel, den du Better Code gegeben hast.",
   "dd05e52097323d6a": "Liest den Sitzungsverlauf.",
   "7c9ec5cf59c9dbda": "Über dem Tempo: Verbrauch schneller als das Zeitfenster vergeht",
   "5c8b7faca2aff2b3": "Im Tempo des Zeitfensters",
@@ -22286,7 +22286,7 @@
   "16f1a3f1b6ae2035": "Diesen Thread gibt es nicht mehr.",
   "4963c6955bddfb92": "Thread wird geladen…",
   "11dd359b78813cb2": "Workflows-Breadcrumb",
-  "63691e281189890e": "Umgebung",
+  "9c208fd2c7f2468b": "Umgebung",
   "1cc2901cea59419c": "Anzeige der Workflows",
   "5a91caa9e89d9378": "Definitionen",
   "97c2f81dfd3f97c7": "Workflows sind aus",

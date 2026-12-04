@@ -1,6 +1,6 @@
-import type { DesktopBridge } from "@nowo-code-xd/contracts";
+import type { DesktopBridge } from "@better-code/contracts";
 
-export const DESKTOP_PASTE_AS_TEXT_EVENT = "nowo:paste-as-text";
+export const DESKTOP_PASTE_AS_TEXT_EVENT = "better:paste-as-text";
 
 /**
  * Arm composer paste handling before Electron delivers the native clipboard event. The event

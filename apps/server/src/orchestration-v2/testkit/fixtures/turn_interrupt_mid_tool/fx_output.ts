@@ -1,5 +1,5 @@
 import { assert } from "@effect/vitest";
-import type { ProviderReplayTranscript } from "@nowo-code-xd/contracts";
+import type { ProviderReplayTranscript } from "@better-code/contracts";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import {
@@ -21,7 +21,7 @@ function acpFrame(entry: ProviderReplayTranscript["entries"][number]) {
       });
 }
 
-/** fx 0.0.15 answers Stop by failing the running command itself; Nowo still shows it interrupted. */
+/** fx 0.0.15 answers Stop by failing the running command itself; Better still shows it interrupted. */
 export function assertTurnInterruptMidToolFxOutput(
   result: OrchestratorV2ScenarioResult,
   transcript: ProviderReplayTranscript,

@@ -1,4 +1,4 @@
-import { type ProviderDriverKind, type ProviderInstanceId } from "@nowo-code-xd/contracts";
+import { type ProviderDriverKind, type ProviderInstanceId } from "@better-code/contracts";
 import { T, useGT } from "gt-react";
 import { memo } from "react";
 import { CheckIcon, StarIcon } from "lucide-react";

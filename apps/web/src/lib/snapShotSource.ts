@@ -1,4 +1,4 @@
-import type { SnapShotAccessibilityNode, SnapShotSource } from "@nowo-code-xd/contracts";
+import type { SnapShotAccessibilityNode, SnapShotSource } from "@better-code/contracts";
 
 export function resizeSnapShotSource(
   source: SnapShotSource,

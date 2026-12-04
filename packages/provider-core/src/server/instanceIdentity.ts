@@ -1,7 +1,7 @@
-import type { ProviderDriverKind, ServerProvider } from "@nowo-code-xd/contracts";
+import type { ProviderDriverKind, ServerProvider } from "@better-code/contracts";
 
-import type { ProviderInstance } from "@nowo-code-xd/provider-core/server/driver";
-import type { ServerProviderDraft } from "@nowo-code-xd/provider-core/server/snapshotProbe";
+import type { ProviderInstance } from "@better-code/provider-core/server/driver";
+import type { ServerProviderDraft } from "@better-code/provider-core/server/snapshotProbe";
 
 export const withInstanceIdentity =
   (input: {

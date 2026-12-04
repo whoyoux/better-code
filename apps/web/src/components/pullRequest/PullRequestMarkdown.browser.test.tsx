@@ -1,5 +1,5 @@
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
-import { type AssetResource, EnvironmentId } from "@nowo-code-xd/contracts";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
+import { type AssetResource, EnvironmentId } from "@better-code/contracts";
 import { expect, it, vi } from "vite-plus/test";
 
 import { render } from "../../../test/render";

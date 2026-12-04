@@ -1,18 +1,15 @@
 import { msg, plural, part } from "gt-react";
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import {
   type EnvironmentId,
   type ModelSelection,
   type RuntimeMode,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import {
-  settlePromise,
-  squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
+} from "@better-code/contracts";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
+import { settlePromise, squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/shell";
 import { useNavigate } from "@tanstack/react-router";
 import { newMessageId } from "~/lib/utils";
 import { collapseExpandedComposerCursor } from "../../composer-logic";

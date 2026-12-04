@@ -1,5 +1,5 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
-import type { VcsStatusRemoteResult, VcsStatusResult } from "@nowo-code-xd/contracts";
+import { SourceControlProviderKind } from "@better-code/contracts";
+import type { VcsStatusRemoteResult, VcsStatusResult } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -48,20 +48,20 @@ describe("normalizeGitRemoteUrl", () => {
   });
 
   it("canonicalizes equivalent GitHub remotes across protocol variants", () => {
-    expect(normalizeGitRemoteUrl("git@github.com:NowoCodeXd/NowoCode.git")).toBe(
-      "github.com/nowocodexd/nowocodexd",
+    expect(normalizeGitRemoteUrl("git@github.com:BetterCode/BetterCode.git")).toBe(
+      "github.com/bettercode/bettercode",
     );
-    expect(normalizeGitRemoteUrl("https://github.com/NowoCodeXd/NowoCode.git")).toBe(
-      "github.com/nowocodexd/nowocodexd",
+    expect(normalizeGitRemoteUrl("https://github.com/BetterCode/BetterCode.git")).toBe(
+      "github.com/bettercode/bettercode",
     );
-    expect(normalizeGitRemoteUrl("ssh://git@github.com/NowoCodeXd/NowoCode")).toBe(
-      "github.com/nowocodexd/nowocodexd",
+    expect(normalizeGitRemoteUrl("ssh://git@github.com/BetterCode/BetterCode")).toBe(
+      "github.com/bettercode/bettercode",
     );
-    expect(normalizeGitRemoteUrl("https://github.com/NowoCodeXd/NowoCode.git?view=compact")).toBe(
-      "github.com/nowocodexd/nowocodexd",
+    expect(normalizeGitRemoteUrl("https://github.com/BetterCode/BetterCode.git?view=compact")).toBe(
+      "github.com/bettercode/bettercode",
     );
-    expect(normalizeGitRemoteUrl("https://github.com/NowoCodeXd/NowoCode.git#section")).toBe(
-      "github.com/nowocodexd/nowocodexd",
+    expect(normalizeGitRemoteUrl("https://github.com/BetterCode/BetterCode.git#section")).toBe(
+      "github.com/bettercode/bettercode",
     );
     expect(normalizeGitRemoteUrl("https://code.example.test/team/%C3%84pp.git")).toBe(
       normalizeGitRemoteUrl("git@code.example.test:team/Äpp.git"),
@@ -82,11 +82,11 @@ describe("normalizeGitRemoteUrl", () => {
   });
 
   it("preserves nested group paths for providers like GitLab", () => {
-    expect(normalizeGitRemoteUrl("git@gitlab.com:NowoCodeXd/platform/NowoCode.git")).toBe(
-      "gitlab.com/nowocodexd/platform/nowocodexd",
+    expect(normalizeGitRemoteUrl("git@gitlab.com:BetterCode/platform/BetterCode.git")).toBe(
+      "gitlab.com/bettercode/platform/bettercode",
     );
-    expect(normalizeGitRemoteUrl("https://gitlab.com/NowoCodeXd/platform/NowoCode.git")).toBe(
-      "gitlab.com/nowocodexd/platform/nowocodexd",
+    expect(normalizeGitRemoteUrl("https://gitlab.com/BetterCode/platform/BetterCode.git")).toBe(
+      "gitlab.com/bettercode/platform/bettercode",
     );
   });
 
@@ -242,12 +242,12 @@ describe("parseOriginUrlFromGitConfig", () => {
       '[remote "upstream"]',
       "\turl = https://github.com/other/repo.git",
       '[remote "origin"]',
-      "\turl = git@github.com:whoyoux/nowo-code-xd.git",
+      "\turl = git@github.com:whoyoux/better-code.git",
       "\tfetch = +refs/heads/*:refs/remotes/origin/*",
       '[branch "main"]',
       "\tremote = origin",
     ].join("\n");
-    expect(parseOriginUrlFromGitConfig(config)).toBe("git@github.com:whoyoux/nowo-code-xd.git");
+    expect(parseOriginUrlFromGitConfig(config)).toBe("git@github.com:whoyoux/better-code.git");
   });
 
   it("strips inline comments and quotes from the url value", () => {
@@ -359,37 +359,37 @@ describe("isTemporaryWorktreeBranch", () => {
     );
   });
 
-  it("matches legacy nowocodexd temporary worktree refs", () => {
-    expect(isTemporaryWorktreeBranch("nowocodexd/deadbeef")).toBe(true);
-    expect(isTemporaryWorktreeBranch("nowocodexd-deadbeef")).toBe(true);
-    expect(isTemporaryWorktreeBranch("nowocodexd/f4ae4e0e-f971-4d48-b4f2-9cf0aa54ab12")).toBe(true);
+  it("matches legacy bettercode temporary worktree refs", () => {
+    expect(isTemporaryWorktreeBranch("bettercode/deadbeef")).toBe(true);
+    expect(isTemporaryWorktreeBranch("bettercode-deadbeef")).toBe(true);
+    expect(isTemporaryWorktreeBranch("bettercode/f4ae4e0e-f971-4d48-b4f2-9cf0aa54ab12")).toBe(true);
     expect(
       isTemporaryWorktreeBranch(`${WORKTREE_BRANCH_PREFIX}/f4ae4e0e-f971-4d48-b4f2-9cf0aa54ab12`),
     ).toBe(false);
   });
 
   it("rejects UUID-shaped refs that are not RFC 4122 v4", () => {
-    expect(isTemporaryWorktreeBranch("nowocodexd/f4ae4e0e-f971-1d48-b4f2-9cf0aa54ab12")).toBe(
+    expect(isTemporaryWorktreeBranch("bettercode/f4ae4e0e-f971-1d48-b4f2-9cf0aa54ab12")).toBe(
       false,
     );
-    expect(isTemporaryWorktreeBranch("nowocodexd/f4ae4e0e-f971-4d48-c4f2-9cf0aa54ab12")).toBe(
+    expect(isTemporaryWorktreeBranch("bettercode/f4ae4e0e-f971-4d48-c4f2-9cf0aa54ab12")).toBe(
       false,
     );
   });
 
-  it("matches the flat fallback used when a plain nowo branch exists", () => {
+  it("matches the flat fallback used when a plain better branch exists", () => {
     const flat = flattenTemporaryWorktreeBranchName(`${WORKTREE_BRANCH_PREFIX}/deadbeef`);
     expect(flat).toBe(`${WORKTREE_BRANCH_PREFIX}-deadbeef`);
     expect(isTemporaryWorktreeBranch(flat)).toBe(true);
     expect(isTemporaryWorktreeBranch(`${WORKTREE_BRANCH_PREFIX}-deadbeef-extra`)).toBe(false);
     expect(isTemporaryWorktreeBranch(`${WORKTREE_BRANCH_PREFIX}-feature`)).toBe(false);
     expect(
-      flattenTemporaryWorktreeBranchName("nowocodexd/f4ae4e0e-f971-4d48-b4f2-9cf0aa54ab12"),
+      flattenTemporaryWorktreeBranchName("bettercode/f4ae4e0e-f971-4d48-b4f2-9cf0aa54ab12"),
     ).toBe(`${WORKTREE_BRANCH_PREFIX}-f4ae4e0e`);
-    expect(flattenTemporaryWorktreeBranchName("nowocodexd-deadbeef")).toBe(
+    expect(flattenTemporaryWorktreeBranchName("bettercode-deadbeef")).toBe(
       `${WORKTREE_BRANCH_PREFIX}-deadbeef`,
     );
-    expect(flattenTemporaryWorktreeBranchName("nowocodexd/deadbeef")).toBe(
+    expect(flattenTemporaryWorktreeBranchName("bettercode/deadbeef")).toBe(
       `${WORKTREE_BRANCH_PREFIX}-deadbeef`,
     );
   });
@@ -531,7 +531,7 @@ describe("formatGeneratedBranchName", () => {
     expect(
       formatGeneratedBranchName("feat/Add Search", {
         mode: "semantic",
-        prefix: "nowocodexd",
+        prefix: "bettercode",
         instructions: "",
       }),
     ).toBe("feat/add-search");

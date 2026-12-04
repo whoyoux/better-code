@@ -11,9 +11,9 @@ import {
   ProviderDriverKind,
   ProviderReplayEntry,
   type ProviderReplayTranscript,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type * as DateTime from "effect/DateTime";
-import type * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
 import * as Effect from "effect/Effect";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as FileSystem from "effect/FileSystem";
@@ -24,12 +24,12 @@ import * as Stream from "effect/Stream";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import * as AcpSessionRuntime from "@nowo-code-xd/provider-acp/server/AcpSessionRuntime";
-import type { ProviderReplayGate } from "@nowo-code-xd/provider-testing/replayGate";
+import * as AcpSessionRuntime from "@better-code/provider-acp/server/AcpSessionRuntime";
+import type { ProviderReplayGate } from "@better-code/provider-testing/replayGate";
 import {
   ACP_PROTOCOL,
   type AcpAdapterV2RuntimeInput,
-} from "@nowo-code-xd/provider-acp/server/adapter";
+} from "@better-code/provider-acp/server/adapter";
 
 export const AcpReplayTranscript = Schema.Struct({
   provider: ProviderDriverKind,
@@ -231,9 +231,9 @@ export function makeAcpReplayRuntime(input: {
             cwd: runtimeInput.cwd,
             env: {
               ...process.env,
-              NOWO_ACP_REPLAY_TRANSCRIPT_PATH: transcriptPath,
-              NOWO_ACP_REPLAY_STATUS_PATH: input.statusPath,
-              NOWO_ACP_REPLAY_WORKSPACE: runtimeInput.cwd,
+              BETTER_ACP_REPLAY_TRANSCRIPT_PATH: transcriptPath,
+              BETTER_ACP_REPLAY_STATUS_PATH: input.statusPath,
+              BETTER_ACP_REPLAY_WORKSPACE: runtimeInput.cwd,
             },
           },
           authMethodId: "replay",

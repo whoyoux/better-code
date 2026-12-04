@@ -1,4 +1,4 @@
-import type { ContextMenuItem, ContextMenuSource } from "@nowo-code-xd/contracts";
+import type { ContextMenuItem, ContextMenuSource } from "@better-code/contracts";
 import { msg } from "gt-react";
 
 import { m } from "./i18n/messages";

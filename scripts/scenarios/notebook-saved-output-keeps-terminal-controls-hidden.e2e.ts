@@ -1,6 +1,6 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 const notebook = JSON.stringify({
   nbformat: 4,
@@ -27,9 +27,9 @@ const notebook = JSON.stringify({
 test(
   "A notebook preview shows saved display text without terminal title controls",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    await nowo.project("demo", { "analysis.ipynb": notebook });
-    await nowo.open();
+  async ({ better, app, browser, screen }) => {
+    await better.project("demo", { "analysis.ipynb": notebook });
+    await better.open();
     await screen.getByRole("button", "New thread in demo", { exact: true }).tap();
 
     await browser.keyboard.press("Control+p");

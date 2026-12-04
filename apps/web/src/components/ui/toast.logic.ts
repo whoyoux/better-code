@@ -1,4 +1,4 @@
-import type { ScopedThreadRef, ThreadId } from "@nowo-code-xd/contracts";
+import type { ScopedThreadRef, ThreadId } from "@better-code/contracts";
 
 /** Base UI updates omit undefined; clear actions with defined actionProps and empty children, treated as
  * invisible. */

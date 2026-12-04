@@ -1,7 +1,7 @@
 import * as WorktreeSetupTracker from "../project/WorktreeSetupTracker.ts";
 import * as ProjectCloneTracker from "../project/ProjectCloneTracker.ts";
 import * as TerminalManager from "../terminal/Manager.ts";
-import { resolveProjectSettings } from "@nowo-code-xd/shared/projectSettings";
+import { resolveProjectSettings } from "@better-code/shared/projectSettings";
 import {
   CommandId,
   type ChatAttachment,
@@ -26,7 +26,7 @@ import {
   TaskFolderError,
   TextGenerationError,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -49,7 +49,7 @@ import {
   flattenTemporaryWorktreeBranchName,
   formatGeneratedBranchName,
   isTemporaryWorktreeBranch,
-} from "@nowo-code-xd/shared/git";
+} from "@better-code/shared/git";
 
 import * as CheckpointStore from "../checkpointing/CheckpointStore.ts";
 import * as GitWorkflow from "../git/GitWorkflowService.ts";
@@ -64,10 +64,10 @@ import * as TextGeneration from "../textGeneration/TextGeneration.ts";
 import * as CommandReceiptStore from "./CommandReceiptStore.ts";
 import * as EventSink from "./EventSink.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
 import * as Orchestrator from "./Orchestrator.ts";
-import { makeProviderFailure } from "@nowo-code-xd/provider-core/server/failure";
-import { randomUuidV4 } from "@nowo-code-xd/provider-core/server/randomUuid";
+import { makeProviderFailure } from "@better-code/provider-core/server/failure";
+import { randomUuidV4 } from "@better-code/provider-core/server/randomUuid";
 import { DispatchModeLimit } from "./DispatchModeLimit.ts";
 import * as ThreadManagement from "./ThreadManagementService.ts";
 import { isWithinRoot } from "../workspace/KnownWorkspaces.ts";
@@ -97,7 +97,7 @@ export interface ThreadLaunchInitialMessage {
   readonly senderThreadId?: ThreadId;
   readonly text: string;
   readonly attachments: ReadonlyArray<ChatAttachment>;
-  readonly context?: import("@nowo-code-xd/contracts").OrchestrationMessageContext | undefined;
+  readonly context?: import("@better-code/contracts").OrchestrationMessageContext | undefined;
   /** Ask the first run for a result as data matching this JSON Schema. */
   readonly outputSchema?: Readonly<Record<string, Schema.Json>> | undefined;
 }
@@ -303,7 +303,7 @@ export class ThreadLaunchService extends Context.Service<
     >;
     readonly prepareRun: (input: ThreadLaunchPreparationInput) => Effect.Effect<void>;
   }
->()("nowo/orchestration-v2/ThreadLaunchService") {}
+>()("better-code/orchestration-v2/ThreadLaunchService") {}
 
 const isThreadLaunchError = Schema.is(ThreadLaunchError);
 

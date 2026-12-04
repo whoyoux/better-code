@@ -6,13 +6,13 @@ import type {
   ProviderDriverKind,
   ProviderInstanceId,
   OrchestrationV2Subagent,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   resolveSubagentMetadata,
   subagentDetailPreview,
-} from "@nowo-code-xd/client-runtime/state/subagent-display";
-import { readSelectedEffortValue } from "@nowo-code-xd/client-runtime/state/thread-execution";
-import { resolveSelectableModel } from "@nowo-code-xd/shared/model";
+} from "@better-code/client-runtime/state/subagent-display";
+import { readSelectedEffortValue } from "@better-code/client-runtime/state/thread-execution";
+import { resolveSelectableModel } from "@better-code/shared/model";
 import { getTraitsSpeedDisplay, TraitsSpeedIcon } from "./TraitsSpeed";
 import { useGT, useMessages } from "gt-react";
 import type { ReactNode } from "react";

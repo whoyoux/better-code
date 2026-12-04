@@ -2,12 +2,12 @@ import { useGT, useMessages } from "gt-react";
 import {
   legacyThreadPullRequestKey,
   threadPullRequestKeyOf,
-} from "@nowo-code-xd/client-runtime/thread-pull-requests";
+} from "@better-code/client-runtime/thread-pull-requests";
 import {
   matchComposerEnvironmentItems,
   matchComposerProjectItems,
   matchComposerThreadItems,
-} from "@nowo-code-xd/client-runtime/composerThreadItems";
+} from "@better-code/client-runtime/composerThreadItems";
 import { useAtomValue } from "@effect/atom-react";
 import { useState } from "react";
 import type {
@@ -19,13 +19,13 @@ import type {
   ServerProvider,
   ThreadId,
   ThreadPullRequestLink,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   composerPullRequestsFromLinks,
   filterComposerPullRequestMatches,
   withLinkedComposerPullRequestsFirst,
-} from "@nowo-code-xd/shared/composerPullRequestMatches";
-import { formatProviderSkillDisplayName } from "@nowo-code-xd/shared/inlineSkills";
+} from "@better-code/shared/composerPullRequestMatches";
+import { formatProviderSkillDisplayName } from "@better-code/shared/inlineSkills";
 
 import type { ComposerTrigger } from "../../composer-logic";
 import type { DraftId } from "../../composerDraftStore";
@@ -33,7 +33,7 @@ import { basenameOfPath } from "../../pierre-icons";
 import {
   getProviderSkillsForSlashMenu,
   getProviderSlashCommandsForSlashMenu,
-} from "@nowo-code-xd/client-runtime/providerSkills";
+} from "@better-code/client-runtime/providerSkills";
 import { searchProviderSkills } from "../../providerSkillSearch";
 import { useProjects, useVisibleThreadShells } from "~/state/entities";
 import { useEnvironmentIdentities, useEnvironmentMachines } from "~/state/environments";
@@ -330,7 +330,7 @@ export function useComposerMenuItems({
           skill.description ??
           (skill.scope ? gt`${{ scope: skill.scope }} skill` : ""),
       }));
-      // Nowo's `/clear` replaces the provider's, which would clear a session Nowo still treats as live.
+      // Better's `/clear` replaces the provider's, which would clear a session Better still treats as live.
       const visibleProviderSlashCommandItems = providerSlashCommandItems.filter(
         (item) =>
           (item.command.name !== "compact" || compactSlashCommandAvailable) &&

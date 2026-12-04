@@ -7,7 +7,7 @@ import type {
 } from "@pierre/trees";
 
 import { resolveFileDiffPath } from "~/lib/diffRendering";
-import { basenameOfPath, resolvePierreIconForEntry, NOWO_PIERRE_ICONS } from "~/pierre-icons";
+import { basenameOfPath, resolvePierreIconForEntry, BETTER_PIERRE_ICONS } from "~/pierre-icons";
 
 export interface DiffFileTreeEntry {
   readonly path: string;
@@ -50,7 +50,7 @@ export function diffFileTreeModel(paths: ReadonlyArray<string>) {
   const occupiedNames = new Set(paths.flatMap((path) => path.toLowerCase().split("/")));
   const selectionByModelPath = new Map<string, string>();
   const modelBySelectionPath = new Map<string, string>();
-  const byFileName: FileTreeIconConfig["byFileName"] = { ...NOWO_PIERRE_ICONS.byFileName };
+  const byFileName: FileTreeIconConfig["byFileName"] = { ...BETTER_PIERRE_ICONS.byFileName };
   const modelPaths = paths.map((path) => {
     if (!directories.has(`${path}/`)) return path;
     let modelPath = path;
@@ -69,7 +69,9 @@ export function diffFileTreeModel(paths: ReadonlyArray<string>) {
     selectionPath: (modelPath: string) => selectionByModelPath.get(modelPath) ?? modelPath,
     modelPath: (path: string) => modelBySelectionPath.get(path) ?? path,
     icons:
-      modelBySelectionPath.size === 0 ? NOWO_PIERRE_ICONS : { ...NOWO_PIERRE_ICONS, byFileName },
+      modelBySelectionPath.size === 0
+        ? BETTER_PIERRE_ICONS
+        : { ...BETTER_PIERRE_ICONS, byFileName },
   };
 }
 

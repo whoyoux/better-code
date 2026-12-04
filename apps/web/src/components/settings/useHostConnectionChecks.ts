@@ -1,8 +1,8 @@
-import { AuthSettingsWriteScope } from "@nowo-code-xd/contracts";
+import { AuthSettingsWriteScope } from "@better-code/contracts";
 import { readEnvironmentScope } from "../../state/session";
 import { useRef, useState } from "react";
-import { squashAtomCommandFailure } from "@nowo-code-xd/client-runtime/state/runtime";
-import type { SshDeviceHostConfig } from "@nowo-code-xd/contracts";
+import { squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
+import type { SshDeviceHostConfig } from "@better-code/contracts";
 import { deviceEnvironment } from "../../state/device";
 import { useAtomCommand } from "../../state/use-atom-command";
 import {

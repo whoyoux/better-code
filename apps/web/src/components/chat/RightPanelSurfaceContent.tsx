@@ -10,8 +10,8 @@ import type {
   ScopedThreadRef,
   ThreadLinkedPullRequest,
   ThreadPullRequestLink,
-} from "@nowo-code-xd/contracts";
-import { scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
+} from "@better-code/contracts";
+import { scopedThreadKey } from "@better-code/client-runtime/environment";
 import { lazy, Suspense } from "react";
 import { LinkedThreadPane } from "./LinkedThreadPane";
 import SideThreadPane from "./SideThreadPane";
@@ -134,7 +134,7 @@ export function RightPanelSurfaceContent(props: {
         return (
           <PullRequestsUnavailableState
             title={gt`Pull requests unavailable`}
-            error={gt`Update this environment's Nowo Code server to browse pull requests.`}
+            error={gt`Update this environment's Better Code server to browse pull requests.`}
           />
         );
       }
@@ -192,7 +192,7 @@ export function RightPanelSurfaceContent(props: {
         return (
           <PullRequestsUnavailableState
             title={gt`Issues unavailable`}
-            error={gt`Update this environment's Nowo Code server to browse issues.`}
+            error={gt`Update this environment's Better Code server to browse issues.`}
           />
         );
       }

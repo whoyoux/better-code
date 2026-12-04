@@ -1,6 +1,6 @@
-import type { SidebarRowToken } from "@nowo-code-xd/client-runtime/thread-row-layout";
+import type { SidebarRowToken } from "@better-code/client-runtime/thread-row-layout";
 
-export * from "@nowo-code-xd/client-runtime/thread-row-layout";
+export * from "@better-code/client-runtime/thread-row-layout";
 
 const SHARED_TEXT_CLASS_NAME = "min-w-0 max-w-max basis-0 grow-[100]";
 

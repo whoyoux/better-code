@@ -7,9 +7,9 @@ import {
   TextGeneratorError,
   type TextGeneratorModel,
   textGeneratorForSelection,
-} from "@nowo-code-xd/contracts";
-import * as TextGenerationOperations from "@nowo-code-xd/provider-core/server/textGenerationOperations";
-import * as SecretResolver from "@nowo-code-xd/secret-provider-core/server/SecretResolver";
+} from "@better-code/contracts";
+import * as TextGenerationOperations from "@better-code/provider-core/server/textGenerationOperations";
+import * as SecretResolver from "@better-code/secret-provider-core/server/SecretResolver";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";
@@ -39,7 +39,7 @@ export class TextGenerators extends Context.Service<
       input: ListTextGeneratorModelsInput,
     ) => Effect.Effect<ListTextGeneratorModelsResult, TextGeneratorError>;
   }
->()("nowo/textGeneration/TextGenerators") {}
+>()("better-code/textGeneration/TextGenerators") {}
 
 interface CachedModels {
   readonly config: TextGeneratorConfig;

@@ -1,8 +1,4 @@
-import type {
-  EnvironmentId,
-  PullRequestRef,
-  PullRequestReviewGuide,
-} from "@nowo-code-xd/contracts";
+import type { EnvironmentId, PullRequestRef, PullRequestReviewGuide } from "@better-code/contracts";
 import { T, Var } from "gt-react";
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 
@@ -24,7 +20,7 @@ import {
   useGuideRunStore,
   type GuideProgress,
 } from "./guideRunStore";
-import { stepTourPosition, stopFilePaths } from "@nowo-code-xd/client-runtime/review-guide-tour";
+import { stepTourPosition, stopFilePaths } from "@better-code/client-runtime/review-guide-tour";
 import { useGuideDiffFiles } from "./useGuideDiffFiles";
 
 export function GuideTour({
@@ -107,7 +103,7 @@ export function GuideTour({
     event.preventDefault();
     step(key === "j" ? 1 : -1);
   });
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- document keydown listener for j/k tour stepping while the guide is active
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- document keydown listener for j/k tour stepping while the guide is active
   useEffect(() => {
     if (!active) return;
     const onKeyDown = (event: KeyboardEvent) => stepFromKey(event);

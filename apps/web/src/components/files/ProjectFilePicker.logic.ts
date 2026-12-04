@@ -1,8 +1,5 @@
-import type { ProjectEntry } from "@nowo-code-xd/contracts";
-import {
-  normalizeSearchQuery,
-  PATH_QUERY_PREFIX_PATTERN,
-} from "@nowo-code-xd/shared/searchRanking";
+import type { ProjectEntry } from "@better-code/contracts";
+import { normalizeSearchQuery, PATH_QUERY_PREFIX_PATTERN } from "@better-code/shared/searchRanking";
 
 export const PROJECT_FILE_PICKER_RESULT_LIMIT = 200;
 

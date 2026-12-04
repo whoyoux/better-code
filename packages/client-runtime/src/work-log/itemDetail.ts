@@ -2,22 +2,22 @@ import type {
   AssetResource,
   OrchestrationV2FileSearchResult,
   OrchestrationV2TurnItem,
-} from "@nowo-code-xd/contracts";
-import { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
-import { commandItemOutput } from "@nowo-code-xd/shared/commandOutput";
-import { MCP_APP_OUTPUT_KEY } from "@nowo-code-xd/shared/mcpApp";
+} from "@better-code/contracts";
+import { EnvironmentId, ThreadId } from "@better-code/contracts";
+import { commandItemOutput } from "@better-code/shared/commandOutput";
+import { MCP_APP_OUTPUT_KEY } from "@better-code/shared/mcpApp";
 import {
   isJavaScriptReplTool,
   truncatedCommandNotificationPrefix,
-} from "@nowo-code-xd/shared/toolActivity";
+} from "@better-code/shared/toolActivity";
 import {
   compactDynamicToolOutput,
   mcpToolResultOutput,
   toolOutputImageBlocks,
   toolOutputImages,
-} from "@nowo-code-xd/shared/toolOutput";
-import { resolveNowoMcpToolId } from "@nowo-code-xd/shared/nowoMcpToolPresentation";
-import { replaceThreadLinks, threadLinkCandidates } from "@nowo-code-xd/shared/threadLinks";
+} from "@better-code/shared/toolOutput";
+import { resolveBetterMcpToolId } from "@better-code/shared/betterMcpToolPresentation";
+import { replaceThreadLinks, threadLinkCandidates } from "@better-code/shared/threadLinks";
 import * as DateTime from "effect/DateTime";
 
 const MAX_TEXT_BLOCK_DEPTH = 4;
@@ -26,7 +26,10 @@ export function threadReadTarget(
   item: OrchestrationV2TurnItem | undefined,
   sourceEnvironmentId: EnvironmentId,
 ) {
-  if (item?.type !== "dynamic_tool" || resolveNowoMcpToolId(item.toolName) !== "nowo_thread_read") {
+  if (
+    item?.type !== "dynamic_tool" ||
+    resolveBetterMcpToolId(item.toolName) !== "better_thread_read"
+  ) {
     return null;
   }
   const input = isRecord(item.input) ? item.input : undefined;

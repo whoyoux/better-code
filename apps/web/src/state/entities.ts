@@ -1,6 +1,6 @@
 import type * as DateTime from "effect/DateTime";
 import { msg } from "gt-react";
-import { delegatedChildIsWorking } from "@nowo-code-xd/client-runtime/state/models";
+import { delegatedChildIsWorking } from "@better-code/client-runtime/state/models";
 import { useAtomValue } from "@effect/atom-react";
 import type {
   EnvironmentProject,
@@ -9,18 +9,18 @@ import type {
   EnvironmentThreadStructure,
   ThreadStructure,
   ThreadStructureVisibleTurnItem,
-} from "@nowo-code-xd/client-runtime/state/shell";
+} from "@better-code/client-runtime/state/shell";
 import {
   EMPTY_THREAD_HISTORY_META,
   type EnvironmentThreadStatus,
   type ThreadHistoryMeta,
-} from "@nowo-code-xd/client-runtime/state/threads";
+} from "@better-code/client-runtime/state/threads";
 import {
   arrayElementsEqual,
   parseThreadKey,
   threadKey,
-} from "@nowo-code-xd/client-runtime/state/entities";
-import type { ScopedProjectRef, ScopedThreadRef } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/state/entities";
+import type { ScopedProjectRef, ScopedThreadRef } from "@better-code/contracts";
 import type {
   EnvironmentId,
   OrchestrationV2ProjectedTurnItem,
@@ -29,8 +29,8 @@ import type {
   NodeId,
   ThreadId,
   TurnItemId,
-} from "@nowo-code-xd/contracts";
-import type { ThreadCheckpointSummary } from "@nowo-code-xd/client-runtime/state/thread-checkpoints";
+} from "@better-code/contracts";
+import type { ThreadCheckpointSummary } from "@better-code/client-runtime/state/thread-checkpoints";
 import { Atom } from "effect/reactivity";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { environmentProjects } from "./projects";
@@ -606,7 +606,7 @@ export function readResponseSubagents(
           }),
         )
         ?.title.trim() ||
-      // oxlint-disable-next-line nowocodexd/no-untranslated-copy -- subagent title stored in the reply record sent to the agent
+      // oxlint-disable-next-line bettercode/no-untranslated-copy -- subagent title stored in the reply record sent to the agent
       "Agent",
   }));
 }

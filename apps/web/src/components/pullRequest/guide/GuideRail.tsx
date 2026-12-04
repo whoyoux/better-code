@@ -1,11 +1,11 @@
-import type { PullRequestReviewGuideStop } from "@nowo-code-xd/contracts";
+import type { PullRequestReviewGuideStop } from "@better-code/contracts";
 import { T, useGT, useMessages, plural, part } from "gt-react";
 import { CheckIcon } from "lucide-react";
 
 import { cn } from "~/lib/utils";
 
 import { Badge } from "../../ui/badge";
-import { stopSubline } from "@nowo-code-xd/client-runtime/review-guide-tour";
+import { stopSubline } from "@better-code/client-runtime/review-guide-tour";
 
 export function GuideRail({
   stops,

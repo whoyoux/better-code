@@ -1,4 +1,4 @@
-import type { OrchestrationV2SearchThreadInput, RunId } from "@nowo-code-xd/contracts";
+import type { OrchestrationV2SearchThreadInput, RunId } from "@better-code/contracts";
 
 export type ThreadFindStart = NonNullable<OrchestrationV2SearchThreadInput["start"]>;
 export type ThreadFindPositionReader = (query: string) => ThreadFindStart | undefined;

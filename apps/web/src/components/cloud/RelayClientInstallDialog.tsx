@@ -1,7 +1,7 @@
 import { DownloadIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { useSyncExternalStore } from "react";
-import type { RelayClientInstallProgressStage } from "@nowo-code-xd/contracts";
+import type { RelayClientInstallProgressStage } from "@better-code/contracts";
 
 import {
   completeRelayClientInstallDialogClose,
@@ -73,8 +73,8 @@ export function RelayClientInstallDialog() {
           </DialogTitle>
           <DialogDescription>
             {isInstalling
-              ? gt`Nowo Code is preparing this environment for secure access through Nowo Connect.`
-              : gt`Nowo Code needs the relay client to make this environment available through Nowo Connect.`}
+              ? gt`Better Code is preparing this environment for secure access through Better Connect.`
+              : gt`Better Code needs the relay client to make this environment available through Better Connect.`}
           </DialogDescription>
         </DialogHeader>
         <DialogPanel scrollFade={false}>
@@ -95,7 +95,7 @@ export function RelayClientInstallDialog() {
                 value={activeStepIndex + 1}
               />
               <p className="text-xs leading-relaxed text-muted-foreground">
-                <T>Keep Nowo Code open while the relay client is installed.</T>
+                <T>Keep Better Code open while the relay client is installed.</T>
               </p>
             </div>
           ) : (
@@ -105,7 +105,7 @@ export function RelayClientInstallDialog() {
               </p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 <T>
-                  Nowo Code will download and install version{" "}
+                  Better Code will download and install version{" "}
                   <Var>{view.status === "confirming" ? view.version : ""}</Var> locally.
                 </T>
               </p>

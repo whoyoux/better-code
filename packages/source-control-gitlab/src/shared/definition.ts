@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { SourceControlProviderKind } from "@better-code/contracts";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -11,7 +11,7 @@ import {
   repositoryUrlFromPagePath,
   projectChangeRequestHost,
   remoteWebOrigin,
-} from "@nowo-code-xd/source-control-core/shared/definition";
+} from "@better-code/source-control-core/shared/definition";
 import { icon } from "./icon.ts";
 import { gitLabReferenceAutolinks } from "./referenceAutolinks.ts";
 

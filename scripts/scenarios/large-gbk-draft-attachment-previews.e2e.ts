@@ -1,14 +1,14 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "A large GBK draft attachment previews the same text as a small one",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    await nowo.project("demo");
-    await nowo.open();
+  async ({ better, app, browser, screen }) => {
+    await better.project("demo");
+    await better.open();
 
     const input = '[data-chat-composer-form] input[type="file"]';
     await browser.locator(input).waitFor({ state: "attached" });

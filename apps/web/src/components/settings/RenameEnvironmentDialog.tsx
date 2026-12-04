@@ -1,9 +1,9 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/state/runtime";
+import type { EnvironmentId } from "@better-code/contracts";
 import { useRef, useState } from "react";
 import { T, useGT } from "gt-react";
 

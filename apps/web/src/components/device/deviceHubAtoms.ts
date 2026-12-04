@@ -1,4 +1,4 @@
-import type { DeviceHubAccess } from "@nowo-code-xd/client-runtime/state/deviceHubAccess";
+import type { DeviceHubAccess } from "@better-code/client-runtime/state/deviceHubAccess";
 import * as Effect from "effect/Effect";
 import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";

@@ -6,11 +6,11 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as SqlClient from "effect/sql/SqlClient";
-import { IssueTrackerKind, type ProjectId } from "@nowo-code-xd/contracts";
+import { IssueTrackerKind, type ProjectId } from "@better-code/contracts";
 import {
   IssueTrackerError,
   type StandaloneIssueTrackerApi,
-} from "@nowo-code-xd/source-control-core/server/IssueTracker";
+} from "@better-code/source-control-core/server/IssueTracker";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as IssueTrackerBindings from "../persistence/IssueTrackerBindings.ts";

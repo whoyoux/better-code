@@ -1,7 +1,7 @@
 // @effect-diagnostics nodeBuiltinImport:off -- Reads portal-owned screenshot files at the native boundary.
 import * as NodeFSP from "node:fs/promises";
 import * as NodeURL from "node:url";
-import type { SnapShotKeyChord } from "@nowo-code-xd/contracts";
+import type { SnapShotKeyChord } from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 import { nativeImage } from "electron";
 
@@ -17,7 +17,7 @@ export class CaptureSetupRequiredError extends Schema.TaggedError<CaptureSetupRe
     return `${this.state} Open Settings → SnapShots to continue setup.`;
   }
 }
-export const NIRI_CAPTURE_PATH = "/com/nowocodexd/SnapShot";
+export const NIRI_CAPTURE_PATH = "/com/bettercode/SnapShot";
 export const NIRI_CAPTURE_INTERFACE = "dev.whxx.SnapShot";
 
 function isDesktopSession(env: NodeJS.ProcessEnv, desktop: string): boolean {

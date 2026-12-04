@@ -43,16 +43,16 @@ import {
   ClaudeSettings,
   CodexSettings,
   ProviderInstanceId,
-} from "@nowo-code-xd/contracts";
-import { makeKeyedCoalescingWorker } from "@nowo-code-xd/shared/KeyedCoalescingWorker";
-import * as KeyedLock from "@nowo-code-xd/shared/KeyedLock";
-import { AgentScope } from "@nowo-code-xd/shared/AgentScope";
-import { stripAppImageRuntimeEnv } from "@nowo-code-xd/shared/appImageRuntimeEnv";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { SpawnExecutableResolution, mergePathEntries } from "@nowo-code-xd/shared/shell";
+} from "@better-code/contracts";
+import { makeKeyedCoalescingWorker } from "@better-code/shared/KeyedCoalescingWorker";
+import * as KeyedLock from "@better-code/shared/KeyedLock";
+import { AgentScope } from "@better-code/shared/AgentScope";
+import { stripAppImageRuntimeEnv } from "@better-code/shared/appImageRuntimeEnv";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { SpawnExecutableResolution, mergePathEntries } from "@better-code/shared/shell";
 
-import { acpRegistryManagedBinaryDirectories } from "@nowo-code-xd/provider-acp-registry/server";
-import { getTerminalLabel } from "@nowo-code-xd/shared/terminalLabels";
+import { acpRegistryManagedBinaryDirectories } from "@better-code/provider-acp-registry/server";
+import { getTerminalLabel } from "@better-code/shared/terminalLabels";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
@@ -78,18 +78,18 @@ import * as SynchronizedRef from "effect/SynchronizedRef";
 
 import packageJson from "../../package.json" with { type: "json" };
 import * as ServerConfig from "../config.ts";
-import { mergeProviderInstanceEnvironment } from "@nowo-code-xd/provider-core/server/instanceEnvironment";
+import { mergeProviderInstanceEnvironment } from "@better-code/provider-core/server/instanceEnvironment";
 import { resolveCodexHomeLayout } from "../provider/Drivers/CodexHomeLayout.ts";
 import { makeClaudeEnvironment } from "../provider/Drivers/ClaudeHome.ts";
 import type { deriveProviderInstanceConfigMap } from "../provider/ProviderInstanceRegistryHydration.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import { increment, terminalSessionsTotal } from "../observability/Metrics.ts";
-import { expandHomeVariable } from "@nowo-code-xd/provider-core/server/pathExpansion";
+import { expandHomeVariable } from "@better-code/provider-core/server/pathExpansion";
 import * as ProcessRunner from "../processRunner.ts";
 import * as PortScanner from "../preview/PortScanner.ts";
 import * as NativeTelemetryClient from "../resourceTelemetry/NativeTelemetryClient.ts";
 import { terminalOutputStream } from "./OutputProtocol.ts";
-import * as PtyAdapter from "@nowo-code-xd/shared/PtyAdapter";
+import * as PtyAdapter from "@better-code/shared/PtyAdapter";
 
 export {
   TerminalCwdError,
@@ -188,7 +188,7 @@ class TerminalProcessSignalError extends Schema.TaggedError<TerminalProcessSigna
 
 export class TerminalCwdRecovery extends Context.Reference<
   (error: TerminalCwdNotFoundError) => Effect.Effect<void, TerminalCwdNotFoundError>
->("nowo/terminal/TerminalCwdRecovery", { defaultValue: () => (error) => Effect.fail(error) }) {}
+>("better/terminal/TerminalCwdRecovery", { defaultValue: () => (error) => Effect.fail(error) }) {}
 
 export class TerminalManager extends Context.Service<
   TerminalManager,
@@ -273,7 +273,7 @@ export class TerminalManager extends Context.Service<
       listener: (event: TerminalMetadataStreamEvent) => Effect.Effect<void>,
     ) => Effect.Effect<() => void>;
   }
->()("nowo/terminal/Manager/TerminalManager") {}
+>()("better-code/terminal/Manager/TerminalManager") {}
 
 interface TerminalSubprocessInspectResult {
   readonly hasRunningSubprocess: boolean;
@@ -1736,7 +1736,7 @@ function toSessionKey(threadId: string, terminalId: string): string {
 
 function shouldExcludeTerminalEnvKey(key: string): boolean {
   const normalizedKey = key.toUpperCase();
-  if (normalizedKey.startsWith("NOWOCODEXD_")) {
+  if (normalizedKey.startsWith("BETTERCODE_")) {
     return true;
   }
   if (normalizedKey.startsWith("VITE_")) {
@@ -1763,8 +1763,8 @@ function createTerminalSpawnEnv(
     spawnEnv[key] = value;
   }
   // The server inherits its launcher's identity (e.g. Apple_Terminal); shells
-  // and tools inside the integrated terminal should see Nowo Code instead.
-  spawnEnv.TERM_PROGRAM = "nowocodexd";
+  // and tools inside the integrated terminal should see Better Code instead.
+  spawnEnv.TERM_PROGRAM = "bettercode";
   spawnEnv.TERM_PROGRAM_VERSION = packageJson.version;
   if (runtimeEnv) {
     for (const [key, value] of Object.entries(runtimeEnv)) {
@@ -3153,7 +3153,7 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
               shellResolver,
               platform,
               baseEnv,
-              session.runtimeEnv?.NOWOCODEXD_TERMINAL_SHELL ?? baseEnv.NOWOCODEXD_TERMINAL_SHELL,
+              session.runtimeEnv?.BETTERCODE_TERMINAL_SHELL ?? baseEnv.BETTERCODE_TERMINAL_SHELL,
             ).pipe(
               Effect.provideService(FileSystem.FileSystem, fileSystem),
               withShellPreparationTimeout,

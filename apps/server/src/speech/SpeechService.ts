@@ -6,8 +6,8 @@ import {
   type SpeechAcceleration,
   type SpeechModelUnloadTimeout,
   type SpeechTranscriptionOptions,
-} from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+} from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -163,7 +163,7 @@ export class SpeechService extends Context.Service<
       timeout: SpeechModelUnloadTimeout,
     ) => Effect.Effect<EnvironmentSpeechStatus, SpeechError>;
   }
->()("nowo/speech/SpeechService") {}
+>()("better-code/speech/SpeechService") {}
 
 const UNLOAD_MILLISECONDS: Record<Exclude<SpeechModelUnloadTimeout, "never">, number> = {
   immediately: 0,

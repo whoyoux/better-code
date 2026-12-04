@@ -3,7 +3,7 @@ import type {
   EnvironmentId,
   PullRequestRef,
   PullRequestReviewVerdict,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { CheckIcon, MessageSquareIcon, XCircleIcon } from "lucide-react";
 import { msg, useGT, useMessages, select, type Msg } from "gt-react";
 import { useEffect, useState, type ReactNode, type RefObject } from "react";
@@ -12,7 +12,7 @@ import { m } from "~/i18n/messages";
 
 import { TextFieldSpeechControls, useTextFieldSpeech } from "~/speech/useTextFieldSpeech";
 import { pullRequestEnvironment } from "~/state/pullRequests";
-import { squashAtomCommandFailure } from "@nowo-code-xd/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
 
 import { isCommentSubmitShortcut } from "../diffs/commentSubmitShortcut";
 import { Button } from "../ui/button";
@@ -116,7 +116,7 @@ export function PullRequestReviewForm({
     disabled: !active || pending,
   });
   const { cancel } = speech;
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- discards a recording when the hidden form can no longer be submitted
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- discards a recording when the hidden form can no longer be submitted
   useEffect(() => {
     if (!active) cancel();
   }, [active, cancel]);

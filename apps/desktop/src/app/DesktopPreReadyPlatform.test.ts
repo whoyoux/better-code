@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -36,7 +36,7 @@ vi.mock("electron", () => ({
     setDesktopName: setDesktopNameMock,
     getVersion: () => "0.0.37",
     isPackaged: true,
-    getAppPath: () => "/tmp/.mount_Nowo/resources/app.asar",
+    getAppPath: () => "/tmp/.mount_Better/resources/app.asar",
     commandLine: {
       appendSwitch: appendSwitchMock,
       getSwitchValue: getSwitchValueMock,
@@ -79,7 +79,7 @@ describe("DesktopPreReadyPlatform", () => {
   });
 
   it.effect("persists Linux scaling synchronously across relaunches and settings rewrites", () => {
-    vi.stubEnv("NOWOCODEXD_HOME", "/isolated");
+    vi.stubEnv("BETTERCODE_HOME", "/isolated");
     vi.stubEnv("VITE_DEV_SERVER_URL", "");
     const settingsPath = "/isolated/userdata/desktop-settings.json";
     const files = new Map([[settingsPath, "{}"]]);
@@ -130,11 +130,11 @@ describe("DesktopPreReadyPlatform", () => {
   ])("prepares a $label Linux desktop entry before startup yields", ({ previousEntry }) => {
     vi.stubEnv("VITE_DEV_SERVER_URL", "");
     getSwitchValueMock.mockReturnValue("");
-    let desktopName = "nowocodexd.desktop";
+    let desktopName = "bettercode.desktop";
     let desktopEntry = previousEntry;
     let iconInstalled = false;
-    const iconSource = "/tmp/.mount_Nowo/resources/app.asar/apps/desktop/prod-resources/icon.png";
-    const iconPath = "/xdg/icons/dev.whxx.NowoCode.desktop.png";
+    const iconSource = "/tmp/.mount_Better/resources/app.asar/apps/desktop/prod-resources/icon.png";
+    const iconPath = "/xdg/icons/dev.whxx.BetterCode.desktop.png";
     const iconBytes = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
     readFileSyncMock.mockImplementation((path: string) => {
       if (path === iconSource) return iconBytes;
@@ -144,7 +144,7 @@ describe("DesktopPreReadyPlatform", () => {
       desktopName = name;
     });
     writeFileSyncMock.mockImplementation((path: string, contents: string | Buffer) => {
-      if (path === "/xdg/applications/dev.whxx.NowoCode.desktop") desktopEntry = String(contents);
+      if (path === "/xdg/applications/dev.whxx.BetterCode.desktop") desktopEntry = String(contents);
       if (path === iconPath) iconInstalled = Buffer.compare(Buffer.from(contents), iconBytes) === 0;
     });
 
@@ -167,13 +167,13 @@ describe("DesktopPreReadyPlatform", () => {
           ),
         );
         const identity = yield* Effect.promise(() => portalIdentity);
-        assert.equal(identity.desktopName, "dev.whxx.NowoCode.desktop");
+        assert.equal(identity.desktopName, "dev.whxx.BetterCode.desktop");
         assert.include(identity.desktopEntry ?? "", "Exec=/Applications/current.AppImage %U");
-        assert.include(identity.desktopEntry ?? "", "Name=Nowo Code");
-        assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/nowocodexd;");
+        assert.include(identity.desktopEntry ?? "", "Name=Better Code");
+        assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/bettercode;");
         assert.include(
           identity.desktopEntry ?? "",
-          "Icon=/xdg/icons/dev.whxx.NowoCode.desktop.png",
+          "Icon=/xdg/icons/dev.whxx.BetterCode.desktop.png",
         );
         assert.equal(
           copyFileSyncMock.mock.calls.length,
@@ -193,9 +193,9 @@ describe("DesktopPreReadyPlatform", () => {
     ({ relaunchedByUpdater, restored }) => {
       vi.stubEnv("VITE_DEV_SERVER_URL", "");
       getSwitchValueMock.mockReturnValue("");
-      const entryPath = "/xdg/applications/dev.whxx.NowoCode.desktop";
+      const entryPath = "/xdg/applications/dev.whxx.BetterCode.desktop";
       const files = new Map([
-        [entryPath, "Exec=/Applications/Nowo-Code-0.1.8-x86_64.AppImage %U\n"],
+        [entryPath, "Exec=/Applications/Better-Code-0.1.8-x86_64.AppImage %U\n"],
       ]);
       readFileSyncMock.mockImplementation((path: string) => files.get(path) ?? "{}");
       writeFileSyncMock.mockImplementation((path: string, contents: string | Buffer) => {
@@ -210,7 +210,7 @@ describe("DesktopPreReadyPlatform", () => {
               Layer.provide(
                 DesktopConfig.layerTest({
                   XDG_DATA_HOME: "/xdg",
-                  APPIMAGE: "/Applications/Nowo-Code-x86_64.AppImage",
+                  APPIMAGE: "/Applications/Better-Code-x86_64.AppImage",
                   APPIMAGE_SILENT_INSTALL: relaunchedByUpdater,
                 }),
               ),
@@ -219,10 +219,10 @@ describe("DesktopPreReadyPlatform", () => {
           assert.deepEqual(
             symlinkSyncMock.mock.calls,
             restored
-              ? [["Nowo-Code-x86_64.AppImage", "/Applications/Nowo-Code-0.1.8-x86_64.AppImage"]]
+              ? [["Better-Code-x86_64.AppImage", "/Applications/Better-Code-0.1.8-x86_64.AppImage"]]
               : [],
           );
-          assert.include(files.get(entryPath), "Exec=/Applications/Nowo-Code-x86_64.AppImage %U");
+          assert.include(files.get(entryPath), "Exec=/Applications/Better-Code-x86_64.AppImage %U");
         }),
       ).pipe(Effect.ensuring(Effect.sync(() => vi.unstubAllEnvs())));
     },
@@ -241,15 +241,15 @@ describe("DesktopPreReadyPlatform", () => {
               DesktopConfig.layerTest({
                 XDG_DATA_HOME: "/xdg",
                 APPIMAGE: "/Applications/current.AppImage",
-                NOWOCODEXD_DESKTOP_LAUNCHER_PATH: " /opt/Nowo Code/nowocodexd ",
+                BETTERCODE_DESKTOP_LAUNCHER_PATH: " /opt/Better Code/bettercode ",
               }),
             ),
           ),
         );
         const entry = writeFileSyncMock.mock.calls.find(
-          ([path]) => path === "/xdg/applications/dev.whxx.NowoCode.desktop",
+          ([path]) => path === "/xdg/applications/dev.whxx.BetterCode.desktop",
         )?.[1];
-        assert.include(entry, 'Exec="/opt/Nowo Code/nowocodexd" %U');
+        assert.include(entry, 'Exec="/opt/Better Code/bettercode" %U');
       }),
     ).pipe(Effect.ensuring(Effect.sync(() => vi.unstubAllEnvs())));
   });
@@ -259,7 +259,7 @@ describe("DesktopPreReadyPlatform", () => {
     () =>
       Effect.gen(function* () {
         class ClerkShaped extends Context.Service<ClerkShaped, { readonly ready: true }>()(
-          "@nowo-code-xd/desktop/app/DesktopPreReadyPlatform.test/ClerkShaped",
+          "@better-code/desktop/app/DesktopPreReadyPlatform.test/ClerkShaped",
         ) {}
 
         const events: Array<string> = [];

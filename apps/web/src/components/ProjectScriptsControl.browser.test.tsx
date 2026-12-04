@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@nowo-code-xd/contracts";
+import { EnvironmentId } from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { expect, it } from "vite-plus/test";

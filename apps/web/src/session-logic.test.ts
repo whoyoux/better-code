@@ -18,8 +18,8 @@ import {
   type OrchestrationV2ExecutionNode,
   type OrchestrationV2RunAttempt,
   type OrchestrationV2TurnItem,
-} from "@nowo-code-xd/contracts";
-import type { ThreadRuntimeSummary } from "@nowo-code-xd/client-runtime/state/shell";
+} from "@better-code/contracts";
+import type { ThreadRuntimeSummary } from "@better-code/client-runtime/state/shell";
 import { deriveMessagesTimelineRows } from "./components/chat/MessagesTimeline.logic";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
@@ -476,7 +476,7 @@ describe("V2 session presentation", () => {
         parentCheckpointId: null,
         ordinalWithinScope: ordinal,
         appRunOrdinal,
-        ref: CheckpointRef.make(`refs/nowo/${id}`),
+        ref: CheckpointRef.make(`refs/better/${id}`),
         status: "ready" as const,
         files: [],
         capturedAt: now,
@@ -1485,7 +1485,7 @@ describe("HTML renders in the timeline", () => {
     ...base("render", 2),
     status,
     type: "dynamic_tool",
-    toolName: "mcp__nowo-code__html_render",
+    toolName: "mcp__better-code__html_render",
     input: { title: "Chart", height: 420 },
     ...(output === undefined ? {} : { output }),
   });
@@ -1567,7 +1567,7 @@ describe("HTML renders in the timeline", () => {
       ...base("render", 2),
       status,
       type: "dynamic_tool",
-      toolName: "mcp__nowo-code__send_to_user",
+      toolName: "mcp__better-code__send_to_user",
       input: { message: sentMessage },
       ...(output === undefined ? {} : { output }),
     });
@@ -1588,7 +1588,7 @@ describe("HTML renders in the timeline", () => {
       tool: "get_weather",
       resourceUri: "ui://weather/dashboard",
     };
-    const call = renderCall("completed", { nowoMcpApp: mcpApp, result: { content: [] } });
+    const call = renderCall("completed", { betterMcpApp: mcpApp, result: { content: [] } });
     const entries = turn(
       call.type === "dynamic_tool" ? { ...call, toolName: "weather.get_weather" } : call,
     );
@@ -1608,7 +1608,7 @@ describe("HTML renders in the timeline", () => {
       resourceUri: "ui://repro/dataviz",
     };
     const result = { content: [{ type: "text", text: "Notice\nview\tcount\n/home\t42" }] };
-    const call = renderCall("completed", { nowoMcpApp: mcpApp, result });
+    const call = renderCall("completed", { betterMcpApp: mcpApp, result });
     const entries = turn(
       call.type === "dynamic_tool" ? { ...call, toolName: "repro.aggregate_rum_events" } : call,
     );
@@ -1638,7 +1638,7 @@ describe("HTML renders in the timeline", () => {
       optimisticMessages: [],
     });
     const previous = deriveTimelineEntriesFromVisibleTurnItemsWithState(
-      input({ nowoMcpApp: mcpApp, result }),
+      input({ betterMcpApp: mcpApp, result }),
     );
     const nextInput = input({ result });
     const next = deriveTimelineEntriesFromVisibleTurnItemsWithState(nextInput, previous);
@@ -1653,7 +1653,7 @@ describe("HTML renders in the timeline", () => {
       resourceUri: "ui://github-mcp-server/pr-create",
     };
     const call = renderCall("failed", {
-      nowoMcpApp: mcpApp,
+      betterMcpApp: mcpApp,
       result: { content: [], isError: true },
     });
     const entries = turn(

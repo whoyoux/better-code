@@ -1,9 +1,9 @@
-import type { ThreadId } from "@nowo-code-xd/contracts";
+import type { ThreadId } from "@better-code/contracts";
 import { msg } from "gt-react";
 import {
   formatComposerContextReference,
   toKindScopedComposerContextId,
-} from "@nowo-code-xd/shared/composerContextReferences";
+} from "@better-code/shared/composerContextReferences";
 import type { MessageResolver } from "~/i18n/messages";
 
 export interface TerminalContextSelection {

@@ -6,12 +6,12 @@ import {
   finishImageCompression,
   holdImageCompression,
 } from "./image-compression-hold.ts";
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "An image chosen in the previous thread leaves focus where it is in the current thread",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
+  async ({ better, app, browser, screen }) => {
     await browser.addInitScript(() => {
       const WorkerConstructor = window.Worker;
       window.Worker = class extends WorkerConstructor {
@@ -24,18 +24,18 @@ test(
       };
     });
     await holdImageCompression(browser);
-    const project = await nowo.project("demo");
-    await nowo.open();
+    const project = await better.project("demo");
+    await better.open();
     await browser.locator("[data-chat-provider-model-picker-label]").first().tap();
     await screen.getByRole("option", /Multi turn/).waitFor();
     await browser.keyboard.press("Escape");
-    const source = await nowo.thread({
+    const source = await better.thread({
       project,
       title: "Image work",
       messages: ["First thread prompt"],
     });
-    await nowo.thread({ project, title: "Other work", messages: ["Second thread prompt"] });
-    await nowo.open(source);
+    await better.thread({ project, title: "Other work", messages: ["Second thread prompt"] });
+    await better.open(source);
 
     const input = '[data-chat-composer-form] input[type="file"]';
     await browser.locator(input).waitFor({ state: "attached" });

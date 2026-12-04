@@ -1,6 +1,6 @@
-import type { ScopedThreadRef } from "@nowo-code-xd/contracts";
-import { withoutPromptLinkParams } from "@nowo-code-xd/shared/promptLinks";
-import { parseThreadLinkPrompt } from "@nowo-code-xd/shared/promptLinksCopy";
+import type { ScopedThreadRef } from "@better-code/contracts";
+import { withoutPromptLinkParams } from "@better-code/shared/promptLinks";
+import { parseThreadLinkPrompt } from "@better-code/shared/promptLinksCopy";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { msg } from "gt-react";
 import { useEffect } from "react";
@@ -23,7 +23,7 @@ export function ThreadLinkPrompt({ threadRef }: { readonly threadRef: ScopedThre
     structuralSharing: true,
   });
 
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- places a ?prompt link into the composer once per location and strips it from the URL via the router
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- places a ?prompt link into the composer once per location and strips it from the URL via the router
   useEffect(() => {
     // A pending navigation shows the next location while the params still name this thread.
     if (!isThreadRoutePathname(location.pathname, threadRef)) return;

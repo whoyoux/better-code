@@ -1,7 +1,7 @@
 // @effect-diagnostics nodeBuiltinImport:off - Serves a fake GitHub Release over real HTTP to the published launcher.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -13,7 +13,7 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeEvents from "node:events";
 import * as NodeHttp from "node:http";
 
-import { npmReleaseDatabaseMigration } from "@nowo-code-xd/shared/cliRelease";
+import { npmReleaseDatabaseMigration } from "@better-code/shared/cliRelease";
 
 import { buildNpmLauncher } from "./build-npm-launcher.ts";
 
@@ -50,22 +50,22 @@ const run = Effect.fn("test.run")(function* (
 const serveFakeRelease = Effect.fn("test.serveFakeRelease")(function* (
   root: string,
   executable = `#!/bin/sh
-if [ -n "$NOWOCODEXD_TEST_CALLS" ]; then echo "$*|$NOWOCODEXD_NPM_LAUNCHER_PATH" >> "$NOWOCODEXD_TEST_CALLS"; fi
+if [ -n "$BETTERCODE_TEST_CALLS" ]; then echo "$*|$BETTERCODE_NPM_LAUNCHER_PATH" >> "$BETTERCODE_TEST_CALLS"; fi
 if [ "$1" = "--version" ]; then echo "${VERSION}"; exit 0; fi
-echo "stub $* launcher=$NOWOCODEXD_NPM_LAUNCHER_PATH"
+echo "stub $* launcher=$BETTERCODE_NPM_LAUNCHER_PATH"
 exit 7
 `,
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const key = `${yield* HostProcess.Platform}-${yield* HostProcess.Architecture}`;
-  const stem = `nowo-${VERSION}-${key}`;
+  const stem = `better-${VERSION}-${key}`;
   const archiveName = `${stem}.tar.gz`;
   yield* fs.makeDirectory(path.join(root, "release", stem, "node_modules/native"), {
     recursive: true,
   });
-  yield* fs.writeFileString(path.join(root, "release", stem, "nowo"), executable);
-  yield* fs.chmod(path.join(root, "release", stem, "nowo"), 0o755);
+  yield* fs.writeFileString(path.join(root, "release", stem, "better"), executable);
+  yield* fs.chmod(path.join(root, "release", stem, "better"), 0o755);
   const tar = yield* run("tar", ["-czf", archiveName, stem], {
     cwd: path.join(root, "release"),
     env: { PATH: (yield* HostProcess.Environment).PATH },
@@ -121,7 +121,7 @@ it.layer(NodeServices.layer)("build-npm-launcher", (it) => {
         // macOS temp directories sit under /var, a link to /private/var, and the launcher
         // reports the resolved path it runs from.
         const root = yield* fs.realPath(
-          yield* fs.makeTempDirectoryScoped({ prefix: "nowo-npm-launcher-test-" }),
+          yield* fs.makeTempDirectoryScoped({ prefix: "better-npm-launcher-test-" }),
         );
         const output = yield* buildNpmLauncher({
           version: VERSION,
@@ -131,9 +131,9 @@ it.layer(NodeServices.layer)("build-npm-launcher", (it) => {
         const manifest = yield* decodeManifest(
           yield* fs.readFileString(path.join(output.packageDir, "package.json")),
         );
-        assert.equal(manifest.name, "nowo");
+        assert.equal(manifest.name, "better");
         assert.equal(manifest.version, VERSION);
-        assert.deepStrictEqual(manifest.bin, { nowo: "./bin/nowo.mjs" });
+        assert.deepStrictEqual(manifest.bin, { better: "./bin/better.mjs" });
         assert.isUndefined(manifest.dependencies);
         assert.isUndefined(manifest.optionalDependencies);
         assert.isAbove(npmReleaseDatabaseMigration(manifest) ?? 0, 0);
@@ -153,11 +153,11 @@ it.layer(NodeServices.layer)("build-npm-launcher", (it) => {
         const home = path.join(root, "home");
         const env = {
           PATH: (yield* HostProcess.Environment).PATH,
-          NOWOCODEXD_HOME: home,
-          NOWOCODEXD_TEST_CALLS: path.join(root, "calls"),
-          NOWOCODEXD_RELEASE_BASE_URL: release.baseUrl,
+          BETTERCODE_HOME: home,
+          BETTERCODE_TEST_CALLS: path.join(root, "calls"),
+          BETTERCODE_RELEASE_BASE_URL: release.baseUrl,
         };
-        const launcher = path.join(packageDir, "bin/nowo.mjs");
+        const launcher = path.join(packageDir, "bin/better.mjs");
         const first = yield* run(process.execPath, [launcher, "serve", "a b"], {
           cwd: root,
           env,
@@ -165,7 +165,7 @@ it.layer(NodeServices.layer)("build-npm-launcher", (it) => {
         assert.equal(first.stdout.trim(), `stub serve a b launcher=${launcher}`, first.stderr);
         assert.equal(first.exitCode, 7);
         assert.deepStrictEqual(
-          (yield* fs.readFileString(env.NOWOCODEXD_TEST_CALLS)).trim().split("\n"),
+          (yield* fs.readFileString(env.BETTERCODE_TEST_CALLS)).trim().split("\n"),
           ["--version|", `serve a b|${launcher}`],
         );
         const versionDir = path.join(home, "runtime/versions", VERSION);
@@ -184,11 +184,14 @@ it.layer(NodeServices.layer)("build-npm-launcher", (it) => {
         assert.equal(second.exitCode, 0);
         assert.equal(release.requests.length, requestsAfterFirst);
         assert.deepStrictEqual(
-          (yield* fs.readFileString(env.NOWOCODEXD_TEST_CALLS)).trim().split("\n"),
+          (yield* fs.readFileString(env.BETTERCODE_TEST_CALLS)).trim().split("\n"),
           ["--version|", `serve a b|${launcher}`, `--version|${launcher}`],
         );
 
-        yield* fs.writeFileString(path.join(versionDir, "nowo"), "#!/nowo-test-missing-loader\n");
+        yield* fs.writeFileString(
+          path.join(versionDir, "better"),
+          "#!/better-test-missing-loader\n",
+        );
         for (const _attempt of [1, 2]) {
           const cached = yield* run(process.execPath, [launcher, "serve"], { cwd: root, env });
           assert.equal(cached.exitCode, 1, cached.stderr);
@@ -200,7 +203,7 @@ it.layer(NodeServices.layer)("build-npm-launcher", (it) => {
           );
         }
 
-        const ipcServer = path.join(home, "runtime/versions", VERSION, "nowo");
+        const ipcServer = path.join(home, "runtime/versions", VERSION, "better");
         yield* fs.writeFileString(
           ipcServer,
           `#!${process.execPath}\nprocess.on("SIGTERM", () => process.exit(23));\nprocess.on("message", (m) => process.send({ reply: m }));\nprocess.send({ args: process.argv.slice(2) });\n`,
@@ -225,7 +228,7 @@ it.layer(NodeServices.layer)("build-npm-launcher", (it) => {
         const raceHome = path.join(root, "race-home");
         const launch = run(process.execPath, [launcher, "--version"], {
           cwd: root,
-          env: { ...env, NOWOCODEXD_HOME: raceHome },
+          env: { ...env, BETTERCODE_HOME: raceHome },
         });
         const [one, two] = yield* Effect.all([launch, launch], { concurrency: "unbounded" });
         assert.equal(one.exitCode, 0, one.stderr);
@@ -240,13 +243,13 @@ it.layer(NodeServices.layer)("build-npm-launcher", (it) => {
         const staleDir = path.join(staleHome, "runtime/versions", VERSION);
         const peerDir = path.join(root, "peer-runtime");
         yield* fs.makeDirectory(staleDir, { recursive: true });
-        yield* fs.writeFileString(path.join(staleDir, "nowo"), "");
+        yield* fs.writeFileString(path.join(staleDir, "better"), "");
         yield* fs.makeDirectory(peerDir);
         yield* fs.writeFileString(
-          path.join(peerDir, "nowo"),
+          path.join(peerDir, "better"),
           '#!/bin/sh\necho "peer $*"\nexit 7\n',
         );
-        yield* fs.chmod(path.join(peerDir, "nowo"), 0o755);
+        yield* fs.chmod(path.join(peerDir, "better"), 0o755);
         yield* fs.writeFileString(path.join(peerDir, ".install-complete"), `${VERSION}\n`);
         yield* fs.writeFileString(path.join(peerDir, "sidecar"), "peer sidecar");
         const peerChecks = path.join(root, "peer-checks.txt");
@@ -261,7 +264,7 @@ const { readFileSync, renameSync, rmSync } = fs;
 let checking = false;
 let published = false;
 const checkPeer = () => {
-  const child = spawnSync(dir + "/nowo", ["--version"], { encoding: "utf8" });
+  const child = spawnSync(dir + "/better", ["--version"], { encoding: "utf8" });
   let sidecar;
   try {
     sidecar = readFileSync(dir + "/sidecar", "utf8");
@@ -306,7 +309,7 @@ fs.readFileSync = (file, ...rest) => {
         const recovered = yield* run(
           process.execPath,
           ["--import", peerHook, launcher, "--version"],
-          { cwd: root, env: { ...env, NOWOCODEXD_HOME: staleHome } },
+          { cwd: root, env: { ...env, BETTERCODE_HOME: staleHome } },
         );
         const checks = (yield* fs.readFileString(peerChecks)).trim().split("\n");
         assert.isAtLeast(checks.length, 2);
@@ -322,21 +325,21 @@ fs.readFileSync = (file, ...rest) => {
         const staleOnlyHome = path.join(root, "stale-only-home");
         const staleOnlyDir = path.join(staleOnlyHome, "runtime/versions", VERSION);
         yield* fs.makeDirectory(staleOnlyDir, { recursive: true });
-        yield* fs.writeFileString(path.join(staleOnlyDir, "nowo"), "incomplete");
+        yield* fs.writeFileString(path.join(staleOnlyDir, "better"), "incomplete");
         yield* fs.makeDirectory(`${staleOnlyDir}.lock`);
         const locked = yield* run(process.execPath, [launcher, "--version"], {
           cwd: root,
-          env: { ...env, NOWOCODEXD_HOME: staleOnlyHome },
+          env: { ...env, BETTERCODE_HOME: staleOnlyHome },
         });
         assert.equal(locked.exitCode, 1);
         assert.include(locked.stderr, `delete ${staleOnlyDir}.lock`);
-        assert.equal(yield* fs.readFileString(path.join(staleOnlyDir, "nowo")), "incomplete");
+        assert.equal(yield* fs.readFileString(path.join(staleOnlyDir, "better")), "incomplete");
 
         // Without a peer, the stale folder is replaced by our own download.
         yield* fs.remove(`${staleOnlyDir}.lock`, { recursive: true });
         const replaced = yield* run(process.execPath, [launcher, "--version"], {
           cwd: root,
-          env: { ...env, NOWOCODEXD_HOME: staleOnlyHome },
+          env: { ...env, BETTERCODE_HOME: staleOnlyHome },
         });
         assert.equal(replaced.stdout.trim(), VERSION, replaced.stderr);
         assert.equal(replaced.exitCode, 0);
@@ -348,7 +351,7 @@ fs.readFileSync = (file, ...rest) => {
         release.corruptChecksum();
         const corrupt = yield* run(process.execPath, [launcher, "--version"], {
           cwd: root,
-          env: { ...env, NOWOCODEXD_HOME: path.join(root, "other-home") },
+          env: { ...env, BETTERCODE_HOME: path.join(root, "other-home") },
         });
         assert.equal(corrupt.exitCode, 1);
         assert.include(corrupt.stderr, "checksum mismatch");
@@ -365,12 +368,12 @@ fs.readFileSync = (file, ...rest) => {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         for (const executable of [
-          "#!/nowo-test-missing-loader\n",
+          "#!/better-test-missing-loader\n",
           '#!/bin/sh\necho "runtime loader failed" >&2\nexit 42\n',
           "#!/bin/sh\nkill -TERM $$\n",
-          '#!/bin/sh\ntrap \'echo caught > "$NOWOCODEXD_TEST_TERM"; exit 42\' TERM\necho ready > "$NOWOCODEXD_TEST_READY"\nwhile :; do :; done\n',
+          '#!/bin/sh\ntrap \'echo caught > "$BETTERCODE_TEST_TERM"; exit 42\' TERM\necho ready > "$BETTERCODE_TEST_READY"\nwhile :; do :; done\n',
         ]) {
-          const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-npm-validation-test-" });
+          const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-npm-validation-test-" });
           const output = yield* buildNpmLauncher({
             version: VERSION,
             outputDir: path.join(root, "out"),
@@ -391,12 +394,12 @@ syncBuiltinESMExports();
           );
           const env = {
             PATH: (yield* HostProcess.Environment).PATH,
-            NOWOCODEXD_HOME: home,
-            NOWOCODEXD_RELEASE_BASE_URL: release.baseUrl,
-            NOWOCODEXD_TEST_READY: path.join(root, "probe-ready"),
-            NOWOCODEXD_TEST_TERM: path.join(root, "probe-term"),
+            BETTERCODE_HOME: home,
+            BETTERCODE_RELEASE_BASE_URL: release.baseUrl,
+            BETTERCODE_TEST_READY: path.join(root, "probe-ready"),
+            BETTERCODE_TEST_TERM: path.join(root, "probe-term"),
           };
-          const launcher = path.join(output.packageDir, "bin/nowo.mjs");
+          const launcher = path.join(output.packageDir, "bin/better.mjs");
           const failed = yield* run(
             process.execPath,
             ["--import", probeTimeoutHook, launcher, "serve"],
@@ -409,8 +412,8 @@ syncBuiltinESMExports();
             assert.include(failed.stderr, "runtime loader failed");
           }
           if (executable.includes("trap")) {
-            assert.isTrue(yield* fs.exists(env.NOWOCODEXD_TEST_READY));
-            assert.isFalse(yield* fs.exists(env.NOWOCODEXD_TEST_TERM));
+            assert.isTrue(yield* fs.exists(env.BETTERCODE_TEST_READY));
+            assert.isFalse(yield* fs.exists(env.BETTERCODE_TEST_TERM));
           }
           if ((yield* HostProcess.Platform) === "linux") {
             assert.include(failed.stderr, "glibc");
@@ -426,7 +429,7 @@ syncBuiltinESMExports();
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-npm-launcher-test-" });
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-npm-launcher-test-" });
         const output = yield* buildNpmLauncher({
           version: VERSION,
           outputDir: path.join(root, "out"),
@@ -451,7 +454,7 @@ syncBuiltinESMExports();
         const orphaned = "provider outlived the runtime by 30s";
         const provider = `process.on("SIGTERM", () => {}); setTimeout(() => { console.log(${JSON.stringify(orphaned)}); process.exit(0); }, 30_000);`;
         yield* fs.writeFileString(
-          path.join(versionDir, "nowo"),
+          path.join(versionDir, "better"),
           `#!${process.execPath}
 const provider = require("node:child_process").spawn(process.execPath, ["-e", ${JSON.stringify(provider)}], { stdio: "inherit" });
 process.on("SIGTERM", () => setTimeout(() => { console.log(${JSON.stringify(stuck)}); process.exit(0); }, 30_000));
@@ -459,12 +462,12 @@ setInterval(() => {}, 1 << 30);
 console.log(process.pid, provider.pid);
 `,
         );
-        yield* fs.chmod(path.join(versionDir, "nowo"), 0o755);
+        yield* fs.chmod(path.join(versionDir, "better"), 0o755);
 
         const launcher = NodeChildProcess.spawn(
           process.execPath,
-          [path.join(installed, "package/bin/nowo.mjs"), "serve"],
-          { cwd: root, env: { PATH: hostPath, NOWOCODEXD_HOME: home }, stdio: "pipe" },
+          [path.join(installed, "package/bin/better.mjs"), "serve"],
+          { cwd: root, env: { PATH: hostPath, BETTERCODE_HOME: home }, stdio: "pipe" },
         );
         let pids: Array<number> = [];
         yield* Effect.addFinalizer(() =>

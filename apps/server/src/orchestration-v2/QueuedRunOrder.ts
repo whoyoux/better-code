@@ -1,4 +1,4 @@
-import type { OrchestrationV2Run, OrchestrationV2ThreadProjection } from "@nowo-code-xd/contracts";
+import type { OrchestrationV2Run, OrchestrationV2ThreadProjection } from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 
 export function isAutomaticCompletionRun(

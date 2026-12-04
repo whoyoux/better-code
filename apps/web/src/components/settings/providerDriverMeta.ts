@@ -1,1 +1,1 @@
-export { providerClients } from "@nowo-code-xd/client-runtime/provider-clients";
+export { providerClients } from "@better-code/client-runtime/provider-clients";

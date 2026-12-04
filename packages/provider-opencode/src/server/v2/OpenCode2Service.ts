@@ -1,7 +1,7 @@
 import { Service } from "@opencode/client/effect/service";
-import { AgentScope } from "@nowo-code-xd/shared/AgentScope";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { resolveCommandPath, resolveSpawnCommand } from "@nowo-code-xd/shared/shell";
+import { AgentScope } from "@better-code/shared/AgentScope";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { resolveCommandPath, resolveSpawnCommand } from "@better-code/shared/shell";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
@@ -64,7 +64,7 @@ export const replaceOutdatedService = Effect.fn("OpenCode2Service.replaceOutdate
     // Configured variables below can change PATH, which a bare name would then resolve against.
     const executable = yield* resolveCommandPath(input.binaryPath, { env: input.environment });
     if (executable === null) return;
-    // A scope of its own keeps the service alive when Nowo Code's systemd unit stops.
+    // A scope of its own keeps the service alive when Better Code's systemd unit stops.
     const launch = yield* (yield* AgentScope).wrap({
       command: executable,
       args: ["serve", "--service"],
@@ -108,7 +108,7 @@ export const replaceOutdatedService = Effect.fn("OpenCode2Service.replaceOutdate
         Service.ensure({
           file,
           command: [command.command, ...command.args],
-          // Nowo Desktop's backend sets this; undefined overrides the inherited value at spawn.
+          // Better Desktop's backend sets this; undefined overrides the inherited value at spawn.
           env: { ...env, ELECTRON_RUN_AS_NODE: undefined } as unknown as Record<string, string>,
         }),
       ),

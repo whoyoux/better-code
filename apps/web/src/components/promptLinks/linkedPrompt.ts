@@ -1,4 +1,4 @@
-import type { LinkedPrompt } from "@nowo-code-xd/shared/promptLinks";
+import type { LinkedPrompt } from "@better-code/shared/promptLinks";
 import { msg, plural, part } from "gt-react";
 
 import { type ComposerThreadTarget, useComposerDraftStore } from "~/composerDraftStore";
@@ -15,8 +15,8 @@ export function warnAboutHiddenCharacters(prompt: LinkedPrompt): void {
       msg`${plural(
         { count: prompt.hiddenCharacters },
         {
-          one: part`Nowo Code removed ${{ count: prompt.hiddenCharacters }} hidden character. Read the prompt before you send it.`,
-          other: part`Nowo Code removed ${{ count: prompt.hiddenCharacters }} hidden characters. Read the prompt before you send it.`,
+          one: part`Better Code removed ${{ count: prompt.hiddenCharacters }} hidden character. Read the prompt before you send it.`,
+          other: part`Better Code removed ${{ count: prompt.hiddenCharacters }} hidden characters. Read the prompt before you send it.`,
         },
       )}`,
     ),

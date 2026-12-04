@@ -1,4 +1,4 @@
-import { ChatFileAttachment, ChatImageAttachment } from "@nowo-code-xd/contracts";
+import { ChatFileAttachment, ChatImageAttachment } from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
 

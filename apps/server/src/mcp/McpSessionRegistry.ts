@@ -1,4 +1,4 @@
-import { ProviderInstanceId, ThreadId } from "@nowo-code-xd/contracts";
+import { ProviderInstanceId, ThreadId } from "@better-code/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -11,8 +11,8 @@ import * as NetAddress from "effect/net/NetAddress";
 
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as McpInvocationContext from "./McpInvocationContext.ts";
-import * as McpProviderSession from "@nowo-code-xd/provider-core/server/mcpSession";
-import { routineSpan } from "@nowo-code-xd/shared/observability";
+import * as McpProviderSession from "@better-code/provider-core/server/mcpSession";
+import { routineSpan } from "@better-code/shared/observability";
 
 export interface McpCredentialRequest {
   readonly threadId: ThreadId;
@@ -41,7 +41,7 @@ export interface McpSessionRegistryShape {
 export class McpSessionRegistry extends Context.Service<
   McpSessionRegistry,
   McpSessionRegistryShape
->()("nowo/mcp/McpSessionRegistry") {}
+>()("better-code/mcp/McpSessionRegistry") {}
 
 interface AliveMark {
   readonly wallMs: number;

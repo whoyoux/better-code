@@ -1,11 +1,11 @@
 /// <reference lib="dom" />
-import { DEFAULT_TERMINAL_ID, ThreadId } from "@nowo-code-xd/contracts";
+import { DEFAULT_TERMINAL_ID, ThreadId } from "@better-code/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./better.ts";
 
 const LINE = `echo ${"x".repeat(5_000)}`;
 
@@ -60,9 +60,13 @@ watchFile(file("start-line-editor"), { interval: 50 }, (current) => {
 test(
   "Enter submits a command pasted while the terminal is starting its line editor",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const cwd = await nowo.project("demo", { "startup.mjs": PROBE });
-    const thread = await nowo.thread({ project: cwd, title: "Startup paste", messages: ["hello"] });
+  async ({ better, app, browser, screen }) => {
+    const cwd = await better.project("demo", { "startup.mjs": PROBE });
+    const thread = await better.thread({
+      project: cwd,
+      title: "Startup paste",
+      messages: ["hello"],
+    });
     const withFs = <A, E>(use: (fs: FileSystem.FileSystem) => Effect.Effect<A, E>) =>
       runPromise(Effect.flatMap(FileSystem.FileSystem, use));
     const read = (name: string) =>
@@ -77,19 +81,19 @@ test(
         .pipe(Effect.andThen(fs.chmod(shell, 0o755))),
     );
     await runPromise(
-      rpcClient(NOWO_HOME, app.baseUrl ?? "").pipe(
+      rpcClient(BETTER_HOME, app.baseUrl ?? "").pipe(
         Effect.flatMap((client) =>
           client["terminal.open"]({
             threadId: ThreadId.make(thread.threadId),
             terminalId: DEFAULT_TERMINAL_ID,
             cwd,
-            env: { NOWOCODEXD_TERMINAL_SHELL: shell },
+            env: { BETTERCODE_TERMINAL_SHELL: shell },
           }),
         ),
         Effect.scoped,
       ),
     );
-    await nowo.open(thread);
+    await better.open(thread);
     await screen.getByRole("button", "Toggle terminal drawer").tap();
     const terminal = screen.getByLabel("Terminal input");
     await expect

@@ -1,8 +1,8 @@
-import type { ModelSelection } from "@nowo-code-xd/contracts";
+import type { ModelSelection } from "@better-code/contracts";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,
-} from "@nowo-code-xd/shared/model";
+} from "@better-code/shared/model";
 
 export function getCodexServiceTierOptionValue(
   modelSelection: ModelSelection | null | undefined,

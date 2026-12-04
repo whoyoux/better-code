@@ -3,12 +3,12 @@ import {
   scopeProjectRef,
   scopedThreadKey,
   scopeThreadRef,
-} from "@nowo-code-xd/client-runtime/environment";
+} from "@better-code/client-runtime/environment";
 import { useSupportsMultiplePullRequests } from "~/hooks/useSupportsMultiplePullRequests";
 import { useStableCallback } from "~/hooks/useStableCallback";
 
-import { pullRequestDetailToVcsStatus } from "@nowo-code-xd/client-runtime/state/pull-requests";
-import type { EnvironmentThreadShell } from "@nowo-code-xd/client-runtime/state/shell";
+import { pullRequestDetailToVcsStatus } from "@better-code/client-runtime/state/pull-requests";
+import type { EnvironmentThreadShell } from "@better-code/client-runtime/state/shell";
 import {
   resolveEnvironmentMachineKind,
   type EnvironmentId,
@@ -18,7 +18,7 @@ import {
   type ThreadLinkedPullRequest,
   type ThreadPullRequestLink,
   type VcsStatusResult,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { msg, T, useGT, useMessages, Var, plural, part, select } from "gt-react";
 import { FolderGit2Icon, TerminalIcon } from "lucide-react";
 import { m, type MessageResolver } from "../i18n/messages";
@@ -31,7 +31,7 @@ import {
   resolveThreadCurrentPullRequestLink,
   resolveThreadPullRequestChains,
   type ThreadPullRequestBadge,
-} from "@nowo-code-xd/client-runtime/thread-pull-requests";
+} from "@better-code/client-runtime/thread-pull-requests";
 import { useRender } from "@base-ui/react/use-render";
 import {
   type ComponentType,
@@ -54,7 +54,7 @@ import {
 import { useThreadRunningTerminalIds } from "../state/terminalSessions";
 import { vcsEnvironment } from "../state/vcs";
 import { useUiStateStore } from "../uiStateStore";
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
 import {
   pullRequestMatchesSearchQuery,
   resolveThreadLastVisitedAt,

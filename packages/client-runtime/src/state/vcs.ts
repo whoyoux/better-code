@@ -5,8 +5,8 @@ import {
   type VcsRefreshStatusResult,
   type VcsStatusResult,
   WS_METHODS,
-} from "@nowo-code-xd/contracts";
-import { applyGitStatusStreamEvent } from "@nowo-code-xd/shared/git";
+} from "@better-code/contracts";
+import { applyGitStatusStreamEvent } from "@better-code/shared/git";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";

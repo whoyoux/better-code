@@ -1,6 +1,6 @@
 // @effect-diagnostics globalDate:off globalTimers:off - This isolated Electron preload does not run inside an Effect runtime.
 import { ipcRenderer } from "electron";
-import { matchesKeybindingShortcut } from "@nowo-code-xd/shared/keybindingMatching";
+import { matchesKeybindingShortcut } from "@better-code/shared/keybindingMatching";
 import type {
   DesktopPreviewAnnotationTheme,
   DesktopPreviewAnnotationVoiceConfig,
@@ -15,7 +15,7 @@ import type {
   PreviewAnnotationStrokeTarget,
   PreviewAnnotationStyleChange,
   PreviewAnnotationSubmission,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import { createAnnotationIdSource } from "./AnnotationIds.ts";
 import { resolveAnnotationSubmission } from "./AnnotationKeyboard.ts";
@@ -51,11 +51,11 @@ import {
   START_PICK_CHANNEL,
   THUMB_PRESS_CHANNEL,
 } from "./GuestProtocol.ts";
-const OVERLAY_ATTRIBUTE = "data-nowocodexd-annotation-ui";
-const INPUT_LAYER_ATTRIBUTE = "data-nowocodexd-annotation-input";
+const OVERLAY_ATTRIBUTE = "data-bettercode-annotation-ui";
+const INPUT_LAYER_ATTRIBUTE = "data-bettercode-annotation-input";
 const Z_INDEX_OVERLAY = 2147483646;
-const PRIMARY = "var(--nowo-primary)";
-const PRIMARY_FILL = "color-mix(in srgb, var(--nowo-primary) 10%, transparent)";
+const PRIMARY = "var(--better-primary)";
+const PRIMARY_FILL = "color-mix(in srgb, var(--better-primary) 10%, transparent)";
 const MAX_MARQUEE_ELEMENTS = 20;
 const ELEMENT_CONTEXT_TIMEOUT_MS = 5_000;
 const CONTENT_LAYER_Z_INDEX = 1;
@@ -174,22 +174,22 @@ const applyAnnotationTheme = (
   if (!theme) return;
   host.style.colorScheme = theme.colorScheme;
   const variables = {
-    "--nowo-radius": theme.radius,
-    "--nowo-background": theme.background,
-    "--nowo-foreground": theme.foreground,
-    "--nowo-popover": theme.popover,
-    "--nowo-popover-foreground": theme.popoverForeground,
-    "--nowo-primary": theme.primary,
-    "--nowo-primary-foreground": theme.primaryForeground,
-    "--nowo-muted": theme.muted,
-    "--nowo-muted-foreground": theme.mutedForeground,
-    "--nowo-accent": theme.accent,
-    "--nowo-accent-foreground": theme.accentForeground,
-    "--nowo-border": theme.border,
-    "--nowo-input": theme.input,
-    "--nowo-ring": theme.ring,
-    "--nowo-font-sans": theme.fontSans,
-    "--nowo-font-mono": theme.fontMono,
+    "--better-radius": theme.radius,
+    "--better-background": theme.background,
+    "--better-foreground": theme.foreground,
+    "--better-popover": theme.popover,
+    "--better-popover-foreground": theme.popoverForeground,
+    "--better-primary": theme.primary,
+    "--better-primary-foreground": theme.primaryForeground,
+    "--better-muted": theme.muted,
+    "--better-muted-foreground": theme.mutedForeground,
+    "--better-accent": theme.accent,
+    "--better-accent-foreground": theme.accentForeground,
+    "--better-border": theme.border,
+    "--better-input": theme.input,
+    "--better-ring": theme.ring,
+    "--better-font-sans": theme.fontSans,
+    "--better-font-mono": theme.fontMono,
   };
   for (const [name, value] of Object.entries(variables)) {
     host.style.setProperty(name, value);
@@ -595,7 +595,7 @@ function startAnnotation(
   root.style.cssText = "pointer-events:none";
   const cursorSheet = new CSSStyleSheet();
   cursorSheet.replaceSync(
-    `[${OVERLAY_ATTRIBUTE}]::backdrop { display:none !important; } html[data-nowocodexd-annotation-tool] body, html[data-nowocodexd-annotation-tool] body * { cursor: crosshair !important; } [${OVERLAY_ATTRIBUTE}], [${OVERLAY_ATTRIBUTE}] * { cursor: default !important; } [${OVERLAY_ATTRIBUTE}] input[type=number]::-webkit-inner-spin-button, [${OVERLAY_ATTRIBUTE}] input[type=number]::-webkit-outer-spin-button { appearance:none; margin:0; }`,
+    `[${OVERLAY_ATTRIBUTE}]::backdrop { display:none !important; } html[data-bettercode-annotation-tool] body, html[data-bettercode-annotation-tool] body * { cursor: crosshair !important; } [${OVERLAY_ATTRIBUTE}], [${OVERLAY_ATTRIBUTE}] * { cursor: default !important; } [${OVERLAY_ATTRIBUTE}] input[type=number]::-webkit-inner-spin-button, [${OVERLAY_ATTRIBUTE}] input[type=number]::-webkit-outer-spin-button { appearance:none; margin:0; }`,
   );
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, cursorSheet];
   shadowRoot.appendChild(root);
@@ -867,7 +867,7 @@ function startAnnotation(
     voiceStatus.setAttribute("aria-label", state.status ?? "Voice input");
     voiceStatus.setAttribute("aria-live", recording ? "off" : "polite");
     voiceStatusText.textContent = state.status;
-    voiceStatusText.style.color = state.phase === "error" ? "var(--nowo-destructive)" : "";
+    voiceStatusText.style.color = state.phase === "error" ? "var(--better-destructive)" : "";
     voiceStatusText.hidden = recording;
     waveform.hidden = !recording;
     voiceElapsed.hidden = !recording;
@@ -1037,7 +1037,7 @@ function startAnnotation(
     }
     if (tool !== "select") hoverOutline.style.display = "none";
     if (tool !== "marquee") marqueeBox.style.display = "none";
-    document.documentElement.setAttribute("data-nowocodexd-annotation-tool", tool);
+    document.documentElement.setAttribute("data-bettercode-annotation-tool", tool);
   };
 
   const removeSelected = (target: SelectedElement): void => {
@@ -1686,7 +1686,7 @@ function startAnnotation(
           regions.push(region);
           const regionBox = createBox(
             PRIMARY,
-            "color-mix(in srgb, var(--nowo-primary) 6%, transparent)",
+            "color-mix(in srgb, var(--better-primary) 6%, transparent)",
           );
           regionBox.setAttribute("data-region-id", region.id);
           positionBox(regionBox, rect);
@@ -1799,7 +1799,7 @@ function startAnnotation(
     ipcRenderer.off(ANNOTATION_CAPTURED_CHANNEL, onCaptured);
     ipcRenderer.off(ANNOTATION_VOICE_STATE_CHANNEL, onVoiceState);
     if (elapsedTimer !== null) clearInterval(elapsedTimer);
-    document.documentElement.removeAttribute("data-nowocodexd-annotation-tool");
+    document.documentElement.removeAttribute("data-bettercode-annotation-tool");
     document.adoptedStyleSheets = document.adoptedStyleSheets.filter(
       (sheet) => sheet !== cursorSheet,
     );

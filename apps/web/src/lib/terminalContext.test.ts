@@ -1,6 +1,6 @@
-import { ThreadId } from "@nowo-code-xd/contracts";
+import { ThreadId } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
-import { collectComposerContextReferences } from "@nowo-code-xd/shared/composerContextReferences";
+import { collectComposerContextReferences } from "@better-code/shared/composerContextReferences";
 import { terminalContextRecord } from "./composerContextRecords";
 
 import {

@@ -1,21 +1,21 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
-import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@nowo-code-xd/contracts";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
+import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@better-code/contracts";
 import { readEnvironmentScope } from "../../state/session";
 import {
   isAtomCommandInterrupted,
   mapAtomCommandResult,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import {
   type EnvironmentId,
   type ProjectId,
   type ProjectScript,
   type ResolvedKeybindingsConfig,
   type ServerSettings,
-} from "@nowo-code-xd/contracts";
-import { resolveProjectScripts } from "@nowo-code-xd/shared/projectScripts";
-import { clearProjectSettingsOverrides } from "@nowo-code-xd/shared/projectSettings";
+} from "@better-code/contracts";
+import { resolveProjectScripts } from "@better-code/shared/projectScripts";
+import { clearProjectSettingsOverrides } from "@better-code/shared/projectSettings";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-react";

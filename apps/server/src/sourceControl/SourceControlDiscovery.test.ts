@@ -4,7 +4,7 @@ import {
   VcsProcessExitError,
   VcsProcessSpawnError,
   VcsProcessTimeoutError,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { assert, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Duration from "effect/Duration";
@@ -19,15 +19,15 @@ import * as TestClock from "effect/testing/TestClock";
 import {
   providerAuth,
   type SourceControlProviderDiscoverySpec,
-} from "@nowo-code-xd/source-control-core/server/discovery";
-import type * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
+} from "@better-code/source-control-core/server/discovery";
+import type * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
 import {
   fakeDiscovery,
   fakeSourceControlProvider,
-} from "@nowo-code-xd/source-control-testing/fakeSourceControlDriver";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { SpawnExecutableResolution } from "@nowo-code-xd/shared/shell";
-import * as TestSourceControlHost from "@nowo-code-xd/source-control-testing/TestSourceControlHost";
+} from "@better-code/source-control-testing/fakeSourceControlDriver";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { SpawnExecutableResolution } from "@better-code/shared/shell";
+import * as TestSourceControlHost from "@better-code/source-control-testing/TestSourceControlHost";
 
 import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../serverSettings.ts";
@@ -128,7 +128,7 @@ const layerDiscovery = (
     Layer.provideMerge(Layer.mock(VcsDriverRegistry.VcsDriverRegistry)({})),
     Layer.provideMerge(Layer.mock(VcsProcess.VcsProcess)({ run: runProcess })),
     Layer.provideMerge(
-      ServerConfig.layerTest(process.cwd(), { prefix: "nowo-source-control-discovery-" }),
+      ServerConfig.layerTest(process.cwd(), { prefix: "better-source-control-discovery-" }),
     ),
     Layer.provideMerge(NodeServices.layer),
   );
@@ -300,7 +300,7 @@ it.live.skipIf(HostProcess.Platform.defaultValue() === "win32")(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-discovery-login-shell-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-discovery-login-shell-" });
       const home = path.join(root, "home");
       const fakebin = path.join(home, "fakebin");
       const loginShell = path.join(root, "loginsh");

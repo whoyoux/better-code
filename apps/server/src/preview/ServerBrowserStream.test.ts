@@ -10,7 +10,7 @@ import {
   PREVIEW_STREAM_HOST_SETUP_CLOSE_CODE,
   PreviewStreamHostSetup,
   type AuthEnvironmentScope,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -335,7 +335,7 @@ it.effect.each([
     );
     const response = yield* Effect.promise(() =>
       handler.handler(
-        new Request("http://nowo.test/api/preview-stream/ws?threadId=thread&tabId=tab", {
+        new Request("http://better.test/api/preview-stream/ws?threadId=thread&tabId=tab", {
           headers: { upgrade: "websocket" },
         }),
       ),
@@ -348,7 +348,7 @@ it.effect.each([
 it.effect("serves a tab's download only to an authorized session", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
-    const path = `${yield* fs.makeTempDirectoryScoped({ prefix: "nowo-download-" })}/file`;
+    const path = `${yield* fs.makeTempDirectoryScoped({ prefix: "better-download-" })}/file`;
     yield* fs.writeFileString(path, "report contents");
     const requests: Array<unknown> = [];
     const browser = ServerBrowser.ServerBrowser.of({
@@ -381,7 +381,7 @@ it.effect("serves a tab's download only to an authorized session", () =>
         );
         return yield* Effect.promise(() => handler.handler(new Request(url)));
       });
-    const base = "http://nowo.test/api/preview-stream/download?threadId=thread&tabId=tab";
+    const base = "http://better.test/api/preview-stream/download?threadId=thread&tabId=tab";
     const denied = yield* serve([], `${base}&id=download-1`);
     expect(denied.status).toBe(403);
     expect(requests).toEqual([]);
@@ -433,7 +433,7 @@ it.effect("passes uploaded files to the page's open picker and needs operate sco
         return yield* Effect.promise(() =>
           handler.handler(
             new Request(
-              `http://nowo.test/api/preview-stream/upload?threadId=thread&tabId=tab&chooser=${chooser}`,
+              `http://better.test/api/preview-stream/upload?threadId=thread&tabId=tab&chooser=${chooser}`,
               { method: "POST", body },
             ),
           ),
@@ -455,13 +455,13 @@ const decodeHostSetup = Schema.decodeUnknownEffect(Schema.fromJsonString(Preview
 it.effect.each([
   {
     error: new PreviewBrowserHost.PreviewBrowserSandboxError({
-      setupCommand: "sudo nowo browser setup",
+      setupCommand: "sudo better browser setup",
     }),
     need: "sandbox",
   },
   {
     error: new PreviewBrowserHost.PreviewBrowserLibrariesError({
-      setupCommand: "sudo nowo browser setup",
+      setupCommand: "sudo better browser setup",
       libraries: ["libnss3.so"],
     }),
     need: "libraries",
@@ -469,11 +469,11 @@ it.effect.each([
   {
     error: new PreviewBrowserHost.PreviewBrowserLibrariesError({
       setupCommand:
-        "sudo /home/a-long-username/.local/share/nowocodexd/bin/nowo browser setup --base-dir /home/a-long-username/.nowocodexd",
+        "sudo /home/a-long-username/.local/share/bettercode/bin/better browser setup --base-dir /home/a-long-username/.bettercode",
       libraries: ["libnss3.so"],
     }),
     need: "libraries",
-    command: "sudo npx nowo browser setup",
+    command: "sudo npx better browser setup",
   },
 ])("tells viewers the command that sets up the host ($need)", ({ error, need, command }) =>
   Effect.gen(function* () {
@@ -517,7 +517,7 @@ it.effect.each([
     expect(code).toBe(PREVIEW_STREAM_HOST_SETUP_CLOSE_CODE);
     expect(yield* decodeHostSetup(reason)).toEqual({
       need,
-      command: command ?? "sudo nowo browser setup",
+      command: command ?? "sudo better browser setup",
     });
     expect(messages.map((message) => JSON.parse(message))).toEqual([
       { type: "hostSetup", need, command: error.setupCommand },

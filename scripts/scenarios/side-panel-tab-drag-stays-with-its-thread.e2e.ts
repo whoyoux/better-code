@@ -1,21 +1,25 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Dragging a side-panel tab cannot reorder the tabs in another thread",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
-    const first = await nowo.thread({ project, title: "First panel thread", messages: ["Start"] });
-    const second = await nowo.thread({
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
+    const first = await better.thread({
+      project,
+      title: "First panel thread",
+      messages: ["Start"],
+    });
+    const second = await better.thread({
       project,
       title: "Second panel thread",
       messages: ["Start"],
     });
     await browser.setViewport({ width: 1440, height: 900 });
-    await nowo.open(first);
+    await better.open(first);
     const openTabs = async () => {
       await screen.getByRole("button", "Toggle right panel", { exact: true }).tap();
       await screen.getByRole("button", "Files F", { exact: true }).tap();

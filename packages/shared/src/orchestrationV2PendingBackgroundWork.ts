@@ -6,11 +6,11 @@ import type {
   OrchestrationV2TurnItem,
   ThreadId,
   ThreadPullRequestLink,
-} from "@nowo-code-xd/contracts";
-import { isOrchestrationV2WorkActive } from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
+import { isOrchestrationV2WorkActive } from "@better-code/contracts";
 import * as Predicate from "effect/Predicate";
 
-import { resolveNowoMcpToolId } from "./nowoMcpToolPresentation.ts";
+import { resolveBetterMcpToolId } from "./betterMcpToolPresentation.ts";
 
 const BACKGROUND_TURN_ITEM_TYPES = new Set<OrchestrationV2TurnItem["type"]>([
   "command_execution",
@@ -71,9 +71,9 @@ export function deriveBlockedOnThreadWait(input: {
       continue;
     }
     if (item.type !== "dynamic_tool") return false;
-    const tool = resolveNowoMcpToolId(item.toolName);
+    const tool = resolveBetterMcpToolId(item.toolName);
     if (
-      tool !== "nowo_thread_wait" &&
+      tool !== "better_thread_wait" &&
       !(
         tool === "delegate_task" &&
         Predicate.isObject(item.input) &&

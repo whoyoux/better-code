@@ -21,10 +21,10 @@ import {
   type PullRequestStack,
   type RepositoryIdentity,
   type ThreadPullRequestKey,
-} from "@nowo-code-xd/contracts";
-import type { ReviewGuideStackLayer } from "@nowo-code-xd/provider-core/server/textGeneration";
-import { withoutRemoteUrlCredentials } from "@nowo-code-xd/shared/cloneUrl";
-import { resolveProjectSettings } from "@nowo-code-xd/shared/projectSettings";
+} from "@better-code/contracts";
+import type { ReviewGuideStackLayer } from "@better-code/provider-core/server/textGeneration";
+import { withoutRemoteUrlCredentials } from "@better-code/shared/cloneUrl";
+import { resolveProjectSettings } from "@better-code/shared/projectSettings";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 
 import * as ServerConfig from "../config.ts";
@@ -55,7 +55,7 @@ export class PullRequestReviewGuideService extends Context.Service<
       PullRequestService.PullRequestError
     >;
   }
->()("nowo/pullRequest/PullRequestReviewGuideService") {}
+>()("better-code/pullRequest/PullRequestReviewGuideService") {}
 
 const keyString = (key: ThreadPullRequestKey) => `${key.host}/${key.repository}#${key.number}`;
 
@@ -213,7 +213,7 @@ const make = Effect.gen(function* () {
         ),
       );
     // FETCH_HEAD is workspace-global; isolate this run's base from concurrent fetches.
-    const baseRef = `refs/nowo/review-guide/${runId}/base`;
+    const baseRef = `refs/better/review-guide/${runId}/base`;
     // Registered before the fetch: git can write the ref before an interrupt reaches the fetch.
     yield* Effect.addFinalizer(() =>
       git

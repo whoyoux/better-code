@@ -1,9 +1,9 @@
 import { pipe } from "effect/Function";
-import { IMAGE_DIMENSIONS_HEADER_BYTES } from "@nowo-code-xd/shared/imageDimensions";
-import { notebookOutputGroups, notebookStreamText } from "@nowo-code-xd/shared/notebookOutput";
+import { IMAGE_DIMENSIONS_HEADER_BYTES } from "@better-code/shared/imageDimensions";
+import { notebookOutputGroups, notebookStreamText } from "@better-code/shared/notebookOutput";
 import { decodeHTMLAttribute } from "entities";
 import type JSZip from "jszip";
-import { terminalOutputPlainText } from "@nowo-code-xd/shared/terminalOutput";
+import { terminalOutputPlainText } from "@better-code/shared/terminalOutput";
 
 import { type OfficeWorkerResult, type NotebookCell } from "./officePreviewProtocol";
 import { isPreviewError, PreviewError } from "./previewFailure";
@@ -684,7 +684,7 @@ const RTF_CHARACTERS = new Map([
   ["-", "\u00ad"],
   ["tab", "\t"],
   ["endash", "–"],
-  // oxlint-disable-next-line nowocodexd/no-em-dash-copy -- Preserve the RTF document's punctuation.
+  // oxlint-disable-next-line bettercode/no-em-dash-copy -- Preserve the RTF document's punctuation.
   ["emdash", "—"],
   ["bullet", "•"],
   ["lquote", "‘"],

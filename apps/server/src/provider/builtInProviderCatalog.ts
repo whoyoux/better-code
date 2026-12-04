@@ -2,9 +2,9 @@ import type {
   ProviderDriverKind,
   ProviderInstanceId,
   ServerProvider,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type * as Stream from "effect/Stream";
-import type { ManagedServerProvider } from "@nowo-code-xd/provider-core/server/snapshot";
+import type { ManagedServerProvider } from "@better-code/provider-core/server/snapshot";
 
 export type ProviderSnapshotSource = {
   readonly instanceId: ProviderInstanceId;

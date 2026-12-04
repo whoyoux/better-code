@@ -1,4 +1,4 @@
-import type { PreviewViewportSetting } from "@nowo-code-xd/contracts";
+import type { PreviewViewportSetting } from "@better-code/contracts";
 import { useState } from "react";
 import { expect, it } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

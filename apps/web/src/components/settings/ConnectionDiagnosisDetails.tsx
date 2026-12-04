@@ -6,7 +6,7 @@ import {
   connectionRoutes,
   hasRelayRoute,
   presentConnectionDiagnosis,
-} from "@nowo-code-xd/client-runtime/connection";
+} from "@better-code/client-runtime/connection";
 import * as Option from "effect/Option";
 import { AsyncResult } from "effect/reactivity";
 import { msg, T, useGT, useMessages, Var } from "gt-react";

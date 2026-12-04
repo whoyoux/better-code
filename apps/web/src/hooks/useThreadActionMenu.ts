@@ -1,5 +1,5 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
-import { scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
+import { scopeProjectRef } from "@better-code/client-runtime/environment";
 import { requestCustomSnooze } from "../components/CustomSnoozeDialog";
 import { openGuestShareDialog } from "../components/chat/guestShareDialogState";
 import {
@@ -7,14 +7,14 @@ import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import { canSnooze, effectiveSnoozed } from "@nowo-code-xd/client-runtime/state/thread-settled";
+} from "@better-code/client-runtime/state/runtime";
+import { canSnooze, effectiveSnoozed } from "@better-code/client-runtime/state/thread-settled";
 import {
   AuthOrchestrationOperateScope,
   type ScopedThreadRef,
   type ThreadId,
   type ContextMenuSource,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { useRouter } from "@tanstack/react-router";
 import { msg } from "gt-react";
 
@@ -30,8 +30,8 @@ import { titleRegenerationToast } from "../components/threadTitleRegenerationToa
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { copyThreadReference } from "../lib/copyThreadReference";
 import { m } from "../i18n/messages";
-import { threadChipCopyTarget } from "@nowo-code-xd/client-runtime/thread-reference";
-import { threadCanStartHandoff } from "@nowo-code-xd/client-runtime/state/peerLinks";
+import { threadChipCopyTarget } from "@better-code/client-runtime/thread-reference";
+import { threadCanStartHandoff } from "@better-code/client-runtime/state/peerLinks";
 import { openThreadWorkspaceDialog, readCanMoveThreadWorkspace } from "../state/threadWorkspace";
 import { openThreadHandoffDialog, readCanMoveThreads } from "../state/threadHandoff";
 import { threadEnvironment } from "../state/threads";
@@ -50,9 +50,9 @@ import {
   deriveLogicalProjectKeyFromSettings,
   derivePhysicalProjectKey,
   selectProjectGroupingSettings,
-} from "@nowo-code-xd/client-runtime/state/project-grouping";
+} from "@better-code/client-runtime/state/project-grouping";
 import { buildPhysicalToLogicalProjectKeyMap } from "../sidebarProjectGrouping";
-import { threadRuntimeCanArchive } from "@nowo-code-xd/client-runtime/state/models";
+import { threadRuntimeCanArchive } from "@better-code/client-runtime/state/models";
 import { useCopyToClipboard } from "./useCopyToClipboard";
 import { useNewThreadHandler } from "./useHandleNewThread";
 import { useClientSettings } from "./useSettings";

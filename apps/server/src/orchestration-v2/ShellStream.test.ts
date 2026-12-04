@@ -4,8 +4,8 @@ import type {
   OrchestrationV2ShellSnapshot,
   OrchestrationV2ShellStreamItem,
   OrchestrationV2ThreadShell,
-} from "@nowo-code-xd/contracts";
-import { ProjectId, ProviderInstanceId, ThreadId } from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
+import { ProjectId, ProviderInstanceId, ThreadId } from "@better-code/contracts";
 import type * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

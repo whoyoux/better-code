@@ -1,5 +1,5 @@
 import { assert, it, describe } from "@effect/vitest";
-import { searchableMessageSegments } from "@nowo-code-xd/shared/threadFindText";
+import { searchableMessageSegments } from "@better-code/shared/threadFindText";
 import {
   EventId,
   MessageId,
@@ -14,7 +14,7 @@ import {
   ProviderInstanceId,
   ThreadId,
   type OrchestrationV2DomainEvent,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
@@ -38,7 +38,7 @@ import {
 } from "./threadHistoryPaging.ts";
 import { projectTurnItemForWire } from "./WireProjection.ts";
 
-vi.mock("@nowo-code-xd/shared/threadFindText", { spy: true });
+vi.mock("@better-code/shared/threadFindText", { spy: true });
 
 const layerTest = Layer.mergeAll(
   EventStore.layer,
@@ -447,21 +447,21 @@ describe("V2 thread find", () => {
   it.effect("searches displayed skill labels and invalidates parsed text when labels change", () =>
     Effect.gen(function* () {
       const projection = yield* setup;
-      yield* putItems([item("skill", 1, "Use $test-nowo-app now")]);
+      yield* putItems([item("skill", 1, "Use $test-better-app now")]);
       const input = {
         threadId,
-        query: "Nowo App Testing",
-        skills: [{ name: "test-nowo-app", displayName: "Nowo App Testing" }],
+        query: "Better App Testing",
+        skills: [{ name: "test-better-app", displayName: "Better App Testing" }],
       };
       assert.equal((yield* projection.searchThread(input)).totalMatches, 1);
       assert.equal((yield* projection.searchThread({ ...input, skills: [] })).totalMatches, 0);
       yield* putItems(
-        [item("skill-plan", 2, "# Verify\nUse $test-nowo-app now", "proposed_plan")],
+        [item("skill-plan", 2, "# Verify\nUse $test-better-app now", "proposed_plan")],
         "plan",
       );
       assert.equal((yield* projection.searchThread(input)).totalMatches, 1);
       assert.equal(
-        (yield* projection.searchThread({ ...input, query: "$test-nowo-app" })).totalMatches,
+        (yield* projection.searchThread({ ...input, query: "$test-better-app" })).totalMatches,
         1,
       );
       assert.equal((yield* projection.searchThread({ ...input, query: "App" })).totalMatches, 2);

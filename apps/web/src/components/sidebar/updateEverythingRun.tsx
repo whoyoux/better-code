@@ -1,12 +1,12 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AVAILABLE_CONNECTION_STATE } from "@nowo-code-xd/client-runtime/connection";
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { AVAILABLE_CONNECTION_STATE } from "@better-code/client-runtime/connection";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import {
   ServerUpdateTerminalError,
   nudgeReconnectDuringUpdateRestart,
   serverUpdateStateAtom,
-} from "@nowo-code-xd/client-runtime/state/server";
-import { EnvironmentId, type ServerConfig } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/state/server";
+import { EnvironmentId, type ServerConfig } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -204,7 +204,7 @@ export function postponeUpdateRestart(): void {
   decideRestart?.(false);
 }
 
-const SAVED_RESULT_KEY = "nowocodexd:update-everything-result:v1";
+const SAVED_RESULT_KEY = "bettercode:update-everything-result:v1";
 const SAVED_RESULT_MAX_AGE_MS = 10 * 60 * 1000;
 // Covers a background service's 30-minute trial start, like the server update itself.
 const HANDOFF_TIMEOUT_MS = 32 * 60 * 1000;
@@ -441,7 +441,7 @@ export function startDesktopUpdateLaunchNotice(): () => void {
           type: "error",
           title: m(msg("Update did not apply")),
           description: m(
-            msg`Nowo Code is still on ${{ current: APP_VERSION }}. Install ${{ version: notAppliedVersion }} again from the update button.`,
+            msg`Better Code is still on ${{ current: APP_VERSION }}. Install ${{ version: notAppliedVersion }} again from the update button.`,
           ),
         }),
       );

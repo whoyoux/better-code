@@ -1,4 +1,4 @@
-import type { ProviderUserInputAnswers, UserInputAttachments } from "@nowo-code-xd/contracts";
+import type { ProviderUserInputAnswers, UserInputAttachments } from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

@@ -81,4 +81,4 @@ class PcmCaptureProcessor extends AudioWorkletProcessor {
   }
 }
 
-registerProcessor("nowo-pcm-capture", PcmCaptureProcessor);
+registerProcessor("better-pcm-capture", PcmCaptureProcessor);

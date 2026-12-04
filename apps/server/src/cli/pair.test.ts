@@ -6,9 +6,9 @@ import * as NodePath from "node:path";
 
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { AuthStandardClientScopes, ORCHESTRATION_PROTOCOL_VERSION } from "@nowo-code-xd/contracts";
-import * as NetService from "@nowo-code-xd/shared/Net";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { AuthStandardClientScopes, ORCHESTRATION_PROTOCOL_VERSION } from "@better-code/contracts";
+import * as NetService from "@better-code/shared/Net";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import { assert, describe, expect, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as ConfigProvider from "effect/ConfigProvider";
@@ -46,7 +46,7 @@ import {
 } from "./pair.ts";
 
 import packageJson from "../../package.json" with { type: "json" };
-import { buildPairingAppLink } from "@nowo-code-xd/shared/remote";
+import { buildPairingAppLink } from "@better-code/shared/remote";
 
 const layerCliRuntime = Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer);
 
@@ -118,7 +118,7 @@ const withDescriptorServer = <A, E, R>(
   Effect.acquireUseRelease(
     Effect.callback<NodeHttp.Server>((resume) => {
       const server = NodeHttp.createServer((request, response) => {
-        if (request.url === "/.well-known/nowo/environment") {
+        if (request.url === "/.well-known/better/environment") {
           response.writeHead(200, { "content-type": "application/json" });
           response.end(JSON.stringify(descriptor));
           return;
@@ -138,7 +138,7 @@ const withDescriptorServer = <A, E, R>(
     (server) => Effect.sync(() => server.close()),
   );
 
-describe("nowo pair", () => {
+describe("better pair", () => {
   it.effect("publishes an IPv6-only server through Tailscale Serve when pairing", () =>
     withDescriptorServer(
       (origin) =>
@@ -152,7 +152,7 @@ describe("nowo pair", () => {
               if (command.args[0] === "serve" && command.args[1] === "--bg") {
                 const target = String(command.args.at(-1));
                 const descriptor = yield* Effect.promise(async () =>
-                  (await fetch(new URL("/.well-known/nowo/environment", target))).json(),
+                  (await fetch(new URL("/.well-known/better/environment", target))).json(),
                 );
                 expect(descriptor).toEqual(testDescriptor);
                 serving = true;
@@ -180,7 +180,7 @@ describe("nowo pair", () => {
           );
 
           const baseDir = NodeFS.mkdtempSync(
-            NodePath.join(NodeOS.tmpdir(), "nowo-pair-ipv6-test-"),
+            NodePath.join(NodeOS.tmpdir(), "better-pair-ipv6-test-"),
           );
           yield* persistServerRuntimeState({
             path: NodePath.join(baseDir, "userdata", "server-runtime.json"),
@@ -197,7 +197,7 @@ describe("nowo pair", () => {
                 if (String(input).startsWith(origin)) return fetch(input, init);
                 assert.equal(
                   String(input),
-                  "https://pair-test.tail.ts.net/.well-known/nowo/environment",
+                  "https://pair-test.tail.ts.net/.well-known/better/environment",
                 );
                 return serving
                   ? Response.json(testDescriptor)
@@ -269,7 +269,7 @@ describe("nowo pair", () => {
             });
 
             const baseDir = NodeFS.mkdtempSync(
-              NodePath.join(NodeOS.tmpdir(), "nowo-pair-ts-held-"),
+              NodePath.join(NodeOS.tmpdir(), "better-pair-ts-held-"),
             );
             yield* persistServerRuntimeState({
               path: NodePath.join(baseDir, "userdata", "server-runtime.json"),
@@ -305,7 +305,7 @@ describe("nowo pair", () => {
   it.effect("mints a token and prints a QR pairing URL for a live server", () =>
     withDescriptorServer((origin) =>
       Effect.gen(function* () {
-        const baseDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "nowo-pair-test-"));
+        const baseDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "better-pair-test-"));
         const port = Number(new URL(origin).port);
         const statePath = NodePath.join(baseDir, "userdata", "server-runtime.json");
         yield* persistServerRuntimeState({
@@ -335,7 +335,7 @@ describe("nowo pair", () => {
           readonly scopes: ReadonlyArray<string>;
         }>;
         assert.equal(credentials.length, 1);
-        assert.equal(credentials[0]?.label, "nowo pair");
+        assert.equal(credentials[0]?.label, "better pair");
         assert.deepEqual(credentials[0]?.scopes, AuthStandardClientScopes);
       }),
     ).pipe(
@@ -359,7 +359,7 @@ describe("nowo pair", () => {
   it.effect("pairs through the recorded dev web URL for dev servers", () =>
     withDescriptorServer((origin) =>
       Effect.gen(function* () {
-        const baseDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "nowo-pair-dev-test-"));
+        const baseDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "better-pair-dev-test-"));
         const port = Number(new URL(origin).port);
         const statePath = NodePath.join(baseDir, "dev", "server-runtime.json");
         yield* persistServerRuntimeState({
@@ -381,7 +381,7 @@ describe("nowo pair", () => {
     withDescriptorServer((origin) =>
       Effect.gen(function* () {
         const baseDir = NodeFS.mkdtempSync(
-          NodePath.join(NodeOS.tmpdir(), "nowo-pair-policy-test-"),
+          NodePath.join(NodeOS.tmpdir(), "better-pair-policy-test-"),
         );
         const policyPath = NodePath.join(baseDir, "policy.json");
         NodeFS.writeFileSync(
@@ -408,7 +408,7 @@ describe("nowo pair", () => {
             ),
             Effect.provide(
               ConfigProvider.layer(
-                ConfigProvider.fromEnv({ env: { NOWOCODEXD_DEV_MANAGED_POLICY_PATH: policyPath } }),
+                ConfigProvider.fromEnv({ env: { BETTERCODE_DEV_MANAGED_POLICY_PATH: policyPath } }),
               ),
             ),
             Effect.flip,
@@ -426,7 +426,7 @@ describe("nowo pair", () => {
   it.effect("ignores runtime state whose recorded pid is no longer alive", () =>
     withDescriptorServer((origin) =>
       Effect.gen(function* () {
-        const baseDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "nowo pair pid test-"));
+        const baseDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "better pair pid test-"));
         const statePath = NodePath.join(baseDir, "userdata", "server-runtime.json");
         const state = yield* makePersistedServerRuntimeState({
           config: { host: "127.0.0.1", devUrl: undefined },
@@ -444,7 +444,7 @@ describe("nowo pair", () => {
         const rendered = String(
           typeof error === "object" && error !== null && "cause" in error ? error.cause : error,
         );
-        assert.include(rendered, "No running Nowo Code server found.");
+        assert.include(rendered, "No running Better Code server found.");
         for (const subcommand of ["serve", "connect"]) {
           const { command } = yield* resolveHostCliCommand(subcommand, ["--base-dir", baseDir]);
           assert.include(rendered, `\`${command}\``);
@@ -458,7 +458,9 @@ describe("nowo pair", () => {
   it.effect("does not fall back to the shared home from a linked worktree", () =>
     withDescriptorServer((origin) =>
       Effect.gen(function* () {
-        const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "nowo-pair-worktree-test-"));
+        const root = NodeFS.mkdtempSync(
+          NodePath.join(NodeOS.tmpdir(), "better-pair-worktree-test-"),
+        );
         const worktree = NodePath.join(root, "worktree");
         NodeFS.mkdirSync(worktree);
         NodeFS.writeFileSync(
@@ -479,14 +481,14 @@ describe("nowo pair", () => {
             Effect.provideService(HostProcess.WorkingDirectory, worktree),
             Effect.provide(
               ConfigProvider.layer(
-                ConfigProvider.fromEnv({ env: { NOWOCODEXD_HOME: sharedHome } }),
+                ConfigProvider.fromEnv({ env: { BETTERCODE_HOME: sharedHome } }),
               ),
             ),
             Effect.flip,
           ),
         );
 
-        assert.include(String(error), "No running Nowo Code server found.");
+        assert.include(String(error), "No running Better Code server found.");
         assert.notInclude(String(error), sharedHome);
         assert.deepEqual(NodeFS.readdirSync(NodePath.join(sharedHome, "userdata")), [
           "server-runtime.json",
@@ -502,7 +504,7 @@ describe("nowo pair", () => {
       (origin) =>
         Effect.gen(function* () {
           const baseDir = NodeFS.mkdtempSync(
-            NodePath.join(NodeOS.tmpdir(), "nowo-pair-protocol-test-"),
+            NodePath.join(NodeOS.tmpdir(), "better-pair-protocol-test-"),
           );
           yield* persistServerRuntimeState({
             path: NodePath.join(baseDir, "userdata", "server-runtime.json"),
@@ -523,7 +525,7 @@ describe("nowo pair", () => {
           if (Exit.isFailure(exit)) {
             assert.include(
               String(Cause.squash(exit.cause)),
-              `nowo@0.0.45 pair --base-dir ${baseDir}`,
+              `better@0.0.45 pair --base-dir ${baseDir}`,
             );
           }
         }),
@@ -537,7 +539,7 @@ describe("nowo pair", () => {
   it.effect("explains a tailnet without HTTPS serve instead of running tailscale serve", () =>
     withDescriptorServer((origin) =>
       Effect.gen(function* () {
-        const baseDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "nowo-pair-ts-test-"));
+        const baseDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "better-pair-ts-test-"));
         yield* persistServerRuntimeState({
           path: NodePath.join(baseDir, "userdata", "server-runtime.json"),
           state: yield* makePersistedServerRuntimeState({
@@ -592,7 +594,7 @@ describe("nowo pair", () => {
   // localhost, 127.0.0.1 and ::1, so a specific bind needs an explanation.
   it.effect("names the bind address when Tailscale refuses it as a Serve target", () =>
     Effect.gen(function* () {
-      const baseDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "nowo-pair-remote-"));
+      const baseDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "better-pair-remote-"));
       yield* persistServerRuntimeState({
         path: NodePath.join(baseDir, "userdata", "server-runtime.json"),
         state: yield* makePersistedServerRuntimeState({
@@ -643,12 +645,12 @@ describe("nowo pair", () => {
           Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
           Effect.provideService(HostProcess.Platform, "darwin"),
           Effect.provideService(FetchHttpClient.Fetch, async (input) => {
-            if (String(input) === "http://127.0.0.2:3773/.well-known/nowo/environment") {
+            if (String(input) === "http://127.0.0.2:3773/.well-known/better/environment") {
               return Response.json(testDescriptor);
             }
             assert.equal(
               String(input),
-              "https://pair-test.tail.ts.net/.well-known/nowo/environment",
+              "https://pair-test.tail.ts.net/.well-known/better/environment",
             );
             return new Response(null, { status: 503 });
           }),
@@ -665,7 +667,7 @@ describe("nowo pair", () => {
   // from a normal user, and the CLI must say how to fix it.
   it.effect("explains the operator fix when Tailscale denies the Serve config", () =>
     Effect.gen(function* () {
-      const baseDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "nowo-pair-remote-"));
+      const baseDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "better-pair-remote-"));
       yield* persistServerRuntimeState({
         path: NodePath.join(baseDir, "userdata", "server-runtime.json"),
         state: yield* makePersistedServerRuntimeState({
@@ -716,12 +718,12 @@ describe("nowo pair", () => {
           Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
           Effect.provideService(HostProcess.Platform, "linux"),
           Effect.provideService(FetchHttpClient.Fetch, async (input) => {
-            if (String(input) === "http://127.0.0.1:3773/.well-known/nowo/environment") {
+            if (String(input) === "http://127.0.0.1:3773/.well-known/better/environment") {
               return Response.json(testDescriptor);
             }
             assert.equal(
               String(input),
-              "https://pair-test.tail.ts.net/.well-known/nowo/environment",
+              "https://pair-test.tail.ts.net/.well-known/better/environment",
             );
             return new Response(null, { status: 503 });
           }),
@@ -783,7 +785,9 @@ describe("auth session revoke", () => {
   ] as const)("$label", ({ recorded, lockHeld, server, outcome }) =>
     provideCliTestLayers(
       Effect.gen(function* () {
-        const baseDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "nowo-cli-revoke-test-"));
+        const baseDir = NodeFS.mkdtempSync(
+          NodePath.join(NodeOS.tmpdir(), "better-cli-revoke-test-"),
+        );
         const statePath = NodePath.join(baseDir, "userdata", "server-runtime.json");
         const issued = JSON.parse(
           yield* captureStdout(
@@ -886,7 +890,7 @@ describe("auth scope options", () => {
     ({ group, action }) =>
       Effect.gen(function* () {
         const baseDir = NodeFS.mkdtempSync(
-          NodePath.join(NodeOS.tmpdir(), "nowo-cli-auth-scopes-test-"),
+          NodePath.join(NodeOS.tmpdir(), "better-cli-auth-scopes-test-"),
         );
         const output = yield* captureStdout(
           runCli([
@@ -936,7 +940,7 @@ describe("auth scope options", () => {
       if (!CliError.isCliError(error) || error._tag !== "ShowHelp") {
         assert.fail(`Expected ShowHelp, got ${String(error)}`);
       }
-      assert.deepEqual(error.commandPath, ["nowo", ...command]);
+      assert.deepEqual(error.commandPath, ["better", ...command]);
       const scopeError = error.errors[0];
       if (scopeError?._tag !== "InvalidValue") {
         assert.fail(`Expected InvalidValue, got ${String(scopeError?._tag)}`);
@@ -953,7 +957,7 @@ describe("auth pairing create --base-url", () => {
     (baseUrl) =>
       Effect.gen(function* () {
         const baseDir = NodeFS.mkdtempSync(
-          NodePath.join(NodeOS.tmpdir(), "nowo-cli-base-url-test-"),
+          NodePath.join(NodeOS.tmpdir(), "better-cli-base-url-test-"),
         );
         const error = yield* runCli([
           "auth",
@@ -987,7 +991,7 @@ describe("auth pairing create --base-url", () => {
     (baseUrl) =>
       Effect.gen(function* () {
         const baseDir = NodeFS.mkdtempSync(
-          NodePath.join(NodeOS.tmpdir(), "nowo-cli-base-url-test-"),
+          NodePath.join(NodeOS.tmpdir(), "better-cli-base-url-test-"),
         );
         const output = yield* captureStdout(
           runCli([
@@ -1020,7 +1024,7 @@ describe("scripted auth output", () => {
     ].map((command) => ({ command, label: command.join(" ") })),
   )("prints only the result for $label after removing an abandoned upload", ({ command }) =>
     Effect.gen(function* () {
-      const baseDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "nowo-cli-quiet-test-"));
+      const baseDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "better-cli-quiet-test-"));
       const attachmentsDir = NodePath.join(baseDir, "userdata", "attachments");
       NodeFS.mkdirSync(attachmentsDir, { recursive: true });
       // An abandoned upload makes config resolution log that it removed it.

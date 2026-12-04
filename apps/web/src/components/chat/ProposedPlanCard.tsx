@@ -1,7 +1,7 @@
 import {
   proposedPlanTitle,
   stripDisplayedPlanMarkdown,
-} from "@nowo-code-xd/shared/proposedPlanText";
+} from "@better-code/shared/proposedPlanText";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { memo, useState, useId, type ComponentProps } from "react";
 import { AssistantCitationSource } from "./AssistantCitationSource";
@@ -9,12 +9,12 @@ import { findRevealRef } from "./markdownFindContext";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import {
   AuthFilesystemWriteScope,
   type EnvironmentId,
   type ScopedThreadRef,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   buildCollapsedProposedPlanPreviewMarkdown,
   buildProposedPlanMarkdownFilename,

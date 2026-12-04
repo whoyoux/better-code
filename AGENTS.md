@@ -1,8 +1,8 @@
-# Nowo Code
+# Better Code
 
-Nowo Code is a desktop GUI for coding agents. An Electron app bundles a local Node WebSocket server that wraps provider CLIs and agents (Codex, Claude Code, Cursor, Grok, OpenCode, Antigravity, Kiro, Pi, Muse Code, fx) and renders the React UI in `apps/web`.
+Better Code is a desktop GUI for coding agents. An Electron app bundles a local Node WebSocket server that wraps provider CLIs and agents (Codex, Claude Code, Cursor, Grok, OpenCode, Antigravity, Kiro, Pi, Muse Code, fx) and renders the React UI in `apps/web`.
 
-It is an unofficial fork of T3 Code. Nowo Code is local only: it has no accounts, no cloud services, no remote access, and no telemetry. Do not add network calls to third-party services without the developer asking for them.
+It is an unofficial fork of T3 Code. Better Code is local only: it has no accounts, no cloud services, no remote access, and no telemetry. Do not add network calls to third-party services without the developer asking for them.
 
 ## Principles
 
@@ -14,13 +14,13 @@ These are good defaults, not hard rules. The developer's preferences override an
 
 ## Terminology
 
-- **you** = the agent reading this file. **we / us / maintainers** = the people building Nowo Code. **user** = person driving coding agents in Nowo Code. **agent** = coding agent running inside Nowo Code.
+- **you** = the agent reading this file. **we / us / maintainers** = the people building Better Code. **user** = person driving coding agents in Better Code. **agent** = coding agent running inside Better Code.
 - Domain terms (environment, project, thread, turn, provider, checkpoint, etc.): [00_glossary.md](docs/internals/00_glossary.md).
 
 ## The three ways to hurt yourself
 
 1. **Killing by pattern.** Never `pkill -f`, `pgrep | kill`, or `kill` a PID you found by matching a name, path, or worktree string. Your own agent process has this worktree's path in its argv, and this machine runs several other dev servers at once. Kill only a PID you captured at spawn, or the owner of your port from `ss -H -ltnp` after confirming `/proc/<pid>/cwd` is your worktree.
-2. **Writing to the live install.** `~/.nowocodexd/userdata` is the developer's real Nowo Code database, in use while you work. Reading or copying from it is fine. Never start a server against it, never open it read-write, never clean it up.
+2. **Writing to the live install.** `~/.bettercode/userdata` is the developer's real Better Code database, in use while you work. Reading or copying from it is fine. Never start a server against it, never open it read-write, never clean it up.
 3. **Baking in origins.** Never set `VITE_HTTP_URL` or `VITE_WS_URL` for dev. Dev is single-origin and Vite proxies `/api`, `/ws`, `/oauth`, and `/.well-known`. Setting them bakes localhost into the bundle and silently breaks every remote browser.
 
 ## Hit every surface
@@ -40,7 +40,7 @@ The most common defect in this repo is a change that works on the path you teste
 
 See [00_development.md](docs/operations/00_development.md) for setup, ports, seeding (`vp run migrate-dev-db`), and [reusable dev auth](docs/operations/00_development.md#reusable-dev-credential). Agent-specific rules:
 
-- **Worktree setup:** Wait while `.nowocodexd/setup-running` names a live PID; do not run `vp i` concurrently. If no `.nowocodexd/setup-*` marker exists, run `vp i` yourself.
+- **Worktree setup:** Wait while `.bettercode/setup-running` names a live PID; do not run `vp i` concurrently. If no `.bettercode/setup-*` marker exists, run `vp i` yourself.
 - **Process lifecycle:** Start dev servers, Metro, and builds from your own shell so they exit with your session—never detach with `systemd-run`, `nohup`, `setsid`, or `tmux` unless asked. Stop background tasks with your harness's own stop (`vp` does not forward SIGTERM to child Vite/server processes).
 - **Sharing (`vp run dev --share`):** Wait for `pairingUrl:` and hand the full URL to the user. Never wire `tailscale serve` by hand, open the URL yourself, or consume the user's one-time pairing link. Mint another with `node apps/server/src/bin.ts pair` if needed.
 - **Test data:** Always copy in (never symlink) and refresh `statev2.sqlite`, not `state.sqlite`. Bring `secrets` / `settings.json` only if the flow under test needs them.
@@ -51,11 +51,11 @@ See [00_development.md](docs/operations/00_development.md) for setup, ports, see
 - Before you push, run `vp run check:changed`. **Do not run repo-wide checks** (`vp check`, `vp run -r test`, `vp run -r typecheck`) unless asked—CI owns the full suite.
 - Iterate with `vp test run <files>` (add `-t "<name>"` for large files) and `vp run typecheck` (`effect-tsgo tsrs --noEmit`). Run `node -e` snippets from the owning package (`effect` does not resolve from repo root).
 - Follow [15_testing.md](docs/internals/15_testing.md) for what to test, bug-fix proof, draining async work (no sleeps/polling), web browser tests (`await using screen = await render(...)`), and real-app [Scenarios](docs/internals/15_testing.md#scenarios) (`vp run scenarios:prove`).
-- Give user-visible frontend changes one integrated pass in a real client: `test-nowo-app` (primary agent only; subagents do not launch dev servers). Inspect the rendered result and walk the flow as a user using the feature—checking layout, visual hierarchy, and ergonomics—and fix anything rough until you are satisfied before handing back. Use the free `Replay (dev)` provider unless the change depends on a real provider (then pick its cheapest model, e.g. Haiku or Luna).
+- Give user-visible frontend changes one integrated pass in a real client: `test-better-app` (primary agent only; subagents do not launch dev servers). Inspect the rendered result and walk the flow as a user using the feature—checking layout, visual hierarchy, and ergonomics—and fix anything rough until you are satisfied before handing back. Use the free `Replay (dev)` provider unless the change depends on a real provider (then pick its cheapest model, e.g. Haiku or Luna).
 
 ## Evals
 
-`evals/` checks how real models behave with Nowo Code's model-facing text: agent instructions, MCP tool descriptions and schemas, and generated titles. Before changing that text, read [evals/README.md](evals/README.md) and run the evals it names. When fixing a model behavior bug, add a case that fails before the fix.
+`evals/` checks how real models behave with Better Code's model-facing text: agent instructions, MCP tool descriptions and schemas, and generated titles. Before changing that text, read [evals/README.md](evals/README.md) and run the evals it names. When fixing a model behavior bug, add a case that fails before the fix.
 
 ## Pull requests
 
@@ -103,7 +103,7 @@ Read the matching doc before changing code in that area; code review enforces th
 | Providers & ACP                            | [03_providers.md](docs/internals/03_providers.md)                                                        |
 | Auth, MCP, guest links, assets, security   | [04_environment-auth.md](docs/internals/04_environment-auth.md), [SECURITY.md](SECURITY.md)              |
 | Remote routes, peer links, previews        | [05_remote.md](docs/internals/05_remote.md)                                                              |
-| Nowo Connect & relay                       | [06_nowo-connect.md](docs/internals/06_nowo-connect.md)                                                  |
+| Better Connect & relay                     | [06_better-connect.md](docs/internals/06_better-connect.md)                                              |
 | Server updates & crash recovery            | [07_server-updates.md](docs/internals/07_server-updates.md)                                              |
 | Telemetry & analytics                      | [08_product-analytics.md](docs/internals/08_product-analytics.md)                                        |
 | Client connection & sync runtime           | [09_connection-runtime.md](docs/internals/09_connection-runtime.md)                                      |
@@ -120,8 +120,8 @@ Read the matching doc before changing code in that area; code review enforces th
 - Server features are Effect services using `Effect.fn("Service.operation")` with thin transport handlers; see [02_effect-services.md](docs/internals/02_effect-services.md).
 - `apps/web/src/components/ui` exports own their look (`shadcn/no-restyle` enforces this); see [10_web-ui.md](docs/internals/10_web-ui.md).
 - Inferred types over annotations. `any` is the enemy.
-- Default to no comment. Write one only for a constraint, external quirk, or invariant the code can't show (1–4 lines max; `nowocodexd/no-low-value-comments` enforces this).
-- React effects are only for synchronizing with external systems. Derive in render and act in handlers; any remaining effect states its reason via `// oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- <why>`.
+- Default to no comment. Write one only for a constraint, external quirk, or invariant the code can't show (1–4 lines max; `bettercode/no-low-value-comments` enforces this).
+- React effects are only for synchronizing with external systems. Derive in render and act in handlers; any remaining effect states its reason via `// oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- <why>`.
 - No continuously repainting animations; they peg the GPU on high-refresh displays.
 - Security matters, but do not over-index on dev-mode or maintainer-only features. Read [SECURITY.md](SECURITY.md) before auditing or triaging reports.
 - If a rule here fights the task in front of you, say so loudly and get a human sign-off before breaking it.

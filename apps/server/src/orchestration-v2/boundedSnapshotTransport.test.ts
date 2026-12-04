@@ -28,8 +28,8 @@ import {
   type OrchestrationV2Subagent,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2TurnItem,
-} from "@nowo-code-xd/contracts";
-import { boundedSnapshotProjection } from "@nowo-code-xd/shared/orchestrationV2BoundedSnapshot";
+} from "@better-code/contracts";
+import { boundedSnapshotProjection } from "@better-code/shared/orchestrationV2BoundedSnapshot";
 import * as NodeHttpPlatform from "@effect/platform-node/NodeHttpPlatform";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as DateTime from "effect/DateTime";
@@ -315,7 +315,7 @@ function bodiesEvents(at: DateTime.Utc): OrchestrationV2DomainEvent[] {
         parentCheckpointId: null,
         ordinalWithinScope: 1,
         appRunOrdinal: 1,
-        ref: CheckpointRef.make(`refs/nowo/${BODIES}`),
+        ref: CheckpointRef.make(`refs/better/${BODIES}`),
         status: "ready",
         files,
         capturedAt: at,

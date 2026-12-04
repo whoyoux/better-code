@@ -6,27 +6,27 @@ import {
   ProviderReplayEntry,
   type ProviderReplayEntry as ProviderReplayEntryType,
   type ProviderReplayTranscript,
-} from "@nowo-code-xd/contracts";
-import { MuseSettings } from "@nowo-code-xd/provider-muse/settings";
+} from "@better-code/contracts";
+import { MuseSettings } from "@better-code/provider-muse/settings";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 
-import * as TestProviderHost from "@nowo-code-xd/provider-testing/TestProviderHost";
+import * as TestProviderHost from "@better-code/provider-testing/TestProviderHost";
 import {
   museInitializeParams,
   museServeArgs,
   museWorkspaceRoot,
   type MuseSdkHost,
   type MuseSdkHostOptions,
-} from "@nowo-code-xd/provider-muse/testing";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
+} from "@better-code/provider-muse/testing";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
-import * as ProviderContinuationRequests from "@nowo-code-xd/provider-core/server/ProviderContinuationRequests";
+import * as ProviderContinuationRequests from "@better-code/provider-core/server/ProviderContinuationRequests";
 import type { OrchestratorV2ProviderReplayHarness } from "../testkit/ProviderReplayHarness.ts";
-import { materializeReplayTranscriptWorkspace } from "@nowo-code-xd/provider-testing/replayTranscript";
-import { makeMuseAdapterV2 } from "@nowo-code-xd/provider-muse/server";
+import { materializeReplayTranscriptWorkspace } from "@better-code/provider-testing/replayTranscript";
+import { makeMuseAdapterV2 } from "@better-code/provider-muse/server";
 
 export const MUSE_PROVIDER_KIND = "muse";
 export const MUSE_MSP_REPLAY_PROTOCOL = "muse.msp-jsonl";
@@ -337,7 +337,7 @@ class MuseReplayController {
       if (host === undefined) return emitted;
       this.cursor += 1;
       emitted = true;
-      // Output a host wrote after Nowo released it was never observed.
+      // Output a host wrote after Better released it was never observed.
       if (!host.open) continue;
       const frame = entry.frame;
       // Responses carry the client's request id; server requests carry their own.

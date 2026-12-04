@@ -1,4 +1,4 @@
-import { secondTick } from "@nowo-code-xd/client-runtime/clock";
+import { secondTick } from "@better-code/client-runtime/clock";
 import { useSyncExternalStore } from "react";
 
 export function useNowSecond(): number {

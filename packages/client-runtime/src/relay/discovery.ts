@@ -3,12 +3,12 @@ import { translatableDetail } from "../errors/translatable.ts";
 import type {
   RelayClientEnvironmentRecord,
   RelayEnvironmentStatusResponse,
-} from "@nowo-code-xd/contracts/relay";
-import { decodeRelayJwt } from "@nowo-code-xd/shared/relayJwt";
+} from "@better-code/contracts/relay";
+import { decodeRelayJwt } from "@better-code/shared/relayJwt";
 import {
   RelayEnvironmentConnectScope,
   RelayEnvironmentStatusScope,
-} from "@nowo-code-xd/contracts/relay";
+} from "@better-code/contracts/relay";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -49,7 +49,7 @@ export class RelayEnvironmentDiscovery extends Context.Service<
     readonly state: SubscriptionRef.SubscriptionRef<RelayEnvironmentDiscoveryState>;
     readonly refresh: Effect.Effect<void>;
   }
->()("@nowo-code-xd/client-runtime/relay/discovery/RelayEnvironmentDiscovery") {}
+>()("@better-code/client-runtime/relay/discovery/RelayEnvironmentDiscovery") {}
 
 export const EMPTY_RELAY_ENVIRONMENT_DISCOVERY_STATE: RelayEnvironmentDiscoveryState = {
   environments: new Map(),

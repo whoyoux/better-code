@@ -2,15 +2,15 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 test(
   "Editing one inherited shortcut keeps the other shortcut for the same command",
   WEB,
-  async ({ nowo, app, screen }) => {
-    await nowo.project("inherited-shortcuts");
-    const keybindingsPath = `${NOWO_HOME}/userdata/keybindings.json`;
+  async ({ better, app, screen }) => {
+    await better.project("inherited-shortcuts");
+    const keybindingsPath = `${BETTER_HOME}/userdata/keybindings.json`;
     const original = await runPromise(
       Effect.flatMap(FileSystem.FileSystem, (fs) => fs.readFileString(keybindingsPath)),
     );
@@ -24,7 +24,7 @@ test(
           ),
         ),
       );
-      await nowo.open("/settings/keybindings");
+      await better.open("/settings/keybindings");
       const search = screen.getByLabel("Search keybindings");
       await search.fill("Command Palette");
       await screen

@@ -1,4 +1,4 @@
-import { ProviderDriverKind } from "@nowo-code-xd/contracts";
+import { ProviderDriverKind } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { resolveProviderInstanceAcpRegistryIconUrl } from "./ProviderInstanceIcon";

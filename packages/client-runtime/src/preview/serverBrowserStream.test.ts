@@ -246,12 +246,12 @@ describe("preview stream host setup", () => {
       onUnauthorized: vi.fn(),
     });
     const command =
-      "sudo /opt/nowocodexd/bin/nowo browser setup --base-dir /srv/a-long-server-home/.nowocodexd";
+      "sudo /opt/bettercode/bin/better browser setup --base-dir /srv/a-long-server-home/.bettercode";
     FakeSocket.current.message(JSON.stringify({ type: "hostSetup", need: "libraries", command }));
     FakeSocket.current.dispatchEvent(
       Object.assign(new Event("close"), {
         code: 4503,
-        reason: JSON.stringify({ need: "libraries", command: "sudo npx nowo browser setup" }),
+        reason: JSON.stringify({ need: "libraries", command: "sudo npx better browser setup" }),
       }),
     );
     expect(onHostSetup).toHaveBeenCalledExactlyOnceWith({ need: "libraries", command });

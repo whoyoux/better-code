@@ -1,7 +1,7 @@
 import type {
   OrchestrationV2SearchThreadInput,
   OrchestrationV2SearchThreadResult,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type {
   ActiveThreadListEntry,
   ProjectionRecordField,
@@ -43,12 +43,12 @@ import {
   type ScheduledTaskId,
   ThreadId,
   type TurnItemId,
-} from "@nowo-code-xd/contracts";
-import { delegatedTaskProgress } from "@nowo-code-xd/provider-core/server/subagentProjection";
-import { derivePendingBackgroundWork } from "@nowo-code-xd/shared/orchestrationV2PendingBackgroundWork";
-import { latestUnheldRun } from "@nowo-code-xd/shared/orchestrationV2ThreadError";
-import { threadTranscriptHeader } from "@nowo-code-xd/shared/threadTranscript";
-import { AgentScope } from "@nowo-code-xd/shared/AgentScope";
+} from "@better-code/contracts";
+import { delegatedTaskProgress } from "@better-code/provider-core/server/subagentProjection";
+import { derivePendingBackgroundWork } from "@better-code/shared/orchestrationV2PendingBackgroundWork";
+import { latestUnheldRun } from "@better-code/shared/orchestrationV2ThreadError";
+import { threadTranscriptHeader } from "@better-code/shared/threadTranscript";
+import { AgentScope } from "@better-code/shared/AgentScope";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -78,7 +78,7 @@ import * as LegacyV1ThreadImporter from "./legacy/LegacyV1ThreadImporter.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import { ThreadWorktreeRestore } from "../workspace/restoreMissingWorktree.ts";
 import { checkOutput, outputRequestProblem } from "./runOutput.ts";
-import { routineSpan } from "@nowo-code-xd/shared/observability";
+import { routineSpan } from "@better-code/shared/observability";
 
 export type ThreadManagementSendMode = "auto" | "queue" | "steer" | "restart";
 
@@ -574,7 +574,7 @@ export interface ThreadManagementServiceShape {
 export class ThreadManagementService extends Context.Service<
   ThreadManagementService,
   ThreadManagementServiceShape
->()("nowo/orchestration-v2/ThreadManagementService") {}
+>()("better-code/orchestration-v2/ThreadManagementService") {}
 
 export const ACTIVE_RUN_STATUSES = [
   "preparing",

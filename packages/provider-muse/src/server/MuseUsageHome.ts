@@ -6,8 +6,8 @@ import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { SpawnExecutableResolution } from "@nowo-code-xd/shared/shell";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { SpawnExecutableResolution } from "@better-code/shared/shell";
 
 import { createMuseSdkHostEffect, MuseSdkError } from "./sdk.ts";
 
@@ -21,7 +21,7 @@ export class MuseUsageHome extends Context.Service<
       readonly awaitRefresh: boolean;
     }) => Effect.Effect<Option.Option<string | undefined>>;
   }
->()("@nowo-code-xd/provider-muse/server/MuseUsageHome") {}
+>()("@better-code/provider-muse/server/MuseUsageHome") {}
 
 const make = Effect.gen(function* () {
   const scope = yield* Effect.scope;

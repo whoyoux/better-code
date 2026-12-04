@@ -1,9 +1,9 @@
-import type { ResolvedKeybindingsConfig } from "@nowo-code-xd/contracts";
+import type { ResolvedKeybindingsConfig } from "@better-code/contracts";
 import {
   parseScopedThreadKey,
   scopedThreadKey,
   scopeThreadRef,
-} from "@nowo-code-xd/client-runtime/environment";
+} from "@better-code/client-runtime/environment";
 import { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useComposerDraftStore } from "../../composerDraftStore";

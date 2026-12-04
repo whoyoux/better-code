@@ -1,5 +1,5 @@
-import { HTML_RENDER_DEFAULT_FONTS, htmlRenderTheme } from "@nowo-code-xd/shared/htmlRender";
-import { NOWO_CODE_DARK_THEME_COLORS } from "@nowo-code-xd/shared/themePalettes";
+import { HTML_RENDER_DEFAULT_FONTS, htmlRenderTheme } from "@better-code/shared/htmlRender";
+import { BETTER_CODE_DARK_THEME_COLORS } from "@better-code/shared/themePalettes";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
@@ -9,7 +9,7 @@ import { act, render } from "../../../test/render";
 vi.mock(import("~/hooks/useHtmlRenderTheme"), async (original) => ({
   ...(await original()),
   useHtmlRenderTheme: () =>
-    htmlRenderTheme(NOWO_CODE_DARK_THEME_COLORS, "dark", HTML_RENDER_DEFAULT_FONTS),
+    htmlRenderTheme(BETTER_CODE_DARK_THEME_COLORS, "dark", HTML_RENDER_DEFAULT_FONTS),
 }));
 
 import { HtmlRenderDialog } from "./HtmlRenderDialog";

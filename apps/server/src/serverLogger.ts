@@ -1,5 +1,5 @@
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as SharedObservability from "@nowo-code-xd/shared/observability";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as SharedObservability from "@better-code/shared/observability";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

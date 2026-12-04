@@ -1,10 +1,10 @@
-import type { ModelSelection, ProviderOptionDescriptor } from "@nowo-code-xd/contracts";
+import type { ModelSelection, ProviderOptionDescriptor } from "@better-code/contracts";
 import {
   buildProviderOptionSelectionsFromDescriptors,
   getProviderOptionCurrentLabel,
   getProviderOptionCurrentValue,
   isClaudeUltrathinkPrompt,
-} from "@nowo-code-xd/shared/model";
+} from "@better-code/shared/model";
 import { REASONING_EFFORT_OPTION_IDS } from "./state/threadExecution.ts";
 import { mFallback, msg } from "gt-i18n";
 import type { M } from "gt-i18n";

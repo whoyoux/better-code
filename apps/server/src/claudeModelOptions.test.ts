@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
 
-import { ProviderInstanceId, type ModelSelection } from "@nowo-code-xd/contracts";
+import { ProviderInstanceId, type ModelSelection } from "@better-code/contracts";
 
 import { compileClaudeModelSelection } from "./claudeModelOptions.ts";
 import {

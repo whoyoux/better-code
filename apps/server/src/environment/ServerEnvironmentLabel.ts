@@ -1,4 +1,4 @@
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -194,7 +194,7 @@ const isWsl = Effect.fn("isWsl")(function* () {
 });
 
 // Names this environment instead of the machine, e.g. for staged demos and scenario captures.
-const labelOverride = Config.String("NOWOCODEXD_ENVIRONMENT_LABEL").pipe(
+const labelOverride = Config.String("BETTERCODE_ENVIRONMENT_LABEL").pipe(
   Config.option,
   Config.map(Option.flatMap((label) => Option.fromNullishOr(normalizeLabel(label)))),
 );
@@ -222,5 +222,5 @@ export const resolveServerEnvironmentLabel = Effect.fn("resolveServerEnvironment
     return hostname;
   }
 
-  return normalizeLabel(input.cwdBaseName) ?? "Nowo environment";
+  return normalizeLabel(input.cwdBaseName) ?? "Better environment";
 });

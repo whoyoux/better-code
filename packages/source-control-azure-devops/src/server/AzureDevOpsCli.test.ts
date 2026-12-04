@@ -5,12 +5,12 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as PlatformError from "effect/PlatformError";
 import { ChildProcessSpawner } from "effect/process";
-import { VcsProcessExitError, VcsProcessSpawnError } from "@nowo-code-xd/contracts";
+import { VcsProcessExitError, VcsProcessSpawnError } from "@better-code/contracts";
 
-import type * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@nowo-code-xd/source-control-testing/TestSourceControlHost";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { SpawnExecutableResolution } from "@nowo-code-xd/shared/shell";
+import type * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@better-code/source-control-testing/TestSourceControlHost";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { SpawnExecutableResolution } from "@better-code/shared/shell";
 import { AzureCliInstallLocation, type AzureCliInstall } from "./azureCliLauncher.ts";
 import * as AzureDevOpsCli from "./AzureDevOpsCli.ts";
 import { primaryRemoteUrl, scopeAzureCliArgs } from "./AzureDevOpsCli.ts";
@@ -697,7 +697,7 @@ describe("primaryRemoteUrl", () => {
   const azure = (name: string) => [name, `https://dev.azure.com/${name}/P/_git/R`] as const;
 
   it.each([
-    // Where Nowo publishes the branch and creates its pull requests.
+    // Where Better publishes the branch and creates its pull requests.
     [remotes(azure("upstream"), azure("origin")), azure("origin")[1]],
     [
       remotes(["github", "https://github.com/acme/repo"], azure("zebra"), azure("alpha")),

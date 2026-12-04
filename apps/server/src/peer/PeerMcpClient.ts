@@ -5,7 +5,7 @@ import {
   type ProviderInteractionMode,
   type OrchestrationV2LinkedSender,
   type RuntimeMode,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -21,7 +21,7 @@ import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as McpInvocationContext from "../mcp/McpInvocationContext.ts";
 import * as PeerLinks from "./PeerLinks.ts";
 
-/** The only MCP protocol version a Nowo Code `/mcp` registers. */
+/** The only MCP protocol version a Better Code `/mcp` registers. */
 const PROTOCOL_VERSION = "2025-06-18";
 
 /** A title can be any length; the header carrying it stays well under HTTP header limits. */
@@ -34,8 +34,8 @@ export interface PeerCallLimits {
 }
 
 /**
- * Calls a linked environment's Nowo MCP tools as this environment's outside
- * agent. Each call carries the calling agent's limits in `Nowo-Mode-Limit`, so
+ * Calls a linked environment's Better MCP tools as this environment's outside
+ * agent. Each call carries the calling agent's limits in `Better-Mode-Limit`, so
  * the peer enforces the narrower of those and the link's own access.
  */
 export class PeerMcpClient extends Context.Service<
@@ -47,12 +47,12 @@ export class PeerMcpClient extends Context.Service<
       readonly tool: string;
       readonly arguments: Record<string, unknown>;
       readonly limits: PeerCallLimits;
-      /** The thread here the call is made for, sent as `Nowo-Sender-Thread`. */
+      /** The thread here the call is made for, sent as `Better-Sender-Thread`. */
       readonly sender?: OrchestrationV2LinkedSender;
       readonly success: S;
     }) => Effect.Effect<S["Type"], OrchestratorMcpFailure>;
   }
->()("nowo/peer/PeerMcpClient") {}
+>()("better-code/peer/PeerMcpClient") {}
 
 const ToolCallResponse = Schema.Struct({
   result: Schema.optional(
@@ -104,7 +104,7 @@ export const transportFailure = {
   gateway: (status: number, toolRequestSent: boolean) =>
     new OrchestratorMcpFailure({
       code: "orchestration_error",
-      message: `The linked environment's address answered HTTP ${status} instead of Nowo Code. That is usually a tunnel or proxy in front of it reporting that Nowo Code there is down, restarting, or took too long. ${toolRequestSent ? OUTCOME_UNKNOWN : NOTHING_SENT}`,
+      message: `The linked environment's address answered HTTP ${status} instead of Better Code. That is usually a tunnel or proxy in front of it reporting that Better Code there is down, restarting, or took too long. ${toolRequestSent ? OUTCOME_UNKNOWN : NOTHING_SENT}`,
     }),
 };
 
@@ -204,7 +204,7 @@ const make = Effect.gen(function* () {
           params: {
             protocolVersion: PROTOCOL_VERSION,
             capabilities: {},
-            clientInfo: { name: "nowocodexd-peer", version: "1" },
+            clientInfo: { name: "bettercode-peer", version: "1" },
           },
         },
         limitHeader,

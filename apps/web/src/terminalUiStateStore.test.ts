@@ -1,5 +1,5 @@
-import { scopeThreadRef, scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
-import { ThreadId } from "@nowo-code-xd/contracts";
+import { scopeThreadRef, scopedThreadKey } from "@better-code/client-runtime/environment";
+import { ThreadId } from "@better-code/contracts";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import {

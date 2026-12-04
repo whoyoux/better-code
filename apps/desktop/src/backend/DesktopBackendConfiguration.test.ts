@@ -1,13 +1,13 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { currentDesktopBootstrapToken } from "@nowo-code-xd/shared/desktopBootstrapToken";
+import { currentDesktopBootstrapToken } from "@better-code/shared/desktopBootstrapToken";
 import {
   DESKTOP_READINESS_CHALLENGE_PARAM,
   DESKTOP_READINESS_PROOF_PATH,
   desktopReadinessProof,
-} from "@nowo-code-xd/shared/desktopReadinessProof";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+} from "@better-code/shared/desktopReadinessProof";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -91,14 +91,14 @@ function layerEnvironment(
         NodeServices.layer,
         NodeCrypto.layer,
         DesktopConfig.layerTest({
-          NOWOCODEXD_HOME: baseDir,
-          NOWOCODEXD_PORT: "9999",
-          NOWOCODEXD_MODE: "desktop",
-          NOWOCODEXD_DESKTOP_LAN_HOST: "192.168.1.50",
+          BETTERCODE_HOME: baseDir,
+          BETTERCODE_PORT: "9999",
+          BETTERCODE_MODE: "desktop",
+          BETTERCODE_DESKTOP_LAN_HOST: "192.168.1.50",
           VITE_DEV_SERVER_URL: options?.devServerUrl,
-          NOWOCODEXD_OTLP_TRACES_URL: options?.otlpTracesUrl,
-          NOWOCODEXD_OTLP_METRICS_URL: options?.otlpMetricsUrl,
-          NOWOCODEXD_OTLP_LOGS_URL: options?.otlpLogsUrl,
+          BETTERCODE_OTLP_TRACES_URL: options?.otlpTracesUrl,
+          BETTERCODE_OTLP_METRICS_URL: options?.otlpMetricsUrl,
+          BETTERCODE_OTLP_LOGS_URL: options?.otlpLogsUrl,
         }),
       ),
     ),
@@ -119,7 +119,7 @@ const withHarness = <A, E, R>(
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-      prefix: "nowo-desktop-backend-config-test-",
+      prefix: "better-desktop-backend-config-test-",
     });
 
     return yield* effect.pipe(
@@ -166,7 +166,7 @@ const withPackagedWslHarness = <A, E, R>(
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-      prefix: "nowo-desktop-backend-config-test-",
+      prefix: "better-desktop-backend-config-test-",
     });
     const archivePath = path.join(baseDir, "wsl-runtime.tar.gz");
     const hashPath = `${archivePath}.sha256`;
@@ -247,16 +247,16 @@ describe("DesktopBackendConfiguration", () => {
         assert.equal(first.cwd, environment.backendCwd);
         assert.equal(first.captureOutput, true);
         assert.equal(first.env.ELECTRON_RUN_AS_NODE, "1");
-        assert.equal(first.env.NOWOCODEXD_DESKTOP_SHELL_DISCOVERY_PENDING, "1");
-        assert.isUndefined(first.env.NOWOCODEXD_PORT);
-        assert.isUndefined(first.env.NOWOCODEXD_MODE);
-        assert.isUndefined(first.env.NOWOCODEXD_DESKTOP_LAN_HOST);
+        assert.equal(first.env.BETTERCODE_DESKTOP_SHELL_DISCOVERY_PENDING, "1");
+        assert.isUndefined(first.env.BETTERCODE_PORT);
+        assert.isUndefined(first.env.BETTERCODE_MODE);
+        assert.isUndefined(first.env.BETTERCODE_DESKTOP_LAN_HOST);
 
         assert.equal(first.bootstrap.mode, "desktop");
         assert.equal(first.bootstrap.noBrowser, true);
         assert.equal(first.bootstrap.port, 4888);
         assert.equal(first.bootstrap.host, "0.0.0.0");
-        assert.equal(first.bootstrap.nowoHome, environment.baseDir);
+        assert.equal(first.bootstrap.betterHome, environment.baseDir);
         assert.equal(first.bootstrap.tailscaleServeEnabled, true);
         assert.equal(first.bootstrap.tailscaleServePort, 8443);
         assert.match(first.bootstrap.desktopBootstrapSecret ?? "", /^[0-9a-f]{64}$/i);
@@ -284,7 +284,7 @@ describe("DesktopBackendConfiguration", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-desktop-backend-config-test-",
+        prefix: "better-desktop-backend-config-test-",
       });
       const resourcesPath = path.join(baseDir, "resources");
 
@@ -330,7 +330,7 @@ describe("DesktopBackendConfiguration", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-desktop-backend-config-test-",
+        prefix: "better-desktop-backend-config-test-",
       });
       const entryPath = path.join(baseDir, "apps/server/dist/bin.mjs");
       yield* fileSystem.makeDirectory(path.dirname(entryPath), { recursive: true });
@@ -363,7 +363,7 @@ describe("DesktopBackendConfiguration", () => {
                     ok: true,
                     nodePath: "/usr/bin/node",
                     resolvedPath: "/usr/bin:/bin",
-                    nowoHome: null,
+                    betterHome: null,
                   };
                 },
                 getDistroIp: (distro) => {
@@ -395,12 +395,12 @@ describe("DesktopBackendConfiguration", () => {
       windowsArchivePath: string;
       runtimeId: string;
       sha256: string;
-      nowoHome: string | null;
+      betterHome: string | null;
     }> = [];
     let probeCount = 0;
     let legacyCleanupCount = 0;
-    const nowoHome = "/home/test/.config/nowo";
-    const linuxAppRoot = `${nowoHome}/wsl-runtime/1.2.3-x64`;
+    const betterHome = "/home/test/.config/better";
+    const linuxAppRoot = `${betterHome}/wsl-runtime/1.2.3-x64`;
     const resolvedPath = "/home/test/.local/bin:/usr/bin:/bin";
 
     return withPackagedWslHarness(
@@ -411,18 +411,18 @@ describe("DesktopBackendConfiguration", () => {
           legacyCleanupCount += 1;
         }),
         wsl: () => ({
-          prepareRuntime: (_distro, archive, archiveNowoHome) => {
+          prepareRuntime: (_distro, archive, archiveBetterHome) => {
             observedArchives.push({
               windowsArchivePath: archive.windowsPath,
               runtimeId: archive.runtimeId,
               sha256: archive.sha256,
-              nowoHome: archiveNowoHome,
+              betterHome: archiveBetterHome,
             });
             return { ok: true, linuxAppRoot };
           },
           probeRuntime: () => {
             probeCount += 1;
-            return { ok: true, resolvedPath, nowoHome };
+            return { ok: true, resolvedPath, betterHome };
           },
           ensureNodePty: () => {
             throw new Error("the staged runtime must not probe for node-pty");
@@ -440,7 +440,7 @@ describe("DesktopBackendConfiguration", () => {
               windowsArchivePath: archivePath,
               runtimeId: `sha256-${archiveHash}`,
               sha256: archiveHash,
-              nowoHome,
+              betterHome,
             },
           ]);
           assert.equal(probeCount, 1);
@@ -456,14 +456,14 @@ describe("DesktopBackendConfiguration", () => {
             "--exec",
             "env",
             `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:${resolvedPath}`,
-            `NOWOCODEXD_HOME=${nowoHome}`,
-            `${linuxAppRoot}/nowo`,
+            `BETTERCODE_HOME=${betterHome}`,
+            `${linuxAppRoot}/better`,
             "--bootstrap-fd",
             "0",
           ]);
           assert.notInclude(config.args, "/usr/bin/node");
           assert.equal(config.wslRuntimeId, `sha256-${archiveHash}`);
-          assert.equal(config.wslNowoHome, nowoHome);
+          assert.equal(config.wslBetterHome, betterHome);
           assert.equal(legacyCleanupCount, 1);
           assert.isTrue(Option.isNone(config.preflightFailure));
         }),
@@ -486,7 +486,7 @@ describe("DesktopBackendConfiguration", () => {
             ok: true,
             nodePath: "/usr/bin/node",
             resolvedPath: "/usr/bin:/bin",
-            nowoHome: null,
+            betterHome: null,
           }),
         }),
       },
@@ -502,9 +502,9 @@ describe("DesktopBackendConfiguration", () => {
 
           assert.deepEqual(observedRuntimeIds, [`sha256-${firstHash}`, `sha256-${secondHash}`]);
           assert.equal(first.wslRuntimeId, observedRuntimeIds[0]);
-          assert.include(first.args, `/runtime/sha256-${firstHash}/nowo`);
+          assert.include(first.args, `/runtime/sha256-${firstHash}/better`);
           assert.equal(second.wslRuntimeId, observedRuntimeIds[1]);
-          assert.include(second.args, `/runtime/sha256-${secondHash}/nowo`);
+          assert.include(second.args, `/runtime/sha256-${secondHash}/better`);
           assert.isUndefined(invalidIdentity.wslRuntimeId);
           assert.include(invalidIdentity.args, "/usr/bin/node");
           assert.include(invalidIdentity.args, `${mountedAppRoot}/apps/server/dist/bin.mjs`);
@@ -525,7 +525,7 @@ describe("DesktopBackendConfiguration", () => {
               ok: true,
               nodePath: "/usr/bin/node",
               resolvedPath: "/usr/bin:/bin",
-              nowoHome: null,
+              betterHome: null,
             };
           },
         }),
@@ -547,7 +547,7 @@ describe("DesktopBackendConfiguration", () => {
 
   it.effect("resolveWsl does not stage a runtime when the login-shell probe fails", () => {
     const archiveHash = "c".repeat(64);
-    const stagedAppRoot = `/home/test/.nowocodexd/wsl-runtime/sha256-${archiveHash}`;
+    const stagedAppRoot = `/home/test/.bettercode/wsl-runtime/sha256-${archiveHash}`;
     let probeCount = 0;
     const observedNodePtyRoots: string[] = [];
     return withPackagedWslHarness(
@@ -567,7 +567,7 @@ describe("DesktopBackendConfiguration", () => {
               ok: true,
               nodePath: "/usr/bin/node",
               resolvedPath: "/usr/bin:/bin",
-              nowoHome: null,
+              betterHome: null,
             };
           },
         }),
@@ -581,7 +581,7 @@ describe("DesktopBackendConfiguration", () => {
           assert.deepEqual(observedNodePtyRoots, [mountedAppRoot]);
           assert.include(config.args, "/usr/bin/node");
           assert.include(config.args, `${mountedAppRoot}/apps/server/dist/bin.mjs`);
-          assert.notInclude(config.args, `${stagedAppRoot}/nowo`);
+          assert.notInclude(config.args, `${stagedAppRoot}/better`);
           assert.equal(config.entryPath, mountedEntryPath);
           assert.isUndefined(config.wslRuntimeId);
           assert.isTrue(Option.isNone(config.preflightFailure));
@@ -590,7 +590,7 @@ describe("DesktopBackendConfiguration", () => {
   });
 
   it.effect("resolveWsl keeps WSL retryable when the mounted fallback fails transiently", () => {
-    const stagedAppRoot = "/home/test/.nowocodexd/wsl-runtime/cache";
+    const stagedAppRoot = "/home/test/.bettercode/wsl-runtime/cache";
     return withPackagedWslHarness(
       {
         archiveHash: "f".repeat(64),
@@ -624,14 +624,14 @@ describe("DesktopBackendConfiguration", () => {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "nowo-desktop-backend-config-test-",
+          prefix: "better-desktop-backend-config-test-",
         });
         const entryPath = path.join(baseDir, "apps/server/dist/bin.mjs");
         yield* fileSystem.makeDirectory(path.dirname(entryPath), { recursive: true });
         yield* fileSystem.writeFileString(entryPath, "");
 
         const nodePath = "/home/test user's/.nvm/versions/node/v22.0.0/bin/node";
-        const linuxAppRoot = "/tmp/nowo code's launch";
+        const linuxAppRoot = "/tmp/better code's launch";
         const linuxEntryPath = `${linuxAppRoot}/apps/server/dist/bin.mjs`;
         const resolvedPath = "/home/test user/bin:/opt/test's tools/bin:/usr/bin:/bin";
         const devServerUrl = "http://127.0.0.1:5733/dev%20assets/?label=hello%20world";
@@ -649,7 +649,7 @@ describe("DesktopBackendConfiguration", () => {
                   isAvailable: true,
                   distros: [{ name: "Ubuntu", isDefault: true, version: 2 }],
                   windowsToWslPath: () => Option.some(linuxAppRoot),
-                  ensureNodePty: () => ({ ok: true, nodePath, resolvedPath, nowoHome: null }),
+                  ensureNodePty: () => ({ ok: true, nodePath, resolvedPath, betterHome: null }),
                   getDistroIp: () => Option.some("172.27.0.99"),
                 }),
               ),
@@ -746,18 +746,18 @@ describe("DesktopBackendConfiguration", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-desktop-backend-config-test-",
+        prefix: "better-desktop-backend-config-test-",
       });
       const launch = Effect.gen(function* () {
         const configuration = yield* DesktopBackendConfiguration.DesktopBackendConfiguration;
         const primary = yield* configuration.resolvePrimary;
         const wsl = yield* configuration.resolveWsl({ port: 5050, distro: null });
         assert.equal(
-          wsl.env.NOWOCODEXD_DESKTOP_HOST_SCOPE,
-          primary.env.NOWOCODEXD_DESKTOP_HOST_SCOPE,
+          wsl.env.BETTERCODE_DESKTOP_HOST_SCOPE,
+          primary.env.BETTERCODE_DESKTOP_HOST_SCOPE,
         );
-        assert.include((wsl.env.WSLENV ?? "").split(":"), "NOWOCODEXD_DESKTOP_HOST_SCOPE");
-        return primary.env.NOWOCODEXD_DESKTOP_HOST_SCOPE;
+        assert.include((wsl.env.WSLENV ?? "").split(":"), "BETTERCODE_DESKTOP_HOST_SCOPE");
+        return primary.env.BETTERCODE_DESKTOP_HOST_SCOPE;
       }).pipe(
         Effect.provide(
           layerBackendConfiguration().pipe(
@@ -786,7 +786,7 @@ describe("DesktopBackendConfiguration", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-desktop-backend-config-test-",
+        prefix: "better-desktop-backend-config-test-",
       });
 
       yield* Effect.gen(function* () {
@@ -795,8 +795,8 @@ describe("DesktopBackendConfiguration", () => {
 
         assert.equal(config.env.OTEL_SDK_DISABLED, "true");
         assert.include((config.env.WSLENV ?? "").split(":"), "OTEL_SDK_DISABLED");
-        assert.equal(config.env.NOWOCODEXD_TELEMETRY_ENABLED, "false");
-        assert.include((config.env.WSLENV ?? "").split(":"), "NOWOCODEXD_TELEMETRY_ENABLED");
+        assert.equal(config.env.BETTERCODE_TELEMETRY_ENABLED, "false");
+        assert.include((config.env.WSLENV ?? "").split(":"), "BETTERCODE_TELEMETRY_ENABLED");
         assert.equal(config.env.OTEL_RESOURCE_ATTRIBUTES, "deployment.environment.name=staging");
         assert.include((config.env.WSLENV ?? "").split(":"), "OTEL_RESOURCE_ATTRIBUTES");
       }).pipe(
@@ -817,7 +817,7 @@ describe("DesktopBackendConfiguration", () => {
         ),
         Effect.provideService(HostProcess.Environment, {
           OTEL_SDK_DISABLED: "true",
-          NOWOCODEXD_TELEMETRY_ENABLED: "false",
+          BETTERCODE_TELEMETRY_ENABLED: "false",
           OTEL_RESOURCE_ATTRIBUTES: "deployment.environment.name=staging",
         }),
       );
@@ -828,7 +828,7 @@ describe("DesktopBackendConfiguration", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-desktop-backend-config-test-",
+        prefix: "better-desktop-backend-config-test-",
       });
 
       yield* Effect.gen(function* () {
@@ -844,10 +844,10 @@ describe("DesktopBackendConfiguration", () => {
         assert.equal(config.httpBaseUrl.href, "http://172.27.0.99:5050/");
         assert.equal(config.env.OPENAI_API_KEY, "openai-key");
         assert.equal(config.env.ANTHROPIC_API_KEY, "anthropic-key");
-        assert.equal(config.env.NOWOCODEXD_OTLP_PROTOCOL, "http/protobuf");
+        assert.equal(config.env.BETTERCODE_OTLP_PROTOCOL, "http/protobuf");
         assert.equal(
           config.env.WSLENV,
-          "GOPATH/p:OPENAI_API_KEY/u:EMPTY::AZURE_DEVOPS_EXT_PAT/u:NOWOCODEXD_DESKTOP_HOST_SCOPE:ANTHROPIC_API_KEY:NOWOCODEXD_OTLP_HEADERS:NOWOCODEXD_OTLP_PROTOCOL",
+          "GOPATH/p:OPENAI_API_KEY/u:EMPTY::AZURE_DEVOPS_EXT_PAT/u:BETTERCODE_DESKTOP_HOST_SCOPE:ANTHROPIC_API_KEY:BETTERCODE_OTLP_HEADERS:BETTERCODE_OTLP_PROTOCOL",
         );
       }).pipe(
         Effect.provide(
@@ -869,8 +869,8 @@ describe("DesktopBackendConfiguration", () => {
           WSLENV: "GOPATH/p:OPENAI_API_KEY/u:EMPTY::AZURE_DEVOPS_EXT_PAT/u",
           OPENAI_API_KEY: "openai-key",
           ANTHROPIC_API_KEY: "anthropic-key",
-          NOWOCODEXD_OTLP_HEADERS: 'authorization="Bearer%20my-token"',
-          NOWOCODEXD_OTLP_PROTOCOL: "http/protobuf",
+          BETTERCODE_OTLP_HEADERS: 'authorization="Bearer%20my-token"',
+          BETTERCODE_OTLP_PROTOCOL: "http/protobuf",
         }),
       );
     }).pipe(Effect.scoped, Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))),
@@ -882,7 +882,7 @@ describe("DesktopBackendConfiguration", () => {
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "nowo-desktop-backend-config-test-",
+          prefix: "better-desktop-backend-config-test-",
         });
 
         yield* Effect.gen(function* () {
@@ -891,7 +891,7 @@ describe("DesktopBackendConfiguration", () => {
           const config = yield* configuration.resolvePrimary;
 
           assert.equal(config.executablePath, process.execPath);
-          assert.equal(config.bootstrap.nowoHome, environment.baseDir);
+          assert.equal(config.bootstrap.betterHome, environment.baseDir);
           assert.isTrue(Option.isNone(config.preflightFailure));
         }).pipe(
           Effect.provide(
@@ -919,7 +919,7 @@ describe("DesktopBackendConfiguration", () => {
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "nowo-desktop-backend-config-test-",
+          prefix: "better-desktop-backend-config-test-",
         });
 
         yield* Effect.gen(function* () {
@@ -960,7 +960,7 @@ describe("DesktopBackendConfiguration", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-desktop-backend-config-test-",
+        prefix: "better-desktop-backend-config-test-",
       });
 
       yield* Effect.gen(function* () {
@@ -994,12 +994,12 @@ describe("DesktopBackendConfiguration", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-desktop-backend-config-test-",
+        prefix: "better-desktop-backend-config-test-",
       });
       const resourcesPath = path.join(baseDir, "resources");
       const dirname = `${resourcesPath}/app.asar/apps/desktop/dist-electron`;
-      const embeddedMonitorPath = `${resourcesPath}/app.asar/apps/desktop/prod-resources/resource-monitor/nowo-resource-monitor`;
-      const monitorPath = path.join(resourcesPath, "resource-monitor/nowo-resource-monitor");
+      const embeddedMonitorPath = `${resourcesPath}/app.asar/apps/desktop/prod-resources/resource-monitor/better-resource-monitor`;
+      const monitorPath = path.join(resourcesPath, "resource-monitor/better-resource-monitor");
       yield* fileSystem.makeDirectory(
         `${resourcesPath}/app.asar/apps/desktop/prod-resources/resource-monitor`,
         { recursive: true },
@@ -1039,7 +1039,7 @@ describe("DesktopBackendConfiguration", () => {
   );
 
   it("resolvePrimaryLabel is runSync-safe against the real WSL availability probe", async () => {
-    // oxlint-disable-next-line nowocodexd/no-manual-effect-runtime-in-tests -- This test intentionally replicates the sync IPC handler's runSync path to catch a regression to async-only resolution; it.effect would mask it.
+    // oxlint-disable-next-line bettercode/no-manual-effect-runtime-in-tests -- This test intentionally replicates the sync IPC handler's runSync path to catch a regression to async-only resolution; it.effect would mask it.
     const runtime = ManagedRuntime.make(
       layerBackendConfiguration().pipe(
         Layer.provideMerge(layerServerExposure),
@@ -1055,7 +1055,7 @@ describe("DesktopBackendConfiguration", () => {
             ),
           ),
         ),
-        Layer.provideMerge(layerEnvironment("/tmp/nowo-wsl-isavailable", { platform: "win32" })),
+        Layer.provideMerge(layerEnvironment("/tmp/better-wsl-isavailable", { platform: "win32" })),
         Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
       ),
     );
@@ -1063,7 +1063,7 @@ describe("DesktopBackendConfiguration", () => {
       const configuration = await runtime.runPromise(
         DesktopBackendConfiguration.DesktopBackendConfiguration,
       );
-      // oxlint-disable-next-line nowocodexd/no-manual-effect-runtime-in-tests -- Same reason: this is the synchronous resolution the IPC handler performs.
+      // oxlint-disable-next-line bettercode/no-manual-effect-runtime-in-tests -- Same reason: this is the synchronous resolution the IPC handler performs.
       const label = Effect.runSync(configuration.resolvePrimaryLabel);
       assert.equal(typeof label, "string");
     } finally {

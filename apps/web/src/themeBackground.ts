@@ -1,6 +1,6 @@
-import { resolveAssetUrl } from "@nowo-code-xd/client-runtime/state/assets";
-import { executeAtomQuery } from "@nowo-code-xd/client-runtime/state/runtime";
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
+import { resolveAssetUrl } from "@better-code/client-runtime/state/assets";
+import { executeAtomQuery } from "@better-code/client-runtime/state/runtime";
+import type { EnvironmentId } from "@better-code/contracts";
 
 import { appAtomRegistry, subscribeAtomChanges } from "./rpc/atomRegistry";
 import { assetEnvironment } from "./state/assets";

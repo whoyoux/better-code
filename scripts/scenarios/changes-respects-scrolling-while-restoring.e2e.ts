@@ -1,9 +1,9 @@
 /// <reference lib="dom" />
-import type { ReviewDiffPreviewInput } from "@nowo-code-xd/contracts";
+import type { ReviewDiffPreviewInput } from "@better-code/contracts";
 import { expect } from "e2e";
 import * as FileSystem from "effect/FileSystem";
 
-import { runPromise, test, WEB } from "./nowo.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 declare global {
   interface Window {
@@ -14,7 +14,7 @@ declare global {
 test(
   "Changes keeps the position the user scrolls to while patches load",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
+  async ({ better, app, browser, screen }) => {
     const lines = (label: string, count: number) =>
       Array.from({ length: count }, (_, index) => `${label} line ${index + 1}\n`).join("");
     const sizes = new Map([
@@ -25,16 +25,16 @@ test(
       ),
       ["zz-end.txt", 200],
     ]);
-    const project = await nowo.project(
+    const project = await better.project(
       "demo",
       Object.fromEntries([...sizes].map(([path, count]) => [path, lines("Original", count)])),
     );
     const input = { project, title: "Read a large comparison", messages: ["Start"] };
-    const thread = await nowo.thread({ ...input, model: "default" }).catch((error: unknown) => {
+    const thread = await better.thread({ ...input, model: "default" }).catch((error: unknown) => {
       if (!String(error).includes("Model default is not advertised by provider devReplay.")) {
         throw error;
       }
-      return nowo.thread(input);
+      return better.thread(input);
     });
     const write = (path: string, label: string, count: number) =>
       runPromise(
@@ -71,7 +71,7 @@ test(
       };
     });
 
-    await nowo.open(thread);
+    await better.open(thread);
     await screen.getByRole("button", "Toggle right panel").tap();
     await screen.getByText("Diff", { exact: true }).tap();
     await expect

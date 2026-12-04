@@ -1,4 +1,4 @@
-import type { ServerProviderSkill } from "@nowo-code-xd/contracts";
+import type { ServerProviderSkill } from "@better-code/contracts";
 
 export type InlineSkill = Pick<ServerProviderSkill, "name" | "displayName">;
 

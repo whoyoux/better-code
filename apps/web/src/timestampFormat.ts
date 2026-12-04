@@ -1,4 +1,4 @@
-import { type TimestampFormat } from "@nowo-code-xd/contracts/settings";
+import { type TimestampFormat } from "@better-code/contracts/settings";
 import { msg } from "gt-react";
 
 import { DEFAULT_LOCALE } from "./i18n/locales";

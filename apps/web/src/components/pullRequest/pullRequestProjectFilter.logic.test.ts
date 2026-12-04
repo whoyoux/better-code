@@ -1,8 +1,8 @@
-import { EnvironmentId, ProjectId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ProjectId } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { findScopedProject } from "./pullRequestList.logic";
-import { pullRequestFilterProjects } from "@nowo-code-xd/client-runtime/pull-request-project-filter";
+import { pullRequestFilterProjects } from "@better-code/client-runtime/pull-request-project-filter";
 
 const cups = EnvironmentId.make("env-cups");
 const nucbox = EnvironmentId.make("env-nucbox");
@@ -14,12 +14,12 @@ const labels = new Map([
 function project(
   id: string,
   environmentId = nucbox,
-  canonicalKey: string | null = "github.com/whoyoux/nowo-code-xd",
+  canonicalKey: string | null = "github.com/whoyoux/better-code",
 ) {
   return {
     id: ProjectId.make(id),
     environmentId,
-    title: "nowocodexd",
+    title: "bettercode",
     workspaceRoot: `/work/${id}`,
     repositoryIdentity: canonicalKey === null ? null : { canonicalKey },
     faviconPath: `${id}/favicon.png`,
@@ -38,8 +38,8 @@ describe("pull request project filter choices", () => {
     const choices = pullRequestFilterProjects(projects, labels);
 
     expect(choices.map(({ id, environmentId, title }) => ({ id, environmentId, title }))).toEqual([
-      { id: "main", environmentId: cups, title: "nowocodexd · cups" },
-      { id: "main", environmentId: nucbox, title: "nowocodexd · nucbox-1" },
+      { id: "main", environmentId: cups, title: "bettercode · cups" },
+      { id: "main", environmentId: nucbox, title: "bettercode · nucbox-1" },
     ]);
     expect(choices[1]?.workspaceRoot).toBe("/work/main");
     expect(choices[1]?.faviconPath).toBe("main/favicon.png");
@@ -52,7 +52,7 @@ describe("pull request project filter choices", () => {
     const choices = pullRequestFilterProjects(projects, labels, selected);
 
     expect(choices.filter((choice) => choice.environmentId === nucbox)).toEqual([
-      { ...projects[1], title: "nowocodexd · nucbox-1" },
+      { ...projects[1], title: "bettercode · nucbox-1" },
     ]);
     expect(findScopedProject(choices, nucbox, "worktree")).toBeDefined();
     expect(findScopedProject(choices, nucbox, "main")).toBeUndefined();
@@ -62,21 +62,21 @@ describe("pull request project filter choices", () => {
   it("distinguishes same-named repositories on one server by checkout path", () => {
     const projects = [
       project("upstream"),
-      project("fork", nucbox, "github.com/juliusmarminge/nowocodexd"),
+      project("fork", nucbox, "github.com/juliusmarminge/bettercode"),
     ];
 
     const choices = pullRequestFilterProjects(projects, labels);
 
     expect(choices.map((choice) => choice.title)).toEqual([
-      "nowocodexd · nucbox-1 · /work/fork",
-      "nowocodexd · nucbox-1 · /work/upstream",
+      "bettercode · nucbox-1 · /work/fork",
+      "bettercode · nucbox-1 · /work/upstream",
     ]);
   });
 
   // regression: #9948 project filter deduplication must not merge across hosts
   it("keeps repositories on different hosts separate", () => {
     const choices = pullRequestFilterProjects(
-      [project("github"), project("enterprise", nucbox, "git.example.com/whoyoux/nowo-code-xd")],
+      [project("github"), project("enterprise", nucbox, "git.example.com/whoyoux/better-code")],
       labels,
     );
 
@@ -91,8 +91,8 @@ describe("pull request project filter choices", () => {
     );
 
     expect(choices.map((choice) => choice.title)).toEqual([
-      "nowocodexd · nucbox-1 · /work/first",
-      "nowocodexd · nucbox-1 · /work/second",
+      "bettercode · nucbox-1 · /work/first",
+      "bettercode · nucbox-1 · /work/second",
     ]);
   });
 
@@ -107,8 +107,8 @@ describe("pull request project filter choices", () => {
     const choices = pullRequestFilterProjects([first, second], repeatedLabels);
 
     expect(choices.map((choice) => choice.title)).toEqual([
-      "nowocodexd · nucbox-1 · /work/main · env-cups",
-      "nowocodexd · nucbox-1 · /work/main · env-nucbox",
+      "bettercode · nucbox-1 · /work/main · env-cups",
+      "bettercode · nucbox-1 · /work/main · env-nucbox",
     ]);
   });
 });

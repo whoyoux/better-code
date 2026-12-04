@@ -1,4 +1,4 @@
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import {
   CLI_RELEASE_BASE_URL_ENV,
   CLI_RELEASE_CHANNELS,
@@ -8,7 +8,7 @@ import {
   releaseAssetUrl,
   updateFeedFileName,
   type CliReleaseChannel,
-} from "@nowo-code-xd/shared/cliRelease";
+} from "@better-code/shared/cliRelease";
 import * as Console from "effect/Console";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -97,7 +97,7 @@ const buildAuthenticatedUpdateCommand = (input: {
   readonly allowDowngrade?: boolean;
   readonly assumeYes?: boolean;
 }): string => {
-  const parts = ["nowo", "update"];
+  const parts = ["better", "update"];
   if (input.requestedVersion !== undefined) {
     parts.push(input.requestedVersion);
   } else if (input.channel !== undefined) {
@@ -136,21 +136,21 @@ export const resolveNewestVersion = Effect.fn("cli.update.resolve_newest")(funct
         if (githubToken !== undefined && (status === 401 || status === 403)) {
           return new CliUpdateError({
             reason:
-              "GitHub rejected the provided token while listing nowo releases. Check `--github-token` (or GH_TOKEN / GITHUB_TOKEN).",
+              "GitHub rejected the provided token while listing better releases. Check `--github-token` (or GH_TOKEN / GITHUB_TOKEN).",
             cause: error,
           });
         }
-        return new CliUpdateError({ reason: "Could not list nowo releases.", cause: error });
+        return new CliUpdateError({ reason: "Could not list better releases.", cause: error });
       }),
       Effect.timeoutOrElse({
         duration: RELEASE_INDEX_TIMEOUT,
         orElse: () =>
-          Effect.fail(new CliUpdateError({ reason: "Timed out listing nowo releases." })),
+          Effect.fail(new CliUpdateError({ reason: "Timed out listing better releases." })),
       }),
     );
     const releases = yield* decodeReleaseIndex(body).pipe(
       Effect.mapError(
-        () => new CliUpdateError({ reason: "The nowo release index had an unexpected shape." }),
+        () => new CliUpdateError({ reason: "The better release index had an unexpected shape." }),
       ),
     );
     const version = newestCliReleaseVersion(releases, channel, {
@@ -165,7 +165,7 @@ export const resolveNewestVersion = Effect.fn("cli.update.resolve_newest")(funct
       reason:
         githubToken === undefined
           ? `No published preview release was found. If it's behind auth, run \`${command}\`.`
-          : "No preview release was found. Make sure your GitHub token has access to whoyoux/nowo-code-xd.",
+          : "No preview release was found. Make sure your GitHub token has access to whoyoux/better-code.",
     });
   }
   return yield* new CliUpdateError({ reason: `No published ${channel} release was found.` });
@@ -231,7 +231,8 @@ export const repointLauncher = Effect.fn("cli.update.repoint_launcher")(function
   const remember = (launcher: string) =>
     recordPinnedRuntimeLauncher({ baseDir: input.baseDir, launcher }).pipe(
       Effect.mapError(
-        () => new CliUpdateError({ reason: `Could not record the nowo launcher at ${launcher}.` }),
+        () =>
+          new CliUpdateError({ reason: `Could not record the better launcher at ${launcher}.` }),
       ),
     );
 
@@ -247,7 +248,7 @@ export const repointLauncher = Effect.fn("cli.update.repoint_launcher")(function
       .pipe(
         Effect.mapError(
           () =>
-            new CliUpdateError({ reason: `Could not rewrite the nowo launcher at ${shimPath}.` }),
+            new CliUpdateError({ reason: `Could not rewrite the better launcher at ${shimPath}.` }),
         ),
       );
     return Option.some(shimPath);
@@ -264,7 +265,7 @@ export const repointLauncher = Effect.fn("cli.update.repoint_launcher")(function
     Effect.mapError(
       (cause) =>
         new CliUpdateError({
-          reason: `Could not repoint the nowo launcher at ${launcher}.`,
+          reason: `Could not repoint the better launcher at ${launcher}.`,
           cause,
         }),
     ),
@@ -281,14 +282,14 @@ export const findWindowsShim = Effect.fn("cli.update.find_windows_shim")(functio
   const path = yield* Path.Path;
   const environment = yield* HostProcess.Environment;
   const candidates = [
-    ...(environment["NOWOCODEXD_INSTALL_BIN_DIR"]
-      ? [environment["NOWOCODEXD_INSTALL_BIN_DIR"]]
+    ...(environment["BETTERCODE_INSTALL_BIN_DIR"]
+      ? [environment["BETTERCODE_INSTALL_BIN_DIR"]]
       : []),
     ...(environment["PATH"] ?? environment["Path"] ?? "").split(";"),
   ]
     .filter((entry) => entry.trim().length > 0)
     .map((directory) => ({
-      shimPath: path.join(directory, "nowo.cmd"),
+      shimPath: path.join(directory, "better.cmd"),
       parseTarget: windowsShimTarget,
     }));
   if (versionsDir !== undefined) {
@@ -296,7 +297,7 @@ export const findWindowsShim = Effect.fn("cli.update.find_windows_shim")(functio
       .readFileString(path.join(path.dirname(versionsDir), "launchers"))
       .pipe(Effect.orElseSucceed(() => ""));
     for (const shimPath of recorded.split(/\r?\n/)) {
-      if (path.isAbsolute(shimPath) && path.basename(shimPath).toLowerCase() === "nowo.cmd") {
+      if (path.isAbsolute(shimPath) && path.basename(shimPath).toLowerCase() === "better.cmd") {
         candidates.push({ shimPath, parseTarget: generatedWindowsShimTarget });
       }
     }
@@ -319,7 +320,7 @@ const updateFlags = {
   ...projectLocationFlags,
   channel: Flag.Literals("channel", CLI_RELEASE_CHANNELS).pipe(
     Flag.withDescription(
-      "Release channel to follow. Defaults to the channel this nowo was published on.",
+      "Release channel to follow. Defaults to the channel this better was published on.",
     ),
     Flag.optional,
   ),
@@ -354,7 +355,7 @@ export const updateCommand = Command.make("update", {
   version: versionArgument,
 }).pipe(
   Command.withDescription(
-    "Download a newer nowo and switch this machine to it, including the background service when one is installed.",
+    "Download a newer better and switch this machine to it, including the background service when one is installed.",
   ),
   Command.withHandler((flags) =>
     Effect.gen(function* () {
@@ -404,7 +405,7 @@ const belongsToBootService = Effect.fn("cli.update.belongs_to_boot_service")(fun
   const runner = yield* ProcessRunner.ProcessRunner;
   if (platform === "linux") {
     const cgroup = yield* fs.readFileString(`/proc/${pid}/cgroup`).pipe(Effect.option);
-    return Option.isSome(cgroup) && cgroup.value.includes("/nowocodexd.service");
+    return Option.isSome(cgroup) && cgroup.value.includes("/bettercode.service");
   }
   if (platform === "darwin") {
     const parent = yield* runner
@@ -461,7 +462,7 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
   }
   if (input.requestedVersion !== undefined && !isExactServiceVersion(input.requestedVersion)) {
     return yield* new CliUpdateError({
-      reason: `'${input.requestedVersion}' is not an exact nowo version.`,
+      reason: `'${input.requestedVersion}' is not an exact better version.`,
     });
   }
   const retryCommand = buildAuthenticatedUpdateCommand({
@@ -485,10 +486,10 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
   if (targetChannel === "preview" && currentChannel !== "preview") {
     yield* Console.log(
       [
-        `nowo@${targetVersion} is a preview build.`,
+        `better@${targetVersion} is a preview build.`,
         "  Preview builds are cut by maintainers from unreleased branches to exercise the release",
         "  pipeline. They can be broken, receive no fixes, and are never offered as updates; you",
-        `  will have to switch back to ${currentChannel} yourself with \`nowo update --channel ${currentChannel} --allow-downgrade\`.`,
+        `  will have to switch back to ${currentChannel} yourself with \`better update --channel ${currentChannel} --allow-downgrade\`.`,
       ].join("\n"),
     );
     if (!(process.stdin.isTTY && process.stdout.isTTY)) {
@@ -529,14 +530,14 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
   if (executableCurrent && serviceCurrent) {
     yield* Console.log(
       serviceVersion !== undefined
-        ? `nowo and its background service are already on ${targetVersion} (${targetChannel}).`
-        : `nowo is already on ${targetVersion} (${targetChannel}).`,
+        ? `better and its background service are already on ${targetVersion} (${targetChannel}).`
+        : `better is already on ${targetVersion} (${targetChannel}).`,
     );
     return;
   }
   if (!input.allowDowngrade && compareExactServiceVersions(targetVersion, newestInstalled) < 0) {
     return yield* new CliUpdateError({
-      reason: `nowo@${targetVersion} is older than the installed ${newestInstalled}. Pass --allow-downgrade to install it anyway.`,
+      reason: `better@${targetVersion} is older than the installed ${newestInstalled}. Pass --allow-downgrade to install it anyway.`,
     });
   }
 
@@ -553,8 +554,8 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
       : executableCurrent
         ? `Updating the background service ${serviceVersion ?? "(unknown version)"} -> ${targetVersion} (${targetChannel}).`
         : alreadyOnDisk
-          ? "Switching Nowo Code"
-          : "Updating Nowo Code",
+          ? "Switching Better Code"
+          : "Updating Better Code",
     executableCurrent
       ? ""
       : `${currentVersion} → ${targetVersion}${targetChannel === "stable" ? "" : ` (${targetChannel})`}`,
@@ -562,7 +563,7 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
   let restartService = false;
   if (serviceInstalled && !serviceCurrent) {
     yield* Console.log(
-      "  A background service is installed for this Nowo home. Restarting it interrupts anything running in it: agent turns, terminals, remote clients.",
+      "  A background service is installed for this Better home. Restarting it interrupts anything running in it: agent turns, terminals, remote clients.",
     );
     if (input.assumeYes) {
       restartService = true;
@@ -575,7 +576,7 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
       ).pipe(Effect.catchTags({ QuitError: () => Effect.succeed(false) }));
     } else {
       yield* Console.log(
-        "  Not a terminal, so the service keeps running its current version. Rerun with --yes to restart it now, or run `nowo service restart` later.",
+        "  Not a terminal, so the service keeps running its current version. Rerun with --yes to restart it now, or run `better service restart` later.",
       );
     }
   }
@@ -615,7 +616,7 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
                 ? error
                 : new PinnedRuntimePreflightBlockedError({
                     version: targetVersion,
-                    reason: `nowo@${targetVersion} could not confirm it supports this database (its check exited with code ${error.exitCode}), so nowo did not switch to it.`,
+                    reason: `better@${targetVersion} could not confirm it supports this database (its check exited with code ${error.exitCode}), so better did not switch to it.`,
                   }),
             ),
         }),
@@ -637,7 +638,7 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
         Effect.fail(
           new CliUpdateError({
             reason:
-              "GitHub rejected the provided token while downloading nowo. Check `--github-token` (or GH_TOKEN / GITHUB_TOKEN).",
+              "GitHub rejected the provided token while downloading better. Check `--github-token` (or GH_TOKEN / GITHUB_TOKEN).",
             cause: error,
           }),
         ),
@@ -646,20 +647,20 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
       if (mirror !== undefined) {
         return Effect.fail(
           new CliUpdateError({
-            reason: `${mirror.organization}'s update mirror has no nowo@${targetVersion} for this machine.`,
+            reason: `${mirror.organization}'s update mirror has no better@${targetVersion} for this machine.`,
           }),
         );
       }
       if (githubToken === undefined) {
         return Effect.fail(
           new CliUpdateError({
-            reason: `No release archive was found for nowo@${targetVersion}. If it's behind auth, run \`${retryCommand}\`.`,
+            reason: `No release archive was found for better@${targetVersion}. If it's behind auth, run \`${retryCommand}\`.`,
           }),
         );
       }
       return Effect.fail(
         new CliUpdateError({
-          reason: `No release archive was found for nowo@${targetVersion}. Make sure the release exists and your GitHub token has access to whoyoux/nowo-code-xd.`,
+          reason: `No release archive was found for better@${targetVersion}. Make sure the release exists and your GitHub token has access to whoyoux/better-code.`,
         }),
       );
     }),
@@ -695,7 +696,7 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
       Effect.mapError(
         (error) =>
           new CliUpdateError({
-            reason: `nowo@${targetVersion} is installed but the background service could not be ${restartService ? "updated" : "pointed at it"}: ${error.message}`,
+            reason: `better@${targetVersion} is installed but the background service could not be ${restartService ? "updated" : "pointed at it"}: ${error.message}`,
           }),
       ),
     );
@@ -714,9 +715,9 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
     });
   }
 
-  progress.success(`Installed Nowo Code ${targetVersion}`);
+  progress.success(`Installed Better Code ${targetVersion}`);
   if (Option.isSome(repointed)) {
-    yield* Console.log("  Run nowo to get started.\n");
+    yield* Console.log("  Run better to get started.\n");
   } else {
     // Command Prompt and PowerShell share no quoted form, so Windows keeps the bare path.
     const entry =
@@ -740,11 +741,11 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
           ? `the version before ${serviceVersion}`
           : serviceVersion;
     yield* Console.log(
-      `  Background service still running ${running}. Run \`nowo service restart\` when you are ready to switch it to ${targetVersion}.`,
+      `  Background service still running ${running}. Run \`better service restart\` when you are ready to switch it to ${targetVersion}.`,
     );
   } else if (status.installed && status.installedBaseDir === undefined) {
     yield* Console.log(
-      `  A background service definition was found, but its Nowo home could not be determined, so it was left unchanged. Check ${status.unitPath}.`,
+      `  A background service definition was found, but its Better home could not be determined, so it was left unchanged. Check ${status.unitPath}.`,
     );
   } else if (status.installed && !servesThisHome) {
     yield* Console.log(

@@ -57,7 +57,7 @@ function layerEnvironment(baseDir: string, appVersion = "0.0.17") {
       Layer.mergeAll(
         NodeServices.layer,
         NodeCrypto.layer,
-        DesktopConfig.layerTest({ NOWOCODEXD_HOME: baseDir }),
+        DesktopConfig.layerTest({ BETTERCODE_HOME: baseDir }),
       ),
     ),
   );
@@ -74,7 +74,7 @@ const withSettings = <A, E, R>(
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-      prefix: "nowo-desktop-settings-test-",
+      prefix: "better-desktop-settings-test-",
     });
     return yield* effect.pipe(
       Effect.provide(
@@ -322,7 +322,7 @@ describe("DesktopSettings", () => {
         const fileSystem = yield* FileSystem.FileSystem;
         const settings = yield* DesktopAppSettings.DesktopAppSettings;
         const dotfiles = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "nowo-desktop-settings-dotfiles-",
+          prefix: "better-desktop-settings-dotfiles-",
         });
         const linkedSettingsPath = `${dotfiles}/desktop-settings.json`;
         yield* fileSystem.writeFileString(linkedSettingsPath, "{}\n");

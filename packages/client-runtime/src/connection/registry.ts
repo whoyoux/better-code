@@ -1,6 +1,6 @@
 import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";
-import { EnvironmentId } from "@nowo-code-xd/contracts";
+import { EnvironmentId } from "@better-code/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";
@@ -217,7 +217,7 @@ export class EnvironmentRegistry extends Context.Service<
       stream: Stream.Stream<A, E, R>,
     ) => Stream.Stream<A, E, Exclude<R, EnvironmentSupervisor.EnvironmentSupervisor>>;
   }
->()("@nowo-code-xd/client-runtime/connection/registry/EnvironmentRegistry") {}
+>()("@better-code/client-runtime/connection/registry/EnvironmentRegistry") {}
 
 interface EnvironmentServiceScope {
   readonly entry: ConnectionCatalogEntry;
@@ -599,7 +599,7 @@ export const make = Effect.gen(function* () {
         const previous = (yield* SubscriptionRef.get(entries)).get(environmentId);
         let entry = registered;
         if (previous !== undefined) {
-          // Keep the saved label (a local rename) unless Nowo Connect, which owns relay labels, sent it.
+          // Keep the saved label (a local rename) unless Better Connect, which owns relay labels, sent it.
           const route =
             incoming.target._tag === "RelayConnectionTarget" ||
             options?.useRegistrationLabel === true
@@ -1078,11 +1078,11 @@ export const make = Effect.gen(function* () {
       environmentId,
       Effect.gen(function* () {
         const entry = yield* userEntry(environmentId);
-        // Nowo Connect owns the label of relay environments and would overwrite a local rename.
+        // Better Connect owns the label of relay environments and would overwrite a local rename.
         if (hasRelayRoute(entry)) {
           return yield* new ConnectionBlockedError({
             reason: "unsupported",
-            ...translatableDetail(msg("Nowo Connect environments cannot be renamed here.")),
+            ...translatableDetail(msg("Better Connect environments cannot be renamed here.")),
           });
         }
         const routes = connectionRoutes(entry);

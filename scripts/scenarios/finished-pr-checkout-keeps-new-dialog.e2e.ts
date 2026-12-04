@@ -2,18 +2,18 @@
 import type {
   GitPreparePullRequestThreadResult,
   GitResolvePullRequestResult,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { expect } from "e2e";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./nowo.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 test(
   "Finishing a checkout leaves another project's pull request dialog open",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const source = await nowo.project("Source");
-    const destination = await nowo.project("Destination");
+  async ({ better, app, browser, screen }) => {
+    const source = await better.project("Source");
+    const destination = await better.project("Destination");
     for (const [name, cwd] of [
       ["source", source],
       ["destination", destination],
@@ -22,7 +22,7 @@ test(
         run("git", ["remote", "add", "origin", `https://github.com/example/${name}.git`], { cwd }),
       );
     }
-    const previous = await nowo.thread({
+    const previous = await better.thread({
       project: destination,
       title: "Destination work",
       messages: ["Start"],
@@ -89,7 +89,7 @@ test(
       { source, checkout },
     );
 
-    await nowo.open(previous);
+    await better.open(previous);
     await screen.getByRole("button", "New thread in Destination", { exact: true }).tap();
     const picker = browser.locator("[data-draft-project-trigger]");
     await picker.tap();

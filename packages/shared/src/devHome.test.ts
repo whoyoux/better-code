@@ -6,7 +6,7 @@ import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import * as Effect from "effect/Effect";
 
-import { resolveGitWorktreePath, resolveWorktreeNowoHome } from "./devHome.ts";
+import { resolveGitWorktreePath, resolveWorktreeBetterHome } from "./devHome.ts";
 
 const makeRepo = (
   kind:
@@ -20,7 +20,7 @@ const makeRepo = (
 ) =>
   Effect.acquireRelease(
     Effect.sync(() => {
-      const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "nowo-devhome-"));
+      const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "better-devhome-"));
       if (kind === "worktree") {
         NodeFS.writeFileSync(NodePath.join(root, ".git"), "gitdir: /elsewhere/.git/worktrees/x\n");
       } else if (kind === "bare-repo-worktree") {
@@ -71,12 +71,12 @@ describe("resolveGitWorktreePath", () => {
   );
 });
 
-describe("resolveWorktreeNowoHome", () => {
-  it.effect("answers with .nowocodexd before the dev runner creates it", () =>
+describe("resolveWorktreeBetterHome", () => {
+  it.effect("answers with .bettercode before the dev runner creates it", () =>
     Effect.gen(function* () {
       const { root, nested } = yield* makeRepo("worktree");
-      const home = yield* resolveWorktreeNowoHome(nested);
-      assert.equal(home, NodePath.join(NodePath.resolve(root), ".nowocodexd"));
+      const home = yield* resolveWorktreeBetterHome(nested);
+      assert.equal(home, NodePath.join(NodePath.resolve(root), ".bettercode"));
       assert.isFalse(NodeFS.existsSync(home ?? ""));
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
   );

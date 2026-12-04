@@ -1,8 +1,8 @@
 import { describe, expect, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { SecretProviderId, type SimlockDeviceHostConfig } from "@nowo-code-xd/contracts";
-import * as SecretResolver from "@nowo-code-xd/secret-provider-core/server/SecretResolver";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { SecretProviderId, type SimlockDeviceHostConfig } from "@better-code/contracts";
+import * as SecretResolver from "@better-code/secret-provider-core/server/SecretResolver";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Clock from "effect/Clock";
 import * as Fiber from "effect/Fiber";
@@ -48,7 +48,7 @@ const CATALOG = {
   ],
 };
 
-/** The gateway's HTTP API and Nowo's agent-device CLI, recording what was asked of them. */
+/** The gateway's HTTP API and Better's agent-device CLI, recording what was asked of them. */
 const fakePool = (
   options: {
     /** What the agent-device CLI prints before exiting 1 from `open`. */
@@ -178,7 +178,7 @@ const makeSecretResolver = (values: Record<string, string> = {}) =>
 
 const layerWith = (secrets: Layer.Layer<SecretResolver.SecretResolver>) =>
   Layer.mergeAll(
-    ServerConfig.layerTest(process.cwd(), { prefix: "nowo-simlock-host-" }),
+    ServerConfig.layerTest(process.cwd(), { prefix: "better-simlock-host-" }),
     secrets,
   ).pipe(Layer.provideMerge(NodeServices.layer));
 

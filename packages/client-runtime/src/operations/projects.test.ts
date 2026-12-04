@@ -1,6 +1,6 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { SourceControlProviderKind } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
-import { EnvironmentId, ProjectId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ProjectId } from "@better-code/contracts";
 
 import {
   findExistingAddProject,
@@ -49,11 +49,11 @@ describe("add project shared logic", () => {
     );
 
     for (const input of [
-      "whoyoux/nowo-code-xd",
+      "whoyoux/better-code",
       "mona-cat_octo/repo",
       "whoyoux",
-      "https://github.com/whoyoux/nowo-code-xd.git",
-      "git@github.com:whoyoux/nowo-code-xd.git",
+      "https://github.com/whoyoux/better-code.git",
+      "git@github.com:whoyoux/better-code.git",
     ]) {
       expect(githubIncompleteOwnerRepositoryMessage(github, input)).toBeNull();
     }
@@ -70,8 +70,8 @@ describe("add project shared logic", () => {
     expect(normalizePastedCloneUrl("imputnet/helium")).toBe(
       "https://github.com/imputnet/helium.git",
     );
-    expect(normalizePastedCloneUrl("  whoyoux/nowo-code-xd  ")).toBe(
-      "https://github.com/whoyoux/nowo-code-xd.git",
+    expect(normalizePastedCloneUrl("  whoyoux/better-code  ")).toBe(
+      "https://github.com/whoyoux/better-code.git",
     );
   });
 
@@ -97,12 +97,12 @@ describe("add project shared logic", () => {
 
   it("clones the repository when given a page URL copied from the browser", () => {
     for (const [pageUrl, pageRoute, repository] of [
-      ["https://github.com/whoyoux/nowo-code-xd/tree/main", "/tree/", "nowocodexd"],
+      ["https://github.com/whoyoux/better-code/tree/main", "/tree/", "bettercode"],
       ["https://gitlab.com/gitlab-org/gitlab-runner/-/tree/main", "/-/", "gitlab-runner"],
-      ["https://git.cafe/whoyoux/nowo-code-xd/tree/main", "/tree/", "nowocodexd"],
+      ["https://git.cafe/whoyoux/better-code/tree/main", "/tree/", "bettercode"],
       ["https://gitlab.example.test/g/p/-/blob/main/src/branch/x", "/-/", "p"],
       ["https://code.company.test/g/p/-/tree/main", "/-/", "p"],
-      ["https://github.com/whoyoux/nowo-code-xd/tree/release.git", "/tree/", "nowocodexd"],
+      ["https://github.com/whoyoux/better-code/tree/release.git", "/tree/", "bettercode"],
     ] as const) {
       const cloneUrl = normalizePastedCloneUrl(pageUrl);
       expect(cloneUrl).not.toContain(pageRoute);

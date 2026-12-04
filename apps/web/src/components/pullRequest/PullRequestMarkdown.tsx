@@ -1,15 +1,15 @@
 import { T, useGT, Var } from "gt-react";
 import { ExternalLinkIcon, PaperclipIcon } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
-import { markdownImageSourceFragment } from "@nowo-code-xd/client-runtime/markdown-images";
-import { makePullRequestMediaKindAtom } from "@nowo-code-xd/client-runtime/pull-request-markdown";
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
+import { markdownImageSourceFragment } from "@better-code/client-runtime/markdown-images";
+import { makePullRequestMediaKindAtom } from "@better-code/client-runtime/pull-request-markdown";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
 import {
   SOURCE_CONTROL_MEDIA_ASSET,
   type AssetResource,
   type EnvironmentId,
   type ScopedThreadRef,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import type { MarkdownExtensions } from "~/markdown/wordsHast";
 

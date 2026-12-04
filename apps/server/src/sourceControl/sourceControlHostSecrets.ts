@@ -4,8 +4,8 @@ import {
   secretSettingsFields,
   type SecretReference,
   type ServerSettings,
-} from "@nowo-code-xd/contracts";
-import type * as SecretResolver from "@nowo-code-xd/secret-provider-core/server/SecretResolver";
+} from "@better-code/contracts";
+import type * as SecretResolver from "@better-code/secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 
 import { resolveSettingsSecrets } from "../secrets/settingsSecretValue.ts";

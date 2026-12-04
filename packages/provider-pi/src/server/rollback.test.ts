@@ -8,11 +8,11 @@ import {
   ProviderTurnId,
   ThreadId,
   type OrchestrationV2ProviderTurn,
-} from "@nowo-code-xd/contracts";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
-import * as TestProviderHost from "@nowo-code-xd/provider-testing/TestProviderHost";
+} from "@better-code/contracts";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
+import * as TestProviderHost from "@better-code/provider-testing/TestProviderHost";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

@@ -2,8 +2,8 @@ import {
   managedNightlyDeniedMessage,
   managedUpdatesMessage,
   type ManagedPolicyDocument,
-} from "@nowo-code-xd/contracts";
-import type { CliReleaseChannel } from "@nowo-code-xd/shared/cliRelease";
+} from "@better-code/contracts";
+import type { CliReleaseChannel } from "@better-code/shared/cliRelease";
 
 /**
  * The update mirror the policy sends updates to, or `undefined` for the public releases. It wins

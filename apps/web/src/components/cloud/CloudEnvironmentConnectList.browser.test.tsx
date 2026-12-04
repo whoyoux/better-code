@@ -1,6 +1,6 @@
-import { BearerConnectionTarget } from "@nowo-code-xd/client-runtime/connection";
-import type { Discovery } from "@nowo-code-xd/client-runtime/relay";
-import { EnvironmentId } from "@nowo-code-xd/contracts";
+import { BearerConnectionTarget } from "@better-code/client-runtime/connection";
+import type { Discovery } from "@better-code/client-runtime/relay";
+import { EnvironmentId } from "@better-code/contracts";
 import * as Option from "effect/Option";
 import { describe, expect, it, vi } from "vite-plus/test";
 
@@ -42,7 +42,7 @@ function discovered(
       endpoint: {
         httpBaseUrl: `https://${environmentId}.relay.test`,
         wsBaseUrl: `wss://${environmentId}.relay.test`,
-        providerKind: "nowo_relay",
+        providerKind: "better_relay",
       },
       linkedAt: "2026-10-01T00:00:00.000Z",
     },
@@ -71,7 +71,7 @@ function setup(discoveredEnvironments: Array<Discovery.RelayDiscoveredEnvironmen
 }
 
 describe("CloudEnvironmentConnectRows", () => {
-  it("does not offer a Nowo Connect route for the desktop's own WSL backend", async () => {
+  it("does not offer a Better Connect route for the desktop's own WSL backend", async () => {
     setup([
       discovered(primaryEnvironmentId, "This PC"),
       discovered(wslEnvironmentId, "Ubuntu (WSL)"),

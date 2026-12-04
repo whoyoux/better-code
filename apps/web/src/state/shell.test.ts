@@ -2,13 +2,13 @@ import {
   AVAILABLE_CONNECTION_STATE,
   BearerConnectionTarget,
   PrimaryConnectionTarget,
-} from "@nowo-code-xd/client-runtime/connection";
-import type { EnvironmentCatalogState } from "@nowo-code-xd/client-runtime/state/connections";
+} from "@better-code/client-runtime/connection";
+import type { EnvironmentCatalogState } from "@better-code/client-runtime/state/connections";
 import {
   EMPTY_SHELL_STATE,
   type EnvironmentShellState,
-} from "@nowo-code-xd/client-runtime/state/shell";
-import { EnvironmentId } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/state/shell";
+import { EnvironmentId } from "@better-code/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 import { describe, expect, it, vi } from "vite-plus/test";

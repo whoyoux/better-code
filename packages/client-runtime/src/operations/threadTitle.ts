@@ -1,10 +1,10 @@
 import { mFallback, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
-import type { ChatAttachment } from "@nowo-code-xd/contracts";
-import { assistantCitationsToPlainText } from "@nowo-code-xd/shared/assistantCitations";
-import { replaceComposerContextReferences } from "@nowo-code-xd/shared/composerContextReferences";
-import { composerFileLinksToPlainText } from "@nowo-code-xd/shared/composerInlineTokens";
-import { truncate } from "@nowo-code-xd/shared/String";
+import type { ChatAttachment } from "@better-code/contracts";
+import { assistantCitationsToPlainText } from "@better-code/shared/assistantCitations";
+import { replaceComposerContextReferences } from "@better-code/shared/composerContextReferences";
+import { composerFileLinksToPlainText } from "@better-code/shared/composerInlineTokens";
+import { truncate } from "@better-code/shared/String";
 
 import { collectComposerModelMentions } from "../composerModelMentions.ts";
 

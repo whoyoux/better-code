@@ -1,8 +1,8 @@
-import { findProjectOnChangeRequestHost } from "@nowo-code-xd/client-runtime/change-request-links";
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
-import { scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
+import { findProjectOnChangeRequestHost } from "@better-code/client-runtime/change-request-links";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/shell";
+import { scopeProjectRef } from "@better-code/client-runtime/environment";
 import { useAtomValue } from "@effect/atom-react";
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
 import {
   applyPullRequestSummaryEdits,
   comparePullRequestSummaries,
@@ -13,7 +13,7 @@ import {
   pullRequestPendingEditsFor,
   pullRequestHostAnswer,
   type PullRequestPendingEdit,
-} from "@nowo-code-xd/client-runtime/state/pull-requests";
+} from "@better-code/client-runtime/state/pull-requests";
 
 export { newestPullRequestSummary };
 import {
@@ -33,12 +33,12 @@ import {
   type PullRequestSummary,
   type RepositoryIdentity,
   type ThreadPullRequestLink,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   resolveThreadPullRequestBadge,
   threadPullRequestKeyOf,
   visibleThreadPullRequests,
-} from "@nowo-code-xd/client-runtime/thread-pull-requests";
+} from "@better-code/client-runtime/thread-pull-requests";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
@@ -309,9 +309,9 @@ function snapshotStorage(): Storage | undefined {
 
 type ListAnswerStorage = Pick<Storage, "getItem" | "setItem" | "removeItem" | "key" | "length">;
 
-const LIST_SCOPE_INDEX_KEY = "nowo.pullRequests.listScopes";
-const LIST_SCOPE_KEY_PREFIX = "nowo.pullRequests.listScope:";
-const LEGACY_SNAPSHOT_KEY_PREFIX = "nowo.pullRequests.list:";
+const LIST_SCOPE_INDEX_KEY = "better.pullRequests.listScopes";
+const LIST_SCOPE_KEY_PREFIX = "better.pullRequests.listScope:";
+const LEGACY_SNAPSHOT_KEY_PREFIX = "better.pullRequests.list:";
 const LIST_ANSWER_MAX_ENTRIES = 99;
 /**
  * A scope holds a page of rows per environment, so only the scopes visited most recently are

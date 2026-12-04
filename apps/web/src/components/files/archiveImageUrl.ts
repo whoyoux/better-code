@@ -1,4 +1,4 @@
-import { hostPreviewMimeTypeFromExtension } from "@nowo-code-xd/shared/filePreview";
+import { hostPreviewMimeTypeFromExtension } from "@better-code/shared/filePreview";
 import * as Base64 from "effect/encoding/Base64";
 
 /**

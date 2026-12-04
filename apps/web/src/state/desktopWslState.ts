@@ -1,5 +1,5 @@
-import { revalidateOnMount } from "@nowo-code-xd/client-runtime/state/runtime";
-import type { DesktopBridge, DesktopWslState } from "@nowo-code-xd/contracts";
+import { revalidateOnMount } from "@better-code/client-runtime/state/runtime";
+import type { DesktopBridge, DesktopWslState } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { Atom } from "effect/reactivity";

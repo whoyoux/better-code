@@ -8,13 +8,13 @@ import {
   RelayConnectionTarget,
   SshConnectionProfile,
   SshConnectionTarget,
-} from "@nowo-code-xd/client-runtime/connection";
+} from "@better-code/client-runtime/connection";
 import {
   ConnectionCatalogDocument as RuntimeConnectionCatalogDocument,
   type ConnectionCatalogDocument as RuntimeConnectionCatalogDocumentType,
-} from "@nowo-code-xd/client-runtime/platform";
-import type { PersistedSavedEnvironmentRecord } from "@nowo-code-xd/contracts";
-import { fromLenientJson } from "@nowo-code-xd/shared/schemaJson";
+} from "@better-code/client-runtime/platform";
+import type { PersistedSavedEnvironmentRecord } from "@better-code/contracts";
+import { fromLenientJson } from "@better-code/shared/schemaJson";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -173,7 +173,7 @@ export class DesktopConnectionCatalogStore extends Context.Service<
       DesktopConnectionCatalogStoreWriteError | DesktopConnectionCatalogStoreProtectionError
     >;
   }
->()("@nowo-code-xd/desktop/app/DesktopConnectionCatalogStore") {}
+>()("@better-code/desktop/app/DesktopConnectionCatalogStore") {}
 
 function decodeSecretBytes(
   catalogPath: string,

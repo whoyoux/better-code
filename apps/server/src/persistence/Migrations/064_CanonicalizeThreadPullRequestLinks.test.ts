@@ -1,6 +1,6 @@
 import { assert, it } from "@effect/vitest";
-import { OrchestrationV2AppThreadJson, ThreadId } from "@nowo-code-xd/contracts";
-import * as NodeSqliteClient from "@nowo-code-xd/shared/nodeSqliteClient";
+import { OrchestrationV2AppThreadJson, ThreadId } from "@better-code/contracts";
+import * as NodeSqliteClient from "@better-code/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as DateTime from "effect/DateTime";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";

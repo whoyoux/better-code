@@ -3,14 +3,14 @@ import {
   compileResolvedKeybindingsConfig,
   DEFAULT_RESOLVED_KEYBINDINGS,
   mergeWithDefaultKeybindings,
-} from "@nowo-code-xd/shared/keybindings";
+} from "@better-code/shared/keybindings";
 
 import {
   type KeybindingCommand,
   type KeybindingShortcut,
   type KeybindingWhenNode,
   type ResolvedKeybindingsConfig,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   effectiveShortcutsForCommand,
   formatShortcutLabel,

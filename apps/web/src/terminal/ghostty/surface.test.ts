@@ -3,7 +3,7 @@ import {
   applyTerminalAttachStreamEvent,
   INITIAL_TERMINAL_OUTPUT_CURSOR,
   nextTerminalAttachSeedState,
-} from "@nowo-code-xd/client-runtime/state/terminal";
+} from "@better-code/client-runtime/state/terminal";
 import { synchronizeTerminalSession } from "../../components/ThreadTerminalDrawer";
 
 import { GhosttyTerminalCore, type GhosttyCell, type GhosttyRow } from "./core";
@@ -980,7 +980,7 @@ describe("terminalLinkAtPositionWithRange", () => {
     const cells = [
       cell("🙂"),
       cell(""),
-      ...Array.from("https://github.com/whoyoux/nowo-code-xd", (character) => cell(character)),
+      ...Array.from("https://github.com/whoyoux/better-code", (character) => cell(character)),
     ];
     const row: GhosttyRow = {
       cells,
@@ -993,10 +993,10 @@ describe("terminalLinkAtPositionWithRange", () => {
     };
 
     expect(terminalLinkAtPositionWithRange([row], 0, 2)?.text).toBe(
-      "https://github.com/whoyoux/nowo-code-xd",
+      "https://github.com/whoyoux/better-code",
     );
     expect(terminalLinkAtPositionWithRange([row], 0, cells.length - 1)?.text).toBe(
-      "https://github.com/whoyoux/nowo-code-xd",
+      "https://github.com/whoyoux/better-code",
     );
     expect(terminalLinkAtPositionWithRange([row], 0, 0)).toBeNull();
     expect(terminalLinkAtPositionWithRange([row], 0, 8)?.range).toEqual({
@@ -1049,35 +1049,35 @@ describe("terminalLinkAtPositionWithRange", () => {
     });
     const headCut = [row("ple.com/missing", true), row("head", true)];
     expect(terminalLinkAtPositionWithRange(headCut, 0, 4)).toBeNull();
-    const tailCut = [row("https://github.com/whoyoux/nowo-code-xd", false, true)];
+    const tailCut = [row("https://github.com/whoyoux/better-code", false, true)];
     expect(terminalLinkAtPositionWithRange(tailCut, 0, 8)).toBeNull();
-    const complete = [row("https://github.com/whoyoux/nowo-code-xd", false), row("", false)];
+    const complete = [row("https://github.com/whoyoux/better-code", false), row("", false)];
     expect(terminalLinkAtPositionWithRange(complete, 0, 8)?.text).toBe(
-      "https://github.com/whoyoux/nowo-code-xd",
+      "https://github.com/whoyoux/better-code",
     );
     const wideFull: GhosttyRow = {
       cells: [
         { ...cell("🙂"), wide: 1 },
         { ...cell(""), wide: 2 },
-        ...Array.from("https://nowo.code", (character) => cell(character)),
+        ...Array.from("https://better.code", (character) => cell(character)),
       ],
-      text: "🙂 https://nowo.code",
+      text: "🙂 https://better.code",
       isWrapContinuation: false,
       wrapsToNext: true,
     };
     expect(terminalLinkAtPositionWithRange([wideFull], 0, 8)).toBeNull();
     const unwrittenTail: GhosttyRow = {
       cells: [
-        ...Array.from("https://github.com/whoyoux/nowo-code-xd", (character) => cell(character)),
+        ...Array.from("https://github.com/whoyoux/better-code", (character) => cell(character)),
         cell(""),
         cell(""),
       ],
-      text: "https://github.com/whoyoux/nowo-code-xd",
+      text: "https://github.com/whoyoux/better-code",
       isWrapContinuation: false,
       wrapsToNext: false,
     };
     expect(terminalLinkAtPositionWithRange([unwrittenTail], 0, 8)?.text).toBe(
-      "https://github.com/whoyoux/nowo-code-xd",
+      "https://github.com/whoyoux/better-code",
     );
   });
 });

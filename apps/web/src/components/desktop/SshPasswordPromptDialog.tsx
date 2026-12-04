@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
-import { settlePromise } from "@nowo-code-xd/client-runtime/state/runtime";
-import type { DesktopSshPasswordPromptRequest } from "@nowo-code-xd/contracts";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
+import { settlePromise } from "@better-code/client-runtime/state/runtime";
+import type { DesktopSshPasswordPromptRequest } from "@better-code/contracts";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
 import { msg, T, useGT, Var } from "gt-react";
@@ -177,8 +177,8 @@ function ActiveSshPasswordPrompt({
               <code>
                 <Var>{target}</Var>
               </code>
-              . Nowo Code passes your response to the local SSH process and keeps it in memory to
-              reuse for this host. Nowo Code does not write it to disk.
+              . Better Code passes your response to the local SSH process and keeps it in memory to
+              reuse for this host. Better Code does not write it to disk.
             </T>
           </DialogDescription>
         </DialogHeader>

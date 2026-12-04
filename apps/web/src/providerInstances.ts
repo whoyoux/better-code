@@ -11,18 +11,18 @@ import {
   type ServerProviderModel,
   type ServerSettings,
   type ServerProviderState,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   normalizeProviderAccentColor,
   resolveProviderInstanceDisplayName,
   shouldShowInstanceBadge,
-} from "@nowo-code-xd/client-runtime/state/provider-instance-display";
+} from "@better-code/client-runtime/state/provider-instance-display";
 
 export { normalizeProviderAccentColor, shouldShowInstanceBadge };
 
 /** Placeholder for untargetable drafts. Never persist or dispatch it; disable send until replaced. */
 export const NO_PROVIDER_MODEL_SELECTION: ModelSelection = {
-  instanceId: ProviderInstanceId.make("nowocodexd_no_provider"),
+  instanceId: ProviderInstanceId.make("bettercode_no_provider"),
   model: "",
 };
 

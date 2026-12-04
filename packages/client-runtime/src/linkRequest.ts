@@ -9,8 +9,8 @@ import {
   type PeerLinkSummary,
   resolveEnvironmentMachineKind,
   type ServerConfig,
-} from "@nowo-code-xd/contracts";
-import { isLocalLoopbackHost } from "@nowo-code-xd/shared/hostClassification";
+} from "@better-code/contracts";
+import { isLocalLoopbackHost } from "@better-code/shared/hostClassification";
 import * as Option from "effect/Option";
 
 import type { EnvironmentPresentation } from "./connection/presentation.ts";
@@ -82,13 +82,13 @@ export interface LinkableMachine {
   readonly label: string;
   readonly machine: EnvironmentMachineKind;
   readonly connected: boolean;
-  /** Found on the user's Nowo Connect account rather than saved in this client. */
+  /** Found on the user's Better Connect account rather than saved in this client. */
   readonly connectOnly: boolean;
   /** Whether the thread's environment already has a link to it. */
   readonly linked: boolean;
   /**
    * Where the client knows it answers, most preferred first: the addresses it
-   * reports, then its saved routes, then its Nowo Connect address. The server
+   * reports, then its saved routes, then its Better Connect address. The server
    * keeps only those that answer as this machine. Empty for a machine reached
    * only over SSH or loopback, which name this client's device.
    */
@@ -102,7 +102,7 @@ const isLoopbackUrl = (url: string) => {
 };
 
 /**
- * The catalog's machines other than the thread's own, in catalog order, then those only Nowo
+ * The catalog's machines other than the thread's own, in catalog order, then those only Better
  * Connect knows. `links` are the thread environment's; an expired one no longer counts as
  * linked. `connect` is what relay discovery found, and a server reaches a machine there as a
  * browser does, so its Connect address is usable.

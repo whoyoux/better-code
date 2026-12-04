@@ -1,5 +1,5 @@
-import { runAtomCommand } from "@nowo-code-xd/client-runtime/state/runtime";
-import { readCodexAuthDelivery } from "@nowo-code-xd/shared/codexAuthHandoff";
+import { runAtomCommand } from "@better-code/client-runtime/state/runtime";
+import { readCodexAuthDelivery } from "@better-code/shared/codexAuthHandoff";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-react";
 

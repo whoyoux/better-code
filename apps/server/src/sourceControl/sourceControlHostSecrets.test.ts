@@ -1,6 +1,6 @@
 import { assert, it } from "@effect/vitest";
-import { DeviceHostId, SecretProviderId, UsageLimitSourceId } from "@nowo-code-xd/contracts";
-import * as SecretResolver from "@nowo-code-xd/secret-provider-core/server/SecretResolver";
+import { DeviceHostId, SecretProviderId, UsageLimitSourceId } from "@better-code/contracts";
+import * as SecretResolver from "@better-code/secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 
 import {

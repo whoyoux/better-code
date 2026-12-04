@@ -13,9 +13,9 @@ const defaultInput = {
   platform: "darwin",
   processArch: "arm64",
   appVersion: "0.0.22",
-  appPath: "/Applications/Nowo Code.app/Contents/Resources/app.asar",
+  appPath: "/Applications/Better Code.app/Contents/Resources/app.asar",
   isPackaged: false,
-  resourcesPath: "/Applications/Nowo Code.app/Contents/Resources",
+  resourcesPath: "/Applications/Better Code.app/Contents/Resources",
   runningUnderArm64Translation: false,
 } satisfies DesktopEnvironment.MakeDesktopEnvironmentInput;
 
@@ -68,8 +68,8 @@ describe("DesktopEnvironment", () => {
       );
       const production = yield* makeEnvironment();
 
-      assert.equal(development.stateDir, "/Users/alice/.nowocodexd/dev");
-      assert.equal(production.stateDir, "/Users/alice/.nowocodexd/userdata");
+      assert.equal(development.stateDir, "/Users/alice/.bettercode/dev");
+      assert.equal(production.stateDir, "/Users/alice/.bettercode/userdata");
     }),
   );
 });

@@ -4,7 +4,7 @@ import * as Path from "effect/Path";
 import * as Logger from "effect/Logger";
 import * as PlatformError from "effect/PlatformError";
 import { assert, expect, it } from "@effect/vitest";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";
 import * as Fiber from "effect/Fiber";
@@ -64,10 +64,10 @@ it.effect.each([3, SERVICE_LAUNCHER_PROTOCOL])(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-trial-" });
-      const baseDir = path.join(root, ".nowocodexd");
-      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "nowo");
-      const installed = path.join(root, ".local/bin/nowo");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-trial-" });
+      const baseDir = path.join(root, ".bettercode");
+      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "better");
+      const installed = path.join(root, ".local/bin/better");
       for (const file of [exe("1.0.0"), exe("1.1.0")]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "");
@@ -247,11 +247,11 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-update-" });
-        const baseDir = path.join(root, ".nowocodexd");
-        const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "nowo");
-        const installed = path.join(root, "custom/bin/nowo");
-        const onPath = path.join(root, "bin/nowo");
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-update-" });
+        const baseDir = path.join(root, ".bettercode");
+        const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "better");
+        const installed = path.join(root, "custom/bin/better");
+        const onPath = path.join(root, "bin/better");
         for (const file of [exe("1.0.0"), exe("1.5.0"), exe("2.0.0")]) {
           yield* fs.makeDirectory(path.dirname(file), { recursive: true });
           yield* fs.writeFileString(file, "");
@@ -264,7 +264,7 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
         yield* ServiceLauncherClient.repointLaunchers({ baseDir, targetVersion: "2.0.0" }).pipe(
           Effect.provideService(HostProcess.Environment, {
             HOME: root,
-            NOWOCODEXD_INSTALL_BIN_DIR: path.dirname(installed),
+            BETTERCODE_INSTALL_BIN_DIR: path.dirname(installed),
             PATH: path.dirname(onPath),
           }),
         );
@@ -275,15 +275,16 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
       }).pipe(Effect.provideService(HostProcess.Platform, "linux")),
   );
 
-  // regression: #45698 an update from the app left the Windows nowo.cmd shim on the old runtime
-  it.effect("moves the Windows nowo.cmd shim the installer wrote to the new runtime", () =>
+  // regression: #45698 an update from the app left the Windows better.cmd shim on the old runtime
+  it.effect("moves the Windows better.cmd shim the installer wrote to the new runtime", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-update-" });
-      const baseDir = path.join(root, ".nowocodexd");
-      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "nowo.exe");
-      const shim = path.join(root, ".local/bin/nowo.cmd");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-update-" });
+      const baseDir = path.join(root, ".bettercode");
+      const exe = (version: string) =>
+        path.join(baseDir, "runtime/versions", version, "better.exe");
+      const shim = path.join(root, ".local/bin/better.cmd");
       for (const file of [exe("1.0.0"), exe("2.0.0")]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "");
@@ -295,7 +296,7 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
       yield* ServiceLauncherClient.repointLaunchers({ baseDir, targetVersion: "2.0.0" }).pipe(
         Effect.provideService(HostProcess.Environment, {
           USERPROFILE: root,
-          NOWOCODEXD_INSTALL_BIN_DIR: path.dirname(shim),
+          BETTERCODE_INSTALL_BIN_DIR: path.dirname(shim),
           PATH: path.dirname(shim),
         }),
       );
@@ -308,11 +309,11 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-update-" });
-      const baseDir = path.join(root, ".nowocodexd");
-      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "nowo");
-      const installed = path.join(root, ".local/bin/nowo");
-      const onPath = path.join(root, "bin/nowo");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-update-" });
+      const baseDir = path.join(root, ".bettercode");
+      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "better");
+      const installed = path.join(root, ".local/bin/better");
+      const onPath = path.join(root, "bin/better");
       for (const file of [exe("1.0.0"), exe("2.0.0")]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "");
@@ -362,12 +363,12 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-update-" });
-      const baseDir = path.join(root, ".nowocodexd");
-      const installed = path.join(root, ".local/bin/nowo");
-      const onPath = path.join(root, "bin/nowo");
-      const foreign = path.join(root, "other-home/runtime/versions/1.0.0/nowo");
-      const target = path.join(baseDir, "runtime/versions/2.0.0/nowo");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-update-" });
+      const baseDir = path.join(root, ".bettercode");
+      const installed = path.join(root, ".local/bin/better");
+      const onPath = path.join(root, "bin/better");
+      const foreign = path.join(root, "other-home/runtime/versions/1.0.0/better");
+      const target = path.join(baseDir, "runtime/versions/2.0.0/better");
       for (const file of [installed, foreign, target]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "user-owned file");
@@ -388,7 +389,7 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
   );
 
   it.effect.each([
-    // The working-directory nowo is checked by its execute bits, which Windows hosts do not set.
+    // The working-directory better is checked by its execute bits, which Windows hosts do not set.
     ...(HostProcess.Platform.defaultValue() === "win32"
       ? []
       : [
@@ -400,11 +401,11 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-update-" });
-      const baseDir = path.join(root, ".nowocodexd");
-      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "nowo");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-update-" });
+      const baseDir = path.join(root, ".bettercode");
+      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "better");
       const cwd = path.join(root, "work");
-      const inCwd = path.join(cwd, "nowo");
+      const inCwd = path.join(cwd, "better");
       for (const file of [exe("1.0.0"), exe("2.0.0")]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "", { mode: 0o755 });
@@ -429,21 +430,21 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
     }).pipe(Effect.provideService(HostProcess.Platform, "linux")),
   );
 
-  it.effect("passes over a working-directory nowo the shell cannot run", () =>
+  it.effect("passes over a working-directory better the shell cannot run", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-update-" });
-      const baseDir = path.join(root, ".nowocodexd");
-      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "nowo");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-update-" });
+      const baseDir = path.join(root, ".bettercode");
+      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "better");
       const cwd = path.join(root, "work");
-      const onPath = path.join(root, "bin/nowo");
+      const onPath = path.join(root, "bin/better");
       for (const file of [exe("1.0.0"), exe("2.0.0")]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "", { mode: 0o755 });
       }
-      // A directory named nowo in the working directory, which the shell skips.
-      yield* fs.makeDirectory(path.join(cwd, "nowo"), { recursive: true });
+      // A directory named better in the working directory, which the shell skips.
+      yield* fs.makeDirectory(path.join(cwd, "better"), { recursive: true });
       yield* fs.makeDirectory(path.dirname(onPath), { recursive: true });
       yield* fs.symlink(exe("1.0.0"), onPath);
 

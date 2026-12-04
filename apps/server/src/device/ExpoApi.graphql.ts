@@ -64,8 +64,8 @@ export const ActorOther = Schema.Struct({
 })
 export interface ActorOther extends Schema.Struct.Type<typeof ActorOther.fields> {}
 
-/** `query NowoExpoViewer` */
-export const NowoExpoViewer = GraphQL.query("NowoExpoViewer", {
+/** `query BetterExpoViewer` */
+export const BetterExpoViewer = GraphQL.query("BetterExpoViewer", {
   document: {
     variables: [],
     selections: [
@@ -86,9 +86,9 @@ export const NowoExpoViewer = GraphQL.query("NowoExpoViewer", {
     ]))
   })
 })
-export declare namespace NowoExpoViewer {
-  export type Variables = typeof NowoExpoViewer.variables.Type
-  export type Result = typeof NowoExpoViewer.result.Type
+export declare namespace BetterExpoViewer {
+  export type Variables = typeof BetterExpoViewer.variables.Type
+  export type Result = typeof BetterExpoViewer.result.Type
 }
 
 export const CreateDeviceRunSessionDeviceRunSession = Schema.Struct({
@@ -96,14 +96,14 @@ export const CreateDeviceRunSessionDeviceRunSession = Schema.Struct({
 })
 export interface CreateDeviceRunSessionDeviceRunSession extends Schema.Struct.Type<typeof CreateDeviceRunSessionDeviceRunSession.fields> {}
 
-export const NowoCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation = Schema.Struct({
+export const BetterCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation = Schema.Struct({
   /** Create a device run session */
   createDeviceRunSession: CreateDeviceRunSessionDeviceRunSession
 })
-export interface NowoCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation extends Schema.Struct.Type<typeof NowoCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation.fields> {}
+export interface BetterCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation extends Schema.Struct.Type<typeof BetterCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation.fields> {}
 
-/** `mutation NowoCreateEasSimulatorSession` */
-export const NowoCreateEasSimulatorSession = GraphQL.mutation("NowoCreateEasSimulatorSession", {
+/** `mutation BetterCreateEasSimulatorSession` */
+export const BetterCreateEasSimulatorSession = GraphQL.mutation("BetterCreateEasSimulatorSession", {
   document: {
     variables: [
       { name: "input", body: "CreateDeviceRunSessionInput!" }
@@ -118,12 +118,12 @@ export const NowoCreateEasSimulatorSession = GraphQL.mutation("NowoCreateEasSimu
   },
   result: Schema.Struct({
     /** Mutations that create, stop, update, and delete device run sessions */
-    deviceRunSession: NowoCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation
+    deviceRunSession: BetterCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation
   })
 })
-export declare namespace NowoCreateEasSimulatorSession {
-  export type Variables = typeof NowoCreateEasSimulatorSession.variables.Type
-  export type Result = typeof NowoCreateEasSimulatorSession.result.Type
+export declare namespace BetterCreateEasSimulatorSession {
+  export type Variables = typeof BetterCreateEasSimulatorSession.variables.Type
+  export type Result = typeof BetterCreateEasSimulatorSession.result.Type
 }
 
 export const AgentDeviceRunSessionRemoteConfig = Schema.Struct({
@@ -157,8 +157,8 @@ export const DeviceRunSessionQuery = Schema.Struct({
 })
 export interface DeviceRunSessionQuery extends Schema.Struct.Type<typeof DeviceRunSessionQuery.fields> {}
 
-/** `query NowoEasSimulatorSession` */
-export const NowoEasSimulatorSession = GraphQL.query("NowoEasSimulatorSession", {
+/** `query BetterEasSimulatorSession` */
+export const BetterEasSimulatorSession = GraphQL.query("BetterEasSimulatorSession", {
   document: {
     variables: [
       { name: "id", body: "ID!" }
@@ -175,9 +175,9 @@ export const NowoEasSimulatorSession = GraphQL.query("NowoEasSimulatorSession", 
     deviceRunSessions: DeviceRunSessionQuery
   })
 })
-export declare namespace NowoEasSimulatorSession {
-  export type Variables = typeof NowoEasSimulatorSession.variables.Type
-  export type Result = typeof NowoEasSimulatorSession.result.Type
+export declare namespace BetterEasSimulatorSession {
+  export type Variables = typeof BetterEasSimulatorSession.variables.Type
+  export type Result = typeof BetterEasSimulatorSession.result.Type
 }
 
 export const NodeDeviceRunSession = Schema.Struct({
@@ -213,8 +213,8 @@ export const AppQuery = Schema.Struct({
 })
 export interface AppQuery extends Schema.Struct.Type<typeof AppQuery.fields> {}
 
-/** `query NowoActiveEasSimulatorSessions` */
-export const NowoActiveEasSimulatorSessions = GraphQL.query("NowoActiveEasSimulatorSessions", {
+/** `query BetterActiveEasSimulatorSessions` */
+export const BetterActiveEasSimulatorSessions = GraphQL.query("BetterActiveEasSimulatorSessions", {
   document: {
     variables: [
       { name: "appId", body: "String!" },
@@ -233,9 +233,9 @@ export const NowoActiveEasSimulatorSessions = GraphQL.query("NowoActiveEasSimula
     app: AppQuery
   })
 })
-export declare namespace NowoActiveEasSimulatorSessions {
-  export type Variables = typeof NowoActiveEasSimulatorSessions.variables.Type
-  export type Result = typeof NowoActiveEasSimulatorSessions.result.Type
+export declare namespace BetterActiveEasSimulatorSessions {
+  export type Variables = typeof BetterActiveEasSimulatorSessions.variables.Type
+  export type Result = typeof BetterActiveEasSimulatorSessions.result.Type
 }
 
 export const EnsureDeviceRunSessionStoppedDeviceRunSession = Schema.Struct({
@@ -244,7 +244,7 @@ export const EnsureDeviceRunSessionStoppedDeviceRunSession = Schema.Struct({
 })
 export interface EnsureDeviceRunSessionStoppedDeviceRunSession extends Schema.Struct.Type<typeof EnsureDeviceRunSessionStoppedDeviceRunSession.fields> {}
 
-export const NowoStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation = Schema.Struct({
+export const BetterStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation = Schema.Struct({
   /**
    * Ensure a device run session is stopped. Idempotent: if the session has already
    * finished, the existing session is returned unchanged (an ERRORED session stays
@@ -252,10 +252,10 @@ export const NowoStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation
    */
   ensureDeviceRunSessionStopped: EnsureDeviceRunSessionStoppedDeviceRunSession
 })
-export interface NowoStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation extends Schema.Struct.Type<typeof NowoStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation.fields> {}
+export interface BetterStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation extends Schema.Struct.Type<typeof BetterStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation.fields> {}
 
-/** `mutation NowoStopEasSimulatorSession` */
-export const NowoStopEasSimulatorSession = GraphQL.mutation("NowoStopEasSimulatorSession", {
+/** `mutation BetterStopEasSimulatorSession` */
+export const BetterStopEasSimulatorSession = GraphQL.mutation("BetterStopEasSimulatorSession", {
   document: {
     variables: [
       { name: "id", body: "ID!" }
@@ -270,13 +270,13 @@ export const NowoStopEasSimulatorSession = GraphQL.mutation("NowoStopEasSimulato
   },
   result: Schema.Struct({
     /** Mutations that create, stop, update, and delete device run sessions */
-    deviceRunSession: NowoStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation
+    deviceRunSession: BetterStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation
   })
 })
-export declare namespace NowoStopEasSimulatorSession {
-  export type Variables = typeof NowoStopEasSimulatorSession.variables.Type
-  export type Result = typeof NowoStopEasSimulatorSession.result.Type
+export declare namespace BetterStopEasSimulatorSession {
+  export type Variables = typeof BetterStopEasSimulatorSession.variables.Type
+  export type Result = typeof BetterStopEasSimulatorSession.result.Type
 }
 
 /** Every operation in ExpoApi.graphql. */
-export const ExpoApiGraphQLGroup = GraphQLGroup.make(NowoExpoViewer, NowoCreateEasSimulatorSession, NowoEasSimulatorSession, NowoActiveEasSimulatorSessions, NowoStopEasSimulatorSession)
+export const ExpoApiGraphQLGroup = GraphQLGroup.make(BetterExpoViewer, BetterCreateEasSimulatorSession, BetterEasSimulatorSession, BetterActiveEasSimulatorSessions, BetterStopEasSimulatorSession)

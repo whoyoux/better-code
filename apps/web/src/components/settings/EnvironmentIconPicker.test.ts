@@ -1,4 +1,4 @@
-import type { ServerConfig } from "@nowo-code-xd/contracts";
+import type { ServerConfig } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { resolveEnvironmentIconPickerLock } from "./EnvironmentIconPicker";

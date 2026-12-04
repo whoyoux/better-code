@@ -1,5 +1,5 @@
 {
-  "name": "@nowo-code-xd/issue-tracker-jira",
+  "name": "@better-code/issue-tracker-jira",
   "private": true,
   "type": "module",
   "exports": {
@@ -13,8 +13,8 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@nowo-code-xd/contracts": "workspace:*",
-    "@nowo-code-xd/source-control-core": "workspace:*",
+    "@better-code/contracts": "workspace:*",
+    "@better-code/source-control-core": "workspace:*",
     "effect": "catalog:",
     "remark-gfm": "catalog:",
     "remark-parse": "catalog:",

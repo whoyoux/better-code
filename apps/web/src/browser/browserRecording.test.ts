@@ -3,7 +3,7 @@ import {
   EnvironmentId,
   ThreadId,
   type DesktopPreviewBridge,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 const {

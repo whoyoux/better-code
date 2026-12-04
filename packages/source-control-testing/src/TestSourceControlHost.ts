@@ -6,9 +6,9 @@ import {
   type ServerSettingsPatch,
   VcsProcessExitError,
   VcsProcessSpawnError,
-} from "@nowo-code-xd/contracts";
-import { applyServerSettingsPatch } from "@nowo-code-xd/shared/serverSettings";
-import * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
+} from "@better-code/contracts";
+import { applyServerSettingsPatch } from "@better-code/shared/serverSettings";
+import * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -26,7 +26,7 @@ export interface TestSourceControlHostOptions {
 export class TestSourceControlHostSettings extends Context.Service<
   TestSourceControlHostSettings,
   { readonly update: (patch: ServerSettingsPatch) => Effect.Effect<void> }
->()("@nowo-code-xd/source-control-testing/TestSourceControlHost/TestSourceControlHostSettings") {}
+>()("@better-code/source-control-testing/TestSourceControlHost/TestSourceControlHostSettings") {}
 
 type Git = SourceControlHost.SourceControlHost["Service"]["git"];
 

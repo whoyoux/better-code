@@ -1,4 +1,4 @@
-import type { ThreadId } from "@nowo-code-xd/contracts";
+import type { ThreadId } from "@better-code/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -27,7 +27,7 @@ export class PreviewAgentActivity extends Context.Service<
       Scope.Scope
     >;
   }
->()("nowo/preview/PreviewAgentActivity") {}
+>()("better-code/preview/PreviewAgentActivity") {}
 
 const make = Effect.gen(function* () {
   const changes = yield* PubSub.unbounded<PreviewAgentTurnChange>();

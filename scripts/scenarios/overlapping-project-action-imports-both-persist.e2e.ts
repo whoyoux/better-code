@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 declare global {
   interface Window {
@@ -12,16 +12,16 @@ declare global {
 test(
   "Importing a second project action while the first saves keeps both actions",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo", {
-      "nowocodexd.json": JSON.stringify({
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo", {
+      "bettercode.json": JSON.stringify({
         scripts: [
           { name: "Shared build", command: "echo build" },
           { name: "Shared checks", command: "echo check" },
         ],
       }),
     });
-    const thread = await nowo.thread({ project, title: "Action imports", messages: ["Start"] });
+    const thread = await better.thread({ project, title: "Action imports", messages: ["Start"] });
     await browser.setViewport({ width: 1920, height: 1000 });
     await browser.addInitScript(() => {
       const first = Promise.withResolvers<() => void>();
@@ -44,7 +44,7 @@ test(
       };
     });
 
-    await nowo.open(thread);
+    await better.open(thread);
     const imports = screen.getByRole("button", "Choose project action", { exact: true });
     await imports.tap();
     await screen.getByRole("menuitem", /Shared build/).tap();

@@ -5,13 +5,13 @@ import type {
   ProjectScript,
   ResolvedKeybindingsConfig,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
-import { scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
-import { isScratchProject } from "@nowo-code-xd/client-runtime/state/projects";
+import { scopeProjectRef } from "@better-code/client-runtime/environment";
+import { isScratchProject } from "@better-code/client-runtime/state/projects";
 
 import type { ComposerThreadTarget, DraftId } from "../../composerDraftStore";
-import { useNowoProjectFileState } from "../../hooks/useNowoProjectFileScripts";
+import { useBetterProjectFileState } from "../../hooks/useBetterProjectFileScripts";
 import { type EnvMode, type EnvironmentOption } from "../BranchToolbar.logic";
 import { BranchToolbar } from "../BranchToolbar";
 import GitActionsControl from "../GitActionsControl";
@@ -104,7 +104,7 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
   const visible = useClientSettings(resolveThreadDetailsVisibility);
   const order = useClientSettings(resolveThreadDetailsOrder);
   const [menuPosition, setMenuPosition] = useState<{ x: number; y: number } | null>(null);
-  const nowoFile = useNowoProjectFileState(
+  const betterFile = useBetterProjectFileState(
     props.environmentId,
     props.activeProjectScripts && visible.scripts ? props.gitCwd : null,
   );
@@ -235,8 +235,8 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
                 environmentId={props.environmentId}
                 displayMode="panel"
                 scripts={props.activeProjectScripts}
-                fileScripts={nowoFile.scripts}
-                onActionsMenuOpen={nowoFile.refresh}
+                fileScripts={betterFile.scripts}
+                onActionsMenuOpen={betterFile.refresh}
                 preferredScriptId={props.preferredScriptId}
                 onRunScript={props.onRunProjectScript}
                 onAddScript={props.onAddProjectScript}

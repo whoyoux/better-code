@@ -1,5 +1,5 @@
-import type { ScopedProjectRef, ScopedThreadRef } from "@nowo-code-xd/contracts";
-import { scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
+import type { ScopedProjectRef, ScopedThreadRef } from "@better-code/contracts";
+import { scopedThreadKey } from "@better-code/client-runtime/environment";
 
 import { type DraftId, useComposerDraftStore } from "../composerDraftStore";
 import { releaseDraftAttachments } from "./attachmentUploadQueue";

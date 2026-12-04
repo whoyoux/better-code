@@ -4,10 +4,10 @@ export function providerAuthReturnUrl(value: string | undefined): string | undef
   if (!value) return undefined;
   try {
     const url = new URL(value);
-    const desktop = ["nowocodexd:", "nowocodexd-dev:"].includes(url.protocol) && url.host === "app";
+    const desktop = ["bettercode:", "bettercode-dev:"].includes(url.protocol) && url.host === "app";
     const web =
       ["http:", "https:"].includes(url.protocol) &&
-      (isLoopbackHost(url.hostname) || url.origin === "https://app.nowocodexd.invalid");
+      (isLoopbackHost(url.hostname) || url.origin === "https://app.bettercode.invalid");
     if (
       url.username ||
       url.password ||

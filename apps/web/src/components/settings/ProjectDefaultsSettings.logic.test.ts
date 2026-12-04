@@ -2,9 +2,9 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ServerProvider,
-} from "@nowo-code-xd/contracts";
-import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@nowo-code-xd/contracts/settings";
-import { createModelSelection } from "@nowo-code-xd/shared/model";
+} from "@better-code/contracts";
+import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@better-code/contracts/settings";
+import { createModelSelection } from "@better-code/shared/model";
 import { describe, expect, it } from "vite-plus/test";
 
 import { providerInstanceEntriesFor } from "../../providerInstances";

@@ -1,5 +1,5 @@
-import type { OrchestrationProjectShell, SourceControlProviderKind } from "@nowo-code-xd/contracts";
-import { canonicalizeGitCafePullRequestUrl } from "@nowo-code-xd/source-control-definitions/registry";
+import type { OrchestrationProjectShell, SourceControlProviderKind } from "@better-code/contracts";
+import { canonicalizeGitCafePullRequestUrl } from "@better-code/source-control-definitions/registry";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

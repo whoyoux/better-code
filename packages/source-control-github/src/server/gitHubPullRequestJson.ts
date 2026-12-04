@@ -1,4 +1,4 @@
-import { trimOptionalString as trimmed } from "@nowo-code-xd/source-control-core/server/pullRequestUtils";
+import { trimOptionalString as trimmed } from "@better-code/source-control-core/server/pullRequestUtils";
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 import * as Result from "effect/Result";
@@ -35,14 +35,14 @@ import type {
   PullRequestLabelCandidateList,
   PullRequestState,
   PullRequestThreadComment,
-} from "@nowo-code-xd/contracts";
-import { quoteGitPatchPath } from "@nowo-code-xd/shared/gitPatchPath";
-import { decodeJsonResult } from "@nowo-code-xd/shared/schemaJson";
+} from "@better-code/contracts";
+import { quoteGitPatchPath } from "@better-code/shared/gitPatchPath";
+import { decodeJsonResult } from "@better-code/shared/schemaJson";
 import {
   dedupeChecks,
   rollupCheckStatuses,
-} from "@nowo-code-xd/source-control-core/server/pullRequestChecks";
-import type { ProviderChangeRequestSummary } from "@nowo-code-xd/source-control-core/server/PullRequestProvider";
+} from "@better-code/source-control-core/server/pullRequestChecks";
+import type { ProviderChangeRequestSummary } from "@better-code/source-control-core/server/PullRequestProvider";
 
 import type * as GitHubSchema from "../../schema/github.graphql.ts";
 import type {

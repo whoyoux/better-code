@@ -1,6 +1,6 @@
-import type { DesktopBridge } from "@nowo-code-xd/contracts";
+import type { DesktopBridge } from "@better-code/contracts";
 
-const SNAP_SHOT_FOCUS_EVENT = "nowocodexd:focus-composer";
+const SNAP_SHOT_FOCUS_EVENT = "bettercode:focus-composer";
 
 export function dispatchSnapShotComposerFocus(): void {
   if (typeof window === "undefined") return;

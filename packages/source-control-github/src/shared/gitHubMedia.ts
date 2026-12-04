@@ -1,4 +1,4 @@
-import type { SourceControlMediaUrl } from "@nowo-code-xd/source-control-core/shared/definition";
+import type { SourceControlMediaUrl } from "@better-code/source-control-core/shared/definition";
 
 /**
  * Only hosts where a credential is what decides the answer belong here. `objects.githubusercontent.com`

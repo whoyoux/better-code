@@ -4,7 +4,7 @@ import type {
   ProviderInstanceId,
   ServerProvider,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type { Dispatch, SetStateAction } from "react";
 import {
   dismissProviderStatusBannerForSession,

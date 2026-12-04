@@ -6,7 +6,7 @@ import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 
 import type * as Electron from "electron";
 
@@ -38,7 +38,7 @@ function layerElectronApp(
 
   return Layer.succeed(ElectronApp.ElectronApp, {
     metadata: Effect.die("unexpected metadata read"),
-    name: Effect.succeed("Nowo Code"),
+    name: Effect.succeed("Better Code"),
     systemLocale: Effect.succeed("en-US"),
     preferredSystemLanguages: Effect.succeed(["en-US"]),
     whenReady: Effect.void,
@@ -260,16 +260,19 @@ describe("DesktopLifecycle", () => {
         return yield* Deferred.await(relaunched);
       }).pipe(
         Effect.provide(layer),
-        Effect.provideService(HostProcess.ExecutablePath, "/opt/Nowo Code/nowocodexd"),
+        Effect.provideService(HostProcess.ExecutablePath, "/opt/Better Code/bettercode"),
         Effect.provideService(HostProcess.Arguments, [
-          "/opt/Nowo Code/nowocodexd",
+          "/opt/Better Code/bettercode",
           "--no-sandbox",
-          "NOWOCODEXD://pair?token=spent",
-          "nowocodexd://new?prompt=hello",
+          "BETTERCODE://pair?token=spent",
+          "bettercode://new?prompt=hello",
         ]),
       );
 
-      assert.deepEqual(options, { execPath: "/opt/Nowo Code/nowocodexd", args: ["--no-sandbox"] });
+      assert.deepEqual(options, {
+        execPath: "/opt/Better Code/bettercode",
+        args: ["--no-sandbox"],
+      });
     }),
   );
 

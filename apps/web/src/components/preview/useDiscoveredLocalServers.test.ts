@@ -1,4 +1,4 @@
-import type { DiscoveredLocalServer } from "@nowo-code-xd/contracts";
+import type { DiscoveredLocalServer } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { mergeServers } from "./useDiscoveredLocalServers";

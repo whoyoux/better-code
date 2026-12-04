@@ -1,6 +1,6 @@
-import type { PullRequestChangeBreakdown } from "@nowo-code-xd/contracts";
-import { summarizeChangedFiles } from "@nowo-code-xd/shared/changedFileKind";
-import type { ProviderFileStats } from "@nowo-code-xd/source-control-core/server/PullRequestProvider";
+import type { PullRequestChangeBreakdown } from "@better-code/contracts";
+import { summarizeChangedFiles } from "@better-code/shared/changedFileKind";
+import type { ProviderFileStats } from "@better-code/source-control-core/server/PullRequestProvider";
 
 export function toChangeBreakdown(stats: ProviderFileStats): PullRequestChangeBreakdown {
   if (stats.truncated) return null;

@@ -1,4 +1,4 @@
-// Nowo Code collects no product analytics. The service keeps its interface so
+// Better Code collects no product analytics. The service keeps its interface so
 // call sites stay unchanged, but nothing is recorded or sent anywhere.
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -53,7 +53,7 @@ export class AnalyticsService extends Context.Service<
       observedBy: "server" | "client",
     ) => Effect.Effect<void>;
   }
->()("nowo/telemetry/AnalyticsService") {}
+>()("better-code/telemetry/AnalyticsService") {}
 
 export const make = Effect.succeed(
   AnalyticsService.of({

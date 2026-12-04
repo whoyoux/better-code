@@ -2,7 +2,7 @@ import type {
   EnvironmentId,
   VcsListRefsResult,
   VcsRef as ContractVcsRef,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 export interface VcsRefTarget {
   readonly environmentId: EnvironmentId | null;

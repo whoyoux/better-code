@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 // A complete 120×80 single-frame GIF, large enough for the drawing gesture.
 const GIF =
@@ -10,9 +10,9 @@ const GIF =
 test(
   "Gallery navigation keeps the image open during the first drawing stroke",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    await nowo.project("Image work");
-    await nowo.open();
+  async ({ better, app, browser, screen }) => {
+    await better.project("Image work");
+    await better.open();
 
     const input = '[data-chat-composer-form] input[type="file"]';
     await browser.locator(input).waitFor({ state: "attached" });

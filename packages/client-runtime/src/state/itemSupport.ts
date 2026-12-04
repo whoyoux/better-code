@@ -1,4 +1,4 @@
-import type { OrchestrationV2ThreadProjection, TurnItemId } from "@nowo-code-xd/contracts";
+import type { OrchestrationV2ThreadProjection, TurnItemId } from "@better-code/contracts";
 
 type Projection = OrchestrationV2ThreadProjection;
 

@@ -1,10 +1,10 @@
-import { FILESYSTEM_METADATA_BATCH_LIMIT } from "@nowo-code-xd/contracts";
+import { FILESYSTEM_METADATA_BATCH_LIMIT } from "@better-code/contracts";
 import {
   isAbsolutePath,
   isNetworkPath,
   isWindowsAbsolutePath,
   resolveWorkspaceFilePath,
-} from "@nowo-code-xd/shared/path";
+} from "@better-code/shared/path";
 
 export const WORKSPACE_BASENAME_LOOKUP_LIMIT = 25;
 

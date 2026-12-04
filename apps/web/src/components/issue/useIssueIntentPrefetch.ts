@@ -1,4 +1,4 @@
-import type { IssueRef } from "@nowo-code-xd/contracts";
+import type { IssueRef } from "@better-code/contracts";
 
 import { useIntentTarget } from "~/hooks/useIntentTarget";
 import { issueEnvironment } from "~/state/issues";

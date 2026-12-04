@@ -12,8 +12,8 @@ import {
   type RunId,
   type RuntimeMode,
   ThreadId,
-} from "@nowo-code-xd/contracts";
-import * as KeyedLock from "@nowo-code-xd/shared/KeyedLock";
+} from "@better-code/contracts";
+import * as KeyedLock from "@better-code/shared/KeyedLock";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
@@ -89,7 +89,7 @@ export class ThreadImportService extends Context.Service<
       },
     ) => Effect.Effect<OrchestratorMcpThreadImportResult, ThreadImportError | E>;
   }
->()("nowo/orchestration-v2/ThreadImportService") {}
+>()("better-code/orchestration-v2/ThreadImportService") {}
 
 const make = Effect.gen(function* () {
   const sink = yield* EventSink.EventSinkV2;

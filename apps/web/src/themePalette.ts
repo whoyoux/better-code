@@ -1,5 +1,5 @@
 import { pipe } from "effect/Function";
-import { THEME_CSS_MAX_LENGTH, type EnvironmentTheme } from "@nowo-code-xd/contracts";
+import { THEME_CSS_MAX_LENGTH, type EnvironmentTheme } from "@better-code/contracts";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -13,9 +13,9 @@ import {
   GROVE_THEME,
   IRIS_THEME,
   OCEAN_THEME,
-  NOWO_CHAT_THEME,
-  NOWO_CODE_LIGHT_THEME_COLORS,
-  NOWO_CODE_DARK_THEME_COLORS,
+  BETTER_CHAT_THEME,
+  BETTER_CODE_LIGHT_THEME_COLORS,
+  BETTER_CODE_DARK_THEME_COLORS,
   RESERVED_THEME_IDS,
   THEME_COLOR_ROLES,
   type ThemeAppearance,
@@ -24,7 +24,7 @@ import {
   type ThemeDefinition,
   type ThemeSyntax,
   type ThemeVariants,
-} from "@nowo-code-xd/shared/themePalettes";
+} from "@better-code/shared/themePalettes";
 import {
   CONTEXT_CHIP_ACCENTS,
   contextChipColorVariable,
@@ -37,22 +37,22 @@ import { applyThemeBackground } from "./themeBackground";
 import { applyThemeCss } from "./themeCss";
 import { themeServerEnvironmentThemesAtom } from "./state/server";
 
-export { EMBER_THEME, GROVE_THEME, IRIS_THEME, OCEAN_THEME, NOWO_CHAT_THEME, THEME_COLOR_ROLES };
+export { EMBER_THEME, GROVE_THEME, IRIS_THEME, OCEAN_THEME, BETTER_CHAT_THEME, THEME_COLOR_ROLES };
 export type { ThemeAppearance, ThemeColorRole, ThemeColors, ThemeDefinition, ThemeVariants };
 
-const NOWO_CHAT_THEME_ID = "nowo-chat" as const;
+const BETTER_CHAT_THEME_ID = "better-chat" as const;
 const GROVE_THEME_ID = "grove" as const;
 const OCEAN_THEME_ID = "ocean" as const;
 const EMBER_THEME_ID = "ember" as const;
 const IRIS_THEME_ID = "iris" as const;
 export const THEME_FILE_VERSION = 1 as const;
-export const CUSTOM_THEMES_STORAGE_KEY = "nowocodexd:themes:v1";
-export const THEME_FOLLOW_SYSTEM_STORAGE_KEY = "nowocodexd:theme-follow-system";
-export const THEME_APPEARANCE_MODE_STORAGE_KEY = "nowocodexd:theme-appearance-mode";
-export const THEME_HALVES_STORAGE_KEY = "nowocodexd:theme-halves:v1";
-export const ENVIRONMENT_THEMES_STORAGE_KEY = "nowocodexd:environment-themes:v1";
+export const CUSTOM_THEMES_STORAGE_KEY = "bettercode:themes:v1";
+export const THEME_FOLLOW_SYSTEM_STORAGE_KEY = "bettercode:theme-follow-system";
+export const THEME_APPEARANCE_MODE_STORAGE_KEY = "bettercode:theme-appearance-mode";
+export const THEME_HALVES_STORAGE_KEY = "bettercode:theme-halves:v1";
+export const ENVIRONMENT_THEMES_STORAGE_KEY = "bettercode:environment-themes:v1";
 
-const LEGACY_NOWO_CHAT_DARK_THEME_ID = "nowo-chat-dark";
+const LEGACY_BETTER_CHAT_DARK_THEME_ID = "better-chat-dark";
 
 export const ThemePreference = Schema.String;
 export type ThemePreference = typeof ThemePreference.Type;
@@ -354,7 +354,7 @@ function environmentThemeDefinition(theme: EnvironmentTheme): ThemeDefinition {
 
 /**
  * Published palettes this client can render. Reserved ids are dropped here rather
- * than rendered: a published `nowo-iris.json` would show this palette on its
+ * than rendered: a published `better-iris.json` would show this palette on its
  * card while "Use" resolved the built-in, and a published `dark.json` would
  * capture everyone whose stored preference is the stock `"dark"`.
  */
@@ -457,11 +457,11 @@ export function subscribeToCustomThemes(listener: () => void): () => void {
 }
 
 const LEGACY_THEME_ID_ALIASES: Readonly<Record<string, string>> = {
-  [LEGACY_NOWO_CHAT_DARK_THEME_ID]: NOWO_CHAT_THEME_ID,
-  "nowo-grove": GROVE_THEME_ID,
-  "nowo-ocean": OCEAN_THEME_ID,
-  "nowo-ember": EMBER_THEME_ID,
-  "nowo-iris": IRIS_THEME_ID,
+  [LEGACY_BETTER_CHAT_DARK_THEME_ID]: BETTER_CHAT_THEME_ID,
+  "better-grove": GROVE_THEME_ID,
+  "better-ocean": OCEAN_THEME_ID,
+  "better-ember": EMBER_THEME_ID,
+  "better-iris": IRIS_THEME_ID,
 };
 
 function normalizeThemeId(themeId: string): string {
@@ -471,7 +471,7 @@ function normalizeThemeId(themeId: string): string {
 }
 
 export function canonicalThemePreference(theme: string): string {
-  return theme === LEGACY_NOWO_CHAT_DARK_THEME_ID ? theme : normalizeThemeId(theme);
+  return theme === LEGACY_BETTER_CHAT_DARK_THEME_ID ? theme : normalizeThemeId(theme);
 }
 
 function themeIdFromPreference(theme: ThemePreference): string {
@@ -479,17 +479,17 @@ function themeIdFromPreference(theme: ThemePreference): string {
 }
 
 function legacyThemeMode(theme: ThemePreference): ThemeAppearance | null {
-  return theme === LEGACY_NOWO_CHAT_DARK_THEME_ID ? "dark" : null;
+  return theme === LEGACY_BETTER_CHAT_DARK_THEME_ID ? "dark" : null;
 }
 
 export function getStandardThemeColors(appearance: ThemeAppearance): ThemeColors {
   if (appearance === "dark") {
     return (standardDarkThemeColors ??= decodeThemeColors({
-      ...NOWO_CODE_DARK_THEME_COLORS,
+      ...BETTER_CODE_DARK_THEME_COLORS,
       canvas: "#000000",
     }));
   }
-  return (standardLightThemeColors ??= decodeThemeColors(NOWO_CODE_LIGHT_THEME_COLORS));
+  return (standardLightThemeColors ??= decodeThemeColors(BETTER_CODE_LIGHT_THEME_COLORS));
 }
 
 // index.css paints the light bubble a step darker than the shared palette mobile uses.
@@ -1073,7 +1073,7 @@ function standardMutedThemeText(
 }
 
 export function getDefaultThemeColors(appearance: ThemeAppearance): ThemeColors {
-  return appearance === "dark" ? NOWO_CHAT_THEME.variants!.dark! : NOWO_CHAT_THEME.colors;
+  return appearance === "dark" ? BETTER_CHAT_THEME.variants!.dark! : BETTER_CHAT_THEME.colors;
 }
 
 export function updateThemeColorFamily(

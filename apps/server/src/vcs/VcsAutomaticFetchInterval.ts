@@ -2,13 +2,13 @@ import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import { DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL } from "@nowo-code-xd/contracts";
-import { resolveServerBackgroundActivitySettings } from "@nowo-code-xd/shared/backgroundActivitySettings";
+import { DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL } from "@better-code/contracts";
+import { resolveServerBackgroundActivitySettings } from "@better-code/shared/backgroundActivitySettings";
 
 import * as ServerSettings from "../serverSettings.ts";
 
 export class VcsAutomaticFetchInterval extends Context.Reference<Effect.Effect<Duration.Duration>>(
-  "nowo/vcs/VcsAutomaticFetchInterval",
+  "better/vcs/VcsAutomaticFetchInterval",
   { defaultValue: () => Effect.succeed(DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL) },
 ) {}
 

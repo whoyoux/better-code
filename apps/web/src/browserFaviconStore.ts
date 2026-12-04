@@ -3,12 +3,12 @@ import {
   scopedProjectKey,
   scopedThreadKey,
   scopeProjectRef,
-} from "@nowo-code-xd/client-runtime/environment";
+} from "@better-code/client-runtime/environment";
 import type {
   DesktopPreviewFavicon,
   ScopedProjectRef,
   ScopedThreadRef,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Option from "effect/Option";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
@@ -32,7 +32,7 @@ import {
 import { useComposerDraftStore } from "./composerDraftStore";
 import { createMemoryStorage, type StateStorage } from "./lib/storage";
 
-const BROWSER_FAVICON_STORAGE_KEY = "nowocodexd:browser-favicons:v1";
+const BROWSER_FAVICON_STORAGE_KEY = "bettercode:browser-favicons:v1";
 const MAX_PENDING_ORIGINS_PER_THREAD = 10;
 const MAX_PENDING_THREADS = 20;
 

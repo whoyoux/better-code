@@ -1,5 +1,5 @@
-import type { SourceControlProviderAuth } from "@nowo-code-xd/contracts";
-import type { HostCredentialSettings } from "@nowo-code-xd/client-runtime/source-control-clients";
+import type { SourceControlProviderAuth } from "@better-code/contracts";
+import type { HostCredentialSettings } from "@better-code/client-runtime/source-control-clients";
 
 export type DiscoveredAccount = NonNullable<SourceControlProviderAuth["accounts"]>[number];
 

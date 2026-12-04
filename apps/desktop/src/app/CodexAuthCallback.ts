@@ -2,4 +2,4 @@ export {
   CodexAuthCallbackError,
   cancelCodexAuthCallback,
   receiveCodexAuthCallback,
-} from "@nowo-code-xd/shared/codexAuthCallback";
+} from "@better-code/shared/codexAuthCallback";

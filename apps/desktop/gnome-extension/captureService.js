@@ -1,6 +1,6 @@
 export const CLIENT_NAMES = [
-  "dev.whxx.NowoCode.SnapShot",
-  "dev.whxx.NowoCode.Development.SnapShot",
+  "dev.whxx.BetterCode.SnapShot",
+  "dev.whxx.BetterCode.Development.SnapShot",
 ];
 
 export function isWaylandSession(meta) {
@@ -42,7 +42,7 @@ export class CaptureService {
           break;
         }
       }
-      if (!allowed) throw new Error("Only Nowo Code may request a snapshot.");
+      if (!allowed) throw new Error("Only Better Code may request a snapshot.");
       const pid = options ? await this._getProcessId(sender) : undefined;
       this._checkSession();
       const snapshot = await this._takeSnapshot(options?.animate ?? false);

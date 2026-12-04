@@ -1,4 +1,4 @@
-import { resolveEventKeys } from "@nowo-code-xd/shared/keybindingMatching";
+import { resolveEventKeys } from "@better-code/shared/keybindingMatching";
 import { isMacPlatform } from "../../lib/utils";
 import { SELECTION_MULTI_CLICK_INTERVAL_MS } from "../../lib/selectionActions";
 import { collectWrappedTerminalLinkLine, extractTerminalLinks } from "../../terminal-links";
@@ -726,7 +726,7 @@ export class GhosttyTerminalSurface {
     canvas.setAttribute("aria-hidden", "true");
 
     const input = document.createElement("textarea");
-    input.className = "nowo-ghostty-input";
+    input.className = "better-ghostty-input";
     input.autocapitalize = "off";
     input.autocomplete = "off";
     input.spellcheck = false;

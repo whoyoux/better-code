@@ -6,8 +6,8 @@ import { HttpClient, HttpClientResponse } from "effect/http";
 import type {
   IssueTrackerCredential,
   StandaloneIssueTrackerApi,
-} from "@nowo-code-xd/source-control-core/server/IssueTracker";
-import * as IssueTrackerHost from "@nowo-code-xd/source-control-core/server/IssueTrackerHost";
+} from "@better-code/source-control-core/server/IssueTracker";
+import * as IssueTrackerHost from "@better-code/source-control-core/server/IssueTrackerHost";
 
 import * as JiraApi from "./JiraApi.ts";
 import * as JiraIssueTracker from "./JiraIssueTracker.ts";
@@ -483,7 +483,7 @@ describe("JiraIssueTracker", () => {
     }),
   );
 
-  // https://github.com/whoyoux/nowo-code-xd/pull/38003#issuecomment-7101618257
+  // https://github.com/whoyoux/better-code/pull/38003#issuecomment-7101618257
   it.effect(
     "posts a service desk comment as an internal note unless it replies to the customer",
     () =>

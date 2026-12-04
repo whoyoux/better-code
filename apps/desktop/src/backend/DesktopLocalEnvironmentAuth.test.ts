@@ -11,11 +11,11 @@ import * as Result from "effect/Result";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
-import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@nowo-code-xd/contracts";
+import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@better-code/contracts";
 import {
   DESKTOP_BOOTSTRAP_TOKEN_WINDOW_MS,
   currentDesktopBootstrapToken,
-} from "@nowo-code-xd/shared/desktopBootstrapToken";
+} from "@better-code/shared/desktopBootstrapToken";
 import * as TestClock from "effect/testing/TestClock";
 
 import * as DesktopBackendPool from "./DesktopBackendPool.ts";
@@ -30,7 +30,7 @@ const config = {
     mode: "desktop",
     noBrowser: true,
     port: 3773,
-    nowoHome: "/tmp/nowo",
+    betterHome: "/tmp/better",
     host: "127.0.0.1",
     desktopBootstrapToken: "desktop-bootstrap-token",
     tailscaleServeEnabled: false,

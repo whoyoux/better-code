@@ -1,15 +1,15 @@
 /// <reference lib="dom" />
-import type { IssueListResult } from "@nowo-code-xd/contracts";
+import type { IssueListResult } from "@better-code/contracts";
 import { expect } from "e2e";
 
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
-import { makeState, test, WEB } from "./nowo.ts";
+import { makeState, test, WEB } from "./better.ts";
 
 test(
   "Retrying a failed environment keeps the Issues refresh already in progress",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
-    await nowo.project("demo");
+  async ({ better, app, screen, browser }) => {
+    await better.project("demo");
     const server = startSecondServer(app.baseUrl ?? "");
     try {
       const { host, token } = await server.ready;
@@ -114,7 +114,7 @@ test(
         };
       }, new URL(host).host);
 
-      await nowo.open("/settings/connections");
+      await better.open("/settings/connections");
       await screen.getByRole("button", "List", { exact: true }).tap();
       await screen.getByRole("button", "Add environment").tap();
       const dialog = screen.getByRole("dialog");

@@ -2,8 +2,8 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ResolvedKeybindingsConfig,
-} from "@nowo-code-xd/contracts";
-import { compileResolvedKeybindingsConfig } from "@nowo-code-xd/shared/keybindings";
+} from "@better-code/contracts";
+import { compileResolvedKeybindingsConfig } from "@better-code/shared/keybindings";
 import { useState } from "react";
 import { expect, it } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";

@@ -1,6 +1,6 @@
 packages:
   - apps/*
-  - oxlint-plugin-nowocodexd
+  - oxlint-plugin-bettercode
   - packages/*
   - scripts
 

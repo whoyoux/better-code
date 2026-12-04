@@ -2,9 +2,9 @@ import {
   scopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@nowo-code-xd/client-runtime/environment";
-import type { ScopedThreadRef } from "@nowo-code-xd/contracts";
-import type { ClientSettings } from "@nowo-code-xd/contracts/settings";
+} from "@better-code/client-runtime/environment";
+import type { ScopedThreadRef } from "@better-code/contracts";
+import type { ClientSettings } from "@better-code/contracts/settings";
 import { createBrowserHistory, createHashHistory } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
 import { onCurrentMessagesChange } from "gt-react";

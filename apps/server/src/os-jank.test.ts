@@ -1,7 +1,7 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it as effectIt } from "@effect/vitest";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { CommandAvailability, WindowsShellEnvironment } from "@nowo-code-xd/shared/shell";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { CommandAvailability, WindowsShellEnvironment } from "@better-code/shared/shell";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- Observe the existing synchronous shell probe without launching the user's login shell.
@@ -56,7 +56,7 @@ effectIt.effect("hydrates PATH when the desktop handoff is absent", () =>
       vi
         .spyOn(NodeChildProcess, "execFileSync")
         .mockReturnValue(
-          "__NOWOCODEXD_ENV_PATH_START__\n/opt/tools/bin\n__NOWOCODEXD_ENV_PATH_END__\n",
+          "__BETTERCODE_ENV_PATH_START__\n/opt/tools/bin\n__BETTERCODE_ENV_PATH_END__\n",
         ),
     ),
     (probe) =>
@@ -99,7 +99,7 @@ effectIt.effect("falls back to existing CLI dirs when probes return no PATH", ()
       {
         localBin: true,
         inherited: () => "/usr/bin",
-        probe: "__NOWOCODEXD_ENV_PATH_START__\n/opt/tools/bin\n__NOWOCODEXD_ENV_PATH_END__\n",
+        probe: "__BETTERCODE_ENV_PATH_START__\n/opt/tools/bin\n__BETTERCODE_ENV_PATH_END__\n",
         expected: () => "/opt/tools/bin:/usr/bin",
       },
     ];
@@ -141,7 +141,7 @@ effectIt.effect("waits longer for a login shell that times out at startup", () =
       vi.spyOn(NodeChildProcess, "execFileSync").mockImplementation((file, _args, options) => {
         // This profile takes 8 seconds while the machine is under load.
         if ((options?.timeout ?? 0) < 8_000) throw timedOut(String(file));
-        return "__NOWOCODEXD_ENV_PATH_START__\n/opt/tools/bin\n__NOWOCODEXD_ENV_PATH_END__\n";
+        return "__BETTERCODE_ENV_PATH_START__\n/opt/tools/bin\n__BETTERCODE_ENV_PATH_END__\n";
       }),
     ),
     () =>
@@ -191,12 +191,12 @@ effectIt.effect("keeps mise's PATH record with the login shell PATH", () =>
         .spyOn(NodeChildProcess, "execFileSync")
         .mockReturnValue(
           [
-            "__NOWOCODEXD_ENV_PATH_START__",
+            "__BETTERCODE_ENV_PATH_START__",
             "/home/me/.local/bin:/mise/installs/claude/latest:/mise/shims",
-            "__NOWOCODEXD_ENV_PATH_END__",
-            "__NOWOCODEXD_ENV___MISE_DIFF_START__",
+            "__BETTERCODE_ENV_PATH_END__",
+            "__BETTERCODE_ENV___MISE_DIFF_START__",
             "mise-diff",
-            "__NOWOCODEXD_ENV___MISE_DIFF_END__",
+            "__BETTERCODE_ENV___MISE_DIFF_END__",
           ].join("\n"),
         ),
     ),
@@ -225,15 +225,15 @@ effectIt.effect(
           .spyOn(NodeChildProcess, "execFileSync")
           .mockReturnValue(
             [
-              "__NOWOCODEXD_ENV_PATH_START__",
+              "__BETTERCODE_ENV_PATH_START__",
               "/opt/homebrew/bin",
-              "__NOWOCODEXD_ENV_PATH_END__",
-              "__NOWOCODEXD_ENV_JAVA_HOME_START__",
+              "__BETTERCODE_ENV_PATH_END__",
+              "__BETTERCODE_ENV_JAVA_HOME_START__",
               "/opt/homebrew/opt/openjdk@17",
-              "__NOWOCODEXD_ENV_JAVA_HOME_END__",
-              "__NOWOCODEXD_ENV_NOWOCODEXD_FEATURE_FLAGS_START__",
+              "__BETTERCODE_ENV_JAVA_HOME_END__",
+              "__BETTERCODE_ENV_BETTERCODE_FEATURE_FLAGS_START__",
               "tanstack_source",
-              "__NOWOCODEXD_ENV_NOWOCODEXD_FEATURE_FLAGS_END__",
+              "__BETTERCODE_ENV_BETTERCODE_FEATURE_FLAGS_END__",
             ].join("\n"),
           ),
       ),
@@ -244,7 +244,7 @@ effectIt.effect(
             SHELL: "/bin/zsh",
             PATH: "/usr/bin",
             JAVA_HOME: "/custom/jdk",
-            NOWOCODEXD_FEATURE_FLAGS: "",
+            BETTERCODE_FEATURE_FLAGS: "",
           };
 
           for (const env of [missing, explicit]) {
@@ -257,8 +257,8 @@ effectIt.effect(
 
           assert.equal(missing.JAVA_HOME, "/opt/homebrew/opt/openjdk@17");
           assert.equal(explicit.JAVA_HOME, "/custom/jdk");
-          assert.equal(missing.NOWOCODEXD_FEATURE_FLAGS, "tanstack_source");
-          assert.equal(explicit.NOWOCODEXD_FEATURE_FLAGS, "");
+          assert.equal(missing.BETTERCODE_FEATURE_FLAGS, "tanstack_source");
+          assert.equal(explicit.BETTERCODE_FEATURE_FLAGS, "");
         }),
       (probe) => Effect.sync(() => probe.mockRestore()),
     ),
@@ -275,8 +275,8 @@ const fnmLoginShell = (dir: string) => {
       `multishell="/run/user/1000/fnm_multishells/$((1000 + n))_17956/bin"`,
       // `fnm env` prepends to the server's PATH the shell inherited (handed over in `path`).
       `path="$multishell:/home/me/.local/share/fnm:$(cat "${dir}/path")"`,
-      'printf "__NOWOCODEXD_ENV_PATH_START__\\n%s\\n__NOWOCODEXD_ENV_PATH_END__\\n" "$path"',
-      'printf "__NOWOCODEXD_ENV_FNM_MULTISHELL_PATH_START__\\n%s\\n__NOWOCODEXD_ENV_FNM_MULTISHELL_PATH_END__\\n" "${multishell%/bin}"',
+      'printf "__BETTERCODE_ENV_PATH_START__\\n%s\\n__BETTERCODE_ENV_PATH_END__\\n" "$path"',
+      'printf "__BETTERCODE_ENV_FNM_MULTISHELL_PATH_START__\\n%s\\n__BETTERCODE_ENV_FNM_MULTISHELL_PATH_END__\\n" "${multishell%/bin}"',
     ].join("\n"),
     { mode: 0o755 },
   );
@@ -285,7 +285,7 @@ const fnmLoginShell = (dir: string) => {
 
 effectIt.effect("re-reading an fnm login shell does not pile up its multishell folders", () =>
   Effect.gen(function* () {
-    const dir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "nowo-fnm-"));
+    const dir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "better-fnm-"));
     const env: NodeJS.ProcessEnv = { SHELL: fnmLoginShell(dir), PATH: "/usr/bin" };
 
     for (let read = 0; read < 3; read++) {

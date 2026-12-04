@@ -1,4 +1,4 @@
-import type { PreviewAnnotationSubmission } from "@nowo-code-xd/contracts";
+import type { PreviewAnnotationSubmission } from "@better-code/contracts";
 
 interface AnnotationKeyboardEvent {
   readonly isTrusted: boolean;

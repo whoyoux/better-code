@@ -1,4 +1,4 @@
-import type { ChangeRequestTerminology } from "@nowo-code-xd/client-runtime/source-control-clients";
+import type { ChangeRequestTerminology } from "@better-code/client-runtime/source-control-clients";
 import { msg, select } from "gt-react";
 
 import { m } from "~/i18n/messages";

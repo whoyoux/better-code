@@ -1,4 +1,4 @@
-import { AuthSessionId, ThreadId, type AuthEnvironmentScope } from "@nowo-code-xd/contracts";
+import { AuthSessionId, ThreadId, type AuthEnvironmentScope } from "@better-code/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

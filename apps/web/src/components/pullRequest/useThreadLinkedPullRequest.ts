@@ -1,16 +1,16 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import {
   type EnvironmentId,
   type ProjectId,
   type ScopedThreadRef,
   type ThreadLinkedPullRequest,
   type VcsStatusResult,
-} from "@nowo-code-xd/contracts";
-import { scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
+} from "@better-code/contracts";
+import { scopedThreadKey } from "@better-code/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import { msg } from "gt-react";
 import { useEffect, useRef } from "react";
 import { m } from "~/i18n/messages";
@@ -53,7 +53,7 @@ export function useThreadLinkedPullRequest(input: {
 
   const relinkKeysRef = useRef(new Map<string, string>());
   const relinkWriteRef = useRef(Promise.resolve());
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- persists the detected PR to the server thread once per change and retargets the open right panel store
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- persists the detected PR to the server thread once per change and retargets the open right panel store
   useEffect(() => {
     if (serverThreadRef === null) return;
     const threadKey = scopedThreadKey(serverThreadRef);

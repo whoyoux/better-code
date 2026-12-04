@@ -7,9 +7,9 @@ import {
   type SourceControlProviderDiscoveryItem,
   type SourceControlProviderInfo,
   type SourceControlProviderKind,
-} from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { SpawnExecutableResolution } from "@nowo-code-xd/shared/shell";
+} from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { SpawnExecutableResolution } from "@better-code/shared/shell";
 import type * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

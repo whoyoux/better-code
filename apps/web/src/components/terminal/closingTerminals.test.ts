@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ThreadId } from "@better-code/contracts";
 import { expect, it } from "vite-plus/test";
 
 import { closingTerminalIds, holdTerminalIdWhileClosing } from "./closingTerminals";

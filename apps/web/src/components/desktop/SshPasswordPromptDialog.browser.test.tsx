@@ -1,4 +1,4 @@
-import type { DesktopSshPasswordPromptRequest } from "@nowo-code-xd/contracts";
+import type { DesktopSshPasswordPromptRequest } from "@better-code/contracts";
 import { expect, it } from "vite-plus/test";
 
 import { render, stubGlobal } from "../../../test/render";

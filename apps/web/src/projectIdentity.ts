@@ -1,6 +1,6 @@
 import { PROJECT_ICON_COLORS } from "./projectIconColors";
-import type { ProjectIconColor } from "@nowo-code-xd/contracts";
-import { projectMonogram } from "@nowo-code-xd/shared/projectMonogram";
+import type { ProjectIconColor } from "@better-code/contracts";
+import { projectMonogram } from "@better-code/shared/projectMonogram";
 
 export interface ProjectIdentity {
   readonly monogram: string;

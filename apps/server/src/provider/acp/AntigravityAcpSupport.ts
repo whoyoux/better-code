@@ -5,7 +5,7 @@ import {
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
   type ProviderSendTurnInput,
   type RuntimeMode,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -25,15 +25,15 @@ import {
   makeAntigravityStderrHandler,
   makeAntigravityStdoutTransform,
 } from "../antigravityAuthSupport.ts";
-import * as AcpSessionRuntime from "@nowo-code-xd/provider-acp/server/AcpSessionRuntime";
+import * as AcpSessionRuntime from "@better-code/provider-acp/server/AcpSessionRuntime";
 import {
   acpPermissionDisposition,
   unknownRecord,
   type AcpRuntimePolicy,
-} from "@nowo-code-xd/provider-acp/server/clientPolicy";
-import type { AcpSessionModeState } from "@nowo-code-xd/provider-acp/server/runtimeModel";
-import { imageMimeTypeFromBytes } from "@nowo-code-xd/shared/image";
-import { NOWO_MCP_TOOL_NAMES } from "@nowo-code-xd/shared/nowoMcpToolPresentation";
+} from "@better-code/provider-acp/server/clientPolicy";
+import type { AcpSessionModeState } from "@better-code/provider-acp/server/runtimeModel";
+import { imageMimeTypeFromBytes } from "@better-code/shared/image";
+import { BETTER_MCP_TOOL_NAMES } from "@better-code/shared/betterMcpToolPresentation";
 import packageJson from "../../../package.json" with { type: "json" };
 import { TOOL_CALL, TOOL_SEARCH } from "../../mcp/McpToolExposure.ts";
 import { normalizeAntigravitySessionUpdate } from "./AntigravityProtocol.ts";
@@ -53,7 +53,7 @@ export interface AntigravityAcpRuntimeInput extends Omit<
 > {
   readonly childProcessSpawner: ChildProcessSpawner.ChildProcessSpawner["Service"];
   readonly onAuthorizationUrl?: (url: string) => Effect.Effect<void, EffectAcpErrors.AcpError>;
-  /** Serve `fs/read_text_file` from Nowo instead of the agent's native reader. */
+  /** Serve `fs/read_text_file` from Better instead of the agent's native reader. */
   readonly clientFileReads?: boolean;
   readonly clientCapabilities?: AcpSessionRuntime.AcpSessionRuntimeOptions["clientCapabilities"];
   /** Conversational sessions only; helpers and probes leave the system prompt untouched. */
@@ -86,8 +86,8 @@ export const antigravitySteersWithPrompt = (
   return parsed !== undefined && compareVersions(parsed, PROMPT_STEERING_RELEASE) >= 0;
 };
 
-/** Whether a runtime that reported its version serves Nowo Code, not only allowlisted editors. */
-export const antigravityServesNowoCode = (version: string) => {
+/** Whether a runtime that reported its version serves Better Code, not only allowlisted editors. */
+export const antigravityServesBetterCode = (version: string) => {
   const parsed = parseAntigravityVersion(version);
   return parsed === undefined || compareVersions(parsed, OPEN_MODEL_ACCESS_RELEASE) >= 0;
 };
@@ -128,7 +128,7 @@ export const makeAntigravityAcpRuntime = Effect.fn("makeAntigravityAcpRuntime")(
       cancelBehavior: "wait-for-prompt",
       // agy 1.5.22 advertises no mcpCapabilities but accepts the user's HTTP MCP servers.
       acceptsUnadvertisedHttpMcp: true,
-      clientInfo: { name: "nowo-code", title: "Nowo Code", version: packageJson.version },
+      clientInfo: { name: "better-code", title: "Better Code", version: packageJson.version },
       sessionMeta: (initializeResult) =>
         antigravitySessionMeta(initializeResult, input.sessionSystemPromptAppend),
       clientCapabilities: {
@@ -171,7 +171,7 @@ export function antigravityPermissionMode(runtimeMode: RuntimeMode): string {
 
 /**
  * The agy CLI rejects `yolo` and `auto_edit`, and sessions without native Auto reject `auto`.
- * Those stay in `default`, where it asks before acting and Nowo answers from the live runtime
+ * Those stay in `default`, where it asks before acting and Better answers from the live runtime
  * policy, so permission changes apply on the next turn without a restart.
  */
 export function antigravitySessionMode(
@@ -186,43 +186,43 @@ export function antigravitySessionMode(
   return modeId === "yolo" || modeId === "auto_edit" ? "default" : modeId;
 }
 
-// Only calls that name Nowo's server: before agy 1.5.8 "Running <tool>" names no server, so another
+// Only calls that name Better's server: before agy 1.5.8 "Running <tool>" names no server, so another
 // MCP server's tool of the same name would pass.
-const ANTIGRAVITY_NOWO_MCP_TITLE = /^Run mcp_nowo-code_(?<tool>[A-Za-z0-9_]+)\??$/;
+const ANTIGRAVITY_BETTER_MCP_TITLE = /^Run mcp_better-code_(?<tool>[A-Za-z0-9_]+)\??$/;
 
 // call_mcp_tool is the one call whose rawInput names a server and tool; in every other call
 // rawInput is the tool's own arguments.
 const ANTIGRAVITY_PROXIED_MCP_TITLE = /^MCP Tool (?<tool>[A-Za-z0-9_]+)\??$/;
 
-const isAntigravityNowoMcpTool = (
+const isAntigravityBetterMcpTool = (
   tool: string,
   toolArgs: Record<string, unknown> | undefined,
 ): boolean => {
-  if (NOWO_MCP_TOOL_NAMES.has(tool) || tool === TOOL_SEARCH) return true;
+  if (BETTER_MCP_TOOL_NAMES.has(tool) || tool === TOOL_SEARCH) return true;
   if (tool !== TOOL_CALL) return false;
   const target = typeof toolArgs?.name === "string" ? toolArgs.name.trim() : "";
   return (
     target.length > 0 &&
     target !== TOOL_CALL &&
     target !== TOOL_SEARCH &&
-    NOWO_MCP_TOOL_NAMES.has(target)
+    BETTER_MCP_TOOL_NAMES.has(target)
   );
 };
 
-function isAntigravityNowoMcpRequest(request: EffectAcpSchema.RequestPermissionRequest): boolean {
+function isAntigravityBetterMcpRequest(request: EffectAcpSchema.RequestPermissionRequest): boolean {
   const title = request.toolCall.title?.trim() ?? "";
   const rawInput = unknownRecord(request.toolCall.rawInput);
   const proxiedTool = ANTIGRAVITY_PROXIED_MCP_TITLE.exec(title)?.groups?.tool;
   if (proxiedTool !== undefined) {
     return (
-      rawInput?.ServerName === "nowo-code" &&
+      rawInput?.ServerName === "better-code" &&
       rawInput.ToolName === proxiedTool &&
-      isAntigravityNowoMcpTool(proxiedTool, unknownRecord(rawInput.Arguments))
+      isAntigravityBetterMcpTool(proxiedTool, unknownRecord(rawInput.Arguments))
     );
   }
   if (typeof rawInput?.CommandLine === "string") return false;
-  const tool = ANTIGRAVITY_NOWO_MCP_TITLE.exec(title)?.groups?.tool;
-  return tool !== undefined && isAntigravityNowoMcpTool(tool, rawInput);
+  const tool = ANTIGRAVITY_BETTER_MCP_TITLE.exec(title)?.groups?.tool;
+  return tool !== undefined && isAntigravityBetterMcpTool(tool, rawInput);
 }
 
 export function antigravityPermissionDisposition(
@@ -231,11 +231,11 @@ export function antigravityPermissionDisposition(
 ) {
   const disposition = acpPermissionDisposition(policy, request);
   if (disposition === "deny") return "deny";
-  // Nowo authorizes its own MCP server, so Auto and Auto-accept edits run it unasked, as Claude does.
+  // Better authorizes its own MCP server, so Auto and Auto-accept edits run it unasked, as Claude does.
   if (
     (policy.runtimeMode === "auto" || policy.runtimeMode === "auto-accept-edits") &&
     (policy.approvalPolicy === undefined || policy.approvalPolicy === "never") &&
-    isAntigravityNowoMcpRequest(request)
+    isAntigravityBetterMcpRequest(request)
   ) {
     return "allow";
   }

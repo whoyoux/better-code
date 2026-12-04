@@ -19,9 +19,9 @@ describe("electron development launcher", () => {
   it("uses captured values only as fallbacks for a live runner environment", () => {
     const environmentScript = makeDevelopmentEnvironmentScript({
       VITE_DEV_SERVER_URL: "http://127.0.0.1:8526",
-      NOWOCODEXD_PORT: "16566",
-      NOWOCODEXD_HOME: "/tmp/nowo",
-      NOWOCODEXD_OTLP_PROTOCOL: "http/protobuf",
+      BETTERCODE_PORT: "16566",
+      BETTERCODE_HOME: "/tmp/better",
+      BETTERCODE_OTLP_PROTOCOL: "http/protobuf",
     });
 
     assert.include(
@@ -30,7 +30,7 @@ describe("electron development launcher", () => {
     );
     assert.include(
       environmentScript,
-      "if [ -z \"${NOWOCODEXD_OTLP_PROTOCOL:-}\" ]; then export NOWOCODEXD_OTLP_PROTOCOL='http/protobuf'; fi",
+      "if [ -z \"${BETTERCODE_OTLP_PROTOCOL:-}\" ]; then export BETTERCODE_OTLP_PROTOCOL='http/protobuf'; fi",
     );
     assert.notInclude(environmentScript, "\nexport VITE_DEV_SERVER_URL=");
   });
@@ -50,7 +50,7 @@ describe("electron development launcher", () => {
     assert.notInclude(script, "VITE_DEV_SERVER_URL");
     assert.include(
       script,
-      "exec '/repo/node_modules/electron/Electron' --nowocodexd-dev-root='/repo/apps/desktop' '/repo/apps/desktop/dist-electron/main.cjs' \"$@\"",
+      "exec '/repo/node_modules/electron/Electron' --bettercode-dev-root='/repo/apps/desktop' '/repo/apps/desktop/dist-electron/main.cjs' \"$@\"",
     );
   });
 
@@ -76,18 +76,18 @@ describe("electron development launcher", () => {
 
   it("keeps the native Electron executable name inside the branded macOS bundle", () => {
     const paths = resolveMacLauncherPaths(
-      "/repo/apps/desktop/.electron-runtime/Nowo Code (Dev).app",
-      "Nowo Code (Dev)",
+      "/repo/apps/desktop/.electron-runtime/Better Code (Dev).app",
+      "Better Code (Dev)",
     );
 
-    assert.equal(paths.launcherExecutableName, "Nowo Code (Dev) Launcher");
+    assert.equal(paths.launcherExecutableName, "Better Code (Dev) Launcher");
     assert.equal(
       paths.launcherBinaryPath,
-      "/repo/apps/desktop/.electron-runtime/Nowo Code (Dev).app/Contents/MacOS/Nowo Code (Dev) Launcher",
+      "/repo/apps/desktop/.electron-runtime/Better Code (Dev).app/Contents/MacOS/Better Code (Dev) Launcher",
     );
     assert.equal(
       paths.runtimeElectronBinaryPath,
-      "/repo/apps/desktop/.electron-runtime/Nowo Code (Dev).app/Contents/MacOS/Electron",
+      "/repo/apps/desktop/.electron-runtime/Better Code (Dev).app/Contents/MacOS/Electron",
     );
 
     const script = makeDevelopmentLauncherScript({
@@ -98,13 +98,13 @@ describe("electron development launcher", () => {
     });
     assert.include(
       script,
-      "exec '/repo/apps/desktop/.electron-runtime/Nowo Code (Dev).app/Contents/MacOS/Electron'",
+      "exec '/repo/apps/desktop/.electron-runtime/Better Code (Dev).app/Contents/MacOS/Electron'",
     );
     assert.notInclude(script, "node_modules/electron");
   });
 
   it("restores execute permissions on an unchanged launcher", () => {
-    const directory = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "nowo-launcher-"));
+    const directory = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "better-launcher-"));
     const launcherPath = NodePath.join(directory, "launcher");
     try {
       writeDevelopmentLauncherScript(launcherPath, "/runtime/Electron");
@@ -251,21 +251,21 @@ it("dev supervisor stops Electron and exits once its parent process goes away", 
 });
 
 it
-  // oxlint-disable-next-line nowocodexd/no-global-process-runtime -- Native pgrep is unavailable on Windows.
+  // oxlint-disable-next-line bettercode/no-global-process-runtime -- Native pgrep is unavailable on Windows.
   .skipIf(NodeOS.platform() === "win32")
   .each([
-    "/tmp/nowo-feature.one/apps/desktop",
-    "/tmp/nowo-feature.one [two](three)+?^${four}|back\\slash*/apps/desktop",
+    "/tmp/better-feature.one/apps/desktop",
+    "/tmp/better-feature.one [two](three)+?^${four}|back\\slash*/apps/desktop",
   ])("dev cleanup matches only the literal root argument: %s", async (desktopDir) => {
   const pattern = await startupCleanupPattern(desktopDir);
-  const flag = `--nowocodexd-dev-root=${desktopDir}`;
+  const flag = `--bettercode-dev-root=${desktopDir}`;
   const argvCases = [
     [flag],
     [flag, "main.cjs"],
     [flag.replace(".one", "Xone")],
     [`${flag}-two`],
     [`prefix${flag}`],
-    [`--nowocodexd-dev-root=/other${desktopDir}`],
+    [`--bettercode-dev-root=/other${desktopDir}`],
   ];
   const children = [];
   try {

@@ -1,4 +1,4 @@
-import { createPhoneInteraction } from "@nowo-code-xd/client-runtime/device/phone-interaction";
+import { createPhoneInteraction } from "@better-code/client-runtime/device/phone-interaction";
 import { observeResize } from "../../lib/observeResize";
 import { bindPhoneTrackpad } from "./phoneTrackpad";
 

@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { OrchestrationV2ThreadProjection, ScopedThreadRef } from "@nowo-code-xd/contracts";
-import { isRepositoryCheckpointScope } from "@nowo-code-xd/client-runtime/state/thread-repositories";
-import { resolveWorkspaceFilePath } from "@nowo-code-xd/shared/path";
+import type { OrchestrationV2ThreadProjection, ScopedThreadRef } from "@better-code/contracts";
+import { isRepositoryCheckpointScope } from "@better-code/client-runtime/state/thread-repositories";
+import { resolveWorkspaceFilePath } from "@better-code/shared/path";
 import { Atom } from "effect/reactivity";
 import { createContext, useEffect, useRef, type ReactNode } from "react";
 
@@ -31,7 +31,7 @@ export function FileMetadataThreadProvider(props: {
     checkpoints: OrchestrationV2ThreadProjection["checkpoints"];
   } | null>(null);
 
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- invalidates the server file metadata cache for files whose checkpoints changed
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- invalidates the server file metadata cache for files whose checkpoints changed
   useEffect(() => {
     if (!threadRef || !cwd || !checkpoints) {
       previous.current = null;

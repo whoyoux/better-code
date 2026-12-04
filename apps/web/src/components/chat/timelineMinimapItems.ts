@@ -1,12 +1,12 @@
 import {
   assistantCitationsToPlainText,
   splitsSurrogatePair,
-} from "@nowo-code-xd/shared/assistantCitations";
-import { parseThreadLinkHref } from "@nowo-code-xd/shared/threadLinks";
+} from "@better-code/shared/assistantCitations";
+import { parseThreadLinkHref } from "@better-code/shared/threadLinks";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@nowo-code-xd/shared/composerContextReferences";
+} from "@better-code/shared/composerContextReferences";
 import type { Nodes } from "hast";
 
 import { markdownTree } from "~/markdown/wordsHast";

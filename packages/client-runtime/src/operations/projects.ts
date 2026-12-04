@@ -9,20 +9,20 @@ import type {
   ServerSettings,
   SourceControlDiscoveryResult,
   SourceControlRepositoryInfo,
-} from "@nowo-code-xd/contracts";
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
+import { SourceControlProviderKind } from "@better-code/contracts";
 import {
   cloneUrlProtocol,
   cloneUrlRepositoryPath,
   isScpLikeCloneUrl,
   withoutScpQuery,
-} from "@nowo-code-xd/shared/cloneUrl";
+} from "@better-code/shared/cloneUrl";
 import {
   isAbsolutePath,
   isExplicitRelativePath,
   isHostPath,
   newProjectFolderName,
-} from "@nowo-code-xd/shared/path";
+} from "@better-code/shared/path";
 import * as Arr from "effect/Array";
 import * as Option from "effect/Option";
 import * as Order from "effect/Order";

@@ -4,7 +4,7 @@ import {
   withEmbeddedScripts,
   type EmbeddedScript,
   type SyntaxToken,
-} from "@nowo-code-xd/client-runtime/work-log/embedded-scripts";
+} from "@better-code/client-runtime/work-log/embedded-scripts";
 
 import { useDiffThemeName } from "../../lib/diffRendering";
 import { getSyntaxHighlighterPromise } from "../../lib/syntaxHighlighting";

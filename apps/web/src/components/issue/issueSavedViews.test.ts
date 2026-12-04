@@ -2,7 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import * as Schema from "effect/Schema";
 
-import { EnvironmentId, ProjectId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ProjectId } from "@better-code/contracts";
 
 import { issueListPreferences, IssueListPreferencesSchema } from "./issueListPreferences";
 import { issueViewMatches } from "./issueSavedViews";

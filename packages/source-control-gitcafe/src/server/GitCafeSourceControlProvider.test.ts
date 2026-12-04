@@ -1,6 +1,6 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { SourceControlProviderKind } from "@better-code/contracts";
 import { assert, describe, it } from "@effect/vitest";
-import { GitCommandError } from "@nowo-code-xd/contracts";
+import { GitCommandError } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -9,13 +9,13 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import { ChildProcessSpawner } from "effect/process";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as TestSourceControlHost from "@nowo-code-xd/source-control-testing/TestSourceControlHost";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as TestSourceControlHost from "@better-code/source-control-testing/TestSourceControlHost";
 
 import * as GitCafeApi from "./GitCafeApi.ts";
 import * as GitCafeCredentials from "./GitCafeCredentials.ts";
 import * as GitCafeSourceControlProvider from "./GitCafeSourceControlProvider.ts";
-import { userFacingSourceControlDetail } from "@nowo-code-xd/source-control-core/server/SourceControlProvider";
+import { userFacingSourceControlDetail } from "@better-code/source-control-core/server/SourceControlProvider";
 
 const encodeJson = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
 const decodeJson = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Unknown));

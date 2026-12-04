@@ -1,4 +1,4 @@
-import { ProjectId, SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { ProjectId, SourceControlProviderKind } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { pullRequestSyncKey } from "./pullRequestSyncKey.ts";

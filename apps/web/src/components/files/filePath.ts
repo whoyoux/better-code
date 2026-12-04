@@ -1,5 +1,5 @@
-import type { ProjectEntry } from "@nowo-code-xd/contracts";
-import { isWindowsAbsolutePath, isHostPath } from "@nowo-code-xd/shared/path";
+import type { ProjectEntry } from "@better-code/contracts";
+import { isWindowsAbsolutePath, isHostPath } from "@better-code/shared/path";
 
 export interface FileBreadcrumb {
   label: string;

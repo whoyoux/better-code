@@ -2,12 +2,12 @@
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 
-import { ProviderDriverKind, ProviderInstanceId } from "@nowo-code-xd/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@better-code/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./better.ts";
 
 const recording = [
   { type: "expect_outbound", frame: { kind: "request", method: "session/prompt" } },
@@ -47,19 +47,19 @@ const recording = [
 test(
   "An ACP question requires the requested number of choices",
   WEB,
-  async ({ nowo, app, screen }) => {
+  async ({ better, app, screen }) => {
     const replayAgent = await NodeFSP.readFile(
       new URL("../../apps/server/scripts/dev-replay-agent.ts", import.meta.url),
       "utf8",
     );
-    const project = await nowo.project("Test targets demo", {
+    const project = await better.project("Test targets demo", {
       "replay/dev-replay-agent.ts": replayAgent,
       "replay/dev-replay/showcase_transcript.ndjson": recording,
     });
     const instanceId = ProviderInstanceId.make("scenario-choice-agent");
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl ?? "");
         yield* client["server.updateSettings"]({
           patch: {},
           providerInstanceMutation: {
@@ -79,7 +79,7 @@ test(
         });
       }).pipe(Effect.scoped),
     );
-    const { cli } = makeState(NOWO_HOME);
+    const { cli } = makeState(BETTER_HOME);
     const started = await runPromise(
       cli(
         [
@@ -100,7 +100,7 @@ test(
       ),
     );
     const { threadId } = JSON.parse(started.stdout) as { threadId: string };
-    await nowo.open({ threadId });
+    await better.open({ threadId });
 
     const web = screen.getByRole("button", { name: /^Web\b/ });
     const submit = screen.getByRole("button", { name: "Submit", exact: true });

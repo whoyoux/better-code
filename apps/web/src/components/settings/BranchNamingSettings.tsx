@@ -1,6 +1,6 @@
 import { msg, useGT, useMessages } from "gt-react";
 import { useRef } from "react";
-import { BranchNamingMode, DEFAULT_SERVER_SETTINGS } from "@nowo-code-xd/contracts";
+import { BranchNamingMode, DEFAULT_SERVER_SETTINGS } from "@better-code/contracts";
 
 import { Input } from "../ui/input";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
@@ -89,7 +89,7 @@ export function BranchNamingSettings() {
           serverScoped
           settingKeys={["branchNamePrefix"]}
           title={gt`Branch prefix`}
-          description={gt`For example, nowo or nowo/ produces nowo/add-search. Leave empty for no prefix.`}
+          description={gt`For example, better or better/ produces better/add-search. Leave empty for no prefix.`}
           resetAction={
             prefixMixed ||
             settings.branchNamePrefix !== DEFAULT_SERVER_SETTINGS.branchNamePrefix ? (

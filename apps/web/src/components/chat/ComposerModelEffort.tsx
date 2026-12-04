@@ -3,10 +3,10 @@ import {
   getDescriptorStringValue,
   isReasoningControl,
   selectableProviderOptionChoices,
-} from "@nowo-code-xd/client-runtime/model-traits";
-import type { ProviderOptionDescriptor, RuntimeMode } from "@nowo-code-xd/contracts";
-import type { EffortDisplay } from "@nowo-code-xd/contracts/settings";
-import { getProviderOptionCurrentLabel } from "@nowo-code-xd/shared/model";
+} from "@better-code/client-runtime/model-traits";
+import type { ProviderOptionDescriptor, RuntimeMode } from "@better-code/contracts";
+import type { EffortDisplay } from "@better-code/contracts/settings";
+import { getProviderOptionCurrentLabel } from "@better-code/shared/model";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { CheckIcon, ChevronRightIcon, ChevronUpIcon, WorkflowIcon } from "lucide-react";
 import { type KeyboardEvent, type ReactNode, use, useRef, useState } from "react";

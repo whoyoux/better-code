@@ -16,9 +16,9 @@ import {
   RunId,
   RuntimeRequestId,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Context from "effect/Context";
-import * as NodeSqliteClient from "@nowo-code-xd/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@better-code/shared/nodeSqliteClient";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -284,7 +284,7 @@ export interface EffectOutboxV2Shape {
 }
 
 export class EffectOutboxV2 extends Context.Service<EffectOutboxV2, EffectOutboxV2Shape>()(
-  "nowo/orchestration-v2/EffectOutbox/EffectOutboxV2",
+  "better-code/orchestration-v2/EffectOutbox/EffectOutboxV2",
 ) {}
 
 type EffectRow = {

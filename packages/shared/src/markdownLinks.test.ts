@@ -117,7 +117,7 @@ describe("inlineCodeFilePathCandidate", () => {
 describe("parseMarkdownFileLink", () => {
   it.each([
     ["C:%5Crepo%5Cimage.png", "C:\\repo\\image.png"],
-    ["</D:/Programme/nowocodexd/ChatMarkdown.tsx:1>", "D:/Programme/nowocodexd/ChatMarkdown.tsx"],
+    ["</D:/Programme/bettercode/ChatMarkdown.tsx:1>", "D:/Programme/bettercode/ChatMarkdown.tsx"],
     ["file://localhost/home/me/notes.md", "/home/me/notes.md"],
     ["app/routes/posts.$postId.tsx", "app/routes/posts.$postId.tsx"],
     ["src/routes/+page.svelte", "src/routes/+page.svelte"],
@@ -191,9 +191,13 @@ describe("parseMarkdownFileLink", () => {
 
   // regression: #48823 Codex writes Windows sandbox links without a slash before the drive
   it("resolves a sandbox link to a Windows drive path written without a leading slash", () => {
-    const expected = { path: "C:/nowo-repro/sandbox-link-probe.md" };
-    expect(parseMarkdownFileLink("sandbox:/C:/nowo-repro/sandbox-link-probe.md")).toEqual(expected);
-    expect(parseMarkdownFileLink("sandbox:C:/nowo-repro/sandbox-link-probe.md")).toEqual(expected);
+    const expected = { path: "C:/better-repro/sandbox-link-probe.md" };
+    expect(parseMarkdownFileLink("sandbox:/C:/better-repro/sandbox-link-probe.md")).toEqual(
+      expected,
+    );
+    expect(parseMarkdownFileLink("sandbox:C:/better-repro/sandbox-link-probe.md")).toEqual(
+      expected,
+    );
   });
 
   it("recognizes a relative folder that ends in a slash", () => {
@@ -542,9 +546,9 @@ describe("resolveMarkdownFileLinkTarget", () => {
   it("normalizes slash-prefixed windows drive paths before resolving", () => {
     expect(
       resolveMarkdownFileLinkTarget(
-        "/D:/Programme/nowocodexd/apps/web/src/components/chat/OpenInPicker.tsx#L69",
+        "/D:/Programme/bettercode/apps/web/src/components/chat/OpenInPicker.tsx#L69",
       ),
-    ).toBe("D:/Programme/nowocodexd/apps/web/src/components/chat/OpenInPicker.tsx:69");
+    ).toBe("D:/Programme/bettercode/apps/web/src/components/chat/OpenInPicker.tsx:69");
   });
 
   it("decodes an encoded drive colon in a file uri before dropping its slash", () => {

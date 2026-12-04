@@ -1,4 +1,4 @@
-import { OtlpHeadersFromString, OtlpProtocol } from "@nowo-code-xd/shared/observability";
+import { OtlpHeadersFromString, OtlpProtocol } from "@better-code/shared/observability";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Option from "effect/Option";
@@ -37,29 +37,29 @@ export const DesktopConfig = Config.all({
   appDataDirectory: trimmedString("APPDATA"),
   xdgConfigHome: trimmedString("XDG_CONFIG_HOME"),
   xdgDataHome: trimmedString("XDG_DATA_HOME"),
-  nowoHome: trimmedString("NOWOCODEXD_HOME"),
+  betterHome: trimmedString("BETTERCODE_HOME"),
   devServerUrl: Config.URL("VITE_DEV_SERVER_URL").pipe(Config.option),
-  appUserModelIdOverride: trimmedString("NOWOCODEXD_DESKTOP_APP_USER_MODEL_ID"),
-  devRemoteNowoServerEntryPath: trimmedString("NOWOCODEXD_DEV_REMOTE_NOWO_SERVER_ENTRY_PATH"),
-  configuredBackendPort: Config.Port("NOWOCODEXD_PORT").pipe(Config.option),
-  commitHashOverride: trimmedString("NOWOCODEXD_COMMIT_HASH"),
-  desktopLanHostOverride: trimmedString("NOWOCODEXD_DESKTOP_LAN_HOST"),
-  desktopHttpsEndpointUrls: commaSeparatedStrings("NOWOCODEXD_DESKTOP_HTTPS_ENDPOINTS"),
-  otlpTracesUrl: trimmedString("NOWOCODEXD_OTLP_TRACES_URL"),
-  otlpMetricsUrl: trimmedString("NOWOCODEXD_OTLP_METRICS_URL"),
-  otlpLogsUrl: trimmedString("NOWOCODEXD_OTLP_LOGS_URL"),
-  otlpExportIntervalMs: Config.Int("NOWOCODEXD_OTLP_EXPORT_INTERVAL_MS").pipe(
+  appUserModelIdOverride: trimmedString("BETTERCODE_DESKTOP_APP_USER_MODEL_ID"),
+  devRemoteBetterServerEntryPath: trimmedString("BETTERCODE_DEV_REMOTE_BETTER_SERVER_ENTRY_PATH"),
+  configuredBackendPort: Config.Port("BETTERCODE_PORT").pipe(Config.option),
+  commitHashOverride: trimmedString("BETTERCODE_COMMIT_HASH"),
+  desktopLanHostOverride: trimmedString("BETTERCODE_DESKTOP_LAN_HOST"),
+  desktopHttpsEndpointUrls: commaSeparatedStrings("BETTERCODE_DESKTOP_HTTPS_ENDPOINTS"),
+  otlpTracesUrl: trimmedString("BETTERCODE_OTLP_TRACES_URL"),
+  otlpMetricsUrl: trimmedString("BETTERCODE_OTLP_METRICS_URL"),
+  otlpLogsUrl: trimmedString("BETTERCODE_OTLP_LOGS_URL"),
+  otlpExportIntervalMs: Config.Int("BETTERCODE_OTLP_EXPORT_INTERVAL_MS").pipe(
     Config.withDefault(10_000),
   ),
-  otlpHeaders: Config.schema(OtlpHeadersFromString, "NOWOCODEXD_OTLP_HEADERS").pipe(Config.option),
-  otlpProtocol: Config.schema(OtlpProtocol, "NOWOCODEXD_OTLP_PROTOCOL").pipe(
+  otlpHeaders: Config.schema(OtlpHeadersFromString, "BETTERCODE_OTLP_HEADERS").pipe(Config.option),
+  otlpProtocol: Config.schema(OtlpProtocol, "BETTERCODE_OTLP_PROTOCOL").pipe(
     Config.withDefault("http/json"),
   ),
-  desktopLauncherPath: trimmedString("NOWOCODEXD_DESKTOP_LAUNCHER_PATH"),
+  desktopLauncherPath: trimmedString("BETTERCODE_DESKTOP_LAUNCHER_PATH"),
   appImagePath: trimmedString("APPIMAGE"),
-  disableAutoUpdate: optionalBoolean("NOWOCODEXD_DISABLE_AUTO_UPDATE"),
-  mockUpdates: optionalBoolean("NOWOCODEXD_DESKTOP_MOCK_UPDATES"),
-  mockUpdateServerPort: Config.Port("NOWOCODEXD_DESKTOP_MOCK_UPDATE_SERVER_PORT").pipe(
+  disableAutoUpdate: optionalBoolean("BETTERCODE_DISABLE_AUTO_UPDATE"),
+  mockUpdates: optionalBoolean("BETTERCODE_DESKTOP_MOCK_UPDATES"),
+  mockUpdateServerPort: Config.Port("BETTERCODE_DESKTOP_MOCK_UPDATE_SERVER_PORT").pipe(
     Config.withDefault(3000),
   ),
 });

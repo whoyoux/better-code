@@ -12,12 +12,12 @@ import {
   ScheduledTaskId,
   ThreadId,
   type ScheduledTask,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
 import "~/index.css";
-import { createModelCapabilities } from "@nowo-code-xd/shared/model";
+import { createModelCapabilities } from "@better-code/shared/model";
 import { act, render } from "../../../test/render";
 import { ScheduledTasksSettings } from "./ScheduledTasksSettings";
 import { ConfirmDialogHost } from "../ConfirmDialogHost";

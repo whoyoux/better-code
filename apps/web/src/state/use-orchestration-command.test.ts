@@ -1,9 +1,9 @@
-import type { AtomCommand } from "@nowo-code-xd/client-runtime/state/runtime";
+import type { AtomCommand } from "@better-code/client-runtime/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   EnvironmentAuthorizationError,
   EnvironmentId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { assert, beforeEach, expect, it, vi } from "vite-plus/test";

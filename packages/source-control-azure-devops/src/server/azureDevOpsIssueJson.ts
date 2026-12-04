@@ -16,9 +16,9 @@ import type {
   IssueReaction,
   IssueReactionContent,
   IssueState,
-} from "@nowo-code-xd/contracts";
-import { decodeJsonResult } from "@nowo-code-xd/shared/schemaJson";
-import type { TrackerIssueSummary } from "@nowo-code-xd/source-control-core/server/IssueTracker";
+} from "@better-code/contracts";
+import { decodeJsonResult } from "@better-code/shared/schemaJson";
+import type { TrackerIssueSummary } from "@better-code/source-control-core/server/IssueTracker";
 
 /** Lowercased names of the states a project treats as finished, read by `closedStateNames`. */
 export type ClosedStates = ReadonlySet<string>;

@@ -11,15 +11,15 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { windowsSystem32Path } from "@nowo-code-xd/shared/windowsSystem";
-import { resolveSpawnCommand } from "@nowo-code-xd/shared/shell";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { windowsSystem32Path } from "@better-code/shared/windowsSystem";
+import { resolveSpawnCommand } from "@better-code/shared/shell";
 import {
   MAX_TOOL_OUTPUT_IMAGES,
   MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH,
-} from "@nowo-code-xd/shared/toolOutput";
+} from "@better-code/shared/toolOutput";
 
-import { signalProcessGroup } from "@nowo-code-xd/provider-core/server/processGroup";
+import { signalProcessGroup } from "@better-code/provider-core/server/processGroup";
 
 export class PiRpcError extends Schema.TaggedError<PiRpcError>()("PiRpcError", {
   operation: Schema.String,
@@ -446,7 +446,7 @@ export const makePiRpcConnection = Effect.fnUntraced(function* (options: PiRpcSp
     record: PiRpcRecord,
     timeoutMs = DEFAULT_REQUEST_TIMEOUT_MS,
   ): Effect.fn.Return<unknown, PiRpcError | PiRpcTimeoutError> {
-    const id = `nowo-${nextRequestId++}`;
+    const id = `better-${nextRequestId++}`;
     const deferred = yield* Deferred.make<unknown, PiRpcError>();
     pendingRequests.set(id, { deferred });
     yield* send({ ...record, id }).pipe(

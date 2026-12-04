@@ -1,13 +1,13 @@
-import { tokenizeCliArgs } from "@nowo-code-xd/shared/cliArgs";
-import { compareSemverVersions, parseSemver } from "@nowo-code-xd/shared/semver";
+import { tokenizeCliArgs } from "@better-code/shared/cliArgs";
+import { compareSemverVersions, parseSemver } from "@better-code/shared/semver";
 
-const NOWOCODEXD_CODEX_LAUNCH_ARGS_ENV = "NOWOCODEXD_CODEX_LAUNCH_ARGS";
+const BETTERCODE_CODEX_LAUNCH_ARGS_ENV = "BETTERCODE_CODEX_LAUNCH_ARGS";
 
 export const resolveCodexLaunchArgs = (
   launchArgs?: string,
   environment: NodeJS.ProcessEnv = process.env,
 ) => {
-  const override = environment[NOWOCODEXD_CODEX_LAUNCH_ARGS_ENV];
+  const override = environment[BETTERCODE_CODEX_LAUNCH_ARGS_ENV];
   return override?.trim() ? override : launchArgs?.trim() ? launchArgs : "";
 };
 

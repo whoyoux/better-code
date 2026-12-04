@@ -20,9 +20,9 @@ import {
   terminalSequenceEnd,
   terminalSequenceStateAfter,
   TerminalProviderInstanceNotFoundError,
-} from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { SpawnExecutableResolution } from "@nowo-code-xd/shared/shell";
+} from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { SpawnExecutableResolution } from "@better-code/shared/shell";
 import * as NodePtyAdapter from "./NodePtyAdapter.ts";
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";
@@ -62,7 +62,7 @@ import {
 import { layerNoTaskFolders } from "../orchestration-v2/ProviderTurnStartService.testkit.ts";
 import { withWorkspaceLease } from "../workspace/workspaceLease.ts";
 import { terminalOutputStream } from "./OutputProtocol.ts";
-import * as PtyAdapter from "@nowo-code-xd/shared/PtyAdapter";
+import * as PtyAdapter from "@better-code/shared/PtyAdapter";
 import packageJson from "../../package.json" with { type: "json" };
 
 vi.mock("effect/SynchronizedRef", async (importOriginal) => {
@@ -295,7 +295,7 @@ const createManager = (
   Effect.flatMap(Effect.service(FileSystem.FileSystem), (fs) =>
     Effect.gen(function* () {
       const { join } = yield* Path.Path;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowocodexd-terminal-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "bettercode-terminal-" });
       const logsDir = join(baseDir, "userdata", "logs", "terminals");
       const ptyAdapter = options.ptyAdapter ?? new FakePtyAdapter();
 
@@ -2009,7 +2009,7 @@ it.layer(
         shell.onKill = () => shell.emitExit({ exitCode: 0, signal: 0 });
         shell.emitData(`${firstWrite}${lastWrite}`);
         yield* Deferred.await(written);
-        const sentinel = String(shell.writes[0]).match(/__NOWO_SETUP_DONE___[a-f0-9]+:/)?.[0];
+        const sentinel = String(shell.writes[0]).match(/__BETTER_SETUP_DONE___[a-f0-9]+:/)?.[0];
         let redrawEnded = false;
         const endRedraw = Effect.suspend(() => {
           if (redrawEnded) return Effect.void;
@@ -3004,7 +3004,7 @@ it.layer(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const { join } = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowocodexd-shell-path-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "bettercode-shell-path-" });
       const bin = join(root, "Jane -Doe Smith", ".local", "bin");
       yield* fs.makeDirectory(bin, { recursive: true });
       yield* fs.writeFileString(join(bin, "fish"), "");
@@ -3114,7 +3114,7 @@ it.layer(
   ] as const)("prefers the configured terminal shell on $platform: $shell", ({ platform, shell }) =>
     Effect.gen(function* () {
       const { manager, ptyAdapter } = yield* createManager(5, {
-        env: { NOWOCODEXD_TERMINAL_SHELL: ` ${shell} `, SHELL: "/bin/zsh" },
+        env: { BETTERCODE_TERMINAL_SHELL: ` ${shell} `, SHELL: "/bin/zsh" },
       }).pipe(Effect.provide(layerWithHostPlatform(platform)));
 
       yield* manager.open(openInput());
@@ -3127,10 +3127,10 @@ it.layer(
     Effect.gen(function* () {
       const gitBash = String.raw`C:\Program Files\Git\bin\bash.exe`;
       const { manager, ptyAdapter } = yield* createManager(5, {
-        env: { NOWOCODEXD_TERMINAL_SHELL: gitBash },
+        env: { BETTERCODE_TERMINAL_SHELL: gitBash },
       }).pipe(Effect.provide(layerWithHostPlatform("win32")));
 
-      yield* manager.open(openInput({ env: { NOWOCODEXD_TERMINAL_SHELL: "" } }));
+      yield* manager.open(openInput({ env: { BETTERCODE_TERMINAL_SHELL: "" } }));
       yield* manager.open(openInput({ terminalId: "interactive" }));
 
       expect(ptyAdapter.spawnInputs.map((input) => input.shell)).toEqual(["pwsh.exe", gitBash]);
@@ -3144,7 +3144,7 @@ it.layer(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-real-shell-" });
+        const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "better-real-shell-" });
         const nonExecutable = path.join(baseDir, "not-executable");
         yield* fs.writeFileString(nonExecutable, "#!/bin/sh\nexit 0\n");
         yield* fs.chmod(nonExecutable, 0o644);
@@ -3183,7 +3183,7 @@ it.layer(
               },
             },
             shellResolver: () => "/bin/sh",
-            env: { ...process.env, NOWOCODEXD_TERMINAL_SHELL: shell, PATH: searchPath },
+            env: { ...process.env, BETTERCODE_TERMINAL_SHELL: shell, PATH: searchPath },
           });
           const snapshot = yield* manager.open(openInput({ cwd: cwd ?? baseDir }));
           expect(spawnedShells).toEqual([expectedShell]);
@@ -3198,7 +3198,7 @@ it.layer(
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const cacheDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-terminal-acp-path-",
+        prefix: "better-terminal-acp-path-",
       });
       const installBin = path.join(
         cacheDir,
@@ -3263,7 +3263,7 @@ it.layer(
       const { manager } = yield* createManager(5, {
         ptyAdapter,
         env: {
-          NOWOCODEXD_TERMINAL_SHELL: "C:\\missing\\custom-shell.exe",
+          BETTERCODE_TERMINAL_SHELL: "C:\\missing\\custom-shell.exe",
           ComSpec: "C:\\Windows\\System32\\cmd.exe",
           PATH: "C:\\Windows\\System32",
           SystemRoot: "C:\\Windows",
@@ -3427,7 +3427,7 @@ it.layer(
       runtimeEnv: { Term_Program: "", term_program_version: "custom-version" },
     },
   ] as const)(
-    "identifies as Nowo Code unless the terminal env overrides it on $platform",
+    "identifies as Better Code unless the terminal env overrides it on $platform",
     ({ platform, parentEnv, runtimeEnv }) =>
       Effect.gen(function* () {
         const originalEnv = { ...parentEnv };
@@ -3441,7 +3441,7 @@ it.layer(
 
         expect(ptyAdapter.spawnInputs).toHaveLength(2);
         for (const [index, expected] of [
-          { TERM_PROGRAM: "nowocodexd", TERM_PROGRAM_VERSION: packageJson.version },
+          { TERM_PROGRAM: "bettercode", TERM_PROGRAM_VERSION: packageJson.version },
           { TERM_PROGRAM: "", TERM_PROGRAM_VERSION: "custom-version" },
         ].entries()) {
           const spawnEnv = ptyAdapter.spawnInputs[index]!.env;
@@ -3465,8 +3465,8 @@ it.layer(
       const { manager, ptyAdapter } = yield* createManager(5, {
         env: {
           PORT: "5173",
-          NOWOCODEXD_PORT: "3773",
-          NOWOCODEXD_THREAD_ID: "server-thread",
+          BETTERCODE_PORT: "3773",
+          BETTERCODE_THREAD_ID: "server-thread",
           VITE_DEV_SERVER_URL: "http://localhost:5173",
           TEST_TERMINAL_KEEP: "keep-me",
           TMUX: "/tmp/tmux-1000/default,1234,0",
@@ -3479,7 +3479,7 @@ it.layer(
       yield* manager.open(
         openInput({
           terminalId: "explicit",
-          env: { TMUX_PANE: "%9", NOWOCODEXD_THREAD_ID: "client-thread" },
+          env: { TMUX_PANE: "%9", BETTERCODE_THREAD_ID: "client-thread" },
         }),
       );
       const spawnInput = ptyAdapter.spawnInputs[0];
@@ -3487,9 +3487,9 @@ it.layer(
       if (!spawnInput) return;
 
       expect(spawnInput.env.PORT).toBeUndefined();
-      expect(spawnInput.env.NOWOCODEXD_PORT).toBeUndefined();
-      expect(spawnInput.env.NOWOCODEXD_THREAD_ID).toBe("thread-1");
-      expect(ptyAdapter.spawnInputs[1]?.env.NOWOCODEXD_THREAD_ID).toBe("thread-1");
+      expect(spawnInput.env.BETTERCODE_PORT).toBeUndefined();
+      expect(spawnInput.env.BETTERCODE_THREAD_ID).toBe("thread-1");
+      expect(ptyAdapter.spawnInputs[1]?.env.BETTERCODE_THREAD_ID).toBe("thread-1");
       expect(spawnInput.env.VITE_DEV_SERVER_URL).toBeUndefined();
       expect(spawnInput.env.TEST_TERMINAL_KEEP).toBe("keep-me");
       expect(spawnInput.env.TMUX).toBeUndefined();
@@ -3502,12 +3502,12 @@ it.layer(
 
   it.effect("strips AppImage runtime env from terminal sessions", () =>
     Effect.gen(function* () {
-      const appDir = "/tmp/.mount_NowoCodeabc123";
+      const appDir = "/tmp/.mount_BetterCodeabc123";
       const { manager, ptyAdapter } = yield* createManager(5, {
         env: {
-          APPIMAGE: "/home/user/Nowo-Code.AppImage",
+          APPIMAGE: "/home/user/Better-Code.AppImage",
           APPDIR: appDir,
-          ARGV0: "/home/user/Nowo-Code.AppImage",
+          ARGV0: "/home/user/Better-Code.AppImage",
           OWD: "/home/user/project",
           PATH: `${appDir}/usr/bin:${appDir}:/usr/local/bin:/usr/bin:/bin`,
           LD_LIBRARY_PATH: `${appDir}/usr/lib:/home/user/.local/lib`,
@@ -3537,7 +3537,7 @@ it.layer(
     Effect.gen(function* () {
       const providerInstanceId = ProviderInstanceId.make("codex_work");
       const { manager, ptyAdapter } = yield* createManager(5, {
-        env: { NOWOCODEXD_SECRET: "server-only" },
+        env: { BETTERCODE_SECRET: "server-only" },
         resolveProviderInstanceEnvironment: (requestedId, env) =>
           Effect.succeed({
             ...env,
@@ -3553,7 +3553,7 @@ it.layer(
       expect(ptyAdapter.spawnInputs[0]?.env.PROVIDER_SECRET).toBe("secret-value");
       expect(ptyAdapter.spawnInputs[0]?.env.CODEX_HOME).toBe("/accounts/codex-work");
       expect(ptyAdapter.spawnInputs[0]?.env.CLIENT_FLAG).toBe("1");
-      expect(ptyAdapter.spawnInputs[0]?.env.NOWOCODEXD_SECRET).toBeUndefined();
+      expect(ptyAdapter.spawnInputs[0]?.env.BETTERCODE_SECRET).toBeUndefined();
       expect(snapshot).not.toHaveProperty("env");
       expect(snapshot).not.toHaveProperty("providerInstanceId");
     }),

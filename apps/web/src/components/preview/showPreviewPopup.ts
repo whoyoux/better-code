@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@nowo-code-xd/contracts";
+import type { ScopedThreadRef } from "@better-code/contracts";
 
 import { browserMiniPlayerSource, usePreviewMiniPlayerStore } from "~/previewMiniPlayerStore";
 import { whenPreviewTabKnown } from "~/previewStateStore";

@@ -19,7 +19,7 @@ import {
   type TerminalMetadataStreamEvent,
   type TerminalSummary,
   WS_METHODS,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
@@ -1316,12 +1316,12 @@ describe("environment query lifecycle", () => {
       const harness = yield* makeEnvironmentQueryHarness(Effect.void);
       const entry = (name: string): FilesystemBrowseEntry => ({
         name,
-        fullPath: `/tmp/nowo-11476-repro/${name}`,
+        fullPath: `/tmp/better-11476-repro/${name}`,
       });
       let onDisk = [entry("existing")];
       const client = {
         [WS_METHODS.filesystemBrowse]: () =>
-          Effect.sync(() => ({ parentPath: "/tmp/nowo-11476-repro/", entries: onDisk })),
+          Effect.sync(() => ({ parentPath: "/tmp/better-11476-repro/", entries: onDisk })),
       } as unknown as RpcSession.RpcSession["client"];
       yield* SubscriptionRef.set(
         harness.supervisorSession,
@@ -1329,7 +1329,7 @@ describe("environment query lifecycle", () => {
       );
       const atom = createFilesystemEnvironmentAtoms(harness.runtime).browse({
         environmentId: QUERY_ENVIRONMENT.environmentId,
-        input: { partialPath: "/tmp/nowo-11476-repro/" },
+        input: { partialPath: "/tmp/better-11476-repro/" },
       });
       const registry = AtomRegistry.make();
       yield* Effect.addFinalizer(() => Effect.sync(() => registry.dispose()));

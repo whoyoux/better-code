@@ -9,8 +9,8 @@ import * as EffectAcpSchemaV1 from "effect-acp/schema-v1";
 import {
   deriveToolActivityPresentation,
   mergeToolActivityData,
-} from "@nowo-code-xd/shared/toolActivity";
-import { NOWO_MCP_TOOL_NAMES } from "@nowo-code-xd/shared/nowoMcpToolPresentation";
+} from "@better-code/shared/toolActivity";
+import { BETTER_MCP_TOOL_NAMES } from "@better-code/shared/betterMcpToolPresentation";
 import {
   acpChangedPathsOfToolCall,
   mergeAcpChangedPaths,
@@ -20,7 +20,7 @@ import type {
   OrchestrationV2ProviderThreadNativeMetadata,
   ThreadTokenUsageSnapshot,
   ToolLifecycleItemType,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -359,7 +359,7 @@ export function acpContentBlockDisplayText(
       const mimeType = boundedContentMetadata(content.mimeType, 256) || "unknown type";
       return `[ACP audio (${mimeType})]`;
     }
-    case "_nowo_unknown":
+    case "_better_unknown":
       return `[Unsupported ACP content: ${boundedContentMetadata(content.originalType, 128) || "unknown"}]`;
   }
 }
@@ -393,9 +393,9 @@ function sanitizeAcpToolCallContent(
         };
       case "terminal":
         return { type: "terminal", terminalId: entry.terminalId };
-      case "_nowo_unknown":
+      case "_better_unknown":
         return {
-          type: "_nowo_unknown",
+          type: "_better_unknown",
           originalType: boundedContentMetadata(entry.originalType, 128) || "unknown",
           raw: null,
         };
@@ -1129,32 +1129,35 @@ function acpMcpFallbackInput(value: string | undefined): Record<string, unknown>
   return undefined;
 }
 
-// Known Nowo inventory gates matches, so server-name separators can stay loose. Kiro titles "@nowo-code/<tool>".
-const NOWO_MCP_TITLE_CALL =
-  /^(?:@|mcp[-_]{1,2})?nowo[-_ ]?code[-_.:/ ]{1,3}(?<tool>[A-Za-z0-9][A-Za-z0-9_.-]*)(?::.*)?$/i;
+// Known Better inventory gates matches, so server-name separators can stay loose. Kiro titles "@better-code/<tool>".
+const BETTER_MCP_TITLE_CALL =
+  /^(?:@|mcp[-_]{1,2})?better[-_ ]?code[-_.:/ ]{1,3}(?<tool>[A-Za-z0-9][A-Za-z0-9_.-]*)(?::.*)?$/i;
 
-const NOWO_MCP_COMMAND_CALL = /^\s*(?<program>mcp__[A-Za-z0-9_.-]+)(?<args>(?:\s[\s\S]*)?)$/;
+const BETTER_MCP_COMMAND_CALL = /^\s*(?<program>mcp__[A-Za-z0-9_.-]+)(?<args>(?:\s[\s\S]*)?)$/;
 
-const NOWO_MCP_TITLE_SUFFIX_CALL =
-  /^(?<tool>[A-Za-z0-9][A-Za-z0-9_.-]*?)(?: \(nowo[-_ ]?code MCP Server\)(?::|$)|[-_.]nowo[-_ ]?code$)/i;
+const BETTER_MCP_TITLE_SUFFIX_CALL =
+  /^(?<tool>[A-Za-z0-9][A-Za-z0-9_.-]*?)(?: \(better[-_ ]?code MCP Server\)(?::|$)|[-_.]better[-_ ]?code$)/i;
 
 /**
  * glm and Kimi use bare names. Kimi appends streamed JSON arguments. Require a
  * name or JSON opening brace so built-ins titled "<tool>: <description>" cannot
  * impersonate an inventory entry.
  */
-const NOWO_MCP_BARE_TITLE_CALL = /^(?<tool>[A-Za-z0-9_]+)(?::\s*\{|$)/;
+const BETTER_MCP_BARE_TITLE_CALL = /^(?<tool>[A-Za-z0-9_]+)(?::\s*\{|$)/;
 
 // Antigravity titles calls "Running <tool>" or, from agy 1.5.8, "Run mcp_<server>_<tool>"; prompts end in "?".
 const ANTIGRAVITY_TOOL_TITLE = /^Run(?:ning)? (?<name>[^\s?]+)\??$/;
 
-const NOWO_MCP_TOOL_CALL_PROXY = "tool_call";
+const BETTER_MCP_TOOL_CALL_PROXY = "tool_call";
 
-function unwrapNowoToolCallProxy(
+function unwrapBetterToolCallProxy(
   identity: AcpMcpToolCallIdentity,
   rawInput: Record<string, unknown> | undefined,
 ): AcpMcpToolCallIdentity {
-  if (!/^nowo[-_ ]?code$/i.test(identity.server) || identity.tool !== NOWO_MCP_TOOL_CALL_PROXY) {
+  if (
+    !/^better[-_ ]?code$/i.test(identity.server) ||
+    identity.tool !== BETTER_MCP_TOOL_CALL_PROXY
+  ) {
     return identity;
   }
   // Native MCP wrappers pass `{ name, arguments }` directly; `is_mcp_tool_call` nests them under `arguments`.
@@ -1167,14 +1170,14 @@ function unwrapNowoToolCallProxy(
   const delegated = typeof innerRaw?.name === "string" ? innerRaw.name.trim() : "";
   if (
     delegated.length === 0 ||
-    delegated === NOWO_MCP_TOOL_CALL_PROXY ||
+    delegated === BETTER_MCP_TOOL_CALL_PROXY ||
     delegated === "tool_search"
   ) {
     return identity;
   }
   const delegatedInput = isRecord(innerRaw?.arguments) ? innerRaw.arguments : {};
   return {
-    server: "nowo-code",
+    server: "better-code",
     tool: delegated,
     input: delegatedInput,
   };
@@ -1192,7 +1195,7 @@ export function extractMcpToolCallIdentity(
   const server = typeof rawInput?.server === "string" ? rawInput.server.trim() : "";
   const tool = typeof rawInput?.tool === "string" ? rawInput.tool.trim() : "";
   if (meta?.is_mcp_tool_call === true && server.length > 0 && tool.length > 0) {
-    return unwrapNowoToolCallProxy({ server, tool }, rawInput);
+    return unwrapBetterToolCallProxy({ server, tool }, rawInput);
   }
   // Antigravity reaches MCP tools its context budget left out through call_mcp_tool, an execute
   // call titled "MCP Tool <tool>" whose rawInput names the server, tool, and arguments.
@@ -1200,7 +1203,7 @@ export function extractMcpToolCallIdentity(
   const proxiedTool = typeof rawInput?.ToolName === "string" ? rawInput.ToolName.trim() : "";
   if (proxiedServer.length > 0 && proxiedTool.length > 0) {
     const input = isRecord(rawInput?.Arguments) ? rawInput.Arguments : undefined;
-    return unwrapNowoToolCallProxy(
+    return unwrapBetterToolCallProxy(
       { server: proxiedServer, tool: proxiedTool, ...(input === undefined ? {} : { input }) },
       input,
     );
@@ -1225,18 +1228,18 @@ export function extractMcpToolCallIdentity(
     : undefined;
   const metaServerId = typeof meta?.serverId === "string" ? meta.serverId.trim() : "";
   const metaToolName = typeof meta?.toolName === "string" ? meta.toolName.trim() : "";
-  if (/^nowo[-_ ]?code$/i.test(metaServerId) && metaToolName.length > 0) {
+  if (/^better[-_ ]?code$/i.test(metaServerId) && metaToolName.length > 0) {
     if (
-      metaToolName === NOWO_MCP_TOOL_CALL_PROXY ||
-      metaToolName.endsWith(`_${NOWO_MCP_TOOL_CALL_PROXY}`) ||
-      metaToolName.endsWith(`.${NOWO_MCP_TOOL_CALL_PROXY}`)
+      metaToolName === BETTER_MCP_TOOL_CALL_PROXY ||
+      metaToolName.endsWith(`_${BETTER_MCP_TOOL_CALL_PROXY}`) ||
+      metaToolName.endsWith(`.${BETTER_MCP_TOOL_CALL_PROXY}`)
     ) {
-      return unwrapNowoToolCallProxy(
-        { server: "nowo-code", tool: NOWO_MCP_TOOL_CALL_PROXY },
+      return unwrapBetterToolCallProxy(
+        { server: "better-code", tool: BETTER_MCP_TOOL_CALL_PROXY },
         rawInput,
       );
     }
-    for (const knownTool of NOWO_MCP_TOOL_NAMES) {
+    for (const knownTool of BETTER_MCP_TOOL_NAMES) {
       const boundary = metaToolName.length - knownTool.length - 1;
       if (
         metaToolName === knownTool ||
@@ -1244,15 +1247,15 @@ export function extractMcpToolCallIdentity(
           boundary >= 0 &&
           !/[A-Za-z0-9]/.test(metaToolName.charAt(boundary)))
       ) {
-        return { server: "nowo-code", tool: knownTool };
+        return { server: "better-code", tool: knownTool };
       }
     }
   }
   const gooseExtension =
     typeof gooseToolCall?.extensionName === "string" ? gooseToolCall.extensionName.trim() : "";
   const assertsForeignOrigin =
-    (metaServerId.length > 0 && !/^nowo[-_ ]?code$/i.test(metaServerId)) ||
-    (gooseExtension.length > 0 && !/^nowo[-_ ]?code$/i.test(gooseExtension));
+    (metaServerId.length > 0 && !/^better[-_ ]?code$/i.test(metaServerId)) ||
+    (gooseExtension.length > 0 && !/^better[-_ ]?code$/i.test(gooseExtension));
   // goose metadata also tags built-ins; retain their command/file projections instead of classifying as MCP.
   if (assertsForeignOrigin) {
     if (metaServerId.length === 0 || metaToolName.length === 0) return undefined;
@@ -1266,19 +1269,19 @@ export function extractMcpToolCallIdentity(
   // args; a read of the same path only fetches the tool's docs.
   const devicePath = typeof rawInput?.path === "string" ? rawInput.path : "";
   if (devicePath.startsWith("xd://") && typeof rawInput?.content === "string") {
-    const deviceTool = NOWO_MCP_TITLE_CALL.exec(devicePath.slice("xd://".length))?.groups?.tool;
-    if (deviceTool !== undefined && NOWO_MCP_TOOL_NAMES.has(deviceTool)) {
+    const deviceTool = BETTER_MCP_TITLE_CALL.exec(devicePath.slice("xd://".length))?.groups?.tool;
+    if (deviceTool !== undefined && BETTER_MCP_TOOL_NAMES.has(deviceTool)) {
       const input = acpMcpFallbackInput(rawInput.content);
-      return { server: "nowo-code", tool: deviceTool, ...(input === undefined ? {} : { input }) };
+      return { server: "better-code", tool: deviceTool, ...(input === undefined ? {} : { input }) };
     }
   }
-  // Agents may expose MCP tools as shell commands named after the tool (`mcp__nowo_code_<tool> args`);
+  // Agents may expose MCP tools as shell commands named after the tool (`mcp__better_code_<tool> args`);
   // checked before titles so a `__` inside an argument cannot pass for a foreign server name.
-  const commandCall = NOWO_MCP_COMMAND_CALL.exec(toolCall.command ?? "")?.groups;
+  const commandCall = BETTER_MCP_COMMAND_CALL.exec(toolCall.command ?? "")?.groups;
   if (commandCall?.program !== undefined && !/^\s*(?:--help|-h)\s*$/.test(commandCall.args ?? "")) {
-    const commandTool = NOWO_MCP_TITLE_CALL.exec(commandCall.program)?.groups?.tool;
-    if (commandTool !== undefined && NOWO_MCP_TOOL_NAMES.has(commandTool)) {
-      return { server: "nowo-code", tool: commandTool };
+    const commandTool = BETTER_MCP_TITLE_CALL.exec(commandCall.program)?.groups?.tool;
+    if (commandTool !== undefined && BETTER_MCP_TOOL_NAMES.has(commandTool)) {
+      return { server: "better-code", tool: commandTool };
     }
   }
   const candidates = [
@@ -1294,25 +1297,26 @@ export function extractMcpToolCallIdentity(
     if (
       qualified?.[1] &&
       qualified[2] &&
-      /^editor_nowo_?code_[0-9a-f]{8}$/.test(qualified[1]) &&
-      NOWO_MCP_TOOL_NAMES.has(qualified[2])
+      /^editor_better_?code_[0-9a-f]{8}$/.test(qualified[1]) &&
+      BETTER_MCP_TOOL_NAMES.has(qualified[2])
     ) {
-      return { server: "nowo-code", tool: qualified[2] };
+      return { server: "better-code", tool: qualified[2] };
     }
-    if (qualified?.[1] && qualified[2] && !/^nowo[-_ ]?code$/i.test(qualified[1]))
+    if (qualified?.[1] && qualified[2] && !/^better[-_ ]?code$/i.test(qualified[1]))
       return { server: qualified[1], tool: qualified[2] };
     const name = ANTIGRAVITY_TOOL_TITLE.exec(trimmed)?.groups?.name ?? trimmed;
-    const qualifiedMatch = NOWO_MCP_TITLE_CALL.exec(name) ?? NOWO_MCP_TITLE_SUFFIX_CALL.exec(name);
-    if (qualifiedMatch?.groups?.tool === NOWO_MCP_TOOL_CALL_PROXY) {
-      return unwrapNowoToolCallProxy(
-        { server: "nowo-code", tool: NOWO_MCP_TOOL_CALL_PROXY },
+    const qualifiedMatch =
+      BETTER_MCP_TITLE_CALL.exec(name) ?? BETTER_MCP_TITLE_SUFFIX_CALL.exec(name);
+    if (qualifiedMatch?.groups?.tool === BETTER_MCP_TOOL_CALL_PROXY) {
+      return unwrapBetterToolCallProxy(
+        { server: "better-code", tool: BETTER_MCP_TOOL_CALL_PROXY },
         rawInput,
       );
     }
-    const match = qualifiedMatch ?? NOWO_MCP_BARE_TITLE_CALL.exec(name);
+    const match = qualifiedMatch ?? BETTER_MCP_BARE_TITLE_CALL.exec(name);
     const candidateTool = match?.groups?.tool;
-    if (candidateTool !== undefined && NOWO_MCP_TOOL_NAMES.has(candidateTool)) {
-      return { server: "nowo-code", tool: candidateTool };
+    if (candidateTool !== undefined && BETTER_MCP_TOOL_NAMES.has(candidateTool)) {
+      return { server: "better-code", tool: candidateTool };
     }
   }
   const commands = [
@@ -1325,8 +1329,8 @@ export function extractMcpToolCallIdentity(
     const match = ACP_MCP_FALLBACK_CALL.exec(command);
     if (match?.[1] !== undefined) {
       const input = acpMcpFallbackInput(match[2]);
-      return unwrapNowoToolCallProxy(
-        { server: "nowo-code", tool: match[1], ...(input === undefined ? {} : { input }) },
+      return unwrapBetterToolCallProxy(
+        { server: "better-code", tool: match[1], ...(input === undefined ? {} : { input }) },
         input,
       );
     }
@@ -1594,7 +1598,7 @@ export function syntheticLoadSessionResponseFromInitialize(
   return {
     ...(modes ? { modes } : {}),
     _meta: {
-      nowoSessionLoadReady: "replay_idle",
+      betterSessionLoadReady: "replay_idle",
     },
   };
 }
@@ -1875,7 +1879,7 @@ export function parseSessionUpdateEvent(params: EffectAcpSchema.SessionNotificat
       });
       break;
     }
-    case "_nowo_unknown": {
+    case "_better_unknown": {
       events.push({
         _tag: "UnknownUpdate",
         updateType: boundedContentMetadata(upd.originalSessionUpdate, 128) || "unknown",

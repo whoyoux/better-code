@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@nowo-code-xd/contracts";
+import type { ScopedThreadRef } from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
@@ -81,7 +81,7 @@ describe("openTerminalLinkInPreview", () => {
     );
 
     await openTerminalLinkInPreview({
-      url: "https://chat.nowocodexd.invalid/",
+      url: "https://chat.bettercode.invalid/",
       threadRef,
       openPreview,
       fallbackToBrowser: vi.fn(),

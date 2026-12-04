@@ -1,4 +1,4 @@
-import { createGitEnvironmentAtoms } from "@nowo-code-xd/client-runtime/state/git";
+import { createGitEnvironmentAtoms } from "@better-code/client-runtime/state/git";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

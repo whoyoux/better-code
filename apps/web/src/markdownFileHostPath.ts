@@ -1,6 +1,6 @@
-import { formatFilePathPosition, resolvePathLinkTarget } from "@nowo-code-xd/shared/fileLinks";
+import { formatFilePathPosition, resolvePathLinkTarget } from "@better-code/shared/fileLinks";
 
-import { workspaceRelativeFilePath } from "@nowo-code-xd/shared/path";
+import { workspaceRelativeFilePath } from "@better-code/shared/path";
 import type { MarkdownFileLinkMeta } from "./markdown-links";
 
 interface MarkdownFileHostPath {

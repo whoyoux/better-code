@@ -1,5 +1,5 @@
-import { pushHooksApprovalRows } from "@nowo-code-xd/client-runtime/state/thread-requests";
-import type { ProviderApprovalPushHooks } from "@nowo-code-xd/contracts";
+import { pushHooksApprovalRows } from "@better-code/client-runtime/state/thread-requests";
+import type { ProviderApprovalPushHooks } from "@better-code/contracts";
 import { useMessages } from "gt-react";
 
 /** The branch and hooks a push hooks approval names, under its question. */

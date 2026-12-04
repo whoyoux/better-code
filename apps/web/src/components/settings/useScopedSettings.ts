@@ -1,9 +1,9 @@
-import { AuthSettingsWriteScope } from "@nowo-code-xd/contracts";
+import { AuthSettingsWriteScope } from "@better-code/contracts";
 import { useEnvironmentsWithScope } from "../../state/session";
 import {
   requiredScopesForServerSettingsPatch,
   EnvironmentAuthorizationError,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { readEnvironmentScope } from "../../state/session";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
@@ -14,7 +14,7 @@ import {
   type ProjectScopedServerSettingKey,
   type ServerSettings,
   type UnifiedSettings,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import { persistClientSettingsPatch, useMergedSettings } from "../../hooks/useSettings";
 import { m } from "../../i18n/messages";

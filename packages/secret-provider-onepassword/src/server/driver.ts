@@ -1,6 +1,6 @@
-import { spawnAndCollect } from "@nowo-code-xd/provider-core/server/snapshotProbe";
-import { defineSecretProviderDriver } from "@nowo-code-xd/secret-provider-core/server/driver";
-import { resolveSpawnCommand } from "@nowo-code-xd/shared/shell";
+import { spawnAndCollect } from "@better-code/provider-core/server/snapshotProbe";
+import { defineSecretProviderDriver } from "@better-code/secret-provider-core/server/driver";
+import { resolveSpawnCommand } from "@better-code/shared/shell";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -51,8 +51,8 @@ const readTogether = Effect.fn("OnePasswordDriver.readTogether")(function* (
   references: ReadonlyArray<string>,
 ) {
   const fileSystem = yield* FileSystem.FileSystem;
-  const separator = `__nowo-secret-${yield* (yield* SecureRandom.SecureRandom).uuidV4()}__`;
-  const templatePath = yield* fileSystem.makeTempFileScoped({ prefix: "nowocodexd-op-inject-" });
+  const separator = `__better-secret-${yield* (yield* SecureRandom.SecureRandom).uuidV4()}__`;
+  const templatePath = yield* fileSystem.makeTempFileScoped({ prefix: "bettercode-op-inject-" });
   yield* fileSystem.writeFileString(
     templatePath,
     references.map((reference) => `{{ ${reference} }}${separator}`).join(""),

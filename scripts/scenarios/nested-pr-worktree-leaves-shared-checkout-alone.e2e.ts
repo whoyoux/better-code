@@ -1,17 +1,17 @@
-import { writeFakeCli } from "@nowo-code-xd/provider-testing/fakeCli";
+import { writeFakeCli } from "@better-code/provider-testing/fakeCli";
 import { expect } from "e2e";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./nowo.ts";
+import { makeState, runPromise, test, WEB } from "./better.ts";
 
 test(
   "Worktree checkout from a nested project leaves the shared checkout alone",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("monorepo", {
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("monorepo", {
       "package/README.md": "The package is a project inside the monorepo.\n",
-      "package/nowocodexd.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
+      "package/bettercode.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
     });
     const nested = `${project}/package`;
     const upstream = `${project}-upstream.git`;
@@ -54,7 +54,7 @@ test(
       target_branch: "main",
     };
     writeFakeCli({
-      directory: `${NOWO_HOME}/bin`,
+      directory: `${BETTER_HOME}/bin`,
       name: "glab",
       source: `
         const [command, subcommand] = process.argv.slice(2);
@@ -63,20 +63,20 @@ test(
       `,
     });
     const added = await runPromise(
-      makeState(NOWO_HOME).cli(["project", "add", nested, "--title", "Nested package"]),
+      makeState(BETTER_HOME).cli(["project", "add", nested, "--title", "Nested package"]),
     );
     const nestedProjectId = /Added project (\S+) /.exec(added.stdout)?.[1];
     if (!nestedProjectId) throw new Error("The nested project was not added.");
-    nowo.trackProject(nestedProjectId);
+    better.trackProject(nestedProjectId);
 
     // Repository grouping folds the nested project into the monorepo's picker row.
     await browser.addInitScript(() => {
       localStorage.setItem(
-        "nowocodexd:client-settings:v1",
+        "bettercode:client-settings:v1",
         JSON.stringify({ sidebarProjectGroupingMode: "separate" }),
       );
     });
-    await nowo.open("/");
+    await better.open("/");
     const projectPicker = browser.locator("[data-draft-project-trigger]");
     await projectPicker.tap();
     await screen.getByRole("option", "Nested package", { exact: true }).tap();

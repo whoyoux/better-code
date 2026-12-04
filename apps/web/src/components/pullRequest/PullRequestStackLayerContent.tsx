@@ -1,4 +1,4 @@
-import type { PullRequestStack } from "@nowo-code-xd/contracts";
+import type { PullRequestStack } from "@better-code/contracts";
 import { useMessages } from "gt-react";
 import { cn } from "~/lib/utils";
 import { resolvePullRequestState } from "./pullRequestPresentation";

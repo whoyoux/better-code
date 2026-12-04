@@ -1,4 +1,4 @@
-import { trimAsciiWhitespace } from "@nowo-code-xd/contracts";
+import { trimAsciiWhitespace } from "@better-code/contracts";
 
 export function parseRemoteNamesInGitOrder(stdout: string): ReadonlyArray<string> {
   const remoteNames: Array<string> = [];

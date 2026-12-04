@@ -1,5 +1,5 @@
-import { deadlineAfter } from "@nowo-code-xd/client-runtime/clock";
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
+import { deadlineAfter } from "@better-code/client-runtime/clock";
+import type { EnvironmentId } from "@better-code/contracts";
 import { useState } from "react";
 
 import { useDeadlinePassed } from "./useDeadline";

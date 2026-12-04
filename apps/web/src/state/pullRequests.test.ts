@@ -1,7 +1,7 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { SourceControlProviderKind } from "@better-code/contracts";
 import { it as effectIt } from "@effect/vitest";
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
-import type { PullRequestAnswerHandlers } from "@nowo-code-xd/client-runtime/state/pull-requests";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/shell";
+import type { PullRequestAnswerHandlers } from "@better-code/client-runtime/state/pull-requests";
 import {
   EnvironmentId,
   ProjectId,
@@ -12,7 +12,7 @@ import {
   PullRequestOperationError,
   type PullRequestListResult,
   type PullRequestSummary,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import { AsyncResult, Atom } from "effect/reactivity";
@@ -34,9 +34,9 @@ vi.mock("@effect/atom-react", async (importOriginal) => ({
   },
 }));
 vi.mock("../rpc/atomRegistry", () => ({ appAtomRegistry: registry }));
-vi.mock("@nowo-code-xd/client-runtime/state/pull-requests", async (importOriginal) => {
+vi.mock("@better-code/client-runtime/state/pull-requests", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("@nowo-code-xd/client-runtime/state/pull-requests")>();
+    await importOriginal<typeof import("@better-code/client-runtime/state/pull-requests")>();
   return {
     ...actual,
     createPullRequestEnvironmentAtoms: (
@@ -320,11 +320,11 @@ describe("pull request list answers across a reload", () => {
       provider: SourceControlProviderKind.make("github"),
       host: "github.com",
       projectId: ProjectId.make("project-1"),
-      projectTitle: "nowocodexd",
-      repository: "whoyoux/nowo-code-xd",
+      projectTitle: "bettercode",
+      repository: "whoyoux/better-code",
       number,
       title: `Pull request ${number}`,
-      url: `https://github.com/whoyoux/nowo-code-xd/pull/${number}`,
+      url: `https://github.com/whoyoux/better-code/pull/${number}`,
       author: { login: "octocat", name: null, avatarUrl: null },
       headBranch: `feat/branch-${number}`,
       baseBranch: "main",
@@ -353,10 +353,10 @@ describe("pull request list answers across a reload", () => {
         },
       ],
       errors: [
-        { projectId: ProjectId.make("project-1"), projectTitle: "nowocodexd", message: "boom" },
+        { projectId: ProjectId.make("project-1"), projectTitle: "bettercode", message: "boom" },
       ],
       truncated: true,
-      nextCursors: { "whoyoux/nowo-code-xd": "cursor-1" },
+      nextCursors: { "whoyoux/better-code": "cursor-1" },
     }) as PullRequestListResult;
   const local = EnvironmentId.make("env-local");
   const remote = EnvironmentId.make("env-remote");
@@ -367,7 +367,7 @@ describe("pull request list answers across a reload", () => {
     ...listEntry(7),
     provider: SourceControlProviderKind.make("gitlab"),
     host: "gitlab.com",
-    url: "https://gitlab.com/whoyoux/nowo-code-xd/-/merge_requests/7",
+    url: "https://gitlab.com/whoyoux/better-code/-/merge_requests/7",
     workspaceRoot: "/repo",
     body: "",
     changedFiles: 1,
@@ -410,14 +410,14 @@ describe("pull request list answers across a reload", () => {
   const project: EnvironmentProject = {
     id: checkout.projectId,
     environmentId: gitlabEnvironment,
-    title: "nowocodexd",
+    title: "bettercode",
     workspaceRoot: "/repo",
     repositoryIdentity: {
-      canonicalKey: "gitlab.com/whoyoux/nowo-code-xd",
+      canonicalKey: "gitlab.com/whoyoux/better-code",
       locator: {
         source: "git-remote",
         remoteName: "origin",
-        remoteUrl: "https://gitlab.com/whoyoux/nowo-code-xd.git",
+        remoteUrl: "https://gitlab.com/whoyoux/better-code.git",
       },
       provider: openMergeRequest.provider,
     },
@@ -577,7 +577,7 @@ describe("pull request list answers across a reload", () => {
           ...github,
           provider: SourceControlProviderKind.make("bitbucket"),
           host: "bitbucket.org",
-          url: "https://bitbucket.org/whoyoux/nowo-code-xd/pull-requests/7",
+          url: "https://bitbucket.org/whoyoux/better-code/pull-requests/7",
           state: "open",
         } satisfies PullRequestListEntry;
         yield* observations.handlers!.list!(
@@ -651,7 +651,7 @@ describe("pull request list answers across a reload", () => {
     rememberPullRequestListAnswer(storage, { environmentId: local, input }, answer(rows));
     const searched = { ...input, query: "fix" };
     rememberPullRequestListAnswer(storage, { environmentId: local, input: searched }, answer(rows));
-    const continued = { ...input, cursors: { "whoyoux/nowo-code-xd": "cursor-1" } };
+    const continued = { ...input, cursors: { "whoyoux/better-code": "cursor-1" } };
     rememberPullRequestListAnswer(
       storage,
       { environmentId: local, input: continued },
@@ -856,13 +856,13 @@ describe("pull request list answers across a reload", () => {
 
   it("removes the composite snapshots it replaced", () => {
     const storage = makeStorage();
-    storage.held.set("nowo.pullRequests.list:env-local,env-remote", "{}");
-    storage.held.set("nowo.pullRequests.list:env-local", "{}");
-    storage.held.set("nowo.other", "kept");
+    storage.held.set("better.pullRequests.list:env-local,env-remote", "{}");
+    storage.held.set("better.pullRequests.list:env-local", "{}");
+    storage.held.set("better.other", "kept");
     rememberPullRequestListAnswer(storage, { environmentId: local, input }, answer([]));
     expect(
-      [...storage.held.keys()].filter((key) => key.startsWith("nowo.pullRequests.list:")),
+      [...storage.held.keys()].filter((key) => key.startsWith("better.pullRequests.list:")),
     ).toEqual([]);
-    expect(storage.held.get("nowo.other")).toBe("kept");
+    expect(storage.held.get("better.other")).toBe("kept");
   });
 });

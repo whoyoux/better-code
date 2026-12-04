@@ -1,9 +1,9 @@
-import type { ProjectFaviconTarget } from "@nowo-code-xd/client-runtime/project-favicon-cache";
+import type { ProjectFaviconTarget } from "@better-code/client-runtime/project-favicon-cache";
 import {
   createAssetEnvironmentAtoms,
   createProjectFaviconUrlAtomFamily,
   projectFaviconResource,
-} from "@nowo-code-xd/client-runtime/state/assets";
+} from "@better-code/client-runtime/state/assets";
 import { Atom } from "effect/reactivity";
 
 import { connectionAtomRuntime } from "../connection/runtime";

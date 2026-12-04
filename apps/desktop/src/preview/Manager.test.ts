@@ -7,9 +7,9 @@ import type {
   PreviewAnnotationPayload,
   PreviewAnnotationRect,
   PreviewForwardedShortcut,
-} from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { parseKeybindingShortcut } from "@nowo-code-xd/shared/keybindings";
+} from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { parseKeybindingShortcut } from "@better-code/shared/keybindings";
 import { app, shell } from "electron";
 import * as Cause from "effect/Cause";
 import * as ChildProcess from "effect/process/ChildProcess";
@@ -204,8 +204,8 @@ vi.mock("electron", () => ({
 const layerBrowserSession = Layer.succeed(
   BrowserSession.BrowserSession,
   BrowserSession.BrowserSession.of({
-    getPartition: () => Effect.succeed("persist:nowocodexd-preview-test"),
-    isPartition: (partition) => partition.startsWith("persist:nowocodexd-preview-"),
+    getPartition: () => Effect.succeed("persist:bettercode-preview-test"),
+    isPartition: (partition) => partition.startsWith("persist:bettercode-preview-"),
     getSession: () => Effect.succeed(previewSession as unknown as Electron.Session),
     clearCookies: () => Effect.void,
     cookiesCleared: () => Effect.void,
@@ -213,12 +213,12 @@ const layerBrowserSession = Layer.succeed(
   }),
 );
 
-const environmentLayer = (browserArtifactsDir = "/tmp/nowo/dev/browser-artifacts") =>
+const environmentLayer = (browserArtifactsDir = "/tmp/better/dev/browser-artifacts") =>
   Layer.succeed(
     DesktopEnvironment.DesktopEnvironment,
     DesktopEnvironment.DesktopEnvironment.of({
       browserArtifactsDir,
-      dirname: "/tmp/nowo/desktop",
+      dirname: "/tmp/better/desktop",
       path: {
         join: (...parts: ReadonlyArray<string>) => parts.join("/"),
       },
@@ -671,7 +671,7 @@ describe("PreviewManager", () => {
     (existing) =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const dir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-download-test-" });
+        const dir = yield* fs.makeTempDirectoryScoped({ prefix: "better-download-test-" });
         const downloads = `${dir}/downloads`;
         yield* fs.makeDirectory(downloads);
         using _downloads = vi.spyOn(app, "getPath").mockReturnValue(downloads);
@@ -2602,7 +2602,7 @@ describe("PreviewManager", () => {
               id,
               method: "Input.insertText",
               params: { text: "x" },
-              sessionId: "nowo-preview-page",
+              sessionId: "better-preview-page",
             }),
           }),
         );
@@ -2698,7 +2698,7 @@ describe("PreviewManager", () => {
             message: JSON.stringify({
               id: 1,
               method: "Page.captureScreenshot",
-              sessionId: "nowo-preview-page",
+              sessionId: "better-preview-page",
             }),
           }),
         );
@@ -2772,7 +2772,7 @@ describe("PreviewManager", () => {
               id: 1,
               method: "Runtime.evaluate",
               params: { expression: "document.querySelector('a').click()" },
-              sessionId: "nowo-preview-page",
+              sessionId: "better-preview-page",
             }),
           }),
         );
@@ -3910,7 +3910,7 @@ describe("PreviewManager", () => {
     ) =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const dir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-preview-artifacts-test-" });
+        const dir = yield* fs.makeTempDirectoryScoped({ prefix: "better-preview-artifacts-test-" });
         return yield* Effect.gen(function* () {
           const manager = yield* PreviewManager.PreviewManager;
           return yield* use(manager, dir, fs);
@@ -4126,20 +4126,20 @@ describe("PreviewManager", () => {
     withManager((manager) =>
       Effect.gen(function* () {
         yield* manager.revealArtifact(
-          "/tmp/nowo/dev/browser-artifacts/browser-screenshot-test.png",
+          "/tmp/better/dev/browser-artifacts/browser-screenshot-test.png",
         );
 
         expect(showItemInFolder).toHaveBeenCalledWith(
-          "/tmp/nowo/dev/browser-artifacts/browser-screenshot-test.png",
+          "/tmp/better/dev/browser-artifacts/browser-screenshot-test.png",
         );
-        const exit = yield* Effect.exit(manager.revealArtifact("/tmp/nowo/dev/settings.json"));
+        const exit = yield* Effect.exit(manager.revealArtifact("/tmp/better/dev/settings.json"));
         expect(Exit.isFailure(exit)).toBe(true);
         if (Exit.isSuccess(exit)) return;
         const error = Option.getOrThrow(Cause.findErrorOption(exit.cause));
         expect(error).toMatchObject({
           _tag: "PreviewArtifactPathOutsideDirectoryError",
-          artifactPath: "/tmp/nowo/dev/settings.json",
-          artifactDirectory: "/tmp/nowo/dev/browser-artifacts",
+          artifactPath: "/tmp/better/dev/settings.json",
+          artifactDirectory: "/tmp/better/dev/browser-artifacts",
         });
         expect("cause" in error).toBe(false);
       }),

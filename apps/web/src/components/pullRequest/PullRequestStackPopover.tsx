@@ -2,7 +2,7 @@ import type {
   EnvironmentId,
   PullRequestRef,
   PullRequestStackMembership,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { T, useGT, Var } from "gt-react";
 import { useState } from "react";
 import { usePullRequestStack } from "~/state/usePullRequestStack";

@@ -9,8 +9,8 @@ import {
   WorkflowRunStatus,
   type WorkflowRunSubject,
   WorkflowStep,
-} from "@nowo-code-xd/contracts";
-import { splitsSurrogatePair } from "@nowo-code-xd/shared/assistantCitations";
+} from "@better-code/contracts";
+import { splitsSurrogatePair } from "@better-code/shared/assistantCitations";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -504,7 +504,7 @@ export class WorkflowStore extends Context.Service<
     /** Places given to a queued step whose wait is still not woken: a crash lost the wake. */
     readonly placesUnwoken: Effect.Effect<ReadonlyArray<PlaceRow>>;
   }
->()("nowo/workflows/WorkflowStore") {}
+>()("better-code/workflows/WorkflowStore") {}
 
 /** A place in a pool as it was given: `state` is what it was before, `queued` or `returning`. */
 export interface PlaceRow {

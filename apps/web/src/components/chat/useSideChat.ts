@@ -1,24 +1,24 @@
 import { msg } from "gt-react";
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import {
   CommandId,
   type ModelSelection,
   type RuntimeMode,
   type ScopedThreadRef,
-} from "@nowo-code-xd/contracts";
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import type { StartThreadTurnInput } from "@nowo-code-xd/client-runtime/operations";
+} from "@better-code/contracts";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
+import type { StartThreadTurnInput } from "@better-code/client-runtime/operations";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   isAtomCommandOutcomeUnknown,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import {
   makeUnconfirmedSideChatForks,
   sideChatHasStarted,
-} from "@nowo-code-xd/client-runtime/unconfirmed-side-chat-fork";
+} from "@better-code/client-runtime/unconfirmed-side-chat-fork";
 import { useRef } from "react";
 
 import { newMessageId, newThreadId, randomUUID } from "~/lib/utils";
@@ -91,7 +91,7 @@ export function useSideChat(input: {
         commandId,
         sourceThreadId: threadRef.threadId,
         targetThreadId,
-        // oxlint-disable-next-line nowocodexd/no-untranslated-copy -- stored on the server as the thread title, shared by every viewer
+        // oxlint-disable-next-line bettercode/no-untranslated-copy -- stored on the server as the thread title, shared by every viewer
         title: "Side chat",
       },
     });

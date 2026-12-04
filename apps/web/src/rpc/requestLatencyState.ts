@@ -1,4 +1,4 @@
-import { WS_METHODS } from "@nowo-code-xd/contracts";
+import { WS_METHODS } from "@better-code/contracts";
 import { Atom } from "effect/reactivity";
 
 import { appAtomRegistry } from "./atomRegistry";

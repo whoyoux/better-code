@@ -4,9 +4,9 @@ import {
   normalizeProviderAccentColor,
   providerAccentForegroundColor,
   providerInstanceInitials,
-} from "@nowo-code-xd/client-runtime/state/provider-instance-display";
+} from "@better-code/client-runtime/state/provider-instance-display";
 
-import { ProviderDriverKind } from "@nowo-code-xd/contracts";
+import { ProviderDriverKind } from "@better-code/contracts";
 import {
   AnthropicIcon,
   AntigravityIcon,

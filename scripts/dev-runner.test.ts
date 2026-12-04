@@ -5,8 +5,8 @@ import * as NodeFS from "node:fs";
 import * as NodeNet from "node:net";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
-import * as NetService from "@nowo-code-xd/shared/Net";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as NetService from "@better-code/shared/Net";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import { afterAll, assert, describe, it } from "@effect/vitest";
 import * as ByteSize from "effect/ByteSize";
 import * as Cause from "effect/Cause";
@@ -62,12 +62,12 @@ function mockProcess(exit: number | PlatformError.PlatformError) {
 }
 
 // The runner locks its home on disk, so tests never point it at a shared path.
-const devServerHome = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "nowocodexd-dev-runner-"));
+const devServerHome = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "bettercode-dev-runner-"));
 afterAll(() => NodeFS.rmSync(devServerHome, { recursive: true, force: true }));
 
 const devServerInput = {
   mode: "dev:server",
-  nowoHome: devServerHome,
+  betterHome: devServerHome,
   browser: undefined,
   autoBootstrapProjectFromCwd: undefined,
   logWebSocketEvents: undefined,
@@ -85,10 +85,10 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
     it.effect("forwards the reusable auth token to web dev and removes it for desktop", () =>
       Effect.gen(function* () {
         const input = {
-          baseEnv: { NOWOCODEXD_DEV_AUTH_TOKEN: "reusable-dev-auth-token-that-is-long-enough" },
+          baseEnv: { BETTERCODE_DEV_AUTH_TOKEN: "reusable-dev-auth-token-that-is-long-enough" },
           serverOffset: 0,
           webOffset: 0,
-          nowoHome: undefined,
+          betterHome: undefined,
           browser: undefined,
           autoBootstrapProjectFromCwd: undefined,
           logWebSocketEvents: undefined,
@@ -99,8 +99,8 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         const web = yield* createDevRunnerEnv({ ...input, mode: "dev" });
         const desktop = yield* createDevRunnerEnv({ ...input, mode: "dev:desktop" });
 
-        assert.equal(web.NOWOCODEXD_DEV_AUTH_TOKEN, input.baseEnv.NOWOCODEXD_DEV_AUTH_TOKEN);
-        assert.equal(desktop.NOWOCODEXD_DEV_AUTH_TOKEN, undefined);
+        assert.equal(web.BETTERCODE_DEV_AUTH_TOKEN, input.baseEnv.BETTERCODE_DEV_AUTH_TOKEN);
+        assert.equal(desktop.BETTERCODE_DEV_AUTH_TOKEN, undefined);
       }),
     );
 
@@ -110,7 +110,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           mode: "dev",
           serverOffset: 0,
           webOffset: 0,
-          nowoHome: undefined,
+          betterHome: undefined,
           browser: undefined,
           autoBootstrapProjectFromCwd: undefined,
           logWebSocketEvents: undefined,
@@ -121,11 +121,11 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         const byDefault = yield* createDevRunnerEnv({ ...input, baseEnv: {} });
         const optedIn = yield* createDevRunnerEnv({
           ...input,
-          baseEnv: { NOWOCODEXD_TELEMETRY_ENABLED: "true" },
+          baseEnv: { BETTERCODE_TELEMETRY_ENABLED: "true" },
         });
 
-        assert.equal(byDefault.NOWOCODEXD_TELEMETRY_ENABLED, "false");
-        assert.equal(optedIn.NOWOCODEXD_TELEMETRY_ENABLED, "true");
+        assert.equal(byDefault.BETTERCODE_TELEMETRY_ENABLED, "false");
+        assert.equal(optedIn.BETTERCODE_TELEMETRY_ENABLED, "true");
       }),
     );
 
@@ -134,12 +134,12 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         const env = yield* createDevRunnerEnv({
           mode: "dev",
           baseEnv: {
-            NOWO_SERVICE_LAUNCHER_CONTEXT: '{"childVersion":"9.9.9"}',
-            NOWO_BOOT_SERVICE_UNIT: "nowocodexd.service",
+            BETTER_SERVICE_LAUNCHER_CONTEXT: '{"childVersion":"9.9.9"}',
+            BETTER_BOOT_SERVICE_UNIT: "bettercode.service",
           },
           serverOffset: 0,
           webOffset: 0,
-          nowoHome: undefined,
+          betterHome: undefined,
           browser: undefined,
           autoBootstrapProjectFromCwd: undefined,
           logWebSocketEvents: undefined,
@@ -148,8 +148,8 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           devUrl: undefined,
         });
 
-        assert.equal(env.NOWO_SERVICE_LAUNCHER_CONTEXT, undefined);
-        assert.equal(env.NOWO_BOOT_SERVICE_UNIT, undefined);
+        assert.equal(env.BETTER_SERVICE_LAUNCHER_CONTEXT, undefined);
+        assert.equal(env.BETTER_BOOT_SERVICE_UNIT, undefined);
       }),
     );
 
@@ -165,7 +165,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             },
             serverOffset: 0,
             webOffset: 0,
-            nowoHome: undefined,
+            betterHome: undefined,
             browser: undefined,
             autoBootstrapProjectFromCwd: undefined,
             logWebSocketEvents: undefined,
@@ -176,8 +176,8 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
 
           assert.equal(env.VITE_HTTP_URL, undefined);
           assert.equal(env.VITE_WS_URL, undefined);
-          assert.equal(env.NOWOCODEXD_PORT, "13773");
-          assert.equal(env.NOWOCODEXD_SINGLE_ORIGIN_DEV, "1");
+          assert.equal(env.BETTERCODE_PORT, "13773");
+          assert.equal(env.BETTERCODE_SINGLE_ORIGIN_DEV, "1");
         }),
     );
 
@@ -188,7 +188,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           baseEnv: { HOST: "0.0.0.0" },
           serverOffset: 0,
           webOffset: 0,
-          nowoHome: undefined,
+          betterHome: undefined,
           browser: undefined,
           autoBootstrapProjectFromCwd: undefined,
           logWebSocketEvents: undefined,
@@ -202,19 +202,19 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
     );
 
     it.effect(
-      "drops an inherited NOWOCODEXD_HOST and NOWOCODEXD_LAN from a parent Nowo server",
+      "drops an inherited BETTERCODE_HOST and BETTERCODE_LAN from a parent Better server",
       () =>
         Effect.gen(function* () {
           const env = yield* createDevRunnerEnv({
             mode: "dev",
             baseEnv: {
-              NOWOCODEXD_PORT: "3773",
-              NOWOCODEXD_HOST: "0.0.0.0",
-              NOWOCODEXD_LAN: "true",
+              BETTERCODE_PORT: "3773",
+              BETTERCODE_HOST: "0.0.0.0",
+              BETTERCODE_LAN: "true",
             },
             serverOffset: 0,
             webOffset: 0,
-            nowoHome: undefined,
+            betterHome: undefined,
             browser: undefined,
             autoBootstrapProjectFromCwd: undefined,
             logWebSocketEvents: undefined,
@@ -223,15 +223,15 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             devUrl: undefined,
           });
 
-          assert.equal(env.NOWOCODEXD_PORT, "13773");
-          assert.equal(env.NOWOCODEXD_HOST, undefined);
-          assert.equal(env.NOWOCODEXD_LAN, undefined);
+          assert.equal(env.BETTERCODE_PORT, "13773");
+          assert.equal(env.BETTERCODE_HOST, undefined);
+          assert.equal(env.BETTERCODE_LAN, undefined);
         }),
     );
   });
 
   describe("cli", () => {
-    it("ignores the parent Nowo server's NOWOCODEXD_PORT and NOWOCODEXD_HOST", () => {
+    it("ignores the parent Better server's BETTERCODE_PORT and BETTERCODE_HOST", () => {
       const result = NodeChildProcess.spawnSync(
         process.execPath,
         ["scripts/dev-runner.ts", "dev:server", "--dry-run"],
@@ -240,8 +240,8 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           encoding: "utf8",
           env: {
             ...process.env,
-            NOWOCODEXD_PORT: "3773",
-            NOWOCODEXD_HOST: "0.0.0.0",
+            BETTERCODE_PORT: "3773",
+            BETTERCODE_HOST: "0.0.0.0",
           },
         },
       );
@@ -555,7 +555,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             Effect.provideService(FileSystem.FileSystem, {
               ...fs,
               exists: (file) =>
-                NodePath.basename(file) === "nowo-resource-monitor"
+                NodePath.basename(file) === "better-resource-monitor"
                   ? Effect.succeed(
                       built !== undefined && NodePath.basename(NodePath.dirname(file)) === built,
                     )
@@ -577,14 +577,14 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         }),
     );
 
-    it.effect("ignores an ambient NOWOCODEXD_HOME when no home is resolved", () =>
+    it.effect("ignores an ambient BETTERCODE_HOME when no home is resolved", () =>
       Effect.gen(function* () {
         const env = yield* createDevRunnerEnv({
           mode: "dev",
-          baseEnv: { NOWOCODEXD_HOME: "/home/user/.nowocodexd" },
+          baseEnv: { BETTERCODE_HOME: "/home/user/.bettercode" },
           serverOffset: 0,
           webOffset: 0,
-          nowoHome: undefined,
+          betterHome: undefined,
           browser: undefined,
           autoBootstrapProjectFromCwd: undefined,
           logWebSocketEvents: undefined,
@@ -593,20 +593,20 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           devUrl: undefined,
         });
 
-        assert.equal(env.NOWOCODEXD_HOME, undefined);
+        assert.equal(env.BETTERCODE_HOME, undefined);
       }),
     );
 
-    it.effect("expands a home-relative Nowo home the way the server does", () =>
+    it.effect("expands a home-relative Better home the way the server does", () =>
       Effect.gen(function* () {
         const path = yield* Path.Path;
-        const homeFor = (nowoHome: string) =>
+        const homeFor = (betterHome: string) =>
           createDevRunnerEnv({
             mode: "dev",
             baseEnv: {},
             serverOffset: 0,
             webOffset: 0,
-            nowoHome,
+            betterHome,
             browser: undefined,
             autoBootstrapProjectFromCwd: undefined,
             logWebSocketEvents: undefined,
@@ -615,19 +615,19 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             devUrl: undefined,
           }).pipe(
             Effect.provideService(HostProcess.HomeDirectory, "/home/dev"),
-            Effect.map((env) => env.NOWOCODEXD_HOME),
+            Effect.map((env) => env.BETTERCODE_HOME),
           );
 
-        assert.equal(yield* homeFor("~/nowo-dev"), path.join("/home/dev", "nowo-dev"));
+        assert.equal(yield* homeFor("~/better-dev"), path.join("/home/dev", "better-dev"));
         assert.equal(yield* homeFor("~"), "/home/dev");
-        assert.equal(yield* homeFor("~\\nowo-dev"), path.join("/home/dev", "nowo-dev"));
-        assert.equal(yield* homeFor("  ~/nowo-dev  "), path.join("/home/dev", "nowo-dev"));
-        assert.equal(yield* homeFor("~someone/nowo-dev"), path.resolve("~someone/nowo-dev"));
-        assert.equal(yield* homeFor("relative/nowo-dev"), path.resolve("relative/nowo-dev"));
-        assert.equal(yield* homeFor("/tmp/nowo-dev"), path.resolve("/tmp/nowo-dev"));
-        // An explicit ~/.nowocodexd would put state in the live userdata; leaving it implicit selects ~/.nowocodexd/dev.
-        assert.equal(yield* homeFor("~/.nowocodexd"), undefined);
-        assert.equal(yield* homeFor("/home/dev/.nowocodexd/"), undefined);
+        assert.equal(yield* homeFor("~\\better-dev"), path.join("/home/dev", "better-dev"));
+        assert.equal(yield* homeFor("  ~/better-dev  "), path.join("/home/dev", "better-dev"));
+        assert.equal(yield* homeFor("~someone/better-dev"), path.resolve("~someone/better-dev"));
+        assert.equal(yield* homeFor("relative/better-dev"), path.resolve("relative/better-dev"));
+        assert.equal(yield* homeFor("/tmp/better-dev"), path.resolve("/tmp/better-dev"));
+        // An explicit ~/.bettercode would put state in the live userdata; leaving it implicit selects ~/.bettercode/dev.
+        assert.equal(yield* homeFor("~/.bettercode"), undefined);
+        assert.equal(yield* homeFor("/home/dev/.bettercode/"), undefined);
       }),
     );
 
@@ -662,7 +662,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
     // A shared origin means a remote browser, where unbundled dev's
     // per-module waterfall pays a tailnet round trip per import level. The
     // runner defaults bundled dev on for the spawned stack, but only
-    // defaults: an explicit NOWOCODEXD_BUNDLED_DEV (even "0") must pass through.
+    // defaults: an explicit BETTERCODE_BUNDLED_DEV (even "0") must pass through.
     describe("--share spawn wiring", () => {
       const shareSpawned = (input: {
         readonly ambientBundledDev?: string | undefined;
@@ -729,17 +729,17 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
               HostProcess.Environment,
               input.ambientBundledDev === undefined
                 ? {}
-                : { NOWOCODEXD_BUNDLED_DEV: input.ambientBundledDev },
+                : { BETTERCODE_BUNDLED_DEV: input.ambientBundledDev },
             ),
           );
 
           return { env: captured, vpArgs, tailscaleCalls };
         });
 
-      it.effect("keeps an explicit NOWOCODEXD_BUNDLED_DEV=0 opt-out", () =>
+      it.effect("keeps an explicit BETTERCODE_BUNDLED_DEV=0 opt-out", () =>
         Effect.gen(function* () {
           const { env } = yield* shareSpawned({ ambientBundledDev: "0" });
-          assert.equal(env?.NOWOCODEXD_BUNDLED_DEV, "0");
+          assert.equal(env?.BETTERCODE_BUNDLED_DEV, "0");
         }),
       );
 
@@ -747,13 +747,13 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         Effect.gen(function* () {
           const { env, vpArgs, tailscaleCalls } = yield* shareSpawned({ built: true });
           assert.include(vpArgs, "dev:built");
-          assert.equal(env?.NOWOCODEXD_BUILT_DEV, "1");
-          assert.equal(env?.NOWOCODEXD_BUNDLED_DEV, undefined);
+          assert.equal(env?.BETTERCODE_BUILT_DEV, "1");
+          assert.equal(env?.BETTERCODE_BUNDLED_DEV, undefined);
           assert.equal(env?.VITE_DEV_SERVER_URL, `https://host.example.ts.net:${env?.PORT}/`);
           const serve = tailscaleCalls.find((args) => args.includes("--bg"));
           assert.deepEqual(serve?.slice(-2), [
             `--https=${env?.PORT}`,
-            `http://127.0.0.1:${env?.NOWOCODEXD_PORT}`,
+            `http://127.0.0.1:${env?.BETTERCODE_PORT}`,
           ]);
         }),
       );
@@ -762,7 +762,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         Effect.gen(function* () {
           const { env, tailscaleCalls } = yield* shareSpawned({ built: true, host: "::1" });
           const serve = tailscaleCalls.find((args) => args.includes("--bg"));
-          assert.equal(serve?.at(-1), `http://[::1]:${env?.NOWOCODEXD_PORT}`);
+          assert.equal(serve?.at(-1), `http://[::1]:${env?.BETTERCODE_PORT}`);
         }),
       );
 
@@ -771,7 +771,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         Effect.gen(function* () {
           const { env, tailscaleCalls } = yield* shareSpawned({ built: true, host: "localhost" });
           const serve = tailscaleCalls.find((args) => args.includes("--bg"));
-          assert.equal(serve?.at(-1), `http://localhost:${env?.NOWOCODEXD_PORT}`);
+          assert.equal(serve?.at(-1), `http://localhost:${env?.BETTERCODE_PORT}`);
         }),
       );
 
@@ -780,7 +780,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           const { env, vpArgs, tailscaleCalls } = yield* shareSpawned({});
           assert.include(vpArgs, "dev");
           assert.notInclude(vpArgs, "dev:built");
-          assert.equal(env?.NOWOCODEXD_BUNDLED_DEV, "1");
+          assert.equal(env?.BETTERCODE_BUNDLED_DEV, "1");
           const serve = tailscaleCalls.find((args) => args.includes("--bg"));
           assert.equal(serve?.at(-1), `http://localhost:${env?.PORT}`);
         }),
@@ -841,10 +841,10 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
       });
     });
 
-    describe("nowo home precedence", () => {
+    describe("better home precedence", () => {
       const makeWorktree = Effect.acquireRelease(
         Effect.sync(() => {
-          const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "nowo-devrunner-"));
+          const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "better-devrunner-"));
           NodeFS.writeFileSync(
             NodePath.join(root, ".git"),
             "gitdir: /elsewhere/.git/worktrees/x\n",
@@ -855,7 +855,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
       );
 
       const spawnedHome = (input: {
-        readonly nowoHome: string | undefined;
+        readonly betterHome: string | undefined;
         readonly cwd: string;
         readonly ambientHome: string | undefined;
       }) =>
@@ -873,19 +873,19 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             }),
           );
 
-          yield* runDevRunnerWithInput({ ...devServerInput, nowoHome: input.nowoHome }).pipe(
+          yield* runDevRunnerWithInput({ ...devServerInput, betterHome: input.betterHome }).pipe(
             Effect.provide(Layer.mergeAll(emptyConfigLayer, netServiceLayer, spawnerLayer)),
             Effect.provideService(HostProcess.Platform, "linux"),
             Effect.provideService(HostProcess.WorkingDirectory, input.cwd),
-            // No ~/.nowocodexd here, so these runs never seed from this machine's install.
+            // No ~/.bettercode here, so these runs never seed from this machine's install.
             Effect.provideService(HostProcess.HomeDirectory, NodePath.join(input.cwd, "home")),
             Effect.provideService(
               HostProcess.Environment,
-              input.ambientHome === undefined ? {} : { NOWOCODEXD_HOME: input.ambientHome },
+              input.ambientHome === undefined ? {} : { BETTERCODE_HOME: input.ambientHome },
             ),
           );
 
-          return captured?.NOWOCODEXD_HOME;
+          return captured?.BETTERCODE_HOME;
         });
 
       it.effect("prefers an explicit --home-dir over the worktree default", () =>
@@ -893,7 +893,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           const path = yield* Path.Path;
           const root = yield* makeWorktree;
           const home = yield* spawnedHome({
-            nowoHome: path.join(root, "explicit-home"),
+            betterHome: path.join(root, "explicit-home"),
             cwd: root,
             ambientHome: path.join(root, "ambient-home"),
           });
@@ -906,34 +906,34 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           const path = yield* Path.Path;
           const root = yield* makeWorktree;
           const home = yield* spawnedHome({
-            nowoHome: "   ",
+            betterHome: "   ",
             cwd: root,
             ambientHome: path.join(root, "ambient-home"),
           });
-          assert.equal(home, path.join(path.resolve(root), ".nowocodexd"));
+          assert.equal(home, path.join(path.resolve(root), ".bettercode"));
         }).pipe(Effect.scoped),
       );
 
-      it.effect("prefers the worktree .nowocodexd over an ambient NOWOCODEXD_HOME", () =>
+      it.effect("prefers the worktree .bettercode over an ambient BETTERCODE_HOME", () =>
         Effect.gen(function* () {
           const path = yield* Path.Path;
           const root = yield* makeWorktree;
           const home = yield* spawnedHome({
-            nowoHome: undefined,
+            betterHome: undefined,
             cwd: root,
             ambientHome: path.join(root, "ambient-home"),
           });
-          assert.equal(home, path.join(path.resolve(root), ".nowocodexd"));
+          assert.equal(home, path.join(path.resolve(root), ".bettercode"));
         }).pipe(Effect.scoped),
       );
 
-      it.effect("seeds a worktree database from ~/.nowocodexd only when it has none", () =>
+      it.effect("seeds a worktree database from ~/.bettercode only when it has none", () =>
         Effect.gen(function* () {
           const path = yield* Path.Path;
           const root = yield* makeWorktree;
           const home = path.join(root, "home");
-          NodeFS.mkdirSync(path.join(home, ".nowocodexd", "userdata"), { recursive: true });
-          NodeFS.writeFileSync(path.join(home, ".nowocodexd", "userdata", "statev2.sqlite"), "");
+          NodeFS.mkdirSync(path.join(home, ".bettercode", "userdata"), { recursive: true });
+          NodeFS.writeFileSync(path.join(home, ".bettercode", "userdata", "statev2.sqlite"), "");
 
           const spawnedArgs = (seed: boolean | undefined) =>
             Effect.gen(function* () {
@@ -947,7 +947,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
                   return Effect.succeed(mockProcess(0));
                 }),
               );
-              yield* runDevRunnerWithInput({ ...devServerInput, nowoHome: undefined, seed }).pipe(
+              yield* runDevRunnerWithInput({ ...devServerInput, betterHome: undefined, seed }).pipe(
                 Effect.provide(Layer.mergeAll(emptyConfigLayer, netServiceLayer, spawnerLayer)),
                 Effect.provideService(HostProcess.Platform, "linux"),
                 Effect.provideService(HostProcess.WorkingDirectory, root),
@@ -965,12 +965,12 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           const [seedArgs] = yield* spawnedArgs(undefined);
           assert.includeMembers(
             [...(seedArgs ?? [])],
-            ["--base-dir", path.join(root, ".nowocodexd")],
+            ["--base-dir", path.join(root, ".bettercode")],
           );
 
           // Either database means the worktree already has data.
           for (const name of ["state.sqlite", "statev2.sqlite"]) {
-            const file = path.join(root, ".nowocodexd", "userdata", name);
+            const file = path.join(root, ".bettercode", "userdata", name);
             NodeFS.mkdirSync(path.dirname(file), { recursive: true });
             NodeFS.writeFileSync(file, "");
             assert.deepStrictEqual(yield* spawnedArgs(undefined), []);
@@ -991,7 +991,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             const path = yield* Path.Path;
             const root = yield* makeWorktree;
             const home = path.join(root, "home");
-            const source = path.join(home, ".nowocodexd", "userdata", "statev2.sqlite");
+            const source = path.join(home, ".bettercode", "userdata", "statev2.sqlite");
             NodeFS.mkdirSync(path.dirname(source), { recursive: true });
             NodeFS.writeFileSync(source, "");
             const spawned: Array<ReadonlyArray<string>> = [];
@@ -1004,7 +1004,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
               }),
             );
 
-            yield* runDevRunnerWithInput({ ...devServerInput, nowoHome: undefined }).pipe(
+            yield* runDevRunnerWithInput({ ...devServerInput, betterHome: undefined }).pipe(
               Effect.provide([
                 emptyConfigLayer,
                 netServiceLayer,
@@ -1038,7 +1038,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             );
             assert.deepStrictEqual(spawned.at(-1), [
               "run",
-              "--filter=nowo",
+              "--filter=better",
               "dev",
               ...devServerInput.runArgs,
             ]);
@@ -1053,13 +1053,13 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           }).pipe(Effect.scoped),
       );
 
-      it.effect("falls back to an ambient NOWOCODEXD_HOME outside a worktree", () =>
+      it.effect("falls back to an ambient BETTERCODE_HOME outside a worktree", () =>
         Effect.gen(function* () {
           const path = yield* Path.Path;
           const root = yield* makeWorktree;
           const ambientHome = path.join(root, "ambient-home");
           const home = yield* spawnedHome({
-            nowoHome: undefined,
+            betterHome: undefined,
             cwd: NodeOS.tmpdir(),
             ambientHome,
           });

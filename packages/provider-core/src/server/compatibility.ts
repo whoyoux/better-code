@@ -1,7 +1,7 @@
 import type {
   ProviderDriverKind,
   ServerProviderCompatibilityAdvisory,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 
 /** Rates a detected provider version against the host's compatibility policy. */
@@ -22,5 +22,5 @@ export function brokenVersionDetail(input: {
   if (input.advisory?.status !== "broken") return undefined;
   const target =
     input.advisory.recommendedVersion ?? input.advisory.recommendedRange ?? "a newer version";
-  return `${input.name} ${input.version} does not work with this Nowo Code release. ${input.action ?? `Update ${input.name}`} to ${target}, then retry.`;
+  return `${input.name} ${input.version} does not work with this Better Code release. ${input.action ?? `Update ${input.name}`} to ${target}, then retry.`;
 }

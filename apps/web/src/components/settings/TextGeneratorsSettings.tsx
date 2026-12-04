@@ -6,8 +6,8 @@ import {
   type ServerProvider,
   TextGeneratorConfig,
   type TextGeneratorModel,
-} from "@nowo-code-xd/contracts";
-import { pickModelSelection } from "@nowo-code-xd/shared/model";
+} from "@better-code/contracts";
+import { pickModelSelection } from "@better-code/shared/model";
 import { AsyncResult } from "effect/reactivity";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

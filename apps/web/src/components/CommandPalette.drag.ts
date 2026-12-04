@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@nowo-code-xd/contracts";
+import type { ScopedThreadRef } from "@better-code/contracts";
 import { flushSync } from "react-dom";
 import { dispatchCommandPalette } from "../commandPaletteStore";
 import { SidebarPointerSensor } from "./Sidebar.pointer";

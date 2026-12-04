@@ -1,4 +1,4 @@
-import type { ThreadPullRequestKey, ThreadPullRequestLink } from "@nowo-code-xd/contracts";
+import type { ThreadPullRequestKey, ThreadPullRequestLink } from "@better-code/contracts";
 
 import { foldPullRequestCompletionSearch } from "./pullRequestComposerTrigger.ts";
 import { visibleThreadPullRequests } from "./threadPullRequests.ts";

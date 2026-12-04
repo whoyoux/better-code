@@ -4,10 +4,10 @@ import {
   type SecretProviderConfig,
   type SecretProviderId,
   type SecretProviderKind,
-} from "@nowo-code-xd/contracts";
-import { builtInSecretProviderDefinitions } from "@nowo-code-xd/secret-provider-definitions/registry";
-import { invalidSecretReferenceText } from "@nowo-code-xd/client-runtime/secret-request";
-import { hasFeatureFlag } from "@nowo-code-xd/client-runtime/state/server";
+} from "@better-code/contracts";
+import { builtInSecretProviderDefinitions } from "@better-code/secret-provider-definitions/registry";
+import { invalidSecretReferenceText } from "@better-code/client-runtime/secret-request";
+import { hasFeatureFlag } from "@better-code/client-runtime/state/server";
 import { useAtomValue } from "@effect/atom-react";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

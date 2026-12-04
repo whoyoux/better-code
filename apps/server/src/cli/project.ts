@@ -6,11 +6,11 @@ import {
   type ProjectMutation,
   type ProjectSnapshot,
   ProjectId,
-} from "@nowo-code-xd/contracts";
-import { expandHomePath } from "@nowo-code-xd/provider-core/server/pathExpansion";
-import { splitsSurrogatePair } from "@nowo-code-xd/shared/assistantCitations";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { normalizeProjectPathForComparison } from "@nowo-code-xd/shared/path";
+} from "@better-code/contracts";
+import { expandHomePath } from "@better-code/provider-core/server/pathExpansion";
+import { splitsSurrogatePair } from "@better-code/shared/assistantCitations";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { normalizeProjectPathForComparison } from "@better-code/shared/path";
 import * as Console from "effect/Console";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -34,7 +34,7 @@ import * as ProjectFaviconResolver from "../project/ProjectFaviconResolver.ts";
 import * as RepositoryIdentityResolver from "../project/RepositoryIdentityResolver.ts";
 import * as ProjectService from "../project/ProjectService.ts";
 import { projectMutationOperation } from "../project/ProjectMutation.ts";
-import * as NowoProjectFileLoader from "../project/NowoProjectFileLoader.ts";
+import * as BetterProjectFileLoader from "../project/BetterProjectFileLoader.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
 import { discoverFolders, mergeProjectFolders } from "../workspace/WorkspaceFolders.ts";
@@ -226,7 +226,7 @@ const makeProjectCliRuntimeLayer = (layerProjectService: typeof RuntimeLayer.lay
     Layer.provideMerge(
       ProjectFaviconResolver.layer.pipe(
         Layer.provide(WorkspacePaths.layer),
-        Layer.provide(NowoProjectFileLoader.layer),
+        Layer.provide(BetterProjectFileLoader.layer),
       ),
     ),
     Layer.provideMerge(WorkspacePaths.layer),

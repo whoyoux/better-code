@@ -16,18 +16,18 @@ import {
   type SourceControlRepositoryVisibility,
   type VcsError,
   type VcsProcessExitFailureKind,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { parseGitRemoteHost } from "@nowo-code-xd/source-control-core/shared/definition";
-import * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { parseGitRemoteHost } from "@better-code/source-control-core/shared/definition";
+import * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
 import {
   decodeGitLabMergeRequestJson,
   decodeGitLabMergeRequestListJson,
   type NormalizedGitLabMergeRequestRecord,
   withSourceProjectPath,
 } from "./gitLabMergeRequests.ts";
-import * as SourceControlProvider from "@nowo-code-xd/source-control-core/server/SourceControlProvider";
+import * as SourceControlProvider from "@better-code/source-control-core/server/SourceControlProvider";
 
 const DEFAULT_TIMEOUT_MS = 30_000;
 const isVcsProcessExitError = Schema.is(VcsProcessExitError);
@@ -361,7 +361,7 @@ export class GitLabCli extends Context.Service<
       readonly force?: boolean;
     }) => Effect.Effect<void, GitLabCliError>;
   }
->()("@nowo-code-xd/source-control-gitlab/server/GitLabCli") {}
+>()("@better-code/source-control-gitlab/server/GitLabCli") {}
 
 // The create-MR endpoint has no draft attribute; GitLab reads the draft marker from the title.
 // Same markers and case rule as glab's `EnsureTitlePrefix`.

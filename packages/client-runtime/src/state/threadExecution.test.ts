@@ -14,10 +14,10 @@ import {
   type OrchestrationV2ExecutionNode,
   type OrchestrationV2RunStatus,
   type OrchestrationV2RuntimeRequest,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
-import { createModelCapabilities, createModelSelection } from "@nowo-code-xd/shared/model";
-import { usageLimitBlockedRun } from "@nowo-code-xd/shared/orchestrationV2ThreadError";
+import { createModelCapabilities, createModelSelection } from "@better-code/shared/model";
+import { usageLimitBlockedRun } from "@better-code/shared/orchestrationV2ThreadError";
 import { mFallback, type Msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 import { describe, expect, it } from "vite-plus/test";
@@ -794,7 +794,7 @@ describe("deriveProviderSubagentStatus", () => {
     nodes: [root],
   });
 
-  it("leaves Nowo delegated tasks and ordinary threads alone", () => {
+  it("leaves Better delegated tasks and ordinary threads alone", () => {
     expect(deriveProviderSubagentStatus(child("mcp"))).toBeNull();
     expect(deriveProviderSubagentStatus({ ...v2Projection, nodes: [root] })).toBeNull();
   });

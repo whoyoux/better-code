@@ -1,4 +1,4 @@
-import { type OrchestrationV2Command, WS_METHODS } from "@nowo-code-xd/contracts";
+import { type OrchestrationV2Command, WS_METHODS } from "@better-code/contracts";
 
 export interface FeatureUsage {
   readonly feature: string;

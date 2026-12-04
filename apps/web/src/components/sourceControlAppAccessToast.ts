@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
-import { appSignInTargetForRemote } from "@nowo-code-xd/client-runtime/source-control-clients";
-import { runAtomCommand } from "@nowo-code-xd/client-runtime/state/runtime";
+import type { EnvironmentId } from "@better-code/contracts";
+import { appSignInTargetForRemote } from "@better-code/client-runtime/source-control-clients";
+import { runAtomCommand } from "@better-code/client-runtime/state/runtime";
 import { msg } from "gt-react";
 
 import { m } from "../i18n/messages";

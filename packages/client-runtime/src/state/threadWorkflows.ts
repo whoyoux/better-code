@@ -3,9 +3,9 @@ import {
   isCompactionCommandMessage,
   type OrchestrationV2ProjectedTurnItem,
   type OrchestrationV2ProviderCapabilities,
-} from "@nowo-code-xd/contracts";
-import { copySorted } from "@nowo-code-xd/shared/Array";
-import { isSlashCommand } from "@nowo-code-xd/shared/composerTrigger";
+} from "@better-code/contracts";
+import { copySorted } from "@better-code/shared/Array";
+import { isSlashCommand } from "@better-code/shared/composerTrigger";
 import { mFallback, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

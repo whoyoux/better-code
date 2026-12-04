@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@nowo-code-xd/contracts";
-import { PrimaryConnectionTarget } from "@nowo-code-xd/client-runtime/connection";
+import { EnvironmentId } from "@better-code/contracts";
+import { PrimaryConnectionTarget } from "@better-code/client-runtime/connection";
 import * as DateTime from "effect/DateTime";
 import { Option } from "effect";
 import { describe, expect, it, vi } from "vite-plus/test";

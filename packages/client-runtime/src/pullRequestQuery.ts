@@ -1,5 +1,5 @@
-import type { PullRequestListFilters } from "@nowo-code-xd/contracts";
-import { splitsSurrogatePair } from "@nowo-code-xd/shared/assistantCitations";
+import type { PullRequestListFilters } from "@better-code/contracts";
+import { splitsSurrogatePair } from "@better-code/shared/assistantCitations";
 
 const REVIEW_VALUES: Record<string, PullRequestListFilters["review"]> = {
   approved: "approved",

@@ -1,4 +1,4 @@
-import { type OrchestrationV2TurnItem } from "@nowo-code-xd/contracts";
+import { type OrchestrationV2TurnItem } from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 
 export function subagentGroupTiming(

@@ -3,8 +3,8 @@ import {
   excerptRows,
   fileDiffRows,
   rowsToPatch,
-} from "@nowo-code-xd/client-runtime/review-guide-tour";
-import { EnvironmentId } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/review-guide-tour";
+import { EnvironmentId } from "@better-code/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { expect, it } from "vite-plus/test";
 

@@ -1,8 +1,8 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { describe, expect, it } from "@effect/vitest";
-import type { ModelCapabilities } from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { createModelCapabilities } from "@nowo-code-xd/shared/model";
+import type { ModelCapabilities } from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { createModelCapabilities } from "@better-code/shared/model";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
@@ -178,12 +178,12 @@ describe("resolveProviderProbeTimeoutMs", () => {
     "opencode",
     "acp_registry",
   ])("uses only %s's readiness override", (provider) => {
-    const key = `NOWOCODEXD_${provider.toUpperCase()}_PROBE_TIMEOUT_MS`;
+    const key = `BETTERCODE_${provider.toUpperCase()}_PROBE_TIMEOUT_MS`;
     expect(resolveProviderProbeTimeoutMs(provider, 25000, { [key]: "60000" })).toBe(60000);
     expect(resolveProviderProbeTimeoutMs(provider, 25000, { [key]: "1000" })).toBe(25000);
     expect(
       resolveProviderProbeTimeoutMs(provider, 25000, {
-        NOWOCODEXD_OTHER_PROBE_TIMEOUT_MS: "60000",
+        BETTERCODE_OTHER_PROBE_TIMEOUT_MS: "60000",
       }),
     ).toBe(25000);
   });
@@ -192,7 +192,7 @@ describe("resolveProviderProbeTimeoutMs", () => {
     (value) => {
       expect(
         resolveProviderProbeTimeoutMs("claude", 25000, {
-          NOWOCODEXD_CLAUDE_PROBE_TIMEOUT_MS: value,
+          BETTERCODE_CLAUDE_PROBE_TIMEOUT_MS: value,
         }),
       ).toBe(25000);
     },

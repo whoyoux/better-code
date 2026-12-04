@@ -1,32 +1,32 @@
 !include "StrFunc.nsh"
 !ifdef BUILD_UNINSTALLER
   ${UnStrRep}
-  !define NowoStrRep '${UnStrRep}'
+  !define BetterStrRep '${UnStrRep}'
 !else
   ${StrRep}
-  !define NowoStrRep '${StrRep}'
-  Var nowoAppWasRunning
+  !define BetterStrRep '${StrRep}'
+  Var betterAppWasRunning
 !endif
 
 !macro customAppRunningMessages
   !ifndef BUILD_UNINSTALLER
-    StrCpy $nowoAppWasRunning 1
+    StrCpy $betterAppWasRunning 1
   !endif
   Push $0
   Push $1
   ${If} $IsPowerShellAvailable == 0
-    System::Call 'kernel32::SetEnvironmentVariable(t "NOWOCODEXD_INSTALL_DIR", t "$INSTDIR")'
-    nsExec::ExecToStack /TIMEOUT=${POWERSHELL_TIMEOUT_MS} `"$PowerShellPath" -NoProfile -NonInteractive -C "Get-CimInstance -ClassName Win32_Process | Where-Object { $$_.ExecutablePath -and [IO.Path]::GetDirectoryName($$_.ExecutablePath) -eq $$env:NOWOCODEXD_INSTALL_DIR } | ForEach-Object { [IO.Path]::GetFileNameWithoutExtension($$_.ExecutablePath) } | Where-Object { $$_ -in 'Nowo Code (Alpha)', 'Nowo Code', 'Nowo Code (Nightly)' } | Select-Object -First 1 | ForEach-Object { [Console]::Write($$_) }"`
+    System::Call 'kernel32::SetEnvironmentVariable(t "BETTERCODE_INSTALL_DIR", t "$INSTDIR")'
+    nsExec::ExecToStack /TIMEOUT=${POWERSHELL_TIMEOUT_MS} `"$PowerShellPath" -NoProfile -NonInteractive -C "Get-CimInstance -ClassName Win32_Process | Where-Object { $$_.ExecutablePath -and [IO.Path]::GetDirectoryName($$_.ExecutablePath) -eq $$env:BETTERCODE_INSTALL_DIR } | ForEach-Object { [IO.Path]::GetFileNameWithoutExtension($$_.ExecutablePath) } | Where-Object { $$_ -in 'Better Code (Alpha)', 'Better Code', 'Better Code (Nightly)' } | Select-Object -First 1 | ForEach-Object { [Console]::Write($$_) }"`
     Pop $0
     Pop $1
-    System::Call 'kernel32::SetEnvironmentVariable(t "NOWOCODEXD_INSTALL_DIR", p 0)'
+    System::Call 'kernel32::SetEnvironmentVariable(t "BETTERCODE_INSTALL_DIR", p 0)'
     ${If} $0 == 0
-      ${If} $1 == "Nowo Code (Alpha)"
-      ${OrIf} $1 == "Nowo Code"
-      ${OrIf} $1 == "Nowo Code (Nightly)"
-        ${NowoStrRep} $appRunningMessage $appRunningMessage "${PRODUCT_NAME}" $1
-        ${NowoStrRep} $appClosingMessage $appClosingMessage "${PRODUCT_NAME}" $1
-        ${NowoStrRep} $appCannotBeClosedMessage $appCannotBeClosedMessage "${PRODUCT_NAME}" $1
+      ${If} $1 == "Better Code (Alpha)"
+      ${OrIf} $1 == "Better Code"
+      ${OrIf} $1 == "Better Code (Nightly)"
+        ${BetterStrRep} $appRunningMessage $appRunningMessage "${PRODUCT_NAME}" $1
+        ${BetterStrRep} $appClosingMessage $appClosingMessage "${PRODUCT_NAME}" $1
+        ${BetterStrRep} $appCannotBeClosedMessage $appCannotBeClosedMessage "${PRODUCT_NAME}" $1
       ${EndIf}
     ${EndIf}
   ${EndIf}
@@ -47,7 +47,7 @@
   # The template relaunches after a silent install only with --force-run, which WinGet does not pass.
   ${If} ${Silent}
   ${AndIfNot} ${isForceRun}
-  ${AndIf} $nowoAppWasRunning == 1
+  ${AndIf} $betterAppWasRunning == 1
     HideWindow
     ${StdUtils.ExecShellAsUser} $0 "$launchLink" "open" ""
   ${EndIf}

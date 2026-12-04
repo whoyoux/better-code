@@ -1,11 +1,11 @@
-import { DEFAULT_TERMINAL_ID, ThreadId } from "@nowo-code-xd/contracts";
+import { DEFAULT_TERMINAL_ID, ThreadId } from "@better-code/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./better.ts";
 
 const PROBE = String.raw`import { watchFile, writeFileSync } from "node:fs";
 const file = (name) => new URL(name, import.meta.url);
@@ -43,9 +43,9 @@ const LINE = `echo ${"x".repeat(5_000)}`;
 test(
   "A long paste stays intact after answering a startup prompt",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const cwd = await nowo.project("demo", { "startup.mjs": PROBE });
-    const thread = await nowo.thread({
+  async ({ better, app, browser, screen }) => {
+    const cwd = await better.project("demo", { "startup.mjs": PROBE });
+    const thread = await better.thread({
       project: cwd,
       title: "Slow shell startup",
       messages: ["hello"],
@@ -65,20 +65,20 @@ test(
         .pipe(Effect.andThen(fs.chmod(shell, 0o755))),
     );
     await runPromise(
-      rpcClient(NOWO_HOME, app.baseUrl ?? "").pipe(
+      rpcClient(BETTER_HOME, app.baseUrl ?? "").pipe(
         Effect.flatMap((client) =>
           client["terminal.open"]({
             threadId,
             terminalId: DEFAULT_TERMINAL_ID,
             cwd,
-            env: { NOWOCODEXD_TERMINAL_SHELL: shell },
+            env: { BETTERCODE_TERMINAL_SHELL: shell },
           }),
         ),
         Effect.scoped,
       ),
     );
     await expect.poll(() => read("ready")).toBe("ready");
-    await nowo.open(thread);
+    await better.open(thread);
     await screen.getByRole("button", "Toggle terminal drawer").tap();
     const input = screen.getByLabel("Terminal input");
     await expect
@@ -92,7 +92,7 @@ test(
 
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl ?? "");
         const target = { threadId, terminalId: DEFAULT_TERMINAL_ID };
         const long = yield* client["terminal.write"]({ ...target, data: `${LINE}\r` }).pipe(
           Effect.forkScoped({ startImmediately: true }),

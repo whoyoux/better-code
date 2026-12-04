@@ -1,13 +1,13 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@nowo-code-xd/contracts";
-import { writeFakeCli } from "@nowo-code-xd/provider-testing/fakeCli";
+import { ProviderDriverKind, ProviderInstanceId } from "@better-code/contracts";
+import { writeFakeCli } from "@better-code/provider-testing/fakeCli";
 import { expect } from "e2e";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Path from "effect/Path";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { rpcClient, runPromise, test, WEB } from "./better.ts";
 
 const peer = `
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
@@ -48,20 +48,20 @@ for await (const line of createInterface({ input: process.stdin })) {
 test(
   "Provider settings show a Codex CLI login after its home is created",
   WEB,
-  async ({ nowo, app, screen }) => {
-    await nowo.project("demo");
+  async ({ better, app, screen }) => {
+    await better.project("demo");
     const instanceId = ProviderInstanceId.make("codex-login-demo");
     const binaryPath = await runPromise(
       Effect.gen(function* () {
         const path = yield* Path.Path;
-        const homePath = path.join(NOWO_HOME, "fresh-codex-home");
+        const homePath = path.join(BETTER_HOME, "fresh-codex-home");
         const binaryPath = writeFakeCli({
-          directory: path.join(NOWO_HOME, "bin"),
+          directory: path.join(BETTER_HOME, "bin"),
           name: "codex-login-demo",
           source: peer,
           env: { CODEX_HOME: homePath },
         });
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl ?? "");
         yield* client["server.updateSettings"]({
           patch: {
             backgroundActivity: {
@@ -86,7 +86,7 @@ test(
     );
 
     try {
-      await nowo.open(`/settings/providers?instanceId=${instanceId}`);
+      await better.open(`/settings/providers?instanceId=${instanceId}`);
       await screen.getByText("Unavailable", { exact: true }).first().waitFor();
       await runPromise(run(binaryPath, ["login"]));
       try {
@@ -99,7 +99,7 @@ test(
     } finally {
       await runPromise(
         Effect.gen(function* () {
-          const client = yield* rpcClient(NOWO_HOME, app.baseUrl ?? "");
+          const client = yield* rpcClient(BETTER_HOME, app.baseUrl ?? "");
           yield* client["server.updateSettings"]({
             patch: { backgroundActivity: { profile: "balanced", overrides: {} } },
             providerInstanceMutation: { operation: "remove", instanceId },

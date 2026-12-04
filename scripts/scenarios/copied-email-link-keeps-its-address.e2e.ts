@@ -2,17 +2,17 @@
 // The DOM lib types the function this scenario runs in the page.
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 const MESSAGE = "Contact [Support](mailto:support@example.com?subject=Help) for help.";
 
 test(
   "A copied message pastes its labelled email link with the address",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
-    const thread = await nowo.thread({ project, title: "Support", messages: [MESSAGE] });
-    await nowo.open(thread);
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
+    const thread = await better.thread({ project, title: "Support", messages: [MESSAGE] });
+    await better.open(thread);
     // A message sent through the CLI shows collapsed under its sender.
     await screen.getByRole("button", /^Agent Contact/).tap();
     await expect(screen.getByRole("link", "Support")).toBeVisible();

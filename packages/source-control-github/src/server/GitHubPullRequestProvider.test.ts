@@ -3,10 +3,10 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as TestClock from "effect/testing/TestClock";
-import { SourceControlProviderKind, type PullRequestReaction } from "@nowo-code-xd/contracts";
+import { SourceControlProviderKind, type PullRequestReaction } from "@better-code/contracts";
 
 import * as GitHubRequestPolicy from "./GitHubRequestPolicy.ts";
-import * as SourceControlRateLimit from "@nowo-code-xd/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlRateLimit from "@better-code/source-control-core/server/SourceControlRateLimit";
 import * as GitHubPullRequestApi from "./GitHubPullRequestApi.ts";
 import type {
   GitHubPullRequestCore,

@@ -1,16 +1,16 @@
-# Nowo Connect setup
+# Better Connect setup
 
-Deployment and client configuration for Nowo Connect. See [Nowo Connect](../internals/06_nowo-connect.md) for trust boundaries and [infra/relay/README.md](../../infra/relay/README.md#deployment) for relay provisioning.
+Deployment and client configuration for Better Connect. See [Better Connect](../internals/06_better-connect.md) for trust boundaries and [infra/relay/README.md](../../infra/relay/README.md#deployment) for relay provisioning.
 
 ## Public application configuration
 
-Nowo Connect is disabled in a fresh clone. Copy `.env.example` to `.env` for production, or set these public identifiers in `.env` / `.env.local` (process env > `.env.local` > `.env`):
+Better Connect is disabled in a fresh clone. Copy `.env.example` to `.env` for production, or set these public identifiers in `.env` / `.env.local` (process env > `.env.local` > `.env`):
 
 ```dotenv
-NOWOCODEXD_CLERK_PUBLISHABLE_KEY=<publishable key>
-NOWOCODEXD_CLERK_JWT_TEMPLATE=<JWT template name>
-NOWOCODEXD_CLERK_CLI_OAUTH_CLIENT_ID=<public OAuth application client ID>
-NOWOCODEXD_RELAY_URL=https://relay.example.com
+BETTERCODE_CLERK_PUBLISHABLE_KEY=<publishable key>
+BETTERCODE_CLERK_JWT_TEMPLATE=<JWT template name>
+BETTERCODE_CLERK_CLI_OAUTH_CLIENT_ID=<public OAuth application client ID>
+BETTERCODE_RELAY_URL=https://relay.example.com
 ```
 
 `CLERK_SECRET_KEY` belongs only in relay secrets, never in client config. Client and bundled-server builds embed these values at build time; EAS preview/production environments need the publishable key, JWT template, and relay URL.
@@ -24,15 +24,15 @@ Create a public OAuth application in Clerk (authorization code + PKCE):
 1. Redirect URI: `http://127.0.0.1:34338/callback`
 2. Scopes: `openid`, `profile`, `email`, `offline_access`
 3. Enable **Device authorization grant** (required for headless/SSH login; Clerk enables it per account on request).
-4. Set `NOWOCODEXD_CLERK_CLI_OAUTH_CLIENT_ID` to its public client ID.
+4. Set `BETTERCODE_CLERK_CLI_OAUTH_CLIENT_ID` to its public client ID.
 
 ### JWT template
 
-Create a Clerk JWT template named `nowo-relay` with `{ "aud": "nowo-code-relay" }`. Set `NOWOCODEXD_CLERK_JWT_TEMPLATE=nowo-relay` on clients and `CLERK_JWT_AUDIENCE=nowo-code-relay` on the relay.
+Create a Clerk JWT template named `better-relay` with `{ "aud": "better-code-relay" }`. Set `BETTERCODE_CLERK_JWT_TEMPLATE=better-relay` on clients and `CLERK_JWT_AUDIENCE=better-code-relay` on the relay.
 
 ### Desktop OAuth redirects
 
-Enable Clerk's Native API, add `nowocodexd-dev://app/` and `nowocodexd://app/` to the SSO redirect allowlist, and add `nowocodexd-dev://app` and `nowocodexd://app` to `allowed_origins` via `PATCH https://api.clerk.com/v1/instance` (preserving existing entries).
+Enable Clerk's Native API, add `bettercode-dev://app/` and `bettercode://app/` to the SSO redirect allowlist, and add `bettercode-dev://app` and `bettercode://app` to `allowed_origins` via `PATCH https://api.clerk.com/v1/instance` (preserving existing entries).
 
 ### Android native sign-in redirects
 
@@ -40,9 +40,9 @@ In Clerk **Native applications > Allowlist for mobile SSO redirect**, allow each
 
 | Variant     | Callback                                       |
 | ----------- | ---------------------------------------------- |
-| Development | `clerk://dev.whxx.nowocodexd.dev.callback`     |
-| Preview     | `clerk://dev.whxx.nowocodexd.preview.callback` |
-| Production  | `clerk://dev.whxx.nowocodexd.callback`         |
+| Development | `clerk://dev.whxx.bettercode.dev.callback`     |
+| Preview     | `clerk://dev.whxx.bettercode.preview.callback` |
+| Production  | `clerk://dev.whxx.bettercode.callback`         |
 
 ### Restricting sign-ups
 
@@ -58,22 +58,22 @@ Each deletion whose `user.deleted` event carries the user's primary email addres
 
 The relay sends Android push notifications directly via FCM HTTP v1 (no Expo Push account required):
 
-1. Register each Android package (`dev.whxx.nowocodexd.{dev,preview}` / `dev.whxx.nowocodexd`) in Firebase and download `google-services.json`.
-2. Pass `NOWOCODEXD_ANDROID_GOOGLE_SERVICES_FILE=/abs/path/google-services.json` when prebuilding/building locally or as an EAS file variable (available to fingerprint generation as well).
+1. Register each Android package (`dev.whxx.bettercode.{dev,preview}` / `dev.whxx.bettercode`) in Firebase and download `google-services.json`.
+2. Pass `BETTERCODE_ANDROID_GOOGLE_SERVICES_FILE=/abs/path/google-services.json` when prebuilding/building locally or as an EAS file variable (available to fingerprint generation as well).
 3. Enable the FCM API and store the Firebase service-account JSON only in the relay's `FCM_SERVICE_ACCOUNT` secret (never in EAS app env or the repo). Set `APNS_ENABLED=false` for an Android-only relay stage.
 4. For local smoke/watch verification without deploying a relay, use `vp run push:android:smoke` and `vp run push:android:watch` from `infra/relay`.
 
 ## Desktop passkeys
 
-For a signed macOS build (`dev.whxx.nowocodexd`):
+For a signed macOS build (`dev.whxx.bettercode`):
 
 1. Create an explicit macOS App ID with **Associated Domains** and a matching distribution provisioning profile.
-2. In Clerk Native API settings, add an iOS app with the same Apple Team ID and bundle ID, and verify `https://<frontend-api>/.well-known/apple-app-site-association` includes `<TEAM_ID>.dev.whxx.nowocodexd`.
-3. Configure signing per [Apple signing and notarization](./03_release.md#apple-signing-and-notarization-macos). Local signed builds use `NOWOCODEXD_APPLE_TEAM_ID`, `NOWOCODEXD_MACOS_PROVISIONING_PROFILE`, and optionally `NOWOCODEXD_CLERK_PASSKEY_RP_DOMAINS`. Bump the build version after changing Associated Domains so macOS refreshes cached Shared Web Credentials.
+2. In Clerk Native API settings, add an iOS app with the same Apple Team ID and bundle ID, and verify `https://<frontend-api>/.well-known/apple-app-site-association` includes `<TEAM_ID>.dev.whxx.bettercode`.
+3. Configure signing per [Apple signing and notarization](./03_release.md#apple-signing-and-notarization-macos). Local signed builds use `BETTERCODE_APPLE_TEAM_ID`, `BETTERCODE_MACOS_PROVISIONING_PROFILE`, and optionally `BETTERCODE_CLERK_PASSKEY_RP_DOMAINS`. Bump the build version after changing Associated Domains so macOS refreshes cached Shared Web Credentials.
 
 Unsigned `dev:desktop` cannot exercise passkeys. For renderer HMR with passkeys, launch an installed signed build against `vp run dev:web`:
 
 ```sh
-VITE_DEV_SERVER_URL=http://127.0.0.1:5733 NOWOCODEXD_PORT=13773 \
-  "/Applications/Nowo Code (Alpha).app/Contents/MacOS/Nowo Code (Alpha)"
+VITE_DEV_SERVER_URL=http://127.0.0.1:5733 BETTERCODE_PORT=13773 \
+  "/Applications/Better Code (Alpha).app/Contents/MacOS/Better Code (Alpha)"
 ```

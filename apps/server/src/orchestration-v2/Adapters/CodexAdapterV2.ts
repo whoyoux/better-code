@@ -6,7 +6,7 @@ import {
   revertCodexThreadAfterTurn,
   revertCodexThreadFromKnownTurns,
 } from "../../provider/CodexThreadRevert.ts";
-import { historyResponseItems } from "@nowo-code-xd/provider-core/server/handoffBudget";
+import { historyResponseItems } from "@better-code/provider-core/server/handoffBudget";
 import { makeProviderTextDeltaCoalescer } from "./ProviderTextDeltaCoalescer.ts";
 import { repeatsAttachmentPrompt } from "./promptSuggestion.ts";
 import {
@@ -20,7 +20,7 @@ import {
   completeCodexTurnTokenUsage,
   type CodexTurnTokenUsageState,
 } from "../../provider/CodexTurnTokenUsage.ts";
-import type { ManagedServerProvider } from "@nowo-code-xd/provider-core/server/snapshot";
+import type { ManagedServerProvider } from "@better-code/provider-core/server/snapshot";
 import type { CodexEffectiveRuntime } from "../../provider/CodexManagedRuntime.ts";
 import { classifyCodexManagedError } from "../../provider/CodexManagedErrors.ts";
 import {
@@ -54,26 +54,26 @@ import {
   isDelegatedAppThread,
   ThreadId,
   type TurnItemId,
-} from "@nowo-code-xd/contracts";
-import { imageMimeTypeFromBytes } from "@nowo-code-xd/shared/image";
-import { SKILL_MENTION_PATTERN } from "@nowo-code-xd/shared/composerInlineTokens";
-import { AgentScope } from "@nowo-code-xd/shared/AgentScope";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+} from "@better-code/contracts";
+import { imageMimeTypeFromBytes } from "@better-code/shared/image";
+import { SKILL_MENTION_PATTERN } from "@better-code/shared/composerInlineTokens";
+import { AgentScope } from "@better-code/shared/AgentScope";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import {
   COMPUTER_USE_TOOL_SOURCE,
   dynamicToolSurface,
   dynamicToolTitle,
-} from "@nowo-code-xd/shared/toolActivity";
+} from "@better-code/shared/toolActivity";
 import {
   getModelSelectionStringOptionValue,
   modelSelectionsEqual,
-} from "@nowo-code-xd/shared/model";
-import { appendGeneratedImageEmbeds } from "@nowo-code-xd/shared/generatedImageMarkdown";
-import { parseSemver } from "@nowo-code-xd/shared/semver";
-import { quoteGitPatchPath } from "@nowo-code-xd/shared/gitPatchPath";
-import { resolveSpawnCommand } from "@nowo-code-xd/shared/shell";
-import { mcpToolResultOutput } from "@nowo-code-xd/shared/toolOutput";
-import { oauthCallbackUrl } from "@nowo-code-xd/shared/oauthCallback";
+} from "@better-code/shared/model";
+import { appendGeneratedImageEmbeds } from "@better-code/shared/generatedImageMarkdown";
+import { parseSemver } from "@better-code/shared/semver";
+import { quoteGitPatchPath } from "@better-code/shared/gitPatchPath";
+import { resolveSpawnCommand } from "@better-code/shared/shell";
+import { mcpToolResultOutput } from "@better-code/shared/toolOutput";
+import { oauthCallbackUrl } from "@better-code/shared/oauthCallback";
 import type {
   ChatAttachment,
   OrchestrationV2AppThread,
@@ -101,7 +101,7 @@ import type {
   ProviderInstanceId,
   ResolvedMcpServer,
   RuntimeMode,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as CodexClient from "effect-codex-app-server/client";
 import * as CodexErrors from "effect-codex-app-server/errors";
 import * as CodexSchema from "effect-codex-app-server/schema";
@@ -131,7 +131,7 @@ import { resolveAttachmentPath, resolveAttachmentPathById } from "../../attachme
 import * as PortScanner from "../../preview/PortScanner.ts";
 import { getCodexServiceTierOptionValue } from "../../codexModelOptions.ts";
 import { ServerConfig } from "../../config.ts";
-import { expandHomePath } from "@nowo-code-xd/provider-core/server/pathExpansion";
+import { expandHomePath } from "@better-code/provider-core/server/pathExpansion";
 import { buildCodexAdditionalContext } from "../../provider/CodexDeveloperInstructions.ts";
 import {
   describeMcpElicitation,
@@ -146,43 +146,43 @@ import {
   boundProviderEventForLogging,
   shouldPersistProviderEvent,
 } from "../../provider/EventNdjsonLogger.ts";
-import * as ProviderEventLoggers from "@nowo-code-xd/provider-core/server/ProviderEventLoggers";
+import * as ProviderEventLoggers from "@better-code/provider-core/server/ProviderEventLoggers";
 import { resolveCodexLaunchArgs } from "../../provider/codexLaunchArgs.ts";
-import { mergeProviderInstanceEnvironment } from "@nowo-code-xd/provider-core/server/instanceEnvironment";
-import * as McpProviderSession from "@nowo-code-xd/provider-core/server/mcpSession";
-import * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
+import { mergeProviderInstanceEnvironment } from "@better-code/provider-core/server/instanceEnvironment";
+import * as McpProviderSession from "@better-code/provider-core/server/mcpSession";
+import * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
 import {
   MCP_APP_EXTENSION_ID,
   MCP_APP_MIME_TYPE,
   MCP_APP_OUTPUT_KEY,
   MCP_APP_RESOURCE_SCHEME,
-} from "@nowo-code-xd/shared/mcpApp";
+} from "@better-code/shared/mcpApp";
 import { snapshotMcpApp } from "../../mcpApps/McpAppSnapshot.ts";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriverCreateInput,
-} from "@nowo-code-xd/provider-core/server/adapterDriver";
-import * as ProviderContinuationRequests from "@nowo-code-xd/provider-core/server/ProviderContinuationRequests";
-import { backgroundWorkNotification } from "@nowo-code-xd/provider-core/server/notification";
+} from "@better-code/provider-core/server/adapterDriver";
+import * as ProviderContinuationRequests from "@better-code/provider-core/server/ProviderContinuationRequests";
+import { backgroundWorkNotification } from "@better-code/provider-core/server/notification";
 import {
   makeProviderFailure,
   makeProviderFailureTurnItem,
   makeProviderRetryTurnItem,
   PROVIDER_RETRY_BUDGET_MS,
-} from "@nowo-code-xd/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@nowo-code-xd/provider-core/server/selectionTransition";
+} from "@better-code/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@better-code/provider-core/server/selectionTransition";
 import {
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@nowo-code-xd/provider-core/server/attachmentPrompt";
+} from "@better-code/provider-core/server/attachmentPrompt";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@nowo-code-xd/provider-core/server/subagentProjection";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
-import { buildWorkspaceInstructions } from "@nowo-code-xd/provider-core/server/runtimeInstructions";
+} from "@better-code/provider-core/server/subagentProjection";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
+import { buildWorkspaceInstructions } from "@better-code/provider-core/server/runtimeInstructions";
 
 const CODEX_PROVIDER = ProviderDriverKind.make("codex");
 const CODEX_CAPACITY_MAX_RETRIES = 5;
@@ -953,7 +953,7 @@ export const buildCodexTurnStartParams = Effect.fn("CodexAdapterV2.buildCodexTur
     readonly runtimePolicy: ProviderAdapter.ProviderAdapterV2RuntimePolicy;
     readonly modelSelection: ModelSelection;
     readonly models?: ReadonlyArray<ServerProviderModel>;
-    readonly hasNowoMcp?: boolean;
+    readonly hasBetterMcp?: boolean;
     readonly agentFeedback?: AgentFeedbackMode;
     readonly browserToolsAvailable?: boolean;
     readonly deviceToolsAvailable?: boolean;
@@ -1006,8 +1006,8 @@ export const buildCodexTurnStartParams = Effect.fn("CodexAdapterV2.buildCodexTur
         { kind: "untrusted" as const, value: entry.text },
       ]),
     );
-    const nowoContext =
-      input.hasNowoMcp === true
+    const betterContext =
+      input.hasBetterMcp === true
         ? buildCodexAdditionalContext(
             {
               model: input.modelSelection.model,
@@ -1021,18 +1021,18 @@ export const buildCodexTurnStartParams = Effect.fn("CodexAdapterV2.buildCodexTur
             },
           )
         : undefined;
-    // Its own entry, so the folder list reaches the model without Nowo Code's MCP tools too.
+    // Its own entry, so the folder list reaches the model without Better Code's MCP tools too.
     const workspaceInstructions = buildWorkspaceInstructions(input.runtimePolicy);
     const workspaceContext =
       workspaceInstructions === ""
         ? undefined
-        : { nowo_code_workspace: { kind: "application" as const, value: workspaceInstructions } };
+        : { better_code_workspace: { kind: "application" as const, value: workspaceInstructions } };
     const additionalContext =
-      nowoContext === undefined &&
+      betterContext === undefined &&
       workspaceContext === undefined &&
       Object.keys(appContext).length === 0
         ? undefined
-        : { ...nowoContext, ...workspaceContext, ...appContext };
+        : { ...betterContext, ...workspaceContext, ...appContext };
     return yield* decodeCodexTurnStartParams({
       threadId: input.nativeThreadId,
       input: input.codexInput,
@@ -1729,7 +1729,7 @@ export interface CodexAppServerClientFactoryShape {
 export class CodexAppServerClientFactory extends Context.Service<
   CodexAppServerClientFactory,
   CodexAppServerClientFactoryShape
->()("nowo/orchestration-v2/Adapters/CodexAdapterV2/CodexAppServerClientFactory") {}
+>()("better-code/orchestration-v2/Adapters/CodexAdapterV2/CodexAppServerClientFactory") {}
 
 /** MCP startup grace in milliseconds; the 1 s default excludes cold npx/uvx servers from the first model request. */
 export const CODEX_THREAD_CONFIG = {
@@ -1741,17 +1741,17 @@ export const CODEX_THREAD_CONFIG = {
 } as const;
 
 // request_secret can wait an hour; keep Codex's MCP timeout above that.
-const CODEX_NOWO_MCP_TOOL_TIMEOUT_SEC = 65 * 60;
-const CODEX_NOWO_MCP_SERVER = "nowo-code";
-// Holds Nowo tools Codex must call directly, never from Code Mode. Calls arrive as
-// `nowo-code-direct.<tool>`; nowoMcpToolPresentation.ts must keep resolving that form.
-const CODEX_NOWO_DIRECT_MCP_SERVER = "nowo-code-direct";
-// The names this adapter registers Nowo's MCP server under, and so the ones Codex gives for it.
-const CODEX_NOWO_MCP_SERVERS: ReadonlySet<string> = new Set([
-  CODEX_NOWO_MCP_SERVER,
-  CODEX_NOWO_DIRECT_MCP_SERVER,
+const CODEX_BETTER_MCP_TOOL_TIMEOUT_SEC = 65 * 60;
+const CODEX_BETTER_MCP_SERVER = "better-code";
+// Holds Better tools Codex must call directly, never from Code Mode. Calls arrive as
+// `better-code-direct.<tool>`; betterMcpToolPresentation.ts must keep resolving that form.
+const CODEX_BETTER_DIRECT_MCP_SERVER = "better-code-direct";
+// The names this adapter registers Better's MCP server under, and so the ones Codex gives for it.
+const CODEX_BETTER_MCP_SERVERS: ReadonlySet<string> = new Set([
+  CODEX_BETTER_MCP_SERVER,
+  CODEX_BETTER_DIRECT_MCP_SERVER,
 ]);
-const CODEX_DIRECT_ONLY_NOWO_TOOLS = ["nowo_thread_wait", "delegate_task"];
+const CODEX_DIRECT_ONLY_BETTER_TOOLS = ["better_thread_wait", "delegate_task"];
 
 /** Names of the stdio MCP servers in a `config/read` config, the ones Codex starts per thread. */
 function codexStdioMcpServerNames(mcpServers: unknown): ReadonlyArray<string> {
@@ -1781,12 +1781,12 @@ function codexThreadRuntimeParams(input: {
   readonly config: Readonly<Record<string, Schema.Json>>;
 } {
   const { mcpSession } = input;
-  const nowoServer =
+  const betterServer =
     mcpSession === undefined
       ? undefined
       : {
           url: mcpSession.endpoint,
-          tool_timeout_sec: CODEX_NOWO_MCP_TOOL_TIMEOUT_SEC,
+          tool_timeout_sec: CODEX_BETTER_MCP_TOOL_TIMEOUT_SEC,
           http_headers: { Authorization: mcpSession.authorizationHeader },
         };
   const tools = mcpSession?.tools ?? McpProviderSession.EMPTY_MCP_PROVIDER_SESSION_TOOLS;
@@ -1811,21 +1811,21 @@ function codexThreadRuntimeParams(input: {
               ]),
             ),
           }),
-      ...(nowoServer === undefined
+      ...(betterServer === undefined
         ? {}
         : {
-            // Override only Nowo's servers so launch-argument MCP servers survive;
+            // Override only Better's servers so launch-argument MCP servers survive;
             // the user's servers go in the same way, one key each.
             ...codexUserMcpServers(tools.servers),
-            [`mcp_servers.${CODEX_NOWO_MCP_SERVER}`]: {
-              ...nowoServer,
-              disabled_tools: CODEX_DIRECT_ONLY_NOWO_TOOLS,
+            [`mcp_servers.${CODEX_BETTER_MCP_SERVER}`]: {
+              ...betterServer,
+              disabled_tools: CODEX_DIRECT_ONLY_BETTER_TOOLS,
             },
             // Code Mode runs a blocking wait or delegate wait as a nested call, and the model
             // keeps polling it. A second, direct-only registration makes it a plain tool call.
-            [`mcp_servers.${CODEX_NOWO_DIRECT_MCP_SERVER}`]: {
-              ...nowoServer,
-              enabled_tools: CODEX_DIRECT_ONLY_NOWO_TOOLS,
+            [`mcp_servers.${CODEX_BETTER_DIRECT_MCP_SERVER}`]: {
+              ...betterServer,
+              enabled_tools: CODEX_DIRECT_ONLY_BETTER_TOOLS,
               omit_tools_from: ["code_mode", "deferred"],
             },
           }),
@@ -1945,7 +1945,7 @@ const CODEX_THREAD_ENV_CONFIG_KEY = `shell_environment_policy.set.${PortScanner.
 
 /**
  * One app-server serves every Codex thread on an instance, so each frame is routed to the
- * Nowo thread it belongs to. Frames tied to no thread, such as `initialize`, go to the global log.
+ * Better thread it belongs to. Frames tied to no thread, such as `initialize`, go to the global log.
  */
 function makeCodexProtocolThreadRouter() {
   const threadIdsByNativeId = new Map<string, ThreadId>();
@@ -2140,7 +2140,7 @@ export const layerAppServerClientFactory: Layer.Layer<
               }),
           ),
         );
-        // Its shells carry each thread's NOWOCODEXD_THREAD_ID, so port discovery reads listeners' threads.
+        // Its shells carry each thread's BETTERCODE_THREAD_ID, so port discovery reads listeners' threads.
         yield* Effect.acquireRelease(Effect.sync(portDiscovery.trackAgent), (release) =>
           Effect.sync(release),
         );
@@ -2257,7 +2257,7 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
   adapterOptions: CodexAdapterV2Options,
 ) {
   const mcpSessions = yield* McpProviderSessions.McpProviderSessions;
-  // The elicitation handler shows Nowo Code's own requests and passes on the person's answer to each.
+  // The elicitation handler shows Better Code's own requests and passes on the person's answer to each.
   yield* mcpSessions.showsApprovalRequests(adapterOptions.instanceId);
   const readMcpSession = (threadId: ThreadId | null) =>
     threadId === null ? Effect.undefined : mcpSessions.read(threadId);
@@ -6613,7 +6613,7 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
                 payload,
               );
             }
-            // Nowo's Full access policy is granular, under which Codex still asks before commands it
+            // Better's Full access policy is granular, under which Codex still asks before commands it
             // deems dangerous. Managed-network asks enforce the user's allowlist, so they still ask.
             if (
               context.input.runtimePolicy.runtimeMode === "full-access" &&
@@ -6848,12 +6848,12 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
               } satisfies CodexSchema.McpServerElicitationRequestResponse;
             }
 
-            // Nowo's own tools leave what they ask with the thread's MCP session while they wait.
-            // A request is Nowo's when it is one of those, whatever a server calls itself.
-            const ownRequest = CODEX_NOWO_MCP_SERVERS.has(payload.serverName)
+            // Better's own tools leave what they ask with the thread's MCP session while they wait.
+            // A request is Better's when it is one of those, whatever a server calls itself.
+            const ownRequest = CODEX_BETTER_MCP_SERVERS.has(payload.serverName)
               ? yield* mcpSessions.findApprovalRequest(context.input.threadId, payload.message)
               : undefined;
-            // Nowo Code asks only when a person has to answer, so its own request is never
+            // Better Code asks only when a person has to answer, so its own request is never
             // answered here: a turn's runtime mode alone does not say the thread is in Full access.
             if (
               ownRequest === undefined &&
@@ -6873,7 +6873,7 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
               nativeRequestId,
               requestKind: "mcp-elicitation",
               prompt: payload.message,
-              // Nowo Code asking is the app itself, so there is no other app to name.
+              // Better Code asking is the app itself, so there is no other app to name.
               ...(ownRequest === undefined
                 ? { appName: described.appName }
                 : { pushHooks: ownRequest.pushHooks }),
@@ -6916,7 +6916,7 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
               ),
             );
             const response = toMcpElicitationResponse(payload, resolved);
-            // The person's answer in the app is what Nowo Code's own request goes by, so it is
+            // The person's answer in the app is what Better Code's own request goes by, so it is
             // left with the request before Codex carries a reply back.
             if (ownRequest !== undefined) {
               yield* mcpSessions.answerApprovalRequests(
@@ -8443,7 +8443,7 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
               codexInput,
               runtimePolicy: turnInput.runtimePolicy,
               modelSelection: turnInput.modelSelection,
-              hasNowoMcp: mcpSession !== undefined,
+              hasBetterMcp: mcpSession !== undefined,
               agentFeedback: turnInput.agentFeedback ?? "off",
               browserToolsAvailable: mcpSession?.browserToolsAvailable ?? true,
               deviceToolsAvailable: mcpSession?.capabilities?.has("device") ?? false,
@@ -9837,7 +9837,7 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
                   catch: () =>
                     new ProviderMcpSignInError({
                       server,
-                      detail: `Codex returned a sign-in page for ${server} that Nowo Code can't open.`,
+                      detail: `Codex returned a sign-in page for ${server} that Better Code can't open.`,
                     }),
                 });
                 const redirectUri = params.get("redirect_uri");

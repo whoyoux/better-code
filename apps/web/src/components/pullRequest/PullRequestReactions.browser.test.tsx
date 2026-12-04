@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId, type PullRequestReaction } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ProjectId, type PullRequestReaction } from "@better-code/contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

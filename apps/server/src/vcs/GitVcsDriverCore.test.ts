@@ -6,7 +6,7 @@ import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import { assert, it, describe } from "@effect/vitest";
 import { afterAll, vi } from "vite-plus/test";
 import * as Cause from "effect/Cause";
@@ -42,8 +42,8 @@ import {
   type ReviewDiffFileContentsInput,
   type ReviewDiffPreviewResult,
   type WorktreeSubmodules,
-} from "@nowo-code-xd/contracts";
-import { symlinksSupported } from "@nowo-code-xd/shared/testing/symlinks";
+} from "@better-code/contracts";
+import { symlinksSupported } from "@better-code/shared/testing/symlinks";
 import * as ServerConfig from "../config.ts";
 import {
   isNonRepositoryGitStderr,
@@ -62,7 +62,7 @@ const decodeVcsRef = Schema.decodeUnknownSync(VcsRef);
 const decodeVcsListRefsResult = Schema.decodeUnknownSync(VcsListRefsResult);
 
 const layerServerConfig = ServerConfig.layerTest(process.cwd(), {
-  prefix: "nowo-git-vcs-driver-test-",
+  prefix: "better-git-vcs-driver-test-",
 });
 const layerTest = GitVcsDriver.layer.pipe(
   Layer.provideMerge(layerServerConfig),
@@ -978,7 +978,7 @@ it.effect("resolves a branch's base once while its refs and branch config are un
       yield* git(cwd, ["commit", "-m", "feature"]);
       const lookups = () => {
         const count = spawnedArgs.filter((args) =>
-          args.includes("branch.feature/x.nowo-merge-base-ref"),
+          args.includes("branch.feature/x.better-merge-base-ref"),
         ).length;
         spawnedArgs.length = 0;
         return count;
@@ -1028,7 +1028,7 @@ it.effect("resolves a branch's base once while its refs and branch config are un
       yield* driver.statusDetailsLocal(cwd);
       assert.equal(lookups(), 0);
 
-      yield* git(cwd, ["config", "branch.feature/x.nowo-merge-base-ref", "refs/heads/main"]);
+      yield* git(cwd, ["config", "branch.feature/x.better-merge-base-ref", "refs/heads/main"]);
       yield* driver.statusDetailsLocal(cwd);
       assert.equal(lookups(), 1);
 
@@ -1041,7 +1041,7 @@ it.effect("resolves a branch's base once while its refs and branch config are un
         "config",
         "--file",
         includedConfig,
-        "branch.feature/x.nowo-merge-base",
+        "branch.feature/x.better-merge-base",
         "main",
       ]);
       yield* driver.statusDetailsLocal(cwd);
@@ -1053,9 +1053,9 @@ it.effect("resolves a branch's base once while its refs and branch config are un
         "--file",
         includedConfig,
         "--unset",
-        "branch.feature/x.nowo-merge-base",
+        "branch.feature/x.better-merge-base",
       ]);
-      yield* git(cwd, ["config", "--unset", "branch.feature/x.nowo-merge-base-ref"]);
+      yield* git(cwd, ["config", "--unset", "branch.feature/x.better-merge-base-ref"]);
       failRemoteLookup = true;
       yield* driver.getReviewDiffPreview({ cwd });
       failRemoteLookup = false;
@@ -1095,7 +1095,7 @@ it.effect("keeps a branch's base cached while only other refs' commits move", ()
       yield* git(cwd, ["pack-refs", "--all"]);
       const lookups = () => {
         const count = spawnedArgs.filter((args) =>
-          args.includes("branch.feature/x.nowo-merge-base-ref"),
+          args.includes("branch.feature/x.better-merge-base-ref"),
         ).length;
         spawnedArgs.length = 0;
         return count;
@@ -1123,7 +1123,7 @@ it.effect("keeps a branch's base cached while only other refs' commits move", ()
       yield* git(cwd, ["update-ref", "-d", "refs/remotes/origin/develop"]);
       yield* driver.statusDetailsLocal(cwd);
       assert.equal(lookups(), 1);
-      yield* git(cwd, ["config", "branch.feature/x.nowo-merge-base", "other"]);
+      yield* git(cwd, ["config", "branch.feature/x.better-merge-base", "other"]);
       yield* driver.statusDetailsLocal(cwd);
       assert.equal(lookups(), 1);
     }),
@@ -1155,7 +1155,7 @@ it.effect("rereads the base after a nested remote's HEAD is retargeted", () =>
       yield* git(cwd, ["checkout", "-b", "feature/x"]);
       const lookups = () => {
         const count = spawnedArgs.filter((args) =>
-          args.includes("branch.feature/x.nowo-merge-base-ref"),
+          args.includes("branch.feature/x.better-merge-base-ref"),
         ).length;
         spawnedArgs.length = 0;
         return count;
@@ -1197,7 +1197,7 @@ it.effect("keeps the base cached when a remote branch has a HEAD path component"
       yield* git(cwd, ["checkout", "-b", "feature/x"]);
       const lookups = () => {
         const count = spawnedArgs.filter((args) =>
-          args.includes("branch.feature/x.nowo-merge-base-ref"),
+          args.includes("branch.feature/x.better-merge-base-ref"),
         ).length;
         spawnedArgs.length = 0;
         return count;
@@ -1218,7 +1218,7 @@ it.effect("keeps one cached base per branch however often its refs change", () =
       const spawner = ChildProcessSpawner.make((command) => {
         if (
           ChildProcess.isStandardCommand(command) &&
-          command.args.map(String).includes("branch.feature/x.nowo-merge-base-ref")
+          command.args.map(String).includes("branch.feature/x.better-merge-base-ref")
         ) {
           lookupCount++;
         }
@@ -1240,7 +1240,7 @@ it.effect("keeps one cached base per branch however often its refs change", () =
         return { lookups: lookupCount, aheadCount: status.aheadCount };
       });
       const useBase = (base: string) =>
-        git(cwd, ["config", "branch.feature/x.nowo-merge-base", base]);
+        git(cwd, ["config", "branch.feature/x.better-merge-base", base]);
 
       yield* useBase(initialBranch);
       assert.deepStrictEqual(yield* read(), { lookups: 1, aheadCount: 1 });
@@ -2236,7 +2236,7 @@ describe("pullCurrentBranch", () => {
   );
 });
 
-it.effect.each(["a Nowo branch creation", "an external worktree addition"] as const)(
+it.effect.each(["a Better branch creation", "an external worktree addition"] as const)(
   "refreshes an in-flight ref snapshot after %s",
   (mutation) =>
     Effect.scoped(
@@ -2256,7 +2256,7 @@ it.effect.each(["a Nowo branch creation", "an external worktree addition"] as co
               command.args.includes("for-each-ref") &&
               command.args.includes("refs/heads") &&
               command.args.includes("refs/remotes");
-            if (!isRefScan && (!isWorktreeScan || mutation === "a Nowo branch creation")) {
+            if (!isRefScan && (!isWorktreeScan || mutation === "a Better branch creation")) {
               return yield* delegate.spawn(command);
             }
             if (!(yield* Ref.getAndSet(firstScan, false))) {
@@ -2289,7 +2289,7 @@ it.effect.each(["a Nowo branch creation", "an external worktree addition"] as co
         const inFlight = yield* list.pipe(Effect.forkChild({ startImmediately: true }));
         yield* Deferred.await(firstScanCompleted);
 
-        if (mutation === "a Nowo branch creation") {
+        if (mutation === "a Better branch creation") {
           yield* driver.createRef({ cwd, refName });
           yield* Deferred.succeed(releaseOtherScans, undefined);
           assert.equal((yield* Fiber.join(inFlight)).refs[0]?.name, refName);
@@ -3049,7 +3049,7 @@ it.effect("lets a worktree checkout that is still working run past five minutes"
       .createWorktree({
         cwd,
         refName: "main",
-        newRefName: "nowo/slow-checkout",
+        newRefName: "better/slow-checkout",
         path: worktreePath,
       })
       .pipe(Effect.forkChild);
@@ -3059,7 +3059,7 @@ it.effect("lets a worktree checkout that is still working run past five minutes"
 
     const result = yield* Fiber.join(creation);
     assert.equal(result.worktree.path, worktreePath);
-    assert.equal(result.worktree.refName, "nowo/slow-checkout");
+    assert.equal(result.worktree.refName, "better/slow-checkout");
   }).pipe(
     Effect.provide(
       layerServerConfig.pipe(
@@ -3499,7 +3499,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
                   .createWorktree({
                     cwd,
                     refName,
-                    ...(action === "worktree add -b" ? { newRefName: "nowo/new-thread" } : {}),
+                    ...(action === "worktree add -b" ? { newRefName: "better/new-thread" } : {}),
                     path: path.join(cwd, "worktree"),
                   })
                   .pipe(Effect.flip);
@@ -5519,7 +5519,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         yield* git(cwd, ["commit", "-m", "upstream work"]);
         yield* git(cwd, ["push", "-u", "upstream", "main"]);
         yield* git(cwd, ["checkout", "-b", "feature/from-local-main"]);
-        yield* git(cwd, ["config", "branch.feature/from-local-main.nowo-merge-base", "main"]);
+        yield* git(cwd, ["config", "branch.feature/from-local-main.better-merge-base", "main"]);
         yield* writeTextFile(cwd, "feature.txt", "intended branch change\n");
         yield* git(cwd, ["add", "feature.txt"]);
         yield* git(cwd, ["commit", "-m", "feature work"]);
@@ -5559,11 +5559,11 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         yield* git(cwd, ["push", "upstream", "main"]);
         yield* git(cwd, ["fetch", "origin"]);
         yield* git(cwd, ["fetch", "upstream"]);
-        yield* git(cwd, ["checkout", "-b", "nowo/temporary"]);
-        yield* git(cwd, ["config", "branch.nowo/temporary.nowo-merge-base", "main"]);
+        yield* git(cwd, ["checkout", "-b", "better/temporary"]);
+        yield* git(cwd, ["config", "branch.better/temporary.better-merge-base", "main"]);
         yield* git(cwd, [
           "config",
-          "branch.nowo/temporary.nowo-merge-base-ref",
+          "branch.better/temporary.better-merge-base-ref",
           "refs/remotes/upstream/main",
         ]);
         yield* writeTextFile(cwd, "feature.txt", "thread work\n");
@@ -5582,7 +5582,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
               !command.args.includes("status.showUntrackedFiles")
             ) {
               if (!(yield* Ref.getAndSet(renameClaimed, true))) {
-                yield* git(cwd, ["branch", "-m", "nowo/temporary", "feature/named"]).pipe(
+                yield* git(cwd, ["branch", "-m", "better/temporary", "feature/named"]).pipe(
                   Effect.provideService(GitVcsDriver.GitVcsDriver, outer),
                   Effect.orDie,
                 );
@@ -5600,7 +5600,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
 
         const status = yield* driver.statusDetailsLocal(cwd, { includeBranchChanges: true });
 
-        assert.strictEqual(status.branch, "nowo/temporary");
+        assert.strictEqual(status.branch, "better/temporary");
         assert.deepStrictEqual(status.branchChanges, {
           baseRef: null,
           insertions: 1,
@@ -6632,7 +6632,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
             const configured = yield* driver.execute({
               operation: "GitVcsDriver.test.base",
               cwd: linked,
-              args: ["config", "--get", "branch.feature.nowo-merge-base-ref"],
+              args: ["config", "--get", "branch.feature.better-merge-base-ref"],
               allowNonZeroExit: true,
             });
             const base = configured.exitCode === 0 ? configured.stdout.trim() : defaultRef;
@@ -6664,7 +6664,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
 
           let snapshot = yield* readPoll();
           const digest = yield* driver.readRefSnapshot(linked);
-          yield* git(cwd, ["update-ref", "refs/nowo/checkpoints/thread/turn", next]);
+          yield* git(cwd, ["update-ref", "refs/better/checkpoints/thread/turn", next]);
           assert.notEqual(yield* driver.readRefSnapshot(linked), digest);
           assert.equal(yield* readPoll(), snapshot);
           assert.notEqual(
@@ -6693,7 +6693,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           yield* git(linked, [
             "config",
             "--worktree",
-            "branch.feature.nowo-merge-base-ref",
+            "branch.feature.better-merge-base-ref",
             "refs/remotes/origin/main",
           ]);
           const configuredBase = yield* readPoll();
@@ -6721,7 +6721,11 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
             newRefName: "local-feature",
           });
           assert.equal(
-            yield* git(localWorktree, ["config", "--get", "branch.local-feature.nowo-merge-base"]),
+            yield* git(localWorktree, [
+              "config",
+              "--get",
+              "branch.local-feature.better-merge-base",
+            ]),
             "local-base",
           );
           yield* git(localWorktree, ["commit", "--allow-empty", "-m", "local feature"]);
@@ -6729,7 +6733,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           const local = yield* pollLocal;
           assert.isNotNull(local);
           assert.equal(local?.details.aheadCount, 1);
-          yield* git(cwd, ["update-ref", "refs/nowo/checkpoints/thread/unrelated", initial]);
+          yield* git(cwd, ["update-ref", "refs/better/checkpoints/thread/unrelated", initial]);
           assert.equal((yield* pollLocal)?.inputStamp, local?.inputStamp);
           const featureHead = yield* git(localWorktree, ["rev-parse", "HEAD"]);
           yield* git(cwd, ["update-ref", "refs/heads/local-base", featureHead]);
@@ -7185,7 +7189,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
             GIT_TERMINAL_PROMPT: "1",
             SSH_ASKPASS: "ssh-askpass",
             SSH_ASKPASS_REQUIRE: "force",
-            NOWO_TEST_SSH_ASKPASS_LOG: sshLogPath,
+            BETTER_TEST_SSH_ASKPASS_LOG: sshLogPath,
           }),
         );
       }),
@@ -7422,48 +7426,48 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
       }),
     );
 
-    it.effect.each(["nowo", "Nowo"])(
+    it.effect.each(["better", "Better"])(
       "flattens a generated name when parent %s blocks it",
       (parent) =>
         Effect.gen(function* () {
           const cwd = yield* makeTmpDir();
           yield* initRepoWithCommit(cwd);
           const driver = yield* GitVcsDriver.GitVcsDriver;
-          // A local `nowo` branch is why launches start on the flat `nowo-<hex>` temporary branch.
+          // A local `better` branch is why launches start on the flat `better-<hex>` temporary branch.
           yield* git(cwd, ["branch", parent]);
-          yield* git(cwd, ["checkout", "-b", "nowo-abcd1234"]);
-          yield* git(cwd, ["branch", "nowo-fix-login"]);
+          yield* git(cwd, ["checkout", "-b", "better-abcd1234"]);
+          yield* git(cwd, ["branch", "better-fix-login"]);
 
           const renamed = yield* driver.renameBranch({
             cwd,
-            oldBranch: "nowo-abcd1234",
-            newBranch: "nowo/fix-login",
+            oldBranch: "better-abcd1234",
+            newBranch: "better/fix-login",
           });
 
-          assert.equal(renamed.branch, "nowo-fix-login-1");
-          assert.equal(yield* git(cwd, ["branch", "--show-current"]), "nowo-fix-login-1");
+          assert.equal(renamed.branch, "better-fix-login-1");
+          assert.equal(yield* git(cwd, ["branch", "--show-current"]), "better-fix-login-1");
         }),
     );
 
-    it.effect.each(["nowo-fix-login/child", "Nowo-Fix-Login/child", "Nowo-FIX-LOGIN"])(
+    it.effect.each(["better-fix-login/child", "Better-Fix-Login/child", "Better-FIX-LOGIN"])(
       "skips a flattened name blocked by %s",
       (occupied) =>
         Effect.gen(function* () {
           const cwd = yield* makeTmpDir();
           yield* initRepoWithCommit(cwd);
           const driver = yield* GitVcsDriver.GitVcsDriver;
-          yield* git(cwd, ["branch", "nowo"]);
-          yield* git(cwd, ["checkout", "-b", "nowo-abcd1234"]);
+          yield* git(cwd, ["branch", "better"]);
+          yield* git(cwd, ["checkout", "-b", "better-abcd1234"]);
           yield* git(cwd, ["branch", occupied]);
 
           const renamed = yield* driver.renameBranch({
             cwd,
-            oldBranch: "nowo-abcd1234",
-            newBranch: "nowo/fix-login",
+            oldBranch: "better-abcd1234",
+            newBranch: "better/fix-login",
           });
 
-          assert.equal(renamed.branch, "nowo-fix-login-1");
-          assert.equal(yield* git(cwd, ["branch", "--show-current"]), "nowo-fix-login-1");
+          assert.equal(renamed.branch, "better-fix-login-1");
+          assert.equal(yield* git(cwd, ["branch", "--show-current"]), "better-fix-login-1");
         }),
     );
 
@@ -7900,7 +7904,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
             cwd,
             path: worktreePath,
             refName: initialBranch,
-            newRefName: "nowo/cancel",
+            newRefName: "better/cancel",
           };
           const worktrees = git(cwd, ["worktree", "list", "--porcelain"]);
 
@@ -7920,7 +7924,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
 
           assert.equal(claims, 0);
           assert.notInclude(yield* worktrees, worktreePath);
-          assert.equal(yield* git(cwd, ["branch", "--list", "nowo/cancel"]), "");
+          assert.equal(yield* git(cwd, ["branch", "--list", "better/cancel"]), "");
           assert.isFalse(yield* fs.exists(worktreePath));
 
           // A retry gets the same path and branch, and a claimed worktree outlives a later cancel.
@@ -7935,7 +7939,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           yield* Fiber.interrupt(retry);
           assert.include(yield* worktrees, worktreePath);
           assert.notInclude(yield* worktrees, "locked");
-          assert.equal(yield* git(worktreePath, ["branch", "--show-current"]), "nowo/cancel");
+          assert.equal(yield* git(worktreePath, ["branch", "--show-current"]), "better/cancel");
         }),
     );
 
@@ -7975,7 +7979,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           yield* git(cwd, ["rev-parse", "HEAD"]),
         );
         assert.equal(
-          yield* git(cwd, ["config", "branch.feature/parallel.nowo-merge-base"]),
+          yield* git(cwd, ["config", "branch.feature/parallel.better-merge-base"]),
           initialBranch,
         );
         for (const [configured, expected] of [
@@ -8062,7 +8066,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
 
           const result = yield* driver
             .createWorktree(
-              { cwd, path: worktreePath, refName: initialBranch, newRefName: "nowo/noisy" },
+              { cwd, path: worktreePath, refName: initialBranch, newRefName: "better/noisy" },
               withProgress ? { progress: { onCheckoutProgress: () => Effect.void } } : undefined,
             )
             .pipe(Effect.result);
@@ -8126,7 +8130,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         });
         while (
           (yield* racyEntries).length > 0 ||
-          (yield* fs.exists(`${indexPath}.nowocodexd-refresh`))
+          (yield* fs.exists(`${indexPath}.bettercode-refresh`))
         ) {
           yield* Queue.take(indexChanges);
         }
@@ -8193,7 +8197,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
 
           assert.equal(yield* git(worktreePath, ["rev-parse", "HEAD"]), commit);
           assert.equal(
-            yield* driver.readConfigValue(cwd, "branch.feature/revision.nowo-merge-base"),
+            yield* driver.readConfigValue(cwd, "branch.feature/revision.better-merge-base"),
             null,
           );
         }),
@@ -8236,20 +8240,20 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
             cwd,
             path: occupiedPath,
             refName: initialBranch,
-            newRefName: "nowo/collide",
+            newRefName: "better/collide",
           })
           .pipe(Effect.result);
 
         assert.isTrue(Result.isFailure(failed));
-        assert.equal(yield* git(cwd, ["branch", "--list", "nowo/collide"]), "");
+        assert.equal(yield* git(cwd, ["branch", "--list", "better/collide"]), "");
         const worktreePath = path.join(yield* makeTmpDir("git-worktrees-"), "retry");
         yield* driver.createWorktree({
           cwd,
           path: worktreePath,
           refName: initialBranch,
-          newRefName: "nowo/collide",
+          newRefName: "better/collide",
         });
-        assert.equal(yield* git(worktreePath, ["branch", "--show-current"]), "nowo/collide");
+        assert.equal(yield* git(worktreePath, ["branch", "--show-current"]), "better/collide");
       }),
     );
 
@@ -8325,7 +8329,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           const renamed = `${branch}-renamed`;
           assert.equal(yield* git(cwd, ["config", `branch.${renamed}.remote`]), "origin");
           assert.equal(
-            yield* git(cwd, ["config", `branch.${renamed}.nowocodexd-merge-base-ref`]),
+            yield* git(cwd, ["config", `branch.${renamed}.bettercode-merge-base-ref`]),
             `refs/remotes/origin/${initialBranch}`,
           );
         }
@@ -8341,7 +8345,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         const driver = yield* GitVcsDriver.GitVcsDriver;
         // A multi-model send launches one worktree per model with the same message, so their
         // generated names often match and the renames can land together.
-        const temporaryBranches = ["nowo/aaaa1111", "nowo/bbbb2222", "nowo/cccc3333"];
+        const temporaryBranches = ["better/aaaa1111", "better/bbbb2222", "better/cccc3333"];
         yield* Effect.forEach(temporaryBranches, (branch) =>
           driver.createWorktree({
             cwd,
@@ -8389,7 +8393,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           });
 
           assert.equal(
-            yield* driver.readConfigValue(cwd, "branch.feature/branch.nowo-merge-base"),
+            yield* driver.readConfigValue(cwd, "branch.feature/branch.better-merge-base"),
             baseBranch,
           );
         }),
@@ -8422,7 +8426,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         });
 
         assert.equal(
-          yield* driver.readConfigValue(cwd, "branch.feature/remote.nowo-merge-base"),
+          yield* driver.readConfigValue(cwd, "branch.feature/remote.better-merge-base"),
           branch,
         );
         const preview = yield* driver.getReviewDiffPreview({ cwd: worktreePath });
@@ -8578,7 +8582,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
       }).pipe(withGitFileProtocol),
     );
 
-    it.effect("sparse worktrees read .gitmodules and nowocodexd.json from HEAD", () =>
+    it.effect("sparse worktrees read .gitmodules and bettercode.json from HEAD", () =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const pathService = yield* Path.Path;
@@ -8595,7 +8599,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         const worktrees = yield* makeTmpDir("git-worktrees-");
 
         const createSparse = Effect.fn(function* (projectFile: string, branch: string) {
-          yield* writeTextFile(cwd, "nowocodexd.json", projectFile);
+          yield* writeTextFile(cwd, "bettercode.json", projectFile);
           yield* git(cwd, ["add", "."]);
           yield* git(cwd, ["commit", "-m", branch]);
           const sparsePath = pathService.join(worktrees, branch);
@@ -8607,7 +8611,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
             newRefName: branch,
           });
           assert.isFalse(yield* fileSystem.exists(pathService.join(sparsePath, ".gitmodules")));
-          assert.isFalse(yield* fileSystem.exists(pathService.join(sparsePath, "nowocodexd.json")));
+          assert.isFalse(yield* fileSystem.exists(pathService.join(sparsePath, "bettercode.json")));
           return yield* fileSystem.exists(pathService.join(sparsePath, "shared", "SHARED.md"));
         });
 
@@ -8852,7 +8856,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
       }),
     );
 
-    it.effect("resolves the submodule mode from the option, then nowocodexd.json", () =>
+    it.effect("resolves the submodule mode from the option, then bettercode.json", () =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const pathService = yield* Path.Path;
@@ -8881,11 +8885,11 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           branch: string,
           submodules: WorktreeSubmodules | null = null,
         ) {
-          yield* writeTextFile(cwd, "nowocodexd.json", `{ "worktreeSubmodules": "${fileMode}" }`);
-          yield* git(cwd, ["add", "nowocodexd.json"]);
+          yield* writeTextFile(cwd, "bettercode.json", `{ "worktreeSubmodules": "${fileMode}" }`);
+          yield* git(cwd, ["add", "bettercode.json"]);
           yield* git(cwd, ["commit", "--allow-empty", "-m", `submodules: ${fileMode}`]);
           const worktreePath = pathService.join(worktreesDir, branch);
-          const disabled = yield* Ref.make<"settings" | "nowocodexd.json" | false>(false);
+          const disabled = yield* Ref.make<"settings" | "bettercode.json" | false>(false);
           yield* driver.createWorktree(
             { cwd, path: worktreePath, refName: initialBranch, newRefName: branch },
             {
@@ -8923,14 +8927,14 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           nested: false,
         });
         assert.deepEqual(yield* createWithMode("none", "none"), {
-          disabled: "nowocodexd.json",
+          disabled: "bettercode.json",
           inner: false,
           nested: false,
         });
       }).pipe(withGitFileProtocol),
     );
 
-    it.effect("checks out only the nowocodexd.json sparse patterns in a new worktree", () =>
+    it.effect("checks out only the bettercode.json sparse patterns in a new worktree", () =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const pathService = yield* Path.Path;
@@ -8941,7 +8945,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         yield* writeTextFile(repo, "sparse-patterns.txt", "/*\n!/assets/\n");
         yield* writeTextFile(
           repo,
-          "nowocodexd.json",
+          "bettercode.json",
           `{ "worktreeSparsePatternsPath": "./sparse-patterns.txt" }`,
         );
         yield* git(repo, ["add", "."]);
@@ -9000,7 +9004,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
     );
 
     it.effect(
-      "fails without a worktree when the nowocodexd.json sparse pattern path is not a file",
+      "fails without a worktree when the bettercode.json sparse pattern path is not a file",
       () =>
         Effect.gen(function* () {
           const fileSystem = yield* FileSystem.FileSystem;
@@ -9013,7 +9017,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           for (const patternsPath of ["missing.txt", "patterns"]) {
             yield* writeTextFile(
               cwd,
-              "nowocodexd.json",
+              "bettercode.json",
               JSON.stringify({ worktreeSparsePatternsPath: patternsPath }),
             );
             yield* git(cwd, ["add", "."]);
@@ -9073,7 +9077,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         assert.equal(
           yield* driver.readConfigValue(
             worktreePath,
-            "branch.feature/locked-config.nowo-merge-base",
+            "branch.feature/locked-config.better-merge-base",
           ),
           null,
         );
@@ -9085,16 +9089,16 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
       Effect.gen(function* () {
         const cwd = yield* makeTmpDir();
         yield* initRepoWithCommit(cwd);
-        yield* git(cwd, ["checkout", "-b", "nowo/abcd1234"]);
+        yield* git(cwd, ["checkout", "-b", "better/abcd1234"]);
         yield* writeTextFile(cwd, ".git/config.lock", "");
         const driver = yield* GitVcsDriver.GitVcsDriver;
 
         const renamed = yield* TestClock.withLive(
-          driver.renameBranch({ cwd, oldBranch: "nowo/abcd1234", newBranch: "nowo/fix-login" }),
+          driver.renameBranch({ cwd, oldBranch: "better/abcd1234", newBranch: "better/fix-login" }),
         );
 
-        assert.equal(renamed.branch, "nowo/fix-login");
-        assert.equal(yield* git(cwd, ["branch", "--show-current"]), "nowo/fix-login");
+        assert.equal(renamed.branch, "better/fix-login");
+        assert.equal(yield* git(cwd, ["branch", "--show-current"]), "better/fix-login");
       }),
     );
 
@@ -9593,7 +9597,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
       Effect.gen(function* () {
         const cwd = yield* makeTmpDir();
         yield* git(cwd, ["init"]);
-        yield* git(cwd, ["remote", "add", "origin", "https://github.com/whoyoux/nowo-code-xd.git"]);
+        yield* git(cwd, ["remote", "add", "origin", "https://github.com/whoyoux/better-code.git"]);
         yield* git(cwd, ["config", "remote.origin.promisor", "true"]);
         yield* git(cwd, ["config", "remote.origin.partialclonefilter", "blob:none"]);
         const driver = yield* GitVcsDriver.GitVcsDriver;
@@ -9601,13 +9605,13 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         const reused = yield* driver.ensureRemote({
           cwd,
           preferredName: "origin",
-          url: "git@github.com:whoyoux/nowo-code-xd.git",
+          url: "git@github.com:whoyoux/better-code.git",
         });
         assert.equal(reused, "origin");
         const added = yield* driver.ensureRemote({
           cwd,
           preferredName: "origin",
-          url: "https://github.com/another-owner/nowocodexd.git",
+          url: "https://github.com/another-owner/bettercode.git",
         });
         assert.equal(added, "origin-1");
       }),
@@ -9711,7 +9715,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
           Effect.provide(layerServerConfig),
         );
-        const input = { cwd, preferredName: "fork", url: "https://github.com/fork/nowocodexd.git" };
+        const input = { cwd, preferredName: "fork", url: "https://github.com/fork/bettercode.git" };
 
         const names = yield* Effect.all([driver.ensureRemote(input), driver.ensureRemote(input)], {
           concurrency: "unbounded",
@@ -9730,17 +9734,17 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         const lockPath = path.join(cwd, ".git", "config.lock");
         yield* fileSystem.writeFileString(lockPath, "");
         const { driver, failures } = yield* makeDriverReleasingLock(
-          (args) => args[1] === "nowo.test",
+          (args) => args[1] === "better.test",
           lockPath,
         );
 
         // The retry waits on the real clock; the lock is already gone by then.
         yield* TestClock.withLive(
-          driver.writeConfigValue({ cwd, key: "nowo.test", value: "written" }),
+          driver.writeConfigValue({ cwd, key: "better.test", value: "written" }),
         );
 
         assert.equal(yield* Ref.get(failures), 1);
-        assert.equal(yield* git(cwd, ["config", "nowo.test"]), "written");
+        assert.equal(yield* git(cwd, ["config", "better.test"]), "written");
       }),
     );
 
@@ -9879,7 +9883,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         const driver = yield* GitVcsDriver.GitVcsDriver;
         const fileSystem = yield* FileSystem.FileSystem;
         // Remote names come from .git/config. Read as an option, this one runs `touch` in cwd.
-        const remoteName = "--upload-pack=touch${IFS}nowo-marker;false";
+        const remoteName = "--upload-pack=touch${IFS}better-marker;false";
         yield* git(remote, ["init", "--bare"]);
         yield* git(cwd, [
           "push",
@@ -9894,7 +9898,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         yield* driver.fetchRemote({ cwd, remoteName });
         const head = yield* driver.fetchRefCommit({ cwd, ref: "refs/pull/7/head" });
 
-        assert.isFalse(yield* fileSystem.exists((yield* Path.Path).join(cwd, "nowo-marker")));
+        assert.isFalse(yield* fileSystem.exists((yield* Path.Path).join(cwd, "better-marker")));
         assert.equal(head.commitSha, yield* git(cwd, ["rev-parse", "HEAD"]));
         assert.equal(
           yield* git(cwd, ["rev-parse", `refs/remotes/${remoteName}/${initialBranch}`]),
@@ -9909,47 +9913,47 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         yield* initRepoWithCommit(cwd);
         const driver = yield* GitVcsDriver.GitVcsDriver;
 
-        yield* git(cwd, ["remote", "add", "origin", "https://github.com/whoyoux/nowo-code-xd.git"]);
+        yield* git(cwd, ["remote", "add", "origin", "https://github.com/whoyoux/better-code.git"]);
 
         const reusedForSsh = yield* driver.ensureRemote({
           cwd,
           preferredName: "whoyoux",
-          url: "git@github.com:whoyoux/nowo-code-xd.git",
+          url: "git@github.com:whoyoux/better-code.git",
         });
         assert.equal(reusedForSsh, "origin");
 
         const reusedForSshScheme = yield* driver.ensureRemote({
           cwd,
           preferredName: "whoyoux",
-          url: "ssh://git@github.com/whoyoux/nowo-code-xd",
+          url: "ssh://git@github.com/whoyoux/better-code",
         });
         assert.equal(reusedForSshScheme, "origin");
 
         const reusedForBareSshScheme = yield* driver.ensureRemote({
           cwd,
           preferredName: "whoyoux",
-          url: "ssh://github.com/whoyoux/nowo-code-xd",
+          url: "ssh://github.com/whoyoux/better-code",
         });
         assert.equal(reusedForBareSshScheme, "origin");
 
         const reusedForSshPort = yield* driver.ensureRemote({
           cwd,
           preferredName: "whoyoux",
-          url: "ssh://git@github.com:22/whoyoux/nowo-code-xd",
+          url: "ssh://git@github.com:22/whoyoux/better-code",
         });
         assert.equal(reusedForSshPort, "origin");
 
         const reusedForSshWithPort = yield* driver.ensureRemote({
           cwd,
           preferredName: "whoyoux",
-          url: "ssh://git@github.com:22/whoyoux/nowo-code-xd.git",
+          url: "ssh://git@github.com:22/whoyoux/better-code.git",
         });
         assert.equal(reusedForSshWithPort, "origin");
 
         const addedForFork = yield* driver.ensureRemote({
           cwd,
           preferredName: "octocat",
-          url: "git@github.com:octocat/nowocodexd.git",
+          url: "git@github.com:octocat/bettercode.git",
         });
         assert.equal(addedForFork, "octocat");
         assert.equal(yield* git(cwd, ["remote"]), "octocat\norigin");
@@ -11056,7 +11060,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           cwd,
           path: worktreePath,
           refName: resolvedBase.commitSha,
-          newRefName: "nowocodexd/fetched-origin",
+          newRefName: "bettercode/fetched-origin",
           baseRefName: resolvedBase.remoteRefName,
         });
 
@@ -11070,7 +11074,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           remoteHead,
         );
         assert.equal(
-          yield* driver.readConfigValue(worktreePath, "branch.nowocodexd/fetched-origin.remote"),
+          yield* driver.readConfigValue(worktreePath, "branch.bettercode/fetched-origin.remote"),
           null,
         );
         const status = yield* driver.statusDetails(worktreePath);
@@ -11168,7 +11172,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         assert.equal(
           yield* driver.readConfigValue(
             worktreePath,
-            "branch.feature/from-upstream.nowo-merge-base",
+            "branch.feature/from-upstream.better-merge-base",
           ),
           "release",
         );
@@ -11305,11 +11309,11 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
 
           if (autoSetupMerge) {
             assert.equal(
-              yield* driver.readConfigValue(cwd, "branch.feature/push.nowo-merge-base"),
+              yield* driver.readConfigValue(cwd, "branch.feature/push.better-merge-base"),
               initialBranch,
             );
             assert.equal(
-              yield* driver.readConfigValue(cwd, "branch.feature/push.nowo-merge-base-ref"),
+              yield* driver.readConfigValue(cwd, "branch.feature/push.better-merge-base-ref"),
               `refs/heads/${initialBranch}`,
             );
           }
@@ -11509,7 +11513,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         assert.equal(
           yield* (yield* GitVcsDriver.GitVcsDriver).readConfigValue(
             cwd,
-            "branch.feature/push.nowo-merge-base",
+            "branch.feature/push.better-merge-base",
           ),
           "release",
         );
@@ -11756,11 +11760,11 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
             `refs/remotes/origin/${publishBranch}`,
           );
           assert.equal(
-            yield* driver.readConfigValue(cwd, `branch.${branch}.nowocodexd-merge-base`),
+            yield* driver.readConfigValue(cwd, `branch.${branch}.bettercode-merge-base`),
             baseBranch,
           );
           assert.equal(
-            yield* driver.readConfigValue(cwd, `branch.${branch}.nowocodexd-merge-base-ref`),
+            yield* driver.readConfigValue(cwd, `branch.${branch}.bettercode-merge-base-ref`),
             local ? `refs/heads/${baseBranch}` : `refs/remotes/upstream/${baseBranch}`,
           );
           assert.equal(yield* git(cwd, ["rev-parse", `refs/heads/${baseBranch}`]), upstreamDevSha);
@@ -11788,7 +11792,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
     it.effect.each([
       { upstreamRef: "refs/remotes/origin/main", baseKey: "gh-merge-base" },
       { upstreamRef: "refs/heads/main", baseKey: "gh-merge-base" },
-      { upstreamRef: "refs/heads/main", baseKey: "nowo-merge-base" },
+      { upstreamRef: "refs/heads/main", baseKey: "better-merge-base" },
     ])(
       "keeps a recorded $baseKey when publishing a branch tracking $upstreamRef",
       ({ upstreamRef, baseKey }) =>
@@ -11805,7 +11809,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           yield* git(cwd, ["config", `branch.feature/y.${baseKey}`, "release/v2"]);
           yield* git(cwd, [
             "config",
-            "branch.feature/y.nowo-merge-base-ref",
+            "branch.feature/y.better-merge-base-ref",
             "refs/heads/release/v2",
           ]);
           yield* writeTextFile(cwd, "feature.txt", "feature\n");
@@ -11826,7 +11830,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           );
           assert.equal(yield* driver.readBranchBase(cwd, "feature/y"), "release/v2");
           assert.equal(
-            yield* driver.readConfigValue(cwd, "branch.feature/y.nowo-merge-base-ref"),
+            yield* driver.readConfigValue(cwd, "branch.feature/y.better-merge-base-ref"),
             "refs/heads/release/v2",
           );
         }),
@@ -11901,7 +11905,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           yield* git(origin, ["init", "--bare"]);
           yield* git(fork, ["init", "--bare"]);
           yield* git(cwd, ["remote", "add", "origin", origin]);
-          // e.g. the remote Nowo adds when checking out a pull request from alice's fork.
+          // e.g. the remote Better adds when checking out a pull request from alice's fork.
           yield* git(cwd, ["remote", "add", "alice", fork]);
           yield* git(cwd, ["checkout", "-b", "alice/fix"]);
           yield* writeTextFile(cwd, "fix.txt", "fix\n");

@@ -1,7 +1,7 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import { ServerNpmReleaseError } from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { ServerNpmReleaseError } from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -39,7 +39,7 @@ const makeService = Effect.fnUntraced(function* (
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const npmBin = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-npm-release-" });
+  const npmBin = yield* fs.makeTempDirectoryScoped({ prefix: "better-npm-release-" });
   for (const name of ["npm", "npm.cmd"]) {
     yield* fs.writeFileString(path.join(npmBin, name), "", { mode: 0o755 });
   }
@@ -56,12 +56,12 @@ const makeService = Effect.fnUntraced(function* (
 it.effect.each([
   {
     spec: version,
-    stdout: JSON.stringify({ version, nowocodexd: { databaseMigration: 42 } }),
+    stdout: JSON.stringify({ version, bettercode: { databaseMigration: 42 } }),
     migration: 42,
   },
   {
     spec: "nightly",
-    stdout: JSON.stringify([{ version, nowocodexd: { databaseMigration: 42 } }]),
+    stdout: JSON.stringify([{ version, bettercode: { databaseMigration: 42 } }]),
     migration: 42,
   },
   { spec: "latest", stdout: JSON.stringify(version), migration: undefined },
@@ -81,7 +81,7 @@ it.effect.each([
     expect(calls).toHaveLength(1);
     expect(calls[0]).toMatchObject({
       command: expect.stringMatching(/[/\\]npm(?:\.cmd)?$/i),
-      args: ["view", "--global", "--json", `nowo@${fixture.spec}`, "version", "nowocodexd"],
+      args: ["view", "--global", "--json", `better@${fixture.spec}`, "version", "bettercode"],
       maxOutputBytes: 256 * 1024,
     });
     yield* TestClock.adjust("1 minute");
@@ -139,7 +139,7 @@ it.effect("falls back to public npm only when npm is not installed", () =>
       HttpClient.make((request) => {
         urls.push(request.url);
         const response = request.url.endsWith("/nightly")
-          ? new Response(JSON.stringify({ version, nowocodexd: { databaseMigration: 42 } }))
+          ? new Response(JSON.stringify({ version, bettercode: { databaseMigration: 42 } }))
           : request.url.endsWith("/latest")
             ? new Response(new ReadableStream())
             : new Response("{}", { status: 404 });
@@ -153,9 +153,9 @@ it.effect("falls back to public npm only when npm is not installed", () =>
     yield* TestClock.adjust("15 seconds");
     expect(Result.isFailure(yield* Fiber.join(stalled))).toBe(true);
     expect(urls).toEqual([
-      "https://registry.npmjs.org/nowo/nightly",
-      "https://registry.npmjs.org/nowo/9.9.9",
-      "https://registry.npmjs.org/nowo/latest",
+      "https://registry.npmjs.org/better/nightly",
+      "https://registry.npmjs.org/better/9.9.9",
+      "https://registry.npmjs.org/better/latest",
     ]);
   }),
 );

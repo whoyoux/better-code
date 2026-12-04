@@ -11,4 +11,4 @@ export class PlatformConnectionSource extends Context.Service<
     // alongside it).
     readonly registrations: Stream.Stream<ReadonlyArray<PlatformConnectionRegistration>>;
   }
->()("@nowo-code-xd/client-runtime/platform/source/PlatformConnectionSource") {}
+>()("@better-code/client-runtime/platform/source/PlatformConnectionSource") {}

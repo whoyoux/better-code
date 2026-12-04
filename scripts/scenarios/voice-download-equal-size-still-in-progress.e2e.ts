@@ -1,13 +1,13 @@
-import type { EnvironmentSpeechModel, EnvironmentSpeechStatus } from "@nowo-code-xd/contracts";
+import type { EnvironmentSpeechModel, EnvironmentSpeechStatus } from "@better-code/contracts";
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Voice settings keeps progress below 100 percent while the final write is pending",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    await nowo.project("demo");
+  async ({ better, app, browser, screen }) => {
+    await better.project("demo");
     // The download stream reports received bytes before the file sink finishes writing them.
     const model = {
       id: "scenario-speech",
@@ -43,7 +43,7 @@ test(
       route.fulfill({ json: { models: [model] } }),
     );
 
-    await nowo.open("/settings/voice");
+    await better.open("/settings/voice");
     await screen.getByRole("combobox", "Transcribe with").tap();
     await screen.getByRole("option").nth(1).tap();
     const progress = screen.getByText(/^\d+% downloaded$/);

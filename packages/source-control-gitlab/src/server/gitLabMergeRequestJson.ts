@@ -1,4 +1,4 @@
-import { trimOptionalString as trimmed } from "@nowo-code-xd/source-control-core/server/pullRequestUtils";
+import { trimOptionalString as trimmed } from "@better-code/source-control-core/server/pullRequestUtils";
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 import * as Result from "effect/Result";
@@ -21,14 +21,14 @@ import type {
   PullRequestConversationThread,
   PullRequestReviewerCandidate,
   PullRequestState,
-} from "@nowo-code-xd/contracts";
-import { TrimmedNonEmptyString } from "@nowo-code-xd/contracts";
-import { quoteGitPatchPath } from "@nowo-code-xd/shared/gitPatchPath";
-import { decodeJsonResult } from "@nowo-code-xd/shared/schemaJson";
+} from "@better-code/contracts";
+import { TrimmedNonEmptyString } from "@better-code/contracts";
+import { quoteGitPatchPath } from "@better-code/shared/gitPatchPath";
+import { decodeJsonResult } from "@better-code/shared/schemaJson";
 import type {
   ProviderCheck,
   ProviderChangeRequestWatchFingerprint,
-} from "@nowo-code-xd/source-control-core/server/PullRequestProvider";
+} from "@better-code/source-control-core/server/PullRequestProvider";
 
 /** Unknown pipeline or merge status values must not fail the whole payload. */
 const RawUserSchema = Schema.Struct({

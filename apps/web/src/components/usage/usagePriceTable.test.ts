@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@nowo-code-xd/contracts";
+import { EnvironmentId } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import {
   usagePriceCell,

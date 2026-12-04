@@ -1,10 +1,10 @@
-import { AuthDiagnosticsReadScope } from "@nowo-code-xd/contracts";
-import { AuthEnvironmentMaintainScope } from "@nowo-code-xd/contracts";
+import { AuthDiagnosticsReadScope } from "@better-code/contracts";
+import { AuthEnvironmentMaintainScope } from "@better-code/contracts";
 import type {
   EnvironmentId,
   ResourceTelemetryHistoryInput,
   ResourceTelemetrySnapshot,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import { msg, useMessages } from "gt-react";
 

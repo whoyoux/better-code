@@ -10,13 +10,13 @@ import {
   ProviderDriverKind,
   type ScopedThreadRef,
   type ServerProvider,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   NO_PROVIDER_MODEL_SELECTION,
   providerInstanceEntriesFor,
   type ProviderInstanceEntry,
 } from "../../providerInstances";
-import { type UnifiedSettings } from "@nowo-code-xd/contracts/settings";
+import { type UnifiedSettings } from "@better-code/contracts/settings";
 import { getComposerPromptInjectionState, getComposerProviderState } from "./composerProviderState";
 import { resolveComposerProviderSelection } from "../ChatView.logic";
 

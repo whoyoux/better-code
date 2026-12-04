@@ -1,6 +1,6 @@
-import { DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS } from "@nowo-code-xd/contracts";
+import { DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS } from "@better-code/contracts";
 import { expect, it, vi } from "vite-plus/test";
-import { SPEECH_STREAM_MAX_QUEUED_BYTES, type SpeechStreamEvent } from "@nowo-code-xd/contracts";
+import { SPEECH_STREAM_MAX_QUEUED_BYTES, type SpeechStreamEvent } from "@better-code/contracts";
 import { openSpeechStream } from "./stream.ts";
 
 class TestSocket extends EventTarget {

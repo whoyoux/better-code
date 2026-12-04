@@ -1,8 +1,8 @@
 import * as Equal from "effect/Equal";
 import { msg } from "gt-react";
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { m } from "~/i18n/messages";
-import { isClearComposerCommand, parseSideChatCommand } from "@nowo-code-xd/shared/composerTrigger";
+import { isClearComposerCommand, parseSideChatCommand } from "@better-code/shared/composerTrigger";
 import { readWorktreeBaseBranch } from "../../worktreeRepositoryChoiceStore";
 import { armFreshSession, disarmFreshSession, readFreshSessionArm } from "./freshSessionArms";
 import {
@@ -20,8 +20,8 @@ import {
   withMessageContext,
   makeThreadErrorSetter,
 } from "../ChatView.logic";
-import { isUsageLimitsCommand } from "@nowo-code-xd/shared/usageLimits";
-import { isSkillReloadCommand } from "@nowo-code-xd/client-runtime/providerSkills";
+import { isUsageLimitsCommand } from "@better-code/shared/usageLimits";
+import { isSkillReloadCommand } from "@better-code/client-runtime/providerSkills";
 import {
   AuthOrchestrationOperateScope,
   type ComposerContextRecord,
@@ -35,23 +35,23 @@ import {
   type ThreadId,
   ProviderInteractionMode,
   RuntimeMode,
-} from "@nowo-code-xd/contracts";
-import { wasBootstrapThreadDeleted } from "@nowo-code-xd/client-runtime/errors";
+} from "@better-code/contracts";
+import { wasBootstrapThreadDeleted } from "@better-code/client-runtime/errors";
 import {
   declinePendingApprovals,
   sendApprovalFeedback,
-} from "@nowo-code-xd/client-runtime/state/thread-requests";
+} from "@better-code/client-runtime/state/thread-requests";
 import {
   parseCodexFeedbackCommand,
   submitCodexFeedback,
   type CodexFeedbackSubmission,
-} from "@nowo-code-xd/client-runtime/state/threads";
+} from "@better-code/client-runtime/state/threads";
 import {
   scopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@nowo-code-xd/client-runtime/environment";
-import { createModelSelection } from "@nowo-code-xd/shared/model";
+} from "@better-code/client-runtime/environment";
+import { createModelSelection } from "@better-code/shared/model";
 import { type SetStateAction, useLayoutEffect, useRef } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import {
@@ -59,7 +59,7 @@ import {
   settlePromise,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import {
   type ComposerSubmissionIntent,
   collapseExpandedComposerCursor,
@@ -72,7 +72,7 @@ import { rememberCopiedComposerAttachments } from "~/lib/copiedComposerAttachmen
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextFragment,
-} from "@nowo-code-xd/shared/composerContextClipboard";
+} from "@better-code/shared/composerContextClipboard";
 import { newMessageId, newThreadId } from "~/lib/utils";
 import { useNewThreadHandler } from "../../hooks/useHandleNewThread";
 import { readPendingWorkspaceDefault } from "../../lib/draftWorkspaceDefaults";
@@ -122,7 +122,7 @@ import {
 } from "./composerSend.logic";
 import { useMultipleModelSend } from "./useMultipleModelSend";
 import type { SideChatMessage } from "./useSideChat";
-import { type ComposerDispatchMode } from "@nowo-code-xd/client-runtime/state/composer-dispatch";
+import { type ComposerDispatchMode } from "@better-code/client-runtime/state/composer-dispatch";
 import {
   getUploadedAttachments,
   refreshExpiredAttachmentUploads,
@@ -145,7 +145,7 @@ import { useOrchestrationCommand } from "../../state/use-orchestration-command";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   threadContextsOutsideEnvironment,
-} from "@nowo-code-xd/shared/composerContextReferences";
+} from "@better-code/shared/composerContextReferences";
 import {
   draftFanoutSelectionsAtom,
   draftSendState,
@@ -157,7 +157,7 @@ import {
 import type {
   EnvironmentProject,
   EnvironmentThreadShell,
-} from "@nowo-code-xd/client-runtime/state/shell";
+} from "@better-code/client-runtime/state/shell";
 import type { Dispatch } from "react";
 import type { ComposerThreadTarget } from "../../composerDraftStore";
 import type { ProviderInstanceEntry } from "../../providerInstances";
@@ -436,7 +436,7 @@ export function useComposerSend(input: ComposerSendInput) {
   // A send awaits uploads before it declines, so it reads the approvals pending by then.
   const pendingApprovalsRef = useRef(pendingApprovals);
   const respondingRequestIdsRef = useRef(respondingRequestIds);
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- mirrors approvals into refs that an async send reads after awaiting uploads
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- mirrors approvals into refs that an async send reads after awaiting uploads
   useLayoutEffect(() => {
     pendingApprovalsRef.current = pendingApprovals;
     respondingRequestIdsRef.current = respondingRequestIds;

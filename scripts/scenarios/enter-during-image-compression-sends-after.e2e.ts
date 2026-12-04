@@ -5,16 +5,16 @@ import {
   holdImageCompression,
   pasteWideScreenshot,
 } from "./image-compression-hold.ts";
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Enter while a pasted image compresses sends the message with the image once it finishes",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
+  async ({ better, app, browser, screen }) => {
     await holdImageCompression(browser);
-    const project = await nowo.project("demo");
-    const thread = await nowo.thread({ project, title: "Screenshot work", messages: ["first"] });
-    await nowo.open(thread);
+    const project = await better.project("demo");
+    const thread = await better.thread({ project, title: "Screenshot work", messages: ["first"] });
+    await better.open(thread);
     await expect(screen.getByText("first fixture turn complete", { exact: false })).toBeVisible();
 
     const composer = screen.getByRole("textbox");

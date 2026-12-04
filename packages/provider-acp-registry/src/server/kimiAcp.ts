@@ -1,6 +1,6 @@
-import type { OrchestrationV2ProviderFailure } from "@nowo-code-xd/contracts";
-import { makeProviderFailure } from "@nowo-code-xd/provider-core/server/failure";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import type { OrchestrationV2ProviderFailure } from "@better-code/contracts";
+import { makeProviderFailure } from "@better-code/provider-core/server/failure";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

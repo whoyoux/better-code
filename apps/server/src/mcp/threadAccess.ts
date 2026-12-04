@@ -13,14 +13,14 @@ import {
   type RuntimeMode,
   ThreadId,
   type OrchestrationV2ThreadShell,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   hasThreadLinks,
   parseThreadLinkHref,
   threadLinkCandidates,
   threadLinkRefs,
-} from "@nowo-code-xd/shared/threadLinks";
-import { hasPendingBackgroundSubagent } from "@nowo-code-xd/shared/orchestrationV2PendingBackgroundWork";
+} from "@better-code/shared/threadLinks";
+import { hasPendingBackgroundSubagent } from "@better-code/shared/orchestrationV2PendingBackgroundWork";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 
@@ -106,7 +106,7 @@ export const threadNotFound = Effect.fn("OrchestratorMcpService.threadNotFound")
     scope.client?.linked === true ||
     fencingLinkOrigin({ scope, caller: caller ?? undefined }) !== undefined
       ? ""
-      : " Thread ids belong to one environment: for a thread on a linked one, find it with `nowo_environment_links` and pass its `environmentId` to a tool that takes one.";
+      : " Thread ids belong to one environment: for a thread on a linked one, find it with `better_environment_links` and pass its `environmentId` to a tool that takes one.";
   return yield* new OrchestratorMcpFailure({
     code: "thread_not_found",
     message: `${message}${mcpHint}${linksHint}`,
@@ -260,7 +260,7 @@ export const resolveProjectId = (context: Caller, projectId: ProjectId | undefin
       : Effect.fail(
           new OrchestratorMcpFailure({
             code: "target_required",
-            message: "Pass projectId: this MCP client is not running inside a Nowo thread.",
+            message: "Pass projectId: this MCP client is not running inside a Better thread.",
           }),
         );
 
@@ -272,7 +272,7 @@ const resolveThreadId = (context: Caller, threadId: ThreadId | undefined) =>
       : Effect.fail(
           new OrchestratorMcpFailure({
             code: "target_required",
-            message: "Pass threadId: this MCP client is not running inside a Nowo thread.",
+            message: "Pass threadId: this MCP client is not running inside a Better thread.",
           }),
         );
 

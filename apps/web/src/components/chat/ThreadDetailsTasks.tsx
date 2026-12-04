@@ -1,10 +1,10 @@
-import type { OrchestrationV2PlanStep } from "@nowo-code-xd/contracts";
+import type { OrchestrationV2PlanStep } from "@better-code/contracts";
 import { CheckIcon, ChevronDownIcon, CircleDotIcon, CircleIcon } from "lucide-react";
 import { msg, useGT, useMessages, type Msg } from "gt-react";
 import { useState } from "react";
 
 import { cn } from "../../lib/utils";
-import { formatDuration } from "@nowo-code-xd/shared/orchestrationTimingCopy";
+import { formatDuration } from "@better-code/shared/orchestrationTimingCopy";
 import { type TaskListPlan } from "../../session-logic";
 import { Button } from "../ui/button";
 import { ThreadDetailsSection } from "./ThreadDetailsSection";

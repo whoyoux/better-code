@@ -4,8 +4,8 @@ import {
   type ConnectionCatalogEntry,
   type ConnectionRoute,
   mergeLearnedRoutes,
-} from "@nowo-code-xd/client-runtime/connection";
-import { EnvironmentId } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/connection";
+import { EnvironmentId } from "@better-code/contracts";
 import * as Option from "effect/Option";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

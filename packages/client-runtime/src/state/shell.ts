@@ -10,7 +10,7 @@ import {
   type ServerConfig,
   type ThreadId,
   type ThreadPullRequestLink,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";

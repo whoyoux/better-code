@@ -1,6 +1,6 @@
-import type { PullRequestActivity, PullRequestDetail } from "@nowo-code-xd/contracts";
-import type { ReviewGuideGenerationInput } from "@nowo-code-xd/provider-core/server/textGeneration";
-import { splitsSurrogatePair } from "@nowo-code-xd/shared/assistantCitations";
+import type { PullRequestActivity, PullRequestDetail } from "@better-code/contracts";
+import type { ReviewGuideGenerationInput } from "@better-code/provider-core/server/textGeneration";
+import { splitsSurrogatePair } from "@better-code/shared/assistantCitations";
 
 const SETTLED_REMARK_CHARS = 200;
 

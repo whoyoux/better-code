@@ -1,4 +1,4 @@
-import { type ConfirmDialogOptions, type ContextMenuItem } from "@nowo-code-xd/contracts";
+import { type ConfirmDialogOptions, type ContextMenuItem } from "@better-code/contracts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 const showContextMenuFallbackMock =

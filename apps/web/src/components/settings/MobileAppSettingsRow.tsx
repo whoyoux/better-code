@@ -11,13 +11,13 @@ const stores = [
   {
     label: msg("iPhone and iPad"),
     store: "App Store",
-    url: "https://apps.apple.com/us/app/nowo-code-remote-claude-more/id6787819824",
+    url: "https://apps.apple.com/us/app/better-code-remote-claude-more/id6787819824",
     Icon: AppleIcon,
   },
   {
     label: "Android",
     store: "Google Play",
-    url: "https://play.google.com/store/apps/details?id=dev.whxx.nowocodexd",
+    url: "https://play.google.com/store/apps/details?id=dev.whxx.bettercode",
     Icon: AndroidIcon,
   },
 ];

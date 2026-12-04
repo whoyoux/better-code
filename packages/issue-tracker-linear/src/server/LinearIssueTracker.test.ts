@@ -4,9 +4,9 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import { HttpClient, HttpClientResponse } from "effect/http";
-import { IssueTrackerKind } from "@nowo-code-xd/contracts";
-import type { StandaloneIssueTrackerApi } from "@nowo-code-xd/source-control-core/server/IssueTracker";
-import * as IssueTrackerHost from "@nowo-code-xd/source-control-core/server/IssueTrackerHost";
+import { IssueTrackerKind } from "@better-code/contracts";
+import type { StandaloneIssueTrackerApi } from "@better-code/source-control-core/server/IssueTracker";
+import * as IssueTrackerHost from "@better-code/source-control-core/server/IssueTrackerHost";
 
 import * as LinearApi from "./LinearApi.ts";
 import * as LinearIssueTracker from "./LinearIssueTracker.ts";
@@ -144,7 +144,7 @@ describe("LinearIssueTracker", () => {
     Effect.gen(function* () {
       const numbers: Array<number | undefined> = [];
       const { tracker } = fakeLinear({
-        NowoIssues: (variables) => {
+        BetterIssues: (variables) => {
           const filter = variables.filter as {
             or: ReadonlyArray<{ number?: { eq: number } }>;
           };
@@ -179,14 +179,14 @@ describe("LinearIssueTracker", () => {
       const viewerCanceled = yield* Deferred.make<void>();
       const { tracker } = fakeLinear(
         {
-          NowoIssue: () =>
+          BetterIssue: () =>
             new Response(JSON.stringify({ errors: [{ message: "Issue not found" }] }), {
               headers: { "content-type": "application/json" },
             }),
         },
         "lin_api_stored",
         (operation) =>
-          operation === "NowoViewer"
+          operation === "BetterViewer"
             ? Deferred.succeed(viewerStarted, undefined).pipe(
                 Effect.andThen(Effect.never),
                 Effect.onInterrupt(() => Deferred.succeed(viewerCanceled, undefined)),
@@ -238,12 +238,12 @@ describe("LinearIssueTracker", () => {
   it.effect("lists a team's issues as summaries keyed by identifier", () =>
     Effect.gen(function* () {
       const { tracker, requests } = fakeLinear({
-        NowoViewer: () => ({
+        BetterViewer: () => ({
           viewer: JULIUS,
           organization: { urlKey: "acme" },
           teams: { nodes: [] },
         }),
-        NowoIssues: (variables) => {
+        BetterIssues: (variables) => {
           expect(variables.filter).toMatchObject({
             team: { key: { eq: "ENG" } },
             state: { type: { nin: ["completed", "canceled", "duplicate"] } },
@@ -304,7 +304,7 @@ describe("LinearIssueTracker", () => {
       // Linear's reset header is an absolute time in epoch milliseconds.
       const resetAt = 4_102_444_800_000;
       const limited = fakeLinear({
-        NowoIssues: () =>
+        BetterIssues: () =>
           new Response(JSON.stringify({ errors: [{ message: "Rate limited" }] }), {
             status: 429,
             headers: {
@@ -331,27 +331,27 @@ describe("LinearIssueTracker", () => {
       const created: Array<unknown> = [];
       const deleted: Array<unknown> = [];
       const { tracker } = fakeLinear({
-        NowoViewer: () => ({
+        BetterViewer: () => ({
           viewer: JULIUS,
           organization: { urlKey: "acme" },
           teams: { nodes: [] },
         }),
-        NowoIssue: (variables) => {
+        BetterIssue: (variables) => {
           // Linear refuses a page of zero comments, which fails the write that looked the issue up.
           expect(variables.comments).toBeGreaterThan(0);
           return { issue: bareDetail(String(variables.id)) };
         },
-        NowoCommentReactions: (variables) => ({
+        BetterCommentReactions: (variables) => ({
           comment: {
             issue: { id: variables.id === "cmt_own" ? "iss_ENG-1" : "iss_OPS-9" },
             reactions: [{ id: "r1", emoji: "+1", user: JULIUS }],
           },
         }),
-        NowoReactionCreate: (variables) => {
+        BetterReactionCreate: (variables) => {
           created.push(variables.input);
           return { reactionCreate: { success: true } };
         },
-        NowoReactionDelete: (variables) => {
+        BetterReactionDelete: (variables) => {
           deleted.push(variables.id);
           return { reactionDelete: { success: true } };
         },
@@ -376,7 +376,7 @@ describe("LinearIssueTracker", () => {
   it.effect("reads the viewer only for comment pages with reactions", () =>
     Effect.gen(function* () {
       const { tracker, requests } = fakeLinear({
-        NowoComments: ({ after }) => ({
+        BetterComments: ({ after }) => ({
           issue: {
             comments: {
               nodes: [
@@ -394,14 +394,14 @@ describe("LinearIssueTracker", () => {
             },
           },
         }),
-        NowoViewer: () => ({
+        BetterViewer: () => ({
           viewer: JULIUS,
           organization: { urlKey: "acme" },
           teams: { nodes: [] },
         }),
       });
       const api = yield* tracker;
-      const viewerReads = () => requests.filter((r) => r.operation === "NowoViewer").length;
+      const viewerReads = () => requests.filter((r) => r.operation === "BetterViewer").length;
       const ref = { ...target, key: "ENG-7" };
       const plain = yield* api.getComments({ ...ref, cursor: "plain" });
       expect(plain.comments[0]?.reactions).toEqual([]);
@@ -417,12 +417,12 @@ describe("LinearIssueTracker", () => {
   it.effect("reads an issue with its comments, reactions, history and linked pull requests", () =>
     Effect.gen(function* () {
       const { tracker } = fakeLinear({
-        NowoViewer: () => ({
+        BetterViewer: () => ({
           viewer: JULIUS,
           organization: { urlKey: "acme" },
           teams: { nodes: [] },
         }),
-        NowoIssue: () => ({
+        BetterIssue: () => ({
           issue: issue("ENG-7", {
             comments: {
               nodes: [
@@ -521,7 +521,7 @@ describe("LinearIssueTracker", () => {
       const updates: Array<Record<string, unknown>> = [];
       const { tracker } = fakeLinear(
         {
-          NowoTeam: () => ({
+          BetterTeam: () => ({
             teams: {
               nodes: [
                 {
@@ -544,7 +544,7 @@ describe("LinearIssueTracker", () => {
             },
             issueLabels: { nodes: [], pageInfo: { hasNextPage: false, endCursor: null } },
           }),
-          NowoIssueUpdate: (variables) => {
+          BetterIssueUpdate: (variables) => {
             updates.push(variables);
             return { issueUpdate: { success: true } };
           },
@@ -558,7 +558,7 @@ describe("LinearIssueTracker", () => {
       expect(unauthenticated.reason).toBe("unauthenticated");
 
       const connected = fakeLinear({
-        NowoTeam: () => ({
+        BetterTeam: () => ({
           teams: {
             nodes: [
               {
@@ -581,8 +581,8 @@ describe("LinearIssueTracker", () => {
           },
           issueLabels: { nodes: [], pageInfo: { hasNextPage: false, endCursor: null } },
         }),
-        NowoIssue: (variables) => ({ issue: bareDetail(String(variables.id)) }),
-        NowoIssueUpdate: (variables) => {
+        BetterIssue: (variables) => ({ issue: bareDetail(String(variables.id)) }),
+        BetterIssueUpdate: (variables) => {
           updates.push(variables);
           return { issueUpdate: { success: true } };
         },

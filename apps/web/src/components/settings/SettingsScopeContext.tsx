@@ -1,9 +1,9 @@
 import {
   type EnvironmentId,
-  NOWO_PROJECT_FILE_NAME,
-  type NowoProjectFile,
-} from "@nowo-code-xd/contracts";
-import { parseNowoProjectFile } from "@nowo-code-xd/shared/nowoProjectFile";
+  BETTER_PROJECT_FILE_NAME,
+  type BetterProjectFile,
+} from "@better-code/contracts";
+import { parseBetterProjectFile } from "@better-code/shared/betterProjectFile";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { useMessages } from "gt-react";
@@ -30,20 +30,20 @@ type ProjectFileMember = readonly [
 const memberProjectFilesAtom = Atom.family((membersKey: string) => {
   const members = JSON.parse(membersKey) as ReadonlyArray<ProjectFileMember>;
   return Atom.make((get) => {
-    const files = new Map<string, NowoProjectFile | null>();
+    const files = new Map<string, BetterProjectFile | null>();
     for (const [environmentId, workspaceRoot, physicalProjectKey] of members) {
       const result = get(
-        getProjectFileQueryAtom(environmentId, workspaceRoot, NOWO_PROJECT_FILE_NAME),
+        getProjectFileQueryAtom(environmentId, workspaceRoot, BETTER_PROJECT_FILE_NAME),
       );
       if (result.waiting) continue;
       const data =
-        get(optimisticFileAtom(environmentId, workspaceRoot, NOWO_PROJECT_FILE_NAME))?.data ??
+        get(optimisticFileAtom(environmentId, workspaceRoot, BETTER_PROJECT_FILE_NAME))?.data ??
         AsyncResult.getOrElse(result, () => null);
       files.set(
         physicalProjectKey,
         data === null || data.exists === false || data.truncated
           ? null
-          : parseNowoProjectFile(data.contents),
+          : parseBetterProjectFile(data.contents),
       );
     }
     return files;

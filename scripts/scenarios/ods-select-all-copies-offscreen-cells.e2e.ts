@@ -2,12 +2,12 @@
 import { expect } from "e2e";
 import JSZip from "jszip";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Select All and Copy in an ODS preview includes the last row",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
+  async ({ better, app, browser, screen }) => {
     const zip = new JSZip();
     zip.file("mimetype", "application/vnd.oasis.opendocument.spreadsheet");
     const rows = Array.from({ length: 150 }, (_, index) => {
@@ -28,10 +28,10 @@ test(
         </table:table></office:spreadsheet></office:body>
       </office:document-content>`,
     );
-    await nowo.project("demo", {
+    await better.project("demo", {
       "shipments.ods": await zip.generateAsync({ type: "nodebuffer" }),
     });
-    await nowo.open();
+    await better.open();
     await screen.getByRole("button", "New thread in demo", { exact: true }).tap();
     await screen.getByRole("button", "Toggle right panel").tap();
     await screen.getByRole("button", "Files F").tap();

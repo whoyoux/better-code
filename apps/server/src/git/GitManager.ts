@@ -47,22 +47,22 @@ import {
   type ThreadPullRequestKey,
   type VcsCreateWorktreeInput,
   type VcsCreateWorktreeResult,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   hasProjectSettingsOverrides,
   resolveProjectSettings,
-} from "@nowo-code-xd/shared/projectSettings";
+} from "@better-code/shared/projectSettings";
 import {
   mergeGitStatusParts,
   resolveAutoFeatureBranchName,
   sanitizeBranchFragment,
   sanitizeFeatureBranchName,
-} from "@nowo-code-xd/shared/git";
-import { isSshRemoteUrl } from "@nowo-code-xd/shared/sourceControl";
+} from "@better-code/shared/git";
+import { isSshRemoteUrl } from "@better-code/shared/sourceControl";
 import {
   type ChangeRequestTerminology,
   UNKNOWN_SOURCE_CONTROL_CLIENT,
-} from "@nowo-code-xd/source-control-core/shared/definition";
+} from "@better-code/source-control-core/shared/definition";
 import {
   normalizeThreadPullRequestKey,
   threadPullRequestKeyOf,
@@ -73,13 +73,13 @@ import {
   GitManagerError,
   GitPullRequestMaterializationError,
   trimAsciiWhitespace,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   historicalMessage,
   renderHistory,
   limitCommandOutput,
   selectHistory,
-} from "@nowo-code-xd/provider-core/server/handoffBudget";
+} from "@better-code/provider-core/server/handoffBudget";
 import * as TextGeneration from "../textGeneration/TextGeneration.ts";
 import {
   conventionalCommitsTextGenerationPolicy,
@@ -95,13 +95,13 @@ import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
 import { extractBranchNameFromRemoteRef } from "./remoteRefs.ts";
 import { detachStackFrame } from "./detachStackFrame.ts";
 import * as ServerSettings from "../serverSettings.ts";
-import { GitManagerServiceError } from "@nowo-code-xd/contracts";
+import { GitManagerServiceError } from "@better-code/contracts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
 import { isNonRepositoryGitStderr } from "../vcs/GitVcsDriverCore.ts";
-import * as SourceControlProvider from "@nowo-code-xd/source-control-core/server/SourceControlProvider";
-import * as SourceControlRateLimit from "@nowo-code-xd/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlProvider from "@better-code/source-control-core/server/SourceControlProvider";
+import * as SourceControlRateLimit from "@better-code/source-control-core/server/SourceControlRateLimit";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
-import type { ChangeRequest } from "@nowo-code-xd/contracts";
+import type { ChangeRequest } from "@better-code/contracts";
 
 export interface GitActionProgressReporter {
   readonly publish: (event: GitActionProgressEvent) => Effect.Effect<void, never>;
@@ -232,7 +232,7 @@ export class GitManager extends Context.Service<
         readonly includeHeadRepository?: boolean;
       },
     ) => Effect.Effect<GitBranchPullRequest | null, GitManagerServiceError>;
-    /** Whether Nowo checked this pull request out onto the branch, which ties it to later threads. */
+    /** Whether Better checked this pull request out onto the branch, which ties it to later threads. */
     readonly checkedOutPullRequest: (input: {
       readonly cwd: string;
       readonly branch: string;
@@ -295,7 +295,7 @@ export class GitManager extends Context.Service<
       Scope.Scope
     >;
   }
->()("nowo/git/GitManager") {}
+>()("better-code/git/GitManager") {}
 
 const COMMIT_TIMEOUT_MS = 10 * 60_000;
 const MAX_PROGRESS_TEXT_LENGTH = 500;
@@ -354,7 +354,7 @@ interface SharedPrLookupGitReads {
 }
 
 const prLookupGitReads = Context.Reference<SharedPrLookupGitReads | null>(
-  "nowo/GitManager/prLookupGitReads",
+  "better/GitManager/prLookupGitReads",
   { defaultValue: () => null },
 );
 
@@ -429,7 +429,7 @@ function resolveHeadRepositoryNameWithOwner(pullRequest: PullRequestHeadRemoteIn
 
 // Both names `resolvePullRequestWorktreeLocalBranchName` gives a fork pull request's branch.
 function isPullRequestWorktreeLocalBranchName(branch: string): boolean {
-  return /^nowocodexd[/-]pr-\d+[/-]/u.test(branch);
+  return /^bettercode[/-]pr-\d+[/-]/u.test(branch);
 }
 
 const isCommitSha = (value: string) => /^[0-9a-f]{7,64}$/i.test(value);
@@ -444,18 +444,18 @@ function resolvePullRequestWorktreeLocalBranchName(
 
   const sanitizedHeadBranch = sanitizeBranchFragment(pullRequest.headBranch).trim();
   const suffix = sanitizedHeadBranch.length > 0 ? sanitizedHeadBranch : "head";
-  // Git cannot create a ref whose path is a parent or child of an existing one (`nowocodexd` blocks `nowocodexd/...`).
+  // Git cannot create a ref whose path is a parent or child of an existing one (`bettercode` blocks `bettercode/...`).
   const isCreatable = (name: string) =>
     !name
       .split("/")
       .slice(0, -1)
       .some((_, index, segments) => localBranches.has(segments.slice(0, index + 1).join("/"))) &&
     ![...localBranches].some((branch) => branch.startsWith(`${name}/`));
-  const preferred = `nowocodexd/pr-${pullRequest.number}/${suffix}`;
+  const preferred = `bettercode/pr-${pullRequest.number}/${suffix}`;
   if (isCreatable(preferred)) {
     return preferred;
   }
-  const flat = `nowocodexd-pr-${pullRequest.number}-${suffix.replaceAll("/", "-")}`;
+  const flat = `bettercode-pr-${pullRequest.number}-${suffix.replaceAll("/", "-")}`;
   for (let attempt = 1; ; attempt++) {
     const candidate = attempt === 1 ? flat : `${flat}-${attempt}`;
     if (isCreatable(candidate)) {
@@ -1004,8 +1004,8 @@ export const make = Effect.gen(function* () {
         ),
       ),
   );
-  // Hands the base Nowo recorded for a branch to the host, whose own tools may keep it elsewhere.
-  // Best-effort: nothing Nowo does reads it back from there.
+  // Hands the base Better recorded for a branch to the host, whose own tools may keep it elsewhere.
+  // Best-effort: nothing Better does reads it back from there.
   const shareBranchBase = Effect.fn("GitManager.shareBranchBase")(function* (
     cwd: string,
     branch: string,
@@ -2661,7 +2661,7 @@ export const make = Effect.gen(function* () {
   ) {
     const configuredRef = yield* gitCore.readConfigValue(
       cwd,
-      `branch.${branch}.nowocodexd-merge-base-ref`,
+      `branch.${branch}.bettercode-merge-base-ref`,
     );
     if (configuredRef?.startsWith("refs/heads/") || configuredRef?.startsWith("refs/remotes/")) {
       const configuredBranch = yield* gitCore.resolveBranchName(cwd, configuredRef);
@@ -3030,7 +3030,7 @@ export const make = Effect.gen(function* () {
     });
     const bodyFile = path.join(
       tempDir,
-      `nowocodexd-pr-body-${process.pid}-${yield* randomUUIDv4(cwd)}.md`,
+      `bettercode-pr-body-${process.pid}-${yield* randomUUIDv4(cwd)}.md`,
     );
     yield* fileSystem.writeFileString(bodyFile, generated.body).pipe(
       Effect.mapError(
@@ -3205,7 +3205,7 @@ export const make = Effect.gen(function* () {
       preferredName: companion.repository.split("/")[0] || "private",
       url: companion.url,
     });
-    // Recorded before the push, so a later push of this branch, by Nowo or by plain `git push`,
+    // Recorded before the push, so a later push of this branch, by Better or by plain `git push`,
     // goes to the companion too and never publishes the branch.
     const pushRemoteKey = `branch.${branch}.pushRemote`;
     const readPushRemote = gitCore
@@ -3280,7 +3280,7 @@ export const make = Effect.gen(function* () {
     }
     const bodyFile = path.join(
       tempDir,
-      `nowocodexd-pr-body-${process.pid}-${yield* randomUUIDv4(cwd)}.md`,
+      `bettercode-pr-body-${process.pid}-${yield* randomUUIDv4(cwd)}.md`,
     );
     yield* fileSystem.writeFileString(bodyFile, input.body).pipe(
       Effect.mapError((cause) => fail("Failed to write pull request body temp file.", cause)),
@@ -3557,7 +3557,7 @@ export const make = Effect.gen(function* () {
     ) {
       return remembered.value;
     }
-    // invalidateStatus bumps the epoch. A read that started before a Nowo git
+    // invalidateStatus bumps the epoch. A read that started before a Better git
     // action, or before a newer read finished, must not replace their state.
     const epoch = prLookupEpoch(cwd);
     const useMemoized =
@@ -3861,7 +3861,7 @@ export const make = Effect.gen(function* () {
     };
   }, withBranchPullRequestGitReads);
 
-  const checkedOutPullRequestKey = (branch: string) => `branch.${branch}.nowocodexd-pull-request`;
+  const checkedOutPullRequestKey = (branch: string) => `branch.${branch}.bettercode-pull-request`;
 
   const branchPullRequest: GitManager["Service"]["branchPullRequest"] = Effect.fn(
     "branchPullRequest",

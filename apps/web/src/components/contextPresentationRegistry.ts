@@ -1,4 +1,4 @@
-import { COMPOSER_CONTEXT_KINDS, type KnownComposerContextKind } from "@nowo-code-xd/contracts";
+import { COMPOSER_CONTEXT_KINDS, type KnownComposerContextKind } from "@better-code/contracts";
 
 export interface ContextPresentationCapability {
   details: "none" | "tooltip" | "popover";

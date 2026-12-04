@@ -1,4 +1,4 @@
-import type { OrchestrationV2WorkflowAgent } from "@nowo-code-xd/contracts";
+import type { OrchestrationV2WorkflowAgent } from "@better-code/contracts";
 
 import { field, text } from "./unknownField.ts";
 

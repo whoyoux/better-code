@@ -1,5 +1,5 @@
-import { scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
-import type { ScopedThreadRef, SnapShotSource } from "@nowo-code-xd/contracts";
+import { scopedThreadKey } from "@better-code/client-runtime/environment";
+import type { ScopedThreadRef, SnapShotSource } from "@better-code/contracts";
 
 import type { DraftId } from "../composerDraftStore";
 import { getDesktopSnapShotBridge } from "./desktopSnapShot";

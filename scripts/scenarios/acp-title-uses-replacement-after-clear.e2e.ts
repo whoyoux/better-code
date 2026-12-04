@@ -2,13 +2,13 @@
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 
-import { ProviderDriverKind, ProviderInstanceId } from "@nowo-code-xd/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@better-code/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./better.ts";
 
 const DRAFT = "Fix login";
 const CORRECTED = "Fix logout";
@@ -47,15 +47,15 @@ for await (const line of createInterface({ input: process.stdin })) {
 test(
   "Regenerating a thread title uses the replacement after an ACP agent clears its draft",
   WEB,
-  async ({ nowo, app, screen }) => {
-    const project = await nowo.project("demo", { "title-agent.mjs": ACP });
+  async ({ better, app, screen }) => {
+    const project = await better.project("demo", { "title-agent.mjs": ACP });
     const instanceId = ProviderInstanceId.make("scenario-title-agent");
-    const settingsPath = NodePath.join(NOWO_HOME, "userdata/settings.json");
+    const settingsPath = NodePath.join(BETTER_HOME, "userdata/settings.json");
     const originalSettings = await NodeFSP.readFile(settingsPath, "utf8");
     try {
       await runPromise(
         Effect.gen(function* () {
-          const client = yield* rpcClient(NOWO_HOME, app.baseUrl ?? "");
+          const client = yield* rpcClient(BETTER_HOME, app.baseUrl ?? "");
           yield* client["server.updateSettings"]({
             patch: {},
             providerInstanceMutation: {
@@ -94,12 +94,12 @@ test(
         }).pipe(Effect.scoped),
       );
 
-      const thread = await nowo.thread({
+      const thread = await better.thread({
         project,
         title: "Earlier work",
         messages: ["Fix the bug that happens when signing out."],
       });
-      await nowo.open(thread);
+      await better.open(thread);
       await screen.getByRole("button", "Thread actions for Earlier work").tap();
       await screen.getByRole("menuitem", "Regenerate title").tap();
       await screen.getByRole("button", /^Thread actions for Fix (?:login|logout)$/).waitFor();

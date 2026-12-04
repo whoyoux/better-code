@@ -3,7 +3,7 @@ import type {
   OtlpEndpointCheckResult,
   OtlpSignal,
   ServerObservability,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { useEffect, useEffectEvent, useState } from "react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { m, type MessageResolver } from "../../i18n/messages";
@@ -171,7 +171,7 @@ function TelemetryExportForm() {
       if (check?.result === null) void sendCheck(key, signal, check);
     }
   });
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- sends pending endpoint check requests once the environment can run them
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- sends pending endpoint check requests once the environment can run them
   useEffect(() => {
     // oxlint-disable-next-line react/set-state-in-effect -- State changes only after the response arrives.
     if (canCheck) sendPendingChecks();

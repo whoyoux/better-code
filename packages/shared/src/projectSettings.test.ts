@@ -3,7 +3,7 @@ import {
   ProjectId,
   ProviderDriverKind,
   ProviderInstanceId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import { createModelSelection } from "./model.ts";
 import {
@@ -206,7 +206,7 @@ describe("resolveProjectSettings", () => {
   });
 });
 
-describe("resolveProjectSettings with a nowocodexd.json", () => {
+describe("resolveProjectSettings with a bettercode.json", () => {
   it("walks project override, environment value, file, then built-in for file-backed keys", () => {
     const file = { defaultThreadEnvMode: "worktree" as const };
     const fromOverride = resolveProjectSettings(
@@ -232,7 +232,7 @@ describe("resolveProjectSettings with a nowocodexd.json", () => {
 
     const fromFile = resolveProjectSettings(DEFAULT_SERVER_SETTINGS, projectId, null, file);
     expect(fromFile.settings.defaultThreadEnvMode).toBe("worktree");
-    expect(fromFile.sources.defaultThreadEnvMode).toBe("nowocodexd.json");
+    expect(fromFile.sources.defaultThreadEnvMode).toBe("bettercode.json");
 
     const builtIn = resolveProjectSettings(DEFAULT_SERVER_SETTINGS, projectId, null, null);
     expect(builtIn.settings.defaultThreadEnvMode).toBe("local");
@@ -247,7 +247,7 @@ describe("resolveProjectSettings with a nowocodexd.json", () => {
       file,
     );
     expect(nullOverride.settings.defaultThreadEnvMode).toBe("worktree");
-    expect(nullOverride.sources.defaultThreadEnvMode).toBe("nowocodexd.json");
+    expect(nullOverride.sources.defaultThreadEnvMode).toBe("bettercode.json");
     expect(
       resolveProjectSettings(DEFAULT_SERVER_SETTINGS, projectId, null, {}).sources
         .defaultThreadEnvMode,
@@ -295,16 +295,19 @@ describe("resolveNewThreadEnvMode", () => {
   });
 
   it("treats a backslash in a POSIX projects root as part of a folder name", () => {
-    const posixRoot = { ...newProject, newProjectsRoot: "/tmp/nowo\\demo/projects" };
+    const posixRoot = { ...newProject, newProjectsRoot: "/tmp/better\\demo/projects" };
     expect(
-      resolveNewThreadEnvMode({ ...posixRoot, workspaceRoot: "/tmp/nowo\\demo/projects/child" }),
+      resolveNewThreadEnvMode({ ...posixRoot, workspaceRoot: "/tmp/better\\demo/projects/child" }),
     ).toBe("local");
     expect(
-      resolveNewThreadEnvMode({ ...posixRoot, workspaceRoot: "/tmp/nowo\\demo/projects/a/nested" }),
+      resolveNewThreadEnvMode({
+        ...posixRoot,
+        workspaceRoot: "/tmp/better\\demo/projects/a/nested",
+      }),
     ).toBe("worktree");
   });
 
-  it("lets a project override, or a nowocodexd.json the environment defers to, keep worktree mode", () => {
+  it("lets a project override, or a bettercode.json the environment defers to, keep worktree mode", () => {
     for (const projectSettings of [
       resolveProjectSettings(
         {

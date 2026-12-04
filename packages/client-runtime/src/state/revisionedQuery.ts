@@ -1,4 +1,4 @@
-import type { VcsStatusResult } from "@nowo-code-xd/contracts";
+import type { VcsStatusResult } from "@better-code/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom, type AtomRegistry } from "effect/reactivity";
 

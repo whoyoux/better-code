@@ -1,17 +1,17 @@
-import { availableScratchWorkspaceRoot } from "@nowo-code-xd/client-runtime/operations/projects";
-import { isScratchProject } from "@nowo-code-xd/client-runtime/state/projects";
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
+import { availableScratchWorkspaceRoot } from "@better-code/client-runtime/operations/projects";
+import { isScratchProject } from "@better-code/client-runtime/state/projects";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/shell";
 import {
   type EnvironmentId,
   type ProjectId,
   resolveEnvironmentMachineKind,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import type { EnvironmentOption } from "../components/BranchToolbar.logic";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@nowo-code-xd/client-runtime/state/project-grouping";
+} from "@better-code/client-runtime/state/project-grouping";
 import { useProjects } from "../state/entities";
 import { useEnvironments, usePrimaryEnvironmentId } from "../state/environments";
 import { useClientSettings } from "./useSettings";

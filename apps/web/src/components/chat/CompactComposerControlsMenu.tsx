@@ -1,4 +1,4 @@
-import type { RuntimeMode } from "@nowo-code-xd/contracts";
+import type { RuntimeMode } from "@better-code/contracts";
 import { useGT } from "gt-react";
 import { memo, useRef } from "react";
 import { EllipsisIcon } from "lucide-react";

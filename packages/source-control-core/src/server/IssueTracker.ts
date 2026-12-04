@@ -25,8 +25,8 @@ import type {
   IssueTrackerScope,
   IssueViewerPermissions,
   StandaloneIssueTrackerDescriptor,
-} from "@nowo-code-xd/contracts";
-import { IssueTrackerKind as IssueTrackerKindSchema } from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
+import { IssueTrackerKind as IssueTrackerKindSchema } from "@better-code/contracts";
 import type { IssueLink } from "../shared/definition.ts";
 
 /**

@@ -1,6 +1,6 @@
 import { assert, it } from "@effect/vitest";
-import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@nowo-code-xd/shared/composerContextReferences";
-import * as NodeSqliteClient from "@nowo-code-xd/shared/nodeSqliteClient";
+import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@better-code/shared/composerContextReferences";
+import * as NodeSqliteClient from "@better-code/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
 

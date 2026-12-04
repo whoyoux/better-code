@@ -2,8 +2,8 @@ import {
   AuthSettingsWriteScope,
   type EnvironmentId,
   SourceControlProviderKind,
-} from "@nowo-code-xd/contracts";
-import { runAtomCommand } from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/contracts";
+import { runAtomCommand } from "@better-code/client-runtime/state/runtime";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
@@ -34,9 +34,9 @@ import { sourceControlEnvironment } from "../state/sourceControl";
 import { toastManager } from "./ui/toast";
 
 // Separate keys so a count written by another tab can never undo a dismissal.
-const SENT_KEY = "nowocodexd:github-star-prompt:sent";
-const DISMISSED_KEY = "nowocodexd:github-star-prompt:dismissed";
-const REPOSITORY = "whoyoux/nowo-code-xd";
+const SENT_KEY = "bettercode:github-star-prompt:sent";
+const DISMISSED_KEY = "bettercode:github-star-prompt:dismissed";
+const REPOSITORY = "whoyoux/better-code";
 const PROMPTS_BEFORE_ASKING = 5;
 const IDLE_MS = 30_000;
 // User-driven actions (send, navigate, type, scroll) start with one of these; touch fires pointerdown.
@@ -181,7 +181,7 @@ function showStarPrompt(environmentId: EnvironmentId) {
       toastManager.update(id, {
         type: "success",
         title: m(msg("Thanks for the star!")),
-        description: m(msg("It really helps Nowo Code grow.")),
+        description: m(msg("It really helps Better Code grow.")),
         timeout: 5_000,
         actionProps: undefined,
         data: {},
@@ -198,7 +198,7 @@ function showStarPrompt(environmentId: EnvironmentId) {
     });
   };
   const id = toastManager.add({
-    title: m(msg("Enjoying Nowo Code?")),
+    title: m(msg("Enjoying Better Code?")),
     description: m(msg("Give us a star on GitHub to let us know!")),
     timeout: 0,
     onClose: () => {

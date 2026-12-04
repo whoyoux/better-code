@@ -1,16 +1,16 @@
 import { expect } from "e2e";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { makeState, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { makeState, runPromise, test, WEB } from "./better.ts";
 
 test(
   "A worktree thread stopped mid-turn and moved to the project checkout runs its next message",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
     // The question recording waits for an answer, so the turn is running in its new worktree.
     const started = await runPromise(
-      makeState(NOWO_HOME).cli(
+      makeState(BETTER_HOME).cli(
         [
           "thread",
           "start",
@@ -28,7 +28,7 @@ test(
         [2],
       ),
     );
-    await nowo.open(JSON.parse(started.stdout) as { threadId: string });
+    await better.open(JSON.parse(started.stdout) as { threadId: string });
 
     const stop = screen.getByRole("button", "Stop generation");
     await stop.waitFor({ timeout: 60_000 });

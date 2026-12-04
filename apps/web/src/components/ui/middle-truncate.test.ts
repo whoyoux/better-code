@@ -11,29 +11,29 @@ describe("splitForMiddleTruncate", () => {
   });
 
   it("starts a long segment's tail on a word, not mid-word", () => {
-    expect(splitForMiddleTruncate("nowo/clone-repo-to-other-machine")?.tail).toBe("machine");
-    expect(splitForMiddleTruncate("nowo/investigate-release-build-times")?.tail).toBe("times");
+    expect(splitForMiddleTruncate("better/clone-repo-to-other-machine")?.tail).toBe("machine");
+    expect(splitForMiddleTruncate("better/investigate-release-build-times")?.tail).toBe("times");
   });
 
   it("falls back to an earlier word when the last one is too short", () => {
-    expect(splitForMiddleTruncate("nowo/compare-long-featurenames-ab")?.tail).toBe(
+    expect(splitForMiddleTruncate("better/compare-long-featurenames-ab")?.tail).toBe(
       "featurenames-ab",
     );
   });
 
   it("keeps the fixed tail when no word break is near", () => {
-    expect(splitForMiddleTruncate("nowo/abcdefghijklmnopqrstuvwxyz")?.tail).toBe("qrstuvwxyz");
+    expect(splitForMiddleTruncate("better/abcdefghijklmnopqrstuvwxyz")?.tail).toBe("qrstuvwxyz");
   });
 
   it("respects an explicit tail length", () => {
-    expect(splitForMiddleTruncate("nowo/clone-repo-to-other-machine", 6)?.tail).toBe("achine");
+    expect(splitForMiddleTruncate("better/clone-repo-to-other-machine", 6)?.tail).toBe("achine");
   });
 
   it("keeps combining marks and Indic conjuncts together", () => {
-    expect(splitForMiddleTruncate("nowo/abcdefghijklmnopqrstuvwxye\u0301abcdefghi")?.tail).toBe(
+    expect(splitForMiddleTruncate("better/abcdefghijklmnopqrstuvwxye\u0301abcdefghi")?.tail).toBe(
       "e\u0301abcdefghi",
     );
-    expect(splitForMiddleTruncate("nowo/परीक्षणशाखानयापेजबदलावक")?.tail).toBe("यापेजबदलावक");
+    expect(splitForMiddleTruncate("better/परीक्षणशाखानयापेजबदलावक")?.tail).toBe("यापेजबदलावक");
     expect(splitForMiddleTruncate("परीक्षण क्षेत्र")).toEqual({
       head: "परी",
       tail: "क्षण क्षेत्र",

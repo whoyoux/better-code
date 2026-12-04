@@ -1,5 +1,5 @@
 {
-  "name": "@nowo-code-xd/provider-pi",
+  "name": "@better-code/provider-pi",
   "private": true,
   "type": "module",
   "exports": {
@@ -25,15 +25,15 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@nowo-code-xd/contracts": "workspace:*",
-    "@nowo-code-xd/provider-core": "workspace:*",
-    "@nowo-code-xd/shared": "workspace:*",
+    "@better-code/contracts": "workspace:*",
+    "@better-code/provider-core": "workspace:*",
+    "@better-code/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {
+    "@better-code/provider-testing": "workspace:*",
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
-    "@nowo-code-xd/provider-testing": "workspace:*",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }

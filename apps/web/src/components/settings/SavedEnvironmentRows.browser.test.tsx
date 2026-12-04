@@ -1,4 +1,4 @@
-import { EnvironmentId, type EnvironmentCloudLinkStateResult } from "@nowo-code-xd/contracts";
+import { EnvironmentId, type EnvironmentCloudLinkStateResult } from "@better-code/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import "~/index.css";
@@ -66,9 +66,9 @@ vi.mock(import("@clerk/react"), async (original) => ({
   useAuth: (() => ({ getToken: async () => null, isSignedIn: true })) as never,
   useClerk: (() => ({})) as never,
 }));
-vi.mock(import("../clerk/useNowoConnectAuthPrompt"), async (original) => ({
+vi.mock(import("../clerk/useBetterConnectAuthPrompt"), async (original) => ({
   ...(await original()),
-  useNowoConnectAuthPrompt: (() => ({ openAuthPrompt: () => {} })) as never,
+  useBetterConnectAuthPrompt: (() => ({ openAuthPrompt: () => {} })) as never,
 }));
 
 /** Stands in for the onboarding dialog, which reads the same link state from app start. */
@@ -103,7 +103,9 @@ describe("CloudLinkRow", () => {
     server.managedTunnelActive = true;
     await using screen = await render(<AccessRow environmentId={environmentId} />);
 
-    await expect.element(screen.getByRole("switch", { name: "Enable Nowo Connect" })).toBeChecked();
+    await expect
+      .element(screen.getByRole("switch", { name: "Enable Better Connect" }))
+      .toBeChecked();
     expect(server.started).toBe(2);
   });
 
@@ -117,7 +119,7 @@ describe("CloudLinkRow", () => {
     await using screen = await render(
       <AccessRow environmentId={EnvironmentId.make("still-reading")} />,
     );
-    const toggle = screen.getByRole("switch", { name: "Enable Nowo Connect" });
+    const toggle = screen.getByRole("switch", { name: "Enable Better Connect" });
     await expect.element(toggle).toBeDisabled();
 
     answer();

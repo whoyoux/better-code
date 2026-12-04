@@ -1,5 +1,5 @@
-import type { LinkedThreadTarget } from "@nowo-code-xd/client-runtime/linked-thread";
-import { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
+import type { LinkedThreadTarget } from "@better-code/client-runtime/linked-thread";
+import { EnvironmentId, ThreadId } from "@better-code/contracts";
 
 /** A linked environment's thread as a right panel tab, read through `viaEnvironmentId`. */
 export type LinkedThreadSurface = {

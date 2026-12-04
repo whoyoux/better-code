@@ -1,4 +1,4 @@
-import { CommandId, EventId, ProviderSessionId, ThreadId } from "@nowo-code-xd/contracts";
+import { CommandId, EventId, ProviderSessionId, ThreadId } from "@better-code/contracts";
 import { assert, it } from "@effect/vitest";
 import * as Arr from "effect/Array";
 import * as DateTime from "effect/DateTime";

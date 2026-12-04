@@ -1,5 +1,5 @@
 {
-  "name": "@nowo-code-xd/secret-provider-onepassword",
+  "name": "@better-code/secret-provider-onepassword",
   "private": true,
   "type": "module",
   "exports": {
@@ -17,10 +17,10 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@nowo-code-xd/contracts": "workspace:*",
-    "@nowo-code-xd/provider-core": "workspace:*",
-    "@nowo-code-xd/secret-provider-core": "workspace:*",
-    "@nowo-code-xd/shared": "workspace:*",
+    "@better-code/contracts": "workspace:*",
+    "@better-code/provider-core": "workspace:*",
+    "@better-code/secret-provider-core": "workspace:*",
+    "@better-code/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

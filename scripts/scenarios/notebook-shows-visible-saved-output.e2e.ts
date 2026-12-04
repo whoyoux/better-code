@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 const notebook = {
   nbformat: 4,
@@ -28,11 +28,11 @@ const lastOutput = '[data-notebook-output="0-16"]';
 test(
   "A visible saved notebook output renders when earlier outputs have scrolled above it",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
-    const project = await nowo.project("demo", { "results.ipynb": JSON.stringify(notebook) });
-    const thread = await nowo.thread({ project, title: "Review results", messages: ["Start"] });
+  async ({ better, app, screen, browser }) => {
+    const project = await better.project("demo", { "results.ipynb": JSON.stringify(notebook) });
+    const thread = await better.thread({ project, title: "Review results", messages: ["Start"] });
     await browser.setViewport({ width: 1440, height: 1080 });
-    await nowo.open(thread);
+    await better.open(thread);
     await screen.getByText("fixture turn complete", { exact: false }).waitFor();
 
     await browser.keyboard.press("Control+p");

@@ -1,6 +1,6 @@
 import { msg } from "gt-i18n";
 import { translatableMessage } from "../errors/translatable.ts";
-import { remapComposerContextAttachments } from "@nowo-code-xd/shared/composerContextReferences";
+import { remapComposerContextAttachments } from "@better-code/shared/composerContextReferences";
 import {
   type ThreadLinkedPullRequest,
   CommandId,
@@ -31,9 +31,9 @@ import {
   type ThreadEnvMode,
   type UploadChatAttachment,
   type GuestMessageId,
-} from "@nowo-code-xd/contracts";
-import { derivePendingBackgroundWork } from "@nowo-code-xd/shared/orchestrationV2PendingBackgroundWork";
-import { visibleThreadPullRequests } from "@nowo-code-xd/shared/threadPullRequests";
+} from "@better-code/contracts";
+import { derivePendingBackgroundWork } from "@better-code/shared/orchestrationV2PendingBackgroundWork";
+import { visibleThreadPullRequests } from "@better-code/shared/threadPullRequests";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as Context from "effect/Context";
@@ -154,7 +154,7 @@ export type MarkThreadUnreadInput = ThreadCommandInput;
 
 export interface UpdateThreadMetadataInput extends ThreadCommandInput {
   readonly limitRecovery?:
-    | import("@nowo-code-xd/contracts").OrchestrationV2LimitRecoveryUpdate
+    | import("@better-code/contracts").OrchestrationV2LimitRecoveryUpdate
     | null;
   readonly title?: string;
   readonly modelSelection?: ModelSelection;
@@ -207,8 +207,8 @@ export interface StartThreadTurnInput extends ThreadCommandInput {
     readonly role: "user";
     readonly text: string;
     readonly attachments: ReadonlyArray<ChatAttachment | UploadChatAttachment>;
-    readonly context?: import("@nowo-code-xd/contracts").OrchestrationMessageContext;
-    readonly idleCompaction?: import("@nowo-code-xd/contracts").OrchestrationV2IdleCompaction;
+    readonly context?: import("@better-code/contracts").OrchestrationMessageContext;
+    readonly idleCompaction?: import("@better-code/contracts").OrchestrationV2IdleCompaction;
   };
   readonly modelSelection?: ModelSelection;
   readonly titleSeed?: string;
@@ -243,7 +243,7 @@ export interface RespondToThreadApprovalInput extends ThreadCommandInput {
 export interface RespondToThreadUserInputInput extends ThreadCommandInput {
   readonly requestId: RuntimeRequestId;
   readonly answers: ProviderUserInputAnswers;
-  readonly attachmentsByQuestionId?: import("@nowo-code-xd/contracts").UserInputAttachments;
+  readonly attachmentsByQuestionId?: import("@better-code/contracts").UserInputAttachments;
 }
 
 export interface DismissThreadUserInputInput extends ThreadCommandInput {
@@ -306,7 +306,7 @@ export interface EditQueuedRunInput extends ThreadCommandInput {
   readonly edit?: {
     readonly messageId: MessageId;
     readonly attachments: ReadonlyArray<ChatAttachment | UploadChatAttachment>;
-    readonly context?: import("@nowo-code-xd/contracts").OrchestrationMessageContext;
+    readonly context?: import("@better-code/contracts").OrchestrationMessageContext;
   };
 }
 

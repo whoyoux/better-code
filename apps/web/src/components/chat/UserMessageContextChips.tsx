@@ -1,15 +1,15 @@
 import { msg, T, useGT, useMessages } from "gt-react";
 import type { MessageResolver } from "~/i18n/messages";
 import { useNativeFileDrag } from "../../useNativeFileDrag";
-import { resolvePathLinkTarget } from "@nowo-code-xd/shared/fileLinks";
+import { resolvePathLinkTarget } from "@better-code/shared/fileLinks";
 import { documentChipKindForFileName } from "~/pierre-icons";
-import { isSvgAttachment } from "@nowo-code-xd/shared/image";
+import { isSvgAttachment } from "@better-code/shared/image";
 import { useRenderedAppearance } from "../../hooks/useTheme";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
 import { ReadOnlySourcePreview } from "../files/AttachmentFilePreview";
 import { useRightPanelStore } from "~/rightPanelStore";
-import { COMPOSER_CONTEXT_KINDS } from "@nowo-code-xd/contracts";
-import { formatAttachmentSize } from "@nowo-code-xd/client-runtime/state/attachments";
+import { COMPOSER_CONTEXT_KINDS } from "@better-code/contracts";
+import { formatAttachmentSize } from "@better-code/client-runtime/state/attachments";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { use, type ReactNode } from "react";
 import { FileDiff } from "@pierre/diffs/react";
@@ -27,7 +27,7 @@ import { EnvironmentContextChip } from "../EnvironmentContextChip";
 import { ThreadContextChip } from "../ThreadContextChip";
 import { ResponseReplyCard } from "./AssistantCitationChip";
 import { MessageCircleIcon, MousePointerClickIcon, PaintbrushIcon } from "lucide-react";
-import type { ComposerContextId, KnownComposerContextRecord } from "@nowo-code-xd/contracts";
+import type { ComposerContextId, KnownComposerContextRecord } from "@better-code/contracts";
 import { buildExpandedImagePreview } from "./ExpandedImagePreview";
 import { WorkspaceEntryIcon, WorkspaceEntryTooltip } from "./WorkspaceEntryIcon";
 import { TerminalContextInlineChip } from "./TerminalContextInlineChip";
@@ -48,7 +48,7 @@ import {
   reviewCommentRangeText,
   reviewCommentSectionText,
 } from "~/lib/composerContextRecords";
-import { formatComposerContextReference } from "@nowo-code-xd/shared/composerContextReferences";
+import { formatComposerContextReference } from "@better-code/shared/composerContextReferences";
 import { ContextChip, ContextChipLabel, type ContextChipKind } from "../ContextChip";
 import { createContextPresentationRegistry } from "../contextPresentationRegistry";
 import type { ChatMarkdownContextReference } from "../ChatMarkdown";
@@ -278,7 +278,7 @@ function UserMessageElementDetails({
 }
 
 interface UserMessageContextRenderContext {
-  environmentId: import("@nowo-code-xd/contracts").EnvironmentId;
+  environmentId: import("@better-code/contracts").EnvironmentId;
   reference: ChatMarkdownContextReference;
   annotationImage: ChatImageAttachment | null;
   attachment: ChatImageAttachment | ChatFileAttachment | null;

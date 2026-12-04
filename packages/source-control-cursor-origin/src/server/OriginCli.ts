@@ -14,14 +14,14 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import { HttpClient, HttpClientRequest } from "effect/http";
 import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
-import { collectUint8StreamText } from "@nowo-code-xd/provider-core/server/collectStreamText";
-import { decodeJsonResult } from "@nowo-code-xd/shared/schemaJson";
-import { parseGitRemoteHost } from "@nowo-code-xd/source-control-core/shared/definition";
+import { collectUint8StreamText } from "@better-code/provider-core/server/collectStreamText";
+import { decodeJsonResult } from "@better-code/shared/schemaJson";
+import { parseGitRemoteHost } from "@better-code/source-control-core/shared/definition";
 import { CURSOR_ORIGIN_GIT_HOST } from "../shared/definition.ts";
-import { retryAtFromHeader } from "@nowo-code-xd/source-control-core/server/SourceControlRateLimit";
-import * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
-import type { SourceControlProviderContext } from "@nowo-code-xd/source-control-core/server/SourceControlProvider";
-import { repositoryPathFromRemoteUrl } from "@nowo-code-xd/source-control-core/server/SourceControlProvider";
+import { retryAtFromHeader } from "@better-code/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
+import type { SourceControlProviderContext } from "@better-code/source-control-core/server/SourceControlProvider";
+import { repositoryPathFromRemoteUrl } from "@better-code/source-control-core/server/SourceControlProvider";
 
 const DEFAULT_TIMEOUT_MS = 30_000;
 const MISSING_TOKEN_TTL_MS = 10_000;
@@ -265,7 +265,7 @@ export class OriginCli extends Context.Service<
       readonly context?: SourceControlProviderContext;
     }) => Effect.Effect<string, OriginCliError>;
   }
->()("@nowo-code-xd/source-control-cursor-origin/server/OriginCli") {}
+>()("@better-code/source-control-cursor-origin/server/OriginCli") {}
 
 const make = Effect.gen(function* () {
   const host = yield* SourceControlHost.SourceControlHost;

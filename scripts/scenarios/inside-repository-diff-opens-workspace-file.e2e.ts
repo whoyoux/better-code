@@ -1,19 +1,19 @@
-import { CommandId, EnvironmentHttpApi } from "@nowo-code-xd/contracts";
+import { CommandId, EnvironmentHttpApi } from "@better-code/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import { FetchHttpClient } from "effect/http";
 import * as HttpApiClient from "effect/http-api/HttpApiClient";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./nowo.ts";
+import { makeState, runPromise, test, WEB } from "./better.ts";
 
 test(
   "A file inside the workspace opens in the right panel from a tracked repository diff",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo", { ".gitignore": "/api/\n" });
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo", { ".gitignore": "/api/\n" });
     const repository = `${project}/api`;
     const file = "api-notes.txt";
     await runPromise(
@@ -36,11 +36,11 @@ test(
         yield* fs.writeFileString(`${repository}/${file}`, "Updated API notes\n");
       }),
     );
-    await nowo.open("/");
+    await better.open("/");
     await screen.getByRole("textbox").waitFor();
     await runPromise(
       Effect.gen(function* () {
-        const { stdout } = yield* makeState(NOWO_HOME).cli([
+        const { stdout } = yield* makeState(BETTER_HOME).cli([
           "auth",
           "session",
           "issue",
@@ -62,12 +62,12 @@ test(
         });
       }).pipe(Effect.provide(FetchHttpClient.layer)),
     );
-    const thread = await nowo.thread({
+    const thread = await better.thread({
       project,
       title: "Inspect API changes",
       messages: ["first"],
     });
-    await nowo.open(thread);
+    await better.open(thread);
 
     await screen.getByRole("button", "Toggle right panel", { exact: true }).tap();
     await screen.getByText("Diff", { exact: true }).tap();

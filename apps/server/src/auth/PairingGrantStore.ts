@@ -12,11 +12,11 @@ import {
   parseMcpApprovalCode,
   type ServerAuthBootstrapMethod,
   connectDeviceVerificationCode,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   DESKTOP_BOOTSTRAP_TOKEN_WINDOW_MS,
   isValidDesktopBootstrapToken,
-} from "@nowo-code-xd/shared/desktopBootstrapToken";
+} from "@better-code/shared/desktopBootstrapToken";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
@@ -88,7 +88,7 @@ export class BootstrapCredentialScopeNotGrantedError extends Schema.TaggedError<
   }
 }
 
-/** The credential is valid but its Nowo Connect device key still waits for approval. */
+/** The credential is valid but its Better Connect device key still waits for approval. */
 export class BootstrapCredentialConnectApprovalPendingError extends Schema.TaggedError<BootstrapCredentialConnectApprovalPendingError>()(
   "BootstrapCredentialConnectApprovalPendingError",
   {
@@ -96,7 +96,7 @@ export class BootstrapCredentialConnectApprovalPendingError extends Schema.Tagge
   },
 ) {
   override get message(): string {
-    return "This Nowo Connect device is waiting for approval.";
+    return "This Better Connect device is waiting for approval.";
   }
 }
 
@@ -188,7 +188,7 @@ export class ConnectDevicesError extends Schema.TaggedError<ConnectDevicesError>
   },
 ) {
   override get message(): string {
-    return `Failed to ${this.operation} Nowo Connect devices.`;
+    return `Failed to ${this.operation} Better Connect devices.`;
   }
 }
 
@@ -256,7 +256,7 @@ export class PairingGrantStore extends Context.Service<
       readonly purpose?: "startup";
       /** Issues a hidden `<LEVEL>-` code that only an agent sign-in at this level can spend. */
       readonly mcpApproval?: AuthMcpClientAccess;
-      /** Spendable only after someone trusts `proofKeyThumbprint` as a Nowo Connect device. */
+      /** Spendable only after someone trusts `proofKeyThumbprint` as a Better Connect device. */
       readonly requiresConnectApproval?: boolean;
     }) => Effect.Effect<IssuedBootstrapCredential, BootstrapCredentialInternalError>;
     /** A device's open or denied request, reused so retries keep one request and one code. */
@@ -306,7 +306,7 @@ export class PairingGrantStore extends Context.Service<
       },
     ) => Effect.Effect<BootstrapGrant, BootstrapCredentialError>;
   }
->()("nowo/auth/PairingGrantStore") {}
+>()("better-code/auth/PairingGrantStore") {}
 
 interface StoredBootstrapGrant extends BootstrapGrant {
   readonly remainingUses: number | "unbounded";

@@ -1,8 +1,8 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { expect, it } from "@effect/vitest";
-import { DEFAULT_SERVER_SETTINGS, EnvironmentId, ProjectId } from "@nowo-code-xd/contracts";
-import { DEFAULT_SIGNAL_EXPORT } from "@nowo-code-xd/shared/observability";
-import * as OtelEnvironment from "@nowo-code-xd/shared/otelEnvironment";
+import { DEFAULT_SERVER_SETTINGS, EnvironmentId, ProjectId } from "@better-code/contracts";
+import { DEFAULT_SIGNAL_EXPORT } from "@better-code/shared/observability";
+import * as OtelEnvironment from "@better-code/shared/otelEnvironment";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

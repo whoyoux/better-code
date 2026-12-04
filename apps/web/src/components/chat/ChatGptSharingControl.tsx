@@ -1,5 +1,5 @@
-import { usesChatGptSharing } from "@nowo-code-xd/shared/usageLimits";
-import type { ServerProvider } from "@nowo-code-xd/contracts";
+import { usesChatGptSharing } from "@better-code/shared/usageLimits";
+import type { ServerProvider } from "@better-code/contracts";
 import { T, useGT } from "gt-react";
 import { useId } from "react";
 import { OpenAI } from "../Icons";

@@ -1,6 +1,6 @@
-import type { AssetResource, ProjectReadFileError, ScopedThreadRef } from "@nowo-code-xd/contracts";
-import { mediaFileReference } from "@nowo-code-xd/client-runtime/media-reference";
-import { isHostPath, workspaceRelativeFilePath } from "@nowo-code-xd/shared/path";
+import type { AssetResource, ProjectReadFileError, ScopedThreadRef } from "@better-code/contracts";
+import { mediaFileReference } from "@better-code/client-runtime/media-reference";
+import { isHostPath, workspaceRelativeFilePath } from "@better-code/shared/path";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "~/i18n/messages";

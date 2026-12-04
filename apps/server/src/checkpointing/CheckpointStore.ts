@@ -1,4 +1,4 @@
-import { type CheckpointRef } from "@nowo-code-xd/contracts";
+import { type CheckpointRef } from "@better-code/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -114,7 +114,7 @@ export class CheckpointStore extends Context.Service<
       input: DeleteCheckpointRefsInput,
     ) => Effect.Effect<void, CheckpointStoreError>;
   }
->()("nowo/checkpointing/CheckpointStore") {}
+>()("better-code/checkpointing/CheckpointStore") {}
 
 /** @public */
 export const make = Effect.gen(function* () {

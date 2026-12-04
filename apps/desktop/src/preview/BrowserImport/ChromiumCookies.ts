@@ -2,7 +2,7 @@
 // OSCrypt primitives Chromium uses; Effect has no equivalent.
 import * as NodeCrypto from "node:crypto";
 
-import * as NodeSqliteClient from "@nowo-code-xd/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@better-code/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";

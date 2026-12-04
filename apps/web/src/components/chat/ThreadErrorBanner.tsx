@@ -1,9 +1,9 @@
-import type { OrchestrationV2ProviderFailureClass } from "@nowo-code-xd/contracts";
+import type { OrchestrationV2ProviderFailureClass } from "@better-code/contracts";
 import {
   CHATGPT_USAGE_LIMIT_CODE,
   CHATGPT_WORKSPACE_ADMIN_REQUEST,
   CHATGPT_WORKSPACE_USAGE_LIMIT_CODE,
-} from "@nowo-code-xd/shared/usageLimits";
+} from "@better-code/shared/usageLimits";
 import { msg, T, useGT } from "gt-react";
 import { memo } from "react";
 import { m } from "../../i18n/messages";

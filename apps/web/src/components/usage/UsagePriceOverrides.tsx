@@ -3,7 +3,7 @@ import {
   AuthSettingsWriteScope,
   type EnvironmentId,
   sessionGrantsScope,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { ChevronDownIcon, PlusIcon, RotateCcwIcon, XIcon } from "lucide-react";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";

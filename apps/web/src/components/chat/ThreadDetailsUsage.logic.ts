@@ -4,7 +4,7 @@ import {
   type ServerProvider,
   type ServerProviderUsageLimits,
   type UsageLimitSourceSnapshots,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   collectLimitAccounts,
   collectLimitPools,
@@ -13,8 +13,8 @@ import {
   hubRoutes,
   instanceHubs,
   type LimitPoolWindow,
-} from "@nowo-code-xd/shared/usageLimits";
-import { limitsNotice } from "@nowo-code-xd/shared/usageLimitsCopy";
+} from "@better-code/shared/usageLimits";
+import { limitsNotice } from "@better-code/shared/usageLimitsCopy";
 
 export type ThreadDetailsLimits =
   | { readonly kind: "instance"; readonly limits: ServerProviderUsageLimits }

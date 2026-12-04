@@ -3,9 +3,9 @@ import type {
   UsageCostSource,
   UsageModelPriceOverride,
   UsageTokenTotals,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
-import type { UsageRecord, UsageSpeed } from "@nowo-code-xd/provider-core/server/usage";
+import type { UsageRecord, UsageSpeed } from "@better-code/provider-core/server/usage";
 
 export interface TokenRates {
   readonly inputCostPerToken: number;

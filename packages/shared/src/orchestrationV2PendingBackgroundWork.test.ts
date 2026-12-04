@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { ProviderInstanceId, ProviderThreadId } from "@nowo-code-xd/contracts";
+import { ProviderInstanceId, ProviderThreadId } from "@better-code/contracts";
 import {
   backgroundWorkHoldsCompletion,
   derivePendingBackgroundWork,

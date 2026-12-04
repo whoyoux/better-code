@@ -6,8 +6,8 @@ import {
   type VoiceInputControllerDependencies,
   type VoiceInputErrorCode,
   type VoiceInputState,
-} from "@nowo-code-xd/client-runtime/voice-input";
-import type { PreparedConnection } from "@nowo-code-xd/client-runtime/connection";
+} from "@better-code/client-runtime/voice-input";
+import type { PreparedConnection } from "@better-code/client-runtime/connection";
 import type {
   CloudSpeechModelId,
   CloudSpeechProvider,
@@ -18,9 +18,9 @@ import type {
   SpeechPostProcessingOptions,
   SpeechStreamText,
   SpeechTranscriptionOptions,
-} from "@nowo-code-xd/contracts";
-import { DEFAULT_CLIENT_SETTINGS, EnvironmentInternalError } from "@nowo-code-xd/contracts";
-import { resolveSpeechVocabulary } from "@nowo-code-xd/shared/speech";
+} from "@better-code/contracts";
+import { DEFAULT_CLIENT_SETTINGS, EnvironmentInternalError } from "@better-code/contracts";
+import { resolveSpeechVocabulary } from "@better-code/shared/speech";
 import * as Schema from "effect/Schema";
 import { useEffect, useSyncExternalStore } from "react";
 
@@ -434,7 +434,7 @@ export function useRetainedVoiceInputSession(input: {
   const { grantId, cloudProvider, cloudModel } = input;
   const prepared = input.onDevice ? null : input.prepared;
   const ready = (input.onDevice === true || prepared !== null) && grantId !== null;
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- retains the shared recording session for this destination while mounted
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- retains the shared recording session for this destination while mounted
   useEffect(() => {
     if (!ready || !grantId || typeof navigator === "undefined") return;
     return retainVoiceInputSession({ prepared, grantId, cloudProvider, cloudModel });

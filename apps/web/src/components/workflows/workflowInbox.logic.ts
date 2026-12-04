@@ -6,14 +6,14 @@ import {
   workflowReferencePullRequest,
   workflowReferenceThreadId,
   type WorkflowQuestionView,
-} from "@nowo-code-xd/client-runtime/workflows";
+} from "@better-code/client-runtime/workflows";
 import {
   workflowQuestionKey,
   type WorkflowQuestion,
   type WorkflowRun,
   type WorkflowRunSubject,
   type WorkflowRunsSnapshot,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 /** A question open on a run: what a row is decided by. */
 export interface WorkflowInboxAsk {

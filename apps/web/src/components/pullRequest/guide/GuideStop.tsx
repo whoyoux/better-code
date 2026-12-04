@@ -2,7 +2,7 @@ import type { FileDiffContentsLoader, FileDiffMetadata } from "@pierre/diffs";
 import type {
   PullRequestReviewGuideAttention,
   PullRequestReviewGuideStop,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   ArrowRightIcon,
   ChevronDownIcon,
@@ -29,7 +29,7 @@ import { GuideExcerpt, type ExcerptCommenting } from "./GuideExcerpt";
 import { GuideFileDiff } from "./GuideFileDiff";
 import { GuideNotes } from "./GuideNotes";
 import { GuideProse } from "./GuideProse";
-import { letterStopNotes } from "@nowo-code-xd/client-runtime/review-guide-tour";
+import { letterStopNotes } from "@better-code/client-runtime/review-guide-tour";
 
 const ATTENTION_LABELS = {
   tradeoff: msg("A tradeoff to weigh"),

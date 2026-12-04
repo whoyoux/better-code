@@ -3,9 +3,9 @@ import { m } from "~/i18n/messages";
 import {
   ConnectionBlockedError,
   ConnectionTransientError,
-} from "@nowo-code-xd/client-runtime/connection";
-import { EnvironmentRpcUnavailableError } from "@nowo-code-xd/client-runtime/rpc";
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+} from "@better-code/client-runtime/connection";
+import { EnvironmentRpcUnavailableError } from "@better-code/client-runtime/rpc";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import type { RefObject } from "react";
@@ -16,7 +16,7 @@ import {
   type ComposerContextRecord,
   type EnvironmentId,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   type ComposerFileAttachment,
   type ComposerImageAttachment,
@@ -58,7 +58,7 @@ import { serializeComposerImages } from "./composerImagePersistence";
 import { randomUUID } from "~/lib/utils";
 import { readPreparedConnection } from "~/state/session";
 import { resolveAssetUrl } from "~/assets/assetUrls";
-import { toKindScopedComposerContextId } from "@nowo-code-xd/shared/composerContextReferences";
+import { toKindScopedComposerContextId } from "@better-code/shared/composerContextReferences";
 import { toastManager } from "../ui/toast";
 import {
   type ComposerDraftContextRecords,

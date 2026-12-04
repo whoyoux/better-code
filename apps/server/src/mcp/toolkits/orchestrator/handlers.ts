@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@nowo-code-xd/contracts";
+import { OrchestratorMcpFailure } from "@better-code/contracts";
 import { OrchestratorToolkit } from "./tools.ts";
 import * as Effect from "effect/Effect";
 
@@ -42,7 +42,7 @@ const handlers = {
       return yield* service.cancelTask(scope, input);
     }),
   ),
-  nowo_workflow_stop: McpToolAccess.writesThreads(
+  better_workflow_stop: McpToolAccess.writesThreads(
     (input) => [input.threadId],
     (input) =>
       Effect.gen(function* () {
@@ -62,11 +62,14 @@ const handlers = {
         );
       }),
   ),
-  // Claude can start a turn by itself before Nowo starts its run, so a live-run check would refuse the mark.
-  nowo_background_wait: McpToolAccess.readsAsCaller((input) =>
+  // Claude can start a turn by itself before Better starts its run, so a live-run check would refuse the mark.
+  better_background_wait: McpToolAccess.readsAsCaller((input) =>
     Effect.gen(function* () {
       const { scope, threads } = yield* readCaller();
-      const caller = yield* McpInvocationContext.requireThreadScope(scope, "nowo_background_wait");
+      const caller = yield* McpInvocationContext.requireThreadScope(
+        scope,
+        "better_background_wait",
+      );
       return yield* threads
         .awaitBackgroundTasks({
           threadId: caller.thread.threadId,
@@ -154,21 +157,21 @@ const handlers = {
       return yield* service.createThreads(scope, input);
     }),
   ),
-  nowo_thread_list: McpToolAccess.readsHistory((input) =>
+  better_thread_list: McpToolAccess.readsHistory((input) =>
     Effect.gen(function* () {
       const scope = yield* McpInvocationContext.McpInvocationContext;
       const service = yield* OrchestratorMcpService.OrchestratorMcpService;
       return yield* service.listThreads(scope, input);
     }),
   ),
-  nowo_thread_read: McpToolAccess.readsHistory((input) =>
+  better_thread_read: McpToolAccess.readsHistory((input) =>
     Effect.gen(function* () {
       const scope = yield* McpInvocationContext.McpInvocationContext;
       const service = yield* OrchestratorMcpService.OrchestratorMcpService;
       return yield* service.readThread(scope, input);
     }),
   ),
-  nowo_thread_update: McpToolAccess.writesThreads(
+  better_thread_update: McpToolAccess.writesThreads(
     (input) => [input.threadId],
     (input) =>
       Effect.gen(function* () {
@@ -177,7 +180,7 @@ const handlers = {
         return yield* service.update(scope, input);
       }),
   ),
-  nowo_thread_send: McpToolAccess.afterForwarding(
+  better_thread_send: McpToolAccess.afterForwarding(
     McpToolAccess.writesThreads(
       (input) => [input.threadId],
       (input) =>
@@ -195,14 +198,14 @@ const handlers = {
         return yield* remote.followUp(scope, environmentId, input, sent);
       }),
   ),
-  nowo_thread_wait: McpToolAccess.reads((input) =>
+  better_thread_wait: McpToolAccess.reads((input) =>
     Effect.gen(function* () {
       const scope = yield* McpInvocationContext.McpInvocationContext;
       const service = yield* OrchestratorMcpService.OrchestratorMcpService;
       return yield* service.waitForThread(scope, input);
     }),
   ),
-  nowo_thread_handoff: McpToolAccess.writesThreads(
+  better_thread_handoff: McpToolAccess.writesThreads(
     () => [],
     (input) =>
       Effect.gen(function* () {
@@ -239,7 +242,7 @@ const handlers = {
         };
       }),
   ),
-  nowo_environment_links: McpToolAccess.reads(() =>
+  better_environment_links: McpToolAccess.reads(() =>
     Effect.gen(function* () {
       const scope = yield* McpInvocationContext.McpInvocationContext;
       const forwarding = yield* PeerForwarding.PeerForwarding;
@@ -248,14 +251,14 @@ const handlers = {
   ),
   // A link lets every agent here reach the other environment, so it is an
   // environment setting: full access, and never for linked work.
-  nowo_environment_link: McpToolAccess.writesEnvironment((input) =>
+  better_environment_link: McpToolAccess.writesEnvironment((input) =>
     Effect.gen(function* () {
       const scope = yield* McpInvocationContext.McpInvocationContext;
       const requests = yield* PeerLinkRequests.PeerLinkRequests;
       return yield* requests.request(scope, input);
     }),
   ),
-  nowo_environment_unlink: McpToolAccess.writesEnvironment(({ environmentId }) =>
+  better_environment_unlink: McpToolAccess.writesEnvironment(({ environmentId }) =>
     Effect.gen(function* () {
       const links = yield* PeerLinks.PeerLinks;
       const result = yield* links
@@ -269,7 +272,7 @@ const handlers = {
       return { environmentId, ...result };
     }),
   ),
-  nowo_thread_interrupt: McpToolAccess.writesThreads(
+  better_thread_interrupt: McpToolAccess.writesThreads(
     (input) => [input.threadId],
     (input) =>
       Effect.gen(function* () {

@@ -1,10 +1,10 @@
-import { EnvironmentId, ProjectId, ProviderInstanceId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ProjectId, ProviderInstanceId } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
   deriveLogicalProjectKeyFromSettings,
   pickableProjectGroups,
-} from "@nowo-code-xd/client-runtime/state/project-grouping";
+} from "@better-code/client-runtime/state/project-grouping";
 import {
   buildSidebarProjectPickerEntries,
   buildSidebarProjectSnapshots,

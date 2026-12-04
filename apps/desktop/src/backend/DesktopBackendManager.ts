@@ -26,12 +26,12 @@ import {
   DesktopTelemetryControlMessage,
   type DesktopTelemetryControlMessage as DesktopTelemetryControlMessageValue,
   type DatabaseMigrationProgress,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   databaseMigrationProgress,
   isRunningDatabaseMigrations,
-} from "@nowo-code-xd/shared/databaseMigrationLog";
-import { waitForHttpReady as waitForHttpReadyShared } from "@nowo-code-xd/shared/httpReadiness";
+} from "@better-code/shared/databaseMigrationLog";
+import { waitForHttpReady as waitForHttpReadyShared } from "@better-code/shared/httpReadiness";
 
 import * as DesktopObservability from "../app/DesktopObservability.ts";
 import * as DesktopTelemetryPublisher from "../telemetry/DesktopTelemetryPublisher.ts";
@@ -54,7 +54,7 @@ export const BACKEND_QUIT_STOP_TIMEOUT = Duration.sum(
   Duration.seconds(2),
 );
 const DEFAULT_BACKEND_OUTPUT_DRAIN_TIMEOUT = Duration.seconds(5);
-const BACKEND_READINESS_PATH = "/.well-known/nowo/environment";
+const BACKEND_READINESS_PATH = "/.well-known/better/environment";
 // Three restarts without readiness is about 2 s of backoff: past a blip, early enough to help.
 const STARTUP_FAILURE_RESTART_ATTEMPTS = 3;
 const STARTUP_FAILURE_OUTPUT_CHARS = 4_000;
@@ -85,7 +85,7 @@ export interface BackendReadinessProbe {
 export interface DesktopBackendStartConfig extends BackendProcessContext {
   readonly args: ReadonlyArray<string>;
   readonly env: Record<string, string | undefined>;
-  /** False passes env verbatim, preventing the Windows NOWOCODEXD_HOME from leaking into WSL. */
+  /** False passes env verbatim, preventing the Windows BETTERCODE_HOME from leaking into WSL. */
   readonly extendEnv: boolean;
   readonly bootstrap: DesktopBackendBootstrapValue;
   readonly bootstrapDelivery: DesktopBackendBootstrapDelivery;
@@ -96,7 +96,7 @@ export interface DesktopBackendStartConfig extends BackendProcessContext {
   readonly readinessProbe?: Effect.Effect<BackendReadinessProbe>;
   readonly runningDistro?: string;
   readonly wslRuntimeId?: string;
-  readonly wslNowoHome?: string | null;
+  readonly wslBetterHome?: string | null;
 }
 
 export interface PreflightFailure {
@@ -1059,7 +1059,7 @@ export const makeBackendInstance = Effect.fn("makeBackendInstance")(function* (
               yield* wslEnvironment.pruneRuntimes(
                 config.value.runningDistro,
                 config.value.wslRuntimeId,
-                config.value.wslNowoHome ?? null,
+                config.value.wslBetterHome ?? null,
               );
             }
           }),

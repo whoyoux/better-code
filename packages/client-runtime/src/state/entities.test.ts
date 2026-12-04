@@ -8,7 +8,7 @@ import {
   RunId,
   RuntimeRequestId,
   TurnItemId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -25,13 +25,13 @@ describe("V2 client presentation", () => {
   it("stops showing the branch pull request once it is unlinked", () => {
     const branchPullRequest = {
       projectId: v2ThreadShell.projectId,
-      repository: "whoyoux/nowo-code-xd",
+      repository: "whoyoux/better-code",
       number: 7,
-      url: "https://github.com/whoyoux/nowo-code-xd/pull/7",
+      url: "https://github.com/whoyoux/better-code/pull/7",
     };
     const link = {
       host: "github.com",
-      repository: "whoyoux/nowo-code-xd",
+      repository: "whoyoux/better-code",
       number: 7,
       url: branchPullRequest.url,
       source: "manual" as const,

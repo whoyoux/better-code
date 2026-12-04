@@ -1,5 +1,5 @@
-import type { MessageId, ThreadId } from "@nowo-code-xd/contracts";
-import { parseUrl } from "@nowo-code-xd/shared/url";
+import type { MessageId, ThreadId } from "@better-code/contracts";
+import { parseUrl } from "@better-code/shared/url";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";

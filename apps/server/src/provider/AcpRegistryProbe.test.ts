@@ -5,18 +5,15 @@ import * as NodeURL from "node:url";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Layer from "effect/Layer";
-import {
-  ACP_REGISTRY_SESSION_CURSOR_MAX_LENGTH,
-  ProviderInstanceId,
-} from "@nowo-code-xd/contracts";
-import { AcpRegistrySettings } from "@nowo-code-xd/provider-acp-registry/settings";
+import { ACP_REGISTRY_SESSION_CURSOR_MAX_LENGTH, ProviderInstanceId } from "@better-code/contracts";
+import { AcpRegistrySettings } from "@better-code/provider-acp-registry/settings";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import type * as AcpSessionRuntime from "@nowo-code-xd/provider-acp/server/AcpSessionRuntime";
+import type * as AcpSessionRuntime from "@better-code/provider-acp/server/AcpSessionRuntime";
 import {
   acpRegistryProbeFailure,
   acpRegistryProbeResult,
@@ -26,8 +23,8 @@ import {
   normalizeAcpRegistryAuthMethods,
   normalizeAcpRegistryCommands,
   probeAcpRegistryConfiguration,
-} from "@nowo-code-xd/provider-acp-registry/testing";
-import * as AcpRegistrySupport from "@nowo-code-xd/provider-acp-registry/server/AcpRegistrySupport";
+} from "@better-code/provider-acp-registry/testing";
+import * as AcpRegistrySupport from "@better-code/provider-acp-registry/server/AcpRegistrySupport";
 
 const instanceId = ProviderInstanceId.make("acpRegistry_codex");
 const __dirname = NodePath.dirname(NodeURL.fileURLToPath(import.meta.url));
@@ -387,9 +384,9 @@ describe("ACP Registry probe", () => {
             args: [mockAgentPath],
             env: {
               ...process.env,
-              NOWO_ACP_SESSION_LIFECYCLE: "1",
-              NOWO_ACP_AUTH_METHOD_ID: "mock-login",
-              NOWO_ACP_LIST_ADDITIONAL_DIRECTORY: "/tmp/extra ",
+              BETTER_ACP_SESSION_LIFECYCLE: "1",
+              BETTER_ACP_AUTH_METHOD_ID: "mock-login",
+              BETTER_ACP_LIST_ADDITIONAL_DIRECTORY: "/tmp/extra ",
             },
           },
         }),
@@ -465,8 +462,8 @@ describe("ACP Registry probe", () => {
             args: [mockAgentPath],
             env: {
               ...process.env,
-              NOWO_ACP_SESSION_LIFECYCLE: "1",
-              NOWO_ACP_SESSION_LIST_NEXT_CURSOR: cursor,
+              BETTER_ACP_SESSION_LIFECYCLE: "1",
+              BETTER_ACP_SESSION_LIST_NEXT_CURSOR: cursor,
             },
           },
         }),
@@ -517,9 +514,9 @@ describe("ACP Registry probe", () => {
                 args: [mockAgentPath],
                 env: {
                   ...process.env,
-                  NOWO_ACP_V2_MANAGEMENT: "1",
-                  NOWO_ACP_REQUEST_LOG_PATH: requestLogPath,
-                  ...(deleteOutcome === "fails" ? { NOWO_ACP_FAIL_DELETE_SESSION: "1" } : {}),
+                  BETTER_ACP_V2_MANAGEMENT: "1",
+                  BETTER_ACP_REQUEST_LOG_PATH: requestLogPath,
+                  ...(deleteOutcome === "fails" ? { BETTER_ACP_FAIL_DELETE_SESSION: "1" } : {}),
                 },
               },
             }),
@@ -561,8 +558,8 @@ describe("ACP Registry probe", () => {
               args: [mockAgentPath],
               env: {
                 ...process.env,
-                NOWO_ACP_AVAILABLE_COMMANDS: "review,$triage",
-                NOWO_ACP_AVAILABLE_COMMANDS_DELAY_MS: "1500",
+                BETTER_ACP_AVAILABLE_COMMANDS: "review,$triage",
+                BETTER_ACP_AVAILABLE_COMMANDS_DELAY_MS: "1500",
               },
             },
           }),
@@ -677,11 +674,11 @@ await import(pathToFileURL(agentPath).href);
                     args: [mockAgentPath],
                     env: {
                       ...process.env,
-                      NOWO_ACP_SESSION_LIFECYCLE: "1",
-                      NOWO_ACP_V2_MANAGEMENT: "1",
-                      NOWO_ACP_REQUEST_LOG_PATH: requestLogPath,
-                      NOWO_ACP_PROMPT_RESPONSE_TEXT: '{"title":"Migrate Sessions to Postgres"}',
-                      NOWO_ACP_OMIT_MODEL_OPTIONS: omitModelOptions ? "1" : "0",
+                      BETTER_ACP_SESSION_LIFECYCLE: "1",
+                      BETTER_ACP_V2_MANAGEMENT: "1",
+                      BETTER_ACP_REQUEST_LOG_PATH: requestLogPath,
+                      BETTER_ACP_PROMPT_RESPONSE_TEXT: '{"title":"Migrate Sessions to Postgres"}',
+                      BETTER_ACP_OMIT_MODEL_OPTIONS: omitModelOptions ? "1" : "0",
                     },
                   },
                 }),

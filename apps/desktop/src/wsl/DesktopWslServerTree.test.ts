@@ -34,8 +34,8 @@ const layerEnvironment = (input: {
       Layer.mergeAll(
         NodeServices.layer,
         DesktopConfig.layerTest({
-          NOWOCODEXD_HOME: input.baseDir,
-          NOWOCODEXD_MODE: "desktop",
+          BETTERCODE_HOME: input.baseDir,
+          BETTERCODE_MODE: "desktop",
         }),
       ),
     ),
@@ -45,7 +45,7 @@ const withTempDir = <A, E, R>(run: (tempDir: string) => Effect.Effect<A, E, R>) 
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const tempDir = yield* fileSystem.makeTempDirectoryScoped({
-      prefix: "nowo-wsl-server-tree-test-",
+      prefix: "better-wsl-server-tree-test-",
     });
     return yield* run(tempDir);
   });
@@ -130,7 +130,7 @@ describe("DesktopWslServerTree", () => {
         const dep = yield* fileSystem.exists(path.join(root, "node_modules/effect/package.json"));
         assert.isTrue(dep);
         const marker = yield* fileSystem.readFileString(
-          path.join(root, "nowocodexd-wsl-server-tree.json"),
+          path.join(root, "bettercode-wsl-server-tree.json"),
         );
         assert.include(marker, '"version":"1.2.3"');
       }),

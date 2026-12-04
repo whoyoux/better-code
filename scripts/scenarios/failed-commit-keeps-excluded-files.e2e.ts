@@ -3,14 +3,14 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./nowo.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 test(
   "A failed partial commit keeps excluded files out of the retry",
   WEB,
-  async ({ nowo, app, screen }) => {
-    const project = await nowo.project("demo");
-    const thread = await nowo.thread({ project, title: "Partial commit", messages: ["Start"] });
+  async ({ better, app, screen }) => {
+    const project = await better.project("demo");
+    const thread = await better.thread({ project, title: "Partial commit", messages: ["Start"] });
 
     await runPromise(
       Effect.gen(function* () {
@@ -26,7 +26,7 @@ test(
       }),
     );
 
-    await nowo.open(thread);
+    await better.open(thread);
     const openCommit = async () => {
       await screen.getByRole("button", "Git action options").tap();
       await screen.getByRole("menuitem", "Commit", { exact: true }).tap();

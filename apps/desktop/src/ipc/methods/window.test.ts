@@ -1,11 +1,11 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import type { ManagedPolicyLimits } from "@nowo-code-xd/contracts";
-import { EDITORS, REMOTE_CAPABLE_EDITOR_IDS } from "@nowo-code-xd/contracts";
-import { resolveEditorCommand } from "@nowo-code-xd/shared/editor";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { makePathDirectoryListings, PathDirectoryListings } from "@nowo-code-xd/shared/shell";
-import { ManagedPolicyFileError } from "@nowo-code-xd/shared/managedPolicyFile";
+import type { ManagedPolicyLimits } from "@better-code/contracts";
+import { EDITORS, REMOTE_CAPABLE_EDITOR_IDS } from "@better-code/contracts";
+import { resolveEditorCommand } from "@better-code/shared/editor";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { makePathDirectoryListings, PathDirectoryListings } from "@better-code/shared/shell";
+import { ManagedPolicyFileError } from "@better-code/shared/managedPolicyFile";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Effect from "effect/Effect";
@@ -373,7 +373,7 @@ describe("installRelayTelemetryEnabled", () => {
 
   it.effect("reads the desktop host opt-out before returning the renderer policy", () =>
     Effect.gen(function* () {
-      assert.deepEqual(yield* relayTelemetryEnabled({ NOWOCODEXD_TELEMETRY_ENABLED: "false" }), {
+      assert.deepEqual(yield* relayTelemetryEnabled({ BETTERCODE_TELEMETRY_ENABLED: "false" }), {
         beforeDiscovery: false,
         afterDiscovery: false,
       });
@@ -383,7 +383,7 @@ describe("installRelayTelemetryEnabled", () => {
         afterDiscovery: true,
       });
       assert.deepEqual(
-        yield* relayTelemetryEnabled({}, undefined, { NOWOCODEXD_TELEMETRY_ENABLED: "false" }),
+        yield* relayTelemetryEnabled({}, undefined, { BETTERCODE_TELEMETRY_ENABLED: "false" }),
         { beforeDiscovery: null, afterDiscovery: false },
       );
     }),
@@ -622,7 +622,7 @@ it.effect.skipIf(HostProcess.Platform.defaultValue() === "win32")(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const home = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-remote-editors-" });
+      const home = yield* fs.makeTempDirectoryScoped({ prefix: "better-remote-editors-" });
       for (const app of ["Cursor", "Visual Studio Code", "WebStorm"]) {
         const executable = path.join(
           home,
@@ -655,7 +655,7 @@ describe("probeRemoteEditors PATH scan", () => {
   const makeFakePath = Effect.fnUntraced(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-probe-path-" });
+    const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-probe-path-" });
     const dirs = ["a", "b", "c", "d"].map((name) => path.join(root, name));
     for (const dir of dirs) yield* fs.makeDirectory(dir, { recursive: true });
     // Launchers in different PATH directories, deliberately not in REMOTE_CAPABLE_EDITOR_IDS order.

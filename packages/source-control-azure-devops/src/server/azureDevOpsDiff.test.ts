@@ -1,4 +1,4 @@
-import { unquoteGitPatchPath } from "@nowo-code-xd/shared/gitPatchPath";
+import { unquoteGitPatchPath } from "@better-code/shared/gitPatchPath";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

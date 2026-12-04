@@ -1,7 +1,7 @@
 import { msg } from "gt-react";
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { m } from "~/i18n/messages";
-import type { ThreadStructure } from "@nowo-code-xd/client-runtime/state/shell";
+import type { ThreadStructure } from "@better-code/client-runtime/state/shell";
 import {
   AuthOrchestrationOperateScope,
   type EnvironmentId,
@@ -10,16 +10,16 @@ import {
   type ScopedThreadRef,
   type ThreadId,
   type UserInputAttachments,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   derivePendingThreadRequests,
   seedUserInputDraftAnswers,
   userInputDraftKey,
-} from "@nowo-code-xd/client-runtime/state/thread-requests";
+} from "@better-code/client-runtime/state/thread-requests";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import { useRef, useState, type RefObject, type SetStateAction } from "react";
 import { useShallow } from "zustand/react/shallow";
 import {
@@ -39,7 +39,7 @@ import {
   setPendingUserInputCustomAnswer,
   togglePendingUserInputOptionSelection,
   type PendingUserInputDraftAnswer,
-} from "@nowo-code-xd/client-runtime/state/pending-user-input";
+} from "@better-code/client-runtime/state/pending-user-input";
 import {
   carryDisplacedCustomAnswerIntoPrompt,
   withdrawDisplacedCustomAnswerFromPrompt,

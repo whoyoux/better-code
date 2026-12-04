@@ -37,7 +37,7 @@ const layerTest = () =>
   ServerSecretStore.layer.pipe(
     Layer.provide(
       ServerConfig.layerTest(process.cwd(), {
-        prefix: "nowo-cloud-cli-state-test-",
+        prefix: "better-cloud-cli-state-test-",
       }),
     ),
   );

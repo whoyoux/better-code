@@ -1,7 +1,7 @@
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import type { EnvironmentShellStatus } from "@nowo-code-xd/client-runtime/state/shell";
-import type { EnvironmentThreadState } from "@nowo-code-xd/client-runtime/state/threads";
-import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@nowo-code-xd/contracts";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
+import type { EnvironmentShellStatus } from "@better-code/client-runtime/state/shell";
+import type { EnvironmentThreadState } from "@better-code/client-runtime/state/threads";
+import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@better-code/contracts";
 import * as Option from "effect/Option";
 import type { DraftId } from "./composerDraftStore";
 

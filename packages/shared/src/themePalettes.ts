@@ -1,6 +1,6 @@
-export const BUILT_IN_THEME_IDS = ["nowo-chat", "grove", "ocean", "ember", "iris"] as const;
+export const BUILT_IN_THEME_IDS = ["better-chat", "grove", "ocean", "ember", "iris"] as const;
 
-export const MOBILE_DEFAULT_THEME_ID = "nowo-code";
+export const MOBILE_DEFAULT_THEME_ID = "better-code";
 
 export const MOBILE_THEME_IDS = [MOBILE_DEFAULT_THEME_ID, ...BUILT_IN_THEME_IDS] as const;
 
@@ -10,11 +10,11 @@ export const RESERVED_THEME_IDS: ReadonlySet<string> = new Set([
   "light",
   "dark",
   ...BUILT_IN_THEME_IDS,
-  "nowo-chat-dark",
-  "nowo-grove",
-  "nowo-ocean",
-  "nowo-ember",
-  "nowo-iris",
+  "better-chat-dark",
+  "better-grove",
+  "better-ocean",
+  "better-ember",
+  "better-iris",
 ]);
 
 /** The mobile default id is valid in saved themes but cannot be published because web/desktop cannot resolve it. */
@@ -115,7 +115,7 @@ export type ThemeDefinition = Readonly<{
   css?: string;
 }>;
 
-export const NOWO_CODE_LIGHT_THEME_COLORS: ThemeColors = {
+export const BETTER_CODE_LIGHT_THEME_COLORS: ThemeColors = {
   searchMatchBackground: "#ffde8b",
   searchMatchForeground: "#21180a",
   searchMatchActiveBackground: "#eea52b",
@@ -179,7 +179,7 @@ export const NOWO_CODE_LIGHT_THEME_COLORS: ThemeColors = {
   terminalScrollbarHover: "#bdbdbd",
 };
 
-export const NOWO_CODE_DARK_THEME_COLORS: ThemeColors = {
+export const BETTER_CODE_DARK_THEME_COLORS: ThemeColors = {
   searchMatchBackground: "#8c6c1f",
   searchMatchForeground: "#f5f5f5",
   searchMatchActiveBackground: "#eea52b",
@@ -243,9 +243,9 @@ export const NOWO_CODE_DARK_THEME_COLORS: ThemeColors = {
   terminalScrollbarHover: "#363636",
 };
 
-export const NOWO_CHAT_THEME: ThemeDefinition = {
-  id: "nowo-chat",
-  label: "Nowo Chat",
+export const BETTER_CHAT_THEME: ThemeDefinition = {
+  id: "better-chat",
+  label: "Better Chat",
   appearance: "light",
   colors: {
     canvas: "oklch(0.982446 0.010114 325.653)",
@@ -919,7 +919,7 @@ export const IRIS_THEME: ThemeDefinition = {
 };
 
 export const BUILT_IN_THEMES: ReadonlyArray<ThemeDefinition> = [
-  NOWO_CHAT_THEME,
+  BETTER_CHAT_THEME,
   GROVE_THEME,
   OCEAN_THEME,
   EMBER_THEME,

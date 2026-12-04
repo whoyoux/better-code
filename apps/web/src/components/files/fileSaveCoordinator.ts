@@ -1,4 +1,4 @@
-import type { AtomCommandResult } from "@nowo-code-xd/client-runtime/state/runtime";
+import type { AtomCommandResult } from "@better-code/client-runtime/state/runtime";
 
 export interface FileSaveCoordinatorOptions<A, E> {
   readonly debounceMs: number;

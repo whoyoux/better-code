@@ -1,5 +1,5 @@
-import type { ModelSelection, ProjectId, ServerProvider } from "@nowo-code-xd/contracts";
-import type { UnifiedSettings } from "@nowo-code-xd/contracts/settings";
+import type { ModelSelection, ProjectId, ServerProvider } from "@better-code/contracts";
+import type { UnifiedSettings } from "@better-code/contracts/settings";
 import { msg } from "gt-react";
 
 import { resolveEffectiveDefaultModelSelection } from "../../modelSelection";

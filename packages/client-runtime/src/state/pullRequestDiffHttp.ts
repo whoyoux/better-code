@@ -4,7 +4,7 @@ import {
   EnvironmentAuthInvalidError,
   type PullRequestDiffInput,
   type PullRequestDiffResult,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -36,7 +36,7 @@ export class PullRequestDiffCredentialRejectedError extends Schema.TaggedError<P
   get i18nMessage(): MarkedText {
     return [
       msg(
-        "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen Nowo Code.",
+        "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen Better Code.",
       ),
     ];
   }
@@ -86,7 +86,7 @@ export class PullRequestDiffLoader extends Context.Service<
       input: PullRequestDiffInput,
     ) => Effect.Effect<PullRequestDiffResult, PullRequestDiffLoadError>;
   }
->()("@nowo-code-xd/client-runtime/state/pullRequestDiffHttp/PullRequestDiffLoader") {}
+>()("@better-code/client-runtime/state/pullRequestDiffHttp/PullRequestDiffLoader") {}
 
 export const layer: Layer.Layer<PullRequestDiffLoader, never, HttpClient.HttpClient> = Layer.effect(
   PullRequestDiffLoader,

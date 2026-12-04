@@ -3,7 +3,7 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeModule from "node:module";
 import * as NodePath from "node:path";
 import * as NodeVM from "node:vm";
-import { PI_NOWO_MCP_EXTENSION_SOURCE } from "./mcpExtensionSource.ts";
+import { PI_BETTER_MCP_EXTENSION_SOURCE } from "./mcpExtensionSource.ts";
 
 interface RegisteredTool {
   readonly name: string;
@@ -69,7 +69,7 @@ export async function loadMcpBridge(
   const tools: RegisteredTool[] = [];
   const requests: Array<{ readonly method: string; readonly params?: unknown }> = [];
   let activeTools = ["read"];
-  let bridgeSourcePath = "/fixture/pi-nowo-extension.ts";
+  let bridgeSourcePath = "/fixture/pi-better-extension.ts";
   const transports: Array<{
     readonly url: string;
     readonly authorization: string;
@@ -95,7 +95,7 @@ export async function loadMcpBridge(
     outputSchema: { type: "object", properties: { count: { type: "number" } } },
   }));
   const source = NodeModule.stripTypeScriptTypes(
-    PI_NOWO_MCP_EXTENSION_SOURCE.replace(/^import .*;$/gm, "").replace(
+    PI_BETTER_MCP_EXTENSION_SOURCE.replace(/^import .*;$/gm, "").replace(
       "export default async function",
       "async function",
     ),
@@ -103,10 +103,10 @@ export async function loadMcpBridge(
   await NodeVM.runInNewContext(`${source}\nt3McpExtension(pi)`, {
     process: {
       env: {
-        NOWO_MCP_URL: "http://fixture.invalid/mcp",
-        NOWO_MCP_BEARER_TOKEN: "fixture-token",
-        NOWO_PI_MCP_EXTENSION_PATH: "/fixture/pi-nowo-extension.ts",
-        NOWO_PI_RUNTIME_MODE: options.runtimeMode,
+        BETTER_MCP_URL: "http://fixture.invalid/mcp",
+        BETTER_MCP_BEARER_TOKEN: "fixture-token",
+        BETTER_PI_MCP_EXTENSION_PATH: "/fixture/pi-better-extension.ts",
+        BETTER_PI_RUNTIME_MODE: options.runtimeMode,
       },
     },
     AbortSignal,

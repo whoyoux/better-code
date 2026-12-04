@@ -1,16 +1,16 @@
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
-import { cloudSpeechDisclosure } from "@nowo-code-xd/shared/speechCopy";
-import type { PreparedConnection } from "@nowo-code-xd/client-runtime/connection";
-import { hasFeatureFlag } from "@nowo-code-xd/client-runtime/state/server";
+import { cloudSpeechDisclosure } from "@better-code/shared/speechCopy";
+import type { PreparedConnection } from "@better-code/client-runtime/connection";
+import { hasFeatureFlag } from "@better-code/client-runtime/state/server";
 import {
   configuredSecretSources,
   secretRequestReference,
-} from "@nowo-code-xd/client-runtime/secret-request";
+} from "@better-code/client-runtime/secret-request";
 import {
   getCloudSpeechKeys,
   getCloudSpeechModels,
   setCloudSpeechKey,
-} from "@nowo-code-xd/client-runtime/voice-input";
+} from "@better-code/client-runtime/voice-input";
 import {
   AuthOrchestrationOperateScope,
   AuthProvidersManageScope,
@@ -25,7 +25,7 @@ import {
   type SecretProviderId,
   type SettingsSecretValue,
   type VoiceTranscriptionDestination,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

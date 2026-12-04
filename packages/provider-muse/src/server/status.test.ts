@@ -6,9 +6,9 @@ import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 import { vi } from "vite-plus/test";
 
-import { writeFakeCli } from "@nowo-code-xd/provider-testing/fakeCli";
+import { writeFakeCli } from "@better-code/provider-testing/fakeCli";
 import type { MuseSdkHost } from "./sdk.ts";
-import { COMPACT_SLASH_COMMAND } from "@nowo-code-xd/provider-core/server/snapshotProbe";
+import { COMPACT_SLASH_COMMAND } from "@better-code/provider-core/server/snapshotProbe";
 import { checkMuseProviderStatus } from "./status.ts";
 
 const settings = Schema.decodeSync(MuseSettings);

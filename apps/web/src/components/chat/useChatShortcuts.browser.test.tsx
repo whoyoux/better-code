@@ -1,10 +1,10 @@
-import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@nowo-code-xd/contracts";
+import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@better-code/contracts";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
-import { compileResolvedKeybindingsConfig } from "@nowo-code-xd/shared/keybindings";
+import { compileResolvedKeybindingsConfig } from "@better-code/shared/keybindings";
 import { dismissContextMenu, showContextMenuFallback } from "~/contextMenuFallback";
 import { isPreviewFocused } from "~/lib/previewFocus";
 import { surfaceShortcutKey } from "~/lib/surfaceShortcutKey";

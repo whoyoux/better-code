@@ -1,9 +1,9 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
-import type { ThreadReferenceCopyTarget } from "@nowo-code-xd/client-runtime/thread-reference";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
+import type { ThreadReferenceCopyTarget } from "@better-code/client-runtime/thread-reference";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextFragment,
-} from "@nowo-code-xd/shared/composerContextClipboard";
+} from "@better-code/shared/composerContextClipboard";
 import { msg } from "gt-react";
 
 import { stackedThreadToast, toastManager } from "../components/ui/toast";

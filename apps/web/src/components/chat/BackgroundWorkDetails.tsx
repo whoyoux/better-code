@@ -4,10 +4,10 @@ import {
   type OrchestrationV2RemoteTaskChild,
   type ScopedThreadRef,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import type { ThreadStructure } from "@nowo-code-xd/client-runtime/state/shell";
-import { backgroundWorkHoldsCompletion } from "@nowo-code-xd/shared/orchestrationV2PendingBackgroundWork";
+} from "@better-code/contracts";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
+import type { ThreadStructure } from "@better-code/client-runtime/state/shell";
+import { backgroundWorkHoldsCompletion } from "@better-code/shared/orchestrationV2PendingBackgroundWork";
 import { T, useGT } from "gt-react";
 import { useState } from "react";
 

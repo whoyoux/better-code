@@ -4,7 +4,7 @@ import {
   ProviderDriverKind,
   SettingsSecretValue,
   TrimmedString,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 
 import { providerClients } from "./providerDriverMeta";

@@ -1,16 +1,16 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "An explicitly opened HTML report in a dot-prefixed folder renders its contents",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
-    const project = await nowo.project("demo", {
+  async ({ better, app, screen, browser }) => {
+    const project = await better.project("demo", {
       ".reports/report.html": "<!doctype html><html><body><h1>Quarterly report</h1></body></html>",
     });
-    const thread = await nowo.thread({ project, title: "Review report", messages: ["Start"] });
-    await nowo.open(thread);
+    const thread = await better.thread({ project, title: "Review report", messages: ["Start"] });
+    await better.open(thread);
     await expect(screen.getByText("fixture turn complete", { exact: false })).toBeVisible();
 
     await browser.keyboard.press("Control+p");

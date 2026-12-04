@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
+import type { EnvironmentId } from "@better-code/contracts";
 import { createContext, useContext } from "react";
 
 import { cn } from "~/lib/utils";

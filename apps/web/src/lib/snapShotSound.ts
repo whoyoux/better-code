@@ -1,4 +1,4 @@
-import type { SnapShotSound } from "@nowo-code-xd/contracts";
+import type { SnapShotSound } from "@better-code/contracts";
 
 import snapShotClickUrl from "../assets/snap-shot-click.mp3?url";
 import snapShotWhooshUrl from "../assets/snap-shot-whoosh.mp3?url";

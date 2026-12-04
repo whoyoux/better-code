@@ -1,13 +1,13 @@
-import { isLocalEditorFileUrl } from "@nowo-code-xd/contracts";
-import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@nowo-code-xd/shared/path";
+import { isLocalEditorFileUrl } from "@better-code/contracts";
+import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@better-code/shared/path";
 import {
   inlineCodeFilePathCandidate,
   isRelativeFilePath,
   normalizeMarkdownLinkDestination,
   parseMarkdownFileLink,
   resolveMarkdownFileLink,
-} from "@nowo-code-xd/shared/markdownLinks";
-import { parseFileUrlHref, splitFilePathPosition } from "@nowo-code-xd/shared/fileLinks";
+} from "@better-code/shared/markdownLinks";
+import { parseFileUrlHref, splitFilePathPosition } from "@better-code/shared/fileLinks";
 
 import { formatWorkspaceRelativePath } from "./filePathDisplay";
 import { isTerminalLinkActivation } from "./terminal-links";

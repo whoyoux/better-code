@@ -22,19 +22,19 @@ import {
   RelayMobileRegistrationScope,
   type RelayOkResponse,
   type RelayPublicClientId,
-  type RelayNowoChatLinkRequestResponse,
-  type RelayNowoChatLinkResponse,
+  type RelayBetterChatLinkRequestResponse,
+  type RelayBetterChatLinkResponse,
   RelayRegisterDeviceEndpoint,
   RelayAgentActivitySnapshotEndpoint,
   RelayRegisterLiveActivityEndpoint,
   RelayProtectedError,
   type RelayProtectedError as RelayProtectedErrorType,
   RelayUnregisterDeviceEndpoint,
-} from "@nowo-code-xd/contracts/relay";
-import { encodeOAuthScope, oauthScopeSetEquals } from "@nowo-code-xd/shared/oauthScope";
-import { decodeRelayJwt } from "@nowo-code-xd/shared/relayJwt";
-import { withRelayClientTracing } from "@nowo-code-xd/shared/relayTracing";
-import { normalizeSecureRelayUrl } from "@nowo-code-xd/shared/relayUrl";
+} from "@better-code/contracts/relay";
+import { encodeOAuthScope, oauthScopeSetEquals } from "@better-code/shared/oauthScope";
+import { decodeRelayJwt } from "@better-code/shared/relayJwt";
+import { withRelayClientTracing } from "@better-code/shared/relayTracing";
+import { normalizeSecureRelayUrl } from "@better-code/shared/relayUrl";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -105,9 +105,9 @@ export const ManagedRelayRequestAction = Schema.Literals([
   "unregister relay mobile device",
   "register relay live activity",
   "read relay agent activity snapshot",
-  "read linked Nowo Chat account",
-  "start Nowo Chat linking",
-  "unlink Nowo Chat account",
+  "read linked Better Chat account",
+  "start Better Chat linking",
+  "unlink Better Chat account",
 ]);
 export type ManagedRelayRequestAction = typeof ManagedRelayRequestAction.Type;
 
@@ -124,9 +124,9 @@ export const ManagedRelayRequestActivity = Schema.Literals([
   "Relay mobile device unregistration",
   "Relay Live Activity registration",
   "Relay agent activity snapshot",
-  "Relay Nowo Chat link lookup",
-  "Relay Nowo Chat link request",
-  "Relay Nowo Chat unlinking",
+  "Relay Better Chat link lookup",
+  "Relay Better Chat link request",
+  "Relay Better Chat unlinking",
 ]);
 export type ManagedRelayRequestActivity = typeof ManagedRelayRequestActivity.Type;
 
@@ -143,9 +143,9 @@ const REQUEST_TIMED_OUT_TEXT: Record<ManagedRelayRequestActivity, string> = {
   "Relay mobile device unregistration": msg("Relay mobile device unregistration timed out."),
   "Relay Live Activity registration": msg("Relay Live Activity registration timed out."),
   "Relay agent activity snapshot": msg("Relay agent activity snapshot timed out."),
-  "Relay Nowo Chat link lookup": msg("Relay Nowo Chat link lookup timed out."),
-  "Relay Nowo Chat link request": msg("Relay Nowo Chat link request timed out."),
-  "Relay Nowo Chat unlinking": msg("Relay Nowo Chat unlinking timed out."),
+  "Relay Better Chat link lookup": msg("Relay Better Chat link lookup timed out."),
+  "Relay Better Chat link request": msg("Relay Better Chat link request timed out."),
+  "Relay Better Chat unlinking": msg("Relay Better Chat unlinking timed out."),
 };
 
 export class ManagedRelayRequestTimeoutError extends Schema.TaggedError<ManagedRelayRequestTimeoutError>()(
@@ -232,17 +232,17 @@ const REQUEST_FAILED_TEXT: Record<
     failed: msg("Could not read relay agent activity snapshot."),
     failedWithDetail: msg("Could not read relay agent activity snapshot:"),
   },
-  "read linked Nowo Chat account": {
-    failed: msg("Could not read linked Nowo Chat account."),
-    failedWithDetail: msg("Could not read linked Nowo Chat account:"),
+  "read linked Better Chat account": {
+    failed: msg("Could not read linked Better Chat account."),
+    failedWithDetail: msg("Could not read linked Better Chat account:"),
   },
-  "start Nowo Chat linking": {
-    failed: msg("Could not start Nowo Chat linking."),
-    failedWithDetail: msg("Could not start Nowo Chat linking:"),
+  "start Better Chat linking": {
+    failed: msg("Could not start Better Chat linking."),
+    failedWithDetail: msg("Could not start Better Chat linking:"),
   },
-  "unlink Nowo Chat account": {
-    failed: msg("Could not unlink Nowo Chat account."),
-    failedWithDetail: msg("Could not unlink Nowo Chat account:"),
+  "unlink Better Chat account": {
+    failed: msg("Could not unlink Better Chat account."),
+    failedWithDetail: msg("Could not unlink Better Chat account:"),
   },
 };
 
@@ -343,7 +343,7 @@ export class ManagedRelayDpopSigner extends Context.Service<
       input: ManagedRelayDpopProofInput,
     ) => Effect.Effect<string, ManagedRelayDpopProofCreationError>;
   }
->()("@nowo-code-xd/client-runtime/relay/managedRelay/ManagedRelayDpopSigner") {}
+>()("@better-code/client-runtime/relay/managedRelay/ManagedRelayDpopSigner") {}
 
 export const MANAGED_RELAY_REQUEST_TIMEOUT_MS = 10_000;
 
@@ -397,13 +397,13 @@ export class ManagedRelayClient extends Context.Service<
       readonly clerkToken: string;
       readonly environmentId: RelayClientEnvironmentRecord["environmentId"];
     }) => Effect.Effect<RelayOkResponse, ManagedRelayClientError>;
-    readonly getNowoChatLink: (input: {
+    readonly getBetterChatLink: (input: {
       readonly clerkToken: string;
-    }) => Effect.Effect<RelayNowoChatLinkResponse, ManagedRelayClientError>;
-    readonly createNowoChatLinkRequest: (input: {
+    }) => Effect.Effect<RelayBetterChatLinkResponse, ManagedRelayClientError>;
+    readonly createBetterChatLinkRequest: (input: {
       readonly clerkToken: string;
-    }) => Effect.Effect<RelayNowoChatLinkRequestResponse, ManagedRelayClientError>;
-    readonly unlinkNowoChat: (input: {
+    }) => Effect.Effect<RelayBetterChatLinkRequestResponse, ManagedRelayClientError>;
+    readonly unlinkBetterChat: (input: {
       readonly clerkToken: string;
     }) => Effect.Effect<RelayOkResponse, ManagedRelayClientError>;
     readonly getEnvironmentStatus: (input: {
@@ -434,7 +434,7 @@ export class ManagedRelayClient extends Context.Service<
     }) => Effect.Effect<RelayAgentActivitySnapshotResponse, ManagedRelayClientError>;
     readonly resetTokenCache: Effect.Effect<void>;
   }
->()("@nowo-code-xd/client-runtime/relay/managedRelay/ManagedRelayClient") {}
+>()("@better-code/client-runtime/relay/managedRelay/ManagedRelayClient") {}
 
 const isRelayProtectedError = Schema.is(RelayProtectedError);
 
@@ -558,9 +558,11 @@ function disabledManagedRelayClient(relayUrl: string): ManagedRelayClient["Servi
     ),
     linkEnvironment: unavailable("clientRuntime.managedRelay.linkEnvironment"),
     unlinkEnvironment: unavailable("clientRuntime.managedRelay.unlinkEnvironment"),
-    getNowoChatLink: unavailable("clientRuntime.managedRelay.getNowoChatLink"),
-    createNowoChatLinkRequest: unavailable("clientRuntime.managedRelay.createNowoChatLinkRequest"),
-    unlinkNowoChat: unavailable("clientRuntime.managedRelay.unlinkNowoChat"),
+    getBetterChatLink: unavailable("clientRuntime.managedRelay.getBetterChatLink"),
+    createBetterChatLinkRequest: unavailable(
+      "clientRuntime.managedRelay.createBetterChatLinkRequest",
+    ),
+    unlinkBetterChat: unavailable("clientRuntime.managedRelay.unlinkBetterChat"),
     getEnvironmentStatus: unavailable("clientRuntime.managedRelay.getEnvironmentStatus"),
     connectEnvironment: unavailable("clientRuntime.managedRelay.connectEnvironment"),
     registerDevice: unavailable("clientRuntime.managedRelay.registerDevice"),
@@ -926,40 +928,40 @@ export const make = Effect.fn("ManagedRelayClient.make")(function* (
       Effect.withSpan("clientRuntime.managedRelay.unlinkEnvironment"),
       withRelayClientTracing,
     ),
-    getNowoChatLink: Effect.fnUntraced(
+    getBetterChatLink: Effect.fnUntraced(
       function* (input) {
         return yield* client.client
-          .getNowoChatLink({ headers: bearerHeaders(input.clerkToken) })
+          .getBetterChatLink({ headers: bearerHeaders(input.clerkToken) })
           .pipe(
-            Effect.mapError(relayRequestError("read linked Nowo Chat account")),
-            timeoutRelayRequest("Relay Nowo Chat link lookup"),
+            Effect.mapError(relayRequestError("read linked Better Chat account")),
+            timeoutRelayRequest("Relay Better Chat link lookup"),
           );
       },
-      Effect.withSpan("clientRuntime.managedRelay.getNowoChatLink"),
+      Effect.withSpan("clientRuntime.managedRelay.getBetterChatLink"),
       withRelayClientTracing,
     ),
-    createNowoChatLinkRequest: Effect.fnUntraced(
+    createBetterChatLinkRequest: Effect.fnUntraced(
       function* (input) {
         return yield* client.client
-          .createNowoChatLinkRequest({ headers: bearerHeaders(input.clerkToken) })
+          .createBetterChatLinkRequest({ headers: bearerHeaders(input.clerkToken) })
           .pipe(
-            Effect.mapError(relayRequestError("start Nowo Chat linking")),
-            timeoutRelayRequest("Relay Nowo Chat link request"),
+            Effect.mapError(relayRequestError("start Better Chat linking")),
+            timeoutRelayRequest("Relay Better Chat link request"),
           );
       },
-      Effect.withSpan("clientRuntime.managedRelay.createNowoChatLinkRequest"),
+      Effect.withSpan("clientRuntime.managedRelay.createBetterChatLinkRequest"),
       withRelayClientTracing,
     ),
-    unlinkNowoChat: Effect.fnUntraced(
+    unlinkBetterChat: Effect.fnUntraced(
       function* (input) {
         return yield* client.client
-          .unlinkNowoChat({ headers: bearerHeaders(input.clerkToken) })
+          .unlinkBetterChat({ headers: bearerHeaders(input.clerkToken) })
           .pipe(
-            Effect.mapError(relayRequestError("unlink Nowo Chat account")),
-            timeoutRelayRequest("Relay Nowo Chat unlinking"),
+            Effect.mapError(relayRequestError("unlink Better Chat account")),
+            timeoutRelayRequest("Relay Better Chat unlinking"),
           );
       },
-      Effect.withSpan("clientRuntime.managedRelay.unlinkNowoChat"),
+      Effect.withSpan("clientRuntime.managedRelay.unlinkBetterChat"),
       withRelayClientTracing,
     ),
     getEnvironmentStatus: Effect.fnUntraced(

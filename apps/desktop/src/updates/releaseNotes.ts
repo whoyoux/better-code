@@ -1,6 +1,6 @@
-import type { DesktopUpdateChannel, DesktopUpdateReleaseNote } from "@nowo-code-xd/contracts";
+import type { DesktopUpdateChannel, DesktopUpdateReleaseNote } from "@better-code/contracts";
 
-import { desktopUpdateChannelOf } from "@nowo-code-xd/shared/cliRelease";
+import { desktopUpdateChannelOf } from "@better-code/shared/cliRelease";
 
 interface ElectronReleaseNoteInfo {
   readonly version: string;

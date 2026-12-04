@@ -1,8 +1,8 @@
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as HttpObservability from "@nowo-code-xd/shared/httpObservability";
-import { makeLocalFileTracer, makeTraceSink } from "@nowo-code-xd/shared/observability";
-import * as SharedObservability from "@nowo-code-xd/shared/observability";
-import * as OtelEnvironment from "@nowo-code-xd/shared/otelEnvironment";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as HttpObservability from "@better-code/shared/httpObservability";
+import { makeLocalFileTracer, makeTraceSink } from "@better-code/shared/observability";
+import * as SharedObservability from "@better-code/shared/observability";
+import * as OtelEnvironment from "@better-code/shared/otelEnvironment";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as LogLevel from "effect/LogLevel";

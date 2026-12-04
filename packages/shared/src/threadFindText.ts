@@ -28,7 +28,7 @@ import {
   parseComposerContextHref,
 } from "./composerContextReferences.ts";
 import { parseAssistantCitationHref } from "./assistantCitations.ts";
-import type { OrchestrationV2ConversationMessage } from "@nowo-code-xd/contracts";
+import type { OrchestrationV2ConversationMessage } from "@better-code/contracts";
 import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "./proposedPlanText.ts";
 import { unified } from "unified";
 import remarkParse from "remark-parse";

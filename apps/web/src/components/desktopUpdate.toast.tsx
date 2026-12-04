@@ -1,4 +1,4 @@
-import type { DesktopBridge, DesktopUpdateState } from "@nowo-code-xd/contracts";
+import type { DesktopBridge, DesktopUpdateState } from "@better-code/contracts";
 import { msg, T } from "gt-react";
 import { ArrowRightIcon } from "lucide-react";
 

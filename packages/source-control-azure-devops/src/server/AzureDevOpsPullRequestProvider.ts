@@ -1,13 +1,10 @@
-import { resolvePullRequestAuthorFilter, SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { resolvePullRequestAuthorFilter, SourceControlProviderKind } from "@better-code/contracts";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Semaphore from "effect/Semaphore";
-import { rollupCheckStatuses } from "@nowo-code-xd/source-control-core/server/pullRequestChecks";
-import type {
-  PullRequestCapabilities,
-  PullRequestViewerPermissions,
-} from "@nowo-code-xd/contracts";
+import { rollupCheckStatuses } from "@better-code/source-control-core/server/pullRequestChecks";
+import type { PullRequestCapabilities, PullRequestViewerPermissions } from "@better-code/contracts";
 
 import * as AzureDevOpsPullRequestCli from "./AzureDevOpsPullRequestCli.ts";
 import {
@@ -31,7 +28,7 @@ import {
   type ProviderChangeRequestSummary,
   type ProviderDiffSlice,
   type PullRequestProviderApi,
-} from "@nowo-code-xd/source-control-core/server/PullRequestProvider";
+} from "@better-code/source-control-core/server/PullRequestProvider";
 import type {
   AzureDevOpsChangeEntry,
   AzureDevOpsItemContent,

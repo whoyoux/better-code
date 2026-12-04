@@ -1,10 +1,10 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
-import type { ThreadTitleRegenerationOutcome } from "@nowo-code-xd/contracts";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
+import type { ThreadTitleRegenerationOutcome } from "@better-code/contracts";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import { msg, plural, part } from "gt-react";
 
 import { m } from "../i18n/messages";

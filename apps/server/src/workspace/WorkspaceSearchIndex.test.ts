@@ -8,11 +8,11 @@ import {
 } from "@ff-labs/fff-node";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { afterEach, expect, it } from "@effect/vitest";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import {
   PROJECT_FAVICON_EXTENSIONS,
   isProjectFaviconPath,
-} from "@nowo-code-xd/shared/projectFavicon";
+} from "@better-code/shared/projectFavicon";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import { ChildProcessSpawner } from "effect/process";
@@ -60,7 +60,7 @@ it.live("image searches match the image subset of a file search without fetching
       }
     });
 
-    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-image-search-" });
+    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "better-image-search-" });
     yield* vcsProcess.run({ operation: "test.gitInit", command: "git", args: ["init"], cwd });
     yield* fileSystem.writeFileString(path.join(cwd, ".git/info/exclude"), "hidden/\n");
     yield* writeFiles(cwd, [
@@ -121,7 +121,7 @@ it.live("image searches match the image subset of a file search without fetching
 
     // Past 15,000 matches fff drops its filename fallback, which the image glob would otherwise
     // reorder: "x/logo/logo.png" must keep its place relative to "a/xxlogo.png".
-    const largeCwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-image-rank-" });
+    const largeCwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "better-image-rank-" });
     yield* writeFiles(largeCwd, [
       ...Array.from({ length: 14_998 }, (_, index) => `b/logo-${index}.png`),
       "x/logo/source.ts",
@@ -144,7 +144,7 @@ it.effect("fetches past a first page of Git-ignored results", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-search-ignored-" });
+      const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "better-search-ignored-" });
       const vcsProcess = yield* VcsProcess.VcsProcess;
       yield* vcsProcess.run({ operation: "test.gitInit", command: "git", args: ["init"], cwd });
       yield* fs.writeFileString(path.join(cwd, ".git", "info", "exclude"), "hidden/\n");
@@ -305,7 +305,9 @@ it.live("answers content searches with git grep while a slow content index build
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const vcsProcess = yield* VcsProcess.VcsProcess;
-    const repoRoot = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-content-warmup-" });
+    const repoRoot = yield* fileSystem.makeTempDirectoryScoped({
+      prefix: "better-content-warmup-",
+    });
     yield* vcsProcess.run({
       operation: "test.gitInit",
       command: "git",
@@ -618,7 +620,7 @@ it.live.each(["needle", "wörld"])(
       const path = yield* Path.Path;
       const vcsProcess = yield* VcsProcess.VcsProcess;
       const cwd = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-content-warmup-word-",
+        prefix: "better-content-warmup-word-",
       });
       yield* vcsProcess.run({ operation: "test.gitInit", command: "git", args: ["init"], cwd });
       yield* fileSystem.writeFileString(
@@ -666,7 +668,9 @@ it.live("content search skips malformed .ignore character classes in both backen
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const vcsProcess = yield* VcsProcess.VcsProcess;
-    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-content-ignore-class-" });
+    const cwd = yield* fileSystem.makeTempDirectoryScoped({
+      prefix: "better-content-ignore-class-",
+    });
     yield* vcsProcess.run({ operation: "test.gitInit", command: "git", args: ["init"], cwd });
     yield* fileSystem.writeFileString(path.join(cwd, ".ignore"), "[foo\n\\[bar\n");
     for (const filename of ["[foo", "[bar"]) {
@@ -714,7 +718,7 @@ it.live("content search while indexing finds files a .ignore re-includes", () =>
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const vcsProcess = yield* VcsProcess.VcsProcess;
-    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-content-reinclude-" });
+    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "better-content-reinclude-" });
     yield* vcsProcess.run({ operation: "test.gitInit", command: "git", args: ["init"], cwd });
     yield* fileSystem.writeFileString(path.join(cwd, ".gitignore"), "notes/\nbuild/\n");
     yield* fileSystem.writeFileString(path.join(cwd, ".ignore"), "!notes/\nnotes/*.txt\n");
@@ -836,7 +840,7 @@ it.live("reloads ignore paths after the watcher reports an ignore-file change", 
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const vcsProcess = yield* VcsProcess.VcsProcess;
-      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-ignore-watch-" });
+      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "better-ignore-watch-" });
       yield* vcsProcess.run({ operation: "test.gitInit", command: "git", args: ["init"], cwd });
       yield* fileSystem.writeFileString(path.join(cwd, ".gitignore"), "");
       yield* fileSystem.writeFileString(path.join(cwd, "ignored.ts"), "");
@@ -875,7 +879,9 @@ it.live("content search reloads ignore paths after the watcher reports an ignore
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const vcsProcess = yield* VcsProcess.VcsProcess;
-    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-content-ignore-watch-" });
+    const cwd = yield* fileSystem.makeTempDirectoryScoped({
+      prefix: "better-content-ignore-watch-",
+    });
     yield* vcsProcess.run({ operation: "test.gitInit", command: "git", args: ["init"], cwd });
     yield* fileSystem.writeFileString(path.join(cwd, ".gitignore"), "ignored.ts\n");
     yield* fileSystem.writeFileString(path.join(cwd, "ignored.ts"), "needle\n");
@@ -932,9 +938,9 @@ it.effect("reads symlinks again after the watcher reports a change", () =>
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const cwd = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowocodexd-symlink-watch-",
+        prefix: "bettercode-symlink-watch-",
       });
-      const outside = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowocodexd-outside-" });
+      const outside = yield* fileSystem.makeTempDirectoryScoped({ prefix: "bettercode-outside-" });
       yield* fileSystem.writeFileString(path.join(cwd, "a.ts"), "");
       yield* fileSystem.symlink("a.ts", path.join(cwd, "old-link.ts"));
       const { directorySearch, notifyWatchers } = fakeSymlinkFinder([]);
@@ -975,7 +981,7 @@ it.effect("answers from the last symlink scan while a slow rescan runs", () =>
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const cwd = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowocodexd-symlink-stale-",
+        prefix: "bettercode-symlink-stale-",
       });
       yield* fileSystem.writeFileString(path.join(cwd, "a.ts"), "");
       yield* fileSystem.symlink("a.ts", path.join(cwd, "old-link.ts"));
@@ -1015,7 +1021,7 @@ it.effect("keeps symlinks once the watcher subscribes after starting late", () =
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const cwd = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowocodexd-symlink-watch-",
+        prefix: "bettercode-symlink-watch-",
       });
       yield* fileSystem.writeFileString(path.join(cwd, "a.ts"), "");
       yield* fileSystem.symlink("a.ts", path.join(cwd, "link.ts"));
@@ -1045,10 +1051,10 @@ it.effect(
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const cwd = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "nowocodexd-symlink-dupe-",
+          prefix: "bettercode-symlink-dupe-",
         });
         const outside = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "nowocodexd-outside-",
+          prefix: "bettercode-outside-",
         });
         yield* fileSystem.makeDirectory(path.join(cwd, "src"));
         yield* fileSystem.symlink("src", path.join(cwd, "src-link"));
@@ -1091,7 +1097,7 @@ it.effect("finds symlinks in folders past the first page of the index", () =>
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const cwd = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowocodexd-symlink-pages-",
+        prefix: "bettercode-symlink-pages-",
       });
       yield* fileSystem.makeDirectory(path.join(cwd, "late"));
       yield* fileSystem.writeFileString(path.join(cwd, "late/a.ts"), "");
@@ -1118,7 +1124,7 @@ it.effect("keeps symlinks Git does not ignore when a link's name looks like a gi
       const path = yield* Path.Path;
       const vcsProcess = yield* VcsProcess.VcsProcess;
       const cwd = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowocodexd-symlink-pathspec-",
+        prefix: "bettercode-symlink-pathspec-",
       });
       yield* vcsProcess.run({ operation: "test.gitInit", command: "git", args: ["init"], cwd });
       yield* fileSystem.writeFileString(path.join(cwd, ".gitignore"), "ignored-link\n");
@@ -1151,7 +1157,7 @@ it.effect.skipIf(HostProcess.Platform.defaultValue() === "win32")(
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const home = yield* fs.realPath(
-          yield* fs.makeTempDirectoryScoped({ prefix: "nowo-search-home-" }),
+          yield* fs.makeTempDirectoryScoped({ prefix: "better-search-home-" }),
         );
         yield* fs.makeDirectory(path.join(home, "OneDrive", "Remix"), { recursive: true });
         yield* fs.writeFileString(path.join(home, "OneDrive", "Remix", "part.stl"), "solid part\n");
@@ -1179,7 +1185,7 @@ it.live("finds Git-ignored files that a root .ignore re-includes", () =>
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const vcsProcess = yield* VcsProcess.VcsProcess;
-    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-search-reinclude-" });
+    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "better-search-reinclude-" });
     yield* vcsProcess.run({ operation: "test.gitInit", command: "git", args: ["init"], cwd });
     yield* fileSystem.writeFileString(path.join(cwd, ".gitignore"), "notes/\n");
     yield* fileSystem.writeFileString(
@@ -1224,7 +1230,7 @@ it.live.each([
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-search-whole-word-" });
+    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "better-search-whole-word-" });
     yield* fileSystem.writeFileString(
       path.join(cwd, "words.ts"),
       "needleSuffix\nneedle, needle.\n\u00e9needle\n",

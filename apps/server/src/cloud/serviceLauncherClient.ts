@@ -1,5 +1,5 @@
-import type { ServerSelfUpdateOutcome } from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import type { ServerSelfUpdateOutcome } from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
@@ -49,7 +49,7 @@ export class ServiceLauncherClientError extends Schema.TaggedError<ServiceLaunch
       case "decode-context":
         return "The service launcher supplied invalid startup context.";
       case "version-mismatch":
-        return "The service launcher started a different nowo version.";
+        return "The service launcher started a different better version.";
       case "unmanaged":
         return "This server is not managed by the launcher.";
       case "send":
@@ -91,7 +91,7 @@ interface ServiceLauncherProcess {
 }
 
 export const ServiceLauncherHostProcess = Context.Reference<ServiceLauncherProcess>(
-  "nowo/cloud/serviceLauncherHostProcess",
+  "better/cloud/serviceLauncherHostProcess",
   {
     defaultValue: () => ({
       connected: process.connected && process.send !== undefined,
@@ -120,12 +120,12 @@ export class ServiceLauncherClient extends Context.Service<
       readonly targetVersion: string;
       readonly dbPath: string;
     }) => Effect.Effect<string, ServiceLauncherClientError | ServiceLauncherRejectedError>;
-    /** Owned `nowo` launchers move to the new runtime only when this start commits the trial. */
+    /** Owned `better` launchers move to the new runtime only when this start commits the trial. */
     readonly prepareTrial: (input: {
       readonly baseDir: string;
     }) => Effect.Effect<ServerSelfUpdateOutcome | undefined, ServiceLauncherClientError>;
   }
->()("nowo/cloud/serviceLauncherClient") {}
+>()("better-code/cloud/serviceLauncherClient") {}
 
 const resolveStartup = Effect.fn("cloud.service_launcher_client.resolve_startup")(
   function* (options?: { readonly currentVersion?: string }) {
@@ -164,7 +164,7 @@ const repointWindowsShims = Effect.fn("cloud.service_launcher_client.repoint_win
     const versionsDir = pinnedRuntimeVersionsDir(path, input.baseDir);
     const target = pinnedRuntimePaths(path, input.baseDir, input.targetVersion, "win32");
     const installBinDir =
-      environment["NOWOCODEXD_INSTALL_BIN_DIR"] ||
+      environment["BETTERCODE_INSTALL_BIN_DIR"] ||
       (environment["USERPROFILE"]
         ? path.join(environment["USERPROFILE"], ".local", "bin")
         : undefined);
@@ -174,14 +174,14 @@ const repointWindowsShims = Effect.fn("cloud.service_launcher_client.repoint_win
       .pipe(Effect.orElseSucceed(() => ""));
     const candidates = new Set(
       [
-        ...(installBinDir === undefined ? [] : [path.join(installBinDir, "nowo.cmd")]),
+        ...(installBinDir === undefined ? [] : [path.join(installBinDir, "better.cmd")]),
         ...(environment["PATH"] ?? environment["Path"] ?? "")
           .split(";")
           .filter((directory) => directory.trim().length > 0)
-          .map((directory) => path.join(directory, "nowo.cmd")),
+          .map((directory) => path.join(directory, "better.cmd")),
         ...recorded
           .split(/\r?\n/)
-          .filter((shim) => path.basename(shim).toLowerCase() === "nowo.cmd"),
+          .filter((shim) => path.basename(shim).toLowerCase() === "better.cmd"),
       ]
         .filter((shim) => path.isAbsolute(shim))
         .map((shim) => path.resolve(shim)),
@@ -197,7 +197,7 @@ const repointWindowsShims = Effect.fn("cloud.service_launcher_client.repoint_win
         Effect.catchCause((cause) =>
           Cause.hasInterrupts(cause)
             ? Effect.interrupt
-            : Effect.logWarning("Could not move the nowo command to the updated version", {
+            : Effect.logWarning("Could not move the better command to the updated version", {
                 launchedAs: shim,
                 cause,
               }),
@@ -216,16 +216,16 @@ export const repointLaunchers = Effect.fn("cloud.service_launcher_client.repoint
     if (platform === "win32") return yield* repointWindowsShims(input);
     if (platform !== "linux" && platform !== "darwin") return;
     const installBinDir =
-      environment["NOWOCODEXD_INSTALL_BIN_DIR"] ||
+      environment["BETTERCODE_INSTALL_BIN_DIR"] ||
       (environment["HOME"] ? path.join(environment["HOME"], ".local", "bin") : undefined);
     const candidates = new Set<string>();
-    if (installBinDir !== undefined) candidates.add(path.join(installBinDir, "nowo"));
+    if (installBinDir !== undefined) candidates.add(path.join(installBinDir, "better"));
     const searchPath = environment["PATH"] ?? "";
     const cwd = yield* HostProcess.WorkingDirectory;
     for (const directory of searchPath.split(":")) {
       // Like the shell, an empty entry of a nonempty PATH is the working directory.
       if (directory.length === 0 && searchPath.length === 0) continue;
-      const candidate = path.join(directory || cwd, "nowo");
+      const candidate = path.join(directory || cwd, "better");
       if (directory.length === 0) {
         // The shell passes over a working-directory entry it cannot run and keeps searching.
         const info = yield* fs.stat(candidate).pipe(Effect.option);
@@ -238,7 +238,7 @@ export const repointLaunchers = Effect.fn("cloud.service_launcher_client.repoint
       if (
         yield* fs.exists(candidate).pipe(
           Effect.catch((cause) =>
-            Effect.logWarning("Could not check the nowo command on PATH", {
+            Effect.logWarning("Could not check the better command on PATH", {
               launchedAs: candidate,
               cause,
             }).pipe(Effect.as(false)),
@@ -263,7 +263,7 @@ export const repointLaunchers = Effect.fn("cloud.service_launcher_client.repoint
               () => Effect.succeedNone,
             ),
           );
-          // A legacy symlink, or the script install.sh and `nowo update` write.
+          // A legacy symlink, or the script install.sh and `better update` write.
           const current = Option.isSome(linkTarget)
             ? path.resolve(path.dirname(launchedAs), linkTarget.value)
             : yield* readPosixLauncherTarget(launchedAs);
@@ -286,7 +286,7 @@ export const repointLaunchers = Effect.fn("cloud.service_launcher_client.repoint
         Effect.catchCause((cause) =>
           Cause.hasInterrupts(cause)
             ? Effect.interrupt
-            : Effect.logWarning("Could not move the nowo command to the updated version", {
+            : Effect.logWarning("Could not move the better command to the updated version", {
                 launchedAs,
                 cause,
               }),

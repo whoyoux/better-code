@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-import type { ScopedThreadRef } from "@nowo-code-xd/contracts";
+import type { ScopedThreadRef } from "@better-code/contracts";
 
 /** Compare both ids; scopedThreadKey can collide when ids contain colons. */
 export function isSameSidebarThreadRef(a: ScopedThreadRef, b: ScopedThreadRef): boolean {

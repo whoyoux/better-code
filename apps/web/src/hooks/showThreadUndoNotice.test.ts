@@ -10,7 +10,7 @@ import {
   threadUndoClaimsShortcut,
   useThreadUndoNotice,
 } from "./showThreadUndoNotice";
-import * as ThreadUndo from "@nowo-code-xd/client-runtime/state/thread-undo";
+import * as ThreadUndo from "@better-code/client-runtime/state/thread-undo";
 
 vi.mock("../lib/announce", () => ({ announce: vi.fn(), cancelAnnouncement: vi.fn() }));
 

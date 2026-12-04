@@ -1,4 +1,4 @@
-import type { ModelSelection, OrchestrationV2ProviderCapabilities } from "@nowo-code-xd/contracts";
+import type { ModelSelection, OrchestrationV2ProviderCapabilities } from "@better-code/contracts";
 
 export interface ProviderSelectionTransitionInput {
   readonly current: ModelSelection;

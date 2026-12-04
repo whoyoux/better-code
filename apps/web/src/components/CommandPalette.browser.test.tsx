@@ -1,5 +1,5 @@
-import { threadKey } from "@nowo-code-xd/client-runtime/state/entities";
-import { EnvironmentId, ProjectId, ThreadId } from "@nowo-code-xd/contracts";
+import { threadKey } from "@better-code/client-runtime/state/entities";
+import { EnvironmentId, ProjectId, ThreadId } from "@better-code/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
@@ -22,8 +22,8 @@ const entities = vi.hoisted(() => ({
 vi.mock("../state/server", async (original) => {
   const actual = await original<typeof import("../state/server")>();
   const { Atom } = await import("effect/reactivity");
-  const { compileResolvedKeybindingsConfig } = await import("@nowo-code-xd/shared/keybindings");
-  const { THREAD_JUMP_KEYBINDING_COMMANDS } = await import("@nowo-code-xd/contracts");
+  const { compileResolvedKeybindingsConfig } = await import("@better-code/shared/keybindings");
+  const { THREAD_JUMP_KEYBINDING_COMMANDS } = await import("@better-code/contracts");
   // The default jump bindings are desktop-only; these hold in the browser too.
   const jumpBindings = compileResolvedKeybindingsConfig(
     THREAD_JUMP_KEYBINDING_COMMANDS.map((command, index) => ({
@@ -90,7 +90,7 @@ describe("CommandPalette open intents", () => {
         <div
           data-thread-context-drop="true"
           ref={(node) => {
-            node?.addEventListener("nowo-thread-context-drop", onDrop);
+            node?.addEventListener("better-thread-context-drop", onDrop);
           }}
           style={{ position: "fixed", bottom: 0, width: 300, height: 100 }}
         >

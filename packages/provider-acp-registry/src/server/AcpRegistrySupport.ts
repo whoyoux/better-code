@@ -10,16 +10,16 @@ import {
   type AcpRegistrySearchInput,
   type AcpRegistrySearchResult,
   type AcpRegistryDistribution as AcpRegistryDistributionKind,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type { AcpRegistryDistributionPreference } from "../settings.ts";
 import type { AcpRegistrySettings } from "../settings.ts";
-import { cliArchiveTarCommand } from "@nowo-code-xd/shared/cliRelease";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { cliArchiveTarCommand } from "@better-code/shared/cliRelease";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import {
   mergePathEntries,
   resolveSpawnCommand,
   SpawnExecutableResolution,
-} from "@nowo-code-xd/shared/shell";
+} from "@better-code/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -46,9 +46,9 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { collectUint8StreamText } from "@nowo-code-xd/provider-core/server/collectStreamText";
-import * as ProviderHost from "@nowo-code-xd/provider-core/server/ProviderHost";
-import type * as AcpSessionRuntime from "@nowo-code-xd/provider-acp/server/AcpSessionRuntime";
+import { collectUint8StreamText } from "@better-code/provider-core/server/collectStreamText";
+import * as ProviderHost from "@better-code/provider-core/server/ProviderHost";
+import type * as AcpSessionRuntime from "@better-code/provider-acp/server/AcpSessionRuntime";
 
 const ACP_REGISTRY_URL = "https://cdn.agentclientprotocol.com/registry/v1/latest/registry.json";
 
@@ -551,7 +551,7 @@ export class AcpRegistryCatalog extends Context.Service<
       input: AcpRegistryManagedBinaryUninstallInput,
     ) => Effect.Effect<AcpRegistryManagedBinaryUninstallResult, AcpRegistryError>;
   }
->()("@nowo-code-xd/provider-acp-registry/server/AcpRegistrySupport/AcpRegistryCatalog") {}
+>()("@better-code/provider-acp-registry/server/AcpRegistrySupport/AcpRegistryCatalog") {}
 
 const layer = (options: AcpRegistryCatalogOptions) =>
   Layer.effect(AcpRegistryCatalog, makeAcpRegistryCatalog(options));
@@ -1431,7 +1431,7 @@ export const makeAcpRegistryCatalog = Effect.fn("AcpRegistryCatalog.make")(funct
       if (!(yield* isSamePath(globalPrefix, managedPrefix))) {
         return yield* new AcpRegistryError({
           reason: "install_failed",
-          detail: `'${managerPath}' reported global prefix ${globalPrefix} instead of Nowo's managed prefix ${managedPrefix}. It may be a shim that ignores --prefix; put a real npm first on PATH.`,
+          detail: `'${managerPath}' reported global prefix ${globalPrefix} instead of Better's managed prefix ${managedPrefix}. It may be a shim that ignores --prefix; put a real npm first on PATH.`,
         });
       }
       const packageRoot = path.join(globalRoot, ...packageIdentity.name.split("/"));

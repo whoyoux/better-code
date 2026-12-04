@@ -1,11 +1,11 @@
-import { BearerConnectionTarget } from "@nowo-code-xd/client-runtime/connection";
-import { VoiceInputController } from "@nowo-code-xd/client-runtime/voice-input";
+import { BearerConnectionTarget } from "@better-code/client-runtime/connection";
+import { VoiceInputController } from "@better-code/client-runtime/voice-input";
 import {
   DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS,
   EnvironmentId,
   type EnvironmentSpeechStatus,
-} from "@nowo-code-xd/contracts";
-import { decodeSpeechPcmRequest } from "@nowo-code-xd/shared/speech";
+} from "@better-code/contracts";
+import { decodeSpeechPcmRequest } from "@better-code/shared/speech";
 import { expect, it, vi } from "vite-plus/test";
 
 import { stubGlobal } from "../../test/render";
@@ -19,7 +19,7 @@ import {
 vi.mock("../connection/runtime", async () => {
   const [{ Atom }, { layerRemoteHttpClient }] = await Promise.all([
     import("effect/reactivity"),
-    import("@nowo-code-xd/client-runtime/rpc"),
+    import("@better-code/client-runtime/rpc"),
   ]);
   return {
     connectionAtomRuntime: Atom.runtime(

@@ -8,8 +8,8 @@ import {
   issueTrackerConnectFailure,
   issueTrackerScopeOptions,
   issueTrackerSummary,
-} from "@nowo-code-xd/client-runtime/state/issue-trackers";
-import { squashAtomCommandFailure } from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/issue-trackers";
+import { squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
 import { T, useGT, useMessages } from "gt-react";
 import { ChevronDownIcon, ExternalLinkIcon, PlusIcon, XIcon } from "lucide-react";
 import { useState, type ElementType } from "react";
@@ -18,7 +18,7 @@ import type {
   IssueTrackerConnection,
   IssueTrackerConnectionList,
   ProjectId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import { useEnvironmentQuery } from "../../state/query";
 import { issueTrackerEnvironment } from "../../state/issueTrackers";

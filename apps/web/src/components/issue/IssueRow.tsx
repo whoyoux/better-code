@@ -1,4 +1,4 @@
-import type { EnvironmentIssueEntry } from "@nowo-code-xd/client-runtime/issue-list";
+import type { EnvironmentIssueEntry } from "@better-code/client-runtime/issue-list";
 import { MessageSquareIcon } from "lucide-react";
 import { memo } from "react";
 

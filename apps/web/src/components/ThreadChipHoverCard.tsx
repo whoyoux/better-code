@@ -1,5 +1,5 @@
-import type { EnvironmentThreadShell } from "@nowo-code-xd/client-runtime/state/models";
-import { resolveProviderInstanceDisplayName } from "@nowo-code-xd/client-runtime/state/provider-instance-display";
+import type { EnvironmentThreadShell } from "@better-code/client-runtime/state/models";
+import { resolveProviderInstanceDisplayName } from "@better-code/client-runtime/state/provider-instance-display";
 import { CircleAlertIcon, GitBranchIcon } from "lucide-react";
 import { useGT } from "gt-react";
 

@@ -1,7 +1,7 @@
 import {
   IMAGE_DIMENSIONS_HEADER_BYTES,
   readImageDimensions,
-} from "@nowo-code-xd/shared/imageDimensions";
+} from "@better-code/shared/imageDimensions";
 
 export async function officeImageBitmap(blob: Blob) {
   const bytes = new Uint8Array(await blob.slice(0, IMAGE_DIMENSIONS_HEADER_BYTES).arrayBuffer());

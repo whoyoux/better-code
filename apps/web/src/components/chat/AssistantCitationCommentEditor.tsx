@@ -1,7 +1,7 @@
 import {
   ASSISTANT_CITATION_MAX_COMMENT_LENGTH,
   type AssistantCitation,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { T, useGT, Var } from "gt-react";
 import {
   use,
@@ -69,7 +69,7 @@ export function AssistantCitationCommentEditor({
     onTextChange: updateComment,
   });
   const setupOpen = speech.setup.open;
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- keeps the citation popover open while the voice setup dialog owns focus
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- keeps the citation popover open while the voice setup dialog owns focus
   useEffect(() => {
     onVoiceSetupOpenChange?.(setupOpen);
     return () => onVoiceSetupOpenChange?.(false);

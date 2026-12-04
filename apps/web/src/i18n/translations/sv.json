@@ -1,303 +1,4 @@
 {
-  "58340a699c9ec941": "Sidochatt",
-  "ee478f4526b4ca8f": "Tråd",
-  "e059497cb4d3306a": ["Tråd på ", ["machine"]],
-  "921d084f1108785b": "Dator",
-  "246f4ced8ab2303e": "Hämta basgren",
-  "3086508951da85a5": "Checka ut filer",
-  "fcf990eb937638a9": "Initiera submoduler",
-  "42b05b340a956216": "Kör konfigurationsskript",
-  "aeeabf2cdf4cabc9": "Starta agent",
-  "c3190af064a382a4": "Stoppad av användaren",
-  "0d152217ba893473": "Stoppad av leverantören",
-  "85d9772349b69d25": "Ansluter",
-  "24356fad345e8d70": "Räknar objekt",
-  "e737c118a8c08369": "Tar emot objekt",
-  "ece7c59acc26a52f": "Löser deltan",
-  "72ff7998c0bc5796": "Checkar ut filer",
-  "f999afca00c8768e": "Har stannat",
-  "6a87f18291212e58": [["organization"], " hanterar uppdateringar av Nowo Code."],
-  "6f701bed386c5bbd": [
-    ["organization"],
-    " hanterar uppdateringar av Nowo Code. Bara stabila versioner kan installeras."
-  ],
-  "78f24f0bffc911e5": [["organization"], " begränsar trådar till Övervakat."],
-  "3d01047596ba4f86": [["organization"], " begränsar trådar till Godkänn ändringar automatiskt."],
-  "82c17aed007413e9": [["organization"], " begränsar trådar till Auto."],
-  "aa7a3de97e94ec43": [["organization"], " begränsar trådar till Full åtkomst."],
-  "c1e039b61ec84041": "Din organisations Claude-inställningar stänger av autoläget.",
-  "d9d985895fec59a3": "Dina Claude-inställningar stänger av autoläget.",
-  "ee9ff58cbf4e181d": "Projektets Claude-inställningar stänger av autoläget.",
-  "4066a6fa46581d96": "Claudes inställningar stänger av autoläget.",
-  "38a44e5419e8155a": [
-    "Policyn för ",
-    ["organization"],
-    " tillåter inte anslutning från andra enheter."
-  ],
-  "31fe84891dd81f9a": ["Policyn för ", ["organization"], " tillåter inte Nowo Connect."],
-  "ce3cd163937e0408": ["Policyn för ", ["organization"], " tillåter inte webhook-uppgifter."],
-  "dd55ffa14363ed2b": [
-    "Policyn för ",
-    ["organization"],
-    " tillåter inte import av cookies från webbläsare."
-  ],
-  "dd955cc248d3f3c2": [
-    ["organization"],
-    "s policy tillåter inte att den här datorns lokala servrar öppnas på andra enheter."
-  ],
-  "dd51c3de69b95eeb": [
-    "Policyn för ",
-    ["organization"],
-    " tillåter inte projekts layoutkommandon för worktrees."
-  ],
-  "5d32a2f2dc3fa825": "Använd standard",
-  "9166fb07e13f1ba7": "När du kommer tillbaka",
-  "6df173423afc9e8e": "Innan cachen går ut (beta)",
-  "1606ea78606fccb5": "Aldrig",
-  "173fdc5b4643db9d": "Inte installerad på den här datorn.",
-  "844111bf06abda7b": "Behöver åtkomst till nyckelringen för att läsa sina cookies.",
-  "5200d1e06ba2b6af": "Ingen krypteringsnyckel i nyckelringen. Logga in i webbläsaren en gång och försök sedan igen.",
-  "5fd9bde52f3c1320": "Ge Nowo Code Full skivåtkomst i Systeminställningar → Integritet och säkerhet och försök sedan igen.",
-  "0014fd338f658c7e": "Avsluta webbläsaren först så att dess cookie-databas kan läsas.",
-  "a9c9b92f663fa340": "Import från den här webbläsaren går inte på den här plattformen.",
-  "d8429a8868b599d8": "Systemets nyckelring kunde inte nås. Kontrollera att skrivbordets nyckelring körs och är upplåst och försök sedan igen.",
-  "a243612ac78996e2": "Den webbläsaren går inte längre att importera från.",
-  "9079cb6102d596dd": "Den webbläsarprofilen finns inte längre.",
-  "170738dcd2f8ec5b": "Målprofilen kunde inte öppnas.",
-  "b9180a40ba90af63": "Cookies importerades, men den nya profilen kunde inte sparas. Försök igen.",
-  "912e399e7987bff4": "Du har nått gränsen för profiler. Ta bort en profil eller importera till en befintlig.",
-  "809440738e384f2e": "Webbläsarens cookie-databas kunde inte läsas.",
-  "4fe3f14368dcf0d5": ["Installera Git från ", ["url"], " eller med din pakethanterare."],
-  "bf2f724f147bb77a": ["Installera Jujutsu med ", ["command"], " eller från ", ["url"], "."],
-  "defd1e4eedbc1afe": [
-    "Installera GitHubs kommandoradsverktyg (",
-    ["cli"],
-    ") via ",
-    ["url"],
-    " eller din pakethanterare (till exempel ",
-    ["command"],
-    ")."
-  ],
-  "6f62a89b8062fabc": [
-    "Installera GitLabs kommandoradsverktyg (",
-    ["cli"],
-    ") från ",
-    ["url"],
-    " eller din pakethanterare (till exempel ",
-    ["command"],
-    ")."
-  ],
-  "d5cc844bdcc7fde5": [
-    "Installera Azures kommandoradsverktyg (",
-    ["cli"],
-    ") och aktivera sedan stöd för Azure DevOps med ",
-    ["command"],
-    "."
-  ],
-  "9596ea2497ab3328": "Lägg till en Bitbucket-token i Inställningar → Versionshantering och ärenden.",
-  "6af062189346cfa1": [
-    "Installera Origin CLI med ",
-    ["install"],
-    " och kör sedan ",
-    ["login"],
-    "."
-  ],
-  "795d518c8f085157": [
-    "Installera ",
-    ["fj"],
-    " 0.6 eller senare från ",
-    ["fjUrl"],
-    " och kör ",
-    ["fjLogin"],
-    ", eller installera ",
-    ["gt"],
-    " 2.0 eller senare från ",
-    ["gtUrl"],
-    " och kör ",
-    ["gtLogin"],
-    " för varje Forgejo- eller Gitea-server."
-  ],
-  "b7670144df114730": [
-    "Installera GitCafe CLI med ",
-    ["install"],
-    " och kör sedan ",
-    ["login"],
-    ", spara en token i Inställningar eller ange ",
-    ["variable"],
-    " på servern."
-  ],
-  "95195e5e89d4070e": [
-    "Installera TanStack Source CLI med ",
-    ["install"],
-    " och kör sedan ",
-    ["login"],
-    ", spara en token i Inställningar eller ange ",
-    ["variable"],
-    " på servern."
-  ],
-  "a279312cbf1d834e": "Väntar i den ursprungliga tråden",
-  "ba8d5d38bac36bdf": "Skickat",
-  "d9fb5f81e4193e31": "Inte skickat",
-  "f41c35d5ff8f3efe": "Stängd utan att skickas",
-  "d71f604a01deec35": "Bugg",
-  "000365af57580164": "Otydligt",
-  "a76918a50ac00025": "Funktion saknas",
-  "394b8854a9fa8262": "Fel i dokumentationen",
-  "1ba73c78066f8f9d": "Övrigt",
-  "9dcc6e2b130570c0": "Typ",
-  "54fd6e1ac343fa04": "Ämne",
-  "4f7ce0311aa2eebb": "Förväntat",
-  "1e2bc318e2c6a87e": "Vad som hände",
-  "5c8950f0d328c8dd": "Gjorde i stället",
-  "e8dda92caec01b81": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["speaker"], " · ", ["count"], " tecken"],
-        "other": [["speaker"], " · ", ["count"], " tecken"]
-      }
-    ]
-  ],
-  "aafff7419638bdb2": "Du",
-  "a0ad371da6de2f3a": "Agent",
-  "0138afc38349e6f1": ["Omgång ", ["turn"], " · ", ["what"]],
-  "002e57c78faf6dad": [
-    "Översikt över ",
-    [
-      "turns",
-      "plural",
-      {
-        "one": [["turns"], " senaste omgång"],
-        "other": [["turns"], " senaste omgångar"]
-      }
-    ],
-    ", ",
-    [
-      "textTurns",
-      "plural",
-      {
-        "=0": "ingen meddelandetext",
-        "one": "meddelandetext från den senaste omgången",
-        "other": ["meddelandetext från de senaste ", ["textTurns"], " omgångarna"]
-      }
-    ],
-    [
-      "truncated",
-      "select",
-      {
-        "other": "",
-        "yes": ", förkortad för att få plats"
-      }
-    ]
-  ],
-  "3f8711cdeceda043": [
-    "Lägger till texten i dina meddelanden och agentens svar under ",
-    [
-      "textTurns",
-      "plural",
-      {
-        "one": "den senaste omgången",
-        "other": ["de senaste ", ["textTurns"], " omgångarna"]
-      }
-    ],
-    "."
-  ],
-  "064af21492c230de": "Det gick inte att skicka ditt svar. Försök igen.",
-  "d07e2b7e8fb4477a": "Filen kunde inte läsas in. Återanslut och försök igen.",
-  "efae3b7c2acd13c8": "Förhandsvisningen avbröts.",
-  "3e707505cd7d6d4c": "Strömmande förhandsvisning av filer är inte tillgänglig i den här körmiljön.",
-  "f2fb5b61a63f3149": "Godkänd",
-  "883d489d2c10e9c0": ["Godkänd för ", ["machine"]],
-  "9438f05ee269d191": "Avböjd",
-  "d507ee6caf81d7fd": "Stängd",
-  "cd1f04ec5213bc69": ["stängde det här som ", ["reason"]],
-  "37e7b53aa3d58048": "stängde det här",
-  "1dde5015333c008e": "öppnade det här igen",
-  "5e7879b0689aad4c": ["lade till etiketten ", ["label"]],
-  "9ab86e201b2ca9e1": "lade till en etikett",
-  "37c363ef09a08a15": ["tog bort etiketten ", ["label"]],
-  "01fbee32560fd36f": "tog bort en etikett",
-  "c014d27805c34e8e": ["tilldelade ", ["person"]],
-  "6e23c5cd99081fc7": "tilldelade någon",
-  "c07d95e14410bb8b": ["tog bort tilldelningen av ", ["person"]],
-  "007d60ba5506e8a4": "tog bort tilldelningen av någon",
-  "ed297ef8e7dfae31": ["döpte om det här till ”", ["title"], "”"],
-  "64629676edaa5096": "döpte om det här",
-  "701de6101d333379": ["refererade till det här från ", ["source"]],
-  "3a5a0fec59ad0d3d": "refererade till det här",
-  "89925bf629ed0b61": ["flyttade det här till ", ["state"]],
-  "1436d705d1050f37": "ändrade status",
-  "1076a1951e6b3b7a": "Att skriva till den här ärendehanteraren kräver skrivomfånget för versionshantering.",
-  "926484cbb3c88023": "Det här ärendet ligger utanför alla projekts eget omfång, så det är skrivskyddat här.",
-  "9cc3c721b0c8d818": "Det är ännu inte känt om den är länkad",
-  "e4a5c813644623b8": "Redan länkad",
-  "925784e5630d12ab": "Den här appen är inte ansluten till den",
-  "e4e3a0e32860a38a": "Din session där kan inte skapa parkopplingskoder",
-  "82410ee7e0b0a43f": "Ingen adress som en annan dator kan nå",
-  "16dce40186d05bc8": [["target"], " kan inte länka tillbaka: Länkade miljöer är avstängt där."],
-  "84ba1ade86e347d3": [
-    ["target"],
-    " kan inte länka tillbaka: din session där kan inte skapa länkar."
-  ],
-  "8568ddd1a91a3dc7": [
-    ["target"],
-    " kan inte länka tillbaka: din session på ",
-    ["source"],
-    " kan inte skapa parkopplingskoder."
-  ],
-  "228db7a2da45aef5": [
-    ["target"],
-    " kan inte länka tillbaka: den här appen har ingen adress där ",
-    ["source"],
-    " kan nås."
-  ],
-  "4cc505ac3795d0e4": "Inte nåbar",
-  "9734646e5b74dc5a": "Parkopplingskoden nekades",
-  "b85b2b5b53c9a874": "En annan miljö svarade",
-  "8e4409d2062d8f3d": "Kunde inte hämta en parkopplingskod där",
-  "123b603bb41f3798": "Kunde inte länka",
-  "778771cda9fabf61": "en dator",
-  "3286abe604774ebb": "Väntar på svar i den ursprungliga tråden",
-  "c2214771bde36125": "Länkade en dator",
-  "2cf067643b7be5e5": ["Länkade ", ["target"]],
-  "19b00cde38765136": ["Länkade en dator · ", ["access"]],
-  "e6555a3c44282e13": ["Länkade ", ["target"], " · ", ["access"]],
-  "20f581223726cde5": "Kunde inte länka: den andra miljön nekade",
-  "d68415f421614d0b": ["Kunde inte länka: ", ["failure"]],
-  "008aed57fa05dfe6": "Begäran avslutades",
-  "27fa584b3d179633": "Kunde inte svara på begäran. Försök igen.",
-  "19f516bedbfd712b": ["Det gick inte att läsa den här tråden via ", ["via"]],
-  "7f700cec3baf64a3": [["via"], " kan behöva uppdateras innan den kan läsa länkade trådar."],
-  "7e59fcb08a09e02e": ["Länkade miljöer är avstängt på ", ["via"]],
-  "568fddcf0fabb55d": [
-    "Slå på det i Inställningar → Labs på ",
-    ["via"],
-    " för att läsa trådar på maskinerna den länkar till."
-  ],
-  "8c390d604223f58f": [["via"], " är inte längre länkad till ", ["label"]],
-  "3a6f11d4be6c0bfe": [
-    "Länka den igen i Inställningar → Anslutningar på ",
-    ["via"],
-    " för att läsa dess trådar härifrån."
-  ],
-  "47719334d5ef34c0": ["Länken från ", ["via"], " till ", ["label"], " har gått ut"],
-  "35cbc86f31fe3919": [
-    "Länka den igen i Inställningar → Anslutningar på ",
-    ["via"],
-    " med en ny parkopplingskod."
-  ],
-  "f77fafdba4d1a4d0": [["label"], " nekade läsningen"],
-  "0d6574bb41b3c877": ["Den här tråden finns inte längre på ", ["label"]],
-  "c60676440f8e2566": "Den kan ha raderats där.",
-  "0127d42a4267b052": [["label"], " behöver uppdateras"],
-  "f1db5aba0c2017ff": [["label"], " svarar inte ", ["via"]],
-  "961568ec31c542e9": [["first"], " och ", ["second"]],
-  "ece098da718ddc46": [["first"], " och ", ["last"]],
-  "4a6cef2560bb9a7d": [["first"], ", ", ["rest"]],
-  "ecc6d3027eee509d": "Normal",
-  "4d4fa2e9cff279f9": [["label"], " på"],
-  "c3ebf54d06929c29": [["label"], " av"],
   "449bdf8b5897d197": [
     [
       "count",
@@ -2389,6 +2090,305 @@
       }
     ]
   ],
+  "58340a699c9ec941": "Sidochatt",
+  "ee478f4526b4ca8f": "Tråd",
+  "e059497cb4d3306a": ["Tråd på ", ["machine"]],
+  "921d084f1108785b": "Dator",
+  "246f4ced8ab2303e": "Hämta basgren",
+  "3086508951da85a5": "Checka ut filer",
+  "fcf990eb937638a9": "Initiera submoduler",
+  "42b05b340a956216": "Kör konfigurationsskript",
+  "aeeabf2cdf4cabc9": "Starta agent",
+  "c3190af064a382a4": "Stoppad av användaren",
+  "0d152217ba893473": "Stoppad av leverantören",
+  "85d9772349b69d25": "Ansluter",
+  "24356fad345e8d70": "Räknar objekt",
+  "e737c118a8c08369": "Tar emot objekt",
+  "ece7c59acc26a52f": "Löser deltan",
+  "72ff7998c0bc5796": "Checkar ut filer",
+  "f999afca00c8768e": "Har stannat",
+  "1c0306e1884f432b": [["organization"], " hanterar uppdateringar av Better Code."],
+  "d03ab65a330febe0": [
+    ["organization"],
+    " hanterar uppdateringar av Better Code. Bara stabila versioner kan installeras."
+  ],
+  "78f24f0bffc911e5": [["organization"], " begränsar trådar till Övervakat."],
+  "3d01047596ba4f86": [["organization"], " begränsar trådar till Godkänn ändringar automatiskt."],
+  "82c17aed007413e9": [["organization"], " begränsar trådar till Auto."],
+  "aa7a3de97e94ec43": [["organization"], " begränsar trådar till Full åtkomst."],
+  "c1e039b61ec84041": "Din organisations Claude-inställningar stänger av autoläget.",
+  "d9d985895fec59a3": "Dina Claude-inställningar stänger av autoläget.",
+  "ee9ff58cbf4e181d": "Projektets Claude-inställningar stänger av autoläget.",
+  "4066a6fa46581d96": "Claudes inställningar stänger av autoläget.",
+  "38a44e5419e8155a": [
+    "Policyn för ",
+    ["organization"],
+    " tillåter inte anslutning från andra enheter."
+  ],
+  "32c1f9f9a1edc15d": ["Policyn för ", ["organization"], " tillåter inte Better Connect."],
+  "ce3cd163937e0408": ["Policyn för ", ["organization"], " tillåter inte webhook-uppgifter."],
+  "dd55ffa14363ed2b": [
+    "Policyn för ",
+    ["organization"],
+    " tillåter inte import av cookies från webbläsare."
+  ],
+  "dd955cc248d3f3c2": [
+    ["organization"],
+    "s policy tillåter inte att den här datorns lokala servrar öppnas på andra enheter."
+  ],
+  "dd51c3de69b95eeb": [
+    "Policyn för ",
+    ["organization"],
+    " tillåter inte projekts layoutkommandon för worktrees."
+  ],
+  "5d32a2f2dc3fa825": "Använd standard",
+  "9166fb07e13f1ba7": "När du kommer tillbaka",
+  "6df173423afc9e8e": "Innan cachen går ut (beta)",
+  "1606ea78606fccb5": "Aldrig",
+  "173fdc5b4643db9d": "Inte installerad på den här datorn.",
+  "844111bf06abda7b": "Behöver åtkomst till nyckelringen för att läsa sina cookies.",
+  "5200d1e06ba2b6af": "Ingen krypteringsnyckel i nyckelringen. Logga in i webbläsaren en gång och försök sedan igen.",
+  "973ef43a8d85b047": "Ge Better Code Full skivåtkomst i Systeminställningar → Integritet och säkerhet och försök sedan igen.",
+  "0014fd338f658c7e": "Avsluta webbläsaren först så att dess cookie-databas kan läsas.",
+  "a9c9b92f663fa340": "Import från den här webbläsaren går inte på den här plattformen.",
+  "d8429a8868b599d8": "Systemets nyckelring kunde inte nås. Kontrollera att skrivbordets nyckelring körs och är upplåst och försök sedan igen.",
+  "a243612ac78996e2": "Den webbläsaren går inte längre att importera från.",
+  "9079cb6102d596dd": "Den webbläsarprofilen finns inte längre.",
+  "170738dcd2f8ec5b": "Målprofilen kunde inte öppnas.",
+  "b9180a40ba90af63": "Cookies importerades, men den nya profilen kunde inte sparas. Försök igen.",
+  "912e399e7987bff4": "Du har nått gränsen för profiler. Ta bort en profil eller importera till en befintlig.",
+  "809440738e384f2e": "Webbläsarens cookie-databas kunde inte läsas.",
+  "4fe3f14368dcf0d5": ["Installera Git från ", ["url"], " eller med din pakethanterare."],
+  "bf2f724f147bb77a": ["Installera Jujutsu med ", ["command"], " eller från ", ["url"], "."],
+  "defd1e4eedbc1afe": [
+    "Installera GitHubs kommandoradsverktyg (",
+    ["cli"],
+    ") via ",
+    ["url"],
+    " eller din pakethanterare (till exempel ",
+    ["command"],
+    ")."
+  ],
+  "6f62a89b8062fabc": [
+    "Installera GitLabs kommandoradsverktyg (",
+    ["cli"],
+    ") från ",
+    ["url"],
+    " eller din pakethanterare (till exempel ",
+    ["command"],
+    ")."
+  ],
+  "d5cc844bdcc7fde5": [
+    "Installera Azures kommandoradsverktyg (",
+    ["cli"],
+    ") och aktivera sedan stöd för Azure DevOps med ",
+    ["command"],
+    "."
+  ],
+  "9596ea2497ab3328": "Lägg till en Bitbucket-token i Inställningar → Versionshantering och ärenden.",
+  "6af062189346cfa1": [
+    "Installera Origin CLI med ",
+    ["install"],
+    " och kör sedan ",
+    ["login"],
+    "."
+  ],
+  "795d518c8f085157": [
+    "Installera ",
+    ["fj"],
+    " 0.6 eller senare från ",
+    ["fjUrl"],
+    " och kör ",
+    ["fjLogin"],
+    ", eller installera ",
+    ["gt"],
+    " 2.0 eller senare från ",
+    ["gtUrl"],
+    " och kör ",
+    ["gtLogin"],
+    " för varje Forgejo- eller Gitea-server."
+  ],
+  "b7670144df114730": [
+    "Installera GitCafe CLI med ",
+    ["install"],
+    " och kör sedan ",
+    ["login"],
+    ", spara en token i Inställningar eller ange ",
+    ["variable"],
+    " på servern."
+  ],
+  "95195e5e89d4070e": [
+    "Installera TanStack Source CLI med ",
+    ["install"],
+    " och kör sedan ",
+    ["login"],
+    ", spara en token i Inställningar eller ange ",
+    ["variable"],
+    " på servern."
+  ],
+  "a279312cbf1d834e": "Väntar i den ursprungliga tråden",
+  "ba8d5d38bac36bdf": "Skickat",
+  "d9fb5f81e4193e31": "Inte skickat",
+  "f41c35d5ff8f3efe": "Stängd utan att skickas",
+  "d71f604a01deec35": "Bugg",
+  "000365af57580164": "Otydligt",
+  "a76918a50ac00025": "Funktion saknas",
+  "394b8854a9fa8262": "Fel i dokumentationen",
+  "1ba73c78066f8f9d": "Övrigt",
+  "9dcc6e2b130570c0": "Typ",
+  "54fd6e1ac343fa04": "Ämne",
+  "4f7ce0311aa2eebb": "Förväntat",
+  "1e2bc318e2c6a87e": "Vad som hände",
+  "5c8950f0d328c8dd": "Gjorde i stället",
+  "e8dda92caec01b81": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["speaker"], " · ", ["count"], " tecken"],
+        "other": [["speaker"], " · ", ["count"], " tecken"]
+      }
+    ]
+  ],
+  "aafff7419638bdb2": "Du",
+  "a0ad371da6de2f3a": "Agent",
+  "0138afc38349e6f1": ["Omgång ", ["turn"], " · ", ["what"]],
+  "002e57c78faf6dad": [
+    "Översikt över ",
+    [
+      "turns",
+      "plural",
+      {
+        "one": [["turns"], " senaste omgång"],
+        "other": [["turns"], " senaste omgångar"]
+      }
+    ],
+    ", ",
+    [
+      "textTurns",
+      "plural",
+      {
+        "=0": "ingen meddelandetext",
+        "one": "meddelandetext från den senaste omgången",
+        "other": ["meddelandetext från de senaste ", ["textTurns"], " omgångarna"]
+      }
+    ],
+    [
+      "truncated",
+      "select",
+      {
+        "other": "",
+        "yes": ", förkortad för att få plats"
+      }
+    ]
+  ],
+  "3f8711cdeceda043": [
+    "Lägger till texten i dina meddelanden och agentens svar under ",
+    [
+      "textTurns",
+      "plural",
+      {
+        "one": "den senaste omgången",
+        "other": ["de senaste ", ["textTurns"], " omgångarna"]
+      }
+    ],
+    "."
+  ],
+  "064af21492c230de": "Det gick inte att skicka ditt svar. Försök igen.",
+  "d07e2b7e8fb4477a": "Filen kunde inte läsas in. Återanslut och försök igen.",
+  "efae3b7c2acd13c8": "Förhandsvisningen avbröts.",
+  "3e707505cd7d6d4c": "Strömmande förhandsvisning av filer är inte tillgänglig i den här körmiljön.",
+  "f2fb5b61a63f3149": "Godkänd",
+  "883d489d2c10e9c0": ["Godkänd för ", ["machine"]],
+  "9438f05ee269d191": "Avböjd",
+  "d507ee6caf81d7fd": "Stängd",
+  "cd1f04ec5213bc69": ["stängde det här som ", ["reason"]],
+  "37e7b53aa3d58048": "stängde det här",
+  "1dde5015333c008e": "öppnade det här igen",
+  "5e7879b0689aad4c": ["lade till etiketten ", ["label"]],
+  "9ab86e201b2ca9e1": "lade till en etikett",
+  "37c363ef09a08a15": ["tog bort etiketten ", ["label"]],
+  "01fbee32560fd36f": "tog bort en etikett",
+  "c014d27805c34e8e": ["tilldelade ", ["person"]],
+  "6e23c5cd99081fc7": "tilldelade någon",
+  "c07d95e14410bb8b": ["tog bort tilldelningen av ", ["person"]],
+  "007d60ba5506e8a4": "tog bort tilldelningen av någon",
+  "ed297ef8e7dfae31": ["döpte om det här till ”", ["title"], "”"],
+  "64629676edaa5096": "döpte om det här",
+  "701de6101d333379": ["refererade till det här från ", ["source"]],
+  "3a5a0fec59ad0d3d": "refererade till det här",
+  "89925bf629ed0b61": ["flyttade det här till ", ["state"]],
+  "1436d705d1050f37": "ändrade status",
+  "1076a1951e6b3b7a": "Att skriva till den här ärendehanteraren kräver skrivomfånget för versionshantering.",
+  "926484cbb3c88023": "Det här ärendet ligger utanför alla projekts eget omfång, så det är skrivskyddat här.",
+  "9cc3c721b0c8d818": "Det är ännu inte känt om den är länkad",
+  "e4a5c813644623b8": "Redan länkad",
+  "925784e5630d12ab": "Den här appen är inte ansluten till den",
+  "e4e3a0e32860a38a": "Din session där kan inte skapa parkopplingskoder",
+  "82410ee7e0b0a43f": "Ingen adress som en annan dator kan nå",
+  "16dce40186d05bc8": [["target"], " kan inte länka tillbaka: Länkade miljöer är avstängt där."],
+  "84ba1ade86e347d3": [
+    ["target"],
+    " kan inte länka tillbaka: din session där kan inte skapa länkar."
+  ],
+  "8568ddd1a91a3dc7": [
+    ["target"],
+    " kan inte länka tillbaka: din session på ",
+    ["source"],
+    " kan inte skapa parkopplingskoder."
+  ],
+  "228db7a2da45aef5": [
+    ["target"],
+    " kan inte länka tillbaka: den här appen har ingen adress där ",
+    ["source"],
+    " kan nås."
+  ],
+  "4cc505ac3795d0e4": "Inte nåbar",
+  "9734646e5b74dc5a": "Parkopplingskoden nekades",
+  "b85b2b5b53c9a874": "En annan miljö svarade",
+  "8e4409d2062d8f3d": "Kunde inte hämta en parkopplingskod där",
+  "123b603bb41f3798": "Kunde inte länka",
+  "778771cda9fabf61": "en dator",
+  "3286abe604774ebb": "Väntar på svar i den ursprungliga tråden",
+  "c2214771bde36125": "Länkade en dator",
+  "2cf067643b7be5e5": ["Länkade ", ["target"]],
+  "19b00cde38765136": ["Länkade en dator · ", ["access"]],
+  "e6555a3c44282e13": ["Länkade ", ["target"], " · ", ["access"]],
+  "20f581223726cde5": "Kunde inte länka: den andra miljön nekade",
+  "d68415f421614d0b": ["Kunde inte länka: ", ["failure"]],
+  "008aed57fa05dfe6": "Begäran avslutades",
+  "27fa584b3d179633": "Kunde inte svara på begäran. Försök igen.",
+  "19f516bedbfd712b": ["Det gick inte att läsa den här tråden via ", ["via"]],
+  "7f700cec3baf64a3": [["via"], " kan behöva uppdateras innan den kan läsa länkade trådar."],
+  "7e59fcb08a09e02e": ["Länkade miljöer är avstängt på ", ["via"]],
+  "568fddcf0fabb55d": [
+    "Slå på det i Inställningar → Labs på ",
+    ["via"],
+    " för att läsa trådar på maskinerna den länkar till."
+  ],
+  "8c390d604223f58f": [["via"], " är inte längre länkad till ", ["label"]],
+  "3a6f11d4be6c0bfe": [
+    "Länka den igen i Inställningar → Anslutningar på ",
+    ["via"],
+    " för att läsa dess trådar härifrån."
+  ],
+  "47719334d5ef34c0": ["Länken från ", ["via"], " till ", ["label"], " har gått ut"],
+  "35cbc86f31fe3919": [
+    "Länka den igen i Inställningar → Anslutningar på ",
+    ["via"],
+    " med en ny parkopplingskod."
+  ],
+  "f77fafdba4d1a4d0": [["label"], " nekade läsningen"],
+  "0d6574bb41b3c877": ["Den här tråden finns inte längre på ", ["label"]],
+  "c60676440f8e2566": "Den kan ha raderats där.",
+  "0127d42a4267b052": [["label"], " behöver uppdateras"],
+  "f1db5aba0c2017ff": [["label"], " svarar inte ", ["via"]],
+  "961568ec31c542e9": [["first"], " och ", ["second"]],
+  "ece098da718ddc46": [["first"], " och ", ["last"]],
+  "4a6cef2560bb9a7d": [["first"], ", ", ["rest"]],
+  "ecc6d3027eee509d": "Normal",
+  "4d4fa2e9cff279f9": [["label"], " på"],
+  "c3ebf54d06929c29": [["label"], " av"],
   "a4656c0da1840e7b": [
     ["names"],
     " kräver ",
@@ -2564,9 +2564,9 @@
   "01072a167f10eb08": "Komprimerar…",
   "cd7b04b6cf312a8e": "Komprimerades automatiskt innan cachen gick ut",
   "29996e99c60908c9": "Kontexten komprimerades före sändning",
-  "859010360f0ec508": "Länka den här miljön till Nowo Connect för en publik URL.",
-  "339e2834116b6ded": "Bara den här datorn kan anropa den här adressen. Länka Nowo Connect för en publik URL.",
-  "e9b3e090d3694188": "Fungerar där den här miljöns adress kan nås, till exempel via Tailscale eller din egen proxy. Länka Nowo Connect för en publik URL.",
+  "b3a9de4f316b4700": "Länka den här miljön till Better Connect för en publik URL.",
+  "dfd165b4cedd5372": "Bara den här datorn kan anropa den här adressen. Länka Better Connect för en publik URL.",
+  "0271cc97c4320be2": "Fungerar där den här miljöns adress kan nås, till exempel via Tailscale eller din egen proxy. Länka Better Connect för en publik URL.",
   "50bf2c8a1914d74d": "Inte längre registrerat på den här servern",
   "ff740b9a85183f7a": "Körs som en del av andra arbetsflöden",
   "3a22d6e521b377c5": "Startas manuellt",
@@ -2604,7 +2604,7 @@
   ],
   "f2364cf2e915fb11": "Kunde inte skapa auktoriseringsbeviset för websocket.",
   "fa218ed09d743bea": "Din molninloggning har ändrats. Logga in igen för att auktorisera miljön.",
-  "d79a5ecb1603ee30": "Väntar på att inloggningen till Nowo Connect ska laddas.",
+  "dbe9254020d09873": "Väntar på att inloggningen till Better Connect ska laddas.",
   "84d2e00915e85ac4": "Kunde inte skapa miljöns auktoriseringsbevis.",
   "bb92b468263bf828": "Kunde inte läsa in miljöns auktoriseringsnyckel.",
   "10a08bee0ec77b65": "Tidsgränsen nåddes när miljöns autentiseringsuppgift skulle förnyas.",
@@ -2613,42 +2613,42 @@
     ["host"],
     "."
   ],
-  "5a02931592307cdd": [
-    "Den här klienten kräver en nyare server. Uppdatera Nowo Code på ",
+  "4421ccc0d70a2a99": [
+    "Den här klienten kräver en nyare server. Uppdatera Better Code på ",
     ["host"],
     " för att ansluta."
   ],
   "061db4286660c980": "Den här enheten är offline",
-  "1b580918e0e5fddc": "Den här enheten läser fortfarande in sin Nowo Connect-inloggning",
+  "4e8f346f1dacb237": "Den här enheten läser fortfarande in sin Better Connect-inloggning",
   "bc1e9f13486ec3a5": [["host"], " väntar på att någon ska godkänna den här enheten"],
-  "bde447076e4bf4ca": [["host"], " kör en äldre Nowo Code"],
+  "8c3cf687c9b5918c": [["host"], " kör en äldre Better Code"],
   "1264a8595d7f54c0": "Den här enhetens klocka går fel",
-  "b849f8e9507bf6cd": [["host"], " är inte länkad till ditt Nowo Connect-konto"],
-  "5faf9d3cc09584ea": "Nowo Connect returnerade ett fel",
+  "c7ef5adb4d046913": [["host"], " är inte länkad till ditt Better Connect-konto"],
+  "b650119d2545c208": "Better Connect returnerade ett fel",
   "9cb566bb725d2984": ["Tunneln för ", ["host"], " håller fortfarande på att konfigureras"],
-  "0b1be84d47a3b5b2": ["Nowo Connect är inte aktiverat för ", ["host"]],
+  "79ee4aacca49191e": ["Better Connect är inte aktiverat för ", ["host"]],
   "ec84381209552a7a": ["Tunneln för ", ["host"], " är offline"],
-  "a9af993d099743ec": ["Tunneln fungerar, men Nowo Code på ", ["host"], " svarade inte"],
-  "23ec14e5ed5eb7ae": ["Nowo Code på ", ["host"], " skickade ett oväntat svar"],
+  "e42b18ee175127e0": ["Tunneln fungerar, men Better Code på ", ["host"], " svarade inte"],
+  "5ec97231f583c0d5": ["Better Code på ", ["host"], " skickade ett oväntat svar"],
   "1eaee247ae41504e": ["Tunneladressen för ", ["host"], " kunde inte slås upp"],
   "e10f24b8aaffb6cc": ["Den säkra anslutningen till tunneln för ", ["host"], " misslyckades"],
   "89afd6fd3f7e1da0": ["Tunneln för ", ["host"], " nekade anslutningen"],
   "b55a208cde6310e5": [["host"], " svarade inte i tid"],
   "0e7c41f9168ff3d4": "Den här enheten kunde inte förbereda anslutningen",
-  "9869a607881f2071": "Nowo Connect godtog inte den här enhetens inloggning",
-  "2d0c67b59adfdb99": "Den här enheten når inte Nowo Connect",
+  "7b4fa863775bd4dc": "Better Connect godtog inte den här enhetens inloggning",
+  "3b8ef50d7da44f92": "Den här enheten når inte Better Connect",
   "8f820ec6dbabefd2": ["Den här enheten når inte tunneln för ", ["host"]],
-  "4f5a7867613bcd0c": ["Nowo Connect kunde inte nå tunneln för ", ["host"]],
-  "9310a1c3c75a6ab4": ["Nowo Code på ", ["host"], " godtog inte den här enheten"],
-  "6b740bbb0321c16a": ["Nowo Code på ", ["host"], " svarade inte"],
-  "13cfa34f86d5938d": [
+  "83e45e8e5e2b57c9": ["Better Connect kunde inte nå tunneln för ", ["host"]],
+  "ffdfa25483536f2c": ["Better Code på ", ["host"], " godtog inte den här enheten"],
+  "7f264bc53ff37535": ["Better Code på ", ["host"], " svarade inte"],
+  "9418c04a1edb0198": [
     "Öppna Inställningar > Delning och åtkomst på ",
     ["host"],
-    " eller kör `nowo connect status`."
+    " eller kör `better connect status`."
   ],
-  "0fd79e41b66dcfce": "Anslut den här enheten till internet. Nowo Code återansluter av sig själv.",
-  "fab1ae73b34ef792": "Vänta en stund. Nowo Code försöker igen av sig själv.",
-  "85a3f64c35c8d329": "Om den fortsätter att vänta, läs in igen eller starta om Nowo Code på den här enheten.",
+  "1ec21006299bdb58": "Anslut den här enheten till internet. Better Code återansluter av sig själv.",
+  "daffde9fb09db771": "Vänta en stund. Better Code försöker igen av sig själv.",
+  "b95a7791f7faff22": "Om den fortsätter att vänta, läs in igen eller starta om Better Code på den här enheten.",
   "d8acbd125d2486c5": [
     "Öppna Inställningar > Delning och åtkomst på en enhet som redan är ansluten till ",
     ["host"],
@@ -2661,45 +2661,45 @@
     ["host"],
     " och godkänn den här enheten."
   ],
-  "2b510d66b273be7c": [
-    "Eller kör `nowo auth connect-device approve ",
+  "5a6957bf9c5e5969": [
+    "Eller kör `better auth connect-device approve ",
     ["code"],
     "` på ",
     ["host"],
     "."
   ],
-  "3f71e21db003071c": ["Uppdatera Nowo Code på ", ["host"], "."],
+  "bbc1dc7c9614d293": ["Uppdatera Better Code på ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Aktivera automatiskt datum och tid på den här enheten och på ",
     ["host"],
     " och försök sedan igen."
   ],
-  "bbe291a141ed3ec1": "Kontrollera att den här enheten är inloggad på samma Nowo Connect-konto som värden.",
-  "dd233d545818c09d": [
+  "122eecc0d1129e14": "Kontrollera att den här enheten är inloggad på samma Better Connect-konto som värden.",
+  "7570738789a221dd": [
     "Öppna Inställningar > Delning och åtkomst på ",
     ["host"],
-    " och aktivera Nowo Connect."
+    " och aktivera Better Connect."
   ],
-  "ffd08a358cf6fec1": "Vänta en minut. Nowo Code försöker igen av sig själv.",
-  "93ce5fb69ce43e02": "Vänta några minuter. Nowo Code försöker igen av sig själv.",
+  "6110fd746069a535": "Vänta en minut. Better Code försöker igen av sig själv.",
+  "bdac558ff37f27df": "Vänta några minuter. Better Code försöker igen av sig själv.",
   "e3f82d69d5f4af68": "Om det fortsätter att misslyckas, kopiera diagnostiken och rapportera det.",
-  "2470cceea93df39e": ["Se till att ", ["host"], " är vaken och att Nowo Code körs på den."],
+  "c033d80d29902ce2": ["Se till att ", ["host"], " är vaken och att Better Code körs på den."],
   "39eb7a38b5f05efa": [
     "Ett VPN eller en Tailscale-exitnod på ",
     ["host"],
     " kan blockera tunneln (port 7844). Stäng av det eller tillåt tunneln."
   ],
-  "bdf74620904ffb0e": ["Öppna eller starta om Nowo Code på ", ["host"], "."],
+  "3ec0e324e044534b": ["Öppna eller starta om Better Code på ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Se till att ", ["host"], " är vaken och online."],
-  "36aade5b309ca45b": "Starta om Nowo Code på den här enheten.",
+  "6ceb3088af480aa3": "Starta om Better Code på den här enheten.",
   "a06bdd94d9a766d7": [
     "Om det fortsätter att misslyckas, ta bort ",
     ["host"],
     " från den här enheten och lägg till den igen."
   ],
-  "9d4390f5321fdbc7": "Logga ut från Nowo Connect och logga in igen.",
+  "02a03c3bcbbff2c8": "Logga ut från Better Connect och logga in igen.",
   "e074b845dd506894": "Kontrollera den här enhetens internetanslutning.",
-  "41af89ca358ca822": "Ett VPN, en brandvägg eller en annonsblockerare på den här enheten kan blockera Nowo Connect.",
+  "a492ca835d5d0ee7": "Ett VPN, en brandvägg eller en annonsblockerare på den här enheten kan blockera Better Connect.",
   "78e71c35396e1200": "Ett VPN, en brandvägg eller ett DNS-filter på den här enheten kan blockera tunneln.",
   "1a91e028fcc66d25": "Prova ett annat nätverk eller lägg till en direkt rutt, till exempel en Tailscale-adress.",
   "a13e24621d73dee1": [
@@ -2709,11 +2709,11 @@
     ["host"],
     "."
   ],
-  "94af88680e5b3421": ["Se till att Nowo Code körs på ", ["host"], "."],
+  "172461589386b023": ["Se till att Better Code körs på ", ["host"], "."],
   "908211dc25baaa25": "Försök igen. Om det fortsätter att misslyckas, kopiera diagnostiken.",
   "d794ec1b0592d85a": "Den här enheten",
   "febd60fc49e52e52": ["Tunnel för ", ["host"]],
-  "078813ddb87634e1": ["Nowo Code på ", ["host"]],
+  "de00465480d43a18": ["Better Code på ", ["host"]],
   "19525502f7f9d83d": "Orsak",
   "142615b813f083e3": "HTTP-status",
   "5097e97ca9105f0b": "Försök",
@@ -2731,8 +2731,8 @@
     ["connectionId"],
     " är inte tillgänglig."
   ],
-  "a50a1ef801a60efc": [
-    "Den här adressen kör nu en annan Nowo Code-installation (",
+  "577a46680578d07c": [
+    "Den här adressen kör nu en annan Better Code-installation (",
     ["actual"],
     ", inte ",
     ["expected"],
@@ -2759,7 +2759,7 @@
     ],
     ")."
   ],
-  "d350579dd60be8f7": ["Nowo Code på ", ["host"], " var för upptagen för att svara."],
+  "3c05ff338f788a4d": ["Better Code på ", ["host"], " var för upptagen för att svara."],
   "8abbb805af80b2a5": "Uppgifterna för parkopplingen är ogiltiga.",
   "f0d1a3ad1f6a872f": [
     "Den adressen leder till ",
@@ -2770,12 +2770,12 @@
   "78b74c9039fcde9a": "Bara sparade bearer-miljöer kan redigeras.",
   "3aebd53b885b54da": "Den sparade bearer-uppgiften är inte tillgänglig.",
   "91944040850cf263": "Miljöns etikett får inte vara tom.",
-  "2c4c517c8c4ad36b": [
-    "Uppdatera Nowo Code på ",
+  "3486fe1e3d90eb7f": [
+    "Uppdatera Better Code på ",
     ["host"],
     " manuellt; det kan inte uppdatera sig självt."
   ],
-  "753c1aa7ce7d765f": [["host"], " kom inte tillbaka med en kompatibel version av Nowo Code."],
+  "846970c1d540d891": [["host"], " kom inte tillbaka med en kompatibel version av Better Code."],
   "967e098b5f1cd486": "Tillgänglig",
   "7ca97056e5a14fad": "Offline",
   "e5178e2feb17b236": "Ansluter...",
@@ -2796,7 +2796,7 @@
     ", som redan är sparad. Lägg till den som en rutt från den miljöns inställningar i stället."
   ],
   "dbd54874f8c4c135": "Ruttordningen måste ta med varje sparad rutt en gång.",
-  "0ac8298415bb6ca2": "Nowo Connect-miljöer kan inte byta namn här.",
+  "2b350b2217a80d96": "Better Connect-miljöer kan inte byta namn här.",
   "35ae3cbd471897be": ["Anslutningsprofilen ", ["connectionId"], " är ingen bearer-anslutning."],
   "da5aa1c1c5cb3638": ["Anslutningsprofilen ", ["connectionId"], " är ingen SSH-anslutning."],
   "05d5d32d5a866e9e": "Tailscale HTTPS",
@@ -2833,7 +2833,7 @@
   "4f334daae8d6f5fd": "Den här webbläsaren kan inte ta emot enhetens WebRTC-ström.",
   "f1b60a28c714227b": "Den här webbläsaren kan inte avkoda Android-strömmen (WebCodecs är inte tillgängligt).",
   "65dacd78e64ee408": "Den här webbläsaren kan inte avkoda enhetens ström (WebCodecs är inte tillgängligt).",
-  "48f1f033b4fcf381": "Din DNS eller brandvägg kanske blockerar Nowo Connect. Prova ett annat nätverk, till exempel ett annat wifi eller mobildata.",
+  "d874df88b45e1e09": "Din DNS eller brandvägg kanske blockerar Better Connect. Prova ett annat nätverk, till exempel ett annat wifi eller mobildata.",
   "6fe2a1d2cdd2b639": "Den kan vara överbelastad, i viloläge eller utanför nätverket.",
   "94bf1f38fc8b649e": [["host"], " bekräftade inte meddelandet inom 60 sekunder."],
   "43f8b64a91308514": "Git-URL",
@@ -2870,9 +2870,9 @@
   "c0f95819f7b40c4a": "Reläet avvisade den autentiserade begäran.",
   "d97bd3895f42af39": "Reläet avvisade ett utgånget bevis för miljölänken.",
   "ef1c3cc4ca798ef0": ["Reläet avvisade beviset för miljölänken (", ["reason"], ")."],
-  "5e0b71bc109883a7": "Reläet har ingen aktiv länk för den här miljön. Om den avregistrerades från Nowo Connect, länka den igen på den datorn.",
-  "d413bda126260853": "Miljöns Nowo Connect-tunnel håller fortfarande på att konfigureras.",
-  "e90291adefe394f5": "Den här miljön är bara länkad för att publicera agentaktivitet, så den kan inte ta emot anslutningar. Öppna Inställningar > Delning och åtkomst på den datorn och aktivera Nowo Connect.",
+  "ee7006f21a7463e0": "Reläet har ingen aktiv länk för den här miljön. Om den avregistrerades från Better Connect, länka den igen på den datorn.",
+  "5b5c456210928297": "Miljöns Better Connect-tunnel håller fortfarande på att konfigureras.",
+  "5c5bce05638b3542": "Den här miljön är bara länkad för att publicera agentaktivitet, så den kan inte ta emot anslutningar. Öppna Inställningar > Delning och åtkomst på den datorn och aktivera Better Connect.",
   "0185144978496216": ["Reläet avvisade miljöns anslutningsbegäran (", ["reason"], ")."],
   "7862e9408c2e2094": "Reläet avvisade miljöns anslutningsbegäran.",
   "a7ae4d73f8f95762": ["Reläet kunde inte nå miljöns slutpunkt (", ["reason"], ")."],
@@ -2886,10 +2886,10 @@
     "."
   ],
   "0eb6b4d6d8d550e8": ["Reläet kan inte etablera den hanterade slutpunkten (", ["reason"], ")."],
-  "fbdcf98ab6755fb6": [
+  "317ab4a35799d62d": [
     "Reläet nekade länken: kontot har redan sitt maximala antal på ",
     ["maxTunnels"],
-    " hanterade tunnlar. Ta bort länken till en miljö, eller länka ett betalt Nowo Chat-konto i kontoinställningarna för Nowo Connect på webben eller i skrivbordsappen. Pro höjer standardgränsen till ",
+    " hanterade tunnlar. Ta bort länken till en miljö, eller länka ett betalt Better Chat-konto i kontoinställningarna för Better Connect på webben eller i skrivbordsappen. Pro höjer standardgränsen till ",
     ["pro"],
     " och Premier till ",
     ["premier"],
@@ -2909,7 +2909,7 @@
   "95690dfe04bff138": ["Reläet råkade ut för ett internt fel (", ["reason"], ")."],
   "451052f59781a678": "Reläet fick timeout innan begäran var klar (HTTP 504). Försök igen om några minuter. Om det fortsätter att misslyckas, kopiera spårnings-ID:t när du rapporterar det.",
   "cd1b7f7fe4209f60": ["Reläet returnerade en oväntad HTTP ", ["status"], "."],
-  "a9d88bc3720fb5c4": "Har varit offline ett tag, så dess Nowo Connect-tunnel togs bort. Starta Nowo Code på den datorn och uppdatera till den senaste versionen för att återansluta.",
+  "efb6d4d34d6bc45f": "Har varit offline ett tag, så dess Better Connect-tunnel togs bort. Starta Better Code på den datorn och uppdatera till den senaste versionen för att återansluta.",
   "2047a3b7ca77f365": "Kunde inte läsa in reläets DPoP-bevisnyckel.",
   "9516251633488486": "Tidsgränsen nåddes vid utbyte av reläets DPoP-åtkomsttoken.",
   "1860144bdea16f13": "Tidsgränsen nåddes vid listning av reläets miljöer.",
@@ -2923,9 +2923,9 @@
   "fb761922741fe1c4": "Tidsgränsen nåddes vid avregistrering av mobil enhet hos reläet.",
   "3f2f592f75954336": "Tidsgränsen nåddes vid registrering av liveaktivitet hos reläet.",
   "0cf612f686bb2491": "Tidsgränsen nåddes för reläets ögonblicksbild av agentaktivitet.",
-  "27374657914a4a22": "Tidsgränsen nåddes vid uppslag av Nowo Chat-länk hos reläet.",
-  "d953918a6a7d150e": "Tidsgränsen nåddes för begäran om Nowo Chat-länk hos reläet.",
-  "b9bf98994a09c08c": "Tidsgränsen nåddes vid borttagning av Nowo Chat-länk hos reläet.",
+  "c051709b85d45575": "Tidsgränsen nåddes vid uppslag av Better Chat-länk hos reläet.",
+  "3a7e3b424551a465": "Tidsgränsen nåddes för begäran om Better Chat-länk hos reläet.",
+  "38e5edcc1919cd58": "Tidsgränsen nåddes vid borttagning av Better Chat-länk hos reläet.",
   "3972e190f347696f": "Reläets URL måste vara ett säkert, absolut HTTPS-ursprung.",
   "ea5ada135b0ccf17": "Kunde inte byta ut reläets DPoP-åtkomsttoken.",
   "737d3906ffff5cc6": "Kunde inte byta ut reläets DPoP-åtkomsttoken:",
@@ -2951,23 +2951,23 @@
   "ec24a20f52d9a3a9": "Kunde inte registrera liveaktivitet hos reläet:",
   "3b970dd08cd01ad7": "Kunde inte läsa reläets ögonblicksbild av agentaktivitet.",
   "07e22f29bc10acdc": "Kunde inte läsa reläets ögonblicksbild av agentaktivitet:",
-  "8a57d0c686380922": "Kunde inte läsa länkat Nowo Chat-konto.",
-  "ccf8d5ade16cb66b": "Kunde inte läsa länkat Nowo Chat-konto:",
-  "776a18819cba1b1e": "Kunde inte starta länkning av Nowo Chat.",
-  "34efa8481128e28a": "Kunde inte starta länkning av Nowo Chat:",
-  "ce9fafa77d53df0f": "Kunde inte ta bort länken till Nowo Chat-kontot.",
-  "4e23a7c2344f8a4b": "Kunde inte ta bort länken till Nowo Chat-kontot:",
+  "18610de203a985c0": "Kunde inte läsa länkat Better Chat-konto.",
+  "32a0b183d742bba5": "Kunde inte läsa länkat Better Chat-konto:",
+  "8e5823a3669ce032": "Kunde inte starta länkning av Better Chat.",
+  "c817c13ba49ad5fc": "Kunde inte starta länkning av Better Chat:",
+  "a8a12f7583aa4cef": "Kunde inte ta bort länken till Better Chat-kontot.",
+  "99de3123d76df36d": "Kunde inte ta bort länken till Better Chat-kontot:",
   "732a89aba392f0e2": "Reläet beviljade oväntade omfång för DPoP-åtkomsttoken.",
   "5f452876d6f22e93": "Kunde inte skapa DPoP-bevis för relätoken.",
   "5ccb5d6ac62fb4c4": "Kunde inte skapa DPoP-bevis för relä-begäran.",
-  "2d3990ffe4bdf5cf": "Kunde inte hämta sessionstoken för Nowo Connect.",
-  "9641cd3cdf3090ef": "Tidsgränsen nåddes när sessionstoken för Nowo Connect skulle hämtas.",
-  "ef23f6a7bf3c7b15": "Sessionstoken för Nowo Connect är inte tillgänglig.",
-  "c21ec341ff981006": "Logga in på Nowo Connect innan du avregistrerar en miljö.",
-  "534c5af411d90f33": "Logga in på Nowo Connect innan du länkar Nowo Chat.",
-  "b619517499834d62": "Logga in på Nowo Connect innan du tar bort länken till Nowo Chat.",
-  "7e58896842e223c8": "Logga in på Nowo Connect innan du läser in reläets data.",
-  "638d18406dfe2406": "Kunde inte läsa in data från Nowo Connect.",
+  "5110c9fabebe189f": "Kunde inte hämta sessionstoken för Better Connect.",
+  "44340952eb191b22": "Tidsgränsen nåddes när sessionstoken för Better Connect skulle hämtas.",
+  "2cac07568f31051b": "Sessionstoken för Better Connect är inte tillgänglig.",
+  "5a7d28d2f86abe0d": "Logga in på Better Connect innan du avregistrerar en miljö.",
+  "b5ada8980c08074c": "Logga in på Better Connect innan du länkar Better Chat.",
+  "a7890c0a29f7bc82": "Logga in på Better Connect innan du tar bort länken till Better Chat.",
+  "1d0d8143d8babe1f": "Logga in på Better Connect innan du läser in reläets data.",
+  "7e317c8d36ccf6df": "Kunde inte läsa in data från Better Connect.",
   "3d04fa76db44a4c8": ["Den här anslutningen kräver ", ["scope"], "."],
   "849d98121b8e81c5": [["host"], " är inte ansluten."],
   "0521142bfed308ba": [
@@ -3012,7 +3012,7 @@
     ]
   ],
   "5906e2d9c2a37c35": ["”", ["name"], "” överskrider gränsen på ", ["size"], " för bilagor."],
-  "567da395948ebc65": "Kunde inte nå den miljön via Nowo Connect med det här kontot.",
+  "9db032a884623578": "Kunde inte nå den miljön via Better Connect med det här kontot.",
   "2cab5cc58b8bf952": "Versionerna av enhetsverktygen har inte kontrollerats.",
   "faf9a54c3da0cfa0": "Enhetshubb",
   "dd60f32ec278b01d": "Agentverktyg",
@@ -3031,7 +3031,7 @@
   "805d4132c9755233": "Versionerna har inte kontrollerats. Återanslut värden och kontrollera versionerna.",
   "ee8f10f9673d9aa2": "Uppdatering väntar. Nödvändiga verktyg installeras automatiskt nästa gång de används. Värden behöver nätverksåtkomst; en äldre installation används inte som reserv.",
   "97ecf466ac79272d": "Nödvändiga verktyg installeras automatiskt när de behövs. Att kontrollera versioner installerar eller startar ingenting.",
-  "78b0a831f0a9b5ed": "Den här miljöns Nowo-server väljer versioner av enhetsverktygen för sig själv och sina SSH-värdar. Uppdatera den servern för att få nyare verktygsversioner; att bara uppdatera webbläsaren eller mobilappen uppdaterar inte en fjärrserver.",
+  "5b6f9bd60fc904d6": "Den här miljöns Better-server väljer versioner av enhetsverktygen för sig själv och sina SSH-värdar. Uppdatera den servern för att få nyare verktygsversioner; att bara uppdatera webbläsaren eller mobilappen uppdaterar inte en fjärrserver.",
   "eb6ece736b73c30b": "Ingen DPoP-signerare finns för att auktorisera miljöbegäran.",
   "1cc3606699b32265": "Kunde inte skapa auktoriseringsbeviset för miljöbegäran.",
   "80f2e896f90df81a": "Miljön är inte ansluten.",
@@ -3279,32 +3279,32 @@
   "94e485621988ab44": ["Sökväg: ", ["path"]],
   "ff56417bdb195448": ["Miljö: ", ["environment"]],
   "d4c2ae84e841347e": ["Det här tar bort ", ["count"], " grupperade projektposter."],
-  "c77f85a171525d00": "De trådarna och eventuella arkiverade trådar tas bort från Nowo Code. Leverantörssessioner behålls.",
-  "9b06643edddf2b0b": "Eventuella arkiverade trådar tas bort från Nowo Code. Leverantörssessioner behålls.",
+  "08aa126792e4de60": "De trådarna och eventuella arkiverade trådar tas bort från Better Code. Leverantörssessioner behålls.",
+  "4ca6e7692dbe532c": "Eventuella arkiverade trådar tas bort från Better Code. Leverantörssessioner behålls.",
   "bebcd316dae945d9": "Det här tar bara bort projektposterna, inte filerna på disken.",
   "35dbd4fa0d95b57e": "Andra poster i det här grupperade projektet påverkas inte.",
   "0e54bead1984a4c7": "Den här åtgärden kan inte ångras.",
-  "eeff33979d8ac184": "Den här miljösessionen är inte längre giltig (invalid_credential). Uppdatera sidan eller avsluta och öppna Nowo Code igen.",
+  "817372ec944b7d08": "Den här miljösessionen är inte längre giltig (invalid_credential). Uppdatera sidan eller avsluta och öppna Better Code igen.",
   "f35ed412353e4761": "Miljön svarade inte på PR-begäran.",
   "fbd8f6c6e68baa18": "Miljön togs bort.",
   "d08ccb18ce9f350f": "Miljöns HTTP-anslutning är inte klar.",
   "bc5b3e98befaf0e5": ["Miljön ", ["environmentId"], " är offline."],
   "a73d2c3ed489108b": ["Miljön ", ["environmentId"], " är blockerad."],
   "c1600e511e771dce": ["Miljön ", ["environmentId"], " är inte ansluten."],
-  "d191f66b3ae841eb": [
-    "Kunde inte bekräfta att servern startade igen på nowo@",
+  "4b2b20bc2e17ca98": [
+    "Kunde inte bekräfta att servern startade igen på better@",
     ["version"],
     ". Anslut igen för att kontrollera resultatet av uppdateringen."
   ],
-  "d9da2e8679b5f040": [
-    "Uppdateringen till nowo@",
+  "edfbe4afaeaa5911": [
+    "Uppdateringen till better@",
     ["version"],
     " avslutades innan servern godkände omstarten."
   ],
   "a21dc78925a16ea3": "Skrivbordsappen startade igen utan att installera den förberedda uppdateringen.",
-  "da1c4c0151e512d6": ["Uppdateringen till nowo@", ["version"], " genomfördes."],
-  "d1a46b2f16a13a54": ["Uppdateringen till nowo@", ["version"], " återställdes."],
-  "a053da1927e25819": ["Uppdateringen till nowo@", ["version"], " misslyckades."],
+  "166300db47cdf248": ["Uppdateringen till better@", ["version"], " genomfördes."],
+  "deb808e31a217112": ["Uppdateringen till better@", ["version"], " återställdes."],
+  "db0c880155e8b99f": ["Uppdateringen till better@", ["version"], " misslyckades."],
   "271334d88b8554f9": "Serveruppdateringen misslyckades.",
   "65a0c52354e19a48": [
     "Den här ",
@@ -3524,7 +3524,7 @@
   "86fd5e56fce46f08": "Konfigurerad hook",
   "983f531acc51c3c2": "Varför får jag den här frågan?",
   "2f74dfe54d8347e3": "Full åtkomst hoppar över godkännanden, men en fråga-regel i agentens egna inställningar matchar den här åtgärden, så den frågar ändå. Ta bort eller begränsa regeln för att slippa de här frågorna.",
-  "fc771b6c4a10aa14": "Full åtkomst hoppar över godkännanden, men agenten stannar ändå för några egna säkerhetskontroller som ingen inställning kan hoppa över, till exempel en radering vars sökväg den inte kan verifiera. Nowo Code kan inte stänga av dem, så kontrollera begäran och godkänn den om den är vad du väntar dig.",
+  "096505f103751546": "Full åtkomst hoppar över godkännanden, men agenten stannar ändå för några egna säkerhetskontroller som ingen inställning kan hoppa över, till exempel en radering vars sökväg den inte kan verifiera. Better Code kan inte stänga av dem, så kontrollera begäran och godkänn den om den är vad du väntar dig.",
   "1c7d050a23500052": [
     [
       "count",
@@ -4167,87 +4167,87 @@
       }
     ]
   ],
-  "466ada8379c7aa5b": [
+  "2dcf2d7a81ee8d92": [
     [
       "status",
       "select",
       {
-        "completed": "Skapade Nowo-trådar",
-        "declined": "Avböjde att skapa Nowo-trådar",
-        "failed": "Kunde inte skapa Nowo-trådar",
-        "inProgress": "Skapar Nowo-trådar",
-        "other": "Skapar Nowo-trådar",
-        "stopped": "Slutade skapa Nowo-trådar"
+        "completed": "Skapade Better-trådar",
+        "declined": "Avböjde att skapa Better-trådar",
+        "failed": "Kunde inte skapa Better-trådar",
+        "inProgress": "Skapar Better-trådar",
+        "other": "Skapar Better-trådar",
+        "stopped": "Slutade skapa Better-trådar"
       }
     ]
   ],
-  "e4fdd78969383d88": [
+  "cde370ed3b2676c3": [
     [
       "status",
       "select",
       {
-        "completed": "Startade en Nowo-tråd",
-        "declined": "Avböjde att starta en Nowo-tråd",
-        "failed": "Kunde inte starta en Nowo-tråd",
-        "inProgress": "Startar en Nowo-tråd",
-        "other": "Startar en Nowo-tråd",
-        "stopped": "Slutade starta en Nowo-tråd"
+        "completed": "Startade en Better-tråd",
+        "declined": "Avböjde att starta en Better-tråd",
+        "failed": "Kunde inte starta en Better-tråd",
+        "inProgress": "Startar en Better-tråd",
+        "other": "Startar en Better-tråd",
+        "stopped": "Slutade starta en Better-tråd"
       }
     ]
   ],
-  "1c91d5e9f032b7ab": [
+  "e1dbfd627777658b": [
     [
       "status",
       "select",
       {
-        "completed": "Listade Nowo-trådar",
-        "declined": "Avböjde att lista Nowo-trådar",
-        "failed": "Kunde inte lista Nowo-trådar",
-        "inProgress": "Listar Nowo-trådar",
-        "other": "Listar Nowo-trådar",
-        "stopped": "Slutade lista Nowo-trådar"
+        "completed": "Listade Better-trådar",
+        "declined": "Avböjde att lista Better-trådar",
+        "failed": "Kunde inte lista Better-trådar",
+        "inProgress": "Listar Better-trådar",
+        "other": "Listar Better-trådar",
+        "stopped": "Slutade lista Better-trådar"
       }
     ]
   ],
-  "2b26100f896f486a": [
+  "2bcd3b8d24c13b33": [
     [
       "status",
       "select",
       {
-        "completed": "Läste en Nowo-tråd",
-        "declined": "Avböjde att läsa en Nowo-tråd",
-        "failed": "Kunde inte läsa en Nowo-tråd",
-        "inProgress": "Läser en Nowo-tråd",
-        "other": "Läser en Nowo-tråd",
-        "stopped": "Slutade läsa en Nowo-tråd"
+        "completed": "Läste en Better-tråd",
+        "declined": "Avböjde att läsa en Better-tråd",
+        "failed": "Kunde inte läsa en Better-tråd",
+        "inProgress": "Läser en Better-tråd",
+        "other": "Läser en Better-tråd",
+        "stopped": "Slutade läsa en Better-tråd"
       }
     ]
   ],
-  "6ac16d7553b5b715": [
+  "15d8d3c6cd4b7348": [
     [
       "status",
       "select",
       {
-        "completed": "Skickade till en Nowo-tråd",
-        "declined": "Avböjde att skicka till en Nowo-tråd",
-        "failed": "Kunde inte skicka till en Nowo-tråd",
-        "inProgress": "Skickar till en Nowo-tråd",
-        "other": "Skickar till en Nowo-tråd",
-        "stopped": "Slutade skicka till en Nowo-tråd"
+        "completed": "Skickade till en Better-tråd",
+        "declined": "Avböjde att skicka till en Better-tråd",
+        "failed": "Kunde inte skicka till en Better-tråd",
+        "inProgress": "Skickar till en Better-tråd",
+        "other": "Skickar till en Better-tråd",
+        "stopped": "Slutade skicka till en Better-tråd"
       }
     ]
   ],
-  "e8df361121d17a4b": [
+  "2bdb81a990d22c64": [
     [
       "status",
       "select",
       {
-        "completed": "Väntade på en Nowo-tråd",
-        "declined": "Avböjde att vänta på en Nowo-tråd",
-        "failed": "Kunde inte vänta på en Nowo-tråd",
-        "inProgress": "Väntar på en Nowo-tråd",
-        "other": "Väntar på en Nowo-tråd",
-        "stopped": "Slutade vänta på en Nowo-tråd"
+        "completed": "Väntade på en Better-tråd",
+        "declined": "Avböjde att vänta på en Better-tråd",
+        "failed": "Kunde inte vänta på en Better-tråd",
+        "inProgress": "Väntar på en Better-tråd",
+        "other": "Väntar på en Better-tråd",
+        "stopped": "Slutade vänta på en Better-tråd"
       }
     ]
   ],
@@ -4279,17 +4279,17 @@
       }
     ]
   ],
-  "fc589cdcf9282758": [
+  "e68a2f5b522643c0": [
     [
       "status",
       "select",
       {
-        "completed": "Begärde avbrott av en Nowo-tråd",
-        "declined": "Avböjde att avbryta en Nowo-tråd",
-        "failed": "Kunde inte avbryta en Nowo-tråd",
-        "inProgress": "Avbryter en Nowo-tråd",
-        "other": "Avbryter en Nowo-tråd",
-        "stopped": "Slutade försöka avbryta en Nowo-tråd"
+        "completed": "Begärde avbrott av en Better-tråd",
+        "declined": "Avböjde att avbryta en Better-tråd",
+        "failed": "Kunde inte avbryta en Better-tråd",
+        "inProgress": "Avbryter en Better-tråd",
+        "other": "Avbryter en Better-tråd",
+        "stopped": "Slutade försöka avbryta en Better-tråd"
       }
     ]
   ],
@@ -4937,17 +4937,17 @@
       }
     ]
   ],
-  "d6043acd2c51cf21": [
+  "4fdffaceb174739a": [
     [
       "status",
       "select",
       {
-        "completed": "Uppdaterade Nowo-trådens metadata",
-        "declined": "Avböjde att uppdatera Nowo-trådens metadata",
-        "failed": "Kunde inte uppdatera Nowo-trådens metadata",
-        "inProgress": "Uppdaterar Nowo-trådens metadata",
-        "other": "Uppdaterar Nowo-trådens metadata",
-        "stopped": "Slutade uppdatera Nowo-trådens metadata"
+        "completed": "Uppdaterade Better-trådens metadata",
+        "declined": "Avböjde att uppdatera Better-trådens metadata",
+        "failed": "Kunde inte uppdatera Better-trådens metadata",
+        "inProgress": "Uppdaterar Better-trådens metadata",
+        "other": "Uppdaterar Better-trådens metadata",
+        "stopped": "Slutade uppdatera Better-trådens metadata"
       }
     ]
   ],
@@ -5431,23 +5431,13 @@
   "db5c97ba37b447fc": "Visa relä",
   "ab1791be94df42b5": "Granska anslutningen för det hanterade reläet.",
   "c4753af3e09f2b90": "Hantera relä",
-  "6727437e475c7121": "Ändra reläinställningar eller koppla från Nowo Connect.",
+  "815dba098741df5f": "Ändra reläinställningar eller koppla från Better Connect.",
   "131302c65dab486f": "Konfigurera relä (admin)",
-  "c14d7a9da89dd5cd": "Konfigurera eller ersätt Nowo Connect, inklusive dess betrodda utfärdare av parkopplingsuppgifter.",
+  "adae4a575055cf85": "Konfigurera eller ersätt Better Connect, inklusive dess betrodda utfärdare av parkopplingsuppgifter.",
   "b71c623f6b725126": "Anslut till den här miljön för att se den här sessionens behörigheter.",
   "e15223b5e89cdd51": "Den här miljön godtog inte din session. Anslut igen för att försöka på nytt.",
   "599f8a0035749616": "Kunde inte verifiera dina behörigheter. Försöker igen automatiskt.",
   "1b394c980ee7868d": "Kontrollerar behörigheter…",
-  "25d6c1f546c3d157": "Dokumentmall",
-  "b95a220c0339e4a2": "Presentationsmall",
-  "4d102d9038bd645c": "Kalkylbladsmall",
-  "9bc76e2b0ed0d8cf": "Webbplatsmall",
-  "36372bd5ec7f80c7": "Mall för Google Docs",
-  "b483d6674dcd9068": "Mall för Google Slides",
-  "6ae8c9dc23f19912": "Mall för Google Sheets",
-  "099eef32a2cf82a1": "Bildmall",
-  "26916b8f5cd2d44b": "E-postmall",
-  "06b52c7c27f85367": "Slack-mall",
   "dd12e4956281f080": "Länka en pull request",
   "ed7f90b692b42cde": "Länka pull requests",
   "766eecc1c2a407e8": "Ta bort länk till en pull request",
@@ -5484,15 +5474,15 @@
   "40c8e225eed10ca7": "Uppdatera en schemalagd uppgift",
   "0e50139ae52e8574": "Ta bort en schemalagd uppgift",
   "426e688beafeafb5": "Be om en hemlighet",
-  "1c7ee6fec2b4ba60": "Skapa Nowo-trådar",
-  "6fad74a2c8f23498": "Starta en Nowo-tråd",
-  "54266703c774bb6c": "Lista Nowo-trådar",
-  "53291d386cb00e98": "Läs en Nowo-tråd",
-  "e4f3cab7532663ff": "Skicka till en Nowo-tråd",
-  "f4b4628d37be9a82": "Vänta på en Nowo-tråd",
+  "421df42311f72330": "Skapa Better-trådar",
+  "63144e1e06a01fdb": "Starta en Better-tråd",
+  "9028cbe9ab5227aa": "Lista Better-trådar",
+  "6169a34298459d6b": "Läs en Better-tråd",
+  "74a8563d573f4c46": "Skicka till en Better-tråd",
+  "0ef37ef90b65d7c2": "Vänta på en Better-tråd",
   "6c0f36e93d8e8707": "Stoppa ett arbetsflöde",
   "ad9eee7524568002": "Uppdatera bakgrundsväntan",
-  "1538014eda0aed61": "Avbryt en Nowo-tråd",
+  "117b17ccbad8f2fc": "Avbryt en Better-tråd",
   "c2df5bdda884d8bc": "Lämna över tråden till en git-worktree",
   "d27ed5407327d529": "Hämta trådens worktree-status",
   "fc504215ae399b8d": "Hämta förhandsvisningswebbläsarens status",
@@ -5539,7 +5529,7 @@
   "b8f026420851a65e": "Sök i trådinnehåll",
   "5f92fd5ae0997594": "Läs trådöverföringar",
   "51dba0dc3fafe4af": "Organisera en tråd",
-  "12d5fba40ec0c041": "Uppdatera Nowo-trådens metadata",
+  "5355eff45fee7196": "Uppdatera Better-trådens metadata",
   "bfe15d7f26aa7012": "Lista arbetsytans grenar",
   "509b376752a0aaac": "Lista förhandsvisningsflikar",
   "289a225a6b746ff3": "Stäng en förhandsvisningsflik",
@@ -5563,6 +5553,16 @@
   "80aef62df7099103": "Förhandsvisa en HTML-sida",
   "adc1435d48c7bf60": "Rendera en HTML-sida",
   "badd5d18a9ce67c5": "Skicka ett meddelande",
+  "25d6c1f546c3d157": "Dokumentmall",
+  "b95a220c0339e4a2": "Presentationsmall",
+  "4d102d9038bd645c": "Kalkylbladsmall",
+  "9bc76e2b0ed0d8cf": "Webbplatsmall",
+  "36372bd5ec7f80c7": "Mall för Google Docs",
+  "b483d6674dcd9068": "Mall för Google Slides",
+  "6ae8c9dc23f19912": "Mall för Google Sheets",
+  "099eef32a2cf82a1": "Bildmall",
+  "26916b8f5cd2d44b": "E-postmall",
+  "06b52c7c27f85367": "Slack-mall",
   "a9fc75232c0c5868": [["ms"], " ms"],
   "e52d745db2bfc09c": [["minutes"], " min ", ["seconds"], " s"],
   "69643c4709fff61e": [["hours"], " h ", ["minutes"], " min ", ["seconds"], " s"],
@@ -5574,19 +5574,19 @@
   "b6696b946a92478c": [["name"], " (installation, när klar)"],
   "28876a1af0f91aaf": [["name"], " (installation)"],
   "88cabe9d3d76aa3c": [["name"], " (när klar)"],
-  "4757d4a5692958ad": [
+  "f0e9b80669239db7": [
     "Den här prompten är längre än ",
     ["maxLength"],
-    " tecken, så Nowo Code öppnade den inte."
+    " tecken, så Better Code öppnade den inte."
   ],
-  "19f876ab6ddd0c8b": "Den här prompten innehöll bara dolda tecken, så den kan vara skadlig. Nowo Code öppnade den inte.",
-  "977cc75e470a1d23": "Den här länken pekar på en pull request som Nowo Code inte kan läsa.",
+  "cc13c6abfc3450f9": "Den här prompten innehöll bara dolda tecken, så den kan vara skadlig. Better Code öppnade den inte.",
+  "9a712623f0d1efd4": "Den här länken pekar på en pull request som Better Code inte kan läsa.",
   "7e2a2a42f64ae9aa": "Den här länken har ingen prompt.",
-  "c3d25f4f57cb0b54": "Den här länken pekar på ett repo som Nowo Code inte kan läsa.",
-  "c54e9a774e751514": [
+  "f56f0a3f6a237296": "Den här länken pekar på ett repo som Better Code inte kan läsa.",
+  "15107a2ced2cf885": [
     "När du stoppar skickar ",
     ["environment"],
-    " inspelningen till OpenRouter. OpenRouter väljer vem som kör din modell. Nowo begär att ingen data sparas; ditt OpenRouter-konto kan tillåta lagring av säkerhetsskäl."
+    " inspelningen till OpenRouter. OpenRouter väljer vem som kör din modell. Better begär att ingen data sparas; ditt OpenRouter-konto kan tillåta lagring av säkerhetsskäl."
   ],
   "3dddfb8a85fbfab9": [
     "När du stoppar skickar ",
@@ -5935,7 +5935,7 @@
   "6d29eb163aa86dc7": ["Går ut om ", ["duration"]],
   "33097b99f6ffff3b": "Filen är inte tillgänglig på den här datorn.",
   "5e082ee6394012c0": "Det gick inte att dra filen",
-  "abac17367cecee30": "Versionerna matchar inte. Försök synka klienten och servern till samma Nowo Code-version.",
+  "1cd67c2bb3238c3f": "Versionerna matchar inte. Försök synka klienten och servern till samma Better Code-version.",
   "5a9071da109c45cb": "Temafilen är inte giltig JSON.",
   "891e0ec4c7b45484": "VS Code-tema",
   "a7bcc4ed3e4e3383": "VS Code-temat har ingen ”editor.background”-färg, så det finns inget att bygga en palett från.",
@@ -5998,7 +5998,7 @@
     ["port"],
     " körs på en annan dator, och portvidarebefordring är inte tillgänglig för den just nu."
   ],
-  "8e239c8b7c8b3fa3": "Kunde inte läsa Nowo Connect-länkens status.",
+  "e2b650c1b9473774": "Kunde inte läsa Better Connect-länkens status.",
   "1bd3d2043eeca3bf": "Kunde inte öppna lagringen för DPoP-nycklar.",
   "2921b05cd53a6a10": "Kunde inte läsa DPoP-nyckeln.",
   "5794512fbf5eb6cb": "Kunde inte skriva DPoP-nyckeln.",
@@ -6010,8 +6010,8 @@
   "71ef516a6e88d519": "Kunde inte läsa in DPoP-bevisnyckeln.",
   "3f9563182b529c14": "Kunde inte signera DPoP-beviset.",
   "ff1dd4ea3170126c": "Kunde inte kontrollera om reläklienten är tillgänglig.",
-  "560e3578b3540a12": [
-    "Nowo Code kan inte installera reläklienten automatiskt på ",
+  "46327b2528095fad": [
+    "Better Code kan inte installera reläklienten automatiskt på ",
     ["platform"],
     "-",
     ["arch"],
@@ -6029,32 +6029,32 @@
   "81f6e90eef5f263d": ["Kunde inte nå miljön: ", ["detail"]],
   "6c350cb3d31f0b1f": "Kunde inte läsa miljöns molnlänkstatus.",
   "e7ed649228ac3e85": ["Kunde inte läsa miljöns molnlänkstatus: ", ["detail"]],
-  "2a4ea2b9e1b04d62": "Kunde inte kontrollera Nowo Connect.",
-  "c872a7f427d0555b": ["Kunde inte kontrollera Nowo Connect: ", ["detail"]],
+  "d1040b4162b8ceb4": "Kunde inte kontrollera Better Connect.",
+  "e33cf870b7c23145": ["Kunde inte kontrollera Better Connect: ", ["detail"]],
   "b2c710b504122c28": "Kunde inte uppdatera miljöns molninställningar.",
   "8a14edbbeff4ced8": ["Kunde inte uppdatera miljöns molninställningar: ", ["detail"]],
   "fdbd1c065b321168": "Kunde inte ta bort miljöns länk till molnet.",
   "c95c7a4b64686703": ["Kunde inte ta bort miljöns länk till molnet: ", ["detail"]],
-  "a0ea5e1aa4970d06": "Frånkopplad lokalt, men Nowo Connect bekräftade inte att miljön togs bort",
+  "30c9664a500254c0": "Frånkopplad lokalt, men Better Connect bekräftade inte att miljön togs bort",
   "49976d69bc531856": [["name"], " är inte konfigurerad."],
   "8644905e6409f91f": [["url"], " misslyckades"],
   "f8df23da823ee450": "Kunde inte hämta bevis för miljölänken.",
   "0bb9f236205a2fd7": ["Kunde inte hämta miljöns länkbevis: ", ["detail"]],
   "e2899c8054fbb173": "Kunde inte konfigurera miljöns reläåtkomst.",
   "c378c8beacc25fb8": ["Kunde inte konfigurera miljöns reläåtkomst: ", ["detail"]],
-  "b93fd7998586074b": "Nowo Connect fick timeout. Försök igen.",
-  "baa5a35b6c1da609": "Kunde inte nå Nowo Connect. Kontrollera nätverket.",
-  "4d704c7c6dc42cfc": "Nowo Connect är inte tillgängligt. Försök igen.",
-  "0f1c258794d8090a": "Kunde inte uppdatera åtkomsten till Nowo Connect.",
+  "f4b5613057bbb9f8": "Better Connect fick timeout. Försök igen.",
+  "71b3eb536450e0f8": "Kunde inte nå Better Connect. Kontrollera nätverket.",
+  "734861505b75f168": "Better Connect är inte tillgängligt. Försök igen.",
+  "8425b2297149b7e0": "Kunde inte uppdatera åtkomsten till Better Connect.",
   "385a9f8ad88f5675": [["message"], " Spårnings-ID: ", ["traceId"]],
-  "c385e97a2ffaba87": "Kunde inte uppdatera Nowo Connect",
+  "bc1a6282397662a0": "Kunde inte uppdatera Better Connect",
   "2ca15ba9ec14d00b": "Kopiera spårnings-ID",
   "a5f88f29cfa6eec8": "Välj en miljö först.",
-  "08c4c4293ec0a672": "Den här anslutningen behöver behörighet att visa och hantera Nowo Connect-inställningar.",
-  "65068a81b55e9081": "Vänta tills de aktuella Nowo Connect-inställningarna kan läsas.",
-  "a9eba0a88fffa076": "Frånkopplad här, men Nowo Connect listar den fortfarande. Ta bort den under Konto.",
-  "2ec47ce96c35675f": "Logga in på Nowo Connect innan du aktiverar det här.",
-  "1a6c4020c2c95329": "Den här anslutningen behöver behörighet att konfigurera reläet för att konfigurera Nowo Connect.",
+  "fbb58c4be4f165fb": "Den här anslutningen behöver behörighet att visa och hantera Better Connect-inställningar.",
+  "fe72315e85596db7": "Vänta tills de aktuella Better Connect-inställningarna kan läsas.",
+  "526cd65a04ded315": "Frånkopplad här, men Better Connect listar den fortfarande. Ta bort den under Konto.",
+  "385ac54956e5cba6": "Logga in på Better Connect innan du aktiverar det här.",
+  "732f86252601cb1f": "Den här anslutningen behöver behörighet att konfigurera reläet för att konfigurera Better Connect.",
   "4dab407e4b5bb516": "Välj en mapp på den andra datorn.",
   "36ece9a6a959f73c": "Kunde inte starta kloningen.",
   "26ae99e654c28a70": "Den här datorn",
@@ -6311,7 +6311,7 @@
   "a3bf0c85c10be78d": "Sidochattar kan inte starta sidochattar.",
   "809d0e3585ae77f9": "Subagenttrådar kan inte starta sidochattar.",
   "2bf8fbd744403f7e": "Sidochattar är inte redo än. Försök igen om en stund.",
-  "ce66794b3722053d": "Uppdatera den här miljöns Nowo Code-server för att använda sidochattar.",
+  "9c50fbba9e147fca": "Uppdatera den här miljöns Better Code-server för att använda sidochattar.",
   "04c97ae61f290b83": "Sidochattar startar efter det första meddelandet.",
   "48b6684ebd5e0190": "Tillgängligt när trådens worktree har konfigurerats.",
   "f8abce94738017ae": "Det gick inte att komprimera kontexten.",
@@ -6377,7 +6377,7 @@
   "7ad1ff3a368cfe88": "Ny tråd i...",
   "571ffaa4bc0b1432": "Ny tråd utan projekt",
   "9a9813c9ac981d18": "Triagera ett ärende",
-  "ffd577533f7ea885": "En agent undersöker ett problem i Nowo Code och hjälper till att skapa ett ärende",
+  "866d2a5d9d46f375": "En agent undersöker ett problem i Better Code och hjälper till att skapa ett ärende",
   "f6386ab1adfc0f0a": "Sök i aktuell tråd",
   "0a11016604287688": "Sök på sidan i webbläsaren",
   "1e4799a24780496c": "Kopiera promptlänk",
@@ -6395,7 +6395,7 @@
   "5e80a98bcdfca4b7": "Öppna WSL-mapp",
   "62b66356b58cb841": "Öppna pull requests",
   "6e63446be265174c": "Öppna ärenden",
-  "b61a8fd26b9082d5": "Använd Nowo Code i en annan app (MCP)",
+  "faf2e300dc7c13cc": "Använd Better Code i en annan app (MCP)",
   "c4a57796810f295b": "Öppna arbetsflöden",
   "cb786d50180baabf": "Öppna användning",
   "43bf8f748f083289": "Fokusera nästa område i arbetsytan",
@@ -6694,7 +6694,7 @@
   "2c7dd1701c1e4878": "Leverantören sparade filinnehåll utan diff.",
   "7af7238975f15a8f": "Läser in kod...",
   "0b9f7b7a24d4faf3": ["Dator, ", ["label"]],
-  "a78ace1559913793": "Nowo Code-miljö",
+  "c91bf126edb384a4": "Better Code-miljö",
   "6f06b922ea9c03e7": "Datorn finns inte i den här appen",
   "ad68fc61081a248e": "Moln-VM",
   "4d1054ac404cc03d": "Linux/WSL",
@@ -7028,9 +7028,9 @@
   "809d74fd98dd8b0f": "Checka ut funktionsgren och fortsätt",
   "cfb1a85746fe42a4": "Stjärnmärker…",
   "567b7f461cf778d0": "Tack för stjärnan!",
-  "5b76e57722da9960": "Det hjälper verkligen Nowo Code att växa.",
+  "bf9fb5091e287dfb": "Det hjälper verkligen Better Code att växa.",
   "3c5be802ccc64b05": "Öppna GitHub",
-  "427328cd9b302c7d": "Gillar du Nowo Code?",
+  "dba19d52c6c1dadd": "Gillar du Better Code?",
   "99020a2649fd8ba8": "Ge oss en stjärna på GitHub och berätta det!",
   "0bd1b8f50cb4b363": "Stjärnmärk på GitHub",
   "a9c009ddc444e832": "Stäng",
@@ -7038,7 +7038,7 @@
   "ae659281075cedc6": "Ingen dator ansluten",
   "3ad17519c118edf8": "Slå på den igen eller anslut en annan dator.",
   "1fa714c0c7855545": "Dina agenter körs på din dator.",
-  "ba5ed93a4ddbe946": "Dina agenter körs på din dator. Starta Nowo Code där först.",
+  "7ecdce499277e0ec": "Dina agenter körs på din dator. Starta Better Code där först.",
   "0e2f68b7c6915c72": "Öppna Miljöer",
   "6b4bbecf3df324fa": "Försök logga in igen",
   "83be7aade7ff6360": "Inloggad",
@@ -7048,19 +7048,19 @@
   "bc8ab792af1d656f": "Kör på din dator:",
   "0ba14e4e920cfa00": "Eller ladda ned skrivbordsappen",
   "0e79b7a6508a6286": "Sedan",
-  "bfb4b4eea24141a8": [
+  "8ff208f11034cb41": [
     "Hoppa över installationen om du redan har ",
     {
       "t": "code",
       "i": 1,
-      "c": "nowo"
+      "c": "better"
     },
     ". Om",
     " ",
     {
       "t": "code",
       "i": 2,
-      "c": "nowo"
+      "c": "better"
     },
     " inte hittas efter installationen, lägg till mappen som installationsprogrammet anger i din PATH."
   ],
@@ -7133,7 +7133,7 @@
   "6e30afb274560bad": [["action"], " (", ["shortcut"], ")"],
   "f1dbe77128fab63a": ["Det gick inte att importera ", ["name"], "."],
   "4cd9e3c9e76dcc21": "Det gick inte att importera åtgärden.",
-  "b0046d5114ee4c5f": "Importera",
+  "425e904b4ad65f49": "Importera",
   "3245c3d5a462059a": ["Redigera ", ["name"]],
   "4c40c9be772c27e6": "Lägg till projektskript",
   "f551cf1d56d50a62": "Lägg till åtgärd",
@@ -7385,7 +7385,7 @@
   "d71dae2d1974f886": ["Tryck på ", ["shortcut"], " igen för att avsluta"],
   "95edd468c7119d8f": "Kunde inte öppna vyn igen",
   "158a785cabe10dda": "Arbetsytepanel",
-  "0e6c78a21003e5a7": "Webbläsarförhandsvisningar finns bara i skrivbordsappen Nowo Code.",
+  "681e916c7171a0c8": "Webbläsarförhandsvisningar finns bara i skrivbordsappen Better Code.",
   "0391227db64b87f9": "Terminalytor finns bara i en projekttråd.",
   "102c7f0fb471514a": "Filer är bara tillgängliga när ett projekt är öppet.",
   "f50dec606ae09c8d": "Diff är bara tillgänglig för servertrådar i Git-repon.",
@@ -7495,36 +7495,36 @@
   "ec8df24926ead85a": ["Uppdateringen av ", ["serverLabel"], " misslyckades"],
   "29a18fcd5f9d57b0": [["serverLabel"], " uppdaterad"],
   "4b827101f8a6eebf": ["Skrivbordsappen startades om med ", ["version"], "."],
-  "f8f35f254e4205cd": ["Återansluten med nowo@", ["version"], "."],
+  "fc538ae67072d246": ["Återansluten med better@", ["version"], "."],
   "90d7f42565532a9d": "Urklipps-API:t är inte tillgängligt vid kopiering av uppdateringskommandot.",
   "a44c52a5872e5f6a": "Kunde inte kopiera uppdateringskommandot till urklipp.",
   "d301890d58e8e79d": "Urklipps-API:t är inte tillgängligt vid kopiering av omstartskommandot.",
   "2bf4d5fc40e2f0fa": "Kunde inte kopiera omstartskommandot till urklipp.",
-  "4a84ffe55c770c09": [
-    "Uppdatera Nowo Code-skrivbordsapparna på ",
+  "b25de0b11aa3054e": [
+    "Uppdatera Better Code-skrivbordsapparna på ",
     ["servers"],
     "? De stängs och startas om på de datorerna."
   ],
   "4b615738deb70c94": "Uppdatera alla",
   "fcd997c4fbc229c5": "Uppdateringskommandot kopierades",
   "8b21f11b7c0996f8": "Omstartskommandot kopierades",
-  "61a660f361ef2ccd": [
+  "f6c9164921a4b90e": [
     "Kör `",
     ["command"],
     "` på ",
     ["serverLabel"],
-    " och starta sedan om nowo med dina vanliga alternativ."
+    " och starta sedan om better med dina vanliga alternativ."
   ],
-  "0bb54794de5a3521": [
-    "Stoppa nowo på ",
+  "ce30b949d84fe35b": [
+    "Stoppa better på ",
     ["serverLabel"],
     " och starta sedan om med `",
     ["command"],
-    "` med samma underkommando och alternativ. Det här uppdaterar inte ett installerat nowo-kommando."
+    "` med samma underkommando och alternativ. Det här uppdaterar inte ett installerat better-kommando."
   ],
   "bb3c0629dd10fa7b": "Kunde inte kopiera uppdateringskommandot",
-  "55ff118827b8cc72": [
-    "Uppdatera Nowo Code-skrivbordsappen som kör ",
+  "f8660d3c9390da01": [
+    "Uppdatera Better Code-skrivbordsappen som kör ",
     ["serverLabel"],
     "? Den stängs och startas om på den datorn."
   ],
@@ -8104,7 +8104,7 @@
   "f49a87f1d9610d58": "Körs när en worktree-tråd startar och när dess mapp återställs",
   "98afc858aabb8604": "Körs när en tråds worktree tas bort",
   "7e8476e7306acabe": "Låta det här projektet köra sina worktree-kommandon?",
-  "e71da7c7bbcfe711": [
+  "f7427e7890e69bb6": [
     {
       "i": 1,
       "v": "v"
@@ -8113,7 +8113,7 @@
     {
       "t": "code",
       "i": 2,
-      "c": "nowocodexd.json"
+      "c": "bettercode.json"
     },
     ". De körs på den här miljöns dator med dina behörigheter, utanför alla agentsandlådor. Du får frågan igen varje gång deras text ändras."
   ],
@@ -8187,9 +8187,9 @@
   "d8b012879dd4aea8": ["Bildbilaga, ", ["name"], ", ", ["size"]],
   "c8cd74c7315ff2e9": ["Otillgänglig kontext, ", ["label"]],
   "37f1cbba3275d771": "Den här installationen använder rätt arkitektur.",
-  "00a773438ca170e2": "Den här Macen har Apple Silicon, men Nowo Code kör fortfarande Intel-versionen under Rosetta. Ladda ned den tillgängliga uppdateringen för att byta till den inbyggda Apple Silicon-versionen.",
-  "a2742313cb0fca44": "Den här Macen har Apple Silicon, men Nowo Code kör fortfarande Intel-versionen under Rosetta. Starta om för att installera den nedladdade Apple Silicon-versionen.",
-  "490a13176340b84f": "Den här Macen har Apple Silicon, men Nowo Code kör fortfarande Intel-versionen under Rosetta. Nästa appuppdatering ersätter den med den inbyggda Apple Silicon-versionen.",
+  "390d383c7282b6d1": "Den här Macen har Apple Silicon, men Better Code kör fortfarande Intel-versionen under Rosetta. Ladda ned den tillgängliga uppdateringen för att byta till den inbyggda Apple Silicon-versionen.",
+  "3b05b196cdc0726d": "Den här Macen har Apple Silicon, men Better Code kör fortfarande Intel-versionen under Rosetta. Starta om för att installera den nedladdade Apple Silicon-versionen.",
+  "a8063b7fdd067c0f": "Den här Macen har Apple Silicon, men Better Code kör fortfarande Intel-versionen under Rosetta. Nästa appuppdatering ersätter den med den inbyggda Apple Silicon-versionen.",
   "58403ab5a809153d": [
     "Uppdateringen ",
     ["version"],
@@ -8226,12 +8226,12 @@
   "da7dbb06eb0521bc": "Uppdaterad",
   "1d45e88138b4a837": "Uppdatering redo att laddas ned",
   "f44a122983fb1952": "Uppdatering redo att installeras",
-  "d816c201186ed6e7": [
+  "dee7fc3a05ee1b68": [
     "Installera uppdateringen ",
     ["version"],
-    " och starta om Nowo Code?\n\nPågående uppgifter avbryts. Se till att du är redo innan du fortsätter."
+    " och starta om Better Code?\n\nPågående uppgifter avbryts. Se till att du är redo innan du fortsätter."
   ],
-  "e3c3a3b2cf158f65": "Installera uppdateringen och starta om Nowo Code?\n\nPågående uppgifter avbryts. Se till att du är redo innan du fortsätter.",
+  "b9b749d587ed5c30": "Installera uppdateringen och starta om Better Code?\n\nPågående uppgifter avbryts. Se till att du är redo innan du fortsätter.",
   "592fa6b64e637926": "Automatiska uppdateringar är inte tillgängliga i den här versionen.",
   "21f3082feec7a4a3": "Uppdateringar är inte tillgängliga",
   "785d723afe13e35d": "Sök efter uppdateringar",
@@ -8358,20 +8358,20 @@
     ["label"],
     ", en annan dator. Lägg till den som en egen miljö i stället."
   ],
-  "a556f5adeb8c4e4d": [
+  "b1a2e244c7768748": [
     ["label"],
-    " kör Nowo Code ",
+    " kör Better Code ",
     ["serverVersion"],
     ", men den här skrivbordsappen är ",
     ["appVersion"],
-    ", och servern kunde inte ta emot parkopplingen. Starta om Nowo-servern på ",
+    ", och servern kunde inte ta emot parkopplingen. Starta om Better-servern på ",
     ["label"],
     " så att den kör ",
     ["appVersion"],
     " och försök sedan igen."
   ],
-  "e03925f5f9cc282b": "Logga in på Nowo Connect för att ansluta den här miljön.",
-  "8240fb91478b2168": "Nowo Connect-sessionen är inte tillgänglig.",
+  "971a261e208e956e": "Logga in på Better Connect för att ansluta den här miljön.",
+  "776d51929c01cb80": "Better Connect-sessionen är inte tillgänglig.",
   "584160a2f4e6cbc8": [
     "Kunde inte läsa in skrivbordsappens primära autentiseringsuppgift: ",
     ["cause"]
@@ -8543,7 +8543,7 @@
   "d13cfe60eca8e859": ["Skapade ", ["name"], " utan en första commit"],
   "9415847bb6dca558": [["error"], " Projektet finns i ", ["path"], "."],
   "6d9a543832f6486a": [["error"], " Det visas i sidofältet när den här klienten har kommit ikapp."],
-  "dc64a4cc713123c4": "Nowo Code kunde inte lägga till projektet.",
+  "1cf284780137ba2b": "Better Code kunde inte lägga till projektet.",
   "fb68ae7ea4686b5e": "Anslut den valda miljön och försök igen.",
   "12c17fc60b42a941": ["Anslut ", ["environment"], " och försök igen."],
   "03a98c96b3759e56": [["title"], " i den aktuella miljön"],
@@ -8582,7 +8582,7 @@
     ["command"],
     " i en terminal på den datorn i stället."
   ],
-  "765b4851fbb4f2fe": "Nowo Code kunde inte öppna en ny tråd.",
+  "e08866d876c38dae": "Better Code kunde inte öppna en ny tråd.",
   "6e01e12de3f3f856": "Den här datorn kan inte starta trådar utan ett projekt.",
   "2154e532c4f5d9e7": "Startar felsökning…",
   "73a5d7d37a9886ae": "Trådåtgärder är inte tillgängliga",
@@ -8811,7 +8811,7 @@
     " för att ändra dess inställningar."
   ],
   "886648d451e3a22e": "Förhandsvisning finns bara i skrivbordsappen",
-  "05bcc8f2eb5217e2": "Öppna Nowo Code i skrivbordsappen för att använda förhandsvisningen i appen.",
+  "93ae38d6d5a36811": "Öppna Better Code i skrivbordsappen för att använda förhandsvisningen i appen.",
   "ea57f4b5a0a6b25f": [
     [
       "mode",
@@ -8844,8 +8844,8 @@
   "1b97c33e42a717f1": "Utkastets miljö är inte tillgänglig för att städa transkriptionen.",
   "1db011556ef33d67": "Den ursprungliga transkriptionen lades till.",
   "6efe47ed9a984825": "Det gick inte att städa transkriptionen",
-  "cb8884e62834472e": "Kommandot nowo är inte tillgängligt.",
-  "f3d4565a06b1001b": "Det gick inte att läsa in statusen för kommandot nowo.",
+  "7b7ed9bc0cc271f1": "Kommandot better är inte tillgängligt.",
+  "f9a1e26c3d5e2680": "Det gick inte att läsa in statusen för kommandot better.",
   "9b0bc9933df21dd0": "Skrivbordsappens nätverksåtkomst är inte tillgänglig.",
   "cd762e21e23327b2": "Det gick inte att läsa in skrivbordsserverns exponeringsstatus.",
   "fdc822182cb2f080": "Det gick inte att läsa in skrivbordsappens annonserade slutpunkter.",
@@ -8889,12 +8889,12 @@
   "47ab21883dc618d5": "Öppna den här sidan i ett eget fönster",
   "9da717fbc5b08a6d": "Av säkerhetsskäl kan agentinloggningar inte godkännas inuti en annan webbplats.",
   "292e4d639a9c548c": "Kunde inte läsa in inloggningen",
-  "42489ffe334d5849": "Nowo Connect-inloggningen lästes inte in. Kontrollera anslutningen och försök igen.",
+  "70a28b7514d166ca": "Better Connect-inloggningen lästes inte in. Kontrollera anslutningen och försök igen.",
   "8083855caa76e0e9": "Agentinloggning",
-  "746f77aa6ee9988e": "Ansluter till Nowo Connect",
+  "d27524a65cc1833b": "Ansluter till Better Connect",
   "c676da8becd21c5a": "Ett ögonblick medan ditt konto läses in.",
   "d6c43dfe20214413": "Logga in för att godkänna",
-  "f7073c2eed4fb748": "Logga in på Nowo Connect med kontot som den här miljön är länkad till.",
+  "d5a5043f6234777d": "Logga in på Better Connect med kontot som den här miljön är länkad till.",
   "f1002e7e5d33605c": "Använd en inloggningskod i stället",
   "5913b58cf86d9b58": "Använd ett annat konto",
   "cbb0ab0547a749c5": "Endast läsning",
@@ -8981,13 +8981,13 @@
   ],
   "c54cc9c75db9dc58": "Godkänn bara en inloggning som du själv precis har startat.",
   "e9f4b93c4ec30453": "Inloggningskod",
-  "31414214feb348f2": [
-    "Hämta en från Använd Nowo Code i en annan app (MCP), Inställningar → Delning och åtkomst eller",
+  "a43d549d7b060172": [
+    "Hämta en från Använd Better Code i en annan app (MCP), Inställningar → Delning och åtkomst eller",
     " ",
     {
       "t": "code",
       "i": 1,
-      "c": "nowo auth pairing create"
+      "c": "better auth pairing create"
     },
     " på den här datorn."
   ],
@@ -9493,8 +9493,8 @@
   "2b36dc7c5be8ad4e": "Nästa media",
   "49e543f73bb88d18": "Återanslut till den här miljön och öppna mediet igen.",
   "d6b607cda6d4b09c": "Miljön returnerade en ogiltig media-URL.",
-  "33a887b4a5538304": "Återkoppling till Nowo-teamet",
-  "25629361f60cb1d0": "Skicka den här rapporten till Nowo-teamet?",
+  "8fcc8e4ea3ddf651": "Återkoppling till Better-teamet",
+  "2ed87ff46ad39960": "Skicka den här rapporten till Better-teamet?",
   "87d0ae0723ba75d1": "Det här är allt som lämnar din dator. Inget skickas förrän du trycker på Skicka.",
   "bf19826f81484328": "Ta med konversationen",
   "ddb7e6f8ce99e657": "Bara den som kan köra agenter på den här datorn kan skicka eller avböja rapporten.",
@@ -10041,13 +10041,13 @@
   "0a390286be34ef82": "Sparar",
   "aa48b4d278b7fae5": "Redigeras i inmatningsfältet",
   "49414ffb9aed57ab": "Ta bort från kön",
-  "4d36f1bf5a324ad6": "Skickat av Nowo Code",
+  "8a876427edc93f03": "Skickat av Better Code",
   "ded43a280aed9f20": "Öppna tråd",
   "7635dd64bbbe10ec": "Öppna automatisering",
   "6f0e108a57a89d78": "Pull requests är inte tillgängliga",
-  "8c484da9de3455f7": "Uppdatera den här miljöns Nowo Code-server för att bläddra bland pull requests.",
+  "4f4775efc8e7ad4e": "Uppdatera den här miljöns Better Code-server för att bläddra bland pull requests.",
   "9d4dd7d1d3c2c1bf": "Ärenden är inte tillgängliga",
-  "7c3656a532068043": "Uppdatera Nowo Code-servern i den här miljön för att bläddra bland ärenden.",
+  "51bd35fbd0e9fb0d": "Uppdatera Better Code-servern i den här miljön för att bläddra bland ärenden.",
   "d11234c744676a1e": ["Visa ", ["label"]],
   "993dcd04611f9571": "Spara säkert",
   "c4e024a0269050de": ["Ta bort sidochatten ”", ["title"], "”?"],
@@ -10224,7 +10224,7 @@
   "2a38ecc77815d9a8": "Agenterna väntar hela tiden medan systemet frigör minne.",
   "b4d3e3d43fd03323": "Disk",
   "76e2fbdd0af19a6b": [["free"], " ledigt"],
-  "ec76ffa5d53baa2d": "Där Nowo Code sparar sina data och worktrees",
+  "4e6e8673c04fe922": "Där Better Code sparar sina data och worktrees",
   "8ab1235557b08956": "Välj vad som ska visas",
   "f3e7ef7251a8e6f4": "Tillagd i inmatningsfältet",
   "14f9582ca9470f21": "Uppgiften finns i inmatningsfältet. Läs igenom den och skicka sedan.",
@@ -10779,7 +10779,7 @@
   "75cdbffdefbbae3a": "Ultrasnabbt läge på",
   "79c3a186139f8c86": "Snabbläge på",
   "a772b49a38a3db40": "Vad gick fel?",
-  "e12b618e923c3ce5": "Agenten läser Nowo Codes loggar och källkod här och frågar innan den tillämpar en åtgärd eller publicerar något.",
+  "b65127a725bd608f": "Agenten läser Better Codes loggar och källkod här och frågar innan den tillämpar en åtgärd eller publicerar något.",
   "b29e1856c4aab31f": "Den här datorn",
   "275a97b4af3c6482": "Kopiera kommando, för en terminal",
   "e7588632064e0364": "Kopierat",
@@ -11325,7 +11325,7 @@
   "491887c4084c9d9a": "Kunde inte koppla från servern",
   "edf6969e56e3b571": "Det gick inte att koppla från.",
   "bc57fdef2cf44507": ["Servern ", ["environment"]],
-  "87aeadebd86696ab": "server",
+  "04213306c7873c78": "server",
   "d64269d2c1506700": "Dölj den här serverns trådar. Slå på den igen under Miljöer.",
   "b06850d51cab5711": [["environment"], " väntar på att godkänna den här enheten"],
   "a6528cf818473317": [["environment"], " återansluter"],
@@ -11357,6 +11357,100 @@
   "fdf333d770d205eb": "Det gick inte att forka det här svaret.",
   "9c6f5ea8d239c0b5": "Forken skapades, men dess tråddata nådde inte den här klienten. Återanslut och försök öppna den från sidofältet.",
   "073385b60f0e5c2c": "Användningsgränser är inte tillgängliga för den här leverantören",
+  "f45ad5eea203d6a0": [
+    "Länka ett betalt Better Chat-konto för fler Better Connect-tunnlar: upp till ",
+    ["pro"],
+    " med Pro, ",
+    ["premier"],
+    " med Premier."
+  ],
+  "b585750ca136f35d": "Inte länkat",
+  "5ac79b6cb258a38f": "Du bekräftar länken på chat.bettercode.invalid.",
+  "1cfb37b6d2f91c9e": "Tar bort länk…",
+  "924e0352121dc0b3": "Ta bort länk",
+  "e544353b2d8a5979": "Öppnar…",
+  "12d25b86f75ec52d": "Länka Better Chat",
+  "047c980f665d118c": [
+    "Premier · upp till ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " tunnlar"
+  ],
+  "1679f557aabf1fac": [
+    "Pro · upp till ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " tunnlar.",
+    " ",
+    {
+      "t": "a",
+      "i": 2,
+      "c": "Uppgradera på Better Chat"
+    },
+    " ",
+    "till Premier för ",
+    {
+      "i": 3,
+      "v": "v"
+    },
+    "."
+  ],
+  "ce9acdbbfe5d960f": [
+    {
+      "t": "a",
+      "i": 1,
+      "c": "Uppgradera på Better Chat"
+    },
+    " ",
+    "för fler tunnlar"
+  ],
+  "6455b7b290add208": "Kunde inte läsa in Better Chat-länken",
+  "af8d0700d9dd9db1": "Den här Better Connect-servern stöder inte länkning till Better Chat.",
+  "d85fa0d3fe47683f": [
+    "Bekräfta på",
+    " ",
+    {
+      "t": "a",
+      "i": 1,
+      "c": "chat.bettercode.invalid"
+    },
+    " och välj sedan Uppdatera."
+  ],
+  "5f22769ea6e0ca23": "Mobilklienter",
+  "b0cce6b069689dcf": "Försök med Better Connect igen",
+  "f2d29d92abbe47cf": "Logga in på Better Connect",
+  "e6c774f715d65012": "Länkdatumet är inte tillgängligt",
+  "94faa9bf76c95da8": ["Länkad ", ["date"]],
+  "d72c13c30407b66f": "Hanterad tunnel",
+  "e05efae41456075d": "Endast aktivitetspublicering",
+  "0f5ad7a7eada5770": ["Bekräfta avregistrering av ", ["environment"]],
+  "531e92cd18322177": "Avregistrerar…",
+  "69ab232e17f6e4b2": "Avregistrera",
+  "5edb5dd2581f34f0": "Servern avregistrerades",
+  "aed3b13195fe96f3": "Åtkomsten till Better Connect återkallades och en värdplats är nu ledig.",
+  "899d14ca4313cbfc": "Kunde inte avregistrera servern.",
+  "c99e8d1021a90ea8": "Kunde inte avregistrera servern",
+  "e8205a3b0f0edb04": "Miljöer som är registrerade på ditt konto. Anslutningar på den här enheten hanteras i Inställningar.",
+  "1ff145de35f3d3d2": "Avregistrera",
+  "f46ef5a6005bb954": "Avregistrera server",
+  "1e7a0f55656d5f9e": [
+    "”",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "” tas bort från det här kontot."
+  ],
+  "dad17299f0707c05": "Åtkomsten till Better Connect återkallas, eventuella hanterade tunnlar tas bort och en värdplats blir ledig. Lokala anslutningar på dina enheter ändras inte.",
+  "bdabe72ab3ed4c19": "Uppgradera på Better Chat",
+  "aea05f196f6f78db": "Kunde inte läsa in Better Connect-miljöer",
+  "6e9c36110fff2893": "Läser in miljöer…",
+  "48d7df5f45f99e04": "Inga Better Connect-miljöer",
+  "07fbd2cb591fc89c": "Länka en miljö från dess lokala inställningar för att göra den tillgänglig via Better Connect.",
   "4640f697bfdc6447": "godkännanden",
   "cba84391fe8c5d31": "inmatningsbegäranden",
   "ff97ee611373f57a": "slutföranden",
@@ -11371,107 +11465,13 @@
   "d00ce5f6ca7e5cb0": "Push-aviseringar",
   "6c0a71b163b635a6": "Liveaktiviteter",
   "acde508d4b005bc8": "Läser in mobilklienter",
-  "5f22769ea6e0ca23": "Mobilklienter",
   "e3fdf96d0915cc82": "Mobila enheter som får aviseringar från dina miljöer.",
   "fe4e834cd36123fe": "Inga mobilklienter",
-  "1609d292b81215b6": "Installera Nowo Code på telefonen och logga in på Nowo Connect för att få push-aviseringar och liveaktiviteter.",
+  "346a1cba30a94528": "Installera Better Code på telefonen och logga in på Better Connect för att få push-aviseringar och liveaktiviteter.",
   "de111af2fe5653a6": "Kunde inte läsa in mobilklienter",
-  "3953f295f18e49ab": [
-    "Länka ett betalt Nowo Chat-konto för fler Nowo Connect-tunnlar: upp till ",
-    ["pro"],
-    " med Pro, ",
-    ["premier"],
-    " med Premier."
-  ],
-  "b585750ca136f35d": "Inte länkat",
-  "cbe7147cc9338617": "Du bekräftar länken på chat.nowocodexd.invalid.",
-  "1cfb37b6d2f91c9e": "Tar bort länk…",
-  "924e0352121dc0b3": "Ta bort länk",
-  "e544353b2d8a5979": "Öppnar…",
-  "8a5286cdcf7f5e51": "Länka Nowo Chat",
-  "047c980f665d118c": [
-    "Premier · upp till ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " tunnlar"
-  ],
-  "aae5be01c56da7b4": [
-    "Pro · upp till ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " tunnlar.",
-    " ",
-    {
-      "t": "a",
-      "i": 2,
-      "c": "Uppgradera på Nowo Chat"
-    },
-    " ",
-    "till Premier för ",
-    {
-      "i": 3,
-      "v": "v"
-    },
-    "."
-  ],
-  "592e430025e97e81": [
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Uppgradera på Nowo Chat"
-    },
-    " ",
-    "för fler tunnlar"
-  ],
-  "96fd5d39e85c5fd9": "Kunde inte läsa in Nowo Chat-länken",
-  "e2924b815006546f": "Den här Nowo Connect-servern stöder inte länkning till Nowo Chat.",
-  "c3abd3db711fee57": [
-    "Bekräfta på",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "chat.nowocodexd.invalid"
-    },
-    " och välj sedan Uppdatera."
-  ],
-  "2d6bc098652951e6": "Försök med Nowo Connect igen",
-  "3e20363ecc4e79b8": "Logga in på Nowo Connect",
-  "e6c774f715d65012": "Länkdatumet är inte tillgängligt",
-  "94faa9bf76c95da8": ["Länkad ", ["date"]],
-  "d72c13c30407b66f": "Hanterad tunnel",
-  "e05efae41456075d": "Endast aktivitetspublicering",
-  "0f5ad7a7eada5770": ["Bekräfta avregistrering av ", ["environment"]],
-  "531e92cd18322177": "Avregistrerar…",
-  "69ab232e17f6e4b2": "Avregistrera",
-  "5edb5dd2581f34f0": "Servern avregistrerades",
-  "84bb1fa1a8851996": "Åtkomsten till Nowo Connect återkallades och en värdplats är nu ledig.",
-  "899d14ca4313cbfc": "Kunde inte avregistrera servern.",
-  "c99e8d1021a90ea8": "Kunde inte avregistrera servern",
-  "e8205a3b0f0edb04": "Miljöer som är registrerade på ditt konto. Anslutningar på den här enheten hanteras i Inställningar.",
-  "1ff145de35f3d3d2": "Avregistrera",
-  "f46ef5a6005bb954": "Avregistrera server",
-  "1e7a0f55656d5f9e": [
-    "”",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "” tas bort från det här kontot."
-  ],
-  "d39f03eaae9b2fce": "Åtkomsten till Nowo Connect återkallas, eventuella hanterade tunnlar tas bort och en värdplats blir ledig. Lokala anslutningar på dina enheter ändras inte.",
-  "bc84c121688664d1": "Uppgradera på Nowo Chat",
-  "db37daecc2a2be0e": "Kunde inte läsa in Nowo Connect-miljöer",
-  "6e9c36110fff2893": "Läser in miljöer…",
-  "61dbb8f1d183f6cb": "Inga Nowo Connect-miljöer",
-  "b63452d60d151034": "Länka en miljö från dess lokala inställningar för att göra den tillgänglig via Nowo Connect.",
-  "88b4a8a9fbe87b05": "Nowo Connect-inställningar",
-  "c9604d8221d1ed07": "Den finns inte längre på ditt Nowo Connect-konto.",
-  "db678f87021650b0": "Nowo Connect-inställningar",
+  "6b6258fca74d486e": "Better Connect-inställningar",
+  "73c8573090aab05e": "Den finns inte längre på ditt Better Connect-konto.",
+  "187b656f9e698e86": "Better Connect-inställningar",
   "9bcc27e193d36027": [
     "Ta bort ",
     {
@@ -11481,8 +11481,8 @@
     " från den här enheten?"
   ],
   "e4881cc289fa945c": "Det här glömmer dess parkoppling, autentiseringsuppgifter och cachade trådar här.",
-  "10be1ae4517eb914": [
-    "Den finns kvar på ditt Nowo Connect-konto och behåller sin värdplats. Avregistrera den under",
+  "f61cce0c353ffdec": [
+    "Den finns kvar på ditt Better Connect-konto och behåller sin värdplats. Avregistrera den under",
     " ",
     {
       "i": 1,
@@ -11490,8 +11490,8 @@
     },
     " för att frigöra den."
   ],
-  "7546abf5a0862979": [
-    "Det här ändrar inte ditt Nowo Connect-konto. Använd",
+  "71fe1796f1126d20": [
+    "Det här ändrar inte ditt Better Connect-konto. Använd",
     " ",
     {
       "i": 1,
@@ -11501,18 +11501,18 @@
   ],
   "3bd17825c03a079e": "Ta bort från den här enheten",
   "48beca36dbecf6fa": "Kunde inte starta länkningen",
-  "0b5a106e05763465": "Kunde inte ta bort länken till Nowo Chat",
-  "6f870bc44959b06e": "Nowo Connect-rutt tillagd",
+  "3a825d6f1c37474d": "Kunde inte ta bort länken till Better Chat",
+  "7bfb673f7d47e453": "Better Connect-rutt tillagd",
   "3012aa4f77a3c1cb": "Miljön lades till",
-  "169edf56d8431160": [
+  "10386e06b571bdac": [
     ["environment"],
-    " faller tillbaka på Nowo Connect när dess andra rutter inte kan nås."
+    " faller tillbaka på Better Connect när dess andra rutter inte kan nås."
   ],
-  "539a553e681179ca": ["Ansluter till ", ["environment"], " via Nowo Connect."],
-  "dc7a0fb616b5d00e": "Kunde inte ansluta Nowo Connect-miljön.",
+  "d3b6c10403bf91ec": ["Ansluter till ", ["environment"], " via Better Connect."],
+  "8758b5f1efc783e0": "Kunde inte ansluta Better Connect-miljön.",
   "2b8428279389cdb2": "Kunde inte ansluta miljön",
   "a96f5ab812199261": "Du verkar vara offline.",
-  "d98198cdca7f3ea0": "Sparad utan Nowo Connect",
+  "f33b775c90172be9": "Sparad utan Better Connect",
   "3f8d665962f5a2a4": "Inte tillagd",
   "129078f5268de503": "Reläet är online",
   "05ef30f104d234b1": "Reläet är offline",
@@ -11527,24 +11527,24 @@
   "c246e33dafd359cc": "Lägg till",
   "6e9c8c936d00accd": "Auktoriseringsbegäran",
   "574d77de110f6229": "Den här anslutningslänken är ofullständig",
-  "811ef9bde47c727c": "Länken saknar sin auktoriseringsbegäran. Kör `nowo connect` igen i terminalen och öppna den nyutskrivna URL:en.",
+  "ecafa6f3a1ae9899": "Länken saknar sin auktoriseringsbegäran. Kör `better connect` igen i terminalen och öppna den nyutskrivna URL:en.",
   "07f8d431b51259fc": "Auktorisering i webbläsaren",
   "4875506ed308b0d1": "Ansluter din terminal",
-  "7317fc712bc70046": "Omdirigerar för att auktorisera Nowo Connect för ditt CLI…",
-  "eb79ba436f787892": "Logga in för att fortsätta auktorisera Nowo Connect för ditt CLI.",
+  "41a8ff55a065f6b2": "Omdirigerar för att auktorisera Better Connect för ditt CLI…",
+  "9c45743bff14d81f": "Logga in för att fortsätta auktorisera Better Connect för ditt CLI.",
   "b3a5fbbe45a4bf16": "Publicera",
   "08f25beb431e8577": "Anslut enheter",
-  "d625df555e00df87": "Nowo Connect är aktiverat",
-  "90eb915b4822b4b5": "Den här miljön är tillgänglig för dina andra enheter via Nowo Connect.",
+  "34efa615d8a3b5a0": "Better Connect är aktiverat",
+  "b2d219b4b72f28bc": "Den här miljön är tillgänglig för dina andra enheter via Better Connect.",
   "383fb443fa6bb964": "Den här miljön publicerar agentaktivitet till dina mobilklienter.",
-  "c7d33908740a914f": "Konfigurera Nowo Connect",
+  "6f76e8877717a43c": "Konfigurera Better Connect",
   "087be4f220cd9c0d": "Aktiverar…",
   "f60a8d6d329437a6": "Publicera den här miljön",
-  "70ea8bffcf821482": "Gör den här miljön tillgänglig för dina andra enheter via Nowo Connect.",
+  "d883642bf7d840e2": "Gör den här miljön tillgänglig för dina andra enheter via Better Connect.",
   "33a5b339776a29de": "Publicera agentaktivitet",
   "61b9f342dda10bd9": "Skicka aktivitet från den här miljön till dina mobilklienter för push-aviseringar och liveaktiviteter.",
   "597e777d938cc3f1": "Kräv godkännande för nya enheter",
-  "034151e4d115d396": "Enheter som loggar in på ditt Nowo Connect-konto väntar tills någon som redan är ansluten här godkänner dem.",
+  "d90105b9ebbc1480": "Enheter som loggar in på ditt Better Connect-konto väntar tills någon som redan är ansluten här godkänner dem.",
   "830c0d59f168e295": "Knyt ihop dina enheter. Publicera den här miljön och anslut resten, allt på ett ställe.",
   "caaf2ca5395728f5": "Visa inte det här igen",
   "fb4516dffeebe159": "Klar",
@@ -11557,14 +11557,14 @@
   "cc1b93a186ef9ecd": "Validerar den körbara filen",
   "3d8d39f959fa89d0": "Aktiverar installationen",
   "3b60fb128c3c1e17": "Installera reläklienten?",
-  "7f86b5ab2d247455": "Nowo Code förbereder den här miljön för säker åtkomst via Nowo Connect.",
-  "bf488140bb2defa5": "Nowo Code behöver reläklienten för att göra den här miljön tillgänglig via Nowo Connect.",
+  "9d82477cf6e6d15a": "Better Code förbereder den här miljön för säker åtkomst via Better Connect.",
+  "410ccd2081dbde4b": "Better Code behöver reläklienten för att göra den här miljön tillgänglig via Better Connect.",
   "6ea64dac7a097177": [["step"], " av ", ["total"]],
   "8ad71d41ce8a808e": "Förlopp för installationen av reläklienten",
-  "7c4d4d7e17124bed": "Håll Nowo Code öppet medan reläklienten installeras.",
+  "ad8448cc055f4f32": "Håll Better Code öppet medan reläklienten installeras.",
   "0932e0330e2f409d": "Hanterad reläklient",
-  "a29fc2bd54bd45dd": [
-    "Nowo Code laddar ned och installerar version",
+  "dcb123f2e34da716": [
+    "Better Code laddar ned och installerar version",
     " ",
     {
       "i": 1,
@@ -11573,27 +11573,31 @@
     " lokalt."
   ],
   "f042fc0f38af7e57": "Ladda ned och installera",
-  "4d4b614aca1b58a2": [
-    "Länka Nowo Chat Pro för upp till ",
+  "828f1035b529a3b0": [
+    "Länka Better Chat Pro för upp till ",
     ["pro"],
     " tunnlar eller Premier för upp till ",
     ["premier"],
     "."
   ],
-  "75ea9441e835ba80": [
-    "Uppgradera till Nowo Chat Pro för upp till ",
+  "8f0aa8d613349491": [
+    "Uppgradera till Better Chat Pro för upp till ",
     ["pro"],
     " tunnlar eller Premier för upp till ",
     ["premier"],
     "."
   ],
-  "942f45429c2da7a5": ["Uppgradera till Nowo Chat Premier för upp till ", ["premier"], " tunnlar."],
+  "751c8b6cefa23e54": [
+    "Uppgradera till Better Chat Premier för upp till ",
+    ["premier"],
+    " tunnlar."
+  ],
   "72ed38b42795f9db": [["used"], " av ", ["limit"], " tunnlar används"],
-  "f7c16975d3b26ba2": "Nowo Connect-tunnlar som används",
-  "57e6c7df639f791b": "Byt till Tailscale eller få fler tunnlar genom att länka ditt Nowo Chat-abonnemang (förlåt!)",
-  "a373dcac788652b2": "Byt till Tailscale eller få fler tunnlar genom att uppgradera ditt Nowo Chat-abonnemang (förlåt!)",
+  "9f40bb53301a9e61": "Better Connect-tunnlar som används",
+  "e2e23e2f7dd28bc5": "Byt till Tailscale eller få fler tunnlar genom att länka ditt Better Chat-abonnemang (förlåt!)",
+  "cc149fea9c3ff05f": "Byt till Tailscale eller få fler tunnlar genom att uppgradera ditt Better Chat-abonnemang (förlåt!)",
   "a9a310f1ecb28055": "Byt till Tailscale eller avregistrera en miljö som du inte längre använder (förlåt!)",
-  "740bf2f1cba523ed": "Länka Nowo Chat",
+  "be8868ed89627db6": "Länka Better Chat",
   "15d0b952ce2b6cf7": "Hantera tunnlar",
   "2851d4a61427a90d": "Du har slut på tunnlar (de kostar oss pengar).",
   "923433741e1c10a2": "Ansluten",
@@ -11616,7 +11620,7 @@
   "be40f211fbbc30c2": "SSH-verifieringsfrågan misslyckades.",
   "525b4957642458df": "Den här SSH-verifieringsfrågan har gått ut. Försök ansluta igen.",
   "f76ea65218a25f9f": "SSH-verifiering krävs",
-  "5bf95dd3fed579b1": [
+  "aa4faf7aa0ce2059": [
     "Ange lösenordet eller verifieringskoden som krävs av",
     " ",
     {
@@ -11627,7 +11631,7 @@
         "v": "v"
       }
     },
-    ". Nowo Code skickar ditt svar till den lokala SSH-processen och behåller det i minnet för att återanvända det för den här värden. Nowo Code skriver det inte till disk."
+    ". Better Code skickar ditt svar till den lokala SSH-processen och behåller det i minnet för att återanvända det för den här värden. Better Code skriver det inte till disk."
   ],
   "1c26f62937f27d39": "SSH-nycklar kan ersätta ett lösenord, men servern kan fortfarande kräva en verifieringskod.",
   "542ef10ed251b050": "Vikkommandot fick timeout.",
@@ -12541,7 +12545,7 @@
   "e97ae06dbdd1bb66": "Åtkomst",
   "11940688ec3a7047": "Anslut",
   "f5ccb1b5c018dcf4": "Anslut till en miljö först.",
-  "1c6c341032742db7": "Nowo Connect är inte tillgängligt i den här versionen.",
+  "c20df37d388501fb": "Better Connect är inte tillgängligt i den här versionen.",
   "3086b6040d9dca6a": "Vad får appen göra?",
   "b3ef59c48894e675": ["Vad kan ", ["app"], " göra?"],
   "d3be0244005cb3ff": "Kör kommandon och redigerar filer utan att fråga",
@@ -12551,33 +12555,33 @@
     "."
   ],
   "cf4ca2ac7999d102": ["Den här enheten kan inte bevilja det här på ", ["environment"], "."],
-  "a783d2b95b2b36d8": ["Nowo Connect på ", ["environment"], " är offline"],
-  "0aac4a44dcab72e5": ["Kan inte kontrollera Nowo Connect på ", ["environment"]],
-  "13f3ee50dc08b3e0": "Logga in på Nowo Connect",
+  "5ad3dd1baee46d6a": ["Better Connect på ", ["environment"], " är offline"],
+  "c362894ddd4cb973": ["Kan inte kontrollera Better Connect på ", ["environment"]],
+  "d79f4bf8257812a1": "Logga in på Better Connect",
   "4f22714726648d59": [
     "Appar som Poke och Claude körs i molnet. De behöver en publik adress för att nå ",
     ["environment"],
     "."
   ],
-  "c9f51818dc78938c": [
-    "Nowo Connect ger ",
+  "05eccc7717548c93": [
+    "Better Connect ger ",
     ["environment"],
     " den adressen. Varje app behöver fortfarande ditt godkännande."
   ],
   "0433d09e488ada99": ["Anslut till ", ["environment"], " först."],
-  "8fed9fc3f52160fb": ["Uppdatera Nowo Code på ", ["environment"]],
+  "ff14456696803a39": ["Uppdatera Better Code på ", ["environment"]],
   "77270e69fabec88c": ["Den här enheten behöver behörigheten Visa relä på ", ["environment"], "."],
   "a9698336bd4db2c3": ["Åtgärd: ", ["fix"]],
-  "4ea7aec877dcfb9f": ["Aktivera Nowo Connect för ", ["environment"]],
+  "380c20b80e56dcbd": ["Aktivera Better Connect för ", ["environment"]],
   "764176096fdf8d5b": [["environment"], " får en publik https-adress, utan routerkonfiguration."],
   "8997cba2abc2b94f": "Bara appar du godkänner kan använda den. Du kan stänga av det i Inställningar.",
   "e0ba31a8b02bd1a8": "Aktivera",
   "92fb7ae87f357ba8": "Hantera tunnlar",
-  "4d8170990c26f1c4": "När appen öppnar inloggningssidan väljer du vad den får göra och godkänner med ditt Nowo Connect-konto.",
-  "1111453c3902665d": [
+  "d4a85b22688b1d82": "När appen öppnar inloggningssidan väljer du vad den får göra och godkänner med ditt Better Connect-konto.",
+  "be9d6b8ea7b691d2": [
     "När ",
     ["app"],
-    " öppnar inloggningssidan väljer du vad den får göra och godkänner med ditt Nowo Connect-konto."
+    " öppnar inloggningssidan väljer du vad den får göra och godkänner med ditt Better Connect-konto."
   ],
   "c9891dc3d7c338f5": "URL",
   "1f2cb8dd96ddd135": "Meddelande",
@@ -12598,10 +12602,10 @@
   "a25aa3b0fd78e5ae": ["Kopiera ", ["label"]],
   "af036929f69c9eca": ["Länkade: ", ["environments"]],
   "9ec433045537acfc": "Kontrollera igen",
-  "a0f2f10ada1c5ec4": "Kontrollerar Nowo Connect…",
-  "0cafedae4673091c": "Ditt Nowo Connect-konto har slut på tunnlar.",
-  "9d52a0d91fc70677": [
-    "Starta om Nowo Code på ",
+  "c8d0dec5e22160de": "Kontrollerar Better Connect…",
+  "9e9ec2a09cb84241": "Ditt Better Connect-konto har slut på tunnlar.",
+  "cf1a38313a752391": [
+    "Starta om Better Code på ",
     {
       "i": 1,
       "v": "v"
@@ -12642,15 +12646,15 @@
   "6241613a3f318352": "Öppna Control UI, sedan + och Plugins, och välj Add MCP server.",
   "32d4f2bfe10b233d": "Klistra in URL:en och välj Streamable HTTP och OAuth.",
   "5788fa069068d1f3": "Välj Sign in för den under Settings → MCP.",
-  "b9d7757ad3cb44c8": "Lägg till nowocodexd under mcp_servers i ~/.hermes/config.yaml, med URL:en och auth: oauth.",
-  "e8d0caad602cc4a0": "Kör hermes mcp login nowocodexd.",
+  "f06849877f66933f": "Lägg till bettercode under mcp_servers i ~/.hermes/config.yaml, med URL:en och auth: oauth.",
+  "6a8a26fc11a48f27": "Kör hermes mcp login bettercode.",
   "6ab787ab74ebe25a": "Klistra in den slutliga URL:en när du blir ombedd, om du är på en fjärrvärd.",
   "e6f1128f8a926ccc": "Lägg till en fjärr-MCP-server med OAuth.",
   "40c30cb1f107e528": ["Kopiera URL och öppna ", ["app"]],
   "aad799ddb3be5d22": "URL:en kopierades",
   "066001599b487d19": ["Kopiera meddelandet och öppna ", ["app"]],
   "f4b1dbf0f214c2f8": "Meddelandet kopierades",
-  "73fd84ad2a6aee25": "Kunde inte nå Nowo Connect.",
+  "4e9785c1b21ccd55": "Kunde inte nå Better Connect.",
   "78a3e2dfa09aa9e0": "Det här mediet är inte tillgängligt. Försök öppna förhandsvisningen igen.",
   "8d312dd412580772": "Återanslut till den här miljön och försök igen.",
   "8a46b319e4725444": "Det går inte att kopiera bilder. Använd en säker webbläsaranslutning eller spara bilden.",
@@ -12695,7 +12699,7 @@
   "4c55f95d7bf70897": "Kunde inte läsa inställningarna",
   "a88b5d1676f9a308": "Ansluter fortfarande",
   "a57764994115b134": "Dina sparade inställningar kunde inte läsas in.",
-  "5bfc088458a7ed01": "Nowo Code kunde inte bekräfta den här arbetsytan.",
+  "28bb3680402c3d9e": "Better Code kunde inte bekräfta den här arbetsytan.",
   "cc423ba542c74378": "Läs in igen",
   "d3552539c76d387a": "Sökgränsen nåddes. Vissa projekt eller konversationer kan saknas.",
   "27e2c59b9e59f246": "Den här anslutningen kan inte importera projekt eller trådhistorik.",
@@ -12778,9 +12782,9 @@
   ],
   "7f07dbeb56cf7789": ["Kunde inte kontrollera projekten igen. ", ["error"]],
   "37594e7aadec2c39": "Telefon",
-  "c027d67cf6d4aaa1": "Nowo Code-appen för iPhone och Android",
-  "a70408a41414910d": "Kontrollera Nowo Connect",
-  "050ec4fbbcd88db6": "Nowo Connect är på, men appen kan inte nå den här datorn.",
+  "54edf45e40c317ab": "Better Code-appen för iPhone och Android",
+  "31180f615b49375a": "Kontrollera Better Connect",
+  "77cb889b9bd3e23c": "Better Connect är på, men appen kan inte nå den här datorn.",
   "2a87380f9cfca8b4": "Inloggad. Dela den här datorn så att appen kan nå den.",
   "1f756cddcf5cbbd2": "Kunde inte spara Codex-konfigurationen",
   "cbd74fb932556cd7": "Granska kommandot och tryck sedan på Enter för att köra det.",
@@ -12829,7 +12833,7 @@
     ]
   ],
   "e91952ce5869d80c": "nu",
-  "0e8aadbea01a582c": "Välkommen till Nowo Code",
+  "510e1df47c9639bb": "Välkommen till Better Code",
   "85e54785ad23f0a9": [
     "Konfigurerar",
     " ",
@@ -12858,8 +12862,8 @@
   "41c978af6006ea19": "Fler agenter i ACP Registry",
   "2e2db5059c528f47": "Bläddra",
   "53d6f3510e1d2505": "Ta med dina projekt",
-  "b00e0cff679fc8f5": [
-    "Nowo Code kan läsa din sessionshistorik från ",
+  "fd9c794f91a812f2": [
+    "Better Code kan läsa din sessionshistorik från ",
     {
       "i": 1,
       "v": "v"
@@ -12884,12 +12888,12 @@
     },
     "-historik"
   ],
-  "1d37eb3b7ec8b5e5": "Använd Nowo Code på telefonen",
+  "80221935e0590702": "Använd Better Code på telefonen",
   "37c66042ce1906da": "Skanna med telefonen för att skaffa appen.",
-  "c204b8e24114ec62": "Kunde inte kontrollera Nowo Connect.",
+  "a0f4a9cae48fe4e5": "Kunde inte kontrollera Better Connect.",
   "7b10d40dd15938e5": "Din telefon kan nå den här datorn. Logga in i appen med samma konto.",
-  "7efd912e4c4563bf": "Nowo Connect är på för den här datorn. Logga in i appen med samma konto.",
-  "c104542396911463": "Logga in på Nowo Connect här och sedan i appen med samma konto.",
+  "b7f59f6072edd45c": "Better Connect är på för den här datorn. Logga in i appen med samma konto.",
+  "c72a6d56ca034298": "Logga in på Better Connect här och sedan i appen med samma konto.",
   "2eb756ce7da7d95d": "Redo",
   "fc05a3512bf05489": "Kontrollerar…",
   "8ea6b18a95b11d41": [
@@ -12907,7 +12911,7 @@
     "i den här terminalen."
   ],
   "9d9b9624c7bd95df": "Andra mappar",
-  "522c3e6e9311e162": [
+  "3cac6c8f78b4c662": [
     "Tillagd i ",
     {
       "i": 1,
@@ -12918,16 +12922,16 @@
     {
       "t": "code",
       "i": 2,
-      "c": "nowo"
+      "c": "better"
     },
     "."
   ],
-  "4ca72a62ed481c8c": [
+  "26fe94f644c7d0d1": [
     "Använd ",
     {
       "t": "code",
       "i": 1,
-      "c": "nowo"
+      "c": "better"
     },
     " från valfri terminal. Lägger till en rad i",
     " ",
@@ -12989,7 +12993,7 @@
   ],
   "ea8745cfdf25286d": "Rensa cookies",
   "2f7b5572591cd41e": "Rensa cache",
-  "20d0b9289fe5267a": "Förhandsvisning finns bara i skrivbordsappen Nowo Code.",
+  "bef1871aaba9d53e": "Förhandsvisning finns bara i skrivbordsappen Better Code.",
   "4c3c081c81a78125": "Parkoppla den här klienten igen med förhandsvisningsåtkomst för att styra webbläsarförhandsvisningar.",
   "62b5ae473fdf126c": ["Ta bort ", ["url"], " från historiken"],
   "88520f583bd9918c": "Dölj detaljer",
@@ -13058,7 +13062,7 @@
   "b0a1af4e89b4e8f3": "Kunde inte fånga det valda elementet",
   "41ac21fdaa637d6d": "Anteckningen behölls utan skärmbilden.",
   "9549a160004549ab": "Sidan lästes inte in. Välj är inte tillgängligt förrän sidan har renderats",
-  "ee27b35f1e0534fc": "Den här fliken är öppen i skrivbordsappen Nowo Code.",
+  "8374b5d1fa27b2f6": "Den här fliken är öppen i skrivbordsappen Better Code.",
   "f106196e1bc1a00a": "Det gick inte att bryta ut förhandsvisningen",
   "0e3e43dd1a4b9723": "Svävande webbläsarförhandsvisning",
   "8e68e7854bab1b9f": "Stäng utbruten förhandsvisning",
@@ -13089,23 +13093,23 @@
   "38227f5b6b4c543f": "Öppna den här prompten",
   "167cf684e9d85641": "Den öppnas som ett utkast. Ingenting körs förrän du trycker på Skicka.",
   "7c0f0bd5e505a698": "Öppna den här tråden",
-  "edf06efc7904753b": "Den öppnas i Nowo Code om du är ansluten till datorn den körs på.",
+  "c8dda51bf17470ce": "Den öppnas i Better Code om du är ansluten till datorn den körs på.",
   "cbc73ea0c2e9b6cb": "Öppnar en av dina trådar.",
   "368639f5fb5b6e49": ["Pull request ", ["pullRequest"]],
   "b70691c3397cbb6f": ["Repo ", ["repository"]],
   "cd186c9e57ca07aa": ["Modell ", ["model"]],
-  "0e89f0cd65e42cab": [
+  "849670a4c111752f": [
     [
       "count",
       "plural",
       {
         "one": [
-          "Nowo Code tog bort ",
+          "Better Code tog bort ",
           ["count"],
           " dolt tecken. Läs prompten innan du skickar den."
         ],
         "other": [
-          "Nowo Code tog bort ",
+          "Better Code tog bort ",
           ["count"],
           " dolda tecken. Läs prompten innan du skickar den."
         ]
@@ -13116,7 +13120,7 @@
   "60abb7032bfcfda5": "Öppna i skrivbordsappen",
   "74da45ffb53c3ab1": "Den här prompten hade dolda tecken och kan vara skadlig",
   "2053d7c11214c657": "Fortsätt här",
-  "a211282e3e629f39": "Skaffa Nowo Code",
+  "b986678d484ad219": "Skaffa Better Code",
   "d2e48075c05360e5": "Kom ihåg mitt val",
   "f3498c9e655a4498": [
     "Länken bad om ",
@@ -13131,7 +13135,7 @@
     " inte erbjuder här, så dess standardmodell används."
   ],
   "4b20f4873b1cf837": "Ingen av dina datorer kan starta en tråd utan projekt just nu.",
-  "c35024217b9d9323": "Den här datorn kan inte klona från en länk. Uppdatera Nowo Code på den eller klona repot från kommandopaletten.",
+  "89e69e6a68db27d2": "Den här datorn kan inte klona från en länk. Uppdatera Better Code på den eller klona repot från kommandopaletten.",
   "d15324f768b3e25e": "Kloningen startade, men projektet dök inte upp.",
   "59be9c259fa76f57": ["Klonar ", ["repository"]],
   "1fe57bd1a1dcff23": "Öppna länken igen när kloningen är klar.",
@@ -14813,7 +14817,7 @@
   "a29603c0eaad2794": "Sök pull requests eller label:bug",
   "15ee8bc75c1646fe": "Välj en pull request först",
   "73b5306b70c02abc": "Läser in pull requests…",
-  "64dbea97c3fef861": "Uppdatera dina Nowo Code-servrar för att bläddra bland pull requests.",
+  "ccb45eb58b47a0f0": "Uppdatera dina Better Code-servrar för att bläddra bland pull requests.",
   "afacf4f25b6a2a2a": [["error"], " Visar de senast inlästa pull requests."],
   "0dbb6316a2cd3f42": "Uppdaterar pull requests",
   "46980a32845968e2": "Läser in fler",
@@ -15209,7 +15213,7 @@
   "20f3cb39c1f669d7": "Kunde inte inaktivera ACP-leverantören",
   "47d6ece51d3ebbb2": "Kunde inte logga ut från ACP-agenten",
   "d625821545e3ae43": "Inbyggda sessioner",
-  "42b57cb9aa4b464f": "Återuppta agentägda konversationer som Nowo-trådar.",
+  "cad5e7eb471fbb22": "Återuppta agentägda konversationer som Better-trådar.",
   "e516960215bf709e": "Lägg till ett projekt innan du importerar sessioner.",
   "8b3cdd5bc557db66": "Loggar ut",
   "5271f62a8c9e39ef": "Logga ut",
@@ -15258,18 +15262,18 @@
   "5cfe84c84ebab779": ["Anslut till ", ["environment"]],
   "92d06a062c5b5236": "Lägg till miljö",
   "57523972fdd8efe5": "Parkoppla den här datorn igen via en annan adress, till exempel dess Tailscale-namn. Den ansluter till de befintliga rutterna i stället för att lägga till en andra dator.",
-  "244b7ece631973b6": [
+  "79cc64fc3ab81b79": [
     "Skapa en parkopplingskod på ",
     ["environment"],
-    ", i dess Inställningar → Delning och åtkomst eller med `nowo auth pairing create`, och ange den här."
+    ", i dess Inställningar → Delning och åtkomst eller med `better auth pairing create`, och ange den här."
   ],
   "b8202934a70c3f04": "Parkoppla en annan miljö med den här klienten.",
   "6376c778fad07067": "Ange en backend-värd och en parkopplingskod.",
   "b9ef8b708adba03c": "Använd lokal SSH-konfiguration, agent och tunnlar för backenden.",
   "e147ee6a5a38e6cd": "Värd",
   "5e11277c0af743da": "Klistra in en fullständig parkopplings-URL här för att fylla i båda fälten automatiskt.",
-  "302dda27f02eb8d7": "Den här datorn finns på ditt Nowo Connect-konto. Använd den som reservväg.",
-  "9e22a905ea496b4e": "Lägg till Nowo Connect",
+  "539f6430be841ff1": "Den här datorn finns på ditt Better Connect-konto. Använd den som reservväg.",
+  "ef2a67aae7021c44": "Lägg till Better Connect",
   "5cb52026e1ff75f1": "SSH-värd eller alias",
   "41f365a84e96f8ec": "Läser in värdar…",
   "1c39480bc32ff60c": [
@@ -15549,7 +15553,7 @@
   "5247ed94e26abd56": "Återställ namngivning av grenar till standard",
   "9a835a956650e76e": "Namngivning av worktree-grenar",
   "74676ac4a7cd9524": "Grenprefix",
-  "739a6d81d676cd86": "Till exempel ger nowo eller nowo/ resultatet nowo/add-search. Lämna tomt för inget prefix.",
+  "3414890b894f8467": "Till exempel ger better eller better/ resultatet better/add-search. Lämna tomt för inget prefix.",
   "d6f4fc131b68cf58": "Återställ grenprefix till standard",
   "b61b6fd318d4cd4c": "Inget prefix",
   "ea59a37d51ad7dd7": "Instruktioner för grennamngivning",
@@ -15572,8 +15576,8 @@
   "cd5e05a529847cb4": "Kunde inte öppna Systeminställningar. Försök med Tillåt igen.",
   "47fc369e9a4a7dd4": "Full skivåtkomst",
   "a7d90441942c4c42": ["Läs cookies från ", ["browser"], " för den här importen."],
-  "8ba859956dde30e3": "Åtkomst krävs fortfarande. Avsluta och öppna Nowo Code igen om du precis tillät det, och försök sedan importera igen.",
-  "891f45c4fb433bc8": "Om åtkomsten inte uppdateras efter att du har tillåtit den, avsluta och öppna Nowo Code igen och försök sedan importera igen.",
+  "07d128729be99802": "Åtkomst krävs fortfarande. Avsluta och öppna Better Code igen om du precis tillät det, och försök sedan importera igen.",
+  "e051ce6a8242ef2f": "Om åtkomsten inte uppdateras efter att du har tillåtit den, avsluta och öppna Better Code igen och försök sedan importera igen.",
   "e4955b221bd7c8ed": "Du har nått gränsen för profiler. Välj en befintlig profil att importera till.",
   "85ad4f28189b521f": "Från",
   "d61bde17529b8cf1": "Till",
@@ -15650,20 +15654,20 @@
     " är öppen, så dess cookies kan inte läsas än. Avsluta den och fortsätt sedan."
   ],
   "33e46d95a6e43975": "Jag har avslutat den",
-  "ca441ec29a16a99e": [
-    "Låt Nowo Code läsa cookies från ",
+  "1daeb4bdf7284c6c": [
+    "Låt Better Code läsa cookies från ",
     {
       "i": 1,
       "v": "v"
     }
   ],
-  "dee19fe75bfff440": [
+  "b8631f83842c5591": [
     "För att importera cookies från ",
     {
       "i": 1,
       "v": "v"
     },
-    " behöver Nowo Code Full skivåtkomst. Aktivera det i Systeminställningar och kom sedan tillbaka för att slutföra importen. Du kan återkalla det igen när importen är klar."
+    " behöver Better Code Full skivåtkomst. Aktivera det i Systeminställningar och kom sedan tillbaka för att slutföra importen. Du kan återkalla det igen när importen är klar."
   ],
   "defcbc970d66a405": [
     "Importera från ",
@@ -15714,7 +15718,7 @@
   "23c1cb8450787fa4": "Förbereder ändringar…",
   "e5303c69b96c06dc": "Granska ändringar",
   "c2ab637b0bf64772": "Ansluter till ditt skrivbord…",
-  "b15ab3427577993a": "Starta om Nowo Code för att slutföra anslutningen av ditt kortkommando.",
+  "2aeb553485d53c0d": "Starta om Better Code för att slutföra anslutningen av ditt kortkommando.",
   "85474a0da7454f91": "Använd skrivbordsmiljöns inställningsfil för kortkommandon. En anpassad --config eller NIRI_CONFIG kan ändra dess plats.",
   "b62fb1454a000d47": "Använd skrivbordsmiljöns inställningsfil för kortkommandon. På Omarchy använder du din egen bindningsfil, inte dess standardfil.",
   "1fea9b88e86bfcea": ["Säkerhetskopia: ", ["path"]],
@@ -15728,10 +15732,10 @@
   "256a718904049152": "Kortkommando",
   "8e69f303e7e62311": "Tryck på ditt kortkommando. Esc avbryter.",
   "8ab8ef3dc5c9ccbe": "Bara de här ändringarna sparas. Vi behåller en säkerhetskopia.",
-  "a21c641e8e17a37d": "Låt Nowo Code läsa dina skrivbordsinställningar. Du granskar eventuella ändringar här innan de sparas.",
+  "fff1138b3a6dcbf0": "Låt Better Code läsa dina skrivbordsinställningar. Du granskar eventuella ändringar här innan de sparas.",
   "0f3ce8b38a3b806f": "Felsökning",
   "b472a7b2482b54bf": "Inställningsfil",
-  "7402d7c5b7d3c100": "Nowo Code läser också alla filer som den här filen inkluderar.",
+  "f3952415a46157be": "Better Code läser också alla filer som den här filen inkluderar.",
   "527020f2ae8b43af": [
     "Länkad till ",
     {
@@ -15744,14 +15748,14 @@
   "e1fcc4b74faaae02": "Ta bort kortkommando…",
   "efa55bbb1d3aa45e": "Granska ändringar",
   "3e02b74615e20d82": "Manuell konfiguration",
-  "20bb96cce88b2d08": [
-    "Stäng av inspelning i Nowo Code för att stoppa den. Ta bort kortkommandot från ",
+  "8323cdb3ef354a25": [
+    "Turn capture off in Better Code to stop it. Remove the shortcut from",
+    " ",
     {
       "i": 1,
       "v": "v"
     },
-    " ",
-    "för att frigöra tangenterna."
+    " to free up the keys."
   ],
   "4bf700ad94c0c486": "Jag har lagt till kortkommandot",
   "cfbbe439fd61d6dd": "ChatGPT-konto att ansluta",
@@ -15761,7 +15765,7 @@
   "647aa17e2ff223b1": "Ta bort anslutning",
   "182883a609f139c2": "Fortsätt med ChatGPT",
   "6b9b6ebc5d641bc1": "Ditt ChatGPT-abonnemang är anslutet",
-  "69783a032233149e": "Kvalificerad användning i Nowo Code använder ditt ChatGPT-abonnemang. Hantera din delade användning och eventuella kreditinställningar i ChatGPT.",
+  "ee7ba65347e2e5cf": "Kvalificerad användning i Better Code använder ditt ChatGPT-abonnemang. Hantera din delade användning och eventuella kreditinställningar i ChatGPT.",
   "9fab133b45263f32": [
     {
       "i": 1,
@@ -15773,15 +15777,15 @@
       "v": "v"
     }
   ],
-  "6bdd04882bec9fe1": "Kunde inte installera nowo",
-  "d26fac6ad90f0d2b": "Kunde inte ta bort nowo",
-  "d16b1a35c3e559fb": "Kunde inte lägga till nowo i PATH",
-  "95d7e4b0d36d0f8a": [
-    "En annan nowo i ",
+  "ab02427f6be91b90": "Kunde inte installera better",
+  "97a26f466c0f0b66": "Kunde inte ta bort better",
+  "35c166b1c84b445f": "Kunde inte lägga till better i PATH",
+  "8c003206fc440c18": [
+    "En annan better i ",
     ["path"],
-    " körs först i en ny terminal. Ta bort den för att använda Nowo Codes."
+    " körs först i en ny terminal. Ta bort den för att använda Better Codes."
   ],
-  "fba63881eab3bca3": "Kör Nowo Codes CLI som `nowo` från valfri terminal.",
+  "7fc83ea2d59302b6": "Kör Better Codes CLI som `better` från valfri terminal.",
   "497204e7b2dfae2d": ["Installerad i ", ["path"], ". Öppna en ny terminal för att använda den."],
   "08a21c563e58a6e1": [
     "Installerad i ",
@@ -15791,13 +15795,13 @@
     ". Öppna en ny terminal för att använda den."
   ],
   "0f4950bf5da43e32": ["Installerad i ", ["path"], ", som inte finns i din PATH än."],
-  "35e337ae6941bd1e": [
+  "d6800475e47c6131": [
     "Installerad i ",
     ["path"],
-    ", som inte finns i din PATH än. Lägg till mappen i din PATH för att köra `nowo`."
+    ", som inte finns i din PATH än. Lägg till mappen i din PATH för att köra `better`."
   ],
-  "8424bc23895145e0": "Ta bort",
-  "eaad94b6a2e93e79": "Installera",
+  "79240fdb76ca83da": "Ta bort",
+  "94e03f1c9903f8f9": "Installera",
   "73076e4b1abe7154": "OpenRouter-modell",
   "3dd684fce2f7fd48": "Sök transkriberingsmodeller",
   "d6a83a50104ff552": "Kunde inte spara ändringen. Kontrollera anslutningen och försök igen.",
@@ -15903,10 +15907,10 @@
   "73e395d4cb08ad28": "Installerar Codex.",
   "2d911c334e9f2a0d": "Kontrollerar Codex.",
   "cbbe7293960a5d6f": ["Använder ditt installerade Codex · v", ["version"], "."],
-  "66848ca77ac8d3d7": ["Hanteras av Nowo Code · v", ["version"], "."],
+  "a3746ede039cd3a3": ["Hanteras av Better Code · v", ["version"], "."],
   "ce84e0c74d921247": "Använder ditt installerade Codex.",
-  "e33e01e581c3d3ac": "Hanteras av Nowo Code.",
-  "02ac16d7a00ef5df": "Nowo Code laddar ned och hanterar Codex åt dig.",
+  "18173ef441309d7f": "Hanteras av Better Code.",
+  "141337e3c55d0458": "Better Code laddar ned och hanterar Codex åt dig.",
   "66f98835467ce801": "Slutför inloggningen...",
   "222f13f4adfb81ed": ["Fortsätt som ", ["email"], " hos OpenAI."],
   "ba40572040ee5f0f": "Slutför inloggningen i webbläsaren.",
@@ -15926,7 +15930,7 @@
   "9556324c52e143d4": "Codex-konfiguration",
   "564d9e9e3de4ea8d": "Kunde inte läsa konfigurationsstatusen för Codex. Återanslut och försök igen.",
   "9a12ec418f919ea5": "Sökväg till binärfil",
-  "faf66e2eee3df336": "Vald av Nowo Code.",
+  "f8ff657bf415f3b6": "Vald av Better Code.",
   "5154ad8f04662671": "Sökväg till Codex-binärfilen",
   "3dade534f028d632": "Kunde inte läsa sökvägen till körmiljön",
   "9fe8ab688d5a67b8": "CODEX_HOME-sökväg",
@@ -15952,15 +15956,15 @@
   "71adc93e24141120": "Kontrollerar...",
   "adb02e7b08c65a4a": "Fortsätt med ChatGPT",
   "ad6392ce4488c5dc": "Använd befintligt CLI",
-  "fe1e8e8ec3af1cc4": "Om inloggningen inte återvänder till Nowo Code, klistra in URL:en från den sista localhost-sidan.",
+  "ed620e0a541cf402": "Om inloggningen inte återvänder till Better Code, klistra in URL:en från den sista localhost-sidan.",
   "90f46dbf8782cfde": "Anslut",
   "2c2103f711ffceb5": "Prova att logga in i webbläsaren",
   "f2400365e53495c3": "Andra sätt att ansluta",
-  "b75613377cd1e126": "Använd Nowo-skrivbordsappen för automatisk återgång",
+  "7313ccfe1c65f335": "Använd Better-skrivbordsappen för automatisk återgång",
   "ee07cdc25d1562d0": "Uppdatera Codex",
   "c4e68ca143d1cb28": "Byt konto",
   "d356add77d113720": "Koppla från",
-  "35fd397585902764": "Nowo Connect-enheter",
+  "b73710a4cf1910e0": "Better Connect-enheter",
   "9cadf972da80c2d7": ["Återkalla ", ["name"], "?"],
   "495adccdce09ec07": "Kunde inte återkalla enheten",
   "485d8d60c22f0aaa": [
@@ -15991,7 +15995,7 @@
       "v": "v"
     }
   ],
-  "3699fd44949dff87": "Ingen enhet har anslutit via Nowo Connect än.",
+  "7a532331d6b94268": "Ingen enhet har anslutit via Better Connect än.",
   "4de11659532e840c": "Misslyckades",
   "1bd6cbce8aeaade3": "Inte kontrollerad",
   "7c40c7c6662797ee": "Urklipps-API:t är inte tillgängligt vid kopiering av anslutningsdiagnostiken.",
@@ -16096,7 +16100,7 @@
   "4b3ae2362abf9fda": "WSL-backend",
   "40054beb65cb31c5": "(standard)",
   "d239ed7c6e542da6": "Endast WSL",
-  "7b098e9f4f483640": "Kör bara WSL-backenden. Nowo Code startar om när detta ändras.",
+  "a874a930979a1181": "Kör bara WSL-backenden. Better Code startar om när detta ändras.",
   "ba3bf51fa2a6ae22": "Kör endast WSL",
   "6a8d63ab52d247dd": "Använd Tailscale Serve för att exponera den här backenden via en HTTPS-URL i MagicDNS.",
   "98d6a6eacdf5ff2b": "Aktivera Tailscale HTTPS",
@@ -16119,8 +16123,8 @@
   "a353886ba6693ab7": "Auktoriserade klienter",
   "320abbac2c297ca3": "Aktivera nätverksåtkomst?",
   "e3f8e8aa11137a18": "Inaktivera nätverksåtkomst?",
-  "9d974fd3147b4ff9": "Låt dina andra enheter ansluta till Nowo Code via nätverket. Parkoppla enheter för att ge dem åtkomst. Nowo Code startas om.",
-  "ede6f4a5b62d9eb2": "Enheter som är anslutna via ditt lokala nätverk kopplas från. Befintliga tunnlar, som Nowo Connect eller Tailscale HTTPS, fortsätter att fungera. Nowo Code startas om.",
+  "00589f1ab1867de9": "Låt dina andra enheter ansluta till Better Code via nätverket. Parkoppla enheter för att ge dem åtkomst. Better Code startas om.",
+  "0fa76c254c6bfcc9": "Enheter som är anslutna via ditt lokala nätverk kopplas från. Befintliga tunnlar, som Better Connect eller Tailscale HTTPS, fortsätter att fungera. Better Code startas om.",
   "cbe80eca0e698d0a": "Starta om och aktivera",
   "2628614d596fcd69": "Starta om och inaktivera",
   "a2d5eb6f5a1d67ea": "Stänga av WSL och byta tillbaka till Windows?",
@@ -16129,12 +16133,12 @@
   "25514bc3306419ab": "Starta WSL-backenden",
   "05274816cd0b8669": "Köra bara WSL-backenden?",
   "c3e67c8230a47a12": "Aktivera Windows-backenden igen?",
-  "3e7daffda88a1233": "Nowo Code startar om med Windows-backenden. Trådar och projekt som öppnats mot WSL finns kvar säkert i distributionen och blir tillgängliga igen när du aktiverar WSL igen.",
-  "aae02fb65b5f1b60": "WSL-backenden stoppas. Trådar och projekt som öppnats mot WSL finns kvar säkert i distributionen, men de är inte tillgängliga i Nowo Code förrän du aktiverar WSL igen.",
-  "2b77c4ae8d7fea59": "Nowo Code startar om WSL-backenden på den nya distributionen. Sessioner som fortfarande körs på den nuvarande distributionen avbryts.",
+  "94d6408008daaa87": "Better Code startar om med Windows-backenden. Trådar och projekt som öppnats mot WSL finns kvar säkert i distributionen och blir tillgängliga igen när du aktiverar WSL igen.",
+  "8b0deba0dea1f9e1": "WSL-backenden stoppas. Trådar och projekt som öppnats mot WSL finns kvar säkert i distributionen, men de är inte tillgängliga i Better Code förrän du aktiverar WSL igen.",
+  "76112e4142931f68": "Better Code startar om WSL-backenden på den nya distributionen. Sessioner som fortfarande körs på den nuvarande distributionen avbryts.",
   "bf5ef5a44a36a059": "Köra WSL-backenden parallellt med Windows-backenden, eller stoppa Windows-backenden och bara använda WSL? Du kan ändra det senare i Inställningar.",
-  "aa692a58529e4767": "Nowo Code startar om och startar bara WSL-backenden. Dina projekt på Windows-sidan är inte åtkomliga förrän du stänger av det här igen.",
-  "8beaaa6739bf46de": "Nowo Code startar om och startar Windows-backenden igen parallellt med WSL.",
+  "e8c9135242950eb8": "Better Code startar om och startar bara WSL-backenden. Dina projekt på Windows-sidan är inte åtkomliga förrän du stänger av det här igen.",
+  "fb57adc53b220ba4": "Better Code startar om och startar Windows-backenden igen parallellt med WSL.",
   "033c5775e5fb5b00": "Använd endast WSL",
   "c920939b5c6dd8af": "Kör båda backendarna",
   "81c78109f4ae0e38": "Byt till Windows",
@@ -16163,10 +16167,10 @@
   "5efa21c55ba2ac54": "Den här anslutningen kan skapa åtkomstlänkar men kan inte visa auktoriserade klienter.",
   "40335d08877bc746": "Tillämpar…",
   "84fc63fcbcce915e": "Inaktivera Tailscale HTTPS?",
-  "cd3659b700a36fa1": "Nowo Code startar om den lokala backenden utan Tailscale Serve.",
+  "354bc32fbeba2ff2": "Better Code startar om den lokala backenden utan Tailscale Serve.",
   "336b538d6e55ed78": "Startar om…",
   "cd7ad8d91a063d09": "Konfigurera Tailscale HTTPS?",
-  "f935d48b45fb0e28": "Nowo Code startar om den lokala backenden med Tailscale Serve aktiverat och ber Tailscale att vidarebefordra HTTPS-trafik till den här backenden.",
+  "b2ba5487628bf478": "Better Code startar om den lokala backenden med Tailscale Serve aktiverat och ber Tailscale att vidarebefordra HTTPS-trafik till den här backenden.",
   "2a0148ea9068a814": "HTTPS-port",
   "7f4f2ba57d3d1c76": "Ange en port mellan 1 och 65535.",
   "82af9c66caf2f40c": "HTTPS-slutpunkt",
@@ -16198,9 +16202,13 @@
   "60edca873aeab5aa": "Databaserna håller fortfarande utrymme som frigjorts av historikrensning. Kör kommandot på varje dator för att återta det. Det startar om bakgrundstjänsten. Avsluta skrivbordsappen först om den är värd för miljön.",
   "63e94f9165c2d8be": [["amount"], " på ", ["environment"]],
   "5e566004b35a229c": ["Återtar ", ["amount"], " på ", ["environment"]],
-  "aadece5e53a5f6e1": ["Nowo Code där startar om och är tillbaka om cirka ", ["minutes"], " min."],
+  "50024851b4ae739e": [
+    "Better Code där startar om och är tillbaka om cirka ",
+    ["minutes"],
+    " min."
+  ],
   "891e6a0042a5823d": ["Kunde inte återta utrymme på ", ["environment"]],
-  "0dba1e87257ed78a": ["Startar om Nowo Code där. Det är offline i cirka ", ["minutes"], " min."],
+  "b419bb3e267063fc": ["Startar om Better Code där. Det är offline i cirka ", ["minutes"], " min."],
   "127d03b4d22e1c7e": ["Senaste försöket misslyckades: ", ["reason"]],
   "2b083cdcf213ce2f": "Återta",
   "32441d85d8403ba4": "Kopiera kommando",
@@ -16217,8 +16225,8 @@
     },
     "?"
   ],
-  "dd83451a2c5d85da": [
-    "Nowo Code på ",
+  "5efeee49abc9aa0d": [
+    "Better Code på ",
     {
       "i": 1,
       "v": "v"
@@ -16337,7 +16345,7 @@
   "e2ac02a6e1c73828": ["Kunde inte skicka ", ["signal"], "."],
   "ce6972cd8f367f64": ["Kunde inte skicka ", ["signal"]],
   "ffdd21efa04271ce": "Processen har redan avslutats",
-  "804cee9525964204": "Processen är inte en underprocess till Nowo-servern. Den kan redan ha avslutats.",
+  "04aae1f9da03a467": "Processen är inte en underprocess till Better-servern. Den kan redan ha avslutats.",
   "ed33043f6024489c": "Anslut en miljö för att se diagnostik.",
   "09dcfad3da6317c4": "Kontrollerar åtkomst till diagnostik…",
   "3eb589386105b027": "Aktiva processer",
@@ -16352,7 +16360,7 @@
   "d489f6ab9a0ef0cd": "Resurshistorik",
   "2f19f17367b3ab23": "Uppdatera resurshistorik",
   "cb4cf9fd738f6d4d": "CPU-tid",
-  "3a078eeaff5703a1": "Ungefärlig aktiv CPU-tid för Nowo-serverns rotprocess och dess underordnade processer under det valda fönstret. Den växer bara medan de samplade processerna använder CPU, och äldre sampel försvinner när fönstret flyttas.",
+  "9baafbf393b2ce3b": "Ungefärlig aktiv CPU-tid för Better-serverns rotprocess och dess underordnade processer under det valda fönstret. Den växer bara medan de samplade processerna använder CPU, och äldre sampel försvinner när fönstret flyttas.",
   "683c45c1912cd9de": "Sampel",
   "c3b9d0afcb711282": "Processampel som servern håller i minnet. Servern samplar bara medan diagnostiken är öppen, och detta nollställs när servern startar om.",
   "6fc1033f8bf7f4ed": "Intervall",
@@ -16562,9 +16570,9 @@
       }
     ]
   ],
-  "773e45dec4945135": [
+  "44be1d76638f6828": [
     ["label"],
-    ", på ditt Nowo Connect-konto, inte tillagd i den här appen. ",
+    ", på ditt Better Connect-konto, inte tillagd i den här appen. ",
     ["status"]
   ],
   "386326d53cb75a3d": [["status"], ". Länkar okända"],
@@ -16814,9 +16822,9 @@
   "82af8a0e0d14fc69": "Anpassad sök-URL",
   "31d7676b713825e4": "Använd %s där söktermerna ska stå.",
   "a34a786b38317a5a": "Ange en http- eller https-URL som innehåller %s. Sökningar använder DuckDuckGo tills dess.",
-  "90bc35e827ed7904": "När du klickar på en länk till en pull request öppnas den i Nowo Code. Stäng av för att öppna länkar till pull requests som vanliga länkar, hos din Git-värd.",
-  "1f7d6e0c5b48ff35": "Återställ Öppna pull requests i Nowo Code till standard",
-  "3d2e6484ac746c8a": "Öppna pull requests i Nowo Code",
+  "7fbb2721808985fc": "När du klickar på en länk till en pull request öppnas den i Better Code. Stäng av för att öppna länkar till pull requests som vanliga länkar, hos din Git-värd.",
+  "b62b21b550992b55": "Återställ Öppna pull requests i Better Code till standard",
+  "da39662e7cbeb76a": "Öppna pull requests i Better Code",
   "62017ef7b25bf4cd": "Enhetsinställningarna sparades inte i alla miljöer",
   "1fa14cc049b3d8bc": ["Kunde inte uppdatera ", ["environments"], "."],
   "b54d5742ca89d371": "Uppdatera",
@@ -17037,7 +17045,7 @@
   "0d1271defa812dae": "Öppna keybindings.json",
   "ba861fd9cbf4595e": "Anslut en miljö för att ändra kortkommandon.",
   "d2579ef5c9a5da83": "Den här anslutningen kan visa kortkommandon men inte ändra dem.",
-  "6bcc7072f575b0ae": "Nowo Code känner inte igen det här villkoret än. Det kan ändå sparas, men det kanske inte matchar om inte körmiljön tillhandahåller det.",
+  "89d1a64ee728e97c": "Better Code känner inte igen det här villkoret än. Det kan ändå sparas, men det kanske inte matchar om inte körmiljön tillhandahåller det.",
   "be1f3ea0fa490562": "Den senaste matchande bindningen vinner när båda villkoren kan gälla.",
   "bc73d7a0c9ccc021": "Rätta uttrycket ovan för att fortsätta redigera visuellt.",
   "7189314b73d9fe61": "Ej tilldelat",
@@ -17048,18 +17056,18 @@
   "30744965b7824336": "Av",
   "67b629d0f2dcabdb": "När jag ber om det",
   "7649181bd2173f19": "Automatisk",
-  "5779cbfffd440031": "Agenter skickar ingen återkoppling till Nowo-teamet.",
-  "e40e986cc2f8d862": "När du ber om det visar agenter en kort rapport om Nowo Code och skickar den till Nowo-teamet om du godkänner den.",
-  "0ef9f9c8126a1207": "Agenter rapporterar även problem med Nowo Code som de själva stöter på, till exempel ett Nowo-verktyg som misslyckats.",
+  "c0d6b2060e40b993": "Agenter skickar ingen återkoppling till Better-teamet.",
+  "c7a1c819b538dd83": "När du ber om det visar agenter en kort rapport om Better Code och skickar den till Better-teamet om du godkänner den.",
+  "edb059c7107099de": "Agenter rapporterar även problem med Better Code som de själva stöter på, till exempel ett Better-verktyg som misslyckats.",
   "9d32746c0e493ffb": "Beta",
   "305873990baf4738": "Gruppera trådar i sidofältet i projektmappar. Fästa trådar ligger överst, och Snoozade och Klara ligger under mapparna.",
   "ccc1e5c173b087a2": "Enkelt sidofält (gruppera per projekt)",
   "d15c3375b72fa1de": "Visa trådar i mappar på två rader: rubriken och därunder de objekt du placerar på sidofältets trådkort under Utseende.",
   "6601877529f4e924": "Mapprader på två rader",
-  "8526ec84392ca477": "Dela en tråd med en gäst som följer den live i en webbläsare och skickar meddelanden som du godkänner. Logga in på Nowo Connect för att använda gästlänkar.",
+  "b54bffb5774cd33d": "Dela en tråd med en gäst som följer den live i en webbläsare och skickar meddelanden som du godkänner. Logga in på Better Connect för att använda gästlänkar.",
   "8d64869059ad6f90": "Gästlänkar",
   "1c1929d5704758d3": "Länkade miljöer",
-  "ab251bf6cfe2531b": "Kör arbetsflöden i flera steg från filer i mappen workflows i serverns Nowo-hemkatalog. Öppna dem från kommandopaletten. När det är av körs inget i mappen; körningar väntar tills det slås på igen.",
+  "35d51a3b53a8b8bd": "Kör arbetsflöden i flera steg från filer i mappen workflows i serverns Better-hemkatalog. Öppna dem från kommandopaletten. När det är av körs inget i mappen; körningar väntar tills det slås på igen.",
   "b43641ed4dc3539a": "Arbetsflöden",
   "1740c3938dd7faa9": "Hur många överhoppade körningar varje arbetsflöde behåller i sin historik. Äldre överhoppade körningar tas bort; körningar som gjorde något behålls alltid.",
   "a8db80235fa5f820": "Återställ antal sparade överhoppade körningar till standard",
@@ -17068,12 +17076,12 @@
   "1fdf38562bbcf86e": "Visa ett förutsagt nästa meddelande i det tomma inmatningsfältet efter en omgång med Claude eller Codex. Tab använder det. Varje förslag är en extra cachad begäran i ditt abonnemang. Kräver Codex 0.165+. Claude-trådar uppdateras vid omstart.",
   "ab8c13ed56c1c28b": "Föreslå nästa prompt",
   "a9a30551ce8c448f": "Simlock-enhetsvärdar",
-  "5f58ba8c74934d79": "På en Mac klonas nya worktrees från en utcheckning som cachas i Nowo-hemmappen i stället för att varje fil skrivs. Använder Gits vanliga utcheckning när det inte går. Om du stänger av det tas cachen bort.",
+  "ed35d56ac06c34fe": "På en Mac klonas nya worktrees från en utcheckning som cachas i Better-hemmappen i stället för att varje fil skrivs. Använder Gits vanliga utcheckning när det inte går. Om du stänger av det tas cachen bort.",
   "eaa192350a5a77de": "Snabb utcheckning av worktree",
   "c883c4e2a030429c": "De valda datorerna använder olika lägen för återkoppling från agenter.",
   "81db114dcfa23e26": "Återkoppling från agenter",
-  "f7a274d638f80a2a": [
-    "Dela en tråd med en gäst som följer den live i en webbläsare och skickar meddelanden som du godkänner. Kräver Nowo Connect: logga in och länka den här datorn under",
+  "06396fc621bd45f9": [
+    "Dela en tråd med en gäst som följer den live i en webbläsare och skickar meddelanden som du godkänner. Kräver Better Connect: logga in och länka den här datorn under",
     " ",
     {
       "t": "Link",
@@ -17092,7 +17100,7 @@
     },
     ". När det är av startar inget nytt via en länk; pågående uppgifter slutförs."
   ],
-  "ce7fe9b66097388b": [
+  "fcabe077986b6fb8": [
     "Låt enhetspanelen hyra simulatorer och emulatorer från din egen",
     " ",
     {
@@ -17108,7 +17116,7 @@
       "i": 2,
       "c": "Enheter"
     },
-    ". En alfaversion som kan ändras eller sluta fungera. Nowo Code installerar aldrig Simlock."
+    ". En alfaversion som kan ändras eller sluta fungera. Better Code installerar aldrig Simlock."
   ],
   "3836976622328d61": "Vad agenter här får göra där",
   "b20c269e7ad96f42": "En agent får aldrig mer åtkomst där än sitt eget läge här. Utan full åtkomst kan den bara ändra trådar som den här länken startade, inte den datorns egna trådar, projekt eller inställningar.",
@@ -17196,7 +17204,7 @@
   "03860d65c4052ab5": "Kontrollerar vilka datorer som redan är länkade…",
   "6ae265d3fb660da8": "Kunde inte läsa in länkade miljöer",
   "0b6c86f601844b68": "Inga länkade miljöer",
-  "038b0e49818e3074": "Länka en annan dator som kör Nowo Code, till exempel en VPS, så att agenter här kan starta och styra trådar där.",
+  "8846255eba4bab21": "Länka en annan dator som kör Better Code, till exempel en VPS, så att agenter här kan starta och styra trådar där.",
   "193ef0f7d070bed2": [["via"], " kunde inte hämta en parkopplingskod från ", ["target"]],
   "bd3cdefd7c725f7f": "Ange dess adress och en parkopplingskod därifrån i stället.",
   "0e731b3862330fb5": "Kunde inte länka miljön",
@@ -17210,7 +17218,7 @@
     ["target"],
     " med full åtkomst och hämtar därför parkopplingskoden. Ingen kod att klistra in."
   ],
-  "73df4b6fdd547a07": "Från Delning och åtkomst där, eller nowo pair",
+  "af7e27efef95ad3b": "Från Delning och åtkomst där, eller better pair",
   "6cb06b0b48367329": ["Länka även ", ["target"], " tillbaka till ", ["source"]],
   "0af6c0790a164197": ["Agenter på ", ["target"], " kan då också arbeta på ", ["source"], "."],
   "390b19792f7b1601": [
@@ -17221,8 +17229,8 @@
     " avslutas också om den svarar."
   ],
   "0c2beb684fd0c722": [["label"], " svarade inte"],
-  "9734ca799c10a973": [
-    "Återkalla ”Nowo Code · …” under Delning och åtkomst på ",
+  "4a13c72341e1f4ec": [
+    "Återkalla ”Better Code · …” under Delning och åtkomst på ",
     ["label"],
     " för att avsluta sessionen där också."
   ],
@@ -17242,13 +17250,13 @@
   "0437f14dc850d81d": ["Belastningsinställning för ", ["environment"]],
   "a49a651079f9664d": "Nya trådar i delade projekt startar på den dator som har mest ledig CPU och minne, viktat efter varje dators inställning.",
   "eee9cceb562f819c": "Det gick inte att ändra inställningen.",
-  "629f084c3dce9f9d": "Kör agenter på den här datorn. Stäng av för att bara använda Nowo Code med fjärrmiljöer.",
+  "0f2a6bfe655263e8": "Kör agenter på den här datorn. Stäng av för att bara använda Better Code med fjärrmiljöer.",
   "6dae9abc78e31699": "Avstängd. Agenter körs bara i fjärrmiljöer.",
   "c876a52d35e9bda6": "Lokal miljö",
   "98f22d2462790e6b": "Stänga av den lokala miljön?",
   "b0923967c1b81c03": "Aktivera den lokala miljön?",
-  "706043e369f52d1a": "Nowo Code startar om utan att köra en server på den här datorn. Agenter och terminaler som körs här stoppas, och andra enheter kan inte längre ansluta till den här datorn. Dina projekt, din historik och dina fjärrmiljöer påverkas inte.",
-  "a361c40e4a8cea46": "Nowo Code startar om och börjar köra en server på den här datorn igen.",
+  "036c62cc17b9f8c8": "Better Code startar om utan att köra en server på den här datorn. Agenter och terminaler som körs här stoppas, och andra enheter kan inte längre ansluta till den här datorn. Dina projekt, din historik och dina fjärrmiljöer påverkas inte.",
+  "9ab3496dfdb43ed0": "Better Code startar om och börjar köra en server på den här datorn igen.",
   "ad4c0dc7cb149010": "Starta om och stäng av",
   "6cf55bab5d92fa90": "Starta om och aktivera",
   "cf6dd5eb5d624b4b": "Mikrofoner, föredragen först",
@@ -17278,13 +17286,13 @@
   "9c44d877725e13a7": "Anslut till din server från din telefon eller surfplatta.",
   "a70037f5ab490816": ["Länk till ", ["store"]],
   "cdcdc54a444a3636": "Skanna med telefonens kamera.",
-  "b7cf25922ba007e7": [
+  "509273a5cd04e421": [
     "Vi rekommenderar inte att du hanterar flera ",
     {
       "i": 1,
       "v": "v"
     },
-    "-konton i Nowo Code.",
+    "-konton i Better Code.",
     " ",
     {
       "t": "a",
@@ -17292,7 +17300,7 @@
       "c": "Mer info"
     }
   ],
-  "5255de905d578f32": "Systemaviseringar när en tråd blir klar, misslyckas eller behöver indata eller godkännande. Gäller den här enheten medan Nowo Code är öppen.",
+  "cb519566f5d0eac9": "Systemaviseringar när en tråd blir klar, misslyckas eller behöver indata eller godkännande. Gäller den här enheten medan Better Code är öppen.",
   "8f3543ce0f2efc8f": "Aviseringar kräver en webbläsare som stöds via HTTPS, eller skrivbordsappen. Endast ljud är fortfarande tillgängligt.",
   "ef17f1556922239b": "Aviseringar är inte tillgängliga i den här webbläsaren. Endast ljud är fortfarande tillgängligt.",
   "9ee6f063bf6f5ed6": "Tillåt aviseringar i webbläsarens eller systemets inställningar och välj sedan det här alternativet igen. Endast ljud är fortfarande tillgängligt.",
@@ -17336,10 +17344,10 @@
   "1b183aaa62d2de13": "Kommandon som körs i projektets utcheckning eller dess worktree, med valfria kortkommandon.",
   "ad1f1aefc728e522": "Olika åtgärder i olika utcheckningar",
   "05cca2c86b13b183": "Begränsa urvalet ovan till en utcheckning för att redigera dess lista. Om du lägger till en åtgärd här läggs den till i varje vald utcheckning.",
-  "a64f5d2a59c2f4a8": "nowocodexd.json är ogiltig",
-  "85449e42a527c51e": "Det finns en nowocodexd.json i den här utcheckningen men den kan inte tolkas, så alla åtgärder och ikoner den deklarerar ignoreras. Kontrollera JSON-syntaxen och ikonvärdena.",
+  "1fcd0ab2cdeae548": "bettercode.json är ogiltig",
+  "da1dca48ee426d36": "Det finns en bettercode.json i den här utcheckningen men den kan inte tolkas, så alla åtgärder och ikoner den deklarerar ignoreras. Kontrollera JSON-syntaxen och ikonvärdena.",
   "df4cf566c6d08a4b": "Importera skript",
-  "51100147602d8db4": "Importera från nowocodexd.json",
+  "c95363de1cb2d0cc": "Importera från bettercode.json",
   "84f1752d64c3152e": "Lägg till åtgärder som den här utcheckningen deklarerar utan att redigera dem först.",
   "3b893da0373ab50e": "Lägg till åtgärd",
   "7802c1a28d81ded4": "Leverantören är inte tillgänglig i den här miljön.",
@@ -17356,7 +17364,7 @@
   "0f9de8001f153304": "Automatisk (blandad)",
   "3ce0179b0a9e5c69": "Inga leverantörer tillgängliga",
   "aee9e20e0eff89be": "Var nya trådar i det här projektet startar.",
-  "35f7d04da9628a83": "Var nya trådar startar. Projekt och deras nowocodexd.json kan åsidosätta det.",
+  "16a4249dc6d2298c": "Var nya trådar startar. Projekt och deras bettercode.json kan åsidosätta det.",
   "7e8a1d4610743a59": "Återställ standardarbetsyta till standard",
   "8a0d63098b57730b": "Standardarbetsyta",
   "8c7ad7f810c97e18": "Inte tillgänglig",
@@ -17387,7 +17395,7 @@
   "2d16a9e7dc76fa4f": "Standardmetod för merge av pull requests",
   "6654edf7c3238f59": "Senast vald",
   "79f4de2e5f7f5a95": "Hur nya worktrees i det här projektet fyller i Git-submoduler.",
-  "b58cd08bb6c0ed7b": "Hur nya worktrees fyller i Git-submoduler. Projekt och deras nowocodexd.json kan åsidosätta det.",
+  "3f80796fe550e60e": "Hur nya worktrees fyller i Git-submoduler. Projekt och deras bettercode.json kan åsidosätta det.",
   "cd0d6666e9f8a577": "Återställ submoduler i worktrees till standard",
   "c6cf90f7bf8cd51f": "Worktree-submoduler",
   "2c2b437431e4cd1d": "Inga leverantörer tillgängliga",
@@ -17504,12 +17512,12 @@
   "010aab97503c9cb2": "Det gick inte att återkalla godkännandet",
   "4a9a62174b3b0632": ["Återkalla godkännandet av kommandot ", ["kind"]],
   "6bf1a44aeca7a170": ["Godkänn kommandot ", ["kind"]],
-  "39fe03a0ac420c02": [
+  "56169605dca3a202": [
     "Projektets ",
     {
       "t": "code",
       "i": 1,
-      "c": "nowocodexd.json"
+      "c": "bettercode.json"
     },
     " förbereder worktree-trådar med egna kommandon. De körs på den här miljöns dator med dina behörigheter, och bara så som de godkänts här: ett kommando vars text ändras behöver godkännas igen."
   ],
@@ -17749,7 +17757,7 @@
   "49c842ce00271970": "Sökväg till Kiro CLI-binären.",
   "8c50f508a32ef536": "Sökväg till Muse Code-binären i den här miljön. Logga in med muse login på den värden.",
   "55c5e772a15a272b": "Sökväg till OpenCode-binären.",
-  "c4668714e8951496": "Lämna tomt för att låta Nowo Code starta servern vid behov.",
+  "20bd9e87de4d5f41": "Lämna tomt för att låta Better Code starta servern vid behov.",
   "85ed7d87f9d82e97": "Lagras separat på värden.",
   "05100e67460b0231": "Sökväg till binären för kodagenten Pi.",
   "0cd1d572e8d4d0de": "Extra CLI-argument som skickas till pi --mode rpc när sessionen startar.",
@@ -17797,7 +17805,7 @@
   "e466d65f3252de93": ["Kunde inte uppdatera ", ["provider"]],
   "f3d22b20bb1626fd": "Leverantörens uppdateringskommando kunde inte startas.",
   "bf8dc75bfb03ff52": "Kunde inte uppdatera leverantörsinstansen",
-  "ce5c6bf3f44985f0": "Miljön stöder inte den här inställningen. Uppdatera Nowo Code där.",
+  "a92b44ba863a8780": "Miljön stöder inte den här inställningen. Uppdatera Better Code där.",
   "169deb753849aaea": ["Ta bort leverantörsinstansen ", ["provider"], "?"],
   "c7cbf68c5346e288": "Kunde inte ta bort leverantörsinstansen",
   "e2b388715f77b641": "Leverantören togs bort, men hanterade filer finns kvar",
@@ -17900,7 +17908,7 @@
   "400a0f9306c4cf67": "Renderare",
   "c087e1da0dc9378b": "Electrons hjälpprocess",
   "3cbac41eddac50a5": "Övervakare",
-  "bff9d5ebfdbd3658": "Nowo-process",
+  "7d92039e689df08c": "Better-process",
   "addc78bb457301d6": "Lagringsbyte",
   "dbcb24b060cb8669": "Logiska byte",
   "002cdca641ce0cb6": "Alla I/O-byte",
@@ -18030,7 +18038,7 @@
   "cd6fd6913adfa373": "Antal",
   "4d05417a58dd4fc2": "Ingen instrumenterad I/O i applikationen har registrerats än.",
   "ca04162de1fbce83": "Uppdatera telemetriögonblicksbild",
-  "caee7a21f7c49855": "Nowo:s systemavtryck",
+  "6057f1e4db8776e3": "Better:s systemavtryck",
   "68adbf70a881158a": "Aktiva inbyggda räknare för servern, leverantörer, terminaler, skrivbordsprocesser och själva övervakaren.",
   "d8aa38c63052c605": "Försök starta övervakaren igen",
   "1486685f8451aff4": "Värdens tillstånd",
@@ -18047,8 +18055,8 @@
     }
   ],
   "e3f32bcf2e8f7f4e": "Logiska byte per åtgärd",
-  "0a503108f1be9dbb": "Inbyggda räknare visar vilken process som läser eller skriver. De här räknarna på applikationsnivå identifierar kända Nowo-åtgärder så att processtoppar kan kopplas till specifika lagrings- och loggningsvägar.",
-  "56a297fb9988c64e": "Godkännande för nya enheter är avstängt, så en återkallad enhet som är inloggad på ditt Nowo Connect-konto kan ansluta igen på egen hand.",
+  "d21fe3623839b85a": "Inbyggda räknare visar vilken process som läser eller skriver. De här räknarna på applikationsnivå identifierar kända Better-åtgärder så att processtoppar kan kopplas till specifika lagrings- och loggningsvägar.",
+  "0258fc2b06821a0e": "Godkännande för nya enheter är avstängt, så en återkallad enhet som är inloggad på ditt Better Connect-konto kan ansluta igen på egen hand.",
   "080160002915c666": "Kräv godkännande för nya enheter",
   "73dd0f86f5363431": "Enheten måste godkännas här innan den kan ansluta igen.",
   "7df42b68a7c35187": ["Återansluter: ", ["error"]],
@@ -18056,8 +18064,8 @@
   "217b8df0fc8e3f8c": "Urklipps-API:t är inte tillgängligt vid kopiering av MCP-URL:en.",
   "1cd9f4b9279781b9": "Kunde inte kopiera MCP-URL:en till urklipp.",
   "874677ba5dd6e121": "MCP-URL kopierad",
-  "92704459308a72fe": [
-    "Lägg till den i en agent, t.ex. claude mcp add --transport http nowo ",
+  "b39b9b90d6a5643c": [
+    "Lägg till den i en agent, t.ex. claude mcp add --transport http better ",
     ["url"]
   ],
   "2fb402f2177b704f": "Kunde inte kopiera MCP-URL",
@@ -18076,7 +18084,7 @@
       }
     ]
   ],
-  "fe539ca34dea0bc8": ["Servern ", ["label"]],
+  "3f3c740b663b4c20": ["Servern ", ["label"]],
   "7c16da895b8f6c2a": "Uppdatera",
   "b0c86b3130480d20": ["Stäng av ", ["label"]],
   "84cc62623bcaa084": ["Slå på ", ["label"]],
@@ -18089,45 +18097,45 @@
     "Tunneln är ansluten. Ge denna URL till en molnbaserad agent, till exempel ChatGPT: ",
     ["url"]
   ],
-  "bacf4508415bf8ea": [
-    "Nowo Connect kan inte nås just nu. En molnbaserad agent kan använda denna URL när tunneln fungerar igen: ",
+  "7595008c552487c7": [
+    "Better Connect kan inte nås just nu. En molnbaserad agent kan använda denna URL när tunneln fungerar igen: ",
     ["url"]
   ],
   "1172f362d3063199": ["Ge denna URL till en molnbaserad agent, till exempel ChatGPT: ", ["url"]],
   "f43cde9caafdd870": ["Ge denna URL till en agent som körs på den här datorn: ", ["url"]],
   "b1c1013f48732aec": ["Ge denna URL till en agent som kan nå den här miljön: ", ["url"]],
-  "581fbad802c1c151": "Aktivera Nowo Connect",
-  "ceb3b15b2911d58c": "Din session har inte behörighet att hantera åtkomst till Nowo Connect.",
-  "ef5b3bf47112389a": "Nowo Connect länkat",
-  "76438a1475a25d6c": "Nowo Connect-tunneln inaktiverad",
-  "d4e04db652c76807": "Nowo Connect avlänkat",
-  "9e6684a6ad6c8bc7": "Miljön är tillgänglig via Nowo Connect.",
+  "73e758137c22f202": "Aktivera Better Connect",
+  "1462a824fca3f656": "Din session har inte behörighet att hantera åtkomst till Better Connect.",
+  "782ae90e2d7f7b6c": "Better Connect länkat",
+  "39d10da1dcc58c6c": "Better Connect-tunneln inaktiverad",
+  "9df71efe3f065911": "Better Connect avlänkat",
+  "7325c9dcb409b621": "Miljön är tillgänglig via Better Connect.",
   "5fe066e3511629ad": "Den hanterade tunneln togs bort. Publicering av agentaktivitet är fortfarande på.",
-  "0225d67c78c49cd6": "Miljön är inte längre tillgänglig via Nowo Connect.",
+  "b3a277c4b7caca9d": "Miljön är inte längre tillgänglig via Better Connect.",
   "5039c51daa949346": "Agentaktivitet aktiverad",
   "bb7518996f4e5b4a": "Agentaktivitet inaktiverad",
   "1dd3bbf9648270cd": "Miljön slutar publicera agentaktivitet.",
   "9e1e1979787e6e67": "Webhooks hålls kvar i offlineläge",
   "2cab47bc07d1607d": "Webhooks hålls inte längre kvar",
-  "99e526eb432f811d": "Nowo Connect behåller webhook-begäranden i upp till 24 timmar medan miljön är offline.",
+  "0c057c8e8643ebc1": "Better Connect behåller webhook-begäranden i upp till 24 timmar medan miljön är offline.",
   "286fdd2dd3d73246": "Begäranden till en miljö som är offline misslyckas nu. Det som redan hålls kvar levereras ändå.",
-  "effff1da54ae35e1": "Logga in för att göra miljön tillgänglig för dina andra enheter via Nowo Connect.",
-  "a02db13cb07c3e70": "Miljön togs bort från Nowo Connect. Slå på den för att länka den igen.",
-  "d3a29dcc4270d5ff": "Nowo Connect är på, men andra enheter kan inte nå den här miljön.",
-  "bc1de2f1cbcbf9c5": "Nowo Connect är på. Nåbarheten har inte kontrollerats än.",
-  "355896834d5c1685": "Nowo Connect är inte synkroniserat. Miljön är bara länkad för att publicera agentaktivitet, så andra enheter kan inte ansluta. Slå på Nowo Connect för att reparera det.",
-  "026684246a00f983": "Miljön togs bort från Nowo Connect. Kör `nowo connect link` på värden för att länka den igen.",
-  "149749d782869273": "Kör `nowo connect link` på värden och starta sedan om Nowo Code där.",
+  "5ef786198eb61a2a": "Logga in för att göra miljön tillgänglig för dina andra enheter via Better Connect.",
+  "e17853fe589f1cb1": "Miljön togs bort från Better Connect. Slå på den för att länka den igen.",
+  "5acc0214b6ff0241": "Better Connect är på, men andra enheter kan inte nå den här miljön.",
+  "57cb9216e16368fd": "Better Connect är på. Nåbarheten har inte kontrollerats än.",
+  "47d354ab669cae04": "Better Connect är inte synkroniserat. Miljön är bara länkad för att publicera agentaktivitet, så andra enheter kan inte ansluta. Slå på Better Connect för att reparera det.",
+  "bab9e14e56c9794c": "Miljön togs bort från Better Connect. Kör `better connect link` på värden för att länka den igen.",
+  "520a12b9487e27c8": "Kör `better connect link` på värden och starta sedan om Better Code där.",
   "6e2e0ba1e1976ebf": "Logga in för att skicka aktivitet till mobilaviseringar och liveaktiviteter.",
-  "b68f48077f9c94d6": "Skicka aktivitet till mobilaviseringar och liveaktiviteter utan Nowo Connect.",
+  "cd06045dfe06c295": "Skicka aktivitet till mobilaviseringar och liveaktiviteter utan Better Connect.",
   "d7034d415686736e": "Publicera agentaktivitet till mobilklienter",
-  "97617e8f9c54748e": "Behåll webhook-begäranden i upp till 24 timmar medan miljön är offline och leverera dem sedan. Av: Nowo Connect vidarebefordrar bara begäranden och lagrar ingenting.",
+  "5c35343a84691b53": "Behåll webhook-begäranden i upp till 24 timmar medan miljön är offline och leverera dem sedan. Av: Better Connect vidarebefordrar bara begäranden och lagrar ingenting.",
   "5f669fd5872b89f4": "Håll kvar webhook-begäranden medan miljön är offline",
-  "290a6defd109be3f": "Kräv godkännande för nya Nowo Connect-enheter",
+  "c99d4ac8a68fa243": "Kräv godkännande för nya Better Connect-enheter",
   "3bcb3fc1a1c35db7": "Din session har inte behörighet att hantera åtkomst.",
-  "0899f6d5af853881": "Nowo Connect",
+  "a1d6c2ccb20dc9b0": "Better Connect",
   "74e07ef595e2da40": "Parkoppla den här anslutningen med både behörigheterna Visa relä och Hantera relä för att redigera de här inställningarna.",
-  "3a463b5018dd31aa": "Klicka på ”Lägg till miljö” för att parkoppla en annan miljö, eller anslut en från Nowo Connect.",
+  "18abcafbe84daaa4": "Klicka på ”Lägg till miljö” för att parkoppla en annan miljö, eller anslut en från Better Connect.",
   "65bd4de1da736b95": "Klicka på ”Lägg till miljö” för att parkoppla en annan miljö.",
   "a7f525695195f5b3": "Byt namn…",
   "579a261154e2db62": "Kopiera MCP-URL",
@@ -18227,7 +18235,7 @@
   "4f24fa4f183c947d": "Ogiltigt intervall",
   "20ff7cde5d7004c3": "Ange ett intervall på minst en minut.",
   "5e234c337a1af33b": "En gång är inte tillgängligt här",
-  "c3d6cf0f7bc9b3a1": "Den här miljön kör en äldre version av Nowo Code. Uppdatera den för att schemalägga en engångsuppgift, eller välj ett annat schema.",
+  "b6544e50f32962aa": "Den här miljön kör en äldre version av Better Code. Uppdatera den för att schemalägga en engångsuppgift, eller välj ett annat schema.",
   "99799e968e7056d2": "Sökväg till utcheckningen krävs",
   "cab08d42617e77cc": "Ange sökvägen till utcheckningen som ska köras i.",
   "e9cb2528597b7ea5": "Kunde inte spara den schemalagda uppgiften",
@@ -18371,8 +18379,8 @@
   "64f4418aeb64d5dc": "Lägg till ett 1Password-konto och välj det sedan som källa för en leverantörsvariabel.",
   "89f807b5e63060fe": "Växla kontots synlighet",
   "c65abbd37077ac5b": ["Leverantör som inte stöds (", ["kind"], ")"],
-  "63d2629f7ced9596": [
-    "Uppdatera Nowo Code på ",
+  "4288eb11a1da18b2": [
+    "Uppdatera Better Code på ",
     {
       "i": 1,
       "v": "v"
@@ -18705,7 +18713,7 @@
   ],
   "f21837892a7c1322": "Se dina agenter, importera projekt och konfigurera din telefon.",
   "4caaafb5bd6e5556": "Juridiskt",
-  "172087de7459d198": "Meddelanden för beroenden, resurser och valfria verktyg som Nowo Code använder.",
+  "76ffbb857ff31c48": "Meddelanden för beroenden, resurser och valfria verktyg som Better Code använder.",
   "e39a57514be028e9": "Granska",
   "7c0512387c3a42ea": "Stable",
   "3476687eaa175b32": "Nightly",
@@ -19052,7 +19060,7 @@
   "7c4ba57761477cff": "Kunde inte tillåta fångst av apptext",
   "f39eb68f8fe1edc6": "Kunde inte kontrollera kortkommandot.",
   "33de3826e1268c6a": "Tryck på ditt kortkommando. Esc avbryter.",
-  "d447cd5efab01bfb": ["Nowo Code använder redan detta för ”", ["command"], "”."],
+  "b1b49b158960df0c": ["Better Code använder redan detta för ”", ["command"], "”."],
   "eb34ce091b425e55": "Kontrollerar kortkommandot…",
   "8babdbdd84de9c84": "Redo att spara.",
   "3f6cbae9912730a2": "Prova ett kortkommando som Ctrl+Shift+2.",
@@ -19091,7 +19099,7 @@
   "2d192f49e02b8859": "Åtkomst",
   "17c269657b2c23a1": "Kortkommando",
   "1815b62081d354ef": "Installera tillägget",
-  "ec2416edd91bd272": "Med GNOME-tillägget för Nowo Code kan du fånga andra fönster och ta in dem i ditt utkast. Logga ut en gång efter installationen.",
+  "33ad229789e13e23": "Med GNOME-tillägget för Better Code kan du fånga andra fönster och ta in dem i ditt utkast. Logga ut en gång efter installationen.",
   "08a52827eb121ee5": "Tillägget är installerat",
   "82803d4b15897dd5": "Spara ditt arbete och logga sedan ut och in igen. Din konfiguration väntar här.",
   "7fa9827113b721e0": "Uppdatera tillägget",
@@ -19099,13 +19107,13 @@
   "c0b46f14d6e28750": "Tillåt GNOME-tillägg",
   "18d968335ebca0e2": "Öppna GNOME Extensions och slå på tillägg, och kontrollera sedan igen.",
   "9f3f07294dea7d56": "Aktivera tillägget",
-  "006fc64a8f5ecbd0": "Aktivera Nowo Code SnapShots för att börja fånga fönster.",
+  "9a43ac261929139f": "Aktivera Better Code SnapShots för att börja fånga fönster.",
   "a89203266254bb69": "Skärmfångsten är redo",
   "f9e09253d998c3a3": "Välj sedan ditt kortkommando.",
   "76a265aaea458a65": "Automatisk fångst är inte tillgänglig",
   "a34017c7bb90d72b": "Använd Ta ögonblicksbild i kommandopaletten för att välja ett fönster.",
   "9368ba432b822921": "Kunde inte konfigurera tillägget",
-  "45b8cc5290d49e58": "Kontrollera Nowo Code SnapShots i GNOME Extensions och försök sedan igen.",
+  "3267fb5c1bc9f3d1": "Kontrollera Better Code SnapShots i GNOME Extensions och försök sedan igen.",
   "b330a212b79494e3": "Vi försöker igen",
   "b2ade4e31e35e148": "Kunde inte kontrollera ögonblicksbilder. Försök igen för att fortsätta.",
   "40ad1b4baf743921": "Kontrollera åtkomst för skärmfångst",
@@ -19114,7 +19122,7 @@
   "0cc7fef8947a1735": "Försök installera om fångsthjälpen och kontrollera sedan igen.",
   "09b4a36d585552d2": "Uppdatera fångsthjälpen",
   "b360e6afc4560223": "Tillåt ögonblicksbilder",
-  "1d61bd819a8b363f": "Med Nowo Codes fångsthjälp kan du fånga andra appar och återgå till ditt utkast. Den ingår i Nowo Code.",
+  "b09d1b7f0c48feb5": "Med Better Codes fångsthjälp kan du fånga andra appar och återgå till ditt utkast. Den ingår i Better Code.",
   "1c17416799e52ded": "Välj ett fönster varje gång",
   "83c414f0c86928ae": "Ditt skrivbord stöder inte automatisk fångst. Du väljer i stället vilket fönster som ska fångas.",
   "f23678ed61f02362": "Ditt skrivbord kan be om behörighet första gången du fångar.",
@@ -19145,7 +19153,7 @@
   "065d4e8c98bf7fd1": "Installera om hjälpen",
   "96f626130ea0ccc5": "Skärmfångsten behöver åtgärdas. Gå tillbaka för att kontrollera åtkomsten.",
   "435b1ca4e061c17d": "Kunde inte slutföra det här steget. Försök igen eller se Avancerat för hjälp.",
-  "1be8a7a902d6a4bf": "Ingår i Nowo Code. Ingen nedladdning behövs.",
+  "ea4a7d6064c26541": "Ingår i Better Code. Ingen nedladdning behövs.",
   "e67452f247cc5272": "Inaktivera tillägget",
   "199401965e68b97b": "Ta bort fångsthjälpen",
   "1da20f6040c60f86": [
@@ -19563,7 +19571,7 @@
   "4d6851557ad60082": "Ej committade ändringar",
   "768b9a26068535b1": "Redigerade spårade filer",
   "80efb3b748eec039": [["counts"], " på alla datorer"],
-  "0afdd9e46b3804db": "Mapp där nya worktrees skapas, på valfri enhet, till exempel D:\\worktrees eller ~/worktrees. Befintliga worktrees ligger kvar där de är. Lämna tomt för att använda Nowo-hemmappen.",
+  "68c91b4a6987051a": "Mapp där nya worktrees skapas, på valfri enhet, till exempel D:\\worktrees eller ~/worktrees. Befintliga worktrees ligger kvar där de är. Lämna tomt för att använda Better-hemmappen.",
   "d8db23c37e3b4683": "Återställ plats för worktrees till standard",
   "06488e13efb35ebc": "Plats för worktrees",
   "95e2dbc011342486": ["Minska ", ["label"]],
@@ -19955,7 +19963,7 @@
   "2d5c2ae988aab0e2": "Temafilen är ogiltig.",
   "e0dba26c06830eb7": "Välj filer",
   "7a0519cb192a9918": "Läser…",
-  "4481972ca9867a91": "Släpp .json-filer från Nowo Code eller VS Code",
+  "15a1abb87716df90": "Släpp .json-filer från Better Code eller VS Code",
   "d9b33fc9ec6e71e5": "Lägg till ett tema",
   "bd980445dcea2bc1": "eller importera en fil",
   "00980f2deaad3a4c": "Tema-JSON",
@@ -20154,7 +20162,7 @@
   ],
   "203b0c7de6b8a59b": ["Byta till ", ["label"], "?"],
   "b12bea69716ccd10": "Appens uppdateringar är avstängda här, så installera om den själv för att byta.",
-  "003c4f32aaa6c824": "Om Nowo Code inte öppnas igen efter omstarten öppnar du det igen.",
+  "e6a33ff7d8fccd85": "Om Better Code inte öppnas igen efter omstarten öppnar du det igen.",
   "af1ffbe630449b72": ["Byt till ", ["label"]],
   "3f2a49a89d19f97d": [
     "Byt till ",
@@ -20407,7 +20415,7 @@
   "d0e96f3fe761fab8": "Anpassad API-slutpunkt",
   "8666717172688da8": "Kontrollerar leverantörsstatus",
   "e855a298a345f695": "Väntar på att servern rapporterar detaljer om installation och autentisering.",
-  "21ce13c5aea4112e": "Leverantören är installerad men inaktiverad för nya sessioner i Nowo Code.",
+  "c02a47fb2e072e1c": "Leverantören är installerad men inaktiverad för nya sessioner i Better Code.",
   "0e32cc7d63961210": "Hittades inte",
   "f07b905ec4f8c3cb": "CLI:t hittades inte i PATH.",
   "08edaeb8f59af541": ["Inte autentiserad · ", ["method"]],
@@ -20470,7 +20478,7 @@
   "ef28651b439c7ef2": "Sparad på den här enheten. Välj Alla projekt för att ändra den.",
   "4bec371d2bc40155": "Blandat bland valda miljöer",
   "3e5dfaef8d5cc08a": "Åsidosatt för det här projektet",
-  "5998b49e81286362": "Ärvt från repots nowocodexd.json",
+  "70e09c1c7d763338": "Ärvt från repots bettercode.json",
   "c4477849dc0359c1": "Ärvt från miljön",
   "84fa83b8efce4497": ["Ärvt från ", ["environment"]],
   "c57cf74f4032f4ac": "Angivet i miljön",
@@ -20546,7 +20554,7 @@
   "87826b0c9c56666e": "dölj verktygsanrop kommandon redigeringar sökningar arbetslogg aktivitet tyst chatt zen bara slutliga svar",
   "c5fe746ec731243f": "tillgänglighet a11y skärmläsare nvda jaws voiceover orca skärmläsaren tal meddela läs upp meddelanden aktivitet steg",
   "6a6e92b79568d715": "tillgänglighet a11y skärmläsare nvda jaws voiceover orca skärmläsaren fönstertitel fliktitel alt tab aktivitetsfält trådstatus ordning arbetar godkännande",
-  "9685014dbc68b1c5": "beta dela gäst bjud in länk kollega titta nowo connect tunnel",
+  "d534ac4ccb5f5b22": "beta dela gäst bjud in länk kollega titta better connect tunnel",
   "5100b41c18d510a4": "beta länka en annan dator vps peer agenter arbetar där delegera",
   "250a9fc4b7e8bbda": "beta arbetsflöde workflow beständiga körningar automatisering steg schema webhook mapp",
   "ad9c3407cab83d7a": "arbetsflöde historik lagring ta bort gamla överhoppade körningar webhook workflow history retention skipped runs",
@@ -20597,7 +20605,7 @@
   "97da9f198299a802": "balanserad prestanda batterisparläge avancerat git fetch leverantör hälsa uppdatera värd ström övervakning inaktiv policy",
   "2daed4667c7dad3b": "standard arbetsyta läge utkast lokal worktree",
   "bc2c491bd598d957": "Submoduler",
-  "1f0ceb8bafb3480a": "git undermodul init rekursiv toppnivå ingen worktree nowocodexd.json submodule",
+  "408742b3f3a78358": "git undermodul init rekursiv toppnivå ingen worktree bettercode.json submodule",
   "1e665270ce85b8a5": "Starta från fjärrgrenen",
   "67470327cb21eb7f": "nya worktrees startar fjärr origin senaste hämtade gren lokal",
   "00c6864b8b2efc98": "Lägg till projekt startar i",
@@ -20611,7 +20619,7 @@
   "d503b7b5c884e329": "genererade trådtitlar prompt anpassad stil namngivning byt namn generera om",
   "4a586e2689f2d497": "om sök efter uppdateringar ladda ner installera uppgradera version",
   "44d8a71d6a8af6ff": "versionskanal stabil latest nightly förhandsversion",
-  "85633d87a99a9dfe": "Kommandot nowo",
+  "7a18fe6a2535008e": "Kommandot better",
   "53950e7deed2d40e": "cli terminal skal sökväg installera kommandorad",
   "91b2507cf21becbe": "Mobilapp",
   "9fd00997254ee3c0": "telefon surfplatta iPhone iPad iOS Android App Store Google Play QR",
@@ -20619,7 +20627,7 @@
   "52cc0414cbdbfbcf": "introduktion konfiguration första start kom igång agenter importera projekt",
   "4a235d1b7925d25e": "OTel OTLP telemetri export slutpunkter loggar spår mätvärden Grafana",
   "ed563ada609c0b4a": "loggar spår processer resurshistorik fel spans cpu minne",
-  "9baab804b22dceed": "rapport bugg problem nowo team skicka återkoppling agenter verktyg automatiskt när jag ber om det",
+  "3988fc2c4e0e9a8c": "rapport bugg problem better team skicka återkoppling agenter verktyg automatiskt när jag ber om det",
   "5201b8c26ff58c79": "kortkommandon snabbtangenter kommandon tangentbindningar json",
   "fd99201d73f2bd1d": "fönster fånga skärmbild",
   "e3a45cb8f4591ace": "Ta med apptext",
@@ -20667,7 +20675,7 @@
   "6dcb9d27a381bc78": "pull request pr guidad granskning guide rundtur beta experimentell",
   "e8e2f9a0ecbe0493": "pull request pr guidad granskning guide sammanfattning underhållare",
   "2188f8c4a49df39f": "pull request pr guidad granskning guide inställningar smak prompt anpassad",
-  "c76a063023188471": "kommandon skript konfiguration kör dev-server utcheckning worktree nowocodexd.json importera",
+  "e3444c0cee0accd6": "kommandon skript konfiguration kör dev-server utcheckning worktree bettercode.json importera",
   "fa837fdbe5649031": "spårade mappar multi repo arbetsyta code-workspace skanna om lägg till mapp",
   "56530cce23d87a06": "Miljöns ikon",
   "1101a5eddb2993e3": "dator symbol sidofält mac mini studio laptop skrivbord server moln vm",
@@ -20676,18 +20684,18 @@
   "9664d6196205ab00": "exponera backend fjärr parkoppling lokal dator gränssnitt värd starta om",
   "e40a92cba662a890": "serve magicdns slutpunkt fjärr säkert nätverk",
   "da569a02e37e8e7a": "windows subsystem linux distro andra server projekt stoppa windows backend starta om bara wsl",
-  "f34c4fd7652320ea": "hanterad tunnel moln andra enheter fjärr tunnlar gräns nowo chat",
+  "2934b8b91ccdab96": "hanterad tunnel moln andra enheter fjärr tunnlar gräns better chat",
   "cbd886a9eb4918dc": "MCP-URL",
   "7d0153532b939385": "externa agenter chatgpt claude codex molnbaserad bot oauth server adress kopiera",
-  "c660da2ee1927bfa": "nowo connect enheter godkänn neka lita på återkalla parkopplingskod säkerhet konto",
+  "616ea1b962d3122b": "better connect enheter godkänn neka lita på återkalla parkopplingskod säkerhet konto",
   "8ff171e5aaff7018": "Håll kvar webhooks i offlineläge",
-  "c28f63a2c6f0c068": "webhook automatiseringar offline kö brevlåda nowo connect",
+  "cdfa2295c1f995cf": "webhook automatiseringar offline kö brevlåda better connect",
   "2871d7ead7da3488": "mobil pushaviseringar liveaktiviteter live activities moln tunnel",
   "918229b38ab2c831": "Förhandsgranskningstunnel",
   "f3ad6fb1c4a347e5": "localhost loopback portvidarebefordran öppna på den här enheten webbläsarflikar strömma säkerhet port forwarding",
   "c9830652a255727f": "anslutningar server backend lokal fjärråtkomst administrativa behörigheter omfång parkopplingslänkar qr-kod auktoriserade klienter sessioner återkalla slutpunkt",
   "7a08bf5ecf7df3eb": "länka peer annan dator vps agenter arbetar där överlämning parkopplingskod",
-  "2647c8e7a296c84d": "lägg till parkoppla backend värd kod ssh-konfiguration agent tunnel sparad nowo connect",
+  "9dd32b8d7fcb9fab": "lägg till parkoppla backend värd kod ssh-konfiguration agent tunnel sparad better connect",
   "4bfcc5874edbfbc4": "Lastbalansering",
   "71d313d6073a3f20": "automatisk dator miljö resurser cpu minne kapacitet preferens vikt delade projekt",
   "27c0cd860622936f": "Delning av pull requests",
@@ -20769,7 +20777,7 @@
   "5d79960ab601b701": "Välj kortkommando",
   "2fbd421139ce3c29": "Gå tillbaka",
   "c4828c33d09ed09c": "Gå framåt",
-  "b7a02c051afe9dee": "Nowo Code start",
+  "9c695e62b4b985d0": "Better Code start",
   "b1b6544a2908aef6": "Ärenden",
   "883cb1fd1467ce6f": "Användning",
   "aba2fe3ecdb4e1ed": [
@@ -20789,7 +20797,7 @@
   "559c03ba240f117f": "Datorns server är inte ansluten än",
   "4f9941ad8ed5c541": "Försök igen när den har anslutit.",
   "9a31dcf7a4717ebd": ["Kunde inte lägga till ”", ["name"], "”"],
-  "b2215d35af940274": "Nowo Code kunde inte läsa mappens sökväg.",
+  "e8105b0edef39731": "Better Code kunde inte läsa mappens sökväg.",
   "975137f883225ea8": "Endast mappar kan läggas till som projekt",
   "b1334089f58d4000": "Släpp filer på en tråd för att bifoga dem.",
   "ba96aa0a018ba351": "Släpp mappar för att lägga till projekt",
@@ -20807,9 +20815,9 @@
   "20de429f218cecde": [["name"], " är överbelastad"],
   "cc68f10e6c5a1150": "Agenterna väntar hela tiden medan systemet frigör minne och kan sluta svara. Att stoppa den största agenten hjälper resten.",
   "86bfd4007360f1b2": "Agenterna misslyckas när disken är full. Ta bort worktrees du inte längre behöver.",
-  "b2bc6c00c85d92d8": [
+  "620db7101bec1036": [
     ["free"],
-    " kvar där Nowo Code sparar sina data och worktrees. Agenterna misslyckas när det är fullt. Ta bort worktrees du inte längre behöver."
+    " kvar där Better Code sparar sina data och worktrees. Agenterna misslyckas när det är fullt. Ta bort worktrees du inte längre behöver."
   ],
   "79c1175191d93fb9": "Arbetet väntar på en ledig processor större delen av tiden, så agenter och byggen går långsamt.",
   "a6932d527b6e3772": "Arbetet väntar på läsningar och skrivningar till disken större delen av tiden, så agenterna går långsamt.",
@@ -21093,7 +21101,7 @@
   "3d9a2f6b9c114039": "Leverantörer",
   "f4baf8deafbb227d": "Överhoppad",
   "f938bb483eb3d189": "startar om sist",
-  "f9446218140474d0": "uppdatera Nowo Code på den datorn",
+  "25c5cc0c461e70f5": "uppdatera Better Code på den datorn",
   "4a537961b4c9ed6d": "inte ansluten",
   "b65827a0bb2842d9": "behöver uppdateras manuellt",
   "034c3b83bc55849a": ["på kanalen ", ["channel"]],
@@ -21344,8 +21352,8 @@
   "ef55990f7990c126": [["machine"], ": ", ["failure"]],
   "a7be9c004ebea0fa": ["Inte tillbaka efter ", ["minutes"], " minuter"],
   "2d7f09fb99b5c4a9": "Uppdateringen tillämpades inte",
-  "5356ea1e35f93c18": [
-    "Nowo Code har fortfarande ",
+  "19bd2d7574c8bba2": [
+    "Better Code har fortfarande ",
     ["current"],
     ". Installera ",
     ["version"],
@@ -21377,13 +21385,13 @@
   "e7bc1ae8c3cc7ad1": [["step"], ", steg ", ["number"], ", ", ["summary"]],
   "714f828e9d55616b": [["step"], ", steg ", ["number"]],
   "8d802467f2a7f93b": "Visa agenternas användning?",
-  "569ec263d97d4d04": "Nowo Code läser det här från varje agent, i hela systemet. Välj vilka agenter du tillåter.",
+  "02b381d87c4678eb": "Better Code läser det här från varje agent, i hela systemet. Välj vilka agenter du tillåter.",
   "d0eb90f0a42166b7": "Tillåt inte",
   "c23c1f8ee3808edb": "Tillåt",
   "bdce0ad68690fdc1": "Läser sessionshistoriken och inloggningen för att koppla gränserna till ditt konto och fråga Anthropic om dina återställningskrediter.",
   "693a46777fff9c2c": "Läser användningsdatabasen och Go-nyckeln för att fråga OpenCode om dina Go-gränser.",
   "53e3445f40979e50": "Läser konversationshistoriken.",
-  "3c57446debafb907": "Frågar Grok Build om kontots användning med API-nyckeln du gav Nowo Code.",
+  "6da4725043bcab62": "Frågar Grok Build om kontots användning med API-nyckeln du gav Better Code.",
   "dd05e52097323d6a": "Läser sessionshistoriken.",
   "7c9ec5cf59c9dbda": "Före takten: förbrukar snabbare än fönstret löper",
   "5c8b7faca2aff2b3": "I takt med fönstret",
@@ -22075,7 +22083,7 @@
   "16f1a3f1b6ae2035": "Den här tråden finns inte längre.",
   "4963c6955bddfb92": "Läser in tråden…",
   "11dd359b78813cb2": "Brödsmulor för arbetsflöden",
-  "63691e281189890e": "Miljö",
+  "9c208fd2c7f2468b": "Miljö",
   "1cc2901cea59419c": "Visning av arbetsflöden",
   "5a91caa9e89d9378": "Definitioner",
   "97c2f81dfd3f97c7": "Arbetsflöden är avstängda",

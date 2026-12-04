@@ -4,8 +4,8 @@ import {
   ProjectId,
   SourceControlProviderKind,
   ThreadId,
-} from "@nowo-code-xd/contracts";
-import { planProjectRemoval } from "@nowo-code-xd/client-runtime/state/projects";
+} from "@better-code/contracts";
+import { planProjectRemoval } from "@better-code/client-runtime/state/projects";
 
 import { buildSidebarProjectSnapshots } from "../../sidebarProjectGrouping";
 import type { Project } from "../../types";
@@ -141,7 +141,7 @@ describe("project removal confirmation", () => {
     });
     expect(plan.projectThreads).toHaveLength(3);
     expect(plan.confirmationMessage).toBe(
-      'Remove checkout "Repo" and delete its 1 thread?\nPath: /work/repo\nEnvironment: Local\nThose threads and any archived threads are deleted from Nowo Code. Provider sessions are kept.\nOther entries in this grouped project are unaffected.\nThis action cannot be undone.',
+      'Remove checkout "Repo" and delete its 1 thread?\nPath: /work/repo\nEnvironment: Local\nThose threads and any archived threads are deleted from Better Code. Provider sessions are kept.\nOther entries in this grouped project are unaffected.\nThis action cannot be undone.',
     );
   });
 
@@ -159,7 +159,7 @@ describe("project removal confirmation", () => {
       "Other entries in this grouped project are unaffected.",
     );
     expect(plan.confirmationMessage).toContain(
-      "Any archived threads are deleted from Nowo Code. Provider sessions are kept.",
+      "Any archived threads are deleted from Better Code. Provider sessions are kept.",
     );
   });
 

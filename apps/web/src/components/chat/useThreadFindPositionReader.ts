@@ -1,6 +1,6 @@
 import { useLayoutEffect } from "react";
-import type { RunId } from "@nowo-code-xd/contracts";
-import type { ToolCallVisibility } from "@nowo-code-xd/contracts/settings";
+import type { RunId } from "@better-code/contracts";
+import type { ToolCallVisibility } from "@better-code/contracts/settings";
 import type { TimelineEntry } from "../../session-logic";
 import {
   timelineTurnFoldRunIdsByEntryId,
@@ -40,7 +40,7 @@ export function useThreadFindPositionReader({
   readonly contentInsetEndAdjustment: number;
 }) {
   // Layout effect so a find opened right after a thread switch reads this viewport.
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- attaches the timeline viewport's position reader to the thread find registry
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- attaches the timeline viewport's position reader to the thread find registry
   useLayoutEffect(() => {
     if (!timelineViewportElement) return;
     const read: ThreadFindPositionReader = (query) => {

@@ -1,5 +1,5 @@
-import type { IssueState, IssueTrackerKind } from "@nowo-code-xd/contracts";
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
+import type { IssueState, IssueTrackerKind } from "@better-code/contracts";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
 import { CircleCheckIcon, CircleDotIcon, CircleSlashIcon, TicketIcon } from "lucide-react";
 
 import { cn } from "~/lib/utils";

@@ -3,7 +3,7 @@ import {
   ProjectId,
   type RepositoryIdentity,
   SourceControlProviderKind,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -21,17 +21,17 @@ describe("findProjectForChangeRequest", () => {
   it("matches a nested GitLab group by the whole path below the host", () => {
     const projects = [
       project({
-        canonicalKey: "gitlab.com/nowocodexd/platform/nowocodexd",
+        canonicalKey: "gitlab.com/bettercode/platform/bettercode",
         provider: SourceControlProviderKind.make("gitlab"),
-        displayName: "nowocodexd/platform/nowocodexd",
-        owner: "nowocodexd",
-        name: "nowocodexd",
+        displayName: "bettercode/platform/bettercode",
+        owner: "bettercode",
+        name: "bettercode",
       }),
     ];
     expect(
       findProjectForChangeRequest(projects, {
         host: "gitlab.com",
-        repository: "nowocodexd/platform/nowocodexd",
+        repository: "bettercode/platform/bettercode",
         number: 42,
       }),
     ).toBe(projects[0]);
@@ -40,16 +40,16 @@ describe("findProjectForChangeRequest", () => {
   it("claims nothing for a lookalike host, which is what keeps a link a link", () => {
     const projects = [
       project({
-        canonicalKey: "github.com/whoyoux/nowo-code-xd",
+        canonicalKey: "github.com/whoyoux/better-code",
         provider: SourceControlProviderKind.make("github"),
         owner: "whoyoux",
-        name: "nowocodexd",
+        name: "bettercode",
       }),
     ];
     expect(
       findProjectForChangeRequest(projects, {
         host: "github.com-evil.test",
-        repository: "whoyoux/nowo-code-xd",
+        repository: "whoyoux/better-code",
         number: 1,
       }),
     ).toBeUndefined();

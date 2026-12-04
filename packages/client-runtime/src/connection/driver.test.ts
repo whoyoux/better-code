@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@nowo-code-xd/contracts";
+import { EnvironmentId } from "@better-code/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -268,7 +268,7 @@ describe("ConnectionDriver", () => {
         reason: "permission",
         hop: "relay",
         failureCause: "not_linked",
-        detail: "The host is not linked to Nowo Connect.",
+        detail: "The host is not linked to Better Connect.",
       }),
     };
     const unreachable = {

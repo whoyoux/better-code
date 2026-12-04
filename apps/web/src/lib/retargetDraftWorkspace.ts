@@ -1,19 +1,19 @@
 import {
   DEFAULT_SERVER_SETTINGS,
   type ScopedProjectRef,
-  type NowoProjectFile,
-} from "@nowo-code-xd/contracts";
+  type BetterProjectFile,
+} from "@better-code/contracts";
 import {
   resolveNewThreadEnvMode,
   resolveProjectSettings,
-} from "@nowo-code-xd/shared/projectSettings";
+} from "@better-code/shared/projectSettings";
 
 import type { DraftSessionState } from "../composerDraftStore";
 import { readProject, readThreadShells } from "../state/entities";
 import { readEnvironment } from "../state/environments";
 import { readUnloadedThreadCount } from "../state/olderSettledShelf";
 import { resolveNewDraftStartFromOrigin } from "./chatThreadActions";
-import { peekNowoProjectFile, readNowoProjectFile } from "./nowoProjectFileDefaults";
+import { peekBetterProjectFile, readBetterProjectFile } from "./betterProjectFileDefaults";
 
 function readWorkspaceContext(projectRef: ScopedProjectRef) {
   const project = readProject(projectRef);
@@ -23,17 +23,17 @@ function readWorkspaceContext(projectRef: ScopedProjectRef) {
 
 async function newThreadWorkspace(projectRef: ScopedProjectRef, signal: AbortSignal) {
   let { project, serverConfig, settings } = readWorkspaceContext(projectRef);
-  let projectFile: NowoProjectFile | null = null;
+  let projectFile: BetterProjectFile | null = null;
   const workspaceRoot = project?.workspaceRoot;
   if (
     workspaceRoot &&
     resolveProjectSettings(settings, projectRef.projectId, project).settings
       .defaultThreadEnvMode === null
   ) {
-    const cached = peekNowoProjectFile(projectRef.environmentId, workspaceRoot);
+    const cached = peekBetterProjectFile(projectRef.environmentId, workspaceRoot);
     if (cached === undefined) {
       // A paired project can appear before its connection summary reports connected.
-      projectFile = await readNowoProjectFile(projectRef.environmentId, workspaceRoot, signal);
+      projectFile = await readBetterProjectFile(projectRef.environmentId, workspaceRoot, signal);
       ({ project, serverConfig, settings } = readWorkspaceContext(projectRef));
     } else {
       projectFile = cached;

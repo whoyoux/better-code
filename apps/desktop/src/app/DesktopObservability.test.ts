@@ -64,7 +64,7 @@ const layerEnvironmentFor = (
       Layer.mergeAll(
         NodeServices.layer,
         DesktopConfig.layerTest({
-          NOWOCODEXD_HOME: baseDir,
+          BETTERCODE_HOME: baseDir,
           VITE_DEV_SERVER_URL: isDevelopment ? "http://127.0.0.1:5733" : undefined,
           ...env,
         }),
@@ -124,7 +124,7 @@ describe("DesktopObservability", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-desktop-backend-output-log-test-",
+        prefix: "better-desktop-backend-output-log-test-",
       });
       const layerEnvironment = layerEnvironmentFor(baseDir, false);
       const logPath = yield* Effect.gen(function* () {
@@ -202,7 +202,7 @@ describe("DesktopObservability", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-desktop-backend-output-snapshot-test-",
+        prefix: "better-desktop-backend-output-snapshot-test-",
       });
       const layerEnvironment = layerEnvironmentFor(baseDir, false);
       const logPath = yield* Effect.gen(function* () {
@@ -253,7 +253,7 @@ describe("DesktopObservability", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-desktop-backend-output-bound-test-",
+        prefix: "better-desktop-backend-output-bound-test-",
       });
       const layerEnvironment = layerEnvironmentFor(baseDir, false);
       const logPath = yield* Effect.gen(function* () {
@@ -320,7 +320,7 @@ describe("DesktopObservability", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const directory = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-desktop-rotating-prune-test-",
+        prefix: "better-desktop-rotating-prune-test-",
       });
       const filePath = `${directory}/server-child.log`;
       const retained = ["1", "3", "04", "4.0", "4e0", "0x4", "+4", "notes"];
@@ -341,7 +341,7 @@ describe("DesktopObservability", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const directory = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-desktop-rotating-locked-test-",
+        prefix: "better-desktop-rotating-locked-test-",
       });
       const filePath = `${directory}/server-child.log`;
       yield* fileSystem.writeFileString(`${filePath}.1`, "previous");
@@ -385,7 +385,7 @@ describe("DesktopObservability", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const directory = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-desktop-rotating-staged-test-",
+        prefix: "better-desktop-rotating-staged-test-",
       });
       const filePath = `${directory}/server-child.log`;
       yield* fileSystem.writeFileString(filePath, "active");
@@ -416,7 +416,7 @@ describe("DesktopObservability", () => {
     return Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-desktop-observability-test-",
+        prefix: "better-desktop-observability-test-",
       });
       const layerEnvironment = layerEnvironmentFor(baseDir);
       yield* writeObservabilitySettings(layerEnvironment, {
@@ -449,7 +449,7 @@ describe("DesktopObservability", () => {
     return Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-desktop-observability-test-",
+        prefix: "better-desktop-observability-test-",
       });
       const layerEnvironment = layerEnvironmentFor(baseDir);
       yield* writeObservabilitySettings(layerEnvironment, {
@@ -474,13 +474,13 @@ describe("DesktopObservability", () => {
   });
 
   it.effect(
-    "describes the Node runtime and the desktop mode under semantic or nowocodexd keys",
+    "describes the Node runtime and the desktop mode under semantic or bettercode keys",
     () => {
       const requests: Array<ExportedRequest> = [];
       return Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "nowo-desktop-observability-test-",
+          prefix: "better-desktop-observability-test-",
         });
         const layerEnvironment = layerEnvironmentFor(baseDir);
         yield* writeObservabilitySettings(layerEnvironment, {
@@ -501,7 +501,7 @@ describe("DesktopObservability", () => {
         );
         assert.include(
           body,
-          '"key":"nowocodexd.desktop.mode","value":{"stringValue":"development"}',
+          '"key":"bettercode.desktop.mode","value":{"stringValue":"development"}',
         );
         assert.notInclude(body, "service.mode");
       }).pipe(

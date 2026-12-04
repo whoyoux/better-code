@@ -10,12 +10,12 @@ import {
   DesktopAppActivationResponse,
   type DesktopAppActivationPlatform,
   type DesktopAppActivationRequest,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   resolveDesktopAppControlAddress,
   type DesktopAppControlAddress,
-} from "@nowo-code-xd/shared/desktopAppControl";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+} from "@better-code/shared/desktopAppControl";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -37,7 +37,7 @@ export class DesktopAppSshUnsupportedError extends Schema.TaggedError<DesktopApp
   {},
 ) {
   override get message(): string {
-    return "`nowo app` only controls a desktop app on the same machine. It cannot run over SSH.";
+    return "`better app` only controls a desktop app on the same machine. It cannot run over SSH.";
   }
 }
 
@@ -46,7 +46,7 @@ export class DesktopAppPlatformUnsupportedError extends Schema.TaggedError<Deskt
   { platform: Schema.String },
 ) {
   override get message(): string {
-    return `\`nowo app\` is not supported on ${this.platform}.`;
+    return `\`better app\` is not supported on ${this.platform}.`;
   }
 }
 
@@ -60,7 +60,7 @@ export class DesktopAppUnreachableError extends Schema.TaggedError<DesktopAppUnr
   },
 ) {
   override get message(): string {
-    return "Could not reach the Nowo Code desktop app. Start or update the desktop app on this machine, then run `nowo app` again. A running Nowo Code server is not enough.";
+    return "Could not reach the Better Code desktop app. Start or update the desktop app on this machine, then run `better app` again. A running Better Code server is not enough.";
   }
 }
 
@@ -74,7 +74,7 @@ export class DesktopAppRequestFailedError extends Schema.TaggedError<DesktopAppR
   },
 ) {
   override get message(): string {
-    return `Nowo Code could not open ${this.workspaceRoot} (${this.code}).`;
+    return `Better Code could not open ${this.workspaceRoot} (${this.code}).`;
   }
 }
 
@@ -192,7 +192,10 @@ async function sendDesktopAppActivationRequest(input: {
 }
 
 const appEnvironment = Config.all({
-  nowoHome: Config.String("NOWOCODEXD_HOME").pipe(Config.option, Config.map(Option.getOrUndefined)),
+  betterHome: Config.String("BETTERCODE_HOME").pipe(
+    Config.option,
+    Config.map(Option.getOrUndefined),
+  ),
   sshConnection: Config.String("SSH_CONNECTION").pipe(Config.option),
   sshTty: Config.String("SSH_TTY").pipe(Config.option),
 });
@@ -211,9 +214,9 @@ const runAppCommand = Effect.fn("cli.app")(function* (flags: {
   }
 
   const path = yield* Path.Path;
-  const configuredBaseDir = Option.getOrUndefined(flags.baseDir) ?? environment.nowoHome;
+  const configuredBaseDir = Option.getOrUndefined(flags.baseDir) ?? environment.betterHome;
   const baseDir = yield* resolveBaseDir(configuredBaseDir);
-  const allowDevFallback = Option.isNone(flags.baseDir) && !environment.nowoHome?.trim();
+  const allowDevFallback = Option.isNone(flags.baseDir) && !environment.betterHome?.trim();
   const rawWorkspaceRoot =
     Option.getOrUndefined(flags.workspaceRoot) ?? (yield* HostProcess.WorkingDirectory);
   const workspaceRoot = path.resolve(yield* expandHomePath(rawWorkspaceRoot));
@@ -266,7 +269,7 @@ const runAppCommand = Effect.fn("cli.app")(function* (flags: {
     });
   }
 
-  yield* Console.log(`Opened ${workspaceRoot} in Nowo Code.`);
+  yield* Console.log(`Opened ${workspaceRoot} in Better Code.`);
 });
 
 export const appCommand = Command.make("app", {
@@ -276,6 +279,6 @@ export const appCommand = Command.make("app", {
     Argument.optional,
   ),
 }).pipe(
-  Command.withDescription("Open a project in the running Nowo Code desktop app."),
+  Command.withDescription("Open a project in the running Better Code desktop app."),
   Command.withHandler(runAppCommand),
 );

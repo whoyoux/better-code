@@ -1,6 +1,6 @@
-import { PrimaryConnectionTarget } from "@nowo-code-xd/client-runtime/connection";
-import { EnvironmentId, ProjectId, ServerConfig } from "@nowo-code-xd/contracts";
-import { DEFAULT_CLIENT_SETTINGS } from "@nowo-code-xd/contracts/settings";
+import { PrimaryConnectionTarget } from "@better-code/client-runtime/connection";
+import { EnvironmentId, ProjectId, ServerConfig } from "@better-code/contracts";
+import { DEFAULT_CLIENT_SETTINGS } from "@better-code/contracts/settings";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { expect, it, vi } from "vite-plus/test";
@@ -30,7 +30,7 @@ const config = Schema.decodeSync(ServerConfig)({
     policy: "loopback-browser",
     bootstrapMethods: ["one-time-token"],
     sessionMethods: ["browser-session-cookie"],
-    sessionCookieName: "nowo_session",
+    sessionCookieName: "better_session",
   },
   cwd: "/workspace/browser",
   keybindingsConfigPath: "/workspace/keybindings.json",

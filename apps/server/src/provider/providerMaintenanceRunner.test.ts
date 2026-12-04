@@ -5,8 +5,8 @@ import {
   ProviderInstanceId,
   type ServerProvider,
   type ServerProviderUpdateState,
-} from "@nowo-code-xd/contracts";
-import { ServerProviderUpdateError } from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
+import { ServerProviderUpdateError } from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -22,10 +22,10 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import { HttpClient, HttpClientResponse } from "effect/http";
 import { ChildProcessSpawner } from "effect/process";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { SpawnExecutableResolution } from "@nowo-code-xd/shared/shell";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { SpawnExecutableResolution } from "@better-code/shared/shell";
 
-import type { ProviderInstance } from "@nowo-code-xd/provider-core/server/driver";
+import type { ProviderInstance } from "@better-code/provider-core/server/driver";
 
 import * as ServerSettings from "../serverSettings.ts";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
@@ -36,13 +36,13 @@ import * as ProviderInstanceRegistry from "./ProviderInstanceRegistry.ts";
 import * as ProviderRegistry from "./ProviderRegistry.ts";
 import * as ModelManifest from "./ModelManifest.ts";
 import * as ProviderMaintenanceRunner from "./providerMaintenanceRunner.ts";
-import * as ProviderLatestVersions from "@nowo-code-xd/provider-core/server/ProviderLatestVersions";
+import * as ProviderLatestVersions from "@better-code/provider-core/server/ProviderLatestVersions";
 import {
   enrichProviderSnapshotWithVersionAdvisory,
   makeManualOnlyProviderMaintenanceCapabilities,
   makeProviderMaintenanceCapabilities,
   type ProviderMaintenanceCapabilities,
-} from "@nowo-code-xd/provider-core/server/maintenanceResolver";
+} from "@better-code/provider-core/server/maintenanceResolver";
 const isServerProviderUpdateError = Schema.is(ServerProviderUpdateError);
 class ManagedInstallError extends Schema.TaggedError<ManagedInstallError>()("ManagedInstallError", {
   detail: Schema.String,
@@ -261,7 +261,7 @@ const makeTestRunner = (
     currentModels: {},
     compatibility: [CODEX_DRIVER, OPENCODE_DRIVER].map((driver) => ({
       driver,
-      nowoCodeRange: ">=0.0.42",
+      betterCodeRange: ">=0.0.42",
       ranges: [],
     })),
   },
@@ -910,7 +910,7 @@ describe("providerMaintenanceRunner", () => {
         // The registry reports no new version, so a command that exits 0 ends as "unchanged".
         assert.strictEqual(
           result.providers[0]?.updateState?.message,
-          "Update command completed, but Nowo Code still detects an outdated provider version.",
+          "Update command completed, but Better Code still detects an outdated provider version.",
         );
       }).pipe(
         Effect.provide(
@@ -1827,7 +1827,7 @@ it.effect.each([
       compatibility: [
         {
           driver: OPENCODE_DRIVER,
-          nowoCodeRange: ">=0.0.42",
+          betterCodeRange: ">=0.0.42",
           recommendedVersion: "1.14.20",
           ranges: [{ range: "=1.14.20", status: "supported" }],
         },
@@ -1928,7 +1928,7 @@ it.effect(
       compatibility: [
         {
           driver: "codex",
-          nowoCodeRange: ">=0.0.42",
+          betterCodeRange: ">=0.0.42",
           ranges: [
             { range: "<=2.0.0", status: "supported" },
             { range: ">2.0.0", status: "broken" },
@@ -1992,7 +1992,7 @@ it.effect("refuses incompatible latest versions and unapproved or unpinnable tar
     compatibility: [
       {
         driver: "codex",
-        nowoCodeRange: ">=0.0.42",
+        betterCodeRange: ">=0.0.42",
         recommendedVersion: "2.0.0",
         ranges: [
           { range: "=2.0.0", status: "supported" },

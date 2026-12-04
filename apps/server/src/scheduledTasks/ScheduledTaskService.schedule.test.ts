@@ -7,7 +7,7 @@ import {
   MessageId,
   RunId,
   ScheduledTaskUpsertInput,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

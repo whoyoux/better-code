@@ -3,8 +3,8 @@ import {
   ProviderInstanceId,
   type ProviderOptionSelection,
   type ServerProviderModel,
-} from "@nowo-code-xd/contracts";
-import { createModelCapabilities } from "@nowo-code-xd/shared/model";
+} from "@better-code/contracts";
+import { createModelCapabilities } from "@better-code/shared/model";
 import { useState } from "react";
 import { expect, it } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";

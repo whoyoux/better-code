@@ -7,7 +7,7 @@ import * as NodePath from "node:path";
 export const symlinksSupported: boolean = (() => {
   let directory: string | undefined;
   try {
-    directory = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "nowo-symlink-probe-"));
+    directory = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "better-symlink-probe-"));
     NodeFS.symlinkSync(NodePath.join(directory, "target"), NodePath.join(directory, "link"));
     return true;
   } catch {

@@ -1,4 +1,4 @@
-import type { SourceControlIcon } from "@nowo-code-xd/source-control-core/shared/definition";
+import type { SourceControlIcon } from "@better-code/source-control-core/shared/definition";
 
 /** The TanStack Source favicon, drawn in the text colour as the site draws it per theme. */
 export const icon: SourceControlIcon = {

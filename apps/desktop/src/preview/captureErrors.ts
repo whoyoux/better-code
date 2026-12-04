@@ -1,4 +1,4 @@
-import { PreviewCaptureFailure } from "@nowo-code-xd/contracts";
+import { PreviewCaptureFailure } from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import type { PreviewManagerError } from "./Manager.ts";
 

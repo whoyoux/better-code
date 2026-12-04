@@ -3,8 +3,8 @@ import {
   parseScopedThreadKey,
   scopeThreadRef,
   scopedThreadKey,
-} from "@nowo-code-xd/client-runtime/environment";
-import { type EnvironmentId, type ScopedThreadRef, ThreadId } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/environment";
+import { type EnvironmentId, type ScopedThreadRef, ThreadId } from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";
 

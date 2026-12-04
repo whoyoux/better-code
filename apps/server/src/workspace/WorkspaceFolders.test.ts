@@ -4,8 +4,8 @@ import * as NodeChildProcess from "node:child_process";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { ProjectId, type ProjectTrackedFolder } from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { ProjectId, type ProjectTrackedFolder } from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -52,7 +52,9 @@ const layerFor = (project?: {
     Layer.provideMerge(TaskFolderStore.layer.pipe(Layer.provide(SqlitePersistence.layerMemory))),
     Layer.provideMerge(
       GitVcsDriver.layer.pipe(
-        Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "nowo-workspace-folders-" })),
+        Layer.provide(
+          ServerConfig.layerTest(process.cwd(), { prefix: "better-workspace-folders-" }),
+        ),
         Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
       ),
     ),
@@ -83,7 +85,7 @@ const gitRepository = Effect.fnUntraced(function* (folder: string, unborn = fals
 const makeTempDir = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
   return yield* fileSystem.realPath(
-    yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowocodexd-workspace-folders-" }),
+    yield* fileSystem.makeTempDirectoryScoped({ prefix: "bettercode-workspace-folders-" }),
   );
 });
 
@@ -295,7 +297,7 @@ it.layer(NodeServices.layer)("WorkspaceFolders", (it) => {
       // A link to a repository elsewhere is not inside the project.
       yield* fileSystem.symlink(outside, path.join(workspaceRoot, "linked"));
       yield* fileSystem.writeFileString(
-        path.join(workspaceRoot, "nowocodexd.json"),
+        path.join(workspaceRoot, "bettercode.json"),
         JSON.stringify({ ignoreRepositories: ["vendor/big"] }),
       );
       // The stored list is only trusted for what someone added.
@@ -326,7 +328,7 @@ it.layer(NodeServices.layer)("WorkspaceFolders", (it) => {
   );
 
   it.effect(
-    "does not walk a project's folders when nowocodexd.json ignores the whole project",
+    "does not walk a project's folders when bettercode.json ignores the whole project",
     () =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
@@ -336,7 +338,7 @@ it.layer(NodeServices.layer)("WorkspaceFolders", (it) => {
           yield* fileSystem.makeDirectory(path.join(workspaceRoot, folder), { recursive: true });
         }
         yield* fileSystem.writeFileString(
-          path.join(workspaceRoot, "nowocodexd.json"),
+          path.join(workspaceRoot, "bettercode.json"),
           JSON.stringify({ ignoreRepositories: ["."] }),
         );
         const probed: Array<string> = [];

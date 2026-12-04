@@ -1,14 +1,14 @@
 import {
   makeThreadRequestsResolvedAnnouncer,
   userInputDraftKey,
-} from "@nowo-code-xd/client-runtime/state/thread-requests";
+} from "@better-code/client-runtime/state/thread-requests";
 import {
   ApprovalRequestId,
   EnvironmentId,
   RuntimeRequestId,
   ThreadId,
-} from "@nowo-code-xd/contracts";
-import { threadContextRecord } from "@nowo-code-xd/shared/composerContextReferences";
+} from "@better-code/contracts";
+import { threadContextRecord } from "@better-code/shared/composerContextReferences";
 import { beforeEach, expect, it, vi } from "vite-plus/test";
 import { composerTargetKey, useComposerDraftStore } from "./composerDraftStore";
 import {

@@ -6,11 +6,11 @@ import {
   ProviderInstanceId,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
-import { applyServerSettingsPatch } from "@nowo-code-xd/shared/serverSettings";
+import { applyServerSettingsPatch } from "@better-code/shared/serverSettings";
 import * as Cause from "effect/Cause";
-import { resolveWorktreeCleanup } from "@nowo-code-xd/shared/projectSettings";
+import { resolveWorktreeCleanup } from "@better-code/shared/projectSettings";
 
 import type { SidebarProjectSnapshot } from "../../sidebarProjectGrouping";
 import {
@@ -321,7 +321,7 @@ describe("scoped settings writes", () => {
     const unsupported = [
       {
         label: server.label,
-        message: "This environment does not support this setting. Update Nowo Code on it.",
+        message: "This environment does not support this setting. Update Better Code on it.",
       },
     ];
 
@@ -829,7 +829,7 @@ describe("scoped settings mixed values", () => {
 describe("project overrides at environment scope", () => {
   const laptop = EnvironmentId.make("laptop");
   const fleet = ProjectId.make("fleet");
-  const nowo = ProjectId.make("nowo");
+  const better = ProjectId.make("better");
   const environment = (
     environmentId: EnvironmentId,
     overrides: ServerSettings["projectSettingsOverrides"],
@@ -848,12 +848,12 @@ describe("project overrides at environment scope", () => {
       [
         environment(laptop, {
           [fleet]: { defaultAutoPull: true, defaultThreadEnvMode: "local" },
-          [nowo]: { defaultAutoPull: true },
+          [better]: { defaultAutoPull: true },
         }),
       ],
       [
         { environmentId: laptop, projectId: fleet },
-        { environmentId: laptop, projectId: nowo },
+        { environmentId: laptop, projectId: better },
       ],
       ["defaultAutoPull"],
     );
@@ -863,7 +863,7 @@ describe("project overrides at environment scope", () => {
         label: laptop,
         previous: expect.anything(),
         patch: {
-          projectSettingsOverrides: { [fleet]: { defaultThreadEnvMode: "local" }, [nowo]: null },
+          projectSettingsOverrides: { [fleet]: { defaultThreadEnvMode: "local" }, [better]: null },
         },
       },
     ]);

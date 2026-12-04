@@ -10,10 +10,10 @@ import {
 import { ProviderInstanceId } from "./providerInstance.ts";
 
 /**
- * MCP servers and skill switches that Nowo applies to every provider session.
+ * MCP servers and skill switches that Better applies to every provider session.
  *
- * A server here is injected into each session next to the built-in `nowo-code`
- * server; Nowo never writes a provider's own config files. Servers a provider
+ * A server here is injected into each session next to the built-in `better-code`
+ * server; Better never writes a provider's own config files. Servers a provider
  * already loads from its own config keep working untouched.
  */
 
@@ -24,19 +24,19 @@ import { ProviderInstanceId } from "./providerInstance.ts";
  */
 const MCP_SERVER_NAME_PATTERN = /^[a-z][a-z0-9_-]*$/;
 const MCP_SERVER_NAME_MAX_CHARS = 48;
-/** Nowo's own server, which every session already gets. */
-const NOWO_MCP_SERVER_NAME = "nowo-code";
-/** Reserved for Nowo's own servers: Codex also gets a direct-only `nowo-code-direct`. */
+/** Better's own server, which every session already gets. */
+const BETTER_MCP_SERVER_NAME = "better-code";
+/** Reserved for Better's own servers: Codex also gets a direct-only `better-code-direct`. */
 const RESERVED_MCP_SERVER_NAMES: ReadonlySet<string> = new Set([
-  NOWO_MCP_SERVER_NAME,
-  "nowo-code-direct",
+  BETTER_MCP_SERVER_NAME,
+  "better-code-direct",
 ]);
 
 export const McpServerName = TrimmedNonEmptyString.check(
   Schema.isMaxLength(MCP_SERVER_NAME_MAX_CHARS),
   Schema.isPattern(MCP_SERVER_NAME_PATTERN),
   Schema.makeFilter((name: string) =>
-    RESERVED_MCP_SERVER_NAMES.has(name) ? `"${name}" is reserved for Nowo Code.` : true,
+    RESERVED_MCP_SERVER_NAMES.has(name) ? `"${name}" is reserved for Better Code.` : true,
   ),
 );
 export type McpServerName = typeof McpServerName.Type;

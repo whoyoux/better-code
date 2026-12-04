@@ -1,4 +1,4 @@
-import type { ContextMenuItem, KeybindingCommand, ScopedThreadRef } from "@nowo-code-xd/contracts";
+import type { ContextMenuItem, KeybindingCommand, ScopedThreadRef } from "@better-code/contracts";
 import {
   ArchiveIcon,
   CircleCheckIcon,

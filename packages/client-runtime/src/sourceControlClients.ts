@@ -1,12 +1,12 @@
-import { builtInSourceControlDefinitions } from "@nowo-code-xd/source-control-definitions/registry";
+import { builtInSourceControlDefinitions } from "@better-code/source-control-definitions/registry";
 import {
   HostCredentialSettings,
   readSourceControlHostSettings,
   type SourceControlAppSignIn,
   type SourceControlDefinition,
-} from "@nowo-code-xd/source-control-core/shared/definition";
-import type { ServerSettings, SourceControlAppAccessInput } from "@nowo-code-xd/contracts";
-import { parseGitRemoteRepository } from "@nowo-code-xd/shared/git";
+} from "@better-code/source-control-core/shared/definition";
+import type { ServerSettings, SourceControlAppAccessInput } from "@better-code/contracts";
+import { parseGitRemoteRepository } from "@better-code/shared/git";
 
 export {
   isMonochromeSourceControlIcon,
@@ -21,7 +21,7 @@ export {
   type SourceControlDefinition,
   type SourceControlHostCredentials,
   type SourceControlIcon,
-} from "@nowo-code-xd/source-control-core/shared/definition";
+} from "@better-code/source-control-core/shared/definition";
 
 export const sourceControlClients = builtInSourceControlDefinitions;
 

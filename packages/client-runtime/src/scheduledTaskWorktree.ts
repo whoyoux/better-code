@@ -1,4 +1,4 @@
-import { trimAsciiWhitespace, type VcsRef } from "@nowo-code-xd/contracts";
+import { trimAsciiWhitespace, type VcsRef } from "@better-code/contracts";
 
 /** An empty base is automatic: the project's default branch, else `main` or `master`. */
 export function scheduledTaskWorktreeBaseRef(

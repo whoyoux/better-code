@@ -9,10 +9,10 @@ import {
   ProviderTurnId,
   ThreadId,
   type OrchestrationV2DomainEvent,
-} from "@nowo-code-xd/contracts";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
-import { checkpointWorkspace } from "@nowo-code-xd/provider-testing/replayWorkspace";
+} from "@better-code/contracts";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
+import { checkpointWorkspace } from "@better-code/provider-testing/replayWorkspace";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";

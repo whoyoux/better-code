@@ -1,4 +1,4 @@
-import { resolveProviderProbeTimeoutMs } from "@nowo-code-xd/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@better-code/provider-core/server/snapshotProbe";
 import {
   ACP_REGISTRY_LEGACY_SESSION_CURSOR_MAX_LENGTH,
   ACP_REGISTRY_SESSION_CURSOR_MAX_LENGTH,
@@ -12,7 +12,7 @@ import {
   type ProviderInstanceId,
   type ServerProviderSkill,
   type ServerProviderSlashCommand,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { AcpRegistrySettings } from "../settings.ts";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
@@ -29,19 +29,19 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import * as PtyAdapter from "@nowo-code-xd/shared/PtyAdapter";
+import * as PtyAdapter from "@better-code/shared/PtyAdapter";
 import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
 import {
   findModelConfigOption,
   parseSessionModeState,
-} from "@nowo-code-xd/provider-acp/server/runtimeModel";
+} from "@better-code/provider-acp/server/runtimeModel";
 import {
   acpProviderOptionDescriptors,
   flattenSelectChoices,
   isAcpThoughtLevelOption,
-} from "@nowo-code-xd/provider-acp/server/sessionConfig";
+} from "@better-code/provider-acp/server/sessionConfig";
 import * as AcpRegistryRuntimeCoordinator from "./AcpRegistryRuntimeCoordinator.ts";
-import * as AcpSessionRuntime from "@nowo-code-xd/provider-acp/server/AcpSessionRuntime";
+import * as AcpSessionRuntime from "@better-code/provider-acp/server/AcpSessionRuntime";
 
 const MAX_AUTH_METHODS = 32;
 const MAX_MODELS = 256;
@@ -505,7 +505,7 @@ const isolateDeepSeekProbeHistory = Effect.fn("AcpRegistryProbe.isolateDeepSeekP
     // DeepSeek persists session/new before any prompt and does not advertise session/delete.
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const directory = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-dsh-acp-probe-" });
+    const directory = yield* fs.makeTempDirectoryScoped({ prefix: "better-dsh-acp-probe-" });
     const patchPath = path.join(directory, "probe.json");
     const patch = yield* encodeJson([
       { id: "session-persistence-jsonl", config: { root: path.join(directory, "sessions") } },
@@ -565,7 +565,7 @@ export const probeAcpRegistryConfiguration = Effect.fn("AcpRegistryProbe.probeCo
             fs: { readTextFile: false, writeTextFile: false },
             terminal: false,
           },
-          clientInfo: { name: "nowo-code-provider-test", version: "0.0.0" },
+          clientInfo: { name: "better-code-provider-test", version: "0.0.0" },
           authenticateOnAuthRequired: false,
           onInitialized: (initializeResult) =>
             Ref.set(
@@ -765,7 +765,7 @@ export const makeAcpRegistryManagementRuntime = Effect.fn("AcpRegistryProbe.make
           fs: { readTextFile: false, writeTextFile: false },
           terminal: false,
         },
-        clientInfo: { name: "nowo-code-session-manager", version: "0.0.0" },
+        clientInfo: { name: "better-code-session-manager", version: "0.0.0" },
         authenticateOnAuthRequired: false,
         ...(input.settings.authMethodId ? { authMethodId: input.settings.authMethodId } : {}),
       }).pipe(

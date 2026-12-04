@@ -1,4 +1,4 @@
-import { parseNewThreadLink } from "@nowo-code-xd/shared/promptLinksCopy";
+import { parseNewThreadLink } from "@better-code/shared/promptLinksCopy";
 import { createFileRoute, useLocation } from "@tanstack/react-router";
 import { T, useMessages } from "gt-react";
 import { NewThreadLinkView } from "../components/promptLinks/NewThreadLinkView";

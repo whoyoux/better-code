@@ -5,9 +5,9 @@ import {
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   RuntimeRequestId,
   ThreadId,
-} from "@nowo-code-xd/contracts";
-import { scopeProjectRef, scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import { makeThreadRequestsResolvedAnnouncer } from "@nowo-code-xd/client-runtime/state/thread-requests";
+} from "@better-code/contracts";
+import { scopeProjectRef, scopeThreadRef } from "@better-code/client-runtime/environment";
+import { makeThreadRequestsResolvedAnnouncer } from "@better-code/client-runtime/state/thread-requests";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 import { AsyncResult } from "effect/reactivity";

@@ -1,14 +1,11 @@
 import type { FileDiffMetadata, SelectedLineRange, SelectionSide } from "@pierre/diffs";
-import {
-  PullRequestContextMetadata,
-  type PullRequestReviewPosition,
-} from "@nowo-code-xd/contracts";
+import { PullRequestContextMetadata, type PullRequestReviewPosition } from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 import {
   type DiffExcerptLine,
   diffChangeMarker,
   formatDiffExcerpt,
-} from "@nowo-code-xd/shared/diffExcerpt";
+} from "@better-code/shared/diffExcerpt";
 
 import { isLineInFileDiff } from "./components/pullRequest/pullRequestDiff.logic";
 
@@ -73,12 +70,12 @@ export function buildFileReviewComment(input: {
   return {
     id: input.id,
     sectionId: `file:${input.filePath}`,
-    // oxlint-disable-next-line nowocodexd/no-untranslated-copy -- stored in the review comment record sent to the agent
+    // oxlint-disable-next-line bettercode/no-untranslated-copy -- stored in the review comment record sent to the agent
     sectionTitle: "File comment",
     filePath: input.filePath,
     startIndex: startLine - 1,
     endIndex: endLine - 1,
-    // oxlint-disable-next-line nowocodexd/no-untranslated-copy -- stored in the review comment record sent to the agent
+    // oxlint-disable-next-line bettercode/no-untranslated-copy -- stored in the review comment record sent to the agent
     rangeLabel: startLine === endLine ? `L${startLine}` : `L${startLine} to L${endLine}`,
     text: input.text.trim(),
     diff: selectedLines.join("\n"),

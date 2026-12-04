@@ -3,7 +3,7 @@ import {
   executeAtomQuery,
   type AtomQueryOptions,
   type AtomCommandResult,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import { AsyncResult, type Atom } from "effect/reactivity";
 import { useContext } from "react";
 

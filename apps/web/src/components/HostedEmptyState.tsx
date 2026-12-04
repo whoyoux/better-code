@@ -1,5 +1,5 @@
 import { useAuth } from "@clerk/react";
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
+import type { EnvironmentId } from "@better-code/contracts";
 import { Link } from "@tanstack/react-router";
 import { T } from "gt-react";
 import { CheckIcon } from "lucide-react";
@@ -10,9 +10,9 @@ import { hasCloudPublicConfig } from "~/cloud/publicConfig";
 import { isElectron } from "../env";
 import { isLocalEnvironmentDisabled } from "../localEnvironment";
 import { useRelayEnvironmentDiscovery } from "../state/environments";
-import { InstallNowoCommands } from "./InstallNowoCommands";
+import { InstallBetterCommands } from "./InstallBetterCommands";
 import { retryClerkLoad, useClerkLoadFailed } from "./clerk/clerkLoadFailure";
-import { useNowoConnectAuthPrompt } from "./clerk/useNowoConnectAuthPrompt";
+import { useBetterConnectAuthPrompt } from "./clerk/useBetterConnectAuthPrompt";
 import { CloudEnvironmentConnectRows } from "./cloud/CloudEnvironmentConnectList";
 import { Button } from "./ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "./ui/empty";
@@ -46,7 +46,7 @@ export function HostedEmptyState() {
               ) : cloudEnabled ? (
                 <T>Your agents run on your computer.</T>
               ) : (
-                <T>Your agents run on your computer. Start Nowo Code there first.</T>
+                <T>Your agents run on your computer. Start Better Code there first.</T>
               )}
             </EmptyDescription>
           </EmptyHeader>
@@ -57,7 +57,7 @@ export function HostedEmptyState() {
               </Button>
             ) : (
               <ol className="w-full space-y-4 text-left">
-                {cloudEnabled ? <NowoConnectSteps /> : <PairingSteps />}
+                {cloudEnabled ? <BetterConnectSteps /> : <PairingSteps />}
               </ol>
             )}
           </EmptyContent>
@@ -67,10 +67,10 @@ export function HostedEmptyState() {
   );
 }
 
-function NowoConnectSteps() {
+function BetterConnectSteps() {
   const { isLoaded, isSignedIn } = useAuth({ treatPendingAsSignedOut: false });
   const loadFailed = useClerkLoadFailed();
-  const { openAuthPrompt } = useNowoConnectAuthPrompt();
+  const { openAuthPrompt } = useBetterConnectAuthPrompt();
   // Adding the first computer unmounts this screen. Wait for all health checks
   // so every compatible registration is queued before that happens.
   const [autoAddedComputers] = useState(() => new Set<EnvironmentId>());
@@ -97,7 +97,7 @@ function NowoConnectSteps() {
         )}
       </SetupStep>
       <SetupStep number={2}>
-        <RunOnComputer command="nowo connect" />
+        <RunOnComputer command="better connect" />
         {isSignedIn ? (
           <div className="mt-4 space-y-1.5">
             <CloudEnvironmentConnectRows
@@ -132,7 +132,7 @@ function PairingSteps() {
   return (
     <>
       <SetupStep number={1}>
-        <RunOnComputer command="nowo pair" />
+        <RunOnComputer command="better pair" />
       </SetupStep>
       <SetupStep number={2}>
         <Button render={<Link to="/settings/connections" />} size="sm">
@@ -164,7 +164,7 @@ function RunOnComputer({ command }: { readonly command: string }) {
       <p>
         <T>Run on your computer:</T>
       </p>
-      <InstallNowoCommands command={command} className="mt-2" />
+      <InstallBetterCommands command={command} className="mt-2" />
       <a
         className="mt-2 inline-block text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
         href={DESKTOP_DOWNLOAD_URL}

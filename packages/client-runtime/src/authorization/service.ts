@@ -6,10 +6,10 @@ import {
   type ClientConnectionMethod,
   EnvironmentId,
   type ExecutionEnvironmentDescriptor,
-} from "@nowo-code-xd/contracts";
-import { RelayEnvironmentConnectScope } from "@nowo-code-xd/contracts/relay";
-import * as KeyedLock from "@nowo-code-xd/shared/KeyedLock";
-import { withRelayClientTracing } from "@nowo-code-xd/shared/relayTracing";
+} from "@better-code/contracts";
+import { RelayEnvironmentConnectScope } from "@better-code/contracts/relay";
+import * as KeyedLock from "@better-code/shared/KeyedLock";
+import { withRelayClientTracing } from "@better-code/shared/relayTracing";
 import {
   exchangeRemoteDpopAccessToken,
   type RemoteEnvironmentAuthError,
@@ -135,7 +135,7 @@ export class RemoteEnvironmentAuthorization extends Context.Service<
       readonly directConnection?: DirectDpopConnection;
     }) => Effect.Effect<void, ConnectionAttemptError>;
   }
->()("@nowo-code-xd/client-runtime/authorization/service/RemoteEnvironmentAuthorization") {}
+>()("@better-code/client-runtime/authorization/service/RemoteEnvironmentAuthorization") {}
 
 const CACHED_ENDPOINT_SOCKET_TIMEOUT_MS = 3_000;
 const DPOP_AUTHORIZATION_TIMEOUT_MS = 30_000;
@@ -344,7 +344,7 @@ const makeWithOptions = Effect.fn("RemoteEnvironmentAuthorization.make")(functio
   const sessionPending = () =>
     new ConnectionTransientError({
       reason: "session-pending",
-      ...translatableDetail(msg("Waiting for the Nowo Connect sign-in to load.")),
+      ...translatableDetail(msg("Waiting for the Better Connect sign-in to load.")),
     });
 
   const assertSession = Effect.fnUntraced(function* (
@@ -751,7 +751,7 @@ const makeWithOptions = Effect.fn("RemoteEnvironmentAuthorization.make")(functio
         return yield* mapDpopSocketError(cachedSocket.failure, connectionMethod);
       }
       // An unreachable direct address says nothing about the token, so keep
-      // it for the Nowo Connect route rather than forcing a relay round trip.
+      // it for the Better Connect route rather than forcing a relay round trip.
       if (endpoint !== undefined && cachedSocket.failure._tag !== "EnvironmentAuthInvalidError") {
         return yield* mapDpopSocketError(cachedSocket.failure, connectionMethod);
       }
@@ -810,7 +810,7 @@ const makeWithOptions = Effect.fn("RemoteEnvironmentAuthorization.make")(functio
       const direct = input.directConnection;
       let expiresAtEpochMs = input.expiresAtEpochMs;
       let now = yield* Clock.currentTimeMillis;
-      // Past expiry the server has closed a Nowo Connect socket. A direct socket stays open for
+      // Past expiry the server has closed a Better Connect socket. A direct socket stays open for
       // its session's whole renewal window, so it keeps retrying until a blocked credential.
       while (direct !== undefined || now < expiresAtEpochMs) {
         // getDpopToken reuses a cached token until it is within the skew of expiry.

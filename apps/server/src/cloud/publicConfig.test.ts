@@ -15,7 +15,7 @@ const provideEnv = (env: Readonly<Record<string, string>>) =>
 
 it.effect("rejects an insecure runtime relay URL override", () =>
   makeRelayUrlConfig("https://embedded.example.test").pipe(
-    provideEnv({ NOWOCODEXD_RELAY_URL: "http://runtime.example.test" }),
+    provideEnv({ BETTERCODE_RELAY_URL: "http://runtime.example.test" }),
     Effect.flip,
   ),
 );
@@ -23,13 +23,13 @@ it.effect("rejects an insecure runtime relay URL override", () =>
 it.effect("rejects malformed or insecure hosted app URLs", () =>
   Effect.gen(function* () {
     for (const value of [
-      "app.nowocodexd.invalid",
-      "http://app.nowocodexd.invalid",
-      "https://app.nowocodexd.invalid/nested",
-      "https://app.nowocodexd.invalid?alias=true",
+      "app.bettercode.invalid",
+      "http://app.bettercode.invalid",
+      "https://app.bettercode.invalid/nested",
+      "https://app.bettercode.invalid?alias=true",
     ]) {
       const result = yield* hostedAppUrlConfig.pipe(
-        provideEnv({ NOWOCODEXD_HOSTED_APP_URL: value }),
+        provideEnv({ BETTERCODE_HOSTED_APP_URL: value }),
         Effect.result,
       );
       assert.isTrue(Result.isFailure(result), value);
@@ -62,8 +62,8 @@ it("product opt-out disables relay tracing with either built-in or runtime crede
     tracesToken: "embedded-token",
   };
   const env = {
-    NOWOCODEXD_TELEMETRY_ENABLED: "false",
-    NOWOCODEXD_OTEL_SDK_DISABLED: "false",
+    BETTERCODE_TELEMETRY_ENABLED: "false",
+    BETTERCODE_OTEL_SDK_DISABLED: "false",
   };
 
   assert.equal(resolveRelayClientTracingConfig(env, fallback), null);
@@ -71,9 +71,9 @@ it("product opt-out disables relay tracing with either built-in or runtime crede
     resolveRelayClientTracingConfig(
       {
         ...env,
-        NOWOCODEXD_RELAY_CLIENT_OTLP_TRACES_URL: "https://runtime.example.test/v1/traces",
-        NOWOCODEXD_RELAY_CLIENT_OTLP_TRACES_DATASET: "runtime-dataset",
-        NOWOCODEXD_RELAY_CLIENT_OTLP_TRACES_TOKEN: "runtime-token",
+        BETTERCODE_RELAY_CLIENT_OTLP_TRACES_URL: "https://runtime.example.test/v1/traces",
+        BETTERCODE_RELAY_CLIENT_OTLP_TRACES_DATASET: "runtime-dataset",
+        BETTERCODE_RELAY_CLIENT_OTLP_TRACES_TOKEN: "runtime-token",
       },
       fallback,
     ),

@@ -3,8 +3,8 @@ import {
   connectLoopbackRedirectUri,
   CONNECT_OAUTH_SCOPES,
   type ConnectAuthorizeRequest,
-} from "@nowo-code-xd/shared/connectAuth";
-import { clerkFrontendApiUrlFromPublishableKey } from "@nowo-code-xd/shared/relayAuth";
+} from "@better-code/shared/connectAuth";
+import { clerkFrontendApiUrlFromPublishableKey } from "@better-code/shared/relayAuth";
 
 import { isHostedStaticApp } from "../hostedPairing";
 import { hasCloudPublicConfig, resolveCloudPublicConfig, trimNonEmpty } from "./publicConfig";

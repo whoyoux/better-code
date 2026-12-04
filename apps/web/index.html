@@ -14,11 +14,11 @@
       (() => {
         const LIGHT_BACKGROUND = "#ffffff";
         const DARK_BACKGROUND = "#000000";
-        const CUSTOM_THEMES_STORAGE_KEY = "nowocodexd:themes:v1";
-        const ENVIRONMENT_THEMES_STORAGE_KEY = "nowocodexd:environment-themes:v1";
-        const THEME_FOLLOW_SYSTEM_STORAGE_KEY = "nowocodexd:theme-follow-system";
-        const THEME_APPEARANCE_MODE_STORAGE_KEY = "nowocodexd:theme-appearance-mode";
-        const THEME_HALVES_STORAGE_KEY = "nowocodexd:theme-halves:v1";
+        const CUSTOM_THEMES_STORAGE_KEY = "bettercode:themes:v1";
+        const ENVIRONMENT_THEMES_STORAGE_KEY = "bettercode:environment-themes:v1";
+        const THEME_FOLLOW_SYSTEM_STORAGE_KEY = "bettercode:theme-follow-system";
+        const THEME_APPEARANCE_MODE_STORAGE_KEY = "bettercode:theme-appearance-mode";
+        const THEME_HALVES_STORAGE_KEY = "bettercode:theme-halves:v1";
         const SPLASH_COLORS = {
           light: {
             background: "#ffffff",
@@ -52,7 +52,7 @@
         // Keep this small boot-time copy in sync with the built-in palettes so
         // the selected theme is visible before the app has mounted.
         const BUILT_IN_THEME_PALETTES = {
-          "nowo-chat": {
+          "better-chat": {
             light: {
               background: "oklch(0.982446 0.010114 325.653)",
               foreground: "oklch(0.325698 0.116116 325.037)",
@@ -133,16 +133,16 @@
           "system",
           "light",
           "dark",
-          "nowo-chat",
+          "better-chat",
           "grove",
           "ocean",
           "ember",
           "iris",
-          "nowo-chat-dark",
-          "nowo-grove",
-          "nowo-ocean",
-          "nowo-ember",
-          "nowo-iris",
+          "better-chat-dark",
+          "better-grove",
+          "better-ocean",
+          "better-ember",
+          "better-iris",
         ];
         const setThemeColor = (color) => {
           for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
@@ -219,19 +219,19 @@
         };
 
         try {
-          const storedTheme = window.localStorage.getItem("nowocodexd:theme");
+          const storedTheme = window.localStorage.getItem("bettercode:theme");
           const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
           const LEGACY_THEME_IDS = {
-            "nowo-chat-dark": "nowo-chat",
-            "nowo-grove": "grove",
-            "nowo-ocean": "ocean",
-            "nowo-ember": "ember",
-            "nowo-iris": "iris",
+            "better-chat-dark": "better-chat",
+            "better-grove": "grove",
+            "better-ocean": "ocean",
+            "better-ember": "ember",
+            "better-iris": "iris",
           };
-          const isLegacyNowoChatDark = storedTheme === "nowo-chat-dark";
+          const isLegacyBetterChatDark = storedTheme === "better-chat-dark";
           const themeId =
             storedTheme === null ? "" : (LEGACY_THEME_IDS[storedTheme] ?? storedTheme);
-          const legacyMode = isLegacyNowoChatDark ? "dark" : null;
+          const legacyMode = isLegacyBetterChatDark ? "dark" : null;
           const builtInModes = BUILT_IN_THEME_MODES[themeId] ?? null;
           const customTheme = builtInModes ? null : findCustomTheme(themeId);
           const themeModes =
@@ -690,13 +690,13 @@
       if (desktopDisplayName) document.title = desktopDisplayName;
     </script>
     <!-- vite.config.ts stamps the web build's channel into this title. -->
-    <title>Nowo Code</title>
+    <title>Better Code</title>
   </head>
   <body>
     <div id="root">
       <div id="boot-shell">
-        <div id="boot-shell-card" aria-label="Nowo Code splash screen">
-          <img id="boot-shell-logo" src="/apple-touch-icon.png" alt="Nowo Code" />
+        <div id="boot-shell-card" aria-label="Better Code splash screen">
+          <img id="boot-shell-logo" src="/apple-touch-icon.png" alt="Better Code" />
           <p id="boot-shell-progress" role="status" aria-live="polite"></p>
         </div>
       </div>

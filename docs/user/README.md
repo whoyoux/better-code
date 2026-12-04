@@ -1,41 +1,41 @@
 ---
-# Publishes this page at nowocodexd.invalid/docs.
+# Publishes this page at bettercode.invalid/docs.
 slug: index
 ---
 
-# Nowo Code User Guide
+# Better Code User Guide
 
-Welcome to Nowo Code. This guide explains how Nowo Code works, what you need before starting, what to expect, and where to find documentation for every feature.
+Welcome to Better Code. This guide explains how Better Code works, what you need before starting, what to expect, and where to find documentation for every feature.
 
-## How Nowo Code works
+## How Better Code works
 
-Nowo Code is an open-source control plane for coding agents. It gives the coding agents already installed on your computer (or server) one fast, unified interface across **desktop**, **web** (`app.nowocodexd.invalid` or local), and **mobile** (iOS and Android).
+Better Code is an open-source control plane for coding agents. It gives the coding agents already installed on your computer (or server) one fast, unified interface across **desktop**, **web** (`app.bettercode.invalid` or local), and **mobile** (iOS and Android).
 
-![Desktop, web, and phone clients connect to the Nowo Code server on your host, which drives the coding agents installed there; agents talk directly to your provider](./images/how-it-works.svg)
+![Desktop, web, and phone clients connect to the Better Code server on your host, which drives the coding agents installed there; agents talk directly to your provider](./images/how-it-works.svg)
 
 ### Core concepts
 
-- **Host (Environment) vs. Clients**: A Nowo Code **server** runs on the machine that holds your code and provider CLIs (your laptop, desktop, workstation, or VPS). Your desktop app, browser, and phone are **clients** connected to one or more environments.
-- **Nowo Code is not a harness on its own**: It drives the agent harnesses you already have—Claude Code, Codex, Grok Build, Google Antigravity, OpenCode, Kiro, Pi, Muse Code, fx, or any [ACP](./providers-acp.md) agent. You can switch providers or models mid-thread and even let one agent delegate tasks to another.
+- **Host (Environment) vs. Clients**: A Better Code **server** runs on the machine that holds your code and provider CLIs (your laptop, desktop, workstation, or VPS). Your desktop app, browser, and phone are **clients** connected to one or more environments.
+- **Better Code is not a harness on its own**: It drives the agent harnesses you already have—Claude Code, Codex, Grok Build, Google Antigravity, OpenCode, Kiro, Pi, Muse Code, fx, or any [ACP](./providers-acp.md) agent. You can switch providers or models mid-thread and even let one agent delegate tasks to another.
 - **Projects**: A project points to a folder on an environment (a single Git repo, a [multi-repo folder](./multi-repo-projects.md), or a plain folder). You can also start scratch threads [without a project](./thread-sidebar.md#start-without-a-project).
 - **Threads & Worktrees**: Each task gets its own **thread**. Run a thread in the project's main checkout, or choose **New worktree** to give it an isolated Git branch and working directory so multiple agents can work in parallel without stepping on each other.
 - **Permission modes**: Control per thread whether an agent asks before acting (**Supervised**), auto-approves file edits (**Auto-accept edits**), uses provider auto-review (**Auto**), or runs without prompts (**Full access**).
 
 ## Prerequisites and expectations
 
-- **Bring your own subscription or API keys**: Nowo Code does not resell tokens. You need at least **one installed, authenticated provider** on the host machine before starting a thread (Codex via ChatGPT and Google Antigravity can install and sign in directly from Nowo Code).
-- **Code stays on your machine**: Your code and prompts go directly from your host machine to your chosen provider—never through Nowo Code servers.
-- **Your host must stay awake**: Your phone and `app.nowocodexd.invalid` are remote controls. If the host machine sleeps or shuts down, agents pause until it wakes. Use the [background service](./background-service.md) for always-on hosts.
+- **Bring your own subscription or API keys**: Better Code does not resell tokens. You need at least **one installed, authenticated provider** on the host machine before starting a thread (Codex via ChatGPT and Google Antigravity can install and sign in directly from Better Code).
+- **Code stays on your machine**: Your code and prompts go directly from your host machine to your chosen provider—never through Better Code servers.
+- **Your host must stay awake**: Your phone and `app.bettercode.invalid` are remote controls. If the host machine sleeps or shuts down, agents pause until it wakes. Use the [background service](./background-service.md) for always-on hosts.
 - **Git is optional but unlocks the best features**: Branching, isolated worktrees, turn diffs, and one-click PRs require a Git repository (and a signed-in host CLI or token for PRs/issues).
-- **No local-model focus**: Nowo Code is designed for frontier coding agents (though OpenAI-compatible local endpoints like Ollama can be used for lightweight [text generation](./text-generation.md) like thread titles).
+- **No local-model focus**: Better Code is designed for frontier coding agents (though OpenAI-compatible local endpoints like Ollama can be used for lightweight [text generation](./text-generation.md) like thread titles).
 - **Device vs. server settings**: Appearance, keybinding preferences, and saved PR views live per device; provider configs, thread rules, worktree cleanup, and scheduled tasks live on each server environment (with per-project overrides).
 
 ## Quickstart
 
-1. **Install Nowo Code** on the machine where your agents will run ([Install Nowo Code](./install.md)).
+1. **Install Better Code** on the machine where your agents will run ([Install Better Code](./install.md)).
 2. **Set up at least one agent** via the [Welcome page](./welcome-page.md) or **Settings → Providers** (for example, `claude auth login` or `codex login`).
 3. **Open or clone a project** and start a thread ([Working with threads](./thread-sidebar.md)).
-4. **Optional — connect your phone or another computer**: Run `nowo up` on the host or enable **Nowo Connect** in **Settings → Sharing & access** ([Remote access](./remote-access.md)).
+4. **Optional — connect your phone or another computer**: Run `better up` on the host or enable **Better Connect** in **Settings → Sharing & access** ([Remote access](./remote-access.md)).
 
 ---
 
@@ -43,10 +43,10 @@ Nowo Code is an open-source control plane for coding agents. It gives the coding
 
 ### Getting started
 
-- [Install Nowo Code](./install.md) — Desktop app, `nowo` CLI, mobile app, WSL, and provider setup.
+- [Install Better Code](./install.md) — Desktop app, `better` CLI, mobile app, WSL, and provider setup.
 - [Welcome page](./welcome-page.md) — First-run setup and importing existing Claude, Codex, and Pi sessions.
 - [FAQ](./faq.md) — Common questions on pricing, subscriptions, privacy, limits, and troubleshooting.
-- [Threads from older Nowo Code versions](./thread-migration.md) — V1 → V2 database migration and recovery backups.
+- [Threads from older Better Code versions](./thread-migration.md) — V1 → V2 database migration and recovery backups.
 
 ### Everyday workflow
 
@@ -56,7 +56,7 @@ Nowo Code is an open-source control plane for coding agents. It gives the coding
 - [Diffs and workspace files](./diffs.md) — Turn diffs, branch comparisons, commits view, file editor, and inline review comments.
 - [Source control](./source-control.md) — GitHub, GitLab, Forgejo/Gitea, Bitbucket, Azure DevOps, GitCafe, Cursor Origin, Linear and Jira issues, PR review guides, stacks, and PR watching.
 - [Activity log](./activity-log.md) — Inspecting tool calls, hiding work logs / Zen mode, and screen reader announcements.
-- [Subagents and delegation](./subagents.md) — Parallel Nowo-delegated and provider-native subagents.
+- [Subagents and delegation](./subagents.md) — Parallel Better-delegated and provider-native subagents.
 - [Context in portable handoffs](./portable-handoffs.md) — How conversation context transfers across provider switches and forks.
 - [Files in question answers](./question-attachments.md) — Attaching files and images when answering agent questions.
 - [Terminal](./terminal.md) — Integrated host terminals, scrollback limits, custom shells, and fish config.
@@ -65,7 +65,7 @@ Nowo Code is an open-source control plane for coding agents. It gives the coding
 
 - [Built-in browser](./browser.md) — Preview tabs, profiles, viewports, element picker, annotations, recordings, and agent browser access.
 - [Import browser sessions](./browser-import.md) — Copying cookies from Chrome, Safari, Firefox, Zen, or Helium into the desktop preview browser.
-- [Use Nowo Code as your default browser](./default-browser.md) — Opening links and HTML files in Nowo Code on macOS.
+- [Use Better Code as your default browser](./default-browser.md) — Opening links and HTML files in Better Code on macOS.
 - [Devices](./devices.md) — Live iOS Simulators, Android Emulators, physical Android devices, SSH device hosts, and Simlock pools.
 - [Visual replies and MCP apps](./html-renders.md) — Inline HTML charts/diagrams/mockups and interactive MCP Apps.
 - [SnapShots](./snap-shot.md) — Desktop window capture with accessibility text attached to drafts.
@@ -75,7 +75,7 @@ Nowo Code is an open-source control plane for coding agents. It gives the coding
 ### Projects, automation & customization
 
 - [Settings and project overrides](./project-settings.md) — Scope inheritance, pinning/archiving projects, worktree cleanup, scheduled tasks, and webhooks.
-- [Project configuration (`nowocodexd.json`) and actions](./nowo-json.md) — Checked-in repo config, setup/dev/settle scripts, and schema reference.
+- [Project configuration (`bettercode.json`) and actions](./better-json.md) — Checked-in repo config, setup/dev/settle scripts, and schema reference.
 - [Projects with several repositories](./multi-repo-projects.md) — Multi-repo folders, external folders, submodules, and custom worktree layouts.
 - [Workflows](./workflows.md) — Durable multi-stage TypeScript workflows (Labs) with schedules, webhooks, and approvals.
 - [Text generation models](./text-generation.md) — Fast/cheap API models for titles, commits, PR descriptions, and voice cleanup.
@@ -99,23 +99,23 @@ Nowo Code is an open-source control plane for coding agents. It gives the coding
 
 ### Remote, mobile & integrations
 
-- [Remote access](./remote-access.md) — Nowo Connect, LAN/Tailscale pairing, desktop SSH, multi-route failover, load balancing, and linked environments.
-- [Nowo Connect troubleshooting](./nowo-connect-troubleshooting.md) — Diagnosing tunnel, port 7844, DNS, clock, and account errors.
+- [Remote access](./remote-access.md) — Better Connect, LAN/Tailscale pairing, desktop SSH, multi-route failover, load balancing, and linked environments.
+- [Better Connect troubleshooting](./better-connect-troubleshooting.md) — Diagnosing tunnel, port 7844, DNS, clock, and account errors.
 - [Mobile notifications](./mobile-notifications.md) — Push alerts, iOS Live Activities/widgets, and Android Live Updates.
 - [Guest links](./guest-links.md) — Sharing a live thread with a teammate in their browser (no account needed).
-- [Outside agents](./outside-agents.md) — Connecting Claude Code, Codex, ChatGPT, or bots to Nowo Code over MCP, plus `nowo thread` host scripting.
+- [Outside agents](./outside-agents.md) — Connecting Claude Code, Codex, ChatGPT, or bots to Better Code over MCP, plus `better thread` host scripting.
 - [Secrets](./secrets.md) — 1Password CLI references and private in-thread agent secret cards.
 - [1Password service account](./secrets-1password-service-account.md) — Headless 1Password setup with a service account token.
 - [1Password Connect](./secrets-1password-connect.md) — Headless 1Password setup with a Connect server.
 
 ### Operations, monitoring & admin
 
-- [Running Nowo Code in the background](./background-service.md) — Background user service, `service.env`, Linux OOM protection, and `nowo doctor`.
-- [Updating Nowo Code](./updating.md) — Updating desktop, servers, providers, Stable/Nightly tracks, and restart continuation.
+- [Running Better Code in the background](./background-service.md) — Background user service, `service.env`, Linux OOM protection, and `better doctor`.
+- [Updating Better Code](./updating.md) — Updating desktop, servers, providers, Stable/Nightly tracks, and restart continuation.
 - [Usage and limits](./usage.md) — Token/cost tracking, custom model pricing, pooled subscription quotas, CLIProxyAPI hubs, and HTTP quota sources.
-- [Maintenance, power, and diagnostics](./diagnostics.md) — Background activity profiles, keep awake, Diagnostics UI, and `nowo trace`.
-- [CLI reference (`nowo`)](./cli.md) — Complete overview of `nowo` subcommands.
+- [Maintenance, power, and diagnostics](./diagnostics.md) — Background activity profiles, keep awake, Diagnostics UI, and `better trace`.
+- [CLI reference (`better`)](./cli.md) — Complete overview of `better` subcommands.
 - [Product usage data and diagnostics](./telemetry.md) — Telemetry opt-outs, agent feedback, mobile diagnostics, and OTLP export.
-- [Triage an issue](./triage.md) — Letting an agent investigate a Nowo Code bug and draft an issue.
+- [Triage an issue](./triage.md) — Letting an agent investigate a Better Code bug and draft an issue.
 - [Managed policy](./managed-policy.md) — Machine-wide enterprise configuration via JSON, macOS profiles, and Windows GPO/registry.
 - [Open source licenses](./open-source-licenses.md) — Viewing third-party license notices in the app.

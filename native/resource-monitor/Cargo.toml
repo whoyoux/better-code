@@ -1,5 +1,5 @@
 [package]
-name = "nowo-resource-monitor"
+name = "better-resource-monitor"
 version = "0.1.0"
 edition = "2024"
 license = "MIT"

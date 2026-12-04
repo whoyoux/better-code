@@ -7,19 +7,19 @@ import {
 import wordsWasm from "@pierre/words/wasm";
 import { decodeHTML, decodeHTMLAttribute } from "entities";
 import { find, html as htmlSchema, svg as svgSchema } from "property-information";
-import { resolveCodexArtifactTemplate } from "@nowo-code-xd/shared/codexArtifactTemplates";
-import { resolveCodexFileCitationLink } from "@nowo-code-xd/shared/codexFileCitations";
-import type { ReferenceAutolink } from "@nowo-code-xd/client-runtime/source-control-clients";
-import { expandGithubEmojiAliases } from "@nowo-code-xd/client-runtime/pull-request-markdown";
-import { resolveChangeRequestMediaUrl } from "@nowo-code-xd/client-runtime/pull-request-references";
-import { expandIndentedCodeTabs } from "@nowo-code-xd/shared/markdownListIndentation";
-import { GITHUB_ALERT_MARKER } from "@nowo-code-xd/shared/markdownGithubAlerts";
-import { absoluteFilePathMatches } from "@nowo-code-xd/shared/markdownLinks";
+import { resolveCodexArtifactTemplate } from "@better-code/shared/codexArtifactTemplates";
+import { resolveCodexFileCitationLink } from "@better-code/shared/codexFileCitations";
+import type { ReferenceAutolink } from "@better-code/client-runtime/source-control-clients";
+import { expandGithubEmojiAliases } from "@better-code/client-runtime/pull-request-markdown";
+import { resolveChangeRequestMediaUrl } from "@better-code/client-runtime/pull-request-references";
+import { expandIndentedCodeTabs } from "@better-code/shared/markdownListIndentation";
+import { GITHUB_ALERT_MARKER } from "@better-code/shared/markdownGithubAlerts";
+import { absoluteFilePathMatches } from "@better-code/shared/markdownLinks";
 import {
   rehypeNormalizeLocalFileLinks,
   rehypePreserveImageSourceMeta,
   sanitizeChatHast,
-} from "@nowo-code-xd/shared/markdownHast";
+} from "@better-code/shared/markdownHast";
 
 import { rehypeChipPunctuation } from "../components/chat/markdownChipPunctuation";
 import { rehypeHeadingIds } from "../components/chat/markdownFragments";
@@ -572,7 +572,7 @@ function codexDirective(node: Element, walk: Walk, inLink: boolean): ElementCont
   };
 }
 
-const INLINE_PREFIX = "nowo-markdown-inline-prefix ";
+const INLINE_PREFIX = "better-markdown-inline-prefix ";
 
 function stripPositions(node: ElementContent) {
   delete node.position;
@@ -1053,8 +1053,8 @@ function insightSource(text: string, options: RenderOptions): InsightSource | nu
   };
   findCode(parse(text, options));
   const nonce = Math.random().toString(36).slice(2);
-  const marker = new RegExp(String.raw`^\[!Nowo-INSIGHT-${nonce}-(\d+)\](?:\r?\n)?`);
-  const anywhere = new RegExp(String.raw`\[!Nowo-INSIGHT-${nonce}-(\d+)\]`, "g");
+  const marker = new RegExp(String.raw`^\[!Better-INSIGHT-${nonce}-(\d+)\](?:\r?\n)?`);
+  const anywhere = new RegExp(String.raw`\[!Better-INSIGHT-${nonce}-(\d+)\]`, "g");
   const lines = text.split(/(?<=\n)|(?<=\r)(?!\n)/u);
   const skipped = new Set<number>();
   for (;;) {
@@ -1079,7 +1079,7 @@ function insightSource(text: string, options: RenderOptions): InsightSource | nu
             indent = opening[1] ?? "";
             opened++;
             unopened.add(lineIndex);
-            output = `> [!Nowo-INSIGHT-${nonce}-${lineIndex}]${ending}`;
+            output = `> [!Better-INSIGHT-${nonce}-${lineIndex}]${ending}`;
           }
         } else {
           const closing = inCode ? null : INSIGHT_CLOSING.exec(value);
@@ -1375,7 +1375,7 @@ export function wordsHast(text: string, options: WordsHastOptions): Root {
     source,
     options,
     math: new Map(),
-    mathKey: `nowo-math-${Math.random().toString(36).slice(2)}`,
+    mathKey: `better-math-${Math.random().toString(36).slice(2)}`,
     insightMarker: insights?.marker ?? null,
   };
   transform(tree, walk, false, false);

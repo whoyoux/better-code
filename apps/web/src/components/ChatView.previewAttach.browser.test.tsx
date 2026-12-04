@@ -1,6 +1,6 @@
 import { createMemoryHistory } from "@tanstack/react-router";
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import { DEFAULT_CLIENT_SETTINGS } from "@nowo-code-xd/contracts/settings";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
+import { DEFAULT_CLIENT_SETTINGS } from "@better-code/contracts/settings";
 import type * as Context from "effect/Context";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";

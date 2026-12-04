@@ -1,4 +1,4 @@
-import type { ClientSettings } from "@nowo-code-xd/contracts";
+import type { ClientSettings } from "@better-code/contracts";
 import { expect, it, vi } from "vite-plus/test";
 
 import { act, render } from "../../../test/render";

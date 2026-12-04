@@ -1,5 +1,5 @@
 import { createRef } from "react";
-import { EnvironmentId, ProjectId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ProjectId } from "@better-code/contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { act, render } from "../../../test/render";
 import { PullRequestReviewForm } from "./PullRequestReviewForm";

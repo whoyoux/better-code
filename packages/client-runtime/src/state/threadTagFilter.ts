@@ -4,7 +4,7 @@ import {
   type OrchestrationV2ThreadShell,
   type ScopedThreadRef,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import { threadKey } from "./entities.ts";
 

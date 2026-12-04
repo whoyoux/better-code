@@ -1,11 +1,11 @@
 import { WorkLogBlock } from "./WorkLog";
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
 import { useAtomValue } from "@effect/atom-react";
 import { environmentThreadDetails } from "../../state/threads";
 import {
   subagentGroupSummary,
   summarizeSubagentStatuses,
-} from "@nowo-code-xd/client-runtime/state/subagent-display";
+} from "@better-code/client-runtime/state/subagent-display";
 import { useGT, useMessages, plural, part } from "gt-react";
 import { memo, use, useState } from "react";
 import { ChevronDownIcon } from "lucide-react";

@@ -5,17 +5,17 @@ import {
   type VcsRef,
   type ProjectId,
   type WorktreeSubmodules,
-} from "@nowo-code-xd/contracts";
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
-import type { ThreadStructureRuntime } from "@nowo-code-xd/client-runtime/state/shell";
+} from "@better-code/contracts";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
+import type { ThreadStructureRuntime } from "@better-code/client-runtime/state/shell";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
-import { sanitizeNewRefName } from "@nowo-code-xd/shared/git";
-import { workspaceRelativeFilePath } from "@nowo-code-xd/shared/path";
-import { toSortableTimestamp } from "@nowo-code-xd/client-runtime/state/thread-sort";
+import { sanitizeNewRefName } from "@better-code/shared/git";
+import { workspaceRelativeFilePath } from "@better-code/shared/path";
+import { toSortableTimestamp } from "@better-code/client-runtime/state/thread-sort";
 import { m, type MessageResolver } from "../i18n/messages";
 import { deriveCanInterruptRunningThread } from "../session-logic";
-export { deriveLocalBranchNameFromRemoteRef, sanitizeNewRefName } from "@nowo-code-xd/shared/git";
+export { deriveLocalBranchNameFromRemoteRef, sanitizeNewRefName } from "@better-code/shared/git";
 
 const isGitCommandError = Schema.is(GitCommandError);
 

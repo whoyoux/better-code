@@ -1,6 +1,6 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ORCHESTRATION_PROTOCOL_VERSION } from "@nowo-code-xd/contracts";
+import { ORCHESTRATION_PROTOCOL_VERSION } from "@better-code/contracts";
 import { expect, it } from "@effect/vitest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
@@ -12,9 +12,9 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as TestClock from "effect/testing/TestClock";
 
-import { DEFAULT_SIGNAL_EXPORT } from "@nowo-code-xd/shared/observability";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as OtelEnvironment from "@nowo-code-xd/shared/otelEnvironment";
+import { DEFAULT_SIGNAL_EXPORT } from "@better-code/shared/observability";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as OtelEnvironment from "@better-code/shared/otelEnvironment";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import {
@@ -85,15 +85,15 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("ServerEnvironmen
       const platform = yield* HostProcess.Platform;
       const baseDir = yield* fs.realPath(yield* fs.makeTempDirectoryScoped());
       const prefix = `${baseDir}/node`;
-      const entry = `${prefix}/lib/node_modules/nowo/dist/bin.mjs`;
-      yield* fs.makeDirectory(`${prefix}/lib/node_modules/nowo/dist`, { recursive: true });
+      const entry = `${prefix}/lib/node_modules/better/dist/bin.mjs`;
+      yield* fs.makeDirectory(`${prefix}/lib/node_modules/better/dist`, { recursive: true });
       yield* fs.makeDirectory(`${prefix}/bin`, { recursive: true });
       yield* fs.writeFileString(entry, "");
       yield* fs.writeFileString(
-        `${prefix}/lib/node_modules/nowo/package.json`,
-        '{"name":"nowo","version":"0.0.45","bin":{"nowo":"./dist/bin.mjs"}}',
+        `${prefix}/lib/node_modules/better/package.json`,
+        '{"name":"better","version":"0.0.45","bin":{"better":"./dist/bin.mjs"}}',
       );
-      yield* fs.symlink(entry, `${prefix}/bin/nowo`);
+      yield* fs.symlink(entry, `${prefix}/bin/better`);
       const config = yield* makeServerConfig(baseDir);
       yield* fs.makeDirectory(config.stateDir, { recursive: true });
       for (const mode of ["web", "desktop"] as const) {
@@ -175,7 +175,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("ServerEnvironmen
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-server-environment-override-test-",
+        prefix: "better-server-environment-override-test-",
       });
       const descriptor = yield* Effect.gen(function* () {
         const serverEnvironment = yield* ServerEnvironment.ServerEnvironment;
@@ -187,8 +187,8 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("ServerEnvironmen
               ConfigProvider.layer(
                 ConfigProvider.fromEnv({
                   env: {
-                    NOWOCODEXD_ENVIRONMENT_LABEL: " MacBook ",
-                    NOWOCODEXD_ENVIRONMENT_MACHINE_KIND: "laptop",
+                    BETTERCODE_ENVIRONMENT_LABEL: " MacBook ",
+                    BETTERCODE_ENVIRONMENT_MACHINE_KIND: "laptop",
                   },
                 }),
               ),
@@ -210,7 +210,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("ServerEnvironmen
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-server-environment-speech-test-",
+        prefix: "better-server-environment-speech-test-",
       });
       const descriptor = yield* Effect.gen(function* () {
         const serverEnvironment = yield* ServerEnvironment.ServerEnvironment;
@@ -233,7 +233,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("ServerEnvironmen
       const fileSystem = yield* FileSystem.FileSystem;
       const random = yield* SecureRandom.SecureRandom;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-server-environment-concurrent-test-",
+        prefix: "better-server-environment-concurrent-test-",
       });
       const serverConfig = yield* makeServerConfig(baseDir);
       yield* fileSystem.makeDirectory(serverConfig.stateDir, { recursive: true });
@@ -299,7 +299,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("ServerEnvironmen
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-server-environment-test-",
+        prefix: "better-server-environment-test-",
       });
 
       const first = yield* Effect.gen(function* () {
@@ -334,7 +334,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("ServerEnvironmen
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-server-environment-publish-test-",
+        prefix: "better-server-environment-publish-test-",
       });
       const layerTest = Layer.mergeAll(
         ServerEnvironment.layer.pipe(Layer.provide(ServerSecretStore.layer)),
@@ -374,7 +374,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("ServerEnvironmen
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-server-environment-stalled-secrets-test-",
+        prefix: "better-server-environment-stalled-secrets-test-",
       });
       let stalled = false;
       let stalledReads = 0;

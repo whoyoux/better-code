@@ -3,7 +3,7 @@ import type {
   EnvironmentId,
   PullRequestLabelCandidate,
   PullRequestRef,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { CheckIcon, TagIcon } from "lucide-react";
 import { msg, useGT, useMessages } from "gt-react";
 import { useState } from "react";
@@ -12,14 +12,14 @@ import { m } from "~/i18n/messages";
 
 import { pullRequestEnvironment } from "~/state/pullRequests";
 import { useEnvironmentQuery } from "~/state/query";
-import { squashAtomCommandFailure } from "@nowo-code-xd/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
 import {
   emptySelection,
   isSelected,
   changeBatches,
   selectionChanges,
   toggleSelection,
-} from "@nowo-code-xd/client-runtime/pull-request-selection";
+} from "@better-code/client-runtime/pull-request-selection";
 
 import { toastManager } from "../ui/toast";
 import { PullRequestCandidatePicker } from "./PullRequestCandidatePicker";

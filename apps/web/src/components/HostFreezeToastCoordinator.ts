@@ -1,4 +1,4 @@
-import { hostFreezeNotice } from "@nowo-code-xd/client-runtime/connection";
+import { hostFreezeNotice } from "@better-code/client-runtime/connection";
 import { m } from "../i18n/messages";
 
 import { appAtomRegistry } from "../rpc/atomRegistry";

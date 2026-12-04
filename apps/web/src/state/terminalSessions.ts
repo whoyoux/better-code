@@ -6,7 +6,7 @@ import {
   selectRunningSubprocessTerminalIds,
   type KnownTerminalSession,
   type TerminalSessionState,
-} from "@nowo-code-xd/client-runtime/state/terminal";
+} from "@better-code/client-runtime/state/terminal";
 import {
   EnvironmentId,
   ThreadId,
@@ -14,7 +14,7 @@ import {
   AuthTerminalOperateScope,
   TerminalAttachInput,
   type TerminalSummary,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

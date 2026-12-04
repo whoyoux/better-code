@@ -18,9 +18,9 @@ import {
   type OrchestrationV2AppThread,
   type OrchestrationV2DomainEvent,
   type OrchestrationV2ProviderThread,
-} from "@nowo-code-xd/contracts";
-import { normalizeProjectPathForComparison } from "@nowo-code-xd/shared/path";
-import { resolveProjectSettings } from "@nowo-code-xd/shared/projectSettings";
+} from "@better-code/contracts";
+import { normalizeProjectPathForComparison } from "@better-code/shared/path";
+import { resolveProjectSettings } from "@better-code/shared/projectSettings";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -31,7 +31,7 @@ import * as Stream from "effect/Stream";
 
 import * as EventSink from "../orchestration-v2/EventSink.ts";
 import * as ImportedHistory from "../orchestration-v2/importedHistory.ts";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
 import * as ProjectionMaintenance from "../orchestration-v2/ProjectionMaintenance.ts";
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
@@ -594,6 +594,6 @@ type AgentSessionImporterShape = Effect.Success<typeof make>;
 export class AgentSessionImporter extends Context.Service<
   AgentSessionImporter,
   AgentSessionImporterShape
->()("nowo/project/AgentSessionImporter") {}
+>()("better-code/project/AgentSessionImporter") {}
 
 export const layer = Layer.effect(AgentSessionImporter, make);

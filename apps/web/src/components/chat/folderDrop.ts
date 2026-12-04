@@ -1,5 +1,5 @@
-import type { PreparedConnection } from "@nowo-code-xd/client-runtime/connection";
-import { PRIMARY_LOCAL_ENVIRONMENT_ID, type EnvironmentId } from "@nowo-code-xd/contracts";
+import type { PreparedConnection } from "@better-code/client-runtime/connection";
+import { PRIMARY_LOCAL_ENVIRONMENT_ID, type EnvironmentId } from "@better-code/contracts";
 
 import { desktopLocalBackendId, isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";
 import { isLoopbackHostname } from "~/environments/primary/target";

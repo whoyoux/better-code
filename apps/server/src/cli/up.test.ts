@@ -1,8 +1,8 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as NetService from "@nowo-code-xd/shared/Net";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as NetService from "@better-code/shared/Net";
 import * as Cause from "effect/Cause";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
@@ -24,13 +24,13 @@ const none = Option.none<boolean>();
 
 it.each([
   {
-    label: "a new machine starts from Nowo Connect and asks",
+    label: "a new machine starts from Better Connect and asks",
     setup: { installed: false, connect: false, lan: false },
     flags: { connect: none, lan: none },
     expected: { routes: { connect: true, lan: false }, ask: ["connect", "lan"] },
   },
   {
-    label: "a build without Nowo Connect never offers it",
+    label: "a build without Better Connect never offers it",
     setup: { installed: false, connect: null, lan: false },
     flags: { connect: none, lan: none },
     expected: { routes: { connect: false, lan: false }, ask: ["lan"] },
@@ -61,8 +61,8 @@ const SERVICE = {
   supported: true,
   installed: true,
   current: true,
-  unitPath: "/home/me/.config/systemd/user/nowocodexd.service",
-  logPath: "/home/me/.nowocodexd/userdata/logs/boot-service.log",
+  unitPath: "/home/me/.config/systemd/user/bettercode.service",
+  logPath: "/home/me/.bettercode/userdata/logs/boot-service.log",
 } as const;
 
 it.each([
@@ -114,7 +114,7 @@ it.each([
     revoked: false,
     on: false,
   },
-] as const)("Nowo Connect is on for $label: $on", ({ label: _, on, ...link }) => {
+] as const)("Better Connect is on for $label: $on", ({ label: _, on, ...link }) => {
   expect(connectEnabled(link)).toBe(on);
 });
 
@@ -154,7 +154,7 @@ const answering = (text: string) =>
   });
 
 it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))(
-  "nowo up",
+  "better up",
   (it) => {
     afterEach(() => vi.restoreAllMocks());
 
@@ -181,21 +181,21 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))
       {
         label: "nothing changed",
         installed: true,
-        env: "NOWOCODEXD_LAN=false\n",
+        env: "BETTERCODE_LAN=false\n",
         args: ["--no-lan"],
         installs: 0,
         restarts: 0,
-        envAfter: "NOWOCODEXD_LAN=false\n",
+        envAfter: "BETTERCODE_LAN=false\n",
       },
       {
         label: "the local network opens",
-        prints: ["Run `nowo pair --base-dir <baseDir>`."],
+        prints: ["Run `better pair --base-dir <baseDir>`."],
         installed: true,
-        env: "NOWOCODEXD_LAN=false\n",
+        env: "BETTERCODE_LAN=false\n",
         args: ["--lan"],
         installs: 0,
         restarts: 1,
-        envAfter: "NOWOCODEXD_LAN=true\n",
+        envAfter: "BETTERCODE_LAN=true\n",
       },
       {
         label: "a new service starts with its settings",
@@ -204,32 +204,32 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))
         args: ["--lan"],
         installs: 1,
         restarts: 0,
-        envAfter: "NOWOCODEXD_LAN=true\n",
+        envAfter: "BETTERCODE_LAN=true\n",
       },
       {
         label: "a route turns off with no service to run",
-        prints: ["Run `nowo --base-dir <baseDir>` to use Nowo Code here."],
+        prints: ["Run `better --base-dir <baseDir>` to use Better Code here."],
         installed: false,
-        env: "NOWOCODEXD_LAN=true\n",
+        env: "BETTERCODE_LAN=true\n",
         args: ["--no-lan"],
         installs: 0,
         restarts: 0,
-        envAfter: "NOWOCODEXD_LAN=false\n",
+        envAfter: "BETTERCODE_LAN=false\n",
       },
       {
         label: "a stopped newer service starts as it is",
         installed: true,
         status: { current: false, installedVersion: "999.0.0", problems: ["service-stopped"] },
-        env: "NOWOCODEXD_LAN=false\n",
+        env: "BETTERCODE_LAN=false\n",
         args: ["--yes"],
         installs: 0,
         restarts: 1,
-        envAfter: "NOWOCODEXD_LAN=false\n",
+        envAfter: "BETTERCODE_LAN=false\n",
       },
       {
         label: "a failed update keeps service.env matching the old service",
         // The old service still runs, so no foreground server is offered.
-        prints: ["Fix that, then run `nowo up --base-dir <baseDir>` again."],
+        prints: ["Fix that, then run `better up --base-dir <baseDir>` again."],
         installed: true,
         status: { current: false },
         installFails: true,
@@ -243,42 +243,42 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))
         label: "a failed restart puts service.env back and restarts on it",
         installed: true,
         restartFails: true,
-        env: "NOWOCODEXD_LAN=false\n",
+        env: "BETTERCODE_LAN=false\n",
         args: ["--lan"],
         installs: 0,
         restarts: 2,
-        envAfter: "NOWOCODEXD_LAN=false\n",
+        envAfter: "BETTERCODE_LAN=false\n",
       },
       {
         label: "declining an update changes nothing",
         installed: true,
         status: { current: false },
         answer: "n",
-        env: "NOWOCODEXD_LAN=false\n",
+        env: "BETTERCODE_LAN=false\n",
         args: ["--lan"],
         installs: 0,
         restarts: 0,
-        envAfter: "NOWOCODEXD_LAN=false\n",
+        envAfter: "BETTERCODE_LAN=false\n",
       },
       {
         label: "a service for another home is refused without a restart",
         installed: true,
-        status: { current: false, otherBaseDir: "/srv/nowo home" },
+        status: { current: false, otherBaseDir: "/srv/better home" },
         fails: true,
         answer: "y",
-        env: "NOWOCODEXD_LAN=false\n",
+        env: "BETTERCODE_LAN=false\n",
         args: ["--lan"],
         installs: 0,
         restarts: 0,
-        envAfter: "NOWOCODEXD_LAN=false\n",
+        envAfter: "BETTERCODE_LAN=false\n",
       },
       {
         label: "another home's service supplies no local network default",
         installed: true,
-        status: { current: false, otherBaseDir: "/srv/nowo home" },
+        status: { current: false, otherBaseDir: "/srv/better home" },
         reportStatus: true,
         json: {
-          service: { otherBaseDir: "/srv/nowo home" },
+          service: { otherBaseDir: "/srv/better home" },
           lan: { enabled: false, inheritedDefault: false },
         },
         env: "",
@@ -292,8 +292,8 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))
         installed: true,
         reportStatus: true,
         prints: [
-          "Turn it off: `nowo up --base-dir <baseDir> --no-lan`.",
-          "Change access: `nowo up --base-dir <baseDir>`.",
+          "Turn it off: `better up --base-dir <baseDir> --no-lan`.",
+          "Change access: `better up --base-dir <baseDir>`.",
         ],
         env: "",
         args: [],
@@ -305,13 +305,13 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))
         label: "a host override gets no --no-lan hint it would ignore",
         installed: true,
         reportStatus: true,
-        prints: ["overridden · NOWOCODEXD_HOST=0.0.0.0"],
+        prints: ["overridden · BETTERCODE_HOST=0.0.0.0"],
         omits: "--no-lan",
-        env: "NOWOCODEXD_HOST=0.0.0.0\n",
+        env: "BETTERCODE_HOST=0.0.0.0\n",
         args: [],
         installs: 0,
         restarts: 0,
-        envAfter: "NOWOCODEXD_HOST=0.0.0.0\n",
+        envAfter: "BETTERCODE_HOST=0.0.0.0\n",
       },
       {
         label: "no service manager still records the choice",
@@ -321,7 +321,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))
         args: ["--lan"],
         installs: 0,
         restarts: 0,
-        envAfter: "NOWOCODEXD_LAN=true\n",
+        envAfter: "BETTERCODE_LAN=true\n",
       },
       {
         label: "the old default is kept",
@@ -330,12 +330,12 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))
         args: ["--yes"],
         installs: 0,
         restarts: 0,
-        envAfter: "NOWOCODEXD_LAN=true\n",
+        envAfter: "BETTERCODE_LAN=true\n",
       },
     ])("keeps service changes and access settings consistent: $label", (input) =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-up-test-" });
+        const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "better-up-test-" });
         yield* fs.writeFileString(`${baseDir}/service.env`, input.env);
         let installs = 0;
         let restarts = 0;
@@ -375,7 +375,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))
                     : Effect.sync(() => {
                         installs++;
                         return {
-                          program: ["nowo"],
+                          program: ["better"],
                           baseDir,
                           unitPath: status.unitPath,
                           logPath: status.logPath,
@@ -431,27 +431,27 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))
 it("rewrites only the named service.env keys and keeps the user's lines", () => {
   const before = [
     "# my settings",
-    "NOWOCODEXD_PORT=4000",
-    "export NOWOCODEXD_LAN=0",
-    "NOWOCODEXD_LAN=1",
+    "BETTERCODE_PORT=4000",
+    "export BETTERCODE_LAN=0",
+    "BETTERCODE_LAN=1",
     "",
   ];
   expect(
-    upsertServiceEnv(before.join("\n"), { NOWOCODEXD_LAN: "true", NOWOCODEXD_HOST: undefined }),
-  ).toBe(["# my settings", "NOWOCODEXD_PORT=4000", "NOWOCODEXD_LAN=true", ""].join("\n"));
-  expect(upsertServiceEnv("", { NOWOCODEXD_LAN: "false" })).toBe("NOWOCODEXD_LAN=false\n");
+    upsertServiceEnv(before.join("\n"), { BETTERCODE_LAN: "true", BETTERCODE_HOST: undefined }),
+  ).toBe(["# my settings", "BETTERCODE_PORT=4000", "BETTERCODE_LAN=true", ""].join("\n"));
+  expect(upsertServiceEnv("", { BETTERCODE_LAN: "false" })).toBe("BETTERCODE_LAN=false\n");
   expect(
-    upsertServiceEnv('NOWOCODEXD_LAN="a\nb"\nCUSTOM="x\nNOWOCODEXD_LAN=y"\nNOWOCODEXD_LAN=true\n', {
-      NOWOCODEXD_LAN: "false",
+    upsertServiceEnv('BETTERCODE_LAN="a\nb"\nCUSTOM="x\nBETTERCODE_LAN=y"\nBETTERCODE_LAN=true\n', {
+      BETTERCODE_LAN: "false",
     }),
-  ).toBe('NOWOCODEXD_LAN=false\nCUSTOM="x\nNOWOCODEXD_LAN=y"\n');
+  ).toBe('BETTERCODE_LAN=false\nCUSTOM="x\nBETTERCODE_LAN=y"\n');
   expect(
-    upsertServiceEnv('NOWOCODEXD_LAN=\u00a0"unused\nCUSTOM=keep\nEND="\nNOWOCODEXD_LAN=true\n', {
-      NOWOCODEXD_LAN: "false",
+    upsertServiceEnv('BETTERCODE_LAN=\u00a0"unused\nCUSTOM=keep\nEND="\nBETTERCODE_LAN=true\n', {
+      BETTERCODE_LAN: "false",
     }),
-  ).toBe('NOWOCODEXD_LAN=false\nCUSTOM=keep\nEND="\n');
+  ).toBe('BETTERCODE_LAN=false\nCUSTOM=keep\nEND="\n');
   const long = `CUSTOM="${"\n".repeat(130_000)}"\n`;
-  expect(upsertServiceEnv(`${long}NOWOCODEXD_LAN=true\n`, { NOWOCODEXD_LAN: "false" })).toBe(
-    `${long}NOWOCODEXD_LAN=false\n`,
+  expect(upsertServiceEnv(`${long}BETTERCODE_LAN=true\n`, { BETTERCODE_LAN: "false" })).toBe(
+    `${long}BETTERCODE_LAN=false\n`,
   );
 });

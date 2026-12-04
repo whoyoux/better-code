@@ -1,6 +1,6 @@
 import { it as effectIt } from "@effect/vitest";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { parseKeybindingShortcut } from "@nowo-code-xd/shared/keybindings";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { parseKeybindingShortcut } from "@better-code/shared/keybindings";
 import * as Effect from "effect/Effect";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -272,7 +272,7 @@ describe("findAccessibleWindow", () => {
   };
 
   const chromeCapture = {
-    title: "Issues · whoyoux/nowo-code-xd",
+    title: "Issues · whoyoux/better-code",
     bounds: captured.bounds,
     platform: "darwin" as const,
     bundleId: "com.google.Chrome",
@@ -446,8 +446,8 @@ describe("findAccessibleWindow", () => {
   });
 
   it.each([
-    ["⠋ nowocodexd", "nowocodexd"],
-    ["nowocodexd", "⠙ nowocodexd"],
+    ["⠋ bettercode", "bettercode"],
+    ["bettercode", "⠙ bettercode"],
   ])("matches a Wayland spinner starting or stopping: %s → %s", (title, name) => {
     const windows = [{ name, bounds: captured.bounds }];
 
@@ -455,10 +455,10 @@ describe("findAccessibleWindow", () => {
   });
 
   it.each([
-    ["⠋ nowocodexd", "⠙ private"],
-    ["nowocodexd ⠋", "nowocodexd ⠙"],
-    ["⠋nowocodexd", "⠙nowocodexd"],
-    ["⠁ nowocodexd", "⠙ nowocodexd"],
+    ["⠋ bettercode", "⠙ private"],
+    ["bettercode ⠋", "bettercode ⠙"],
+    ["⠋bettercode", "⠙bettercode"],
+    ["⠁ bettercode", "⠙ bettercode"],
     ["⠋", "⠋"],
   ])("does not guess a Wayland title match: %s → %s", (title, name) => {
     expect(
@@ -493,7 +493,7 @@ describe("isWaylandSession", () => {
           const { createServer } = await import("node:net");
           const { tmpdir } = await import("node:os");
           const { join } = await import("node:path");
-          const runtimeDirectory = await mkdtemp(join(tmpdir(), "nowo-wayland-"));
+          const runtimeDirectory = await mkdtemp(join(tmpdir(), "better-wayland-"));
           const socketPath = join(runtimeDirectory, "wayland-0");
           const server = createServer();
           try {
@@ -512,7 +512,7 @@ describe("isWaylandSession", () => {
                 XDG_SESSION_TYPE: "x11",
               }),
             ).toBe(false);
-            expect(isWaylandSession("linux", { XDG_RUNTIME_DIR: "/nonexistent-nowo-test" })).toBe(
+            expect(isWaylandSession("linux", { XDG_RUNTIME_DIR: "/nonexistent-better-test" })).toBe(
               false,
             );
           } finally {

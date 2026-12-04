@@ -3,25 +3,25 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./nowo.ts";
+import { makeState, runPromise, test, WEB } from "./better.ts";
 
 test(
   "A new draft keeps its selected models when it moves to another machine",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
-    const primary = makeState(NOWO_HOME);
+  async ({ better, app, screen, browser }) => {
+    const primary = makeState(BETTER_HOME);
     const second = makeState(SECOND_HOME);
     // Machines share a project through its repository, which needs a remote to be named by.
     const workspace = await runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        yield* fs.makeDirectory(path.join(NOWO_HOME, "workspaces"), { recursive: true });
+        yield* fs.makeDirectory(path.join(BETTER_HOME, "workspaces"), { recursive: true });
         const directory = yield* fs.makeTempDirectory({
-          directory: path.join(NOWO_HOME, "workspaces"),
+          directory: path.join(BETTER_HOME, "workspaces"),
           prefix: "demo-",
         });
         yield* fs.writeFileString(path.join(directory, "README.md"), "");
@@ -48,7 +48,7 @@ test(
       const { host, token } = await server.ready;
       await runPromise(second.cli(["project", "add", workspace, "--title", "demo"]));
 
-      await nowo.open("/settings/connections");
+      await better.open("/settings/connections");
       await screen.getByRole("button", "Add environment").tap();
       const dialog = screen.getByRole("dialog");
       await dialog.getByPlaceholder("backend.example.com").fill(host);

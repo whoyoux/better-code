@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { SourceControlProviderKind } from "@better-code/contracts";
 import { assert, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Effect from "effect/Effect";
@@ -6,9 +6,9 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
-import * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@nowo-code-xd/source-control-testing/TestSourceControlHost";
-import { processOutput } from "@nowo-code-xd/source-control-testing/TestSourceControlHost";
+import * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@better-code/source-control-testing/TestSourceControlHost";
+import { processOutput } from "@better-code/source-control-testing/TestSourceControlHost";
 
 import * as ForgejoCli from "./ForgejoCli.ts";
 import * as ForgejoSourceControlProvider from "./ForgejoSourceControlProvider.ts";
@@ -22,7 +22,7 @@ it.effect(
       const fs = yield* FileSystem.FileSystem;
       const git = (yield* SourceControlHost.SourceControlHost).process;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-fj-checkout-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-fj-checkout-" });
       const source = path.join(root, "source");
       const cwd = path.join(root, "checkout");
       yield* fs.makeDirectory(source);

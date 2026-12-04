@@ -1,4 +1,4 @@
-import { type ProjectMutation } from "@nowo-code-xd/contracts";
+import { type ProjectMutation } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 
 import { type ProjectCloneTracker } from "./ProjectCloneTracker.ts";

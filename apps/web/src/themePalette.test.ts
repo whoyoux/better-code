@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 import { converter } from "culori/fn";
-import { BUILT_IN_THEMES } from "@nowo-code-xd/shared/themePalettes";
+import { BUILT_IN_THEMES } from "@better-code/shared/themePalettes";
 
 import { CONTEXT_CHIP_ACCENTS, contextChipColorVariable } from "./lib/contextChipAccents";
 import { appAtomRegistry } from "./rpc/atomRegistry";
@@ -25,7 +25,7 @@ import {
   resolveDesktopTheme,
   resolveThemeAppearance,
   serializeThemeFile,
-  NOWO_CHAT_THEME,
+  BETTER_CHAT_THEME,
   GROVE_THEME,
   updateCustomTheme,
   updateThemeColorFamily,
@@ -300,11 +300,11 @@ describe("theme files", () => {
       canvas: canonical("#101827"),
       text: canonical("#eef5ff"),
     });
-    expect(getThemeModes(NOWO_CHAT_THEME)).toEqual(["light", "dark"]);
-    expect(resolveThemeAppearance(NOWO_CHAT_THEME.id, true, true)).toBe("dark");
-    expect(resolveDesktopTheme(NOWO_CHAT_THEME.id, true)).toBe("system");
-    expect(resolveThemeAppearance(NOWO_CHAT_THEME.id, false, false, "dark")).toBe("dark");
-    expect(resolveDesktopTheme(NOWO_CHAT_THEME.id, false, "dark")).toBe("dark");
+    expect(getThemeModes(BETTER_CHAT_THEME)).toEqual(["light", "dark"]);
+    expect(resolveThemeAppearance(BETTER_CHAT_THEME.id, true, true)).toBe("dark");
+    expect(resolveDesktopTheme(BETTER_CHAT_THEME.id, true)).toBe("system");
+    expect(resolveThemeAppearance(BETTER_CHAT_THEME.id, false, false, "dark")).toBe("dark");
+    expect(resolveDesktopTheme(BETTER_CHAT_THEME.id, false, "dark")).toBe("dark");
     expect(JSON.parse(serializeThemeFile(theme)).variants.dark).toMatchObject({
       canvas: canonical("#101827"),
       text: canonical("#eef5ff"),

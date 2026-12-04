@@ -1,5 +1,5 @@
-import type { ChatGptHandoffInput, ChatGptHandoffState } from "@nowo-code-xd/contracts";
-import { ProviderSetupError } from "@nowo-code-xd/contracts";
+import type { ChatGptHandoffInput, ChatGptHandoffState } from "@better-code/contracts";
+import { ProviderSetupError } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";

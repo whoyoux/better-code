@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@nowo-code-xd/contracts";
+import { EnvironmentId } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 

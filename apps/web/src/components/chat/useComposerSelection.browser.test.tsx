@@ -1,6 +1,6 @@
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import type { AtomCommandResult } from "@nowo-code-xd/client-runtime/state/runtime";
-import type { EnvironmentThreadShell } from "@nowo-code-xd/client-runtime/state/shell";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
+import type { AtomCommandResult } from "@better-code/client-runtime/state/runtime";
+import type { EnvironmentThreadShell } from "@better-code/client-runtime/state/shell";
 import {
   EnvironmentId,
   ProviderDriverKind,
@@ -8,9 +8,9 @@ import {
   RunId,
   ThreadId,
   type ServerProvider,
-} from "@nowo-code-xd/contracts";
-import { DEFAULT_UNIFIED_SETTINGS } from "@nowo-code-xd/contracts/settings";
-import { createModelSelection } from "@nowo-code-xd/shared/model";
+} from "@better-code/contracts";
+import { DEFAULT_UNIFIED_SETTINGS } from "@better-code/contracts/settings";
+import { createModelSelection } from "@better-code/shared/model";
 import * as Cause from "effect/Cause";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";

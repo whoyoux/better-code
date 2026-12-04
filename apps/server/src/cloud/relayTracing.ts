@@ -1,11 +1,11 @@
-import type { ManagedPolicySummary } from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import type { ManagedPolicySummary } from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import {
   nodeProcessRuntimeAttributes,
   processServiceInstanceId,
-} from "@nowo-code-xd/shared/observability";
-import { isRelayTracingEnabled } from "@nowo-code-xd/shared/otelEnvironment";
-import * as RelayTracing from "@nowo-code-xd/shared/relayTracing";
+} from "@better-code/shared/observability";
+import { isRelayTracingEnabled } from "@better-code/shared/otelEnvironment";
+import * as RelayTracing from "@better-code/shared/relayTracing";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
@@ -23,10 +23,10 @@ export const allowedFor = (
   policy: ManagedPolicySummary | undefined,
 ) =>
   policy?.limits?.telemetry !== false &&
-  env.NOWOCODEXD_DESKTOP_SHELL_DISCOVERY_PENDING !== "1" &&
+  env.BETTERCODE_DESKTOP_SHELL_DISCOVERY_PENDING !== "1" &&
   isRelayTracingEnabled(env);
 
-/** Relay traces leave the machine for Nowo Connect, so a policy with `telemetry: false` stops them. */
+/** Relay traces leave the machine for Better Connect, so a policy with `telemetry: false` stops them. */
 export const relayLayer = (
   resource: Omit<RelayTracing.RelayClientTracingResource, "serviceInstanceId">,
   tracingConfig = relayClientTracingConfig,
@@ -46,14 +46,14 @@ export const relayLayer = (
   );
 
 export const layerHeadlessRelayClient = relayLayer({
-  serviceName: "nowocodexd-server",
+  serviceName: "bettercode-server",
   runtime: "node",
   attributes: nodeProcessRuntimeAttributes(),
   client: "headless-cli",
 });
 
 export const layerServerRelayBroker = relayLayer({
-  serviceName: "nowocodexd-server",
+  serviceName: "bettercode-server",
   runtime: "node",
   attributes: nodeProcessRuntimeAttributes(),
   client: "environment-server",

@@ -5,8 +5,8 @@ import { assert, describe, it } from "@effect/vitest";
 import {
   BrowserImportSource,
   DesktopPreviewImportCookiesInputSchema,
-} from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+} from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import type { Session } from "electron";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -18,12 +18,12 @@ import * as Kdf from "effect/crypto/Kdf";
 import { vi } from "vite-plus/test";
 
 import * as BrowserSession from "../BrowserSession.ts";
-import { readManagedPolicyFile } from "@nowo-code-xd/shared/managedPolicyFile";
+import { readManagedPolicyFile } from "@better-code/shared/managedPolicyFile";
 import * as DesktopManagedPolicy from "../../app/DesktopManagedPolicy.ts";
 import * as BrowserImport from "./BrowserImport.ts";
 import { LinuxBrowserSecretPath } from "./LinuxBrowserSecret.ts";
 import { BROWSER_IMPORT_SOURCES, sourcePathContext } from "./Sources.ts";
-import { symlinksSupported } from "@nowo-code-xd/shared/testing/symlinks";
+import { symlinksSupported } from "@better-code/shared/testing/symlinks";
 
 const helium = BROWSER_IMPORT_SOURCES.find((source) => source.id === "helium")!;
 const encodeImportSource = Schema.encodeSync(BrowserImportSource);
@@ -69,7 +69,7 @@ const layerRejectedBeforeSession = Layer.succeed(
 
 const withImporter = Effect.fnUntraced(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
-  const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowocodexd-import-" });
+  const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "bettercode-import-" });
   const layerEnvironment = Layer.succeed(HostProcess.Environment, { HOME: home });
   const context = yield* sourcePathContext.pipe(
     Effect.provideService(HostProcess.Environment, { HOME: home }),
@@ -87,7 +87,7 @@ const withImporter = Effect.fnUntraced(function* () {
         Layer.provide(DesktopManagedPolicy.layerTest()),
         Layer.provide(layerEnvironment),
         Layer.provide(Layer.succeed(HostProcess.Platform, "darwin")),
-        Layer.provide(Layer.succeed(HostProcess.ExecutablePath, "/Applications/Nowo Code.app")),
+        Layer.provide(Layer.succeed(HostProcess.ExecutablePath, "/Applications/Better Code.app")),
         Layer.provide(NodeServices.layer),
       ),
     ),
@@ -106,7 +106,7 @@ describe("BrowserImport.importCookies", () => {
     ({ platform, cookiePath, directory }) =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
-        const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowocodexd-chromium-" });
+        const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "bettercode-chromium-" });
         const root =
           platform === "darwin"
             ? `${home}/Library/Application Support/Chromium`
@@ -174,7 +174,7 @@ describe("BrowserImport.importCookies", () => {
               Layer.provide(DesktopManagedPolicy.layerTest()),
               Layer.provide(Layer.succeed(HostProcess.Environment, { HOME: home })),
               Layer.provide(Layer.succeed(HostProcess.Platform, platform)),
-              Layer.provide(Layer.succeed(HostProcess.ExecutablePath, "/fixture/nowocodexd")),
+              Layer.provide(Layer.succeed(HostProcess.ExecutablePath, "/fixture/bettercode")),
               Layer.provide(NodeServices.layer),
             ),
           ),
@@ -193,7 +193,7 @@ describe("BrowserImport.importCookies", () => {
         assert.deepEqual(
           yield* importer.importCookies({
             input,
-            scope: "persist:nowocodexd-preview-test",
+            scope: "persist:bettercode-preview-test",
             persistent: true,
           }),
           { imported: 1, skipped: 0, skippedDomains: [] },
@@ -237,7 +237,7 @@ describe("BrowserImport.importCookies", () => {
             sourceProfileDirectory: "../../../../secrets",
             targetProfileId: "default",
           },
-          scope: "persist:nowocodexd-preview-test",
+          scope: "persist:bettercode-preview-test",
           persistent: true,
         })
         .pipe(Effect.flip);
@@ -262,7 +262,7 @@ describe("BrowserImport.importCookies", () => {
               sourceProfileDirectory: "Default",
               targetProfileId: "default",
             },
-            scope: "persist:nowocodexd-preview-test",
+            scope: "persist:bettercode-preview-test",
             persistent: true,
           })
           .pipe(Effect.flip);
@@ -278,7 +278,7 @@ describe("BrowserImport.checkBrowserImportPolicy", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const dir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowocodexd-import-policy-",
+        prefix: "bettercode-import-policy-",
       });
       const outcome = (contents: string | undefined) =>
         Effect.gen(function* () {

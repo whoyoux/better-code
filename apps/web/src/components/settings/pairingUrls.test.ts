@@ -15,10 +15,10 @@ describe("settings pairing URL helpers", () => {
   });
 
   it("uses hosted pairing URLs for HTTPS endpoints", () => {
-    vi.stubEnv("VITE_HOSTED_APP_URL", "https://preview.nowocodexd.invalid");
+    vi.stubEnv("VITE_HOSTED_APP_URL", "https://preview.bettercode.invalid");
 
     expect(resolveHostedPairingUrl("https://host.tailnet.example.ts.net:3773", "PAIRCODE")).toBe(
-      "https://preview.nowocodexd.invalid/pair?host=https%3A%2F%2Fhost.tailnet.example.ts.net%3A3773#token=PAIRCODE",
+      "https://preview.bettercode.invalid/pair?host=https%3A%2F%2Fhost.tailnet.example.ts.net%3A3773#token=PAIRCODE",
     );
   });
 });

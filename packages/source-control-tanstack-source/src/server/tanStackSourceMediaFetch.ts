@@ -1,4 +1,4 @@
-import type { SourceControlMediaRequest } from "@nowo-code-xd/source-control-core/server/driver";
+import type { SourceControlMediaRequest } from "@better-code/source-control-core/server/driver";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import {
@@ -38,7 +38,7 @@ export const make = Effect.gen(function* () {
               ...request.headers,
               // The bytes are streamed straight through, so never let an encoding layer in.
               "accept-encoding": "identity",
-              "user-agent": "nowocodexd",
+              "user-agent": "bettercode",
             }),
             credential === null
               ? (built) => built

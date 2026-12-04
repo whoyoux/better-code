@@ -1,4 +1,4 @@
-import type { EnvironmentId, OrchestrationV2ShellSnapshot } from "@nowo-code-xd/contracts";
+import type { EnvironmentId, OrchestrationV2ShellSnapshot } from "@better-code/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 

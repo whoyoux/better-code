@@ -6,7 +6,7 @@ import {
   ProviderInstanceId,
   type ServerProvider,
   type ServerSettings,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -239,7 +239,7 @@ describe("codexCardProvider", () => {
 });
 
 describe("welcomeOffersPhone", () => {
-  it("offers the phone only through Nowo Connect on the primary computer, and only when allowed", () => {
+  it("offers the phone only through Better Connect on the primary computer, and only when allowed", () => {
     const policy = (limits: ManagedPolicySummary["limits"]): ManagedPolicySummary => ({
       organization: "Acme",
       lockedSettings: [],
@@ -255,7 +255,7 @@ describe("welcomeOffersPhone", () => {
       });
 
     expect(offers({})).toBe(true);
-    // There is no pairing-code fallback; without Nowo Connect the page leaves the phone out.
+    // There is no pairing-code fallback; without Better Connect the page leaves the phone out.
     expect(offers({ cloud: false })).toBe(false);
     expect(offers({ canShare: false })).toBe(false);
     expect(offers({ policy: policy({ connect: false }) })).toBe(false);

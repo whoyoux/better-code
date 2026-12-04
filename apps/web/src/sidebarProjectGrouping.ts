@@ -2,7 +2,7 @@ import type {
   EnvironmentId,
   ScopedProjectRef,
   SidebarProjectGroupingMode,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   buildProjectGroups,
   derivePhysicalProjectKey,
@@ -10,7 +10,7 @@ import {
   resolveScratchProjectScopeKey,
   selectGroupDefaultProject,
   type ProjectGroupingSettings,
-} from "@nowo-code-xd/client-runtime/state/project-grouping";
+} from "@better-code/client-runtime/state/project-grouping";
 import { msg, type Msg } from "gt-react";
 
 import { m, type MessageResolver } from "./i18n/messages";

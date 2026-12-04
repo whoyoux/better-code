@@ -1,14 +1,14 @@
 # Managed policy
 
-A managed policy lets an administrator set defaults, lock settings, and restrict capabilities (such as maximum permission mode, allowed providers, or remote access) for every user on a machine. The Nowo Code server enforces the policy for all connected clients (desktop, web, and mobile).
+A managed policy lets an administrator set defaults, lock settings, and restrict capabilities (such as maximum permission mode, allowed providers, or remote access) for every user on a machine. The Better Code server enforces the policy for all connected clients (desktop, web, and mobile).
 
 ## Roll out a policy
 
 1. Author a JSON policy (see [Write a policy](#write-a-policy)). Do **not** include secrets—all local users can read the policy.
-2. Validate it: `nowo policy check policy.json`.
+2. Validate it: `better policy check policy.json`.
 3. Deploy via MDM/GPO or a file to [one supported location](#where-the-policy-goes).
-4. Restart Nowo Code on the machine (policies load at startup only).
-5. Verify with `nowo policy show`.
+4. Restart Better Code on the machine (policies load at startup only).
+5. Verify with `better policy show`.
 
 ## Write a policy
 
@@ -16,7 +16,7 @@ A managed policy lets an administrator set defaults, lock settings, and restrict
 {
   "schemaVersion": 1,
   "organization": "Example Corp",
-  "supportUrl": "https://it.example.com/nowo",
+  "supportUrl": "https://it.example.com/better",
   "settings": {
     "defaultRuntimeMode": { "value": "approval-required", "locked": false },
     "enableAgentBrowserAccess": { "value": false, "locked": true }
@@ -33,27 +33,27 @@ A managed policy lets an administrator set defaults, lock settings, and restrict
 
 ## Where the policy goes
 
-Use **one** source per machine (having both a native policy and a policy file prevents Nowo Code from starting):
+Use **one** source per machine (having both a native policy and a policy file prevents Better Code from starting):
 
-| OS          | Native policy                                                                          | Policy file (admin-writable only)                   |
-| ----------- | -------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| **macOS**   | Device configuration profile for `dev.whxx.nowocodexd`                                 | `/Library/Application Support/NowoCode/policy.json` |
-| **Windows** | GPO template or `Policy` (`REG_SZ`) under `HKLM\SOFTWARE\Policies\NowoCodeXd\NowoCode` | `C:\Program Files\NowoCode\policy.json`             |
-| **Linux**   | —                                                                                      | `/etc/nowocodexd/policy.json`                       |
+| OS          | Native policy                                                                            | Policy file (admin-writable only)                     |
+| ----------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| **macOS**   | Device configuration profile for `dev.whxx.bettercode`                                   | `/Library/Application Support/BetterCode/policy.json` |
+| **Windows** | GPO template or `Policy` (`REG_SZ`) under `HKLM\SOFTWARE\Policies\BetterCode\BetterCode` | `C:\Program Files\BetterCode\policy.json`             |
+| **Linux**   | —                                                                                        | `/etc/bettercode/policy.json`                         |
 
-- **macOS profile**: Generate `macos/nowocodexd.mobileconfig` with `nowo policy templates <dir> --policy policy.json` (or `plutil -convert xml1 -o dev.whxx.nowocodexd.plist policy.json`). Deploy as a single device profile (profiles cannot represent `null`; use a policy file if needed).
-- **Windows GPO**: Generate `windows/nowocodexd.admx` and `windows/en-US/nowocodexd.adml` with `nowo policy templates <dir>`, import into `PolicyDefinitions`/Intune under **Computer Configuration → Administrative Templates → Nowo Code**, set **Organization**, run `gpupdate /target:computer /force`, and restart Nowo Code.
+- **macOS profile**: Generate `macos/bettercode.mobileconfig` with `better policy templates <dir> --policy policy.json` (or `plutil -convert xml1 -o dev.whxx.bettercode.plist policy.json`). Deploy as a single device profile (profiles cannot represent `null`; use a policy file if needed).
+- **Windows GPO**: Generate `windows/bettercode.admx` and `windows/en-US/bettercode.adml` with `better policy templates <dir>`, import into `PolicyDefinitions`/Intune under **Computer Configuration → Administrative Templates → Better Code**, set **Organization**, run `gpupdate /target:computer /force`, and restart Better Code.
 - **Windows registry**: Set `Policy` (`REG_SZ`) to single-line JSON (do not mix with GPO template values).
 
 ## Check what the server loaded
 
-Run `nowo policy show` as the user running Nowo Code to inspect the installed policy, fingerprint, and whether the running server has loaded it. After any policy change or removal, restart the desktop app or run `nowo service restart`. Removing a policy restores the user's own saved settings.
+Run `better policy show` as the user running Better Code to inspect the installed policy, fingerprint, and whether the running server has loaded it. After any policy change or removal, restart the desktop app or run `better service restart`. Removing a policy restores the user's own saved settings.
 
-> Note: Nowo Code **refuses to start** if a policy is unreadable, invalid, uses unknown keys from a newer version, or conflicts with another policy source. Always validate with `nowo policy check` and upgrade Nowo Code before deploying newer keys.
+> Note: Better Code **refuses to start** if a policy is unreadable, invalid, uses unknown keys from a newer version, or conflicts with another policy source. Always validate with `better policy check` and upgrade Better Code before deploying newer keys.
 
 ## Settings
 
-Run `nowo policy settings` to list every manageable path from `settings.json` and its default.
+Run `better policy settings` to list every manageable path from `settings.json` and its default.
 
 - `"locked": false` sets a default (users can override).
 - `"locked": true` enforces the value across Settings and project overrides.
@@ -89,7 +89,7 @@ Key constraints:
         }
       }
     },
-    "updates": { "mode": "auto", "feedUrl": "https://updates.example.com/nowocodexd/" }
+    "updates": { "mode": "auto", "feedUrl": "https://updates.example.com/bettercode/" }
   }
 }
 ```
@@ -100,20 +100,20 @@ Key constraints:
 
 When `maxRuntimeMode` is set, users cannot modify provider launch settings (`binaryPath`, `launchArgs`, config home, or env vars)—pin required values (including absolute `binaryPath`s so user `PATH` entries can't shadow them) in `providers.instances`. Leave `acpRegistry` out of `allowedDrivers` if you don't want users adding arbitrary ACP Registry agents.
 
-### Clients and Nowo Connect
+### Clients and Better Connect
 
 `clients` allows any subset of `desktop`, `local-browser`, and `remote` (keep `desktop` on desktop machines).
 
-- Omitting `remote` restricts the server to loopback, revokes paired devices, disables LAN/Tailscale Serve/Nowo Connect, and refuses startup if a Tailscale Serve route still forwards to Nowo Code (or if a legacy service has LAN enabled—run `nowo up --no-lan`).
-- Set `"connect": false` to disable Nowo Connect while allowing LAN/Tailscale remote access.
+- Omitting `remote` restricts the server to loopback, revokes paired devices, disables LAN/Tailscale Serve/Better Connect, and refuses startup if a Tailscale Serve route still forwards to Better Code (or if a legacy service has LAN enabled—run `better up --no-lan`).
+- Set `"connect": false` to disable Better Connect while allowing LAN/Tailscale remote access.
 
 ### Other capabilities
 
 - `webhookTasks: false`: Disables scheduled-task and workflow webhooks.
 - `browserCookieImport: false`: Disables importing cookies from other browsers.
 - `previewTunnel: false`: Disables remote `localhost` tunneling and port forwarding (streams tabs instead).
-- `worktreeLayoutCommands: false`: Disables `nowocodexd.json` `worktreeLayout` `create`/`remove` commands.
-- `telemetry: false`: Disables product usage data and relay tracing for the server, desktop app, and server-opened browsers (does not control `app.nowocodexd.invalid` or mobile).
+- `worktreeLayoutCommands: false`: Disables `bettercode.json` `worktreeLayout` `create`/`remove` commands.
+- `telemetry: false`: Disables product usage data and relay tracing for the server, desktop app, and server-opened browsers (does not control `app.bettercode.invalid` or mobile).
 
 ### Providers
 
@@ -123,11 +123,11 @@ When `maxRuntimeMode` is set, users cannot modify provider launch settings (`bin
 ### Updates
 
 - `mode`: `"auto"` or `"off"` (when updates are managed externally).
-- `feedUrl`: Custom update mirror matching GitHub Release layout (`latest*.yml` and installers at root; `nowo-*` archives and `SHA256SUMS` under `v<version>/`).
+- `feedUrl`: Custom update mirror matching GitHub Release layout (`latest*.yml` and installers at root; `better-*` archives and `SHA256SUMS` under `v<version>/`).
 - `allowNightly: false`: Disables the nightly channel.
 
 ## What a policy does not cover
 
 - **Provider CLIs**: Restrict underlying CLIs with their own managed settings (e.g., Claude Code managed settings).
-- **WSL**: Managed Windows desktop disables its WSL environment; a server started manually inside WSL reads `/etc/nowocodexd/policy.json` in that distro.
-- **Local admins / port forwarding**: Administrators can modify policies or Nowo Code binaries, and users can still port-forward loopback sockets with external tools. Use OS/MDM controls for binary integrity and network isolation.
+- **WSL**: Managed Windows desktop disables its WSL environment; a server started manually inside WSL reads `/etc/bettercode/policy.json` in that distro.
+- **Local admins / port forwarding**: Administrators can modify policies or Better Code binaries, and users can still port-forward loopback sockets with external tools. Use OS/MDM controls for binary integrity and network isolation.

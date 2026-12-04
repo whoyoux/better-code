@@ -1,5 +1,5 @@
-import { EnvironmentId, ThreadId, type ScopedThreadRef } from "@nowo-code-xd/contracts";
-import { scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
+import { EnvironmentId, ThreadId, type ScopedThreadRef } from "@better-code/contracts";
+import { scopedThreadKey } from "@better-code/client-runtime/environment";
 import { expect, it, vi } from "vite-plus/test";
 import { act, render } from "../../test/render";
 import { useClosedViewStore } from "../closedViewStore";
@@ -68,7 +68,7 @@ vi.mock("../state/terminal", () => ({ terminalEnvironment: { open: {}, close: {}
 vi.mock("../state/preview", () => ({ previewEnvironment: { close: {} } }));
 vi.mock("../state/threads", () => ({ threadEnvironment: { delete: {} } }));
 vi.mock("../state/shell", () => ({ environmentShell: { stateValueAtom: () => null } }));
-vi.mock("@nowo-code-xd/client-runtime/state/runtime", () => ({
+vi.mock("@better-code/client-runtime/state/runtime", () => ({
   isAtomCommandInterrupted: () => false,
 }));
 

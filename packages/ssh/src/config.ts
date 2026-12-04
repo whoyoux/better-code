@@ -1,4 +1,4 @@
-import type { DesktopDiscoveredSshHost } from "@nowo-code-xd/contracts";
+import type { DesktopDiscoveredSshHost } from "@better-code/contracts";
 
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";

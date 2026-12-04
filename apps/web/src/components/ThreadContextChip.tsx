@@ -1,5 +1,5 @@
-import { scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
-import type { ThreadContextRecord, ProjectId } from "@nowo-code-xd/contracts";
+import { scopeProjectRef } from "@better-code/client-runtime/environment";
+import type { ThreadContextRecord, ProjectId } from "@better-code/contracts";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { MessagesSquareIcon } from "lucide-react";
 import { useGT } from "gt-react";

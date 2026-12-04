@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
+import type { EnvironmentId } from "@better-code/contracts";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

@@ -1,4 +1,4 @@
-import type { OrchestrationV2AppThread, SideThreadOpenTarget } from "@nowo-code-xd/contracts";
+import type { OrchestrationV2AppThread, SideThreadOpenTarget } from "@better-code/contracts";
 
 /**
  * A thread that opens beside the one you are in. `linked` lives on a linked environment this client

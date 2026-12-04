@@ -1,5 +1,5 @@
-import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@nowo-code-xd/contracts";
-import { expandAssistantCitationsForProvider } from "@nowo-code-xd/shared/assistantCitations";
+import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@better-code/contracts";
+import { expandAssistantCitationsForProvider } from "@better-code/shared/assistantCitations";
 import { msg, plural, part } from "gt-react";
 
 import { getActiveLocale, m, type MessageResolver } from "../../i18n/messages";

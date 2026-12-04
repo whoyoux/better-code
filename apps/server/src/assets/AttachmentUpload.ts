@@ -5,8 +5,8 @@ import {
   ATTACHMENT_UPLOAD_URL_TTL_MS,
   type AttachmentCreateUploadUrlInput,
   AttachmentUploadSigningKeyError,
-} from "@nowo-code-xd/contracts";
-import { isSvgAttachment } from "@nowo-code-xd/shared/image";
+} from "@better-code/contracts";
+import { isSvgAttachment } from "@better-code/shared/image";
 import * as Clock from "effect/Clock";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";

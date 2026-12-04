@@ -1,4 +1,4 @@
-import type { ProviderReplayTranscript } from "@nowo-code-xd/contracts";
+import type { ProviderReplayTranscript } from "@better-code/contracts";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import {

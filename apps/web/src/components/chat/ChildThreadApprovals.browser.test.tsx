@@ -1,5 +1,5 @@
-import type { ChildThreadApproval } from "@nowo-code-xd/client-runtime/state/thread-requests";
-import { EnvironmentId, RuntimeRequestId, ThreadId } from "@nowo-code-xd/contracts";
+import type { ChildThreadApproval } from "@better-code/client-runtime/state/thread-requests";
+import { EnvironmentId, RuntimeRequestId, ThreadId } from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";

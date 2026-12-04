@@ -1,8 +1,8 @@
 import {
   createFilesystemEnvironmentAtoms,
   resolveFilesystemReadAccess,
-} from "@nowo-code-xd/client-runtime/state/filesystem";
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/state/filesystem";
+import type { EnvironmentId } from "@better-code/contracts";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { m, type MessageResolver } from "../i18n/messages";

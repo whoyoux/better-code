@@ -3,28 +3,28 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./better.ts";
 
-const DEFINITION = `export default Nowo.workflow("slow-step", { version: 1, payload: Schema.Struct({}) },
+const DEFINITION = `export default Better.workflow("slow-step", { version: 1, payload: Schema.Struct({}) },
   Effect.fn(function* () {
-    yield* Nowo.step("Wait a bit", { returns: Schema.Void }, Effect.sleep("1500 millis"));
+    yield* Better.step("Wait a bit", { returns: Schema.Void }, Effect.sleep("1500 millis"));
   }));
 `;
 
 test(
   "A workflow step time uses the German decimal separator",
   WEB,
-  async ({ nowo, app, screen }) => {
+  async ({ better, app, screen }) => {
     const definition = await runPromise(
       Effect.gen(function* () {
-        return (yield* Path.Path).join(NOWO_HOME, "workflows", "slow-step.ts");
+        return (yield* Path.Path).join(BETTER_HOME, "workflows", "slow-step.ts");
       }),
     );
     const workflowsOn = (on: boolean) =>
       runPromise(
         Effect.gen(function* () {
-          const client = yield* rpcClient(NOWO_HOME, app.baseUrl ?? "");
+          const client = yield* rpcClient(BETTER_HOME, app.baseUrl ?? "");
           yield* client["server.updateSettings"]({ patch: { workflowsEnabled: on } });
         }).pipe(Effect.scoped),
       );
@@ -38,18 +38,18 @@ test(
           yield* fs.writeFileString(definition, DEFINITION);
         }),
       );
-      await nowo.project("demo");
+      await better.project("demo");
       await workflowsOn(true);
-      await nowo.open("/settings/general");
+      await better.open("/settings/general");
       await screen.getByLabel("Language", { exact: true }).tap();
       await screen.getByText("Deutsch", { exact: true }).tap();
       await screen.getByLabel("Sprache", { exact: true }).waitFor();
 
       const started = await runPromise(
-        makeState(NOWO_HOME).cli(["workflow", "start", "slow-step", "--key", "one", "--json"]),
+        makeState(BETTER_HOME).cli(["workflow", "start", "slow-step", "--key", "one", "--json"]),
       );
       const { run } = JSON.parse(started.stdout);
-      await nowo.open(`/workflows?run=${run.runId}`);
+      await better.open(`/workflows?run=${run.runId}`);
 
       const step = screen.getByRole("button", /^Wait a bit/);
       await expect(step).toHaveText(/\d\D\d\s?s$/, { timeout: 30_000 });

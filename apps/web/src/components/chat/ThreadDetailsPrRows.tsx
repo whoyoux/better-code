@@ -5,21 +5,21 @@ import type {
   ScopedThreadRef,
   ThreadPullRequestLink,
   VcsStatusResult,
-} from "@nowo-code-xd/contracts";
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
+} from "@better-code/contracts";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/shell";
 import {
   pullRequestListLines,
   resolveThreadPullRequestChains,
   threadPullRequestKeyOf,
-} from "@nowo-code-xd/client-runtime/thread-pull-requests";
+} from "@better-code/client-runtime/thread-pull-requests";
 import { useMessages } from "gt-react";
 import { useState, type ComponentProps, type MouseEvent as ReactMouseEvent } from "react";
 
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
 import {
   findProjectForChangeRequest,
   findProjectOnChangeRequestHost,
-} from "@nowo-code-xd/client-runtime/change-request-links";
+} from "@better-code/client-runtime/change-request-links";
 
 import type { ComposerThreadTarget } from "~/composerDraftStore";
 import { useProjects, useQuietThreadShell } from "~/state/entities";

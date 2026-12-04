@@ -1,14 +1,11 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
-import { managedUpdatesDenial } from "@nowo-code-xd/client-runtime/contract-labels";
-import { type DesktopBridge, type DesktopUpdateState } from "@nowo-code-xd/contracts";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
+import { managedUpdatesDenial } from "@better-code/client-runtime/contract-labels";
+import { type DesktopBridge, type DesktopUpdateState } from "@better-code/contracts";
 import { TriangleAlertIcon } from "lucide-react";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { type ComponentProps, type ReactNode, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import {
-  settlePromise,
-  squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
 import { isElectron } from "../../env";
 import { m } from "../../i18n/messages";
 import { useMediaQuery } from "../../hooks/useMediaQuery";

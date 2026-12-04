@@ -1,4 +1,4 @@
-import type { EnvironmentId, PullRequestRef } from "@nowo-code-xd/contracts";
+import type { EnvironmentId, PullRequestRef } from "@better-code/contracts";
 import { T } from "gt-react";
 import { useState } from "react";
 

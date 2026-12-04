@@ -1,5 +1,5 @@
 import { SettingsGroup } from "./SettingsGroup";
-import { AuthSettingsWriteScope } from "@nowo-code-xd/contracts";
+import { AuthSettingsWriteScope } from "@better-code/contracts";
 import { usePrimaryEnvironmentId, usePrimaryEnvironment } from "../../state/environments";
 import { useEnvironmentScope, useEnvironmentsWithScope } from "../../state/session";
 import { useServerConfigs } from "../../state/entities";
@@ -8,7 +8,7 @@ import {
   DEFAULT_SERVER_SETTINGS,
   isManagedSettingPath,
   type ServerSettings,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Equal from "effect/Equal";
 import { useGT } from "gt-react";
 import { useLocation, useNavigate } from "@tanstack/react-router";
@@ -488,8 +488,8 @@ export function SettingsRow({
     ? { state: "mixed", summary: gt`Mixed across selected environments` }
     : source === "project"
       ? { state: "overridden", summary: gt`Overridden for this project` }
-      : source === "nowocodexd.json"
-        ? { state: "inherited", summary: gt`Inherited from the repository's nowocodexd.json` }
+      : source === "bettercode.json"
+        ? { state: "inherited", summary: gt`Inherited from the repository's bettercode.json` }
         : source === "environment" && scopedKeys.length > 0
           ? {
               state: "inherited",

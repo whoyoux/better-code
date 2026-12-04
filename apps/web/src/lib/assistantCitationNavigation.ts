@@ -1,16 +1,16 @@
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
 import { pipe } from "effect/Function";
 import type {
   AssistantCitation,
   OrchestrationV2ThreadShell,
   ScopedThreadRef,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { useRouter, type AnyRouter, type ParsedLocation } from "@tanstack/react-router";
 import {
   formatAssistantCitationHref,
   parseAssistantCitationHref,
-} from "@nowo-code-xd/shared/assistantCitations";
+} from "@better-code/shared/assistantCitations";
 import * as Base64Url from "effect/encoding/Base64Url";
 import * as Result from "effect/Result";
 import { useEffect } from "react";
@@ -153,7 +153,7 @@ export function useSideChatCitationReveal(
   const environmentId = routeThreadRef?.environmentId;
   const threadId = routeThreadRef?.threadId;
   const sideChatThreadId = sourceRef?.threadId;
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- moves a side chat quote's router location and parent right panel once per activation, including after its shell loads
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- moves a side chat quote's router location and parent right panel once per activation, including after its shell loads
   useEffect(() => {
     if (
       environmentId === undefined ||

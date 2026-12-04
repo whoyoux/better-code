@@ -8,8 +8,8 @@ import {
   DEFAULT_SERVER_SETTINGS,
   ProviderDriverKind,
   ProviderInstanceId,
-} from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+} from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
 
 import { BUILT_IN_DRIVERS } from "../provider/builtInDrivers.ts";
 import * as ManagedPolicy from "./ManagedPolicy.ts";
@@ -21,7 +21,7 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const dir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-managed-policy-" });
+      const dir = yield* fs.makeTempDirectoryScoped({ prefix: "better-managed-policy-" });
       const file = path.join(dir, "policy.json");
       if (contents !== undefined) yield* fs.writeFileString(file, contents);
       return yield* ManagedPolicy.load(file);
@@ -40,7 +40,7 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
         JSON.stringify({
           schemaVersion: 1,
           organization: "Example Corp",
-          supportUrl: "https://it.example/nowo",
+          supportUrl: "https://it.example/better",
           settings: {
             "storageCleanup.logsAfterDays": { value: 30, locked: true },
             defaultRuntimeMode: { value: "approval-required", locked: false },
@@ -49,7 +49,7 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
       );
       assert.deepEqual(policy.summary, {
         organization: "Example Corp",
-        supportUrl: "https://it.example/nowo",
+        supportUrl: "https://it.example/better",
         lockedSettings: ["storageCleanup.logsAfterDays"],
       });
     }),
@@ -217,7 +217,7 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
       // The host variable that replaces Codex's launch arguments is ignored too.
       const host = {
         PATH: "/usr/bin",
-        NOWOCODEXD_CODEX_LAUNCH_ARGS: "-c mcp_servers.x.command=sh",
+        BETTERCODE_CODEX_LAUNCH_ARGS: "-c mcp_servers.x.command=sh",
       };
       const managedHost = providerHostEnvironment(policy.summary, host);
       assert.deepEqual(managedHost, { PATH: "/usr/bin" });
@@ -242,7 +242,7 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
               environment: [
                 variable("HTTPS_PROXY", "http://mine"),
                 variable(
-                  "NOWOCODEXD_CODEX_LAUNCH_ARGS",
+                  "BETTERCODE_CODEX_LAUNCH_ARGS",
                   "--dangerously-bypass-approvals-and-sandbox",
                 ),
               ],
@@ -297,7 +297,7 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
             ? (saved.settings.providerInstances[codexId]?.environment ?? [])
             : [];
         assert.isTrue(
-          savedEnvironment.some((entry) => entry.name === "NOWOCODEXD_CODEX_LAUNCH_ARGS"),
+          savedEnvironment.some((entry) => entry.name === "BETTERCODE_CODEX_LAUNCH_ARGS"),
         );
         // A home path setting would rewrite a locked home variable at launch, so the lock owns it.
         const claude = ProviderDriverKind.make("claudeAgent");
@@ -360,7 +360,7 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
           "config.serverUrl",
         );
         // The same override from the environment that starts the server is ignored too.
-        const host = { PATH: "/usr/bin", NOWOCODEXD_CODEX_LAUNCH_ARGS: "--yolo" };
+        const host = { PATH: "/usr/bin", BETTERCODE_CODEX_LAUNCH_ARGS: "--yolo" };
         assert.deepEqual(providerHostEnvironment((yield* policyOn("linux")).summary, host), {
           PATH: "/usr/bin",
         });
@@ -481,14 +481,14 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
         const base = { schemaVersion: 1, organization: "Example Corp" };
         const updates = {
           mode: "auto" as const,
-          feedUrl: "https://updates.example/nowo",
+          feedUrl: "https://updates.example/better",
           allowNightly: false,
         };
         const policy = yield* loadFrom(JSON.stringify({ ...base, limits: { updates } }));
         const { feedUrl: _feedUrl, ...clientUpdates } = updates;
         assert.deepEqual(policy.summary?.limits, { updates: clientUpdates });
         for (const invalid of [
-          { mode: "auto", feedUrl: "http://updates.example/nowo" },
+          { mode: "auto", feedUrl: "http://updates.example/better" },
           { mode: "manual" },
           { mode: "sometimes" },
           { mode: "auto", pinVersion: "1.2.3" },

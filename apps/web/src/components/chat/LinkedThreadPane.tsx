@@ -1,8 +1,8 @@
 import {
   isLinkedThreadWorking,
   linkedThreadFailure,
-} from "@nowo-code-xd/client-runtime/linked-thread";
-import type { ScopedThreadRef } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/linked-thread";
+import type { ScopedThreadRef } from "@better-code/contracts";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { EyeIcon, PlugIcon } from "lucide-react";
 import { useEffect, useEffectEvent, useState, type ReactNode } from "react";
@@ -109,7 +109,7 @@ export function LinkedThread(props: {
     autoConnectTried.add(surface.environmentId);
     void connection.connect({ unasked: true });
   });
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- pairing starts a network exchange with another machine, once when a moved thread opens
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- pairing starts a network exchange with another machine, once when a moved thread opens
   useEffect(() => autoConnect(), []);
   const connect = async () => {
     const outcome = await connection.connect();

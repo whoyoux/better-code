@@ -2,9 +2,9 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import {
   resolveWorktreeRepositorySelection,
   type WorktreeRepositoryChoice,
-} from "@nowo-code-xd/client-runtime/state/thread-repositories";
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
-import { trimAsciiWhitespace } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/state/thread-repositories";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/shell";
+import { trimAsciiWhitespace } from "@better-code/contracts";
 import { FolderGitIcon } from "lucide-react";
 import { T, useGT, useMessages } from "gt-react";
 import { Fragment, memo, useEffect, useEffectEvent, useState } from "react";
@@ -70,7 +70,7 @@ export const WorktreeRepositoriesControl = memo(function WorktreeRepositoriesCon
   const messages = useMessages();
   const noChoice = choices?.length === 0;
   const refreshFolders = useEffectEvent(refresh);
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- a hidden picker has no menu to open; re-read the folders when it is offered, as a repository may have had its first commit since. The chat view re-reads them when the user returns.
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- a hidden picker has no menu to open; re-read the folders when it is offered, as a repository may have had its first commit since. The chat view re-reads them when the user returns.
   useEffect(() => {
     if (noChoice) refreshFolders();
   }, [noChoice, props.project.environmentId, props.project.id]);

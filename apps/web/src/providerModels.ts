@@ -7,8 +7,8 @@ import {
   type ProviderInstanceId,
   type ServerProvider,
   type ServerProviderModel,
-} from "@nowo-code-xd/contracts";
-import { createModelCapabilities, resolveSelectableModel } from "@nowo-code-xd/shared/model";
+} from "@better-code/contracts";
+import { createModelCapabilities, resolveSelectableModel } from "@better-code/shared/model";
 
 const EMPTY_CAPABILITIES: ModelCapabilities = createModelCapabilities({
   optionDescriptors: [],

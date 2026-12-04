@@ -1,6 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Console from "effect/Console";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -22,20 +22,20 @@ import {
 
 const VERSION = packageJson.version;
 
-/** A standalone runtime in a temp Nowo home, started by the npm launcher from an npx cache. */
+/** A standalone runtime in a temp Better home, started by the npm launcher from an npx cache. */
 const setup = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-install-" });
-  const runtimeDir = path.join(root, ".nowocodexd/runtime");
-  const executable = path.join(runtimeDir, "versions", VERSION, "nowo");
+  const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-install-" });
+  const runtimeDir = path.join(root, ".bettercode/runtime");
+  const executable = path.join(runtimeDir, "versions", VERSION, "better");
   yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
   yield* fs.writeFileString(executable, "");
-  const npmPackage = path.join(root, ".npm/_npx/abc/node_modules/nowo");
+  const npmPackage = path.join(root, ".npm/_npx/abc/node_modules/better");
   yield* fs.makeDirectory(path.join(npmPackage, "bin"), { recursive: true });
   yield* fs.writeFileString(
     path.join(npmPackage, "package.json"),
-    JSON.stringify({ name: "nowo", version: VERSION }),
+    JSON.stringify({ name: "better", version: VERSION }),
   );
   const binDir = path.join(root, "bin");
   const provide = <A, E, R>(effect: Effect.Effect<A, E, R>, env: NodeJS.ProcessEnv = {}) =>
@@ -47,22 +47,22 @@ const setup = Effect.gen(function* () {
       Effect.provideService(HostProcess.Environment, {
         PATH: "/usr/bin",
         SHELL: "/bin/zsh",
-        NOWOCODEXD_INSTALL_BIN_DIR: binDir,
-        NOWOCODEXD_NPM_LAUNCHER_PATH: path.join(npmPackage, "bin/nowo.mjs"),
+        BETTERCODE_INSTALL_BIN_DIR: binDir,
+        BETTERCODE_NPM_LAUNCHER_PATH: path.join(npmPackage, "bin/better.mjs"),
         ...env,
       }),
     );
-  return { root, npmPackage, runtimeDir, executable, link: path.join(binDir, "nowo"), provide };
+  return { root, npmPackage, runtimeDir, executable, link: path.join(binDir, "better"), provide };
 });
 
-it.layer(NodeServices.layer)("nowo install", (it) => {
-  it.effect("installs the running runtime, records it, and never replaces another nowo", () =>
+it.layer(NodeServices.layer)("better install", (it) => {
+  it.effect("installs the running runtime, records it, and never replaces another better", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const { root, runtimeDir, executable, link, provide } = yield* setup;
 
-      const older = path.join(runtimeDir, "versions/0.0.1/nowo");
+      const older = path.join(runtimeDir, "versions/0.0.1/better");
       yield* fs.makeDirectory(path.dirname(link), { recursive: true });
       yield* fs.symlink(older, link);
       const installed = yield* provide(installCli());
@@ -70,25 +70,25 @@ it.layer(NodeServices.layer)("nowo install", (it) => {
       assert.isFalse(installed.onPath);
       assert.include(installed.pathCommand, "$HOME/bin");
 
-      // A link written through a symlinked Nowo home is still ours.
+      // A link written through a symlinked Better home is still ours.
       const alias = path.join(root, "alias");
-      yield* fs.symlink(path.join(root, ".nowocodexd"), alias);
+      yield* fs.symlink(path.join(root, ".bettercode"), alias);
       yield* fs.remove(link);
-      yield* fs.symlink(path.join(alias, "runtime/versions", VERSION, "nowo"), link);
+      yield* fs.symlink(path.join(alias, "runtime/versions", VERSION, "better"), link);
       const onPath = yield* provide(installCli(), { PATH: `/usr/bin:${path.join(root, "bin")}/` });
       assert.isTrue(onPath.onPath);
-      // Another nowo earlier on PATH still runs first, so `nowo` would not run this one.
+      // Another better earlier on PATH still runs first, so `better` would not run this one.
       const binDir = path.join(root, "bin");
       const otherBin = path.join(root, "other-bin");
       yield* fs.makeDirectory(otherBin);
-      yield* fs.writeFileString(path.join(otherBin, "nowo"), "", { mode: 0o755 });
+      yield* fs.writeFileString(path.join(otherBin, "better"), "", { mode: 0o755 });
       const installIn = (cwd: string, PATH: string) =>
         provide(installCli().pipe(Effect.provideService(HostProcess.WorkingDirectory, cwd)), {
           PATH,
         });
       const assertShadowed = (result: Effect.Success<ReturnType<typeof installCli>>) => {
         assert.isFalse(result.onPath);
-        assert.equal(result.shadowedBy, path.join(otherBin, "nowo"));
+        assert.equal(result.shadowedBy, path.join(otherBin, "better"));
         assert.isUndefined(result.pathCommand);
       };
       assertShadowed(yield* provide(installCli(), { PATH: `${otherBin}:${binDir}` }));
@@ -108,30 +108,30 @@ it.layer(NodeServices.layer)("nowo install", (it) => {
         assert.isUndefined(installedOnPath.shadowedBy);
       }
       yield* fs.remove(alias);
-      yield* fs.remove(path.join(otherBin, "nowo"));
-      yield* fs.makeDirectory(path.join(otherBin, "nowo"));
+      yield* fs.remove(path.join(otherBin, "better"));
+      yield* fs.makeDirectory(path.join(otherBin, "better"));
       const directory = yield* provide(installCli(), {
         PATH: `${otherBin}:${path.join(root, "bin")}`,
       });
       assert.isTrue(directory.onPath);
       assert.isUndefined(directory.shadowedBy);
       const recorded = yield* fs.readFileString(path.join(runtimeDir, "launchers"));
-      assert.equal(recorded, `\n${yield* fs.realPath(path.join(root, "bin"))}/nowo\n`);
+      assert.equal(recorded, `\n${yield* fs.realPath(path.join(root, "bin"))}/better\n`);
 
       yield* fs.remove(link);
       yield* fs.writeFileString(link, "#!/bin/sh\n");
       const error = yield* provide(installCli()).pipe(Effect.flip);
-      assert.include(error.message, "Another nowo is already at");
+      assert.include(error.message, "Another better is already at");
       assert.equal(yield* fs.readFileString(link), "#!/bin/sh\n");
 
-      // Only `<version>/nowo` is ours, not another program inside a version.
+      // Only `<version>/better` is ours, not another program inside a version.
       yield* fs.remove(link);
       yield* fs.symlink(path.join(runtimeDir, "versions/0.0.1/node"), link);
       const sibling = yield* provide(installCli()).pipe(Effect.flip);
-      assert.include(sibling.message, "Another nowo is already at");
+      assert.include(sibling.message, "Another better is already at");
       // This home's desktop launcher is replaced, as install.sh does.
       yield* fs.remove(link);
-      yield* fs.symlink(path.join(root, ".nowocodexd/bin/nowo"), link);
+      yield* fs.symlink(path.join(root, ".bettercode/bin/better"), link);
       yield* provide(installCli());
       assert.equal(yield* fs.readFileString(link), posixLauncherScript(executable));
 
@@ -155,18 +155,18 @@ it.layer(NodeServices.layer)("nowo install", (it) => {
       assert.equal(yield* fs.readFileString(link), "#!/bin/sh\necho raced\n");
       yield* fs.remove(link);
 
-      // Windows writes a nowo.cmd: only over its own, and only for paths cmd can run.
-      const shim = path.join(root, "bin", "nowo.cmd");
+      // Windows writes a better.cmd: only over its own, and only for paths cmd can run.
+      const shim = path.join(root, "bin", "better.cmd");
       const windows = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
         provide(effect.pipe(Effect.provideService(HostProcess.Platform, "win32")));
       const desktopShim =
-        '@echo off\r\nrem Written by Nowo Code\r\n"C:\\Nowo Code\\Nowo Code.exe" "x" %*\r\n';
+        '@echo off\r\nrem Written by Better Code\r\n"C:\\Better Code\\Better Code.exe" "x" %*\r\n';
       yield* fs.writeFileString(shim, desktopShim);
       const foreignShim = yield* windows(installCli()).pipe(Effect.flip);
-      assert.include(foreignShim.message, "Another nowo is already at");
+      assert.include(foreignShim.message, "Another better is already at");
       assert.equal(yield* fs.readFileString(shim), desktopShim);
-      // A user's wrapper that also runs a managed nowo.exe is still theirs.
-      const wrapper = `@echo off\r\nset FOO=1\r\n"${path.join(runtimeDir, "versions/0.0.1/nowo.exe")}" %*`;
+      // A user's wrapper that also runs a managed better.exe is still theirs.
+      const wrapper = `@echo off\r\nset FOO=1\r\n"${path.join(runtimeDir, "versions/0.0.1/better.exe")}" %*`;
       yield* fs.writeFileString(shim, wrapper);
       yield* windows(installCli()).pipe(Effect.flip);
       assert.equal(yield* fs.readFileString(shim), wrapper);
@@ -179,7 +179,7 @@ it.layer(NodeServices.layer)("nowo install", (it) => {
       yield* fs.remove(shim);
       yield* fs.writeFileString(
         shim,
-        `@echo off\r\n"${path.join(runtimeDir, "versions/0.0.1/nowo.exe")}" %*`,
+        `@echo off\r\n"${path.join(runtimeDir, "versions/0.0.1/better.exe")}" %*`,
       );
       const windowsInstalled = yield* windows(installCli());
       assert.equal(yield* fs.readFileString(shim), `@echo off\r\n"${executable}" %*`);
@@ -189,7 +189,7 @@ it.layer(NodeServices.layer)("nowo install", (it) => {
         installCli().pipe(
           Effect.provideService(
             HostProcess.ExecutablePath,
-            path.join(runtimeDir, "versions/100%/nowo"),
+            path.join(runtimeDir, "versions/100%/better"),
           ),
         ),
       ).pipe(Effect.flip);
@@ -197,7 +197,7 @@ it.layer(NodeServices.layer)("nowo install", (it) => {
     }),
   );
 
-  it.effect("prints a shell-ready launcher command when another nowo runs first", () =>
+  it.effect("prints a shell-ready launcher command when another better runs first", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
@@ -205,11 +205,11 @@ it.layer(NodeServices.layer)("nowo install", (it) => {
       const otherBin = path.join(root, "other-bin");
       const newBin = path.join(root, "new bin");
       yield* fs.makeDirectory(otherBin);
-      yield* fs.writeFileString(path.join(otherBin, "nowo"), "", { mode: 0o755 });
+      yield* fs.writeFileString(path.join(otherBin, "better"), "", { mode: 0o755 });
       const output: Array<string> = [];
       yield* provide(Command.runWith(installCommand, { version: VERSION })([]), {
         PATH: `${otherBin}:${newBin}`,
-        NOWOCODEXD_INSTALL_BIN_DIR: newBin,
+        BETTERCODE_INSTALL_BIN_DIR: newBin,
       }).pipe(
         Effect.provideService(Console.Console, {
           ...globalThis.console,
@@ -218,12 +218,12 @@ it.layer(NodeServices.layer)("nowo install", (it) => {
           },
         }),
       );
-      assert.include(output.join("\n"), `so run '${path.join(newBin, "nowo")}' to use this one.`);
+      assert.include(output.join("\n"), `so run '${path.join(newBin, "better")}' to use this one.`);
     }),
   );
 
   it.effect(
-    "asks npx users without a nowo command once per minor release and installs on yes",
+    "asks npx users without a better command once per minor release and installs on yes",
     () =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
@@ -268,39 +268,39 @@ it.layer(NodeServices.layer)("nowo install", (it) => {
         yield* offer(false, { args: ["auth", "session", "issue", "--token-only"] });
         const globalBin = path.join(root, "global-bin");
         yield* fs.makeDirectory(globalBin);
-        yield* fs.writeFileString(path.join(globalBin, "nowo"), "");
-        yield* fs.chmod(path.join(globalBin, "nowo"), 0o755);
+        yield* fs.writeFileString(path.join(globalBin, "better"), "");
+        yield* fs.chmod(path.join(globalBin, "better"), 0o755);
         yield* offer(false, { env: { PATH: globalBin } });
         assert.equal(asked, 0);
         assert.isFalse(yield* fs.exists(link));
 
-        // A directory or non-executable file named `nowo` on PATH is not an installed nowo.
+        // A directory or non-executable file named `better` on PATH is not an installed better.
         const dirBin = path.join(root, "dir-bin");
-        yield* fs.makeDirectory(path.join(dirBin, "nowo"), { recursive: true });
+        yield* fs.makeDirectory(path.join(dirBin, "better"), { recursive: true });
         const nonExecBin = path.join(root, "non-exec-bin");
         yield* fs.makeDirectory(nonExecBin);
-        yield* fs.writeFileString(path.join(nonExecBin, "nowo"), "");
+        yield* fs.writeFileString(path.join(nonExecBin, "better"), "");
         assert.isFalse(yield* offer(undefined, { env: { PATH: dirBin } }));
         assert.equal(asked, 1);
         assert.isFalse(yield* offer(undefined, { env: { PATH: nonExecBin } }));
         assert.equal(asked, 2);
         asked = 0;
 
-        // A runner's own .bin on PATH, even found through a bare launcher record, is not an installed nowo.
+        // A runner's own .bin on PATH, even found through a bare launcher record, is not an installed better.
         const npxBin = path.join(npmPackage, "../.bin");
         const pnpmBin = path.join(root, ".cache/pnpm/dlx/abc/node_modules/.bin");
         for (const bin of [npxBin, pnpmBin]) {
           yield* fs.makeDirectory(bin, { recursive: true });
-          yield* fs.writeFileString(path.join(bin, "nowo"), "");
-          yield* fs.chmod(path.join(bin, "nowo"), 0o755);
+          yield* fs.writeFileString(path.join(bin, "better"), "");
+          yield* fs.chmod(path.join(bin, "better"), 0o755);
         }
-        yield* fs.writeFileString(path.join(runtimeDir, "launchers"), "nowo\n");
+        yield* fs.writeFileString(path.join(runtimeDir, "launchers"), "better\n");
         assert.isFalse(yield* offer(undefined, { env: { PATH: `${npxBin}:${pnpmBin}` } }));
         assert.equal(asked, 1);
         assert.isFalse(yield* fs.exists(path.join(runtimeDir, "install-prompt-declined")));
         asked = 0;
 
-        // `service install` is not `nowo install`; it still leaves the command unlinked.
+        // `service install` is not `better install`; it still leaves the command unlinked.
         yield* offer(false, { args: ["service", "install"] });
         assert.equal(asked, 1);
         yield* offer(false);
@@ -349,7 +349,7 @@ it.layer(NodeServices.layer)("nowo install", (it) => {
     Effect.sync(() => {
       // The command name can hold spaces and parentheses.
       const stat = (pgrp: number, tpgid: number) =>
-        `4242 (nowo (serve) x) S 100 ${pgrp} 100 34816 ${tpgid} 4194560 0 0`;
+        `4242 (better (serve) x) S 100 ${pgrp} 100 34816 ${tpgid} 4194560 0 0`;
       assert.isTrue(isForegroundProcStat(stat(4242, 4242)));
       assert.isFalse(isForegroundProcStat(stat(4242, 4300)));
       assert.isFalse(isForegroundProcStat(stat(4242, -1)));

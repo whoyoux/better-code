@@ -2,7 +2,7 @@ import {
   delayedStatusDeadline,
   shownDelayedStatus,
   stepDelayedStatus,
-} from "@nowo-code-xd/client-runtime/delayed-status";
+} from "@better-code/client-runtime/delayed-status";
 import { useState } from "react";
 
 import { useDeadlinePassed } from "./useDeadline";

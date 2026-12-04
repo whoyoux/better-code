@@ -1,8 +1,8 @@
-import { EnvironmentId, ScheduledTaskId, ThreadId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ScheduledTaskId, ThreadId } from "@better-code/contracts";
 import {
   formatComposerContextReference,
   threadContextRecord,
-} from "@nowo-code-xd/shared/composerContextReferences";
+} from "@better-code/shared/composerContextReferences";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -86,9 +86,9 @@ describe("recallableComposerPrompt", () => {
 
   it("removes canonical references without restoring dangling chips", () => {
     const sent =
-      "Look at [Terminal](nowo-context://v1/terminal/term-1) please\n    indented  code\n![image](nowo-context://v1/image/img-1)";
+      "Look at [Terminal](better-context://v1/terminal/term-1) please\n    indented  code\n![image](better-context://v1/image/img-1)";
     expect(recallableComposerPrompt(sent)).toBe("Look at please\n    indented  code");
-    expect(recallableComposerPrompt("![image](nowo-context://v1/image/img-1)")).toBe("");
+    expect(recallableComposerPrompt("![image](better-context://v1/image/img-1)")).toBe("");
   });
 });
 
@@ -124,7 +124,7 @@ describe("buildComposerPromptHistoryEntries", () => {
       {
         id: "m1",
         role: "user",
-        text: `Agent in ${threadChip} finished on ${machineChip}. See [Gone](nowo-context://v1/thread/gone) ![shot](nowo-context://v1/image/img-1)`,
+        text: `Agent in ${threadChip} finished on ${machineChip}. See [Gone](better-context://v1/thread/gone) ![shot](better-context://v1/image/img-1)`,
         context: { version: 1, records: [thread, unmentioned, machine] },
       },
     ]);
@@ -155,7 +155,7 @@ describe("buildComposerPromptHistoryEntries", () => {
     ]);
   });
 
-  it("skips messages sent by automations, agents, and Nowo Code", () => {
+  it("skips messages sent by automations, agents, and Better Code", () => {
     const typed = buildComposerPromptHistoryEntries([
       { id: "m1", role: "user", text: "typed" },
       { id: "m2", role: "user", text: "scheduled", scheduledTaskId: ScheduledTaskId.make("task") },

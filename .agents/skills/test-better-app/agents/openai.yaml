@@ -1,0 +1,4 @@
+interface:
+  display_name: "Better App Testing"
+  short_description: "Test web and desktop in Better's Browser panel"
+  default_prompt: "Use $test-better-app to verify the affected web or desktop flow through Better's Browser panel."

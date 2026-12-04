@@ -1,4 +1,4 @@
-import { EnvironmentId, PeerLinkError } from "@nowo-code-xd/contracts";
+import { EnvironmentId, PeerLinkError } from "@better-code/contracts";
 import * as Result from "effect/Result";
 import { describe, expect, it } from "vite-plus/test";
 

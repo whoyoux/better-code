@@ -42,8 +42,8 @@ import type {
   PullRequestViewerPermissions,
   PullRequestVisibility,
   SourceControlProviderKind,
-} from "@nowo-code-xd/contracts";
-import { SourceControlProviderKind as SourceControlProviderKindSchema } from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
+import { SourceControlProviderKind as SourceControlProviderKindSchema } from "@better-code/contracts";
 
 export class PullRequestProviderError extends Schema.TaggedError<PullRequestProviderError>()(
   "PullRequestProviderError",

@@ -1,18 +1,18 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "A thread started with only a terminal excerpt gets a title in the app's language",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    await nowo.project("demo");
-    await nowo.open("/settings/general");
+  async ({ better, app, browser, screen }) => {
+    await better.project("demo");
+    await better.open("/settings/general");
     await screen.getByLabel("Language", { exact: true }).tap();
     await screen.getByText("日本語", { exact: true }).tap();
     await screen.getByLabel("言語", { exact: true }).waitFor();
 
-    await nowo.open();
+    await better.open();
     const toggle = screen.getByRole("button", "ターミナルドロワーの切り替え");
     await toggle.tap();
     const input = browser.locator('[aria-label="ターミナルの入力"][data-workspace-focus-default]');

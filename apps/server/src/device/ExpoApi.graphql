@@ -1,4 +1,4 @@
-query NowoExpoViewer {
+query BetterExpoViewer {
   meActor {
     __typename
     ... on UserActor {
@@ -21,7 +21,7 @@ query NowoExpoViewer {
   }
 }
 
-mutation NowoCreateEasSimulatorSession($input: CreateDeviceRunSessionInput!) {
+mutation BetterCreateEasSimulatorSession($input: CreateDeviceRunSessionInput!) {
   deviceRunSession {
     createDeviceRunSession(deviceRunSessionInput: $input) {
       id
@@ -29,7 +29,7 @@ mutation NowoCreateEasSimulatorSession($input: CreateDeviceRunSessionInput!) {
   }
 }
 
-query NowoEasSimulatorSession($id: ID!) {
+query BetterEasSimulatorSession($id: ID!) {
   deviceRunSessions {
     byId(deviceRunSessionId: $id) {
       id
@@ -46,7 +46,7 @@ query NowoEasSimulatorSession($id: ID!) {
   }
 }
 
-query NowoActiveEasSimulatorSessions($appId: String!, $filter: DeviceRunSessionFilterInput) {
+query BetterActiveEasSimulatorSessions($appId: String!, $filter: DeviceRunSessionFilterInput) {
   app {
     byId(appId: $appId) {
       deviceRunSessionsPaginated(first: 50, filter: $filter) {
@@ -62,7 +62,7 @@ query NowoActiveEasSimulatorSessions($appId: String!, $filter: DeviceRunSessionF
   }
 }
 
-mutation NowoStopEasSimulatorSession($id: ID!) {
+mutation BetterStopEasSimulatorSession($id: ID!) {
   deviceRunSession {
     ensureDeviceRunSessionStopped(deviceRunSessionId: $id) {
       id

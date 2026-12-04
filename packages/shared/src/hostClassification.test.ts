@@ -7,7 +7,7 @@ describe("isPublicFaviconHost", () => {
     for (const host of [
       "github.com",
       "www.google.com",
-      "chat.nowocodexd.invalid",
+      "chat.bettercode.invalid",
       "sub.domain.example.co.uk",
       "8.8.8.8",
       "1.1.1.1",

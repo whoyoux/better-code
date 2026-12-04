@@ -6,13 +6,13 @@ import {
   EnvironmentId,
   type ProjectCloneSnapshot,
   WS_METHODS,
-} from "@nowo-code-xd/contracts";
-import { mediaMimeTypeFromExtension } from "@nowo-code-xd/shared/mediaPreview";
-import { isWindowsAbsolutePath } from "@nowo-code-xd/shared/path";
+} from "@better-code/contracts";
+import { mediaMimeTypeFromExtension } from "@better-code/shared/mediaPreview";
+import { isWindowsAbsolutePath } from "@better-code/shared/path";
 import {
   getProjectFaviconResourceKey,
   isProjectFaviconFallbackUrl,
-} from "@nowo-code-xd/shared/projectFavicon";
+} from "@better-code/shared/projectFavicon";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

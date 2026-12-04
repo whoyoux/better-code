@@ -1,10 +1,7 @@
-import { resolvePullRequestAuthorFilter, SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { resolvePullRequestAuthorFilter, SourceControlProviderKind } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
-import { rollupCheckStatuses } from "@nowo-code-xd/source-control-core/server/pullRequestChecks";
-import type {
-  PullRequestCapabilities,
-  PullRequestViewerPermissions,
-} from "@nowo-code-xd/contracts";
+import { rollupCheckStatuses } from "@better-code/source-control-core/server/pullRequestChecks";
+import type { PullRequestCapabilities, PullRequestViewerPermissions } from "@better-code/contracts";
 
 import * as BitbucketApi from "./BitbucketApi.ts";
 import * as BitbucketPullRequestApi from "./BitbucketPullRequestApi.ts";
@@ -16,7 +13,7 @@ import {
   type ProviderChangeRequestDetail,
   type ProviderChangeRequestSummary,
   type PullRequestProviderApi,
-} from "@nowo-code-xd/source-control-core/server/PullRequestProvider";
+} from "@better-code/source-control-core/server/PullRequestProvider";
 import type { BitbucketPullRequest } from "./bitbucketPullRequestJson.ts";
 import { definition } from "../shared/definition.ts";
 

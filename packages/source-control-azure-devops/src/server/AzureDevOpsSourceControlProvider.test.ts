@@ -1,8 +1,8 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
-import type * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@nowo-code-xd/source-control-testing/TestSourceControlHost";
-import { processOutput } from "@nowo-code-xd/source-control-testing/TestSourceControlHost";
+import { SourceControlProviderKind } from "@better-code/contracts";
+import type * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@better-code/source-control-testing/TestSourceControlHost";
+import { processOutput } from "@better-code/source-control-testing/TestSourceControlHost";
 import { assert, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

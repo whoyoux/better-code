@@ -20,29 +20,29 @@ const RUNS_EVERYTHING = [
 // Includes cross-package reads absent from package.json dependencies.
 const EXTRA_OWNERS = [
   // Vite configs and tsconfigs of these apps import scripts/lib directly.
-  [/^scripts\/lib\//, ["@nowo-code-xd/desktop", "@nowo-code-xd/web", "nowo-code-xd"]],
+  [/^scripts\/lib\//, ["@better-code/desktop", "@better-code/web", "better-code"]],
   // scripts/build-desktop-artifact.ts reads the GNOME extension manifest.
-  [/^apps\/desktop\/gnome-extension\//, ["@nowo-code-xd/scripts"]],
-  [/^native\/browser-secret\//, ["@nowo-code-xd/desktop"]],
-  [/^native\/kde-snap-shot\//, ["@nowo-code-xd/desktop"]],
-  [/^native\/libghostty-vt\//, ["@nowo-code-xd/web"]],
+  [/^apps\/desktop\/gnome-extension\//, ["@better-code/scripts"]],
+  [/^native\/browser-secret\//, ["@better-code/desktop"]],
+  [/^native\/kde-snap-shot\//, ["@better-code/desktop"]],
+  [/^native\/libghostty-vt\//, ["@better-code/web"]],
   // apps/server/src/cloud/ConnectReachability.test.ts checks the guide's headings.
-  [/^docs\/user\/nowo-connect-troubleshooting\.md$/, ["nowo-code-xd"]],
+  [/^docs\/user\/better-connect-troubleshooting\.md$/, ["better-code"]],
 ];
 const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
 
 // These tests read other packages without declaring dependencies.
 const TEST_ONLY_DEPS = {
-  "@nowo-code-xd/provider-pi": ["@nowo-code-xd/client-runtime"],
-  "@nowo-code-xd/scripts": [
-    "@nowo-code-xd/desktop",
-    "@nowo-code-xd/web",
-    "nowo-code-xd",
-    "@nowo-code-xd/provider-cursor",
+  "@better-code/provider-pi": ["@better-code/client-runtime"],
+  "@better-code/scripts": [
+    "@better-code/desktop",
+    "@better-code/web",
+    "better-code",
+    "@better-code/provider-cursor",
   ],
 };
 // The server bundles the web build without importing it.
-const BUILD_ONLY_DEPS = { "nowo-code-xd": ["@nowo-code-xd/web"] };
+const BUILD_ONLY_DEPS = { "better-code": ["@better-code/web"] };
 
 // Startup, migration, settlement, and sidebar paths that decide whether an upgraded user's
 // threads show after launch. Build runs scripts/smoke-desktop-app.ts for them, so they do not
@@ -59,7 +59,7 @@ const DESKTOP_LAUNCH = [
   /^scripts\/(smoke-desktop-app\.ts|fixtures\/desktop-launch\/)/,
 ];
 
-const OWN_TEST_JOB = new Set(["nowo-code-xd", "@nowo-code-xd/web", "@nowo-code-xd/monorepo"]);
+const OWN_TEST_JOB = new Set(["better-code", "@better-code/web", "@better-code/monorepo"]);
 
 function readWorkspace() {
   const patterns = [];
@@ -108,7 +108,7 @@ function ownersOf(file, packages) {
   if (path.posix.basename(file) === "package.json") return null;
   if (RUNS_EVERYTHING.some((pattern) => pattern.test(file))) return null;
   // scripts/build-desktop-artifact.test.ts reads the crates' sources.
-  if (RUST.test(file)) return ["@nowo-code-xd/scripts", ...extra];
+  if (RUST.test(file)) return ["@better-code/scripts", ...extra];
 
   const owner = packages
     .filter((pkg) => file.startsWith(`${pkg.dir}/`))
@@ -149,7 +149,7 @@ function decide(files, packages, full) {
         }
       }
     }
-    scriptsChanged = affected.has("@nowo-code-xd/scripts");
+    scriptsChanged = affected.has("@better-code/scripts");
     for (const [name, deps] of Object.entries(TEST_ONLY_DEPS)) {
       if (deps.some((dep) => affected.has(dep))) affected.add(name);
     }
@@ -170,16 +170,16 @@ function decide(files, packages, full) {
     outputs: {
       typecheck: affected.size > 0,
       build:
-        has("@nowo-code-xd/desktop") ||
-        has("nowo-code-xd") ||
-        has("@nowo-code-xd/web") ||
+        has("@better-code/desktop") ||
+        has("better-code") ||
+        has("@better-code/web") ||
         desktopLaunch,
       desktop_launch: desktopLaunch,
       test: tested.length > 0,
       // Empty means every package the Test job covers.
       test_packages: everything ? "" : tested.map((pkg) => pkg.name).join(" "),
-      test_web: has("@nowo-code-xd/web"),
-      test_server: has("nowo-code-xd"),
+      test_web: has("@better-code/web"),
+      test_server: has("better-code"),
       rust: everything || rust,
       release_smoke: scriptsChanged,
     },

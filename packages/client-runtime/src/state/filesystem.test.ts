@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { AuthFilesystemReadScope, AuthOrchestrationReadScope } from "@nowo-code-xd/contracts";
+import { AuthFilesystemReadScope, AuthOrchestrationReadScope } from "@better-code/contracts";
 
 import {
   createBrowseNavigationCoordinator,
@@ -71,10 +71,10 @@ describe("filesystem read access", () => {
 
 describe("filesystem browse model", () => {
   it("derives the browse target and navigation state", () => {
-    expect(getFilesystemBrowsePath("~/projects/nowo")).toEqual({
+    expect(getFilesystemBrowsePath("~/projects/better")).toEqual({
       isBrowsing: true,
       directoryPath: "~/projects/",
-      filterQuery: "nowo",
+      filterQuery: "better",
       parentPath: "~/",
       canBrowseUp: true,
     });
@@ -127,9 +127,9 @@ describe("filesystem browse model", () => {
     expect(getFilesystemBrowseTabCompletion([], "x")).toBeNull();
     // The list also shows substring and fuzzy matches; Tab completes only the typed name.
     expect(
-      getFilesystemBrowseTabCompletion([entry("nowocodexd"), entry("my-nowocodexd")], "nowo"),
+      getFilesystemBrowseTabCompletion([entry("bettercode"), entry("my-bettercode")], "better"),
     ).toEqual({
-      name: "nowocodexd",
+      name: "bettercode",
       isComplete: true,
     });
     expect(
@@ -138,7 +138,7 @@ describe("filesystem browse model", () => {
         "op",
       ),
     ).toEqual({ name: "Open", isComplete: false });
-    expect(getFilesystemBrowseTabCompletion([entry("nowocodexd")], "tcd")).toBeNull();
+    expect(getFilesystemBrowseTabCompletion([entry("bettercode")], "tcd")).toBeNull();
     // A decomposed and a composed name share their composed prefix.
     expect(
       getFilesystemBrowseTabCompletion([entry("e\u0301clair"), entry("\u00e9cole")], "\u00e9"),
@@ -207,11 +207,11 @@ describe("browse navigation", () => {
 
 describe("browse entry filtering", () => {
   const entries = [
-    "my-nowocodexd",
-    "nowocodexd",
+    "my-bettercode",
+    "bettercode",
     "cotton",
-    "NowoCode-old",
-    ".nowocodexd",
+    "BetterCode-old",
+    ".bettercode",
     "docs",
   ].map((name) => ({
     name,
@@ -221,13 +221,13 @@ describe("browse entry filtering", () => {
     filterFilesystemBrowseEntries(entries, query).visibleEntries.map((entry) => entry.name);
 
   it("keeps every visible entry in order for an empty query", () => {
-    expect(names("")).toEqual(["my-nowocodexd", "nowocodexd", "cotton", "NowoCode-old", "docs"]);
+    expect(names("")).toEqual(["my-bettercode", "bettercode", "cotton", "BetterCode-old", "docs"]);
   });
 
   it("matches substrings and subsequences, best match first", () => {
-    expect(names("code")).toEqual(["nowocodexd", "NowoCode-old", "my-nowocodexd"]);
-    expect(names("nowoc")).toEqual(["nowocodexd", "NowoCode-old", "my-nowocodexd"]);
-    expect(names("tcd")).toEqual(["nowocodexd", "NowoCode-old", "my-nowocodexd"]);
+    expect(names("code")).toEqual(["bettercode", "BetterCode-old", "my-bettercode"]);
+    expect(names("betterc")).toEqual(["bettercode", "BetterCode-old", "my-bettercode"]);
+    expect(names("tcd")).toEqual(["bettercode", "BetterCode-old", "my-bettercode"]);
     expect(names("xyz")).toEqual([]);
   });
 
@@ -243,8 +243,8 @@ describe("browse entry filtering", () => {
   });
 
   it("shows dot folders only when the query starts with a dot", () => {
-    expect(names("nowo")).not.toContain(".nowocodexd");
-    expect(filterFilesystemBrowseEntries(entries, ".nowocodexd")).toEqual({
+    expect(names("better")).not.toContain(".bettercode");
+    expect(filterFilesystemBrowseEntries(entries, ".bettercode")).toEqual({
       visibleEntries: [entries[4]],
       exactEntry: entries[4],
     });

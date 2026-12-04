@@ -1,10 +1,10 @@
-import { Connection } from "@nowo-code-xd/client-runtime/connection";
-import { ShellSnapshotLoader } from "@nowo-code-xd/client-runtime/state/shell";
+import { Connection } from "@better-code/client-runtime/connection";
+import { ShellSnapshotLoader } from "@better-code/client-runtime/state/shell";
 import {
   BoundedThreadSnapshotLoader,
   ThreadHistoryController,
-} from "@nowo-code-xd/client-runtime/state/threads";
-import { PullRequestDiffLoader } from "@nowo-code-xd/client-runtime/state/pull-requests";
+} from "@better-code/client-runtime/state/threads";
+import { PullRequestDiffLoader } from "@better-code/client-runtime/state/pull-requests";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import { Atom } from "effect/reactivity";

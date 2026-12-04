@@ -1,4 +1,4 @@
-import { AuthOrchestrationReadScope, EnvironmentHttpApi } from "@nowo-code-xd/contracts";
+import { AuthOrchestrationReadScope, EnvironmentHttpApi } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 

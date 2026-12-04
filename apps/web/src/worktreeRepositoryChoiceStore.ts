@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@nowo-code-xd/contracts";
+import type { EnvironmentId, ProjectId } from "@better-code/contracts";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
@@ -37,7 +37,7 @@ const useWorktreeRepositoryChoiceStore = create<WorktreeRepositoryChoiceStore>()
         })),
     }),
     {
-      name: "nowocodexd:worktree-repository-choices:v1",
+      name: "bettercode:worktree-repository-choices:v1",
       storage: createJSONStorage(() =>
         resolveStorage(typeof window !== "undefined" ? window.localStorage : undefined),
       ),

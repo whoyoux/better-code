@@ -1,4 +1,4 @@
-import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@nowo-code-xd/contracts";
+import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@better-code/contracts";
 import { T, useLocale, Var } from "gt-react";
 
 import { compareLanguageLabels, languageLabel } from "./SpeechLanguageSelect";

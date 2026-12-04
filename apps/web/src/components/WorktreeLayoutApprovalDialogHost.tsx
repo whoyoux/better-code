@@ -1,4 +1,4 @@
-import type { WorktreeLayoutCommandKind } from "@nowo-code-xd/contracts";
+import type { WorktreeLayoutCommandKind } from "@better-code/contracts";
 import { msg, T, useMessages, Var } from "gt-react";
 import { useSyncExternalStore } from "react";
 
@@ -47,7 +47,7 @@ export function WorktreeLayoutApprovalDialogHost() {
           <AlertDialogDescription>
             <T>
               <Var>{request?.projectTitle ?? ""}</Var> sets up worktree threads with its own
-              commands from <code>nowocodexd.json</code>. They run on this environment's machine
+              commands from <code>bettercode.json</code>. They run on this environment's machine
               with your permissions, outside any agent sandbox. You are asked again whenever their
               text changes.
             </T>

@@ -1,4 +1,4 @@
-import type { ServerProvider } from "@nowo-code-xd/contracts";
+import type { ServerProvider } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { reuseProvidersIgnoringCheckedAt } from "./serverProviders.logic";

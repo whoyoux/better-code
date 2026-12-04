@@ -9,8 +9,8 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as TestConsole from "effect/testing/TestConsole";
 import { Command } from "effect/cli";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as NetService from "@nowo-code-xd/shared/Net";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as NetService from "@better-code/shared/Net";
 import { afterEach, expect, vi } from "vite-plus/test";
 
 import packageJson from "../../package.json" with { type: "json" };
@@ -33,7 +33,7 @@ it.live(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-uninstall-shell-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "better-uninstall-shell-" });
       const runtimeDir = path.join(baseDir, "runtime");
       yield* fs.makeDirectory(runtimeDir);
       vi.spyOn(BootService, "layer").mockReturnValue(
@@ -91,48 +91,48 @@ it.live(
       expect(result._tag, "an unavailable cleanup shell must fail uninstall").toBe("Failure");
       const [, args, options] = spawned[0]!;
       expect(args.at(-1)).toBe(
-        '"start "" /wait "%NOWO_UNINSTALL_CONHOST%" --headless "%NOWO_UNINSTALL_PING%" -n 3 127.0.0.1 >nul & rmdir /s /q "%NOWO_UNINSTALL_RUNTIME%""',
+        '"start "" /wait "%BETTER_UNINSTALL_CONHOST%" --headless "%BETTER_UNINSTALL_PING%" -n 3 127.0.0.1 >nul & rmdir /s /q "%BETTER_UNINSTALL_RUNTIME%""',
       );
       expect(options).toMatchObject({
         cwd: String.raw`C:\Windows\System32`,
         env: {
-          NOWO_UNINSTALL_CONHOST: String.raw`C:\Windows\System32\conhost.exe`,
-          NOWO_UNINSTALL_PING: String.raw`C:\Windows\System32\ping.exe`,
-          NOWO_UNINSTALL_RUNTIME: runtimeDir,
+          BETTER_UNINSTALL_CONHOST: String.raw`C:\Windows\System32\conhost.exe`,
+          BETTER_UNINSTALL_PING: String.raw`C:\Windows\System32\ping.exe`,
+          BETTER_UNINSTALL_RUNTIME: runtimeDir,
         },
       });
     }).pipe(Effect.scoped, Effect.provide(Layer.mergeAll(NodeServices.layer, NetService.layer))),
 );
 
-it.layer(Layer.mergeAll(NodeServices.layer, NetService.layer))("nowo uninstall command", (it) => {
+it.layer(Layer.mergeAll(NodeServices.layer, NetService.layer))("better uninstall command", (it) => {
   it.effect.each([
     {
       label: "names another home's service it leaves installed",
-      installedBaseDir: "/home/me/.nowocodexd",
+      installedBaseDir: "/home/me/.bettercode",
       otherFromRead: 1,
       removed: [],
-      output: "--base-dir '/home/me/.nowocodexd'",
+      output: "--base-dir '/home/me/.bettercode'",
     },
     {
       label: "leaves a service that serves another home by the time it is removed",
-      installedBaseDir: "/home/me/.nowocodexd",
+      installedBaseDir: "/home/me/.bettercode",
       otherFromRead: 2,
       removed: [],
-      output: "Left the background service: it now serves another Nowo home.",
+      output: "Left the background service: it now serves another Better home.",
     },
     {
-      // A unit that names no home Nowo Code can read, such as a quoted Environment= line.
+      // A unit that names no home Better Code can read, such as a quoted Environment= line.
       label: "names a service whose home it cannot read instead of saying nothing is installed",
       installedBaseDir: undefined,
       otherFromRead: Infinity,
       removed: [],
       output:
-        "A Nowo Code service definition was found, but its Nowo home could not be determined, so it was not removed. Check /home/me/.config/systemd/user/nowocodexd.service.",
+        "A Better Code service definition was found, but its Better home could not be determined, so it was not removed. Check /home/me/.config/systemd/user/bettercode.service.",
     },
   ])("$label", (input) =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-uninstall-cli-test-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "better-uninstall-cli-test-" });
       const uninstalls: Array<true> = [];
       let reads = 0;
       vi.spyOn(BootService, "layer").mockReturnValue(
@@ -146,9 +146,9 @@ it.layer(Layer.mergeAll(NodeServices.layer, NetService.layer))("nowo uninstall c
               ...(input.installedBaseDir === undefined
                 ? {}
                 : { installedBaseDir: input.installedBaseDir }),
-              ...(++reads >= input.otherFromRead ? { otherBaseDir: "/home/me/.nowocodexd" } : {}),
-              unitPath: "/home/me/.config/systemd/user/nowocodexd.service",
-              logPath: "/home/me/.nowocodexd/userdata/logs/boot-service.log",
+              ...(++reads >= input.otherFromRead ? { otherBaseDir: "/home/me/.bettercode" } : {}),
+              unitPath: "/home/me/.config/systemd/user/bettercode.service",
+              logPath: "/home/me/.bettercode/userdata/logs/boot-service.log",
             })),
             withStopped: (operation) => operation,
             restart: Effect.die("unexpected restart"),
@@ -183,25 +183,25 @@ it.layer(Layer.mergeAll(NodeServices.layer, NetService.layer))("nowo uninstall c
   );
 });
 
-it.layer(NodeServices.layer)("nowo uninstall launcher", (it) => {
+it.layer(NodeServices.layer)("better uninstall launcher", (it) => {
   it.effect("claims only a launcher that points into this home's runtime tree", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       // macOS spells the temp folder /var but resolves it to /private/var.
       const root = yield* fs
-        .makeTempDirectoryScoped({ prefix: "nowo-uninstall-" })
+        .makeTempDirectoryScoped({ prefix: "better-uninstall-" })
         .pipe(Effect.flatMap(fs.realPath));
       const versionsDir = path.join(root, "runtime/versions");
-      const exe = path.join(versionsDir, "1.0.0/nowo");
-      const otherExe = path.join(root, "other/runtime/versions/1.0.0/nowo");
-      const copy = path.join(root, "copy/nowo");
+      const exe = path.join(versionsDir, "1.0.0/better");
+      const otherExe = path.join(root, "other/runtime/versions/1.0.0/better");
+      const copy = path.join(root, "copy/better");
       for (const file of [exe, otherExe, copy]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "");
       }
-      const ours = path.join(root, "bin/nowo");
-      const theirs = path.join(root, "other/bin/nowo");
+      const ours = path.join(root, "bin/better");
+      const theirs = path.join(root, "other/bin/better");
       yield* fs.makeDirectory(path.dirname(ours), { recursive: true });
       yield* fs.makeDirectory(path.dirname(theirs), { recursive: true });
       yield* fs.symlink(exe, ours);
@@ -213,7 +213,7 @@ it.layer(NodeServices.layer)("nowo uninstall launcher", (it) => {
       assert.isUndefined(yield* findOwnedLauncher({ launchedAs: undefined, versionsDir }));
       // A script launcher execs by absolute path, so argv0 names the executable.
       const scriptDir = path.join(root, "script-bin");
-      const script = path.join(scriptDir, "nowo");
+      const script = path.join(scriptDir, "better");
       yield* fs.makeDirectory(scriptDir);
       yield* fs.writeFileString(script, posixLauncherScript(exe), { mode: 0o755 });
       assert.equal(
@@ -222,12 +222,12 @@ it.layer(NodeServices.layer)("nowo uninstall launcher", (it) => {
         ),
         script,
       );
-      const editedScript = path.join(scriptDir, "nowo-edited");
+      const editedScript = path.join(scriptDir, "better-edited");
       yield* fs.writeFileString(editedScript, `${posixLauncherScript(exe)}# mine\n`);
 
       // On Windows, only the shim exactly as written is ours; a user's wrapper stays.
       const shimDir = path.join(root, "win-bin");
-      const shim = path.join(shimDir, "nowo.cmd");
+      const shim = path.join(shimDir, "better.cmd");
       yield* fs.makeDirectory(shimDir);
       const windowsOwner = (contents: string) =>
         fs
@@ -242,25 +242,25 @@ it.layer(NodeServices.layer)("nowo uninstall launcher", (it) => {
 
       // npx can run another version than the installed one, so uninstall also reads the
       // recorded launchers: through a symlinked home, and dangling after a prune.
-      const throughAlias = path.join(root, "bin/nowo-alias");
-      const pruned = path.join(root, "bin/nowo-pruned");
-      const scriptThroughAlias = path.join(scriptDir, "nowo-alias");
-      const prunedScript = path.join(scriptDir, "nowo-pruned");
+      const throughAlias = path.join(root, "bin/better-alias");
+      const pruned = path.join(root, "bin/better-pruned");
+      const scriptThroughAlias = path.join(scriptDir, "better-alias");
+      const prunedScript = path.join(scriptDir, "better-pruned");
       yield* fs.symlink(root, path.join(root, "alias"));
-      yield* fs.symlink(path.join(root, "alias/runtime/versions/1.0.0/nowo"), throughAlias);
-      yield* fs.symlink(path.join(versionsDir, "0.9.0/nowo"), pruned);
+      yield* fs.symlink(path.join(root, "alias/runtime/versions/1.0.0/better"), throughAlias);
+      yield* fs.symlink(path.join(versionsDir, "0.9.0/better"), pruned);
       yield* fs.writeFileString(
         scriptThroughAlias,
-        posixLauncherScript(path.join(root, "alias/runtime/versions/1.0.0/nowo")),
+        posixLauncherScript(path.join(root, "alias/runtime/versions/1.0.0/better")),
         { mode: 0o755 },
       );
       yield* fs.writeFileString(
         prunedScript,
-        posixLauncherScript(path.join(versionsDir, "0.9.0/nowo")),
+        posixLauncherScript(path.join(versionsDir, "0.9.0/better")),
         { mode: 0o755 },
       );
       // Another program inside a version is not a launcher.
-      const sibling = path.join(root, "bin/nowo-sibling");
+      const sibling = path.join(root, "bin/better-sibling");
       yield* fs.symlink(path.join(versionsDir, "1.0.0/node"), sibling);
       yield* fs.writeFileString(
         path.join(root, "runtime/launchers"),
@@ -289,13 +289,13 @@ it.layer(NodeServices.layer)("nowo uninstall launcher", (it) => {
         ]);
       }
 
-      // On Windows only an unedited nowo.cmd is ours; a hand-edited wrapper belongs to the user.
-      const cmd = path.join(root, "bin/nowo.cmd");
+      // On Windows only an unedited better.cmd is ours; a hand-edited wrapper belongs to the user.
+      const cmd = path.join(root, "bin/better.cmd");
       const edited = path.join(root, "bin/edited.cmd");
       yield* fs.writeFileString(cmd, `@echo off\r\n"${exe}" %*`);
       yield* fs.writeFileString(
         edited,
-        `@echo off\r\nset "NOWOCODEXD_HOME=D:\\other"\r\n"${exe}" %*`,
+        `@echo off\r\nset "BETTERCODE_HOME=D:\\other"\r\n"${exe}" %*`,
       );
       yield* fs.writeFileString(path.join(root, "runtime/launchers"), `${cmd}\r\n${edited}\r\n`);
       assert.deepStrictEqual(
@@ -309,17 +309,17 @@ it.layer(NodeServices.layer)("nowo uninstall launcher", (it) => {
 });
 
 it.live.runIf(HostProcess.Platform.defaultValue() === "win32")(
-  "nowo uninstall has cmd.exe remove the runtime directory with System32 tools, preserving spaces and literal environment-variable syntax",
+  "better uninstall has cmd.exe remove the runtime directory with System32 tools, preserving spaces and literal environment-variable syntax",
   () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-uninstall-" });
-      const runtimeDir = path.join(root, "nowo home %COMSPEC% !COMSPEC! & data", "runtime");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-uninstall-" });
+      const runtimeDir = path.join(root, "better home %COMSPEC% !COMSPEC! & data", "runtime");
       yield* fs.makeDirectory(path.join(runtimeDir, "versions", "1.0.0"), { recursive: true });
-      yield* fs.writeFileString(path.join(runtimeDir, "versions", "1.0.0", "nowo.exe"), "");
+      yield* fs.writeFileString(path.join(runtimeDir, "versions", "1.0.0", "better.exe"), "");
 
-      // The directory `nowo uninstall` is run from holds its own `ping`, which must stay unused.
+      // The directory `better uninstall` is run from holds its own `ping`, which must stay unused.
       const marker = path.join(root, "ping-ran.txt");
       yield* fs.writeFileString(path.join(root, "ping.cmd"), '@echo ran>"%~dp0ping-ran.txt"\r\n');
       yield* Effect.acquireRelease(

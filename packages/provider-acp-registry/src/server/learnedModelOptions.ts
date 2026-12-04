@@ -4,8 +4,8 @@ import {
   type ServerProvider,
   type ServerProviderModel,
   type ServerSettings,
-} from "@nowo-code-xd/contracts";
-import { createModelCapabilities } from "@nowo-code-xd/shared/model";
+} from "@better-code/contracts";
+import { createModelCapabilities } from "@better-code/shared/model";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as Hex from "effect/encoding/Hex";
@@ -16,7 +16,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
-import { writeFileStringAtomically } from "@nowo-code-xd/shared/atomicWrite";
+import { writeFileStringAtomically } from "@better-code/shared/atomicWrite";
 import type { AcpRegistrySettings } from "../settings.ts";
 import type { AcpRegistryLiveConfiguration } from "./probe.ts";
 

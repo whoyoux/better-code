@@ -4,19 +4,19 @@ import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { ProviderDriverKind, TextGenerationError } from "@nowo-code-xd/contracts";
-import { getModelSelectionStringOptionValue } from "@nowo-code-xd/shared/model";
+import { ProviderDriverKind, TextGenerationError } from "@better-code/contracts";
+import { getModelSelectionStringOptionValue } from "@better-code/shared/model";
 import {
   brokenVersionDetail,
   noCompatibilityPolicy,
   type ProviderCompatibilityLookup,
-} from "@nowo-code-xd/provider-core/server/compatibility";
-import { parseGenericCliVersion } from "@nowo-code-xd/provider-core/server/snapshotProbe";
+} from "@better-code/provider-core/server/compatibility";
+import { parseGenericCliVersion } from "@better-code/provider-core/server/snapshotProbe";
 import type { PiSettings } from "../settings.ts";
 
 import { makePiRpcConnection, piRecordField, piRecordString, resolvePiModelSlug } from "./rpc.ts";
 import { buildPiRpcLaunch, resolvePiLaunchArgs } from "./mcpInjection.ts";
-import * as TextGenerationOperations from "@nowo-code-xd/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@better-code/provider-core/server/textGenerationOperations";
 import { isPiThinkingLevel } from "./modelCapabilities.ts";
 import { runPiVersionCommand } from "./status.ts";
 
@@ -55,7 +55,7 @@ export const makePiTextGeneration = Effect.fn("makePiTextGeneration")(function* 
             : null;
         const broken =
           version === null
-            ? "Nowo Code could not determine the Pi version. Update Pi and try again."
+            ? "Better Code could not determine the Pi version. Update Pi and try again."
             : brokenVersionDetail({
                 name: "Pi",
                 version,

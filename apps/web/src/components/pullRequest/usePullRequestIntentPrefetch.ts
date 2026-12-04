@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@nowo-code-xd/contracts";
+import type { EnvironmentId, ProjectId } from "@better-code/contracts";
 
 import { useIntentTarget } from "~/hooks/useIntentTarget";
 import { pullRequestEnvironment } from "~/state/pullRequests";

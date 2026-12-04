@@ -1,15 +1,15 @@
 import {
   parseGitRemoteHost,
   unknownRemoteProvider,
-} from "@nowo-code-xd/source-control-core/shared/definition";
+} from "@better-code/source-control-core/shared/definition";
 import {
   probeSourceControlProvider,
   refineUnknownRemoteProvider,
-} from "@nowo-code-xd/source-control-core/server/discovery";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { SpawnExecutableResolution } from "@nowo-code-xd/shared/shell";
-import { processOutput } from "@nowo-code-xd/source-control-testing/TestSourceControlHost";
-import { VcsProcessSpawnError } from "@nowo-code-xd/contracts";
+} from "@better-code/source-control-core/server/discovery";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { SpawnExecutableResolution } from "@better-code/shared/shell";
+import { processOutput } from "@better-code/source-control-testing/TestSourceControlHost";
+import { VcsProcessSpawnError } from "@better-code/contracts";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

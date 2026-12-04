@@ -1,9 +1,9 @@
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@nowo-code-xd/contracts";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@better-code/contracts";
 import {
   noCompatibilityPolicy,
   type ProviderCompatibilityLookup,
-} from "@nowo-code-xd/provider-core/server/compatibility";
-import * as ProviderHost from "@nowo-code-xd/provider-core/server/ProviderHost";
+} from "@better-code/provider-core/server/compatibility";
+import * as ProviderHost from "@better-code/provider-core/server/ProviderHost";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -23,7 +23,7 @@ export interface TestProviderHostOptions {
 export class TestProviderHostSettings extends Context.Service<
   TestProviderHostSettings,
   { readonly set: (settings: ServerSettings) => Effect.Effect<void> }
->()("@nowo-code-xd/provider-testing/TestProviderHost/TestProviderHostSettings") {}
+>()("@better-code/provider-testing/TestProviderHost/TestProviderHostSettings") {}
 
 export const layer = (
   options: TestProviderHostOptions = {},
@@ -37,7 +37,7 @@ export const layer = (
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const baseDir = yield* fileSystem
-        .makeTempDirectoryScoped({ prefix: "nowo-provider-host-" })
+        .makeTempDirectoryScoped({ prefix: "better-provider-host-" })
         .pipe(Effect.orDie);
       const stateDir = path.join(baseDir, "userdata");
       const providerStatusCacheDir = path.join(baseDir, "caches");
@@ -70,7 +70,7 @@ export const layer = (
           return Effect.sync(() => {
             const key = `${namespace}:${bindingId}`;
             return {
-              binding: { owner: "nowo" as const, key },
+              binding: { owner: "better" as const, key },
               get: Effect.sync(() => Option.fromUndefinedOr(credentials.get(key))),
               set: (value: Uint8Array) => Effect.sync(() => void credentials.set(key, value)),
               remove: Effect.sync(() => void credentials.delete(key)),

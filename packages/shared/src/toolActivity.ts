@@ -1,4 +1,4 @@
-import type { OrchestrationV2Notification, ToolLifecycleItemType } from "@nowo-code-xd/contracts";
+import type { OrchestrationV2Notification, ToolLifecycleItemType } from "@better-code/contracts";
 
 export function truncatedCommandNotificationPrefix(
   notification: Pick<OrchestrationV2Notification, "source" | "summary">,

@@ -1,4 +1,4 @@
-import { EnvironmentId, IssueTrackerKind, ProjectId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, IssueTrackerKind, ProjectId } from "@better-code/contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 

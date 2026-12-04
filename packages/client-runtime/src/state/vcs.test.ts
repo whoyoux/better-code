@@ -8,7 +8,7 @@ import {
   type VcsListRefsResult,
   type VcsStatusResult,
   type ServerConfig,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

@@ -1,11 +1,11 @@
 import { useAuth, useClerk } from "@clerk/react";
 import { useAtomValue } from "@effect/atom-react";
-import { managedRelaySessionAtom } from "@nowo-code-xd/client-runtime/relay";
+import { managedRelaySessionAtom } from "@better-code/client-runtime/relay";
 import {
   type ConnectMcpApprovalCall,
   ConnectMcpApprovalUnavailableError,
-} from "@nowo-code-xd/client-runtime/state/connectMcpApproval";
-import { type AuthMcpApprovalDetails, EnvironmentId } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/state/connectMcpApproval";
+import { type AuthMcpApprovalDetails, EnvironmentId } from "@better-code/contracts";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import { msg, T, useGT } from "gt-react";
@@ -34,7 +34,7 @@ function readEnvironmentId(): EnvironmentId | null {
   return value ? EnvironmentId.make(value) : null;
 }
 
-/** Sends each call with the owner's Nowo Connect session and remembers where the environment is. */
+/** Sends each call with the owner's Better Connect session and remembers where the environment is. */
 function connectTransport(
   environmentId: EnvironmentId,
   onEnvironment: (environment: { readonly url: string; readonly label: string }) => void,
@@ -73,8 +73,8 @@ function connectTransport(
 }
 
 /**
- * The consent screen for an agent sign-in on a Nowo Connect environment: the owner signs in to
- * Nowo Connect here and approves with that session, so no sign-in code is needed.
+ * The consent screen for an agent sign-in on a Better Connect environment: the owner signs in to
+ * Better Connect here and approves with that session, so no sign-in code is needed.
  */
 export function ApproveAgentSurface() {
   const gt = useGT();
@@ -99,7 +99,7 @@ export function ApproveAgentSurface() {
     clerk.openSignIn(resolveClerkSignInProps(window.location.href, isElectron));
   const openSignInOnLoad = useEffectEvent(openSignIn);
 
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- opens Clerk sign-in once Clerk has loaded and nobody is signed in
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- opens Clerk sign-in once Clerk has loaded and nobody is signed in
   useEffect(() => {
     if (!isLoaded || isSignedIn || signInOpened.current || framed) return;
     signInOpened.current = true;
@@ -128,7 +128,7 @@ export function ApproveAgentSurface() {
     return (
       <Message
         title={gt`Could not load sign-in`}
-        description={gt`Nowo Connect sign-in did not load. Check your connection, then try again.`}
+        description={gt`Better Connect sign-in did not load. Check your connection, then try again.`}
       >
         <div className="mt-6">
           <Button type="button" onClick={retryClerkLoad}>
@@ -144,7 +144,7 @@ export function ApproveAgentSurface() {
       <StandalonePage>
         <StandalonePageHeader
           context={gt`Agent sign-in`}
-          title={gt`Connecting to Nowo Connect`}
+          title={gt`Connecting to Better Connect`}
           description={gt`One moment while your account loads.`}
         />
         <Spinner className="mt-6" size="lg" tone="muted" />
@@ -156,7 +156,7 @@ export function ApproveAgentSurface() {
     return (
       <Message
         title={gt`Sign in to approve`}
-        description={gt`Sign in to Nowo Connect with the account this environment is linked to.`}
+        description={gt`Sign in to Better Connect with the account this environment is linked to.`}
       >
         <div className="mt-6">
           <Button type="button" onClick={openSignIn}>

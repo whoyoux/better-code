@@ -1,4 +1,4 @@
-import { fileDisplayName } from "@nowo-code-xd/shared/path";
+import { fileDisplayName } from "@better-code/shared/path";
 import type { SidebarProjectSnapshot } from "../../sidebarProjectGrouping";
 import type { EnvironmentPresentation } from "../../state/environments";
 import type { ResolvedSettingsScope, SettingsScopeSearch } from "./settingsScope";

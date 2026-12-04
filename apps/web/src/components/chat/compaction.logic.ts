@@ -1,4 +1,4 @@
-import type { ProviderDriverKind, ProviderInstanceId } from "@nowo-code-xd/contracts";
+import type { ProviderDriverKind, ProviderInstanceId } from "@better-code/contracts";
 import { msg } from "gt-react";
 
 import { getActiveLocale, m, type MessageResolver } from "../../i18n/messages";

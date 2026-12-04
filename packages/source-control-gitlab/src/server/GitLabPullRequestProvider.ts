@@ -1,5 +1,5 @@
-import { removeAgentCredits } from "@nowo-code-xd/source-control-core/server/mergeMessage";
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { removeAgentCredits } from "@better-code/source-control-core/server/mergeMessage";
+import { SourceControlProviderKind } from "@better-code/contracts";
 import * as Cache from "effect/Cache";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -10,7 +10,7 @@ import type {
   PullRequestReaction,
   PullRequestThreadComment,
   PullRequestViewerPermissions,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import * as GitLabPullRequestCli from "./GitLabPullRequestCli.ts";
 import type { GitLabDiffRefs, GitLabMergeRequestListState } from "./gitLabMergeRequestJson.ts";
@@ -20,7 +20,7 @@ import {
   type ProviderChangeRequestActivity,
   type ProviderChangeRequestDetail,
   type PullRequestProviderApi,
-} from "@nowo-code-xd/source-control-core/server/PullRequestProvider";
+} from "@better-code/source-control-core/server/PullRequestProvider";
 import { definition } from "../shared/definition.ts";
 
 const CAPABILITIES: PullRequestCapabilities = {

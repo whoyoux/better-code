@@ -1,16 +1,16 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import {
   executeAtomQuery,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import { scopedProjectKey } from "@nowo-code-xd/client-runtime/environment";
+} from "@better-code/client-runtime/state/runtime";
+import { scopedProjectKey } from "@better-code/client-runtime/environment";
 import type {
   EnvironmentId,
   ProjectCloneSnapshot,
   ProjectId,
   ScopedProjectRef,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { msg, plural, part, type Msg } from "gt-react";
 import { create } from "zustand";
 

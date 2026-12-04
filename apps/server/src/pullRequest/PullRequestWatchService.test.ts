@@ -9,7 +9,7 @@ import {
   type OrchestrationProjectShell,
   type ThreadPullRequestLink,
   SourceControlProviderKind,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
@@ -33,16 +33,16 @@ const testCrypto = SecureRandom.make((size) => new Uint8Array(size).fill(7));
 
 function makeProject(
   repositoryIdentity: OrchestrationProjectShell["repositoryIdentity"] = {
-    canonicalKey: "github.com/nowocodexd/nowocodexd",
+    canonicalKey: "github.com/bettercode/bettercode",
     locator: {
       source: "git-remote",
       remoteName: "origin",
-      remoteUrl: "git@github.com:NowoCodeXd/NowoCode.git",
+      remoteUrl: "git@github.com:BetterCode/BetterCode.git",
     },
     provider: SourceControlProviderKind.make("github"),
-    displayName: "NowoCodeXd/NowoCode",
-    owner: "NowoCodeXd",
-    name: "NowoCode",
+    displayName: "BetterCode/BetterCode",
+    owner: "BetterCode",
+    name: "BetterCode",
   },
 ): OrchestrationProjectShell {
   return {
@@ -87,9 +87,9 @@ function makeLink(
   const { headBranch, baseBranch, ...rest } = overrides;
   return {
     host: "github.com",
-    repository: "nowocodexd/nowocodexd",
+    repository: "bettercode/bettercode",
     number,
-    url: `https://github.com/nowocodexd/nowocodexd/pull/${number}`,
+    url: `https://github.com/bettercode/bettercode/pull/${number}`,
     source: "manual",
     linkedAt: "2026-08-10T00:00:00.000Z",
     snapshot:
@@ -211,7 +211,7 @@ describe("PullRequestWatchService", () => {
       for (const [options, checksPending] of cases) {
         const harness = yield* makeHarness(options);
         const result = yield* harness.setWatching(true, {
-          url: "https://github.com/nowocodexd/nowocodexd/pull/9",
+          url: "https://github.com/bettercode/bettercode/pull/9",
         });
         expect(result).toMatchObject({ number: 9, wasWatching: false });
         const commands = yield* Ref.get(harness.commands);
@@ -220,7 +220,7 @@ describe("PullRequestWatchService", () => {
             type: "thread.pull-request.watch",
             number: 9,
             watching: true,
-            link: { url: "https://github.com/nowocodexd/nowocodexd/pull/9", source: "agent" },
+            link: { url: "https://github.com/bettercode/bettercode/pull/9", source: "agent" },
           },
         ]);
         const [command] = commands;
@@ -235,7 +235,7 @@ describe("PullRequestWatchService", () => {
     Effect.gen(function* () {
       const harness = yield* makeHarness({ readChecksState: "passing" });
       const result = yield* harness.setWatching(true, {
-        url: "https://github.com/nowocodexd/nowocodexd/pull/9",
+        url: "https://github.com/bettercode/bettercode/pull/9",
       });
       expect(result).toMatchObject({ wasWatching: false, checksState: "passing" });
     }),
@@ -246,7 +246,7 @@ describe("PullRequestWatchService", () => {
       const missing = new PullRequestUnavailableError({
         reason: "cli-missing",
         provider: SourceControlProviderKind.make("gitlab"),
-        requirement: "Install glab on the Nowo server's PATH.",
+        requirement: "Install glab on the Better server's PATH.",
       });
       const harness = yield* makeHarness({ readFailure: missing });
       const target = { url: "https://gitlab.example.com/team/project/-/merge_requests/42" };
@@ -265,7 +265,7 @@ describe("PullRequestWatchService", () => {
     Effect.gen(function* () {
       const freshMerged = yield* makeHarness({ readState: "merged" });
       expect(
-        yield* freshMerged.setWatching(true, { repository: "nowocodexd/nowocodexd", number: 1 }),
+        yield* freshMerged.setWatching(true, { repository: "bettercode/bettercode", number: 1 }),
       ).toMatchObject({ number: 1, watching: false, wasWatching: false, state: "merged" });
       expect(yield* Ref.get(freshMerged.commands)).toEqual([]);
 
@@ -290,13 +290,13 @@ describe("PullRequestWatchService", () => {
         ]),
       });
       expect(
-        yield* harness.setWatching(true, { repository: "nowocodexd/nowocodexd", number: 1 }),
+        yield* harness.setWatching(true, { repository: "bettercode/bettercode", number: 1 }),
       ).toMatchObject({ number: 1, watching: false, state: "merged" });
       expect(
-        yield* harness.setWatching(true, { repository: "nowocodexd/nowocodexd", number: 3 }),
+        yield* harness.setWatching(true, { repository: "bettercode/bettercode", number: 3 }),
       ).toMatchObject({ watching: true, wasWatching: true });
       expect(
-        yield* harness.setWatching(false, { repository: "nowocodexd/nowocodexd", number: 3 }),
+        yield* harness.setWatching(false, { repository: "bettercode/bettercode", number: 3 }),
       ).toMatchObject({ wasWatching: true });
       expect(yield* Ref.get(harness.commands)).toMatchObject([
         { type: "thread.pull-request.watch", number: 3, watching: true },
@@ -313,12 +313,12 @@ describe("PullRequestWatchService", () => {
       ]);
       const stillClosed = yield* makeHarness({ readState: "closed", thread: closedThread });
       expect(
-        yield* stillClosed.setWatching(true, { repository: "nowocodexd/nowocodexd", number: 1 }),
+        yield* stillClosed.setWatching(true, { repository: "bettercode/bettercode", number: 1 }),
       ).toMatchObject({ watching: false, state: "closed" });
       expect(yield* Ref.get(stillClosed.commands)).toEqual([]);
 
       const harness = yield* makeHarness({ readState: "open", thread: closedThread });
-      yield* harness.setWatching(true, { repository: "nowocodexd/nowocodexd", number: 1 });
+      yield* harness.setWatching(true, { repository: "bettercode/bettercode", number: 1 });
       expect(yield* Ref.get(harness.commands)).toMatchObject([
         { type: "thread.pull-request.watch", number: 1, watching: true },
       ]);
@@ -327,7 +327,7 @@ describe("PullRequestWatchService", () => {
 
   it.effect("registers a start only when no later stop has run", () =>
     Effect.gen(function* () {
-      const target = { url: "https://github.com/nowocodexd/nowocodexd/pull/9" };
+      const target = { url: "https://github.com/bettercode/bettercode/pull/9" };
       const holdProject = {
         reached: yield* Deferred.make<void>(),
         release: yield* Deferred.make<void>(),
@@ -365,7 +365,7 @@ describe("PullRequestWatchService", () => {
         },
       });
       const error = yield* harness
-        .setWatching(true, { repository: "nowocodexd/nowocodexd", number: 1 })
+        .setWatching(true, { repository: "bettercode/bettercode", number: 1 })
         .pipe(Effect.flip);
       expect(error).toMatchObject({ _tag: "PullRequestWatchFromSubagentError" });
       expect(yield* Ref.get(harness.commands)).toEqual([]);

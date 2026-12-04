@@ -41,7 +41,7 @@ let version: string;
 const send = (socket: NodeNet.Socket, value: unknown) => socket.write(`${JSON.stringify(value)}\n`);
 
 beforeEach(async () => {
-  directory = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "nowo-niri-test-"));
+  directory = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "better-niri-test-"));
   socketPath = NodePath.join(directory, "ipc");
   sockets = new Set();
   events = [];
@@ -107,11 +107,11 @@ afterEach(async () => {
 });
 
 it("selects the native adapter without needing a portal or GNOME extension", async () => {
-  expect(await getLinuxCaptureSupport("dev.whxx.NowoCode")).toEqual({
+  expect(await getLinuxCaptureSupport("dev.whxx.BetterCode")).toEqual({
     linuxBackend: "niri",
     linuxFeedbackAvailable: false,
   });
-  const snapshot = await captureLinuxWindow("dev.whxx.NowoCode");
+  const snapshot = await captureLinuxWindow("dev.whxx.BetterCode");
   expect(snapshot?.png).toEqual(png);
   expect(snapshot?.window).toMatchObject({
     processId: 123,
@@ -127,19 +127,19 @@ it("selects the native adapter without needing a portal or GNOME extension", asy
   expect(await NodeFSP.stat(NodePath.dirname(capturePath!)).catch(() => undefined)).toBeUndefined();
 });
 
-it("does not activate Nowo until requested, then matches PID and title", async () => {
+it("does not activate Better until requested, then matches PID and title", async () => {
   const snapshot = await captureNiriWindow(socketPath);
   expect(calls.some((call) => typeof call !== "string" && call.Action.FocusWindow)).toBe(false);
   windows = [
-    { ...window, id: 1, pid: 999, title: "Nowo Code" },
-    { ...window, id: 2, pid: process.pid, title: "Other Nowo" },
-    { ...window, id: 3, pid: process.pid, title: "Nowo Code" },
+    { ...window, id: 1, pid: 999, title: "Better Code" },
+    { ...window, id: 2, pid: process.pid, title: "Other Better" },
+    { ...window, id: 3, pid: process.pid, title: "Better Code" },
   ];
-  await snapshot.feedback!.activate("Nowo Code");
+  await snapshot.feedback!.activate("Better Code");
   expect(calls).toContainEqual({ Action: { FocusWindow: { id: 3 } } });
 });
 
-it("waits for the restored Nowo window to map instead of polling", async () => {
+it("waits for the restored Better window to map instead of polling", async () => {
   const snapshot = await captureNiriWindow(socketPath);
   const original = handler;
   handler = async (request, socket) => {
@@ -147,18 +147,18 @@ it("waits for the restored Nowo window to map instead of polling", async () => {
     if (request === "EventStream")
       send(socket, {
         WindowOpenedOrChanged: {
-          window: { ...window, id: 4, pid: process.pid, title: "Nowo Code" },
+          window: { ...window, id: 4, pid: process.pid, title: "Better Code" },
         },
       });
   };
-  await snapshot.feedback!.activate("Nowo Code");
+  await snapshot.feedback!.activate("Better Code");
   expect(calls).toContainEqual({ Action: { FocusWindow: { id: 4 } } });
 });
 
 it("rejects ambiguous activation targets", async () => {
   const snapshot = await captureNiriWindow(socketPath);
-  windows = [1, 2].map((id) => ({ ...window, id, pid: process.pid, title: "Nowo Code" }));
-  await expect(snapshot.feedback!.activate("Nowo Code")).rejects.toThrow("More than one");
+  windows = [1, 2].map((id) => ({ ...window, id, pid: process.pid, title: "Better Code" }));
+  await expect(snapshot.feedback!.activate("Better Code")).rejects.toThrow("More than one");
 });
 
 it("cancels pending activation when capture feedback is closed", async () => {
@@ -169,7 +169,9 @@ it("cancels pending activation when capture feedback is closed", async () => {
     await original(request, socket);
     if (request === "EventStream") started.resolve();
   };
-  const activation = expect(snapshot.feedback!.activate("Nowo Code")).rejects.toThrow("cancelled");
+  const activation = expect(snapshot.feedback!.activate("Better Code")).rejects.toThrow(
+    "cancelled",
+  );
   await started.promise;
   snapshot.feedback!.close();
   await activation;
@@ -197,7 +199,7 @@ it("rejects compositor errors and cleans up its temporary image", async () => {
       send(socket, { Err: "window disappeared" });
     } else await original(request, socket);
   };
-  await expect(captureLinuxWindow("dev.whxx.NowoCode")).rejects.toThrow("window disappeared");
+  await expect(captureLinuxWindow("dev.whxx.BetterCode")).rejects.toThrow("window disappeared");
   expect(await NodeFSP.stat(NodePath.dirname(capturePath!)).catch(() => undefined)).toBeUndefined();
 });
 

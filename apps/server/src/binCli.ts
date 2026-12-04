@@ -8,7 +8,7 @@ import * as Layer from "effect/Layer";
 import { Argument, Command } from "effect/cli";
 import * as CliError from "effect/cli/CliError";
 
-import * as NetService from "@nowo-code-xd/shared/Net";
+import * as NetService from "@better-code/shared/Net";
 import packageJson from "../package.json" with { type: "json" };
 import { acpMcpBridgeCommand, acpMcpCallCommand } from "./cli/acpMcpBridge.ts";
 import { authCommand } from "./cli/auth.ts";
@@ -45,7 +45,7 @@ import { connectCommand, statusCommand, upCommand } from "./cli/up.ts";
 const layerCliRuntime = Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer);
 
 const connectPublicConfigMissingMessage =
-  "Nowo Connect commands are unavailable: this build is missing Nowo Connect public configuration.";
+  "Better Connect commands are unavailable: this build is missing Better Connect public configuration.";
 
 class ConnectPublicConfigMissingError extends CliError.UserError {
   override get message() {
@@ -56,12 +56,12 @@ class ConnectPublicConfigMissingError extends CliError.UserError {
 const connectUnavailableCommand = Command.make("connect", {
   command: Argument.String("command").pipe(Argument.variadic),
 }).pipe(
-  Command.withDescription("Nowo Connect is unavailable in builds without public configuration."),
+  Command.withDescription("Better Connect is unavailable in builds without public configuration."),
   Command.unlisted,
   Command.withHandler(() =>
     Effect.fail(
       new CliError.ShowHelp({
-        commandPath: ["nowo", "connect"],
+        commandPath: ["better", "connect"],
         errors: [new ConnectPublicConfigMissingError({ cause: connectPublicConfigMissingMessage })],
       }),
     ),
@@ -69,16 +69,16 @@ const connectUnavailableCommand = Command.make("connect", {
 );
 
 export const makeCli = ({ cloudEnabled = hasCloudPublicConfig } = {}) =>
-  Command.make("nowo", { ...sharedServerCommandFlags }).pipe(
+  Command.make("better", { ...sharedServerCommandFlags }).pipe(
     Command.withDescription(
-      "Run Nowo Code in this terminal and open it in your browser. To use it from your other devices, run `nowo up`.",
+      "Run Better Code in this terminal and open it in your browser. To use it from your other devices, run `better up`.",
     ),
     Command.withHandler(runDefaultServerCommand),
     Command.withSubcommands([
       Command.make("help").pipe(
         Command.withDescription("Show command help."),
         Command.withHandler(() =>
-          Effect.fail(new CliError.ShowHelp({ commandPath: ["nowo"], errors: [] })),
+          Effect.fail(new CliError.ShowHelp({ commandPath: ["better"], errors: [] })),
         ),
       ),
       acpMcpBridgeCommand,

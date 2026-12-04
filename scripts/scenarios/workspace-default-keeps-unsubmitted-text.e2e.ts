@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 declare global {
   interface Window {
@@ -15,11 +15,11 @@ declare global {
 test(
   "A pending send does not submit text typed while workspace defaults load",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo", {
-      "nowocodexd.json": '{"defaultThreadEnvMode":"local"}',
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo", {
+      "bettercode.json": '{"defaultThreadEnvMode":"local"}',
     });
-    await nowo.thread({ project, title: "Earlier work", messages: ["first"] });
+    await better.thread({ project, title: "Earlier work", messages: ["first"] });
 
     await browser.addInitScript(() => {
       const requested = Promise.withResolvers<void>();
@@ -27,13 +27,13 @@ test(
       let sendHeld = () => {};
       const send = WebSocket.prototype.send;
       WebSocket.prototype.send = function (data) {
-        if (typeof data !== "string" || !data.includes('"relativePath":"nowocodexd.json"')) {
+        if (typeof data !== "string" || !data.includes('"relativePath":"bettercode.json"')) {
           return send.call(this, data);
         }
         const parsed = JSON.parse(data);
         const messages = [parsed].flat();
         const isProjectFile = (frame: { tag?: string; payload?: { relativePath?: string } }) =>
-          frame.tag === "projects.readFile" && frame.payload?.relativePath === "nowocodexd.json";
+          frame.tag === "projects.readFile" && frame.payload?.relativePath === "bettercode.json";
         const held = messages.filter(isProjectFile);
         if (held.length === 0) return send.call(this, data);
         const others = messages.filter((frame) => !isProjectFile(frame));
@@ -60,7 +60,7 @@ test(
         },
       };
     });
-    await nowo.open();
+    await better.open();
 
     await browser.evaluate(async () => {
       await window.workspaceDefaultHold.requested;

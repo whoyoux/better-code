@@ -9,8 +9,8 @@ import {
   WS_METHODS,
   UsageLimitSourceId,
   CALM_HOST_PRESSURE,
-} from "@nowo-code-xd/contracts";
-import { splitSocketFrame } from "@nowo-code-xd/shared/socketFrameParts";
+} from "@better-code/contracts";
+import { splitSocketFrame } from "@better-code/shared/socketFrameParts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
@@ -139,7 +139,7 @@ const SERVER_CONFIG: ServerConfigType = {
     policy: "loopback-browser",
     bootstrapMethods: ["one-time-token"],
     sessionMethods: ["browser-session-cookie", "bearer-access-token"],
-    sessionCookieName: "nowo_session",
+    sessionCookieName: "better_session",
   },
   cwd: "/tmp/workspace",
   keybindingsConfigPath: "/tmp/workspace/keybindings.json",
@@ -1112,7 +1112,7 @@ describe("RpcSessionFactory", () => {
       expect(error).toMatchObject({
         reason: "configuration",
         message:
-          "This address now runs a different Nowo Code install (environment-2, not environment-1). Remove this connection and add it again.",
+          "This address now runs a different Better Code install (environment-2, not environment-1). Remove this connection and add it again.",
       });
       expect((yield* Fiber.join(configFiber))._tag).toBe("RpcClientError");
       expect((yield* Fiber.join(customConfigFiber))._tag).toBe("RpcClientError");

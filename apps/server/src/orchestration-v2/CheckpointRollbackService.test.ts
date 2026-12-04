@@ -17,7 +17,7 @@ import {
   ProviderSessionId,
   ProviderThreadId,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as DateTime from "effect/DateTime";
 import * as SqlClient from "effect/sql/SqlClient";
@@ -40,16 +40,16 @@ import * as CheckpointService from "./CheckpointService.ts";
 import * as CheckpointRollbackService from "./CheckpointRollbackService.ts";
 import * as ThreadCommandExecutor from "./ThreadCommandExecutor.ts";
 import * as EventSink from "./EventSink.ts";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import * as ProjectStore from "./ProjectStore.ts";
-import type * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
 import * as ProviderSessionManager from "./ProviderSessionManager.ts";
 import * as RuntimePolicy from "./RuntimePolicy.ts";
 import { layerNoTaskFolders } from "./ProviderTurnStartService.testkit.ts";
 
 const unrelatedProject = Option.some({
-  workspaceRoot: "/nonexistent/nowo-rollback-project",
+  workspaceRoot: "/nonexistent/better-rollback-project",
 } as never);
 const layerCheckpointRollbackService = CheckpointRollbackService.layer.pipe(
   Layer.provide(
@@ -196,7 +196,7 @@ it.effect.each([
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const workspaceRoot = yield* fileSystem.realPath(
-      yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-rollback-" }),
+      yield* fileSystem.makeTempDirectoryScoped({ prefix: "better-rollback-" }),
     );
     const worktreesDir = path.join(workspaceRoot, "worktrees");
     const worktreePath = unmanaged
@@ -451,7 +451,7 @@ it.effect.each([
       // A recreated checkout's set-aside folder is gone once the session opens.
       assert.isFalse(
         (yield* fileSystem.readDirectory(path.dirname(worktreePath))).some((entry) =>
-          entry.startsWith(".nowocodexd-replaced-"),
+          entry.startsWith(".bettercode-replaced-"),
         ),
       );
     }).pipe(Effect.provide(testLayer));
@@ -470,7 +470,7 @@ it.effect.each([
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const workspaceRoot = yield* fileSystem.realPath(
-        yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-rollback-reservation-" }),
+        yield* fileSystem.makeTempDirectoryScoped({ prefix: "better-rollback-reservation-" }),
       );
       const worktreesDir = path.join(workspaceRoot, "worktrees");
       const worktreePath = path.join(worktreesDir, "repo", "feature");
@@ -800,7 +800,7 @@ const seedRollbackHistory = Effect.gen(function* () {
         parentCheckpointId: null,
         ordinalWithinScope: ordinal,
         appRunOrdinal: ordinal === 0 ? null : ordinal,
-        ref: CheckpointRef.make(`refs/nowo/rollback-history/${ordinal}`),
+        ref: CheckpointRef.make(`refs/better/rollback-history/${ordinal}`),
         status: ordinal === 7 ? "stale" : "ready",
         files: [],
         capturedAt: now,
@@ -839,7 +839,7 @@ const seedRollbackHistory = Effect.gen(function* () {
         parentCheckpointId: null,
         ordinalWithinScope: ordinal,
         appRunOrdinal: null,
-        ref: CheckpointRef.make(`refs/nowo/rollback-history/repository/${ordinal}`),
+        ref: CheckpointRef.make(`refs/better/rollback-history/repository/${ordinal}`),
         status: "ready",
         files: [],
         capturedAt: now,

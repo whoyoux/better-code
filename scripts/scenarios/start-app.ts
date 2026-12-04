@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // The app command of e2e.config.ts: starts the dev stack of the checkout it runs in on a fresh
-// Nowo home. e2e stops it with a signal, which ends the scope and the processes it started.
+// Better home. e2e stops it with a signal, which ends the scope and the processes it started.
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { writeFakeCli } from "@nowo-code-xd/provider-testing/fakeCli";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as NetService from "@nowo-code-xd/shared/Net";
+import { writeFakeCli } from "@better-code/provider-testing/fakeCli";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as NetService from "@better-code/shared/Net";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -35,9 +35,9 @@ const REAL_PROVIDERS = ["codex", "claudeAgent", "cursor", "muse", "pi", "opencod
 export const SCENARIO_LINEAR_PORT = 13_997;
 
 export const SCENARIO_MACHINE_ENV = {
-  NOWOCODEXD_ENVIRONMENT_LABEL: "Scenario",
-  NOWOCODEXD_ENVIRONMENT_MACHINE_KIND: "laptop",
-  NOWOCODEXD_LINEAR_API_URL: `http://127.0.0.1:${SCENARIO_LINEAR_PORT}/graphql`,
+  BETTERCODE_ENVIRONMENT_LABEL: "Scenario",
+  BETTERCODE_ENVIRONMENT_MACHINE_KIND: "laptop",
+  BETTERCODE_LINEAR_API_URL: `http://127.0.0.1:${SCENARIO_LINEAR_PORT}/graphql`,
 };
 
 const encodeSettings = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
@@ -130,7 +130,7 @@ const startApp = Effect.fn("startApp")(function* (input: {
     PATH: [path.join(input.home, "bin"), hostEnvironment.PATH ?? ""].join(
       (yield* HostProcess.Platform) === "win32" ? ";" : ":",
     ),
-    NOWOCODEXD_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "0",
+    BETTERCODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "0",
     ...SCENARIO_MACHINE_ENV,
   };
   const devRunner = (mode: string, args: ReadonlyArray<string>) => [
@@ -155,15 +155,15 @@ const startApp = Effect.fn("startApp")(function* (input: {
       mode: 0o600,
     });
     const ports = ["--port", serverPort, "--dev-url", origin];
-    const webEnv = { ...env, NOWOCODEXD_PORT_OFFSET: String(Number(webPort) - BASE_WEB_PORT) };
+    const webEnv = { ...env, BETTERCODE_PORT_OFFSET: String(Number(webPort) - BASE_WEB_PORT) };
     const server = yield* start({
       cwd: checkout,
       command: node,
       args: devRunner("dev:server", ports),
       env: {
         ...webEnv,
-        NOWOCODEXD_DEV_ALLOWED_ORIGINS: origin,
-        NOWOCODEXD_DEV_AUTH_TOKEN: credential,
+        BETTERCODE_DEV_ALLOWED_ORIGINS: origin,
+        BETTERCODE_DEV_AUTH_TOKEN: credential,
       },
       onLine: (line) => (line.includes("pairingUrl:") ? Effect.void : Console.log(line)),
     });
@@ -220,7 +220,7 @@ const startApp = Effect.fn("startApp")(function* (input: {
       "start",
       "--dev-client",
       "--scheme",
-      "nowocodexd-dev",
+      "bettercode-dev",
       "--lan",
       "--port",
       metroPort,
@@ -246,7 +246,7 @@ const command = Command.make(
         "web: server and Vite. mobile: server on every interface and Metro.",
       ),
     ),
-    home: Argument.String("nowo-home").pipe(Argument.withDescription("Nowo home to recreate.")),
+    home: Argument.String("better-home").pipe(Argument.withDescription("Better home to recreate.")),
     ports: Argument.String("port").pipe(
       Argument.withDescription(
         "web: <host> <web-port>. mobile: <server-port> <metro-port> <host>.",

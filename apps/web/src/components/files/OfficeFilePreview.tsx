@@ -1,4 +1,4 @@
-import type { OfficePreviewKind } from "@nowo-code-xd/shared/filePreview";
+import type { OfficePreviewKind } from "@better-code/shared/filePreview";
 import { lazy, Suspense } from "react";
 
 import { FileSurfaceLoading } from "./fileSurfaceChrome";

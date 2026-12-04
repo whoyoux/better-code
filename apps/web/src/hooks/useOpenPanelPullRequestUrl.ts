@@ -1,11 +1,11 @@
-import { scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
-import { EnvironmentId, ProjectId, type ScopedThreadRef } from "@nowo-code-xd/contracts";
+import { scopeProjectRef } from "@better-code/client-runtime/environment";
+import { EnvironmentId, ProjectId, type ScopedThreadRef } from "@better-code/contracts";
 
 import {
   readPullRequestDetailSnapshot,
   resolvePullRequestReferenceHost,
 } from "../components/pullRequest/pullRequestDetail.logic";
-import { projectChangeRequestUrl } from "@nowo-code-xd/client-runtime/change-request-links";
+import { projectChangeRequestUrl } from "@better-code/client-runtime/change-request-links";
 import { selectActiveRightPanelSurface, useRightPanelStore } from "../rightPanelStore";
 import { useProject } from "../state/entities";
 import { pullRequestEnvironment } from "../state/pullRequests";

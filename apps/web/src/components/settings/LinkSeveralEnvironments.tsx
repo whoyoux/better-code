@@ -6,13 +6,13 @@ import {
   linkBatchSummary,
   linkListState,
   runLinkBatch,
-} from "@nowo-code-xd/client-runtime/link-batch";
-import { squashAtomCommandFailure } from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/link-batch";
+import { squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
 import {
   AuthAccessWriteScope,
   type AuthMcpClientAccess,
   type EnvironmentId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Result from "effect/Result";
 import { T, useGT, useMessages, plural, part, n } from "gt-react";
 import { useId, useRef, useState } from "react";

@@ -1,5 +1,5 @@
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { isWindowsDrivePath } from "@nowo-code-xd/shared/path";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { isWindowsDrivePath } from "@better-code/shared/path";
 import * as Effect from "effect/Effect";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";

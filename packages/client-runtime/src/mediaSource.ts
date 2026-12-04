@@ -1,18 +1,18 @@
-import type { AssetResource, ThreadId } from "@nowo-code-xd/contracts";
+import type { AssetResource, ThreadId } from "@better-code/contracts";
 import {
   audioMimeTypeFromExtension,
   mediaMimeType,
   mediaMimeTypeFromExtension,
-} from "@nowo-code-xd/shared/mediaPreview";
+} from "@better-code/shared/mediaPreview";
 
 import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
   type MarkdownImageSource,
 } from "./markdownImages.ts";
-import { fileBasename } from "@nowo-code-xd/shared/path";
-import { splitFilePathPosition } from "@nowo-code-xd/shared/fileLinks";
-import { splitMarkdownLinkSearchAndHash } from "@nowo-code-xd/shared/markdownLinks";
+import { fileBasename } from "@better-code/shared/path";
+import { splitFilePathPosition } from "@better-code/shared/fileLinks";
+import { splitMarkdownLinkSearchAndHash } from "@better-code/shared/markdownLinks";
 import {
   mediaFileReference,
   mediaReferenceFileName,

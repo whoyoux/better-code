@@ -1,10 +1,10 @@
-import { OrchestratorMcpFailure } from "@nowo-code-xd/contracts";
+import { OrchestratorMcpFailure } from "@better-code/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 
 import { deletePendingAttachment } from "../../assets/AttachmentUpload.ts";
 import {
@@ -36,7 +36,7 @@ export class HandoffImport extends Context.Service<
       };
     }) => Effect.Effect<ThreadImportService.ImportedWorkspace, OrchestratorMcpFailure>;
   }
->()("nowo/peer/handoff/HandoffImport") {}
+>()("better-code/peer/handoff/HandoffImport") {}
 
 const make = Effect.gen(function* () {
   const config = yield* ServerConfig.ServerConfig;
@@ -51,7 +51,7 @@ const make = Effect.gen(function* () {
     if (parseThreadSegmentFromAttachmentId(input.bundle.attachmentId) !== "pending") {
       return yield* new OrchestratorMcpFailure({
         code: "invalid_request",
-        message: "The bundle must be a pending upload from nowo_attachment_prepare_upload.",
+        message: "The bundle must be a pending upload from better_attachment_prepare_upload.",
       });
     }
     const bundlePath = resolveAttachmentPathById({

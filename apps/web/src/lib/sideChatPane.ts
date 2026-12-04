@@ -1,16 +1,16 @@
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
 import {
   resolveSideThreadOpenTarget,
   type SideThreadOpenIntent,
-} from "@nowo-code-xd/client-runtime/side-thread";
+} from "@better-code/client-runtime/side-thread";
 import type {
   OrchestrationV2ThreadShell,
   ScopedThreadRef,
   SideThreadOpenTarget,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import type { ToolCallDiffTarget } from "../diffPanelStore";
-import type { LinkedThreadTarget } from "@nowo-code-xd/client-runtime/linked-thread";
+import type { LinkedThreadTarget } from "@better-code/client-runtime/linked-thread";
 import type { useNavigate } from "@tanstack/react-router";
 
 import { getClientSettings } from "../hooks/useSettings";

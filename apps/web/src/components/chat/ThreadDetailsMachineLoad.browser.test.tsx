@@ -1,4 +1,4 @@
-import { EnvironmentId, type HostResourcesSnapshot } from "@nowo-code-xd/contracts";
+import { EnvironmentId, type HostResourcesSnapshot } from "@better-code/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { render } from "../../../test/render";

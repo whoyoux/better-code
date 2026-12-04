@@ -1,10 +1,10 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import type {
   DesktopBridge,
   DesktopUpdateChannel,
   DesktopUpdateState,
-} from "@nowo-code-xd/contracts";
-import { acceptsTrackSwitchRelease } from "@nowo-code-xd/shared/cliRelease";
+} from "@better-code/contracts";
+import { acceptsTrackSwitchRelease } from "@better-code/shared/cliRelease";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";

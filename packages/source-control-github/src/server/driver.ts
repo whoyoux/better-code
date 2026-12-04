@@ -1,9 +1,9 @@
-import { SourceControlSignInError, type SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { SourceControlSignInError, type SourceControlProviderKind } from "@better-code/contracts";
 import {
   defineSourceControlDriver,
   withOwnServices,
   type SourceControlSignIn,
-} from "@nowo-code-xd/source-control-core/server/driver";
+} from "@better-code/source-control-core/server/driver";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import { HttpClient } from "effect/http";

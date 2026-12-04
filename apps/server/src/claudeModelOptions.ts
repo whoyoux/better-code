@@ -1,10 +1,10 @@
-import type { ModelSelection } from "@nowo-code-xd/contracts";
+import type { ModelSelection } from "@better-code/contracts";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,
   getProviderOptionDescriptors,
   resolvePromptInjectedEffort,
-} from "@nowo-code-xd/shared/model";
+} from "@better-code/shared/model";
 
 import {
   BUNDLED_CLAUDE_MODEL_CATALOG,

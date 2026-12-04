@@ -1,7 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
@@ -195,13 +195,13 @@ describe("OpenCode2Server external server", () => {
 });
 
 describe("OpenCode2Server passwords", () => {
-  it("hands the spawned server only the Nowo password", () => {
-    const password = Redacted.make("nowo-generated");
+  it("hands the spawned server only the Better password", () => {
+    const password = Redacted.make("better-generated");
     const environment = OpenCode2Server.serverEnvironment(
       { PATH: "/bin", OPENCODE_SERVER_PASSWORD: "ambient", OPENCODE_PASSWORD: "ambient" },
       password,
     );
-    assert.deepStrictEqual(environment, { PATH: "/bin", OPENCODE_PASSWORD: "nowo-generated" });
+    assert.deepStrictEqual(environment, { PATH: "/bin", OPENCODE_PASSWORD: "better-generated" });
   });
 });
 
@@ -218,7 +218,7 @@ const server = createServer((request, response) => {
 });
 server.listen(0, "127.0.0.1", () => {
   process.stdout.write("server listening on http://127.0.0.1:" + server.address().port + "\\n");
-  process.stdout.write("server password not-the-nowo-password\\n");
+  process.stdout.write("server password not-the-better-password\\n");
 });
 `;
 
@@ -228,7 +228,7 @@ describe("OpenCode2Server spawned server", () => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const platform = yield* HostProcess.Platform;
-      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-opencode2-fake-" });
+      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "better-opencode2-fake-" });
       const isWindows = platform === "win32";
       const binaryPath = path.join(directory, isWindows ? "opencode.cmd" : "opencode");
       const scriptPath = path.join(directory, "opencode.mjs");

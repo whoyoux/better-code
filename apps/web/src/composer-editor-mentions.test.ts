@@ -1,10 +1,5 @@
-import {
-  EnvironmentId,
-  MessageId,
-  ThreadId,
-  type AssistantCitation,
-} from "@nowo-code-xd/contracts";
-import { serializeAssistantCitation } from "@nowo-code-xd/shared/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId, type AssistantCitation } from "@better-code/contracts";
+import { serializeAssistantCitation } from "@better-code/shared/assistantCitations";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -159,7 +154,8 @@ describe("splitPromptIntoComposerSegments", () => {
   });
 
   it("keeps malformed citation links as editable text", () => {
-    const prompt = "[Assistant quote](nowo-citation://v1/env/thread/message?text=missing+metadata)";
+    const prompt =
+      "[Assistant quote](better-citation://v1/env/thread/message?text=missing+metadata)";
 
     expect(splitPromptIntoComposerSegments(prompt)).toEqual([{ type: "text", text: prompt }]);
   });

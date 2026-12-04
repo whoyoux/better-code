@@ -8,10 +8,10 @@ import {
   type ProjectId,
   type ProviderDriverKind,
   type ProviderInstanceId,
-} from "@nowo-code-xd/contracts";
-import * as AcpRegistryRuntimeCoordinator from "@nowo-code-xd/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import type { ProviderInstance } from "@nowo-code-xd/provider-core/server/driver";
+} from "@better-code/contracts";
+import * as AcpRegistryRuntimeCoordinator from "@better-code/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import type { ProviderInstance } from "@better-code/provider-core/server/driver";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -55,14 +55,14 @@ export class AcpRegistrySessions extends Context.Service<
       readonly sessionId: string;
     }) => Effect.Effect<ThreadId | null, AcpRegistryOperationError>;
     /**
-     * Binds a native ACP session to a Nowo thread and copies its history in. Importing a
+     * Binds a native ACP session to a Better thread and copies its history in. Importing a
      * session whose thread still lacks its history repairs that thread instead.
      */
     readonly importSession: (
       input: AcpRegistryImportSessionInput,
     ) => Effect.Effect<AcpRegistryImportSessionResult, AcpRegistryOperationError>;
   }
->()("nowo/provider/AcpRegistrySessions") {}
+>()("better-code/provider/AcpRegistrySessions") {}
 
 const make = Effect.gen(function* () {
   const projectService = yield* ProjectService.ProjectService;
@@ -248,7 +248,7 @@ const make = Effect.gen(function* () {
       if (racedOwner !== null) return { threadId: racedOwner, imported: false } as const;
       return yield* new AcpRegistryOperationError({
         reason: "session_import_failed",
-        message: "Could not create a Nowo thread for the ACP session.",
+        message: "Could not create a Better thread for the ACP session.",
         cause: launched.failure,
       });
     }

@@ -1,8 +1,8 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
-import { splitFilePathPosition } from "@nowo-code-xd/shared/fileLinks";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
+import { splitFilePathPosition } from "@better-code/shared/fileLinks";
 import { isMacPlatform, isWindowsPlatform } from "./lib/utils";
 import { useAtomValue } from "@effect/atom-react";
-import { AuthOrchestrationOperateScope, type EnvironmentId } from "@nowo-code-xd/contracts";
+import { AuthOrchestrationOperateScope, type EnvironmentId } from "@better-code/contracts";
 import { msg } from "gt-react";
 import type { DragEvent } from "react";
 

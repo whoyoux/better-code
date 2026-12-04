@@ -1,8 +1,8 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { SourceControlProviderKind } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { randomUuidV4 } from "@nowo-code-xd/provider-core/server/randomUuid";
+import { randomUuidV4 } from "@better-code/provider-core/server/randomUuid";
 import {
   IsoDateTime,
   NonNegativeInt,
@@ -11,7 +11,7 @@ import {
   type PullRequestCapabilities,
   type PullRequestListFilters,
   type PullRequestStackHead,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   gitHubActionsJobId,
   PullRequestProviderError,
@@ -20,7 +20,7 @@ import {
   type ProviderCheckRerun,
   type ProviderRepositoryRef,
   type PullRequestProviderApi,
-} from "@nowo-code-xd/source-control-core/server/PullRequestProvider";
+} from "@better-code/source-control-core/server/PullRequestProvider";
 
 import * as GitCafeApi from "./GitCafeApi.ts";
 import * as GitCafeHosts from "./gitCafeHosts.ts";
@@ -1286,7 +1286,7 @@ export const make = Effect.gen(function* () {
           };
         }
         default:
-          return yield* failure(input.action, `GitCafe cannot ${input.action} from Nowo Code.`);
+          return yield* failure(input.action, `GitCafe cannot ${input.action} from Better Code.`);
       }
     }),
     updateChangeRequest: Effect.fn("GitCafePullRequestProvider.updateChangeRequest")(

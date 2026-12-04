@@ -1,4 +1,4 @@
-import { missingWorkspaceMessage } from "@nowo-code-xd/contracts";
+import { missingWorkspaceMessage } from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 
 export class ProviderInstanceNotFoundError extends Schema.TaggedError<ProviderInstanceNotFoundError>()(
@@ -13,7 +13,7 @@ export class ProviderInstanceNotFoundError extends Schema.TaggedError<ProviderIn
   }
 }
 
-export { ProviderDriverError } from "@nowo-code-xd/provider-core/server/errors";
+export { ProviderDriverError } from "@better-code/provider-core/server/errors";
 
 export class ProviderWorkspaceMissingError extends Schema.TaggedError<ProviderWorkspaceMissingError>()(
   "ProviderWorkspaceMissingError",

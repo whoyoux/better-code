@@ -21,11 +21,11 @@ import {
   type SourceControlRepositoryCloneUrls,
   type SourceControlRepositoryInfo,
   type SourceControlRepositoryLookupInput,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import * as ServerConfig from "../config.ts";
-import { expandHomePath } from "@nowo-code-xd/provider-core/server/pathExpansion";
-import * as SourceControlRateLimit from "@nowo-code-xd/source-control-core/server/SourceControlRateLimit";
+import { expandHomePath } from "@better-code/provider-core/server/pathExpansion";
+import * as SourceControlRateLimit from "@better-code/source-control-core/server/SourceControlRateLimit";
 import {
   gitLfsDownloadProgressLine,
   isGitFilterProgressLine,
@@ -33,11 +33,11 @@ import {
   type GitCloneProgressLine,
 } from "../project/gitCloneProgress.ts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
-import * as SourceControlProvider from "@nowo-code-xd/source-control-core/server/SourceControlProvider";
+import * as SourceControlProvider from "@better-code/source-control-core/server/SourceControlProvider";
 import * as SourceControlProviderRegistry from "./SourceControlProviderRegistry.ts";
 import { sourceControlDefinitions } from "./sourceControlDefinitions.ts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { cloneUrlForProtocol, cloneUrlProtocol } from "@nowo-code-xd/shared/cloneUrl";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { cloneUrlForProtocol, cloneUrlProtocol } from "@better-code/shared/cloneUrl";
 const isSourceControlRepositoryError = Schema.is(SourceControlRepositoryError);
 const isSourceControlProviderError = Schema.is(SourceControlProviderError);
 const isGitCommandError = Schema.is(GitCommandError);
@@ -62,7 +62,7 @@ export class SourceControlRepositoryService extends Context.Service<
       input: SourceControlPublishRepositoryInput,
     ) => Effect.Effect<SourceControlPublishRepositoryResult, SourceControlRepositoryError>;
   }
->()("nowo/sourceControl/SourceControlRepositoryService") {}
+>()("better-code/sourceControl/SourceControlRepositoryService") {}
 
 export interface SourceControlPreparedClone {
   readonly destinationPath: string;

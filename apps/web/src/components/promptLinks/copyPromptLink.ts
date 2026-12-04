@@ -1,21 +1,21 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/shell";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@nowo-code-xd/shared/composerContextReferences";
+} from "@better-code/shared/composerContextReferences";
 import {
   type ModelSelection,
   repositoryGroupingKeyOf,
   type ServerProvider,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   buildNewThreadLink,
   parsePromptLinkRepository,
   PROMPT_LINK_MAX_PROMPT_LENGTH,
   type PromptLinkRepository,
   sanitizeLinkedPrompt,
-} from "@nowo-code-xd/shared/promptLinks";
+} from "@better-code/shared/promptLinks";
 
 import { type ComposerThreadTarget, useComposerDraftStore } from "~/composerDraftStore";
 import { writeTextToClipboard } from "~/hooks/useCopyToClipboard";

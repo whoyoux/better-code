@@ -1,8 +1,8 @@
 import { T, msg, useGT, useMessages } from "gt-react";
 import { type MessageResolver } from "~/i18n/messages";
-import { type WorktreeSetupSnapshot, type WorktreeSetupStage } from "@nowo-code-xd/contracts";
-import { worktreeSetupStageLabel } from "@nowo-code-xd/client-runtime/contract-labels";
-import { formatDuration } from "@nowo-code-xd/shared/orchestrationTimingCopy";
+import { type WorktreeSetupSnapshot, type WorktreeSetupStage } from "@better-code/contracts";
+import { worktreeSetupStageLabel } from "@better-code/client-runtime/contract-labels";
+import { formatDuration } from "@better-code/shared/orchestrationTimingCopy";
 import {
   CheckIcon,
   CircleAlertIcon,

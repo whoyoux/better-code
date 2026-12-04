@@ -2,8 +2,8 @@ import {
   DEFAULT_PROVIDER_HEALTH_REFRESH_INTERVAL,
   type ServerProvider,
   ServerSettingsError,
-} from "@nowo-code-xd/contracts";
-import { resolveServerBackgroundActivitySettings } from "@nowo-code-xd/shared/backgroundActivitySettings";
+} from "@better-code/contracts";
+import { resolveServerBackgroundActivitySettings } from "@better-code/shared/backgroundActivitySettings";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -72,7 +72,7 @@ const ENRICHMENT_REFRESH_TIMEOUT = Duration.seconds(25);
  * A provider that also records check results in its own state must leave that failure out of it.
  */
 export const DeferringFailedCheck = Context.Reference<boolean>(
-  "nowo/provider/DeferringFailedCheck",
+  "better/provider/DeferringFailedCheck",
   {
     defaultValue: () => false,
   },

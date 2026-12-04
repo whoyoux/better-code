@@ -1,4 +1,4 @@
-import type { DesktopDiscoveredSshHost } from "@nowo-code-xd/contracts";
+import type { DesktopDiscoveredSshHost } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { filterDiscoveredSshHosts } from "./desktopSshHosts";

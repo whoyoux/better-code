@@ -1,4 +1,4 @@
-import type { OrchestrationV2TurnItem } from "@nowo-code-xd/contracts";
+import type { OrchestrationV2TurnItem } from "@better-code/contracts";
 import { FILE_HEADERS_ONLY, formatPatch, structuredPatch } from "diff";
 import { msg } from "gt-react";
 

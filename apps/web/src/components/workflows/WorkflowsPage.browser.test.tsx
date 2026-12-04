@@ -1,6 +1,6 @@
 import { createMemoryHistory } from "@tanstack/react-router";
-import { WS_METHODS } from "@nowo-code-xd/contracts";
-import { DEFAULT_CLIENT_SETTINGS } from "@nowo-code-xd/contracts/settings";
+import { WS_METHODS } from "@better-code/contracts";
+import { DEFAULT_CLIENT_SETTINGS } from "@better-code/contracts/settings";
 import type * as Context from "effect/Context";
 import * as Stream from "effect/Stream";
 import { expect, it, vi } from "vite-plus/test";

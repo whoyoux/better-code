@@ -4,7 +4,7 @@ import {
   SourceControlProviderKind,
   ThreadId,
   type PullRequestDetailView,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

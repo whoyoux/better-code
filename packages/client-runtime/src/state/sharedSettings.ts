@@ -1,5 +1,5 @@
-import type { ServerSettings, ServerSettingsPatch } from "@nowo-code-xd/contracts";
-import { isModelSelectionProviderEnabled } from "@nowo-code-xd/shared/serverSettings";
+import type { ServerSettings, ServerSettingsPatch } from "@better-code/contracts";
+import { isModelSelectionProviderEnabled } from "@better-code/shared/serverSettings";
 import * as Struct from "effect/Struct";
 
 import type { EnvironmentConnectionPhase } from "../connection/presentation.ts";

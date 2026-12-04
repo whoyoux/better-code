@@ -9,8 +9,8 @@ import {
   type ProjectTrackedFolder,
   SCRIPT_RUN_COMMAND_PATTERN,
   type ThreadEnvMode,
-} from "@nowo-code-xd/contracts";
-import { countProjectMonogramGraphemes } from "@nowo-code-xd/shared/projectMonogram";
+} from "@better-code/contracts";
+import { countProjectMonogramGraphemes } from "@better-code/shared/projectMonogram";
 import * as DateTime from "effect/DateTime";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";

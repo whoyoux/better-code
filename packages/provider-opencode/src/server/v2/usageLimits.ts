@@ -1,9 +1,9 @@
-import type { ServerProviderUsageWindow } from "@nowo-code-xd/contracts";
+import type { ServerProviderUsageWindow } from "@better-code/contracts";
 import {
   clampPercent,
   makeUnavailableUsageLimits,
   makeUsageLimits,
-} from "@nowo-code-xd/provider-core/server/usageLimits";
+} from "@better-code/provider-core/server/usageLimits";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
@@ -24,7 +24,7 @@ const BudgetModel = Schema.Struct({
   name: Schema.String,
   spent: Schema.optionalKey(Schema.Finite),
 });
-// Decode only fields needed by Nowo, independently of the pinned 2.0 client.
+// Decode only fields needed by Better, independently of the pinned 2.0 client.
 const ResponseBody = Schema.Struct({
   location: Schema.Struct({ directory: Schema.String }),
   data: Schema.NullOr(

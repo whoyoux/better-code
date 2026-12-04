@@ -1,6 +1,6 @@
 import { T, useGT, useLocale, Var, plural, part } from "gt-react";
-import { formatPercent, formatTokens, formatUsd } from "@nowo-code-xd/shared/usageFormat";
-import { isModelCostUnknown, type ModelTotals } from "@nowo-code-xd/shared/usageMerge";
+import { formatPercent, formatTokens, formatUsd } from "@better-code/shared/usageFormat";
+import { isModelCostUnknown, type ModelTotals } from "@better-code/shared/usageMerge";
 
 import { mergeAnsweredUsage, type EnvironmentUsageStatus } from "../../state/usage";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";

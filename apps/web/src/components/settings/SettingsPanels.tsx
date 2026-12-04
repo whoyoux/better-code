@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
 import { NotificationSettings } from "./NotificationSettings";
@@ -14,7 +14,7 @@ import {
   ProviderDriverKind,
   type ProviderInstanceId,
   type SidebarProjectGroupingMode,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   DEFAULT_UNIFIED_SETTINGS,
   type DiffLayout,
@@ -25,14 +25,14 @@ import {
   SidebarProjectSortOrder,
   ScreenReaderAnnouncements,
   ToolCallVisibility,
-} from "@nowo-code-xd/contracts/settings";
+} from "@better-code/contracts/settings";
 import {
   managedUpdatesDenial,
   managedUpdatesMessage,
-} from "@nowo-code-xd/client-runtime/contract-labels";
-import { desktopUpdateChannelOf } from "@nowo-code-xd/shared/cliRelease";
-import { createModelSelection, pickModelSelection } from "@nowo-code-xd/shared/model";
-import { resolvePastedPath } from "@nowo-code-xd/shared/path";
+} from "@better-code/client-runtime/contract-labels";
+import { desktopUpdateChannelOf } from "@better-code/shared/cliRelease";
+import { createModelSelection, pickModelSelection } from "@better-code/shared/model";
+import { resolvePastedPath } from "@better-code/shared/path";
 import * as Equal from "effect/Equal";
 import * as Schema from "effect/Schema";
 import { APP_VERSION, HOSTED_APP_CHANNEL, HOSTED_APP_CHANNEL_LABEL } from "../../branding";
@@ -125,7 +125,7 @@ import {
   SettingsSection,
 } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
-import { nativeLanguageName, SYSTEM_LANGUAGE } from "@nowo-code-xd/client-runtime/locales";
+import { nativeLanguageName, SYSTEM_LANGUAGE } from "@better-code/client-runtime/locales";
 import { SUPPORTED_LOCALES } from "../../i18n/locales";
 import { BackgroundActivitySettingsRow } from "./BackgroundActivitySettings";
 import { AdvancedSettings } from "./AdvancedSettings";
@@ -2539,7 +2539,7 @@ export function AboutSettingsPanel() {
       <SettingsSection id="legal" title={gt`Legal`}>
         <SettingsRow
           {...setting("open-source-licenses")}
-          description={gt`Notices for dependencies, assets, and optional tools used by Nowo Code.`}
+          description={gt`Notices for dependencies, assets, and optional tools used by Better Code.`}
           control={
             <Button
               render={<Link to="/settings/open-source-licenses" />}

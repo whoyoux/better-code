@@ -1,10 +1,10 @@
-import { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@better-code/contracts";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
 import { describe, expect, it } from "vite-plus/test";
 import type { ComposerThreadDraftState } from "../../composerDraftStore";
 import { formatInlineContextReference } from "../../lib/composerContextReferences";
 import { threadContextReference } from "../../lib/composerContextRecords";
-import { threadContextRecord } from "@nowo-code-xd/shared/composerContextReferences";
+import { threadContextRecord } from "@better-code/shared/composerContextReferences";
 import {
   approvalRedirectNotice,
   composerDraftContentChanged,

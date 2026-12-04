@@ -7,33 +7,33 @@ import { dual } from "effect/Function";
 
 import { compactMetricAttributes, outcomeFromExit } from "./Attributes.ts";
 
-export const rpcRequestsTotal = Metric.counter("nowo_rpc_requests_total", {
+export const rpcRequestsTotal = Metric.counter("better_rpc_requests_total", {
   description: "Total RPC requests handled by the websocket RPC server.",
   incremental: true,
 });
 
-export const rpcRequestDuration = Metric.timer("nowo_rpc_request_duration", {
+export const rpcRequestDuration = Metric.timer("better_rpc_request_duration", {
   description: "RPC request handling duration.",
 });
 
-export const orchestrationCommandsTotal = Metric.counter("nowo_orchestration_commands_total", {
+export const orchestrationCommandsTotal = Metric.counter("better_orchestration_commands_total", {
   description: "Total orchestration commands dispatched, by outcome.",
   incremental: true,
 });
 
-export const orchestrationCommandDuration = Metric.timer("nowo_orchestration_command_duration", {
+export const orchestrationCommandDuration = Metric.timer("better_orchestration_command_duration", {
   description: "Orchestration command handling duration, excluding thread dispatch lock wait.",
 });
 
 export const orchestrationEffectClaimsTotal = Metric.counter(
-  "nowo_orchestration_effect_claims_total",
+  "better_orchestration_effect_claims_total",
   {
     description: "Total completed orchestration effect outbox claim attempts by result.",
     incremental: true,
   },
 );
 
-export const orchestrationEffectQueueWait = Metric.timer("nowo_orchestration_effect_queue_wait", {
+export const orchestrationEffectQueueWait = Metric.timer("better_orchestration_effect_queue_wait", {
   description:
     "Time from an orchestration effect's temporal availability until claim, including same-thread blocking.",
 });
@@ -41,7 +41,7 @@ export const orchestrationEffectQueueWait = Metric.timer("nowo_orchestration_eff
 // A failed batch (transport errors and 408/429/500/502/503/504 after 3 retries) is dropped with
 // every push for the next 60 s, logged only at Debug. Incremental exports it as a monotonic counter.
 export const otlpExportAttemptFailuresTotal = Metric.counter(
-  "nowo_otlp_export_attempt_failures_total",
+  "better_otlp_export_attempt_failures_total",
   {
     description:
       "Failed OTLP export attempts by signal and reason. Retries count too, so a dropped batch counts up to four.",
@@ -49,96 +49,96 @@ export const otlpExportAttemptFailuresTotal = Metric.counter(
   },
 );
 
-export const providerSessionsTotal = Metric.counter("nowo_provider_sessions_total", {
+export const providerSessionsTotal = Metric.counter("better_provider_sessions_total", {
   description: "Total provider session lifecycle operations.",
   incremental: true,
 });
 
-export const providerTurnsTotal = Metric.counter("nowo_provider_turns_total", {
+export const providerTurnsTotal = Metric.counter("better_provider_turns_total", {
   description: "Total provider turn lifecycle operations.",
   incremental: true,
 });
 
-export const providerTurnDuration = Metric.timer("nowo_provider_turn_duration", {
+export const providerTurnDuration = Metric.timer("better_provider_turn_duration", {
   description: "Time for the provider adapter to start a turn, not how long the turn runs.",
 });
 
 // OTLP carries the unit, and Prometheus names the series by it: a unitless gauge gains `_ratio`.
-export const serverResidentBytes = Metric.gauge("nowo_server_resident_bytes", {
+export const serverResidentBytes = Metric.gauge("better_server_resident_bytes", {
   description: "Resident memory of the server process.",
   attributes: { unit: "By" },
 });
 
-export const serverHeapUsedBytes = Metric.gauge("nowo_server_heap_used_bytes", {
+export const serverHeapUsedBytes = Metric.gauge("better_server_heap_used_bytes", {
   description: "JavaScript heap in use by the server process.",
   attributes: { unit: "By" },
 });
 
-export const serverCpuUtilization = Metric.gauge("nowo_server_cpu_utilization", {
+export const serverCpuUtilization = Metric.gauge("better_server_cpu_utilization", {
   description: "CPU time the server used per second over the last sample; 1 is one full core.",
 });
 
-export const serverEventLoopUtilization = Metric.gauge("nowo_server_event_loop_utilization", {
+export const serverEventLoopUtilization = Metric.gauge("better_server_event_loop_utilization", {
   description: "Share of the last sample the server's event loop spent busy.",
 });
 
-export const serverEventLoopDelayMax = Metric.gauge("nowo_server_event_loop_delay_max", {
+export const serverEventLoopDelayMax = Metric.gauge("better_server_event_loop_delay_max", {
   description: "Longest event loop delay over the last sample.",
   attributes: { unit: "ms" },
 });
 
-export const runsTotal = Metric.counter("nowo_runs_total", {
+export const runsTotal = Metric.counter("better_runs_total", {
   description: "Runs that finished, by outcome. A later rollback does not count again.",
   incremental: true,
 });
 
-export const runDuration = Metric.timer("nowo_run_duration", {
+export const runDuration = Metric.timer("better_run_duration", {
   description: "Wall time of a run, from when it started to its terminal status.",
 });
 
-export const runQueueWait = Metric.timer("nowo_run_queue_wait", {
+export const runQueueWait = Metric.timer("better_run_queue_wait", {
   description: "Time a run waited between being requested and starting.",
 });
 
-export const gitCommandsTotal = Metric.counter("nowo_git_commands_total", {
+export const gitCommandsTotal = Metric.counter("better_git_commands_total", {
   description: "Total git commands executed by the server runtime.",
   incremental: true,
 });
 
-export const gitCommandDuration = Metric.timer("nowo_git_command_duration", {
+export const gitCommandDuration = Metric.timer("better_git_command_duration", {
   description: "Git command execution duration.",
 });
 
-export const terminalSessionsTotal = Metric.counter("nowo_terminal_sessions_total", {
+export const terminalSessionsTotal = Metric.counter("better_terminal_sessions_total", {
   description: "Total terminal sessions started.",
   incremental: true,
 });
 
-export const webhookDeliveriesTotal = Metric.counter("nowo_webhook_deliveries_total", {
+export const webhookDeliveriesTotal = Metric.counter("better_webhook_deliveries_total", {
   description: "Webhook requests handled, by outcome and source.",
   incremental: true,
 });
 
-export const webhookDeliveryDuration = Metric.timer("nowo_webhook_delivery_duration", {
+export const webhookDeliveryDuration = Metric.timer("better_webhook_delivery_duration", {
   description: "Time to verify, log, and enqueue one webhook request.",
 });
 
-export const webhookHeldDelay = Metric.timer("nowo_webhook_held_delay", {
+export const webhookHeldDelay = Metric.timer("better_webhook_held_delay", {
   description:
     "Time between the relay receiving a webhook request and the environment handling it.",
 });
 
-export const webhookRunsTotal = Metric.counter("nowo_webhook_runs_total", {
+export const webhookRunsTotal = Metric.counter("better_webhook_runs_total", {
   description: "Runs started from webhook deliveries, by outcome.",
   incremental: true,
 });
 
-export const secretRequestsTotal = Metric.counter("nowo_secret_requests_total", {
+export const secretRequestsTotal = Metric.counter("better_secret_requests_total", {
   description: "Secrets agents asked users for, by how each request ended.",
   incremental: true,
 });
 
-export const secretRefsConsumedTotal = Metric.counter("nowo_secret_refs_consumed_total", {
+export const secretRefsConsumedTotal = Metric.counter("better_secret_refs_consumed_total", {
   description: "Secret refs tools tried to use, by result.",
   incremental: true,
 });

@@ -4,12 +4,12 @@ import {
   type EnvironmentMachineKind,
   type ScopedThreadRef,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   foldSearchQuery,
   rankSearchItems,
   scoreThreadSearch,
-} from "@nowo-code-xd/shared/paletteSearch";
+} from "@better-code/shared/paletteSearch";
 
 import type { EnvironmentProject, EnvironmentThreadShell } from "./state/models.ts";
 import { threadSearchSubject, type ThreadSearchShell } from "./state/threadSearch.ts";

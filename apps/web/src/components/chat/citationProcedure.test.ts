@@ -1,4 +1,4 @@
-import { MessageId, PlanId, RunId } from "@nowo-code-xd/contracts";
+import { MessageId, PlanId, RunId } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import type { TimelineEntry } from "../../session-logic";
 import {

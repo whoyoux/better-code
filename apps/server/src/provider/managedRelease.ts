@@ -1,4 +1,4 @@
-import { compareSemverVersions, parseSemver } from "@nowo-code-xd/shared/semver";
+import { compareSemverVersions, parseSemver } from "@better-code/shared/semver";
 
 // A non-semver installed version counts any other release as an update.
 const isNewer = (candidate: string, current: string) =>
@@ -8,7 +8,7 @@ const isNewer = (candidate: string, current: string) =>
 
 /**
  * Picks the release a managed installation's `start` downloads. A fresh install
- * gets Nowo Code's pinned release; an existing one moves to the newest known
+ * gets Better Code's pinned release; an existing one moves to the newest known
  * release above it. Null means nothing newer is known, so `start` re-checks the
  * installed runtime instead of downgrading it.
  */

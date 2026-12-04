@@ -3,13 +3,13 @@ import {
   createCloudAccountService,
   ManagedRelay,
   setManagedRelaySession,
-} from "@nowo-code-xd/client-runtime/relay";
+} from "@better-code/client-runtime/relay";
 import {
   reportAtomCommandResult,
   runAtomCommand,
   settleAsyncResult,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import * as Effect from "effect/Effect";
 import { useEffect, type ReactNode } from "react";
 
@@ -68,7 +68,7 @@ export function ManagedRelayAuthProvider({ children }: { readonly children: Reac
   // ClerkProvider creates the Clerk instance and owns its lifetime, so the
   // account service observes it for as long as this provider is mounted.
   const clerk = useClerk();
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- attaches the Clerk instance to the managed relay account service for the provider's lifetime
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- attaches the Clerk instance to the managed relay account service for the provider's lifetime
   useEffect(() => managedRelayAccountService.attach(clerk), [clerk]);
   return children;
 }

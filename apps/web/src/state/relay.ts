@@ -1,4 +1,4 @@
-import { createRelayEnvironmentDiscoveryAtoms } from "@nowo-code-xd/client-runtime/state/relay";
+import { createRelayEnvironmentDiscoveryAtoms } from "@better-code/client-runtime/state/relay";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

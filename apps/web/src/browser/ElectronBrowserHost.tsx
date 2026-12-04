@@ -1,13 +1,13 @@
-import { parseScopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
+import { parseScopedThreadKey } from "@better-code/client-runtime/environment";
 import {
   AuthPreviewOperateScope,
   type DesktopPreviewBridge,
   type DesktopPreviewOpenLinkEvent,
   type EnvironmentId,
   FILL_PREVIEW_VIEWPORT,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { useAtomValue } from "@effect/atom-react";
-import { runAtomCommand } from "@nowo-code-xd/client-runtime/state/runtime";
+import { runAtomCommand } from "@better-code/client-runtime/state/runtime";
 import { type ComponentProps, useState } from "react";
 
 import { primaryEnvironmentIdAtom } from "~/state/primaryEnvironment";

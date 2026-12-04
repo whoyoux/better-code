@@ -12,31 +12,31 @@ import {
   DEFAULT_TEXT_GENERATION_REASONING_EFFORT,
   type ServerProvider,
   TextGenerationError,
-} from "@nowo-code-xd/contracts";
-import { resolveSpawnCommand } from "@nowo-code-xd/shared/shell";
-import { compareSemverVersions, parseSemver } from "@nowo-code-xd/shared/semver";
+} from "@better-code/contracts";
+import { resolveSpawnCommand } from "@better-code/shared/shell";
+import { compareSemverVersions, parseSemver } from "@better-code/shared/semver";
 
 import { resolveAttachmentPath } from "../attachmentStore.ts";
 import * as ServerConfig from "../config.ts";
-import { expandHomePath } from "@nowo-code-xd/provider-core/server/pathExpansion";
+import { expandHomePath } from "@better-code/provider-core/server/pathExpansion";
 import {
   codexExecLaunchArgs,
   codexMcpListLaunchArgs,
   resolveCodexLaunchArgs,
 } from "../provider/codexLaunchArgs.ts";
 import { codexAppServerEnvironment } from "../provider/CodexProvider.ts";
-import * as TextGenerationOperations from "@nowo-code-xd/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@better-code/provider-core/server/textGenerationOperations";
 import {
   normalizeCliError,
   toJsonSchemaObject,
-} from "@nowo-code-xd/provider-core/server/textGenerationUtils";
+} from "@better-code/provider-core/server/textGenerationUtils";
 import {
   codexModelFamily,
   getModelSelectionStringOptionValue,
   readCustomModelEntries,
-} from "@nowo-code-xd/shared/model";
+} from "@better-code/shared/model";
 import { getCodexServiceTierOptionValue } from "../codexModelOptions.ts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 
 const CODEX_TIMEOUT_MS = 180_000;
 const CODEX_MCP_LIST_TIMEOUT_MS = 10_000;
@@ -98,7 +98,7 @@ export const makeCodexTextGeneration = Effect.fn("makeCodexTextGeneration")(func
   }),
   resolveRuntime?: Effect.Effect<
     import("../provider/CodexManagedRuntime.ts").CodexEffectiveRuntime,
-    import("@nowo-code-xd/contracts").ProviderSetupError,
+    import("@better-code/contracts").ProviderSetupError,
     Scope.Scope
   >,
 ) {
@@ -134,7 +134,7 @@ export const makeCodexTextGeneration = Effect.fn("makeCodexTextGeneration")(func
   ): Effect.Effect<string, TextGenerationError> =>
     fileSystem
       .makeTempFile({
-        prefix: `nowocodexd-${prefix}-${process.pid}-`,
+        prefix: `bettercode-${prefix}-${process.pid}-`,
       })
       .pipe(
         Effect.tap((filePath) =>

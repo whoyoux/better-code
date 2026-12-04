@@ -4,8 +4,8 @@ import {
   ProviderInstanceId,
   PullRequestReviewGuide,
   type PullRequestReviewGuideStop,
-} from "@nowo-code-xd/contracts";
-import type { ReviewGuideGenerationResult } from "@nowo-code-xd/provider-core/server/textGeneration";
+} from "@better-code/contracts";
+import type { ReviewGuideGenerationResult } from "@better-code/provider-core/server/textGeneration";
 
 import { normalizeReviewGuide, parseReviewGuideChange } from "./pullRequestReviewGuideNormalize.ts";
 

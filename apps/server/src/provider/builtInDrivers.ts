@@ -1,20 +1,20 @@
 import {
   AcpRegistryDriver,
   type AcpRegistryDriverEnv,
-} from "@nowo-code-xd/provider-acp-registry/server";
+} from "@better-code/provider-acp-registry/server";
 import { AntigravityDriver, type AntigravityDriverEnv } from "./Drivers/AntigravityDriver.ts";
 import { ClaudeDriver, type ClaudeDriverEnv } from "./Drivers/ClaudeDriver.ts";
 import { CodexDriver, type CodexDriverEnv } from "./Drivers/CodexDriver.ts";
-import { CursorDriver, type CursorDriverEnv } from "@nowo-code-xd/provider-cursor/server";
-import { FxDriver, type FxDriverEnv } from "@nowo-code-xd/provider-fx/server";
-import { OpenCodeDriver, type OpenCodeDriverEnv } from "@nowo-code-xd/provider-opencode/server";
-import { MuseDriver, type MuseDriverEnv } from "@nowo-code-xd/provider-muse/server";
-import { PiDriver, type PiDriverEnv } from "@nowo-code-xd/provider-pi/server";
+import { CursorDriver, type CursorDriverEnv } from "@better-code/provider-cursor/server";
+import { FxDriver, type FxDriverEnv } from "@better-code/provider-fx/server";
+import { OpenCodeDriver, type OpenCodeDriverEnv } from "@better-code/provider-opencode/server";
+import { MuseDriver, type MuseDriverEnv } from "@better-code/provider-muse/server";
+import { PiDriver, type PiDriverEnv } from "@better-code/provider-pi/server";
 import type {
   AnyProviderDriver,
   ProviderUsageReaderEnv,
-} from "@nowo-code-xd/provider-core/server/driver";
-import { KiroDriver, type KiroDriverEnv } from "@nowo-code-xd/provider-kiro/server";
+} from "@better-code/provider-core/server/driver";
+import { KiroDriver, type KiroDriverEnv } from "@better-code/provider-kiro/server";
 
 export type BuiltInDriversEnv =
   | AcpRegistryDriverEnv

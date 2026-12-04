@@ -10,8 +10,8 @@ import {
   type EnvironmentRequestInvalidError,
   type EnvironmentResourceNotFoundError,
   type EnvironmentScopeRequiredError,
-} from "@nowo-code-xd/contracts";
-import * as HttpObservability from "@nowo-code-xd/shared/httpObservability";
+} from "@better-code/contracts";
+import * as HttpObservability from "@better-code/shared/httpObservability";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

@@ -4,7 +4,7 @@ import {
   type ThreadId,
   hostPressureCulprit,
   hostPressureRanking,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { useGT } from "gt-react";
 import { TriangleAlertIcon } from "lucide-react";
 

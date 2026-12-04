@@ -27,7 +27,7 @@ import {
   managedPolicyDeniedMessage,
   scheduledTaskThreadMode,
   managedRuntimeModeDenial,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -35,8 +35,8 @@ import * as Mac from "effect/crypto/Mac";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
-import { splitsSurrogatePair } from "@nowo-code-xd/shared/assistantCitations";
-import * as NodeSqliteClient from "@nowo-code-xd/shared/nodeSqliteClient";
+import { splitsSurrogatePair } from "@better-code/shared/assistantCitations";
+import * as NodeSqliteClient from "@better-code/shared/nodeSqliteClient";
 import * as Exit from "effect/Exit";
 import * as Duration from "effect/Duration";
 import * as Metric from "effect/Metric";
@@ -60,7 +60,7 @@ import * as SecretRequests from "../secrets/SecretRequests.ts";
 import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
 import * as DueHint from "../scheduling/DueHint.ts";
 import * as Scheduler from "../scheduling/Scheduler.ts";
-import { latestRootProviderFailure } from "@nowo-code-xd/shared/orchestrationV2ThreadError";
+import { latestRootProviderFailure } from "@better-code/shared/orchestrationV2ThreadError";
 import {
   currentFixedTimeSlot,
   isMissedFixedTimeRun,
@@ -84,8 +84,8 @@ import {
 } from "./webhookDedupe.ts";
 import { describeFailedWebhookFilter, findFailedWebhookFilter } from "./webhookFilter.ts";
 import { constantTimeEquals, verifyWebhookSignature } from "./webhookVerification.ts";
-import { withLocalTracing } from "@nowo-code-xd/shared/relayTracing";
-import { routineSpan } from "@nowo-code-xd/shared/observability";
+import { withLocalTracing } from "@better-code/shared/relayTracing";
+import { routineSpan } from "@better-code/shared/observability";
 
 export const WEBHOOK_ROUTE_PREFIX = "/api/hooks";
 
@@ -140,7 +140,7 @@ export function relayHookBaseUrl(input: {
 }
 
 export class ScheduledTaskWebhookOrigin extends Context.Reference<Effect.Effect<WebhookOrigin>>(
-  "nowo/scheduledTasks/ScheduledTaskWebhookOrigin",
+  "better/scheduledTasks/ScheduledTaskWebhookOrigin",
   {
     defaultValue: () => Effect.succeed({ relayHookBaseUrl: null }),
   },
@@ -315,7 +315,7 @@ export class ScheduledTaskService extends Context.Service<
       request: WebhookTriggerRequest,
     ) => Effect.Effect<WebhookTriggerResult, ScheduledTaskError>;
   }
->()("nowo/scheduledTasks/ScheduledTaskService") {}
+>()("better-code/scheduledTasks/ScheduledTaskService") {}
 
 function taskError(message: string, input?: { taskId?: ScheduledTaskId; cause?: unknown }) {
   return new ScheduledTaskError({

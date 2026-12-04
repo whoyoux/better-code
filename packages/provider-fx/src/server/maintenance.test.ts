@@ -4,7 +4,7 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ServerProvider,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -12,12 +12,12 @@ import * as Path from "effect/Path";
 import * as Sink from "effect/Sink";
 import * as Stream from "effect/Stream";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 
-import * as ProviderLatestVersions from "@nowo-code-xd/provider-core/server/ProviderLatestVersions";
-import { enrichProviderSnapshotWithVersionAdvisory } from "@nowo-code-xd/provider-core/server/maintenanceResolver";
+import * as ProviderLatestVersions from "@better-code/provider-core/server/ProviderLatestVersions";
+import { enrichProviderSnapshotWithVersionAdvisory } from "@better-code/provider-core/server/maintenanceResolver";
 import { fetchLatestFxVersion, makeFxMaintenance } from "./maintenance.ts";
 
 const snapshot: ServerProvider = {
@@ -48,7 +48,7 @@ it.layer(maintenanceLayer)("fx maintenance", (it) => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const prefix = yield* fs
-        .makeTempDirectoryScoped({ prefix: "nowo-fx-brew-" })
+        .makeTempDirectoryScoped({ prefix: "better-fx-brew-" })
         .pipe(Effect.flatMap((directory) => fs.realPath(directory)));
       const brewPath = path.join(prefix, "bin", "brew");
       yield* fs.makeDirectory(path.dirname(brewPath), { recursive: true });
@@ -157,7 +157,7 @@ it.layer(maintenanceLayer)("fx maintenance", (it) => {
       const resolver = makeFxMaintenance(Effect.succeed("0.0.15"));
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-fx-mise-" });
+      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "better-fx-mise-" });
       const wrapperPath = path.join(directory, "fx");
       for (const { managedPath, env } of [
         { managedPath: "/home/fx/.local/share/mise/installs/fx/0.0.15/bin/fx", env: {} },

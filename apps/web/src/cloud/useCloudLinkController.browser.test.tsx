@@ -5,12 +5,12 @@ import {
   AuthRelayConfigureScope,
   EnvironmentId,
   type EnvironmentCloudLinkStateResult,
-} from "@nowo-code-xd/contracts";
-import { ManagedRelay } from "@nowo-code-xd/client-runtime/relay";
+} from "@better-code/contracts";
+import { ManagedRelay } from "@better-code/client-runtime/relay";
 import {
   RelayEnvironmentLinkLimitExceededError,
   type RelayManagedEndpointProviderKind,
-} from "@nowo-code-xd/contracts/relay";
+} from "@better-code/contracts/relay";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { useLayoutEffect } from "react";

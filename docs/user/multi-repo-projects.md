@@ -1,6 +1,6 @@
 # Projects with several repositories
 
-A single Nowo Code project can span multiple Git repositories so one thread can read and edit all of them. This supports:
+A single Better Code project can span multiple Git repositories so one thread can read and edit all of them. This supports:
 
 - A plain folder containing multiple repositories (e.g. `shop/api` and `shop/web`)
 - A repository paired with external sibling repositories anywhere on disk
@@ -10,10 +10,10 @@ The project folder itself does not need to be a Git repository.
 
 ## Discovery and configuration
 
-Nowo Code automatically discovers every Git repository inside the project folder—one level down, plus one level deeper inside non-repo folders (such as `src/` or `packages/`). Cloned or deleted repos update automatically; worktrees of other repos are ignored. View covered repos in **Settings → Projects → Repositories**.
+Better Code automatically discovers every Git repository inside the project folder—one level down, plus one level deeper inside non-repo folders (such as `src/` or `packages/`). Cloned or deleted repos update automatically; worktrees of other repos are ignored. View covered repos in **Settings → Projects → Repositories**.
 
-- **Add external folders**: Use **Add folder** in **Settings → Projects → Repositories** (web/desktop), import entries from a `.code-workspace` file (web/desktop/mobile), or run `nowo project add <path> --track <folder>`. Added folders are per machine (up to 128 folders per project); removing one never deletes files.
-- **Ignore a repository**: Add relative paths to `nowocodexd.json` in the project folder (applies on every machine):
+- **Add external folders**: Use **Add folder** in **Settings → Projects → Repositories** (web/desktop), import entries from a `.code-workspace` file (web/desktop/mobile), or run `better project add <path> --track <folder>`. Added folders are per machine (up to 128 folders per project); removing one never deletes files.
+- **Ignore a repository**: Add relative paths to `bettercode.json` in the project folder (applies on every machine):
 
 ```json
 {
@@ -39,7 +39,7 @@ Nowo Code automatically discovers every Git repository inside the project folder
 
 ### Custom worktree layout
 
-For custom workspace generation (e.g., per-thread build dirs or submodule setup), declare `worktreeLayout` in the project folder's `nowocodexd.json`:
+For custom workspace generation (e.g., per-thread build dirs or submodule setup), declare `worktreeLayout` in the project folder's `bettercode.json`:
 
 ```json
 {
@@ -52,34 +52,34 @@ For custom workspace generation (e.g., per-thread build dirs or submodule setup)
 
 `create` runs in the project folder (10-minute timeout, serialized per project) with these environment variables:
 
-| Variable                     | Value                                         |
-| ---------------------------- | --------------------------------------------- |
-| `NOWO_PROJECT_ROOT`          | The project folder.                           |
-| `NOWO_WORKTREE_ROOT`         | Empty folder to populate for this thread.     |
-| `NOWO_WORKTREE_PROJECT_PATH` | Target path for the project folder inside it. |
-| `NOWO_WORKTREE_BRANCH`       | The thread's branch name.                     |
-| `NOWO_WORKTREE_BASE`         | Base branch, or empty if none.                |
-| `NOWO_WORKTREE_REPOSITORIES` | Selected repositories, one path per line.     |
+| Variable                       | Value                                         |
+| ------------------------------ | --------------------------------------------- |
+| `BETTER_PROJECT_ROOT`          | The project folder.                           |
+| `BETTER_WORKTREE_ROOT`         | Empty folder to populate for this thread.     |
+| `BETTER_WORKTREE_PROJECT_PATH` | Target path for the project folder inside it. |
+| `BETTER_WORKTREE_BRANCH`       | The thread's branch name.                     |
+| `BETTER_WORKTREE_BASE`         | Base branch, or empty if none.                |
+| `BETTER_WORKTREE_REPOSITORIES` | Selected repositories, one path per line.     |
 
 Requirements for layout scripts:
 
-- Create linked worktrees on `NOWO_WORKTREE_BRANCH` via `git worktree add` (clones or other branches are rejected).
+- Create linked worktrees on `BETTER_WORKTREE_BRANCH` via `git worktree add` (clones or other branches are rejected).
 - `create` must be idempotent (if re-run when a folder is missing, check out the existing branch). Failed `create` runs roll back created checkouts.
-- `remove` (optional) runs before Nowo Code cleans up and should handle partially missing folders and delete generated files.
+- `remove` (optional) runs before Better Code cleans up and should handle partially missing folders and delete generated files.
 
 Example (`sh`) for a single repo that also initializes submodules:
 
 ```json
 {
   "worktreeLayout": {
-    "create": "(git worktree add \"$NOWO_WORKTREE_PROJECT_PATH\" \"$NOWO_WORKTREE_BRANCH\" 2>/dev/null || git worktree add -b \"$NOWO_WORKTREE_BRANCH\" \"$NOWO_WORKTREE_PROJECT_PATH\" ${NOWO_WORKTREE_BASE:-HEAD}) && git -C \"$NOWO_WORKTREE_PROJECT_PATH\" submodule update --init"
+    "create": "(git worktree add \"$BETTER_WORKTREE_PROJECT_PATH\" \"$BETTER_WORKTREE_BRANCH\" 2>/dev/null || git worktree add -b \"$BETTER_WORKTREE_BRANCH\" \"$BETTER_WORKTREE_PROJECT_PATH\" ${BETTER_WORKTREE_BASE:-HEAD}) && git -C \"$BETTER_WORKTREE_PROJECT_PATH\" submodule update --init"
   }
 }
 ```
 
 #### Command approval and security
 
-Nowo Code prompts you to approve the exact `create` and `remove` command strings on web/desktop before running them (manage approvals in **Settings → Projects → Worktree layout**; requires `terminal:operate`). Approvals are stored per environment and invalidated if the command string in `nowocodexd.json` changes.
+Better Code prompts you to approve the exact `create` and `remove` command strings on web/desktop before running them (manage approvals in **Settings → Projects → Worktree layout**; requires `terminal:operate`). Approvals are stored per environment and invalidated if the command string in `bettercode.json` changes.
 
 - Unapproved commands block worktree creation from mobile, scheduled tasks, and agents.
 - Agents can never approve commands and must be in **Full access** to trigger `worktreeLayout` or worktree-creation setup scripts.
@@ -88,4 +88,4 @@ Nowo Code prompts you to approve the exact `create` and `remove` command strings
 ## Rewind and limits
 
 - **Rewind**: Restores every repository with an earlier snapshot. Plain-folder files outside repositories and repositories with no earlier snapshot keep their current contents (the rewind reports any skipped repos).
-- **Limits**: Git actions run one repository at a time; only the project folder's `nowocodexd.json` is read; the Diff pane repository picker and plain-folder base branch field are web/desktop only.
+- **Limits**: Git actions run one repository at a time; only the project folder's `bettercode.json` is read; the Diff pane repository picker and plain-folder base branch field are web/desktop only.

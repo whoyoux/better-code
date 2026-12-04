@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { EnvironmentId, ProviderInstanceId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ProviderInstanceId } from "@better-code/contracts";
 import {
   codexAuthorizationRequest,
   codexAuthDeliveryUrl,
@@ -23,7 +23,7 @@ const authorizationUrl = () => {
 };
 const input = {
   authorizationUrl: authorizationUrl(),
-  returnUrl: "https://app.nowocodexd.invalid/welcome#agents:remote-environment",
+  returnUrl: "https://app.bettercode.invalid/welcome#agents:remote-environment",
   environmentId: EnvironmentId.make("remote-environment"),
   instanceId: ProviderInstanceId.make("work-codex"),
   flowId: "flow-one",

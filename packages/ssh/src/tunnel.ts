@@ -1,18 +1,18 @@
 import {
   DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE,
   DESKTOP_UPDATE_IN_PROGRESS_TTL_MS,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type {
   DesktopSshEnvironmentBootstrap,
   DesktopSshEnvironmentEnsureOptions,
   DesktopSshEnvironmentTarget,
-} from "@nowo-code-xd/contracts";
-import { waitForHttpReady as waitForHttpReadyShared } from "@nowo-code-xd/shared/httpReadiness";
-import { cliReleaseDownloadBaseUrl } from "@nowo-code-xd/shared/cliRelease";
-import * as KeyedLock from "@nowo-code-xd/shared/KeyedLock";
-import * as NetService from "@nowo-code-xd/shared/Net";
-import { extractJsonObject, fromLenientJson } from "@nowo-code-xd/shared/schemaJson";
-import { satisfiesSemverRange } from "@nowo-code-xd/shared/semver";
+} from "@better-code/contracts";
+import { waitForHttpReady as waitForHttpReadyShared } from "@better-code/shared/httpReadiness";
+import { cliReleaseDownloadBaseUrl } from "@better-code/shared/cliRelease";
+import * as KeyedLock from "@better-code/shared/KeyedLock";
+import * as NetService from "@better-code/shared/Net";
+import { extractJsonObject, fromLenientJson } from "@better-code/shared/schemaJson";
+import { satisfiesSemverRange } from "@better-code/shared/semver";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -109,7 +109,7 @@ const REMOTE_LAUNCH_TIMEOUT_MS =
   REMOTE_OWNER_WAIT_MS +
   REMOTE_LAUNCH_BASE_TIMEOUT_MS;
 
-export interface RemoteNowoRunnerOptions {
+export interface RemoteBetterRunnerOptions {
   readonly nodeScriptPath?: string | null;
   readonly nodeEngineRange?: string | null;
   readonly archiveVersion?: string | null;
@@ -117,7 +117,7 @@ export interface RemoteNowoRunnerOptions {
 }
 
 export interface SshEnvironmentManagerOptions {
-  readonly resolveCliRunner?: Effect.Effect<RemoteNowoRunnerOptions>;
+  readonly resolveCliRunner?: Effect.Effect<RemoteBetterRunnerOptions>;
   // Identifies this install to the remote across edits of a connection; null when unknown.
   readonly resolveLauncherId?: Effect.Effect<string | null>;
 }
@@ -153,11 +153,11 @@ type SshEnvironmentEffectError =
   | SshPasswordPromptError
   | NetService.NetError;
 
-function isNodeScriptRunner(runner: RemoteNowoRunnerOptions | undefined): boolean {
+function isNodeScriptRunner(runner: RemoteBetterRunnerOptions | undefined): boolean {
   return Boolean(runner?.nodeScriptPath?.trim());
 }
 
-function sshRunnerLogFields(runner: RemoteNowoRunnerOptions | undefined) {
+function sshRunnerLogFields(runner: RemoteBetterRunnerOptions | undefined) {
   if (runner?.nodeScriptPath?.trim()) {
     return { runner: "node-script", nodeScriptPath: runner.nodeScriptPath.trim() };
   }
@@ -386,12 +386,12 @@ const REMOTE_NODE_ENV_SCRIPT = `prepend_path_if_dir() {
 }
 
 remote_node_satisfies_engine() {
-  NOWO_NODE_ENGINE_RANGE=@@NOWO_NODE_ENGINE_RANGE@@
-  if [ -z "$NOWO_NODE_ENGINE_RANGE" ]; then
+  BETTER_NODE_ENGINE_RANGE=@@BETTER_NODE_ENGINE_RANGE@@
+  if [ -z "$BETTER_NODE_ENGINE_RANGE" ]; then
     return 0
   fi
-  node - "$NOWO_NODE_ENGINE_RANGE" <<'NODE'
-@@NOWO_NODE_ENGINE_CHECK_SCRIPT@@
+  node - "$BETTER_NODE_ENGINE_RANGE" <<'NODE'
+@@BETTER_NODE_ENGINE_CHECK_SCRIPT@@
 NODE
 }
 
@@ -458,9 +458,9 @@ ensure_remote_node_path() {
   fi
 
   if ! command -v node >/dev/null 2>&1 && [ -d "$NVM_DIR/versions/node" ]; then
-    for NOWO_NODE_BIN in "$NVM_DIR"/versions/node/*/bin; do
-      if [ -x "$NOWO_NODE_BIN/node" ]; then
-        PATH="$NOWO_NODE_BIN:$PATH"
+    for BETTER_NODE_BIN in "$NVM_DIR"/versions/node/*/bin; do
+      if [ -x "$BETTER_NODE_BIN/node" ]; then
+        PATH="$BETTER_NODE_BIN:$PATH"
         export PATH
       fi
     done
@@ -472,9 +472,9 @@ ensure_remote_node_path() {
 
 const REMOTE_RUNNER_SCRIPT = `#!/bin/sh
 set -eu
-@@NOWO_NODE_ENV_SCRIPT@@
-NOWO_NODE_SCRIPT_PATH=@@NOWO_NODE_SCRIPT_PATH@@
-if [ -n "$NOWO_NODE_SCRIPT_PATH" ]; then
+@@BETTER_NODE_ENV_SCRIPT@@
+BETTER_NODE_SCRIPT_PATH=@@BETTER_NODE_SCRIPT_PATH@@
+if [ -n "$BETTER_NODE_SCRIPT_PATH" ]; then
   # Dev mode: a source checkout on the remote. This is the only path that
   # needs Node, so Node discovery runs here and nowhere else.
   ensure_remote_node_path || true
@@ -482,114 +482,114 @@ if [ -n "$NOWO_NODE_SCRIPT_PATH" ]; then
     printf 'Remote host is missing node on PATH. Install Node or configure a supported version manager for non-interactive shells.\\n' >&2
     exit 1
   fi
-  exec node "$NOWO_NODE_SCRIPT_PATH" "$@"
+  exec node "$BETTER_NODE_SCRIPT_PATH" "$@"
 fi
-NOWO_ARCHIVE_VERSION=@@NOWO_ARCHIVE_VERSION@@
-if [ -z "$NOWO_ARCHIVE_VERSION" ]; then
-  printf 'No nowo release version was provided for the remote runtime.\\n' >&2
+BETTER_ARCHIVE_VERSION=@@BETTER_ARCHIVE_VERSION@@
+if [ -z "$BETTER_ARCHIVE_VERSION" ]; then
+  printf 'No better release version was provided for the remote runtime.\\n' >&2
   exit 1
 fi
-NOWO_SYSTEM_EXECUTABLE="$(command -v nowo 2>/dev/null || true)"
-if [ -n "$NOWO_SYSTEM_EXECUTABLE" ] && NOWO_SYSTEM_VERSION="$("$NOWO_SYSTEM_EXECUTABLE" --version 2>/dev/null)" && [ "$NOWO_SYSTEM_VERSION" = "nowo v$NOWO_ARCHIVE_VERSION" ]; then
+BETTER_SYSTEM_EXECUTABLE="$(command -v better 2>/dev/null || true)"
+if [ -n "$BETTER_SYSTEM_EXECUTABLE" ] && BETTER_SYSTEM_VERSION="$("$BETTER_SYSTEM_EXECUTABLE" --version 2>/dev/null)" && [ "$BETTER_SYSTEM_VERSION" = "better v$BETTER_ARCHIVE_VERSION" ]; then
   # A matching host-provided runtime supports platforms such as musl Linux,
   # where the portable release archive cannot run.
-  exec "$NOWO_SYSTEM_EXECUTABLE" "$@"
+  exec "$BETTER_SYSTEM_EXECUTABLE" "$@"
 fi
 # Self-contained release archive: no Node, npm, or compiler on the remote.
-# Unpacked into the pinned-runtime layout so \`nowo service install\` reuses it.
-NOWO_RELEASE_BASE_URL=@@NOWO_RELEASE_BASE_URL@@
-NOWO_RUNTIME_DIR="$HOME/.nowocodexd/runtime/versions/$NOWO_ARCHIVE_VERSION"
-nowo_runtime_ready() {
-  [ -x "$NOWO_RUNTIME_DIR/nowo" ] && [ "$(cat "$NOWO_RUNTIME_DIR/.install-complete" 2>/dev/null)" = "$NOWO_ARCHIVE_VERSION" ]
+# Unpacked into the pinned-runtime layout so \`better service install\` reuses it.
+BETTER_RELEASE_BASE_URL=@@BETTER_RELEASE_BASE_URL@@
+BETTER_RUNTIME_DIR="$HOME/.bettercode/runtime/versions/$BETTER_ARCHIVE_VERSION"
+better_runtime_ready() {
+  [ -x "$BETTER_RUNTIME_DIR/better" ] && [ "$(cat "$BETTER_RUNTIME_DIR/.install-complete" 2>/dev/null)" = "$BETTER_ARCHIVE_VERSION" ]
 }
-if ! nowo_runtime_ready; then
-  mkdir -p "$HOME/.nowocodexd/runtime/versions"
-  NOWO_LOCK="$HOME/.nowocodexd/runtime/versions/.$NOWO_ARCHIVE_VERSION.install.lock"
+if ! better_runtime_ready; then
+  mkdir -p "$HOME/.bettercode/runtime/versions"
+  BETTER_LOCK="$HOME/.bettercode/runtime/versions/.$BETTER_ARCHIVE_VERSION.install.lock"
   # uutils mkdir can report success on EEXIST, so use shell noclobber.
   # An empty lock gets a short grace period for its owner to publish a PID.
-  NOWO_LOCK_WAITED=0
-  NOWO_LOCK_UNOWNED=0
-  while ! (set -C; printf '%s\\n' "$$" > "$NOWO_LOCK") 2>/dev/null; do
-    NOWO_LOCK_OWNER="$(cat "$NOWO_LOCK" 2>/dev/null || true)"
-    if [ -n "$NOWO_LOCK_OWNER" ]; then
-      NOWO_LOCK_UNOWNED=0
-      if ! kill -0 "$NOWO_LOCK_OWNER" 2>/dev/null; then
-        rm -rf "$NOWO_LOCK"
+  BETTER_LOCK_WAITED=0
+  BETTER_LOCK_UNOWNED=0
+  while ! (set -C; printf '%s\\n' "$$" > "$BETTER_LOCK") 2>/dev/null; do
+    BETTER_LOCK_OWNER="$(cat "$BETTER_LOCK" 2>/dev/null || true)"
+    if [ -n "$BETTER_LOCK_OWNER" ]; then
+      BETTER_LOCK_UNOWNED=0
+      if ! kill -0 "$BETTER_LOCK_OWNER" 2>/dev/null; then
+        rm -rf "$BETTER_LOCK"
         continue
       fi
     else
-      NOWO_LOCK_UNOWNED=$((NOWO_LOCK_UNOWNED + 1))
-      if [ "$NOWO_LOCK_UNOWNED" -ge 5 ]; then
-        rm -rf "$NOWO_LOCK"
+      BETTER_LOCK_UNOWNED=$((BETTER_LOCK_UNOWNED + 1))
+      if [ "$BETTER_LOCK_UNOWNED" -ge 5 ]; then
+        rm -rf "$BETTER_LOCK"
         continue
       fi
     fi
-    if [ "$NOWO_LOCK_WAITED" -ge @@NOWO_ARCHIVE_LOCK_WAIT_SECONDS@@ ]; then
-      printf 'Another nowo %s installation has held %s for too long.\\n' "$NOWO_ARCHIVE_VERSION" "$NOWO_LOCK" >&2
+    if [ "$BETTER_LOCK_WAITED" -ge @@BETTER_ARCHIVE_LOCK_WAIT_SECONDS@@ ]; then
+      printf 'Another better %s installation has held %s for too long.\\n' "$BETTER_ARCHIVE_VERSION" "$BETTER_LOCK" >&2
       exit 1
     fi
     sleep 1
-    NOWO_LOCK_WAITED=$((NOWO_LOCK_WAITED + 1))
+    BETTER_LOCK_WAITED=$((BETTER_LOCK_WAITED + 1))
   done
-  trap 'rm -rf "$NOWO_LOCK"' EXIT
+  trap 'rm -rf "$BETTER_LOCK"' EXIT
 fi
-if ! nowo_runtime_ready; then
+if ! better_runtime_ready; then
   # Keep aligned with CLI_ARCHIVE_PLATFORM_KEYS in packages/shared/src/cliRelease.ts.
   case "$(uname -s) $(uname -m)" in
-    "Darwin arm64") NOWO_PLATFORM_KEY="darwin-arm64" ;;
-    "Linux arm64" | "Linux aarch64") NOWO_PLATFORM_KEY="linux-arm64" ;;
-    "Linux x86_64" | "Linux amd64") NOWO_PLATFORM_KEY="linux-x64" ;;
-    *) printf 'Remote host %s has no nowo release archive.\\n' "$(uname -s) $(uname -m)" >&2; exit 1 ;;
+    "Darwin arm64") BETTER_PLATFORM_KEY="darwin-arm64" ;;
+    "Linux arm64" | "Linux aarch64") BETTER_PLATFORM_KEY="linux-arm64" ;;
+    "Linux x86_64" | "Linux amd64") BETTER_PLATFORM_KEY="linux-x64" ;;
+    *) printf 'Remote host %s has no better release archive.\\n' "$(uname -s) $(uname -m)" >&2; exit 1 ;;
   esac
-  NOWO_ARCHIVE="nowo-$NOWO_ARCHIVE_VERSION-$NOWO_PLATFORM_KEY.tar.gz"
+  BETTER_ARCHIVE="better-$BETTER_ARCHIVE_VERSION-$BETTER_PLATFORM_KEY.tar.gz"
   if ! command -v tar >/dev/null 2>&1; then
-    printf 'Remote host needs tar to unpack %s. Install tar on it and try again.\\n' "$NOWO_ARCHIVE" >&2
+    printf 'Remote host needs tar to unpack %s. Install tar on it and try again.\\n' "$BETTER_ARCHIVE" >&2
     exit 1
   fi
-  NOWO_STAGING="$(mktemp -d "$HOME/.nowocodexd/runtime/versions/.staging-XXXXXX")"
-  trap 'rm -rf "$NOWO_STAGING" "$NOWO_LOCK"' EXIT
-  nowo_fetch() {
+  BETTER_STAGING="$(mktemp -d "$HOME/.bettercode/runtime/versions/.staging-XXXXXX")"
+  trap 'rm -rf "$BETTER_STAGING" "$BETTER_LOCK"' EXIT
+  better_fetch() {
     if command -v curl >/dev/null 2>&1; then curl -fsSL --connect-timeout 30 --max-time "$3" "$1" -o "$2"
     elif command -v wget >/dev/null 2>&1; then wget -q --timeout=30 --tries=1 "$1" -O "$2"
-    else printf 'Remote host needs curl or wget to download %s.\\n' "$NOWO_ARCHIVE" >&2; exit 1
+    else printf 'Remote host needs curl or wget to download %s.\\n' "$BETTER_ARCHIVE" >&2; exit 1
     fi || {
-      printf 'Could not download nowo %s from %s. If this host cannot reach it, install nowo %s on it with https://raw.githubusercontent.com/whoyoux/nowo-code-xd/main/scripts/install.sh (NOWOCODEXD_VERSION=%s; NOWOCODEXD_RELEASE_BASE_URL selects a mirror).\\n' "$NOWO_ARCHIVE_VERSION" "$1" "$NOWO_ARCHIVE_VERSION" "$NOWO_ARCHIVE_VERSION" >&2
+      printf 'Could not download better %s from %s. If this host cannot reach it, install better %s on it with https://raw.githubusercontent.com/whoyoux/better-code/main/scripts/install.sh (BETTERCODE_VERSION=%s; BETTERCODE_RELEASE_BASE_URL selects a mirror).\\n' "$BETTER_ARCHIVE_VERSION" "$1" "$BETTER_ARCHIVE_VERSION" "$BETTER_ARCHIVE_VERSION" >&2
       exit 1
     }
   }
-  nowo_fetch "$NOWO_RELEASE_BASE_URL/v$NOWO_ARCHIVE_VERSION/SHA256SUMS" "$NOWO_STAGING/SHA256SUMS" @@NOWO_ARCHIVE_CHECKSUMS_SECONDS@@
-  nowo_fetch "$NOWO_RELEASE_BASE_URL/v$NOWO_ARCHIVE_VERSION/$NOWO_ARCHIVE" "$NOWO_STAGING/$NOWO_ARCHIVE" @@NOWO_ARCHIVE_DOWNLOAD_SECONDS@@
-  NOWO_EXPECTED="$(grep " \\*\\{0,1\\}$NOWO_ARCHIVE$" "$NOWO_STAGING/SHA256SUMS" | cut -d' ' -f1)"
+  better_fetch "$BETTER_RELEASE_BASE_URL/v$BETTER_ARCHIVE_VERSION/SHA256SUMS" "$BETTER_STAGING/SHA256SUMS" @@BETTER_ARCHIVE_CHECKSUMS_SECONDS@@
+  better_fetch "$BETTER_RELEASE_BASE_URL/v$BETTER_ARCHIVE_VERSION/$BETTER_ARCHIVE" "$BETTER_STAGING/$BETTER_ARCHIVE" @@BETTER_ARCHIVE_DOWNLOAD_SECONDS@@
+  BETTER_EXPECTED="$(grep " \\*\\{0,1\\}$BETTER_ARCHIVE$" "$BETTER_STAGING/SHA256SUMS" | cut -d' ' -f1)"
   if command -v sha256sum >/dev/null 2>&1; then
-    NOWO_ACTUAL="$(sha256sum < "$NOWO_STAGING/$NOWO_ARCHIVE" | cut -d' ' -f1)"
+    BETTER_ACTUAL="$(sha256sum < "$BETTER_STAGING/$BETTER_ARCHIVE" | cut -d' ' -f1)"
   else
-    NOWO_ACTUAL="$(shasum -a 256 < "$NOWO_STAGING/$NOWO_ARCHIVE" | cut -d' ' -f1)"
+    BETTER_ACTUAL="$(shasum -a 256 < "$BETTER_STAGING/$BETTER_ARCHIVE" | cut -d' ' -f1)"
   fi
-  if [ -z "$NOWO_EXPECTED" ] || [ "$NOWO_ACTUAL" != "$NOWO_EXPECTED" ]; then
-    printf 'Checksum mismatch for %s.\\n' "$NOWO_ARCHIVE" >&2; exit 1
+  if [ -z "$BETTER_EXPECTED" ] || [ "$BETTER_ACTUAL" != "$BETTER_EXPECTED" ]; then
+    printf 'Checksum mismatch for %s.\\n' "$BETTER_ARCHIVE" >&2; exit 1
   fi
-  if ! NOWO_TAR_ERROR="$(tar -xzf "$NOWO_STAGING/$NOWO_ARCHIVE" -C "$NOWO_STAGING" --strip-components=1 2>&1)"; then
+  if ! BETTER_TAR_ERROR="$(tar -xzf "$BETTER_STAGING/$BETTER_ARCHIVE" -C "$BETTER_STAGING" --strip-components=1 2>&1)"; then
     # Some tars (BusyBox) gunzip internally, so gzip is only blamed once extraction fails.
-    if command -v gzip >/dev/null 2>&1; then printf '%s\\n' "$NOWO_TAR_ERROR" >&2
-    else printf 'Remote host needs gzip to unpack %s. Install gzip on it and try again.\\n' "$NOWO_ARCHIVE" >&2
+    if command -v gzip >/dev/null 2>&1; then printf '%s\\n' "$BETTER_TAR_ERROR" >&2
+    else printf 'Remote host needs gzip to unpack %s. Install gzip on it and try again.\\n' "$BETTER_ARCHIVE" >&2
     fi
     exit 1
   fi
-  rm -f "$NOWO_STAGING/$NOWO_ARCHIVE" "$NOWO_STAGING/SHA256SUMS"
+  rm -f "$BETTER_STAGING/$BETTER_ARCHIVE" "$BETTER_STAGING/SHA256SUMS"
   # Prove the binary runs here (libc, arch) before marking it ready, or every
   # later launch would exec a broken install instead of retrying.
-  if ! "$NOWO_STAGING/nowo" --version >/dev/null 2>&1; then
-    printf 'The nowo %s executable does not run on this host.\\n' "$NOWO_ARCHIVE_VERSION" >&2; exit 1
+  if ! "$BETTER_STAGING/better" --version >/dev/null 2>&1; then
+    printf 'The better %s executable does not run on this host.\\n' "$BETTER_ARCHIVE_VERSION" >&2; exit 1
   fi
-  printf '%s\\n' "$NOWO_ARCHIVE_VERSION" > "$NOWO_STAGING/.install-complete"
-  rm -rf "$NOWO_RUNTIME_DIR"
-  mv "$NOWO_STAGING" "$NOWO_RUNTIME_DIR"
+  printf '%s\\n' "$BETTER_ARCHIVE_VERSION" > "$BETTER_STAGING/.install-complete"
+  rm -rf "$BETTER_RUNTIME_DIR"
+  mv "$BETTER_STAGING" "$BETTER_RUNTIME_DIR"
 fi
-if [ -n "\${NOWO_LOCK:-}" ]; then
-  rm -rf "$NOWO_LOCK"
+if [ -n "\${BETTER_LOCK:-}" ]; then
+  rm -rf "$BETTER_LOCK"
   trap - EXIT
 fi
-exec "$NOWO_RUNTIME_DIR/nowo" "$@"
+exec "$BETTER_RUNTIME_DIR/better" "$@"
 `;
 
 // kill -0 also passes for a zombie, a reused PID and, on Linux, a thread ID,
@@ -606,28 +606,28 @@ const REMOTE_MANAGED_SERVER_RUNNING_SCRIPT = `managed_server_running() {
   ! ps -ww -o args= -p "$$" >/dev/null 2>&1
 }`;
 
-// NFS-shared homes can link ~/.nowocodexd to a directory that does not exist yet, and
+// NFS-shared homes can link ~/.bettercode to a directory that does not exist yet, and
 // mkdir -p fails with EEXIST on a dangling symlink, so create its target first.
-const REMOTE_ENSURE_NOWO_HOME_SCRIPT = `if [ -L "$HOME/.nowocodexd" ] && [ ! -e "$HOME/.nowocodexd" ]; then
-  (cd "$HOME" && mkdir -p "$(readlink .nowocodexd)")
+const REMOTE_ENSURE_BETTER_HOME_SCRIPT = `if [ -L "$HOME/.bettercode" ] && [ ! -e "$HOME/.bettercode" ]; then
+  (cd "$HOME" && mkdir -p "$(readlink .bettercode)")
 fi`;
 
 const REMOTE_LAUNCH_SCRIPT = `set -eu
-@@NOWO_NODE_ENV_SCRIPT@@
+@@BETTER_NODE_ENV_SCRIPT@@
 STATE_KEY="$1"
 LAUNCHER_ID="\${2:-}"
-STATE_DIR="$HOME/.nowocodexd/ssh-launch/$STATE_KEY"
-DEFAULT_SERVER_HOME="$HOME/.nowocodexd"
+STATE_DIR="$HOME/.bettercode/ssh-launch/$STATE_KEY"
+DEFAULT_SERVER_HOME="$HOME/.bettercode"
 DEFAULT_RUNTIME_FILE="$DEFAULT_SERVER_HOME/userdata/server-runtime.json"
 PORT_FILE="$STATE_DIR/port"
 PID_FILE="$STATE_DIR/pid"
 MANAGED_FILE="$STATE_DIR/managed"
 LOG_FILE="$STATE_DIR/server.log"
-RUNNER_FILE="$STATE_DIR/run-nowo.sh"
-RUNNER_NEXT="$STATE_DIR/run-nowo.next.$$"
+RUNNER_FILE="$STATE_DIR/run-better.sh"
+RUNNER_NEXT="$STATE_DIR/run-better.next.$$"
 LAUNCH_LOCK="$DEFAULT_SERVER_HOME/ssh-launch/.launch.lock"
 LAUNCH_BREAK_LOCK="$LAUNCH_LOCK.break"
-@@NOWO_ENSURE_NOWO_HOME_SCRIPT@@
+@@BETTER_ENSURE_BETTER_HOME_SCRIPT@@
 mkdir -p "$STATE_DIR"
 # The state directory and log are for their owner only. A umask set here would reach the server.
 chmod 700 "$STATE_DIR"
@@ -644,11 +644,11 @@ trap cleanup_launch EXIT
 # the lock is released.
 trap 'exit 1' HUP INT PIPE TERM
 cat >"$RUNNER_NEXT" <<'SH'
-@@NOWO_RUNNER_SCRIPT@@
+@@BETTER_RUNNER_SCRIPT@@
 SH
 chmod 700 "$RUNNER_NEXT"
-NOWO_ARCHIVE_MODE=@@NOWO_ARCHIVE_MODE@@
-if [ "$NOWO_ARCHIVE_MODE" = "1" ]; then
+BETTER_ARCHIVE_MODE=@@BETTER_ARCHIVE_MODE@@
+if [ "$BETTER_ARCHIVE_MODE" = "1" ]; then
   # The archive ships the helpers below inside the executable; the remote
   # needs no Node at all. Resolving the runner once here also downloads the
   # archive before the port and readiness probes rely on it.
@@ -690,11 +690,11 @@ while ! (set -C; printf '%s\\n' "$$" >"$LAUNCH_LOCK") 2>/dev/null; do
       continue
     fi
   fi
-  if [ "$LAUNCH_LOCK_WAITED" -ge @@NOWO_LAUNCH_LOCK_WAIT_SECONDS@@ ]; then
+  if [ "$LAUNCH_LOCK_WAITED" -ge @@BETTER_LAUNCH_LOCK_WAIT_SECONDS@@ ]; then
     if [ -e "$LAUNCH_BREAK_LOCK" ]; then
-      printf 'A Nowo server launch stopped while recovering %s. If no launch is running, delete %s.\\n' "$LAUNCH_LOCK" "$LAUNCH_BREAK_LOCK" >&2
+      printf 'A Better server launch stopped while recovering %s. If no launch is running, delete %s.\\n' "$LAUNCH_LOCK" "$LAUNCH_BREAK_LOCK" >&2
     else
-      printf 'Another Nowo server launch has held %s for too long.\\n' "$LAUNCH_LOCK" >&2
+      printf 'Another Better server launch has held %s for too long.\\n' "$LAUNCH_LOCK" >&2
     fi
     exit 1
   fi
@@ -717,27 +717,27 @@ elif [ -n "$LAUNCHER_ID" ]; then
   printf '%s\\n' "$LAUNCHER_ID" >"$STATE_DIR/launcher"
 fi
 pick_port() {
-  if [ "$NOWO_ARCHIVE_MODE" = "1" ]; then
-    "$RUNNER_FILE" __ssh-helper pick-port "$PORT_FILE" "@@NOWO_DEFAULT_REMOTE_PORT@@" "@@NOWO_REMOTE_PORT_SCAN_WINDOW@@"
+  if [ "$BETTER_ARCHIVE_MODE" = "1" ]; then
+    "$RUNNER_FILE" __ssh-helper pick-port "$PORT_FILE" "@@BETTER_DEFAULT_REMOTE_PORT@@" "@@BETTER_REMOTE_PORT_SCAN_WINDOW@@"
     return
   fi
-  node - "$PORT_FILE" "@@NOWO_DEFAULT_REMOTE_PORT@@" "@@NOWO_REMOTE_PORT_SCAN_WINDOW@@" <<'NODE'
-@@NOWO_PICK_PORT_SCRIPT@@
+  node - "$PORT_FILE" "@@BETTER_DEFAULT_REMOTE_PORT@@" "@@BETTER_REMOTE_PORT_SCAN_WINDOW@@" <<'NODE'
+@@BETTER_PICK_PORT_SCRIPT@@
 NODE
 }
 wait_ready() {
-  if [ "$NOWO_ARCHIVE_MODE" = "1" ]; then
-    "$RUNNER_FILE" __ssh-helper wait-ready "$REMOTE_PORT" "$1" "@@NOWO_READY_PROBE_TIMEOUT_MS@@"
+  if [ "$BETTER_ARCHIVE_MODE" = "1" ]; then
+    "$RUNNER_FILE" __ssh-helper wait-ready "$REMOTE_PORT" "$1" "@@BETTER_READY_PROBE_TIMEOUT_MS@@"
     return
   fi
-  node - "$REMOTE_PORT" "$1" "@@NOWO_READY_PROBE_TIMEOUT_MS@@" <<'NODE'
-@@NOWO_WAIT_READY_SCRIPT@@
+  node - "$REMOTE_PORT" "$1" "@@BETTER_READY_PROBE_TIMEOUT_MS@@" <<'NODE'
+@@BETTER_WAIT_READY_SCRIPT@@
 NODE
 }
 wait_for_pid_exit() {
   PID_TO_WAIT="$1"
   WAIT_COUNT=0
-  while kill -0 "$PID_TO_WAIT" 2>/dev/null && [ "$WAIT_COUNT" -lt @@NOWO_PID_EXIT_WAIT_TICKS@@ ]; do
+  while kill -0 "$PID_TO_WAIT" 2>/dev/null && [ "$WAIT_COUNT" -lt @@BETTER_PID_EXIT_WAIT_TICKS@@ ]; do
     WAIT_COUNT=$((WAIT_COUNT + 1))
     sleep 0.1
   done
@@ -752,17 +752,17 @@ server_running() {
 }
 # An older client replacing a same-or-newer server would run below the database's migrations.
 keeps_running_server() {
-  [ "$NOWO_ARCHIVE_MODE" = "1" ] &&
+  [ "$BETTER_ARCHIVE_MODE" = "1" ] &&
     "$RUNNER_FILE" __ssh-helper keep-server "$DEFAULT_RUNTIME_FILE" "$REMOTE_PID" >/dev/null 2>&1
 }
-@@NOWO_MANAGED_SERVER_RUNNING_SCRIPT@@
+@@BETTER_MANAGED_SERVER_RUNNING_SCRIPT@@
 # The server publishes its runtime record only after it answers, so one that
 # has published and now refuses every connection has closed its listener to
 # shut down; a starting server has not published yet. Exit 2 means refused.
 managed_server_stopping() {
   [ "$DEFAULT_RUNTIME_PID" = "$REMOTE_PID" ] || return 1
   READY_STATUS=0
-  wait_ready "@@NOWO_REUSE_READY_TIMEOUT_MS@@" || READY_STATUS=$?
+  wait_ready "@@BETTER_REUSE_READY_TIMEOUT_MS@@" || READY_STATUS=$?
   [ "$READY_STATUS" -eq 2 ]
 }
 # Both are SQLite locks the OS drops with their holder: a server holds
@@ -770,7 +770,7 @@ managed_server_stopping() {
 # before it starts a server, between two of them during its own update, until
 # it stops or idles behind another server.
 home_owned() {
-  if [ "$NOWO_ARCHIVE_MODE" = "1" ]; then
+  if [ "$BETTER_ARCHIVE_MODE" = "1" ]; then
     "$RUNNER_FILE" __ssh-helper home-owned "$DEFAULT_SERVER_HOME" 2>/dev/null
     return
   fi
@@ -799,7 +799,7 @@ process.exitCode =
 NODE
 }
 resolve_default_runtime_port() {
-  if [ "$NOWO_ARCHIVE_MODE" = "1" ]; then
+  if [ "$BETTER_ARCHIVE_MODE" = "1" ]; then
     "$RUNNER_FILE" __ssh-helper runtime-port "$DEFAULT_RUNTIME_FILE"
     return
   fi
@@ -826,11 +826,11 @@ NODE
 }
 # This script ships with the SSH client; older clients do not honor this marker.
 update_remaining() {
-  if [ "$NOWO_ARCHIVE_MODE" = "1" ]; then
-    "$RUNNER_FILE" __ssh-helper update-remaining "$DEFAULT_SERVER_HOME/runtime/@@NOWO_UPDATE_MARKER_FILE@@"
+  if [ "$BETTER_ARCHIVE_MODE" = "1" ]; then
+    "$RUNNER_FILE" __ssh-helper update-remaining "$DEFAULT_SERVER_HOME/runtime/@@BETTER_UPDATE_MARKER_FILE@@"
     return
   fi
-  node - "$DEFAULT_SERVER_HOME/runtime/@@NOWO_UPDATE_MARKER_FILE@@" <<'NODE'
+  node - "$DEFAULT_SERVER_HOME/runtime/@@BETTER_UPDATE_MARKER_FILE@@" <<'NODE'
 const fs = require("node:fs");
 const path = process.argv[2];
 try {
@@ -838,7 +838,7 @@ try {
   const now = Date.now();
   if (Number.isFinite(startedAt) && Number.isFinite(expiresAt) &&
       startedAt <= now && expiresAt > now && expiresAt > startedAt) {
-    process.stdout.write(String(Math.min(expiresAt - now, @@NOWO_UPDATE_TTL_MS@@)));
+    process.stdout.write(String(Math.min(expiresAt - now, @@BETTER_UPDATE_TTL_MS@@)));
   }
 } catch {}
 NODE
@@ -864,7 +864,7 @@ if [ -n "$DEFAULT_REMOTE_PORT" ] && [ "$REMOTE_MANAGED" = "managed" ] && [ "$DEF
   return 0
 elif [ -n "$DEFAULT_REMOTE_PORT" ]; then
   REMOTE_PORT="$DEFAULT_REMOTE_PORT"
-  if wait_ready "@@NOWO_REUSE_READY_TIMEOUT_MS@@"; then
+  if wait_ready "@@BETTER_REUSE_READY_TIMEOUT_MS@@"; then
     ADOPTED_PID="$DEFAULT_RUNTIME_PID"
     if [ "$REMOTE_MANAGED" = "managed" ]; then
       if managed_server_running "$REMOTE_PID"; then
@@ -911,7 +911,7 @@ if adopt_default_server && [ -n "$ADOPTED_PID" ] && [ -n "$LAUNCHER_ID" ]; then
     printf '%s\\n' "$LAUNCHER_ID" >"$STATE_DIR/launcher"
     FOREIGN_LAUNCHER=0
     RUNNER_CHANGED=1
-    if cmp -s "$RUNNER_FILE" "$SIBLING_DIR/run-nowo.sh"; then
+    if cmp -s "$RUNNER_FILE" "$SIBLING_DIR/run-better.sh"; then
       RUNNER_CHANGED=0
     fi
     break
@@ -922,7 +922,7 @@ if [ "$REMOTE_MANAGED" = "external" ]; then
   # it again could catch a momentary stall and launch a second server beside it.
   if server_running "$ADOPTED_PID"; then
     :
-  elif [ -z "$REMOTE_PORT" ] || ! wait_ready "@@NOWO_REUSE_READY_TIMEOUT_MS@@"; then
+  elif [ -z "$REMOTE_PORT" ] || ! wait_ready "@@BETTER_REUSE_READY_TIMEOUT_MS@@"; then
     REMOTE_PID=""
     REMOTE_PORT=""
     REMOTE_MANAGED=""
@@ -939,14 +939,14 @@ elif [ -n "$REMOTE_PORT" ] && managed_server_running "$REMOTE_PID"; then
   elif managed_server_stopping; then
     wait_for_pid_exit "$REMOTE_PID"
     if managed_server_running "$REMOTE_PID"; then
-      printf 'The previous remote Nowo server (PID %s) is still shutting down. Retry once it has exited.\\n' "$REMOTE_PID" >&2
+      printf 'The previous remote Better server (PID %s) is still shutting down. Retry once it has exited.\\n' "$REMOTE_PID" >&2
       exit 1
     fi
     REMOTE_PID=""
     REMOTE_PORT=""
     REMOTE_MANAGED=""
-  elif ! wait_ready "@@NOWO_READY_TIMEOUT_MS@@"; then
-    printf 'Remote Nowo server is still running but did not become ready. Retry the connection; the server was left running.\\n' >&2
+  elif ! wait_ready "@@BETTER_READY_TIMEOUT_MS@@"; then
+    printf 'Remote Better server is still running but did not become ready. Retry the connection; the server was left running.\\n' >&2
     exit 1
   elif [ "$FOREIGN_LAUNCHER" -eq 1 ]; then
     REMOTE_MANAGED="external"
@@ -964,7 +964,7 @@ if [ -z "$REMOTE_PORT" ] && [ -z "$DEFAULT_RUNTIME_INFO" ]; then
     [ "$SIBLING_DIR" != "$STATE_DIR" ] && [ "$(cat "$SIBLING_DIR/managed" 2>/dev/null || true)" = "managed" ] || continue
     managed_server_running "$(cat "$SIBLING_DIR/pid" 2>/dev/null || true)" || continue
     REMOTE_PORT="$(cat "$SIBLING_DIR/port" 2>/dev/null || true)"
-    if [ -n "$REMOTE_PORT" ] && wait_ready "@@NOWO_REUSE_READY_TIMEOUT_MS@@"; then
+    if [ -n "$REMOTE_PORT" ] && wait_ready "@@BETTER_REUSE_READY_TIMEOUT_MS@@"; then
       REMOTE_MANAGED="external"
       rm -f "$PID_FILE"
       printf '%s\\n' "$REMOTE_PORT" >"$PORT_FILE"
@@ -979,11 +979,11 @@ if [ -z "$REMOTE_PORT" ]; then
   # The sleep count bounds a host clock that stops advancing.
   UPDATE_WAITED=0
   UPDATE_SAW_MARKER=0
-  while [ "$UPDATE_WAITED" -le @@NOWO_UPDATE_TTL_SECONDS@@ ]; do
+  while [ "$UPDATE_WAITED" -le @@BETTER_UPDATE_TTL_SECONDS@@ ]; do
     UPDATE_REMAINING="$(update_remaining 2>/dev/null || true)"
     [ -n "$UPDATE_REMAINING" ] || break
     UPDATE_SAW_MARKER=1
-    [ "$UPDATE_WAITED" -lt @@NOWO_UPDATE_TTL_SECONDS@@ ] || break
+    [ "$UPDATE_WAITED" -lt @@BETTER_UPDATE_TTL_SECONDS@@ ] || break
     if adopt_default_server; then break; fi
     REMOTE_PID=""
     REMOTE_PORT=""
@@ -1005,14 +1005,14 @@ fi
 # held and start one only once it is free. The managed server an update just
 # stopped may still be exiting. The sleep count bounds a host clock that stops.
 OWNER_WAITED=0
-OWNER_DEADLINE=$(($(date +%s) + @@NOWO_READY_TIMEOUT_SECONDS@@))
+OWNER_DEADLINE=$(($(date +%s) + @@BETTER_READY_TIMEOUT_SECONDS@@))
 while [ -z "$REMOTE_PORT" ] && ! managed_server_running "$(cat "$PID_FILE" 2>/dev/null || true)" && home_owned; do
   if adopt_default_server; then break; fi
   REMOTE_PID=""
   REMOTE_PORT=""
   REMOTE_MANAGED=""
-  if [ "$OWNER_WAITED" -ge @@NOWO_READY_TIMEOUT_SECONDS@@ ] || [ "$(date +%s)" -ge "$OWNER_DEADLINE" ]; then
-    printf 'A Nowo server or boot service holds %s but did not become ready, so no second server was started. Retry once it has started.\\n' "$DEFAULT_SERVER_HOME" >&2
+  if [ "$OWNER_WAITED" -ge @@BETTER_READY_TIMEOUT_SECONDS@@ ] || [ "$(date +%s)" -ge "$OWNER_DEADLINE" ]; then
+    printf 'A Better server or boot service holds %s but did not become ready, so no second server was started. Retry once it has started.\\n' "$DEFAULT_SERVER_HOME" >&2
     exit 1
   fi
   sleep 1
@@ -1021,7 +1021,7 @@ done
 if [ -z "$REMOTE_PORT" ]; then
   REMOTE_PORT="$(pick_port)" || true
   if [ -z "$REMOTE_PORT" ]; then
-    if [ "$NOWO_ARCHIVE_MODE" = "1" ]; then
+    if [ "$BETTER_ARCHIVE_MODE" = "1" ]; then
       printf 'Failed to find an available port on the remote host.\\n' >&2
     else
       printf 'Failed to find an available port on the remote host. Ensure node is available on PATH.\\n' >&2
@@ -1032,7 +1032,7 @@ if [ -z "$REMOTE_PORT" ]; then
   # earlier launch can still hold the old log open and keep writing to it.
   rm -f "$LOG_FILE"
   (umask 077 && : >"$LOG_FILE")
-  nohup env NOWOCODEXD_NO_BROWSER=1 "$RUNNER_FILE" serve --host 127.0.0.1 --port "$REMOTE_PORT" --base-dir "$DEFAULT_SERVER_HOME" >>"$LOG_FILE" 2>&1 < /dev/null &
+  nohup env BETTERCODE_NO_BROWSER=1 "$RUNNER_FILE" serve --host 127.0.0.1 --port "$REMOTE_PORT" --base-dir "$DEFAULT_SERVER_HOME" >>"$LOG_FILE" 2>&1 < /dev/null &
   REMOTE_PID="$!"
   printf '%s\\n' "$REMOTE_PID" >"$PID_FILE"
   printf '%s\\n' "$REMOTE_PORT" >"$PORT_FILE"
@@ -1043,8 +1043,8 @@ if [ -z "$REMOTE_PORT" ]; then
   else
     rm -f "$STATE_DIR/launcher"
   fi
-  if ! wait_ready "@@NOWO_READY_TIMEOUT_MS@@"; then
-    printf 'Remote Nowo server did not become ready on 127.0.0.1:%s.\\n' "$REMOTE_PORT" >&2
+  if ! wait_ready "@@BETTER_READY_TIMEOUT_MS@@"; then
+    printf 'Remote Better server did not become ready on 127.0.0.1:%s.\\n' "$REMOTE_PORT" >&2
     if [ -s "$LOG_FILE" ]; then
       tail -n 80 "$LOG_FILE" >&2 2>/dev/null || true
     else
@@ -1057,7 +1057,7 @@ if [ -z "$REMOTE_PORT" ]; then
   fi
   # Keep the lock until another alias's launch can find this server, or it
   # would start a second one that loses the home's owner lock.
-  RECORD_DEADLINE=$(($(date +%s) + @@NOWO_RUNTIME_RECORD_WAIT_SECONDS@@))
+  RECORD_DEADLINE=$(($(date +%s) + @@BETTER_RUNTIME_RECORD_WAIT_SECONDS@@))
   while [ "$(date +%s)" -lt "$RECORD_DEADLINE" ]; do
     DEFAULT_RUNTIME_INFO="$(resolve_default_runtime_port 2>/dev/null || true)"
     [ "\${DEFAULT_RUNTIME_INFO%% *}" = "$REMOTE_PID" ] && break
@@ -1081,13 +1081,13 @@ printf '{"remotePort":%s,"serverKind":"%s"}\\n' "$REMOTE_PORT" "\${REMOTE_MANAGE
 `;
 
 const REMOTE_PAIRING_SCRIPT = `set -eu
-STATE_DIR="$HOME/.nowocodexd/ssh-launch/@@NOWO_STATE_KEY@@"
-DEFAULT_SERVER_HOME="$HOME/.nowocodexd"
-RUNNER_FILE="$STATE_DIR/run-nowo.sh"
-@@NOWO_ENSURE_NOWO_HOME_SCRIPT@@
+STATE_DIR="$HOME/.bettercode/ssh-launch/@@BETTER_STATE_KEY@@"
+DEFAULT_SERVER_HOME="$HOME/.bettercode"
+RUNNER_FILE="$STATE_DIR/run-better.sh"
+@@BETTER_ENSURE_BETTER_HOME_SCRIPT@@
 mkdir -p "$STATE_DIR"
 cat >"$RUNNER_FILE" <<'SH'
-@@NOWO_RUNNER_SCRIPT@@
+@@BETTER_RUNNER_SCRIPT@@
 SH
 chmod 700 "$RUNNER_FILE"
 PAIRING_BASE_DIR="$DEFAULT_SERVER_HOME"
@@ -1095,11 +1095,11 @@ PAIRING_BASE_DIR="$DEFAULT_SERVER_HOME"
 `;
 
 const REMOTE_STOP_SCRIPT = `set -eu
-STATE_DIR="$HOME/.nowocodexd/ssh-launch/@@NOWO_STATE_KEY@@"
+STATE_DIR="$HOME/.bettercode/ssh-launch/@@BETTER_STATE_KEY@@"
 PID_FILE="$STATE_DIR/pid"
 PORT_FILE="$STATE_DIR/port"
 MANAGED_FILE="$STATE_DIR/managed"
-LAUNCHER_ID="@@NOWO_LAUNCHER_ID@@"
+LAUNCHER_ID="@@BETTER_LAUNCHER_ID@@"
 RECORDED_LAUNCHER="$(cat "$STATE_DIR/launcher" 2>/dev/null || true)"
 # Another desktop with the same connection details launched this server.
 if [ -n "$LAUNCHER_ID" ] && [ -n "$RECORDED_LAUNCHER" ] && [ "$RECORDED_LAUNCHER" != "$LAUNCHER_ID" ]; then
@@ -1108,7 +1108,7 @@ if [ -n "$LAUNCHER_ID" ] && [ -n "$RECORDED_LAUNCHER" ] && [ "$RECORDED_LAUNCHER
 fi
 REMOTE_MANAGED="$(cat "$MANAGED_FILE" 2>/dev/null || true)"
 REMOTE_PID="$(cat "$PID_FILE" 2>/dev/null || true)"
-@@NOWO_MANAGED_SERVER_RUNNING_SCRIPT@@
+@@BETTER_MANAGED_SERVER_RUNNING_SCRIPT@@
 if [ "$REMOTE_MANAGED" != "external" ] && managed_server_running "$REMOTE_PID"; then
   kill "$REMOTE_PID" 2>/dev/null || true
   WAIT_COUNT=0
@@ -1118,7 +1118,7 @@ if [ "$REMOTE_MANAGED" != "external" ] && managed_server_running "$REMOTE_PID"; 
     sleep 0.1
   done
   if managed_server_running "$REMOTE_PID"; then
-    printf 'Remote Nowo server with PID %s did not stop within 2 seconds. Its ownership files were kept.\\n' "$REMOTE_PID" >&2
+    printf 'Remote Better server with PID %s did not stop within 2 seconds. Its ownership files were kept.\\n' "$REMOTE_PID" >&2
     exit 1
   fi
 fi
@@ -1127,7 +1127,7 @@ printf '{"stopped":true}\\n'
 `;
 
 const REMOTE_LOG_TAIL_SCRIPT = `set -eu
-STATE_DIR="$HOME/.nowocodexd/ssh-launch/@@NOWO_STATE_KEY@@"
+STATE_DIR="$HOME/.bettercode/ssh-launch/@@BETTER_STATE_KEY@@"
 LOG_FILE="$STATE_DIR/server.log"
 if [ -f "$LOG_FILE" ]; then
   tail -n 80 "$LOG_FILE" 2>/dev/null || true
@@ -1139,7 +1139,7 @@ export class SshInvalidArchiveVersionError extends Schema.TaggedError<SshInvalid
   { archiveVersion: Schema.String },
 ) {
   override get message(): string {
-    return `'${this.archiveVersion}' is not an exact nowo version and cannot name a runtime directory.`;
+    return `'${this.archiveVersion}' is not an exact better version and cannot name a runtime directory.`;
   }
 }
 
@@ -1154,11 +1154,11 @@ export class SshMissingRunnerError extends Schema.TaggedError<SshMissingRunnerEr
   {},
 ) {
   override get message(): string {
-    return "A remote nowo runner needs an archive version or a node script path.";
+    return "A remote better runner needs an archive version or a node script path.";
   }
 }
 
-export function buildRemoteNowoRunnerScript(input?: RemoteNowoRunnerOptions): string {
+export function buildRemoteBetterRunnerScript(input?: RemoteBetterRunnerOptions): string {
   const nodeScriptPath = input?.nodeScriptPath?.trim() || "";
   const archiveVersion = input?.archiveVersion?.trim() || "";
   if (nodeScriptPath === "" && archiveVersion === "") {
@@ -1173,55 +1173,55 @@ export function buildRemoteNowoRunnerScript(input?: RemoteNowoRunnerOptions): st
   );
   return stripTrailingNewlines(
     applyScriptPlaceholders(REMOTE_RUNNER_SCRIPT, {
-      NOWO_NODE_SCRIPT_PATH: shellSingleQuote(nodeScriptPath),
-      NOWO_ARCHIVE_VERSION: shellSingleQuote(archiveVersion),
-      NOWO_RELEASE_BASE_URL: shellSingleQuote(releaseBaseUrl),
-      NOWO_ARCHIVE_LOCK_WAIT_SECONDS: String(REMOTE_ARCHIVE_LOCK_WAIT_SECONDS),
-      NOWO_ARCHIVE_DOWNLOAD_SECONDS: String(REMOTE_ARCHIVE_DOWNLOAD_SECONDS),
-      NOWO_ARCHIVE_CHECKSUMS_SECONDS: String(REMOTE_ARCHIVE_CHECKSUMS_SECONDS),
-      NOWO_NODE_ENV_SCRIPT: buildRemoteNodeEnvScript(input),
+      BETTER_NODE_SCRIPT_PATH: shellSingleQuote(nodeScriptPath),
+      BETTER_ARCHIVE_VERSION: shellSingleQuote(archiveVersion),
+      BETTER_RELEASE_BASE_URL: shellSingleQuote(releaseBaseUrl),
+      BETTER_ARCHIVE_LOCK_WAIT_SECONDS: String(REMOTE_ARCHIVE_LOCK_WAIT_SECONDS),
+      BETTER_ARCHIVE_DOWNLOAD_SECONDS: String(REMOTE_ARCHIVE_DOWNLOAD_SECONDS),
+      BETTER_ARCHIVE_CHECKSUMS_SECONDS: String(REMOTE_ARCHIVE_CHECKSUMS_SECONDS),
+      BETTER_NODE_ENV_SCRIPT: buildRemoteNodeEnvScript(input),
     }),
   );
 }
 
-export function buildRemoteNodeEnvScript(input?: RemoteNowoRunnerOptions): string {
+export function buildRemoteNodeEnvScript(input?: RemoteBetterRunnerOptions): string {
   return stripTrailingNewlines(
     applyScriptPlaceholders(REMOTE_NODE_ENV_SCRIPT, {
-      NOWO_NODE_ENGINE_RANGE: shellSingleQuote(input?.nodeEngineRange?.trim() || ""),
-      NOWO_NODE_ENGINE_CHECK_SCRIPT: stripTrailingNewlines(buildRemoteNodeEngineCheckScript()),
+      BETTER_NODE_ENGINE_RANGE: shellSingleQuote(input?.nodeEngineRange?.trim() || ""),
+      BETTER_NODE_ENGINE_CHECK_SCRIPT: stripTrailingNewlines(buildRemoteNodeEngineCheckScript()),
     }),
   );
 }
 
-export function buildRemoteLaunchScript(input?: RemoteNowoRunnerOptions): string {
+export function buildRemoteLaunchScript(input?: RemoteBetterRunnerOptions): string {
   return applyScriptPlaceholders(REMOTE_LAUNCH_SCRIPT, {
-    NOWO_UPDATE_MARKER_FILE: DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE,
-    NOWO_UPDATE_TTL_MS: String(DESKTOP_UPDATE_IN_PROGRESS_TTL_MS),
-    NOWO_UPDATE_TTL_SECONDS: String(DESKTOP_UPDATE_IN_PROGRESS_TTL_MS / 1000),
-    NOWO_ARCHIVE_MODE: isNodeScriptRunner(input) ? "0" : "1",
-    NOWO_NODE_ENV_SCRIPT: buildRemoteNodeEnvScript(input),
-    NOWO_RUNNER_SCRIPT: stripTrailingNewlines(buildRemoteNowoRunnerScript(input)),
-    NOWO_PICK_PORT_SCRIPT: stripTrailingNewlines(REMOTE_PICK_PORT_SCRIPT),
-    NOWO_WAIT_READY_SCRIPT: stripTrailingNewlines(REMOTE_WAIT_READY_SCRIPT),
-    NOWO_MANAGED_SERVER_RUNNING_SCRIPT: REMOTE_MANAGED_SERVER_RUNNING_SCRIPT,
-    NOWO_ENSURE_NOWO_HOME_SCRIPT: REMOTE_ENSURE_NOWO_HOME_SCRIPT,
-    NOWO_DEFAULT_REMOTE_PORT: String(DEFAULT_REMOTE_PORT),
-    NOWO_REMOTE_PORT_SCAN_WINDOW: String(REMOTE_PORT_SCAN_WINDOW),
-    NOWO_READY_TIMEOUT_MS: String(REMOTE_READY_TIMEOUT_MS),
-    NOWO_READY_TIMEOUT_SECONDS: String(REMOTE_READY_TIMEOUT_MS / 1000),
-    NOWO_REUSE_READY_TIMEOUT_MS: String(REMOTE_REUSE_READY_TIMEOUT_MS),
-    NOWO_READY_PROBE_TIMEOUT_MS: String(SSH_READY_PROBE_TIMEOUT_MS),
-    NOWO_PID_EXIT_WAIT_TICKS: String(REMOTE_PID_EXIT_WAIT_MS / 100),
-    NOWO_LAUNCH_LOCK_WAIT_SECONDS: String(REMOTE_LAUNCH_LOCK_WAIT_SECONDS),
-    NOWO_RUNTIME_RECORD_WAIT_SECONDS: String(REMOTE_RUNTIME_RECORD_WAIT_SECONDS),
+    BETTER_UPDATE_MARKER_FILE: DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE,
+    BETTER_UPDATE_TTL_MS: String(DESKTOP_UPDATE_IN_PROGRESS_TTL_MS),
+    BETTER_UPDATE_TTL_SECONDS: String(DESKTOP_UPDATE_IN_PROGRESS_TTL_MS / 1000),
+    BETTER_ARCHIVE_MODE: isNodeScriptRunner(input) ? "0" : "1",
+    BETTER_NODE_ENV_SCRIPT: buildRemoteNodeEnvScript(input),
+    BETTER_RUNNER_SCRIPT: stripTrailingNewlines(buildRemoteBetterRunnerScript(input)),
+    BETTER_PICK_PORT_SCRIPT: stripTrailingNewlines(REMOTE_PICK_PORT_SCRIPT),
+    BETTER_WAIT_READY_SCRIPT: stripTrailingNewlines(REMOTE_WAIT_READY_SCRIPT),
+    BETTER_MANAGED_SERVER_RUNNING_SCRIPT: REMOTE_MANAGED_SERVER_RUNNING_SCRIPT,
+    BETTER_ENSURE_BETTER_HOME_SCRIPT: REMOTE_ENSURE_BETTER_HOME_SCRIPT,
+    BETTER_DEFAULT_REMOTE_PORT: String(DEFAULT_REMOTE_PORT),
+    BETTER_REMOTE_PORT_SCAN_WINDOW: String(REMOTE_PORT_SCAN_WINDOW),
+    BETTER_READY_TIMEOUT_MS: String(REMOTE_READY_TIMEOUT_MS),
+    BETTER_READY_TIMEOUT_SECONDS: String(REMOTE_READY_TIMEOUT_MS / 1000),
+    BETTER_REUSE_READY_TIMEOUT_MS: String(REMOTE_REUSE_READY_TIMEOUT_MS),
+    BETTER_READY_PROBE_TIMEOUT_MS: String(SSH_READY_PROBE_TIMEOUT_MS),
+    BETTER_PID_EXIT_WAIT_TICKS: String(REMOTE_PID_EXIT_WAIT_MS / 100),
+    BETTER_LAUNCH_LOCK_WAIT_SECONDS: String(REMOTE_LAUNCH_LOCK_WAIT_SECONDS),
+    BETTER_RUNTIME_RECORD_WAIT_SECONDS: String(REMOTE_RUNTIME_RECORD_WAIT_SECONDS),
   });
 }
 
-function buildRemotePairingScript(stateKey: string, input?: RemoteNowoRunnerOptions): string {
+function buildRemotePairingScript(stateKey: string, input?: RemoteBetterRunnerOptions): string {
   return applyScriptPlaceholders(REMOTE_PAIRING_SCRIPT, {
-    NOWO_STATE_KEY: stateKey,
-    NOWO_ENSURE_NOWO_HOME_SCRIPT: REMOTE_ENSURE_NOWO_HOME_SCRIPT,
-    NOWO_RUNNER_SCRIPT: stripTrailingNewlines(buildRemoteNowoRunnerScript(input)),
+    BETTER_STATE_KEY: stateKey,
+    BETTER_ENSURE_BETTER_HOME_SCRIPT: REMOTE_ENSURE_BETTER_HOME_SCRIPT,
+    BETTER_RUNNER_SCRIPT: stripTrailingNewlines(buildRemoteBetterRunnerScript(input)),
   });
 }
 
@@ -1231,15 +1231,15 @@ const validLauncherId = (launcherId: string | null | undefined) =>
 
 function buildRemoteStopScript(stateKey: string, launcherId: string | null): string {
   return applyScriptPlaceholders(REMOTE_STOP_SCRIPT, {
-    NOWO_STATE_KEY: stateKey,
-    NOWO_LAUNCHER_ID: launcherId ?? "",
-    NOWO_MANAGED_SERVER_RUNNING_SCRIPT: REMOTE_MANAGED_SERVER_RUNNING_SCRIPT,
+    BETTER_STATE_KEY: stateKey,
+    BETTER_LAUNCHER_ID: launcherId ?? "",
+    BETTER_MANAGED_SERVER_RUNNING_SCRIPT: REMOTE_MANAGED_SERVER_RUNNING_SCRIPT,
   });
 }
 
 function buildRemoteLogTailScript(stateKey: string): string {
   return applyScriptPlaceholders(REMOTE_LOG_TAIL_SCRIPT, {
-    NOWO_STATE_KEY: stateKey,
+    BETTER_STATE_KEY: stateKey,
   });
 }
 
@@ -1257,7 +1257,7 @@ export const launchOrReuseRemoteServer = Effect.fn("ssh/tunnel.launchOrReuseRemo
   function* (
     target: DesktopSshEnvironmentTarget,
     input?: SshAuth.SshAuthOptions,
-    runner?: RemoteNowoRunnerOptions,
+    runner?: RemoteBetterRunnerOptions,
     launcherId?: string | null,
   ): Effect.fn.Return<
     { readonly remotePort: number; readonly remoteServerKind: "external" | "managed" | null },
@@ -1320,7 +1320,7 @@ export const launchOrReuseRemoteServer = Effect.fn("ssh/tunnel.launchOrReuseRemo
 export const issueRemotePairingToken = Effect.fn("ssh/tunnel.issueRemotePairingToken")(function* (
   target: DesktopSshEnvironmentTarget,
   input?: SshAuth.SshAuthOptions,
-  runner?: RemoteNowoRunnerOptions,
+  runner?: RemoteBetterRunnerOptions,
 ): Effect.fn.Return<
   {
     readonly credential: string;
@@ -2005,7 +2005,7 @@ const makeSshEnvironmentManager = Effect.fn("ssh/tunnel.SshEnvironmentManager.ma
   const createTunnelEntry = Effect.fn("ssh/tunnel.ensureTunnelEntry.create")(function* (input: {
     readonly key: string;
     readonly resolvedTarget: DesktopSshEnvironmentTarget;
-    readonly runner?: RemoteNowoRunnerOptions;
+    readonly runner?: RemoteBetterRunnerOptions;
   }): Effect.fn.Return<SshTunnelEntry, SshEnvironmentEffectError, SshEnvironmentEffectContext> {
     yield* Effect.logDebug("ssh.environment.tunnel.create.start", {
       ...sshTargetLogFields(input.resolvedTarget),
@@ -2143,7 +2143,7 @@ const makeSshEnvironmentManager = Effect.fn("ssh/tunnel.SshEnvironmentManager.ma
   const ensureTunnelEntry = Effect.fn("ssh/tunnel.ensureTunnelEntry")(function* (
     key: string,
     resolvedTarget: DesktopSshEnvironmentTarget,
-    runner?: RemoteNowoRunnerOptions,
+    runner?: RemoteBetterRunnerOptions,
   ): Effect.fn.Return<SshTunnelEntry, SshEnvironmentEffectError, SshEnvironmentEffectContext> {
     const entry = tunnels.get(key) ?? null;
 
@@ -2373,7 +2373,7 @@ const makeSshEnvironmentManager = Effect.fn("ssh/tunnel.SshEnvironmentManager.ma
 export class SshEnvironmentManager extends Context.Service<
   SshEnvironmentManager,
   SshEnvironmentManagerShape
->()("@nowo-code-xd/ssh/tunnel/SshEnvironmentManager") {
+>()("@better-code/ssh/tunnel/SshEnvironmentManager") {
   static readonly layer = (options: SshEnvironmentManagerOptions = {}) =>
     Layer.effect(SshEnvironmentManager, makeSshEnvironmentManager(options));
 }

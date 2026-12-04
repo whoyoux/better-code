@@ -1,1 +1,1 @@
-export * from "@nowo-code-xd/shared/textDirection";
+export * from "@better-code/shared/textDirection";

@@ -1,5 +1,5 @@
 import { assert } from "@effect/vitest";
-import type { ProviderReplayTranscript } from "@nowo-code-xd/contracts";
+import type { ProviderReplayTranscript } from "@better-code/contracts";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import { assertThreadRollbackOutput } from "../thread_rollback/codex_output.ts";

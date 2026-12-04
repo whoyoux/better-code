@@ -8,8 +8,8 @@ import {
   type DesktopUpdateChannel,
   type DesktopUpdateCheckResult,
   type DesktopUpdateState,
-} from "@nowo-code-xd/contracts";
-import { errorTag } from "@nowo-code-xd/shared/observability";
+} from "@better-code/contracts";
+import { errorTag } from "@better-code/shared/observability";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -45,8 +45,8 @@ import {
   normalizeDesktopUpdateReleaseNotes,
   releaseNotesOfOfferedVersion,
 } from "./releaseNotes.ts";
-import { desktopUpdateChannelOf } from "@nowo-code-xd/shared/cliRelease";
-import { compareSemverVersions } from "@nowo-code-xd/shared/semver";
+import { desktopUpdateChannelOf } from "@better-code/shared/cliRelease";
+import { compareSemverVersions } from "@better-code/shared/semver";
 import {
   createInitialDesktopUpdateState,
   reduceDesktopUpdateStateOnCheckFailure,
@@ -227,7 +227,7 @@ export class DesktopUpdates extends Context.Service<
       expectedVersion: string,
     ) => Effect.Effect<DesktopPreparedUpdateInstallResult>;
   }
->()("@nowo-code-xd/desktop/updates/DesktopUpdates") {}
+>()("@better-code/desktop/updates/DesktopUpdates") {}
 
 const {
   logInfo: logUpdaterInfo,
@@ -368,7 +368,7 @@ function getAutoUpdateDisabledReason(args: {
     return "Automatic updates are only available in packaged production builds.";
   }
   if (args.disabledByEnv) {
-    return "Automatic updates are disabled by the NOWOCODEXD_DISABLE_AUTO_UPDATE setting.";
+    return "Automatic updates are disabled by the BETTERCODE_DISABLE_AUTO_UPDATE setting.";
   }
   if (args.platform === "linux" && !args.appImage && !args.isDebPackage) {
     return "Automatic updates on Linux require the AppImage or the .deb package.";
@@ -1465,7 +1465,7 @@ export const make = Effect.gen(function* () {
       if (Option.isSome(channelBlockedReason(nextChannel))) {
         return yield* new DesktopUpdateChannelManagedError({
           channel: nextChannel,
-          policyMessage: policy.message ?? "Your administrator manages Nowo Code updates.",
+          policyMessage: policy.message ?? "Your administrator manages Better Code updates.",
         });
       }
       // A background check holds the updater only briefly, so wait it out instead of refusing.

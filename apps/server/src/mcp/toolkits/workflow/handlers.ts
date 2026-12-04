@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@nowo-code-xd/contracts";
+import { OrchestratorMcpFailure } from "@better-code/contracts";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 
@@ -18,7 +18,7 @@ const isRead = (action: string): action is (typeof WORKFLOW_READ_ACTIONS)[number
   (WORKFLOW_READ_ACTIONS as ReadonlyArray<string>).includes(action);
 
 export const layer = McpToolAccess.toLayer(WorkflowToolkit, {
-  nowo_workflow: McpToolAccess.either(
+  better_workflow: McpToolAccess.either(
     (input) => isRead(input.action),
     McpToolAccess.reads((input) =>
       Effect.gen(function* () {

@@ -1,4 +1,4 @@
-import { CommandId, type ModelSelection, type ThreadId } from "@nowo-code-xd/contracts";
+import { CommandId, type ModelSelection, type ThreadId } from "@better-code/contracts";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -9,7 +9,7 @@ import {
   type EnvironmentId,
   type OrchestrationV2ShellSnapshot,
   type OrchestrationV2ThreadShell,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import { createOptimisticThreadLifecycle } from "./threadLifecycle.ts";
 import {

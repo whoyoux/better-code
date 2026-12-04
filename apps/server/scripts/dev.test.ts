@@ -7,7 +7,7 @@ import * as NodeReadline from "node:readline";
 import * as NodeURL from "node:url";
 
 import { afterEach, expect, it } from "@effect/vitest";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 
 const cleanups: Array<() => Promise<void>> = [];
 afterEach(async () => {
@@ -15,7 +15,7 @@ afterEach(async () => {
 });
 
 const launch = (files: Record<string, string>) => {
-  const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "nowo-dev-watch-"));
+  const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "better-dev-watch-"));
   for (const [file, content] of Object.entries({ ...files, "package.json": '{"type":"module"}' })) {
     NodeFS.mkdirSync(NodePath.dirname(NodePath.join(root, file)), { recursive: true });
     NodeFS.writeFileSync(NodePath.join(root, file), content);

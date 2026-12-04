@@ -6,18 +6,18 @@ import type {
   PullRequestSummary,
   ScopedThreadRef,
   ThreadPullRequestLink,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   sourceControlClients,
   UNKNOWN_SOURCE_CONTROL_CLIENT,
-} from "@nowo-code-xd/client-runtime/source-control-clients";
+} from "@better-code/client-runtime/source-control-clients";
 import {
   type PullRequestListLine,
   pullRequestListLines,
   resolveThreadPullRequestChains,
   visibleThreadPullRequests,
-} from "@nowo-code-xd/client-runtime/thread-pull-requests";
-import { canStartThreadPullRequestWatch } from "@nowo-code-xd/client-runtime/thread-pull-request-compatibility";
+} from "@better-code/client-runtime/thread-pull-requests";
+import { canStartThreadPullRequestWatch } from "@better-code/client-runtime/thread-pull-request-compatibility";
 import {
   ArrowUpRightIcon,
   EyeIcon,

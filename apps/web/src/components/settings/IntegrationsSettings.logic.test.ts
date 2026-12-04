@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vite-plus/test";
-import { type EnvironmentId, managedPolicyDeniedMessage } from "@nowo-code-xd/contracts";
+import { type EnvironmentId, managedPolicyDeniedMessage } from "@better-code/contracts";
 
 import {
   clearBrowserProfileData,
@@ -76,7 +76,7 @@ describe("importPolicyRefusal", () => {
       }),
     ).toBe(denied);
     const unreadable =
-      "The managed policy at C:\\Program Files\\NowoCode\\policy.json could not be read, so importing browser cookies is not allowed.";
+      "The managed policy at C:\\Program Files\\BetterCode\\policy.json could not be read, so importing browser cookies is not allowed.";
     expect(importPolicyRefusal({ message: `Error: ${unreadable}` })).toBe(unreadable);
   });
 

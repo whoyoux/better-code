@@ -2,17 +2,17 @@
 // The DOM lib types the function this scenario runs in the page.
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 const LINES = ["Plan", "   Step one", "   Step two", "        Detail a", "        Detail b"];
 
 test(
   "A sent message shows the spaces typed at the start of its lines",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
-    const thread = await nowo.thread({ project, title: "Outline", messages: ["Start"] });
-    await nowo.open(thread);
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
+    const thread = await better.thread({ project, title: "Outline", messages: ["Start"] });
+    await better.open(thread);
 
     const composer = screen.getByRole("textbox");
     for (const [index, line] of LINES.entries()) {

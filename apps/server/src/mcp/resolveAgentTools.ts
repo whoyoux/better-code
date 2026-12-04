@@ -9,11 +9,11 @@ import {
   type ServerProvider,
   type ServerSettings,
   type ThreadToolOverrides,
-} from "@nowo-code-xd/contracts";
-import { applyThreadToolOverrides, isSkillDisabled } from "@nowo-code-xd/shared/agentTools";
-import { resolveProjectSettings } from "@nowo-code-xd/shared/projectSettings";
+} from "@better-code/contracts";
+import { applyThreadToolOverrides, isSkillDisabled } from "@better-code/shared/agentTools";
+import { resolveProjectSettings } from "@better-code/shared/projectSettings";
 
-import type { McpProviderSessionTools } from "@nowo-code-xd/provider-core/server/mcpSession";
+import type { McpProviderSessionTools } from "@better-code/provider-core/server/mcpSession";
 
 /**
  * A thread's tools from secret-materialized settings: project overrides, then
@@ -54,7 +54,7 @@ const byName = (left: { readonly name: string }, right: { readonly name: string 
 /**
  * What a thread's sessions get, for a client to show. Skills come from the
  * providers' own scans; one a provider's config already turns off is left out,
- * since Nowo can only add "off" rules.
+ * since Better can only add "off" rules.
  */
 export function listAgentTools(input: {
   readonly settings: ServerSettings;

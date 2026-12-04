@@ -3,12 +3,12 @@ import type {
   BrowserImportResult,
   BrowserImportSource,
   BrowserImportUnavailableReason,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   BrowserImportFailureReason,
   type ManagedPolicyDocument,
   managedPolicyDeniedMessage,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Context from "effect/Context";
 import type { Session } from "electron";
 import * as Effect from "effect/Effect";
@@ -19,8 +19,8 @@ import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import { ChildProcessSpawner } from "effect/process";
 
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import type { ManagedPolicyFileError } from "@nowo-code-xd/shared/managedPolicyFile";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import type { ManagedPolicyFileError } from "@better-code/shared/managedPolicyFile";
 
 import * as DesktopManagedPolicy from "../../app/DesktopManagedPolicy.ts";
 import * as BrowserSession from "../BrowserSession.ts";
@@ -125,7 +125,7 @@ export class BrowserImport extends Context.Service<
       readonly namespace?: BrowserSession.BrowserSessionPartitionNamespace;
     }) => Effect.Effect<BrowserImportResult, BrowserImportFailedError | BrowserImportPolicyError>;
   }
->()("@nowo-code-xd/desktop/preview/BrowserImport/BrowserImport") {}
+>()("@better-code/desktop/preview/BrowserImport/BrowserImport") {}
 
 const unavailableReason = Effect.fn("BrowserImport.unavailableReason")(function* (
   definition: BrowserImportSourceDefinition,

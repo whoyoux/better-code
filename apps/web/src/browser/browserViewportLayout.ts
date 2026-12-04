@@ -4,7 +4,7 @@ import {
   PREVIEW_VIEWPORT_MIN_DIMENSION,
   type PreviewViewportSetting,
   type PreviewViewportSize,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 export interface BrowserViewportLayout {
   readonly canvasWidth: number;

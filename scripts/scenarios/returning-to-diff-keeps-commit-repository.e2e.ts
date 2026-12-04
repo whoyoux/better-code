@@ -1,19 +1,19 @@
-import { CommandId, EnvironmentHttpApi } from "@nowo-code-xd/contracts";
+import { CommandId, EnvironmentHttpApi } from "@better-code/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import { FetchHttpClient } from "effect/http";
 import * as HttpApiClient from "effect/http-api/HttpApiClient";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./nowo.ts";
+import { makeState, runPromise, test, WEB } from "./better.ts";
 
 test(
   "Returning to Diff keeps the selected commit in its repository",
   WEB,
-  async ({ nowo, app, screen }) => {
-    const project = await nowo.project("demo");
+  async ({ better, app, screen }) => {
+    const project = await better.project("demo");
     const repository = `${project}/../api`;
     const git = (...args: string[]) => run("git", args, { cwd: repository });
     await runPromise(
@@ -43,11 +43,11 @@ test(
         yield* commit("Add API notes");
       }),
     );
-    await nowo.open("/");
+    await better.open("/");
     await screen.getByRole("textbox").waitFor();
     await runPromise(
       Effect.gen(function* () {
-        const { stdout } = yield* makeState(NOWO_HOME).cli([
+        const { stdout } = yield* makeState(BETTER_HOME).cli([
           "auth",
           "session",
           "issue",
@@ -69,13 +69,13 @@ test(
         });
       }).pipe(Effect.provide(FetchHttpClient.layer)),
     );
-    const thread = await nowo.thread({
+    const thread = await better.thread({
       project,
       title: "Inspect API history",
       messages: ["first"],
     });
 
-    await nowo.open(thread);
+    await better.open(thread);
 
     await screen.getByRole("button", "Toggle right panel", { exact: true }).tap();
     await screen.getByRole("button", "Files F", { exact: true }).tap();

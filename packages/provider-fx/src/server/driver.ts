@@ -1,6 +1,6 @@
-import { TextGenerationError } from "@nowo-code-xd/contracts";
+import { TextGenerationError } from "@better-code/contracts";
 import { FxSettings } from "../settings.ts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -9,37 +9,37 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderHost from "@nowo-code-xd/provider-core/server/ProviderHost";
-import * as ProviderLatestVersions from "@nowo-code-xd/provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@better-code/provider-core/server/ProviderHost";
+import * as ProviderLatestVersions from "@better-code/provider-core/server/ProviderLatestVersions";
 import { type FxAdapterV2DriverEnv, makeFxAdapterV2Driver } from "./adapter.ts";
-import { ProviderDriverError } from "@nowo-code-xd/provider-core/server/errors";
+import { ProviderDriverError } from "@better-code/provider-core/server/errors";
 import {
   buildInitialFxProviderSnapshot,
   checkFxProviderStatus,
   readFxDefaultChoice,
 } from "./status.ts";
-import { makeManagedServerProvider } from "@nowo-code-xd/provider-core/server/managedProvider";
+import { makeManagedServerProvider } from "@better-code/provider-core/server/managedProvider";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@nowo-code-xd/provider-core/server/driver";
-import { withInstanceIdentity } from "@nowo-code-xd/provider-core/server/instanceIdentity";
-import { mergeProviderInstanceEnvironment } from "@nowo-code-xd/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@nowo-code-xd/provider-core/server/pathExpansion";
+} from "@better-code/provider-core/server/driver";
+import { withInstanceIdentity } from "@better-code/provider-core/server/instanceIdentity";
+import { mergeProviderInstanceEnvironment } from "@better-code/provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@better-code/provider-core/server/pathExpansion";
 import { discoverFxSkills } from "./skills.ts";
 import {
   enrichProviderSnapshotWithVersionAdvisory,
   makeCachedProviderMaintenanceResolution,
   resolveProviderMaintenanceCapabilitiesEffect,
-} from "@nowo-code-xd/provider-core/server/maintenanceResolver";
+} from "@better-code/provider-core/server/maintenanceResolver";
 import { fetchLatestFxVersion, makeFxMaintenance } from "./maintenance.ts";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@nowo-code-xd/provider-core/server/snapshotSettings";
-import type { ProviderTextGeneration } from "@nowo-code-xd/provider-core/server/textGeneration";
+} from "@better-code/provider-core/server/snapshotSettings";
+import type { ProviderTextGeneration } from "@better-code/provider-core/server/textGeneration";
 import { FX_DRIVER_KIND } from "./acpSupport.ts";
 
 const decodeFxSettings = Schema.decodeSync(FxSettings);

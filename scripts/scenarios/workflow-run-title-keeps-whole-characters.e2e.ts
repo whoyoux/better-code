@@ -3,28 +3,28 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./better.ts";
 
 const KEPT = "a".repeat(199);
 // The emoji's two UTF-16 units straddle unit 200, where the server cuts a run's title.
-const DEFINITION = `export default Nowo.workflow("titled", { version: 1, payload: Schema.Struct({}) },
+const DEFINITION = `export default Better.workflow("titled", { version: 1, payload: Schema.Struct({}) },
   Effect.fn(function* () {
-    yield* Nowo.title("${KEPT}😀 and the rest of the title");
+    yield* Better.title("${KEPT}😀 and the rest of the title");
   }));
 `;
 
 test(
   "A long workflow run title ends without a broken character",
   WEB,
-  async ({ nowo, app, screen }) => {
+  async ({ better, app, screen }) => {
     const definition = await runPromise(
-      Effect.map(Path.Path, (path) => path.join(NOWO_HOME, "workflows/titled.ts")),
+      Effect.map(Path.Path, (path) => path.join(BETTER_HOME, "workflows/titled.ts")),
     );
     const workflowsOn = (on: boolean) =>
       runPromise(
         Effect.gen(function* () {
-          const client = yield* rpcClient(NOWO_HOME, app.baseUrl ?? "");
+          const client = yield* rpcClient(BETTER_HOME, app.baseUrl ?? "");
           yield* client["server.updateSettings"]({ patch: { workflowsEnabled: on } });
         }).pipe(Effect.scoped),
       );
@@ -37,13 +37,13 @@ test(
           yield* fs.writeFileString(definition, DEFINITION);
         }),
       );
-      await nowo.project("demo");
+      await better.project("demo");
       await workflowsOn(true);
       const started = await runPromise(
-        makeState(NOWO_HOME).cli(["workflow", "start", "titled", "--key", "one", "--json"]),
+        makeState(BETTER_HOME).cli(["workflow", "start", "titled", "--key", "one", "--json"]),
       );
       const { run } = JSON.parse(started.stdout);
-      await nowo.open(`/workflows?run=${run.runId}`);
+      await better.open(`/workflows?run=${run.runId}`);
 
       // Until the title activity commits, the heading is the workflow's name and key.
       const heading = screen.getByRole("heading", KEPT, { exact: false });

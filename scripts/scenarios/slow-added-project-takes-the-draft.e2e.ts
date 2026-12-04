@@ -1,13 +1,13 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "A newly added project takes the draft when the project list updates late",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
-    const workspace = await nowo.project("demo", { "next/README.md": "" });
+  async ({ better, app, screen, browser }) => {
+    const workspace = await better.project("demo", { "next/README.md": "" });
     await browser.addInitScript(() => {
       let creating: { requestId: string; projectId: string } | undefined;
       const reply = Promise.withResolvers<void>();
@@ -84,7 +84,7 @@ test(
       } as typeof WebSocket.prototype.addEventListener;
     });
 
-    await nowo.open();
+    await better.open();
     const composer = screen.getByRole("textbox");
     const draftText = "Plan the next project";
     await composer.fill(draftText);
@@ -96,7 +96,7 @@ test(
 
     const created = browser.locator("html[data-created-project]");
     await created.waitFor();
-    nowo.trackProject((await created.getAttribute("data-created-project"))!);
+    better.trackProject((await created.getAttribute("data-created-project"))!);
     await browser.locator("[data-command-palette]").waitFor({ state: "hidden" });
     await browser.evaluate(() => {
       document.dispatchEvent(new Event("release-project-update"));

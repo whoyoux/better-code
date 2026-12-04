@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { BrowserImportSource } from "@nowo-code-xd/contracts";
+import type { BrowserImportSource } from "@better-code/contracts";
 
 import {
   initialWizardStep,

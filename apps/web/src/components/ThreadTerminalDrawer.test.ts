@@ -5,7 +5,7 @@ import {
   EMPTY_TERMINAL_BUFFER_STATE,
   INITIAL_TERMINAL_OUTPUT_CURSOR,
   nextTerminalAttachSeedState,
-} from "@nowo-code-xd/client-runtime/state/terminal";
+} from "@better-code/client-runtime/state/terminal";
 
 import {
   shouldHandleTerminalExit,

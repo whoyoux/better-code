@@ -1,15 +1,15 @@
 export type LoopbackAuthorizationStage = "dev" | "nightly" | "latest";
 
-declare const __NOWOCODEXD_BUILD_CHANNEL__: "nightly" | "latest" | undefined;
+declare const __BETTERCODE_BUILD_CHANNEL__: "nightly" | "latest" | undefined;
 
 function resolveLoopbackAuthorizationStage(): LoopbackAuthorizationStage {
-  return typeof __NOWOCODEXD_BUILD_CHANNEL__ === "undefined" ? "dev" : __NOWOCODEXD_BUILD_CHANNEL__;
+  return typeof __BETTERCODE_BUILD_CHANNEL__ === "undefined" ? "dev" : __BETTERCODE_BUILD_CHANNEL__;
 }
 
 const stageBrands = {
-  dev: "Nowo Code (Dev)",
-  nightly: "Nowo Code (Nightly)",
-  latest: "Nowo Code",
+  dev: "Better Code (Dev)",
+  nightly: "Better Code (Nightly)",
+  latest: "Better Code",
 } as const satisfies Record<LoopbackAuthorizationStage, string>;
 
 export function renderLoopbackAuthorizationCompleteHtml(
@@ -23,7 +23,7 @@ export function renderLoopbackAuthorizationCompleteHtml(
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Nowo Connect authorization complete</title>
+    <title>Better Connect authorization complete</title>
     <style>
       :root {
         color-scheme: light dark;
@@ -147,7 +147,7 @@ export function renderLoopbackAuthorizationCompleteHtml(
       <section class="content">
         <p class="eyebrow">Browser authorization complete</p>
         <h1>You're connected</h1>
-        <p class="description">Return to your terminal to finish setting up Nowo Connect. You can close this window.</p>
+        <p class="description">Return to your terminal to finish setting up Better Connect. You can close this window.</p>
       </section>
     </main>
   </body>

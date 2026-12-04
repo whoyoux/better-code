@@ -1,26 +1,26 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Pasting a padded website link keeps its thread URL label",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
-    const linked = await nowo.thread({
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
+    const linked = await better.thread({
       project,
       title: "Release checklist",
       messages: ["Draft the checklist"],
     });
-    const target = await nowo.thread({ project, title: "Release notes", messages: ["Start"] });
-    await nowo.open(target);
+    const target = await better.thread({ project, title: "Release notes", messages: ["Start"] });
+    await better.open(target);
     const composer = screen.getByRole("textbox");
     await composer.tap();
 
     await browser.evaluate((threadId) => {
       const environment = window.location.pathname.split("/")[1];
-      const href = `https://app.nowocodexd.invalid/threads/${environment}/${encodeURIComponent(threadId)}`;
+      const href = `https://app.bettercode.invalid/threads/${environment}/${encodeURIComponent(threadId)}`;
       const clipboardData = new DataTransfer();
       clipboardData.setData(
         "text/plain",
@@ -37,6 +37,6 @@ test(
     await chip.first().waitFor();
     await app.screenshot("pasted-website-link");
     await expect(chip).toHaveCount(1);
-    await expect(composer.getByText(/\[https:\/\/app\.nowocodexd\.codes\/threads\//)).toBeVisible();
+    await expect(composer.getByText(/\[https:\/\/app\.bettercode\.codes\/threads\//)).toBeVisible();
   },
 );

@@ -8,8 +8,8 @@ describe("resolveMarkdownMediaPreview", () => {
   });
 
   it.each([
-    ["nowocodexd:", "https:"],
-    ["nowocodexd-dev:", "https:"],
+    ["bettercode:", "https:"],
+    ["bettercode-dev:", "https:"],
     ["http:", "http:"],
     ["https:", "https:"],
   ])(

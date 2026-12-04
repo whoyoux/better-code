@@ -3,7 +3,7 @@ import {
   type ModelSelection,
   ProviderDriverKind,
   ProviderInstanceId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import { resolveProviderCatalog, type ModelManifestData } from "./ModelManifest.ts";
 import {

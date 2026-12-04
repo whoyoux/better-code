@@ -7,7 +7,7 @@ import {
   OrchestrationV2ProviderSessionJson,
   StorageCleanupReportEntry,
   trimAsciiWhitespace,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Base64Url from "effect/encoding/Base64Url";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
@@ -20,11 +20,11 @@ import type {
   StorageCleanupReport,
   TaskFolder,
   ThreadId,
-} from "@nowo-code-xd/contracts";
-import { writeFileStringAtomically } from "@nowo-code-xd/shared/atomicWrite";
-import { resolveWorktreeCleanup } from "@nowo-code-xd/shared/projectSettings";
-import { resolveWorktreeNowoHome } from "@nowo-code-xd/shared/devHome";
-import { makeDrainableWorker } from "@nowo-code-xd/shared/DrainableWorker";
+} from "@better-code/contracts";
+import { writeFileStringAtomically } from "@better-code/shared/atomicWrite";
+import { resolveWorktreeCleanup } from "@better-code/shared/projectSettings";
+import { resolveWorktreeBetterHome } from "@better-code/shared/devHome";
+import { makeDrainableWorker } from "@better-code/shared/DrainableWorker";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Layer from "effect/Layer";
@@ -67,9 +67,9 @@ import { isNonRepositoryGitStderr } from "./vcs/GitVcsDriverCore.ts";
 import { isLinkedWorktree, removeLinkedWorktree } from "./vcs/worktreeRemoval.ts";
 import * as TaskFolders from "./workspace/TaskFolders.ts";
 import { withWorkspaceLease } from "./workspace/workspaceLease.ts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as NodeSqliteClient from "@nowo-code-xd/shared/nodeSqliteClient";
-import { isNetworkPath } from "@nowo-code-xd/shared/path";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as NodeSqliteClient from "@better-code/shared/nodeSqliteClient";
+import { isNetworkPath } from "@better-code/shared/path";
 
 const decodeCleanupThread = Schema.decodeUnknownEffect(
   Schema.fromJsonString(OrchestrationV2AppThreadJson),
@@ -326,7 +326,7 @@ export class StorageCleanup extends Context.Service<
     readonly reports: Stream.Stream<StorageCleanupReport | null>;
     readonly drain: Effect.Effect<void>;
   }
->()("nowo/storageCleanup") {}
+>()("better-code/storageCleanup") {}
 
 const make = Effect.gen(function* () {
   const config = yield* ServerConfig.ServerConfig;
@@ -1049,7 +1049,7 @@ const make = Effect.gen(function* () {
             "--max-count=1",
             "HEAD",
             // Checkpoint refs hold workspace snapshots, not commits a user could lose.
-            "--exclude=refs/nowo/*",
+            "--exclude=refs/better/*",
             "--all",
             "--reflog",
             "--not",
@@ -1245,7 +1245,7 @@ const make = Effect.gen(function* () {
     // A git worktree's dev home is seeded from real data, so its threads and any
     // copied settings can point at the developer's real worktrees.
     const isWorktreeDevHome =
-      (yield* resolveWorktreeNowoHome(config.baseDir)) === path.resolve(config.baseDir);
+      (yield* resolveWorktreeBetterHome(config.baseDir)) === path.resolve(config.baseDir);
     for (const directory of isWorktreeDevHome
       ? [config.worktreesDir]
       : managedWorktreesDirectories(
@@ -2077,7 +2077,7 @@ const make = Effect.gen(function* () {
   ) {
     if (days === null || !(yield* fs.exists(root))) return removed;
     const deletedThreadLogs = rotatedLogs ? yield* deletedThreadProviderLogs(root) : new Set();
-    // A symlinked parent (a linked Nowo home) is fine; a symlinked folder is not.
+    // A symlinked parent (a linked Better home) is fine; a symlinked folder is not.
     const realRoot = yield* fs.realPath(root);
     const realParent = yield* fs.realPath(path.dirname(root));
     if (realRoot !== path.join(realParent, path.basename(root))) return removed;
@@ -2150,8 +2150,8 @@ const make = Effect.gen(function* () {
     const targets = new Map<string, Set<string>>();
     for (const row of rows) {
       // Derive ownership from tombstones, never from absence in this database:
-      // another Nowo home can own refs in the same Git repository.
-      const prefixes = [`refs/nowo/checkpoints/${Base64Url.encode(row.threadId)}/turn/`];
+      // another Better home can own refs in the same Git repository.
+      const prefixes = [`refs/better/checkpoints/${Base64Url.encode(row.threadId)}/turn/`];
       if (row.scopeId !== null) {
         prefixes.push(
           (yield* checkpointRefForScopeOrdinal({
@@ -2199,7 +2199,7 @@ const make = Effect.gen(function* () {
         const patterns =
           prefixes.size <= 64
             ? [...prefixes].map((prefix) => prefix.slice(0, -1))
-            : ["refs/nowo/checkpoints/", "refs/nowo/orchestration-v2/checkpoints/"];
+            : ["refs/better/checkpoints/", "refs/better/orchestration-v2/checkpoints/"];
         const result = yield* git.execute({
           operation: "StorageCleanup.listCheckpointRefs",
           cwd,

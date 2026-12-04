@@ -1,4 +1,4 @@
-import type { PullRequestCheck, PullRequestCheckStatus } from "@nowo-code-xd/contracts";
+import type { PullRequestCheck, PullRequestCheckStatus } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { dedupeChecks } from "./pullRequestChecks.ts";

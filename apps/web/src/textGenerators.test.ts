@@ -1,4 +1,4 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@nowo-code-xd/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { nextTextGeneratorId, textGeneratorBrand } from "./textGenerators";

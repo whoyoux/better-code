@@ -4,8 +4,8 @@ import type {
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2ThreadProjection,
   OrchestrationV2TurnItem,
-} from "@nowo-code-xd/contracts";
-import { isOrchestrationV2TurnItemVisible } from "@nowo-code-xd/shared/orchestrationV2Timeline";
+} from "@better-code/contracts";
+import { isOrchestrationV2TurnItemVisible } from "@better-code/shared/orchestrationV2Timeline";
 
 export type ThreadHistoryGapSeam = {
   readonly seamItemId: string;

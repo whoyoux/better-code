@@ -1,8 +1,8 @@
-import { EnvironmentId } from "@nowo-code-xd/contracts";
+import { EnvironmentId } from "@better-code/contracts";
 import {
   type RelayClientDeviceRecord,
   type RelayClientEnvironmentRecord,
-} from "@nowo-code-xd/contracts/relay";
+} from "@better-code/contracts/relay";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -67,9 +67,9 @@ function createClient(overrides?: Partial<ManagedRelay.ManagedRelayClient["Servi
     createEnvironmentLinkChallenge: () => Effect.die("unused"),
     linkEnvironment: () => Effect.die("unused"),
     unlinkEnvironment: () => Effect.die("unused"),
-    getNowoChatLink: () => Effect.die("unused"),
-    createNowoChatLinkRequest: () => Effect.die("unused"),
-    unlinkNowoChat: () => Effect.die("unused"),
+    getBetterChatLink: () => Effect.die("unused"),
+    createBetterChatLinkRequest: () => Effect.die("unused"),
+    unlinkBetterChat: () => Effect.die("unused"),
     getEnvironmentStatus: () =>
       Effect.succeed({
         environmentId: environment.environmentId,
@@ -142,7 +142,7 @@ describe("createManagedRelayQueryManager", () => {
       yield* Effect.promise(() => failed.promise);
       for (const unsubscribe of readers) unsubscribe();
 
-      expect(logs).toEqual([["[nowo-cloud] Relay device listing failed"]]);
+      expect(logs).toEqual([["[better-cloud] Relay device listing failed"]]);
     }),
   );
 
@@ -222,7 +222,7 @@ describe("createManagedRelayQueryManager", () => {
       yield* TestClock.adjust("12 seconds");
 
       expect((yield* Fiber.join(readFiber)).message).toBe(
-        "Timed out obtaining the Nowo Connect session token.",
+        "Timed out obtaining the Better Connect session token.",
       );
       expect(readClerkToken).toHaveBeenCalledTimes(3);
     }),

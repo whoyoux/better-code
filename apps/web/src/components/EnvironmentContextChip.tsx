@@ -1,7 +1,7 @@
 import {
   type EnvironmentContextRecord,
   resolveEnvironmentMachineKind,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import { useGT } from "gt-react";
 
@@ -36,7 +36,7 @@ export function EnvironmentContextChip(props: {
           <ContextChipLabel>{label}</ContextChipLabel>
         </ContextChip>
       }
-      label={environment ? gt`Nowo Code environment` : gt`Machine not in this app`}
+      label={environment ? gt`Better Code environment` : gt`Machine not in this app`}
     />
   );
 }

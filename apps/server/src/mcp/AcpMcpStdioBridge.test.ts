@@ -50,8 +50,8 @@ describe("AcpMcpStdioBridge", () => {
     };
     process.env = {
       ...originalEnvironment,
-      NOWO_ACP_MCP_ENDPOINT: "http://127.0.0.1:1/mcp",
-      NOWO_ACP_MCP_AUTHORIZATION: "Bearer bridge-test",
+      BETTER_ACP_MCP_ENDPOINT: "http://127.0.0.1:1/mcp",
+      BETTER_ACP_MCP_AUTHORIZATION: "Bearer bridge-test",
     };
     const structuredContent = { taskId: "task-1", status: "failed" };
     const explanation = { type: "text", text: "The command failed." };
@@ -98,8 +98,8 @@ describe("AcpMcpStdioBridge", () => {
     };
     process.env = {
       ...originalEnvironment,
-      NOWO_ACP_MCP_ENDPOINT: "http://127.0.0.1:1/mcp",
-      NOWO_ACP_MCP_AUTHORIZATION: "Bearer bridge-test",
+      BETTER_ACP_MCP_ENDPOINT: "http://127.0.0.1:1/mcp",
+      BETTER_ACP_MCP_AUTHORIZATION: "Bearer bridge-test",
     };
     const calls: Array<unknown> = [];
     using _fetch = vi.spyOn(globalThis, "fetch").mockImplementation(async (_url, init) => {
@@ -423,7 +423,7 @@ describe("AcpMcpStdioBridge", () => {
       const fiber = yield* mcpToolSession({
         endpoint: "http://127.0.0.1:1/mcp",
         authorization: "Bearer bridge-test",
-        clientName: "nowo-code-acp-cli",
+        clientName: "better-code-acp-cli",
         fetchImplementation: pendingFetch(started),
       }).pipe(
         Effect.flatMap((session) => session.call("orchestrator_capabilities", {})),
@@ -443,7 +443,7 @@ describe("AcpMcpStdioBridge", () => {
       const result = yield* mcpToolSession({
         endpoint: "http://127.0.0.1:1/mcp",
         authorization: "Bearer bridge-test",
-        clientName: "nowo-code-acp-cli",
+        clientName: "better-code-acp-cli",
         fetchImplementation: async (_url, init) => {
           if (init?.method === "DELETE") return new Response(null, { status: 204 });
           const message = JSON.parse(String(init?.body)) as (typeof sent)[number];
@@ -474,11 +474,11 @@ describe("AcpMcpStdioBridge", () => {
 
   it.effect("keeps the server's JSON-RPC error on a failed tool call", () =>
     Effect.gen(function* () {
-      const rpcError = { code: -32602, message: "Tool 'nowo_feedback' not found" };
+      const rpcError = { code: -32602, message: "Tool 'better_feedback' not found" };
       const error = yield* mcpToolSession({
         endpoint: "http://127.0.0.1:1/mcp",
         authorization: "Bearer bridge-test",
-        clientName: "nowo-thread-cli",
+        clientName: "better-thread-cli",
         fetchImplementation: async (_url, init) => {
           if (init?.method === "DELETE") return new Response(null, { status: 204 });
           const message = JSON.parse(String(init?.body)) as { id?: unknown; method?: string };
@@ -489,7 +489,7 @@ describe("AcpMcpStdioBridge", () => {
           return Response.json({ jsonrpc: "2.0", id: message.id, error: rpcError });
         },
       }).pipe(
-        Effect.flatMap((session) => session.call("nowo_feedback", {})),
+        Effect.flatMap((session) => session.call("better_feedback", {})),
         Effect.scoped,
         Effect.asVoid,
         Effect.flip,
@@ -518,32 +518,34 @@ describe("AcpMcpStdioBridge", () => {
     }),
   );
 
-  it.effect("forwards nowo-tool-exposure when toolExposure is configured on the stdio bridge", () =>
-    Effect.gen(function* () {
-      const seenHeaders: Array<string | null> = [];
-      const input = new NodeStream.PassThrough();
-      const written: Array<string> = [];
-      const bridge = runAcpMcpStdioBridge({
-        endpoint: "http://127.0.0.1:1/mcp",
-        authorization: "Bearer bridge-test",
-        toolExposure: "deferred-proxy",
-        input,
-        output: {
-          write: (chunk: string) => {
-            written.push(chunk);
+  it.effect(
+    "forwards better-tool-exposure when toolExposure is configured on the stdio bridge",
+    () =>
+      Effect.gen(function* () {
+        const seenHeaders: Array<string | null> = [];
+        const input = new NodeStream.PassThrough();
+        const written: Array<string> = [];
+        const bridge = runAcpMcpStdioBridge({
+          endpoint: "http://127.0.0.1:1/mcp",
+          authorization: "Bearer bridge-test",
+          toolExposure: "deferred-proxy",
+          input,
+          output: {
+            write: (chunk: string) => {
+              written.push(chunk);
+            },
           },
-        },
-        fetchImplementation: async (_url, init) => {
-          seenHeaders.push(
-            new Request("http://127.0.0.1:1/mcp", init).headers.get("nowo-tool-exposure"),
-          );
-          return Response.json({ jsonrpc: "2.0", id: 1, result: { tools: [] } });
-        },
-      });
-      input.end(`${JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" })}\n`);
-      yield* bridge;
-      expect(seenHeaders).toEqual(["deferred-proxy"]);
-      expect(written).toHaveLength(1);
-    }),
+          fetchImplementation: async (_url, init) => {
+            seenHeaders.push(
+              new Request("http://127.0.0.1:1/mcp", init).headers.get("better-tool-exposure"),
+            );
+            return Response.json({ jsonrpc: "2.0", id: 1, result: { tools: [] } });
+          },
+        });
+        input.end(`${JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" })}\n`);
+        yield* bridge;
+        expect(seenHeaders).toEqual(["deferred-proxy"]);
+        expect(written).toHaveLength(1);
+      }),
   );
 });

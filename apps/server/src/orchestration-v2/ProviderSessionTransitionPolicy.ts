@@ -3,11 +3,11 @@ import type {
   ProviderDriverKind,
   ProviderInteractionMode,
   RuntimeMode,
-} from "@nowo-code-xd/contracts";
-import { modelSelectionsEqual } from "@nowo-code-xd/shared/model";
+} from "@better-code/contracts";
+import { modelSelectionsEqual } from "@better-code/shared/model";
 
-import type { ProviderContinuationIdentity } from "@nowo-code-xd/provider-core/server/driver";
-import type { ProviderSelectionTransitionPlan } from "@nowo-code-xd/provider-core/server/selectionTransition";
+import type { ProviderContinuationIdentity } from "@better-code/provider-core/server/driver";
+import type { ProviderSelectionTransitionPlan } from "@better-code/provider-core/server/selectionTransition";
 
 export type ProviderSessionTransition =
   | { readonly type: "reuse" }

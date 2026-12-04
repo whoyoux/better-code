@@ -2,20 +2,20 @@ import { expect } from "e2e";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
 import { run } from "./shell.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./better.ts";
 
 test(
   "Automatic routing keeps a base branch just created on the destination machine",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
+  async ({ better, app, screen, browser }) => {
     const repository = {
       ".git/config": '[remote "origin"]\n\turl = https://github.com/scenario/demo.git\n',
-      "nowocodexd.json": JSON.stringify({ defaultThreadEnvMode: "worktree" }),
+      "bettercode.json": JSON.stringify({ defaultThreadEnvMode: "worktree" }),
     };
-    await nowo.project("demo", repository);
+    await better.project("demo", repository);
     const configure = (home: string, origin: string) =>
       runPromise(
         Effect.scoped(
@@ -30,7 +30,7 @@ test(
           }),
         ),
       );
-    await configure(NOWO_HOME, app.baseUrl ?? "");
+    await configure(BETTER_HOME, app.baseUrl ?? "");
     const second = makeState(SECOND_HOME);
     const server = startSecondServer(app.baseUrl ?? "");
     try {
@@ -62,7 +62,7 @@ test(
         ),
       );
 
-      await nowo.open();
+      await better.open();
       await screen
         .getByRole("combobox", /^Branch: (From )?main/)
         .first()

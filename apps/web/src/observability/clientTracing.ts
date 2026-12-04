@@ -8,10 +8,10 @@ import { OtlpExporter, OtlpSerialization, OtlpTracer } from "effect/observabilit
 import {
   settleAsyncResult,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import { safeErrorLogAttributes } from "@nowo-code-xd/client-runtime/errors";
+} from "@better-code/client-runtime/state/runtime";
+import { safeErrorLogAttributes } from "@better-code/client-runtime/errors";
 import { resolvePrimaryEnvironmentHttpUrl } from "../environments/primary";
-import { releaseChannelOf, releaseResourceAttributes } from "@nowo-code-xd/shared/releaseResource";
+import { releaseChannelOf, releaseResourceAttributes } from "@better-code/shared/releaseResource";
 import * as ClientTracer from "./clientTracer";
 import * as PrimaryEnvironmentHttpLayer from "../environments/primary/httpLayer";
 import { isElectron } from "../env";
@@ -52,13 +52,13 @@ const RELEASE_CHANNEL =
       ? "preview"
       : releaseChannelOf(APP_VERSION);
 const CLIENT_TRACING_RESOURCE = {
-  serviceName: "nowocodexd-web",
+  serviceName: "bettercode-web",
   attributes: {
-    "service.namespace": "nowocodexd",
+    "service.namespace": "bettercode",
     "service.instance.id": ClientTracer.serviceInstanceId,
     ...releaseResourceAttributes(RELEASE_CHANNEL),
-    "service.runtime": "nowo-web",
-    "nowocodexd.client.surface": isElectron ? "desktop" : "web",
+    "service.runtime": "better-web",
+    "bettercode.client.surface": isElectron ? "desktop" : "web",
     "service.version": APP_VERSION,
     ...browserResourceAttributes(),
   },

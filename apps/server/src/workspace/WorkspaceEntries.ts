@@ -23,19 +23,16 @@ import type {
   ProjectSearchContentsResult,
   ProjectSearchEntriesInput,
   ProjectSearchEntriesResult,
-} from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+} from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import {
   isExplicitRelativePath,
   isNetworkPath,
   isWindowsAbsolutePath,
-} from "@nowo-code-xd/shared/path";
-import {
-  normalizeSearchQuery,
-  PATH_QUERY_PREFIX_PATTERN,
-} from "@nowo-code-xd/shared/searchRanking";
+} from "@better-code/shared/path";
+import { normalizeSearchQuery, PATH_QUERY_PREFIX_PATTERN } from "@better-code/shared/searchRanking";
 
-import { expandHomePath } from "@nowo-code-xd/provider-core/server/pathExpansion";
+import { expandHomePath } from "@better-code/provider-core/server/pathExpansion";
 import * as VcsProcess from "../vcs/VcsProcess.ts";
 import * as WorkspacePaths from "./WorkspacePaths.ts";
 import * as WorkspaceSearchIndex from "./WorkspaceSearchIndex.ts";
@@ -123,7 +120,7 @@ export class WorkspaceEntries extends Context.Service<
     ) => Effect.Effect<ProjectSearchContentsResult, WorkspaceEntriesError>;
     readonly refresh: (cwd: string, mode?: "passive") => Effect.Effect<void>;
   }
->()("nowo/workspace/WorkspaceEntries") {}
+>()("better-code/workspace/WorkspaceEntries") {}
 
 /** Ignored files offered for copying; more than this is a build folder, not config. */
 const IGNORED_FILES_LIMIT = 200;

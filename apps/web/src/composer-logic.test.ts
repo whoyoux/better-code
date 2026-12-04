@@ -1,22 +1,22 @@
-import { threadPullRequestKeyOf } from "@nowo-code-xd/client-runtime/thread-pull-requests";
-import { filterComposerPullRequestMatches } from "@nowo-code-xd/shared/composerPullRequestMatches";
+import { threadPullRequestKeyOf } from "@better-code/client-runtime/thread-pull-requests";
+import { filterComposerPullRequestMatches } from "@better-code/shared/composerPullRequestMatches";
 import {
   EnvironmentId,
   MessageId,
   ProviderDriverKind,
   ThreadId,
   type AssistantCitation,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   collectAssistantCitations,
   expandAssistantCitationsForProvider,
   serializeAssistantCitation,
-} from "@nowo-code-xd/shared/assistantCitations";
+} from "@better-code/shared/assistantCitations";
 import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   compileResolvedKeybindingsConfig,
   mergeWithDefaultKeybindings,
-} from "@nowo-code-xd/shared/keybindings";
+} from "@better-code/shared/keybindings";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -376,35 +376,35 @@ describe("filterComposerPullRequestMatches", () => {
       host: "github.com",
       number: 7,
       projectId: "project-1",
-      repository: "nowocodexd/nowocodexd",
+      repository: "bettercode/bettercode",
       updatedAt: "2026-09-01T12:00:00.000Z",
     },
     {
       host: "github.com",
       number: 8987,
       projectId: "project-1",
-      repository: "NowoCodeXd/NowoCode",
+      repository: "BetterCode/BetterCode",
       updatedAt: "2026-09-03T12:00:00.000Z",
     },
     {
       host: "github.com",
       number: 27,
       projectId: "project-1",
-      repository: "nowocodexd/nowocodexd",
+      repository: "bettercode/bettercode",
       updatedAt: "2026-09-02T12:00:00.000Z",
     },
     {
       host: "github.com",
       number: 27,
       projectId: "project-1",
-      repository: "nowocodexd/nowocodexd",
+      repository: "bettercode/bettercode",
       updatedAt: "2026-09-01T13:00:00.000Z",
     },
     {
       host: "github.com",
       number: 70,
       projectId: "project-2",
-      repository: "nowocodexd/other",
+      repository: "bettercode/other",
       updatedAt: "2026-09-04T12:00:00.000Z",
     },
   ];
@@ -415,7 +415,7 @@ describe("filterComposerPullRequestMatches", () => {
         keyOf: threadPullRequestKeyOf,
         entries,
         projectId: "project-1",
-        repository: "nowocodexd/nowocodexd",
+        repository: "bettercode/bettercode",
         query: "7",
         limit: 10,
       }).map((entry) => entry.number),
@@ -427,21 +427,21 @@ describe("filterComposerPullRequestMatches", () => {
       host: "github.com",
       number: 7,
       projectId: "project-1",
-      repository: "nowocodexd/nowocodexd",
+      repository: "bettercode/bettercode",
       updatedAt: "2020-01-01T00:00:00.000Z",
     };
     const newerSubstringMatches = Array.from({ length: 12 }, (_unused, index) => ({
       host: "github.com",
       number: 700 + index,
       projectId: "project-1",
-      repository: "nowocodexd/nowocodexd",
+      repository: "bettercode/bettercode",
       updatedAt: `2026-09-${String(index + 1).padStart(2, "0")}T12:00:00.000Z`,
     }));
     const matches = filterComposerPullRequestMatches({
       keyOf: threadPullRequestKeyOf,
       entries: [...newerSubstringMatches, exact],
       projectId: "project-1",
-      repository: "nowocodexd/nowocodexd",
+      repository: "bettercode/bettercode",
       query: "7",
       limit: 10,
     });

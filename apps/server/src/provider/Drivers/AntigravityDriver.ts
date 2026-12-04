@@ -1,4 +1,4 @@
-import * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
+import * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
 import {
   AntigravitySettings,
   ProviderDriverKind,
@@ -7,20 +7,20 @@ import {
   RuntimeMode,
   type ServerProvider,
   settingsSecretLiteral,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   createProviderVersionAdvisory,
   makeManualOnlyProviderMaintenanceCapabilities,
   type ProviderMaintenanceCapabilities,
-} from "@nowo-code-xd/provider-core/server/maintenanceResolver";
-import type { ProviderMaintenanceManagedAction } from "@nowo-code-xd/provider-core/server/maintenance";
-import { writeFileStringAtomically } from "@nowo-code-xd/shared/atomicWrite";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { resolveSelfInvocation } from "@nowo-code-xd/shared/nodeRuntime";
+} from "@better-code/provider-core/server/maintenanceResolver";
+import type { ProviderMaintenanceManagedAction } from "@better-code/provider-core/server/maintenance";
+import { writeFileStringAtomically } from "@better-code/shared/atomicWrite";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { resolveSelfInvocation } from "@better-code/shared/nodeRuntime";
 import {
   NodeRuntimeUnavailableError,
   nodeRuntimeUnavailableMessage,
-} from "@nowo-code-xd/shared/nodeRuntime";
+} from "@better-code/shared/nodeRuntime";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
@@ -38,7 +38,7 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as AcpErrors from "effect-acp/errors";
 
-import * as ProviderHost from "@nowo-code-xd/provider-core/server/ProviderHost";
+import * as ProviderHost from "@better-code/provider-core/server/ProviderHost";
 import {
   isAntigravityTextGenerationAvailable,
   makeAntigravityTextGeneration,
@@ -59,41 +59,41 @@ import {
 } from "../antigravityAuthSupport.ts";
 import {
   antigravityModelOptions,
-  antigravityServesNowoCode,
+  antigravityServesBetterCode,
   antigravitySessionMode,
   antigravityThinkingConfig,
   makeAntigravityAcpRuntime,
   OPEN_MODEL_ACCESS_RELEASE,
   type AntigravityAcpRuntimeInput,
 } from "../acp/AntigravityAcpSupport.ts";
-import type * as AcpSessionRuntime from "@nowo-code-xd/provider-acp/server/AcpSessionRuntime";
-import type { ServerProviderDraft } from "@nowo-code-xd/provider-core/server/snapshotProbe";
+import type * as AcpSessionRuntime from "@better-code/provider-acp/server/AcpSessionRuntime";
+import type { ServerProviderDraft } from "@better-code/provider-core/server/snapshotProbe";
 import {
   removeAntigravitySessionFiles,
   retireAntigravityRuntimeTempDirs,
 } from "../acp/AntigravitySessionFiles.ts";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@nowo-code-xd/provider-core/server/ProviderContinuationRequests";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@better-code/provider-core/server/ProviderContinuationRequests";
 import {
   makeAntigravityAdapterV2,
   type AntigravityAdapterV2RuntimeInput,
 } from "../../orchestration-v2/Adapters/AntigravityAdapterV2.ts";
-import { makeAcpNativeLoggerFactory } from "@nowo-code-xd/provider-acp/server/nativeLogging";
+import { makeAcpNativeLoggerFactory } from "@better-code/provider-acp/server/nativeLogging";
 import { ProviderDriverError } from "../Errors.ts";
 import {
   AntigravityProbeIncompatibility,
   makeAntigravityProvider,
 } from "../AntigravityProvider.ts";
 import { makeAntigravityUsageProbe } from "../antigravityUsageLimits.ts";
-import * as ProviderEventLoggers from "@nowo-code-xd/provider-core/server/ProviderEventLoggers";
-import * as ModelCatalog from "@nowo-code-xd/provider-core/server/ModelCatalog";
+import * as ProviderEventLoggers from "@better-code/provider-core/server/ProviderEventLoggers";
+import * as ModelCatalog from "@better-code/provider-core/server/ModelCatalog";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@nowo-code-xd/provider-core/server/driver";
-import { mergeProviderInstanceEnvironment } from "@nowo-code-xd/provider-core/server/instanceEnvironment";
-import { withInstanceIdentity } from "@nowo-code-xd/provider-core/server/instanceIdentity";
+} from "@better-code/provider-core/server/driver";
+import { mergeProviderInstanceEnvironment } from "@better-code/provider-core/server/instanceEnvironment";
+import { withInstanceIdentity } from "@better-code/provider-core/server/instanceIdentity";
 import { readProviderStatusCache, resolveProviderStatusCachePath } from "../providerStatusCache.ts";
 import { discoverAntigravitySkills, resolveAntigravityUserHome } from "./AntigravitySkills.ts";
 
@@ -246,7 +246,7 @@ export const AntigravityDriver: ProviderDriver<
     );
     const profileDirectory = directories.profile;
     // Only a session reports whether agy offers Auto, so keep the last answer across restarts.
-    const runtimeModesPath = path.join(profileDirectory, "nowo-runtime-modes.json");
+    const runtimeModesPath = path.join(profileDirectory, "better-runtime-modes.json");
     const rememberedRuntimeModes = yield* fileSystem.readFileString(runtimeModesPath).pipe(
       Effect.map((contents) =>
         decodeRememberedRuntimeModes(contents).pipe(
@@ -423,11 +423,11 @@ export const AntigravityDriver: ProviderDriver<
         action,
       });
       if (refused) return refused;
-      if (!antigravityServesNowoCode(version)) {
+      if (!antigravityServesBetterCode(version)) {
         return new ProviderSetupError({
           instanceId,
           operation: "runtime",
-          detail: `Antigravity ${version} only serves allowlisted editors, not Nowo Code. ${action} to ${OPEN_MODEL_ACCESS_RELEASE.join(".")} or newer, then retry.`,
+          detail: `Antigravity ${version} only serves allowlisted editors, not Better Code. ${action} to ${OPEN_MODEL_ACCESS_RELEASE.join(".")} or newer, then retry.`,
         });
       }
     });
@@ -521,7 +521,7 @@ export const AntigravityDriver: ProviderDriver<
       input: Pick<AntigravityAcpRuntimeInput, "onAuthorizationUrl">,
     ) {
       const cwd = yield* fileSystem
-        .makeTempDirectoryScoped({ prefix: "nowo-antigravity-setup-" })
+        .makeTempDirectoryScoped({ prefix: "better-antigravity-setup-" })
         .pipe(
           Effect.mapError(
             () =>
@@ -561,14 +561,14 @@ export const AntigravityDriver: ProviderDriver<
       };
     });
 
-    // The agy CLI ignores Nowo's browser helper during ACP `authenticate`, so Google sign-in runs its
+    // The agy CLI ignores Better's browser helper during ACP `authenticate`, so Google sign-in runs its
     // remote-friendly `--login`, which stores the sign-in where the ACP process reads it.
     const codeLogin = Effect.fn("AntigravityDriver.codeLogin")(function* (input: {
       readonly onAuthorizationUrl: (url: string) => Effect.Effect<void, AcpErrors.AcpError>;
     }) {
       if (auth.authMethod !== "oauth-personal") return undefined;
       const cwd = yield* fileSystem
-        .makeTempDirectoryScoped({ prefix: "nowo-antigravity-login-" })
+        .makeTempDirectoryScoped({ prefix: "better-antigravity-login-" })
         .pipe(
           Effect.mapError(
             () =>

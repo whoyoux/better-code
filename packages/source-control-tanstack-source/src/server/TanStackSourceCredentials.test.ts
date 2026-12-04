@@ -1,8 +1,8 @@
 import { assert, describe, it } from "@effect/vitest";
-import { VcsProcessExitError } from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import type * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@nowo-code-xd/source-control-testing/TestSourceControlHost";
+import { VcsProcessExitError } from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import type * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@better-code/source-control-testing/TestSourceControlHost";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";

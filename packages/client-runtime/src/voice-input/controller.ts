@@ -1,6 +1,6 @@
 import { errorDisplayMessage } from "../errors/translatable.ts";
 import * as Schema from "effect/Schema";
-import { replaceTextRange } from "@nowo-code-xd/shared/composerTrigger";
+import { replaceTextRange } from "@better-code/shared/composerTrigger";
 
 import {
   VoiceTranscriptionError,

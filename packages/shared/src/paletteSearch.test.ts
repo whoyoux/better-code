@@ -201,42 +201,44 @@ describe("scoreThreadSearch", () => {
   });
 
   it("finds a branch pasted with the app's worktree prefix", () => {
-    const subject = thread("Cmd+K search", { branch: "nowo/cmdk-search-v2" });
-    expect(scoreThreadSearch(foldSearchQuery("nowo/cmdk-search-v2"), subject, NOW)).not.toBeNull();
-    expect(scoreThreadSearch(foldSearchQuery("nowo/cmdk"), subject, NOW)).not.toBeNull();
+    const subject = thread("Cmd+K search", { branch: "better/cmdk-search-v2" });
+    expect(
+      scoreThreadSearch(foldSearchQuery("better/cmdk-search-v2"), subject, NOW),
+    ).not.toBeNull();
+    expect(scoreThreadSearch(foldSearchQuery("better/cmdk"), subject, NOW)).not.toBeNull();
   });
 
   it("ranks a title holding the words above the app's own branch prefix and project name", () => {
     const busy = { activityAt: NOW, opens: { openedAt: NOW, score: 6, picks: [] } };
     expect(
-      rankTitles("nowo connect", [
+      rankTitles("better connect", [
         thread("Diagnose Connect provisioning failures", {
           ...busy,
-          branch: "nowo/diagnose-connect",
-          projectTitle: "nowocodexd",
+          branch: "better/diagnose-connect",
+          projectTitle: "bettercode",
         }),
-        thread("Nowo Connect Tunnel Lifecycle Review", { projectTitle: "nowocodexd" }),
+        thread("Better Connect Tunnel Lifecycle Review", { projectTitle: "bettercode" }),
       ])[0],
-    ).toBe("Nowo Connect Tunnel Lifecycle Review");
+    ).toBe("Better Connect Tunnel Lifecycle Review");
     expect(
-      rankTitles("nowocodexd", [
+      rankTitles("bettercode", [
         thread("Fix sidebar lag", {
           ...busy,
-          projectTitle: "nowocodexd",
-          branch: "nowocodexd/sidebar",
+          projectTitle: "bettercode",
+          branch: "bettercode/sidebar",
         }),
-        thread("Nowo Code vs Gemini Token Volume", { projectTitle: "slophouse" }),
+        thread("Better Code vs Gemini Token Volume", { projectTitle: "slophouse" }),
       ])[0],
-    ).toBe("Nowo Code vs Gemini Token Volume");
+    ).toBe("Better Code vs Gemini Token Volume");
   });
 
   it("matches pull request numbers, branches, and projects with every token somewhere", () => {
     const subject = thread("Trim model lists", {
-      branch: "nowo/trim-mcp-models",
-      projectTitle: "nowocodexd",
+      branch: "better/trim-mcp-models",
+      projectTitle: "bettercode",
       pullRequests: [{ number: 22889, title: "Smaller MCP payloads" }],
     });
-    for (const query of ["#22889", "22889", "trim mcp", "payloads nowocodexd", "models trim"]) {
+    for (const query of ["#22889", "22889", "trim mcp", "payloads bettercode", "models trim"]) {
       expect(scoreThreadSearch(foldSearchQuery(query), subject, NOW), query).not.toBeNull();
     }
     expect(scoreThreadSearch("trim lakebed", subject, NOW)).toBeNull();
@@ -253,8 +255,8 @@ describe("scoreThreadSearch", () => {
       [],
     );
     // Words with digits still forgive one.
-    expect(rankTitles("nowocoed", [thread("nowocodexd perf audit"), thread("Other")])).toEqual([
-      "nowocodexd perf audit",
+    expect(rankTitles("bettercoed", [thread("bettercode perf audit"), thread("Other")])).toEqual([
+      "bettercode perf audit",
     ]);
     expect(rankTitles("oath2", [thread("Fix oauth2 redirect")])).toEqual(["Fix oauth2 redirect"]);
     // A typo beats a mid-word accident: "ilde" is "idle", not the middle of "Builder".
@@ -339,7 +341,7 @@ describe("scoreThreadSearch beyond Latin text and titles", () => {
 
   it("says which field matched when the title does not", () => {
     const subject = thread("Trim model lists", {
-      branch: "nowo/cleanup-payloads",
+      branch: "better/cleanup-payloads",
       pullRequests: [{ number: 22889, title: "Smaller MCP payloads" }],
     });
     for (const query of ["#22889", "pr 22889", "pr22889", "pull request #22889"]) {
@@ -358,12 +360,12 @@ describe("scoreThreadSearch beyond Latin text and titles", () => {
       ranges: [{ start: 0, end: 7 }],
     });
     expect(scoreThreadSearch("trim", subject, NOW)?.explain?.()).toBeUndefined();
-    // Nor is it in the flat nowo-<hex> form used when a `nowo` branch blocks nested refs.
-    const flat = thread("Add search", { branch: "nowo-abcd1234" });
-    expect(scoreThreadSearch("nowo", flat, NOW)).toBeNull();
-    expect(scoreThreadSearch("nowo connect", flat, NOW)).toBeNull();
+    // Nor is it in the flat better-<hex> form used when a `better` branch blocks nested refs.
+    const flat = thread("Add search", { branch: "better-abcd1234" });
+    expect(scoreThreadSearch("better", flat, NOW)).toBeNull();
+    expect(scoreThreadSearch("better connect", flat, NOW)).toBeNull();
     expect(scoreThreadSearch("abcd1234", flat, NOW)).not.toBeNull();
-    for (const query of ["nowo-abcd", "nowo-abcd1234 connect", "connect nowo-abcd1234"]) {
+    for (const query of ["better-abcd", "better-abcd1234 connect", "connect better-abcd1234"]) {
       expect(scoreThreadSearch(query, { ...flat, projectTitle: "connect" }, NOW)).not.toBeNull();
     }
   });
@@ -393,7 +395,9 @@ describe("scoreThreadSearch beyond Latin text and titles", () => {
     // Short words before a mere prefix are a coincidence.
     expect(rankTitles("inth", [thread("Show skill names in thread overview")])).toEqual([]);
     expect(rankTitles("tos", [thread("Move Client State to Server")])).toEqual([]);
-    expect(rankTitles("nowoco", [thread("Nowo Code vs Gemini")])).toEqual(["Nowo Code vs Gemini"]);
+    expect(rankTitles("betterco", [thread("Better Code vs Gemini")])).toEqual([
+      "Better Code vs Gemini",
+    ]);
     expect(rankTitles('"sidebar lag"', [thread("Fix sidebar lag")])).toEqual(["Fix sidebar lag"]);
     // A pasted query with a separate accent mark matches the composed title.
     expect(rankTitles("cafe\u0301", [thread("Café menu")])).toEqual(["Café menu"]);
@@ -522,7 +526,7 @@ describe("scoreThreadSearch beyond Latin text and titles", () => {
     // A query folded elsewhere may hold stray spaces.
     expect(scoreThreadSearch('" lag"', thread("Fix sidebar lag"), NOW)).not.toBeNull();
     const subject = thread("Trim model lists", {
-      branch: "nowo/cleanup-payloads",
+      branch: "better/cleanup-payloads",
       pullRequests: [{ number: 22889, title: "Smaller MCP payloads" }],
     });
     expect(
@@ -534,7 +538,7 @@ describe("scoreThreadSearch beyond Latin text and titles", () => {
     });
     expect(scoreThreadSearch(foldSearchQuery('"payloads mcp"'), subject, NOW)).toBeNull();
     // A branch or pull request pasted in quotes still finds its thread.
-    for (const query of ['"nowo/cleanup-payloads"', '"#22889"', '"pr 22889"']) {
+    for (const query of ['"better/cleanup-payloads"', '"#22889"', '"pr 22889"']) {
       expect(scoreThreadSearch(foldSearchQuery(query), subject, NOW), query).not.toBeNull();
     }
     expect(scoreSearchTerms(foldSearchQuery('"pull requests"'), ["Open pull requests"])).not.toBe(
@@ -616,16 +620,16 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
         {
           number: 22889,
           references: [
-            "whoyoux/nowo-code-xd#22889",
-            "https://github.com/whoyoux/nowo-code-xd/pull/22889",
+            "whoyoux/better-code#22889",
+            "https://github.com/whoyoux/better-code/pull/22889",
           ],
         },
       ],
     });
     for (const query of [
-      "nowocodexd#22889",
-      "github.com/whoyoux/nowo-code-xd/pull/22889",
-      "https://github.com/whoyoux/nowo-code-xd/pull/22889/files",
+      "bettercode#22889",
+      "github.com/whoyoux/better-code/pull/22889",
+      "https://github.com/whoyoux/better-code/pull/22889/files",
       "5fe6f59c",
       "beebox",
     ]) {
@@ -633,7 +637,7 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
     }
     expect(scoreThreadSearch("github.com", subject, NOW)).toBeNull();
     // A number is never cut short.
-    for (const query of ["github.com/whoyoux/nowo-code-xd/pull/2288", "nowocodexd#2288"]) {
+    for (const query of ["github.com/whoyoux/better-code/pull/2288", "bettercode#2288"]) {
       expect(scoreThreadSearch(foldSearchQuery(query), subject, NOW), query).toBeNull();
     }
   });

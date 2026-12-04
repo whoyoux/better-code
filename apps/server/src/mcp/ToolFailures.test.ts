@@ -1,5 +1,5 @@
 import { expect, it } from "@effect/vitest";
-import { OrchestratorMcpFailure, ThreadId } from "@nowo-code-xd/contracts";
+import { OrchestratorMcpFailure, ThreadId } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 
 import * as ToolFailures from "./ToolFailures.ts";

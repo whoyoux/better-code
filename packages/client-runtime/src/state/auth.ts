@@ -7,8 +7,8 @@ import type {
   AuthCreatePairingCredentialInput,
   AuthRevokeClientSessionInput,
   AuthRevokePairingLinkInput,
-} from "@nowo-code-xd/contracts";
-import { WS_METHODS } from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
+import { WS_METHODS } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import type { HttpClient } from "effect/http";
 import * as Stream from "effect/Stream";

@@ -5,7 +5,7 @@ import {
   latestUnheldRun,
   threadErrorSummary,
   usageLimitRunPresentedAsLatest,
-} from "@nowo-code-xd/shared/orchestrationV2ThreadError";
+} from "@better-code/shared/orchestrationV2ThreadError";
 import {
   isOrchestrationV2WorkActive,
   isProviderNativeSubagentThread,
@@ -27,11 +27,11 @@ import {
   orchestrationV2RunWorkStartedAt,
   type RunId,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   backgroundWorkHoldsCompletion,
   derivePendingBackgroundWork,
-} from "@nowo-code-xd/shared/orchestrationV2PendingBackgroundWork";
+} from "@better-code/shared/orchestrationV2PendingBackgroundWork";
 import {
   DEFAULT_VARIANT_CHOICE_ID,
   getModelSelectionStringOptionValue,
@@ -39,9 +39,9 @@ import {
   getProviderOptionStatedValue,
   resolveSelectableModel,
   withLegacyUltracodeEffort,
-} from "@nowo-code-xd/shared/model";
-import { unsentManualContinuationSource } from "@nowo-code-xd/shared/orchestrationV2ManualContinuation";
-import { formatDuration } from "@nowo-code-xd/shared/orchestrationTimingCopy";
+} from "@better-code/shared/model";
+import { unsentManualContinuationSource } from "@better-code/shared/orchestrationV2ManualContinuation";
+import { formatDuration } from "@better-code/shared/orchestrationTimingCopy";
 import * as DateTime from "effect/DateTime";
 
 import {

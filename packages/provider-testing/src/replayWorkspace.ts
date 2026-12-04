@@ -6,8 +6,8 @@ import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { unsetInheritedGitRepositoryEnv } from "@nowo-code-xd/shared/testing/gitRepositoryEnv";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { unsetInheritedGitRepositoryEnv } from "@better-code/shared/testing/gitRepositoryEnv";
 
 class ReplayFixtureGitCommandError extends Schema.TaggedError<ReplayFixtureGitCommandError>()(
   "ReplayFixtureGitCommandError",
@@ -61,11 +61,11 @@ const makeCheckpointWorkspaceEffect = Effect.fn("makeCheckpointWorkspace")(funct
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const cwd = yield* fs.makeTempDirectory({
-    prefix: `nowo-orchestrator-v2-${fixtureName}-`,
+    prefix: `better-orchestrator-v2-${fixtureName}-`,
   });
   yield* runGit(cwd, ["init"]);
-  yield* runGit(cwd, ["config", "user.name", "Nowo Code Test"]);
-  yield* runGit(cwd, ["config", "user.email", "nowocodexd-test@example.com"]);
+  yield* runGit(cwd, ["config", "user.name", "Better Code Test"]);
+  yield* runGit(cwd, ["config", "user.email", "bettercode-test@example.com"]);
   yield* fs.writeFileString(path.join(cwd, "README.md"), `# ${fixtureName}\n`);
   for (const [relativePath, contents] of Object.entries(files)) {
     const filePath = path.join(cwd, relativePath);

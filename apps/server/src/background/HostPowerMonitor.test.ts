@@ -1,4 +1,4 @@
-import type { DesktopHostTelemetrySnapshot } from "@nowo-code-xd/contracts";
+import type { DesktopHostTelemetrySnapshot } from "@better-code/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

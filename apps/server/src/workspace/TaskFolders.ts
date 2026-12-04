@@ -18,17 +18,17 @@ import {
   type VcsCreateWorktreeResult,
   type WorkspaceLayoutCommandsResult,
   type WorktreeLayoutCommandKind,
-  NOWO_PROJECT_FILE_NAME,
-} from "@nowo-code-xd/contracts";
-import { resolveProjectSettings } from "@nowo-code-xd/shared/projectSettings";
+  BETTER_PROJECT_FILE_NAME,
+} from "@better-code/contracts";
+import { resolveProjectSettings } from "@better-code/shared/projectSettings";
 import {
   flattenTemporaryWorktreeBranchName,
   isTemporaryWorktreeBranch,
-} from "@nowo-code-xd/shared/git";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { windowsSystem32Path } from "@nowo-code-xd/shared/windowsSystem";
-import * as KeyedLock from "@nowo-code-xd/shared/KeyedLock";
-import { parseNowoProjectFile } from "@nowo-code-xd/shared/nowoProjectFile";
+} from "@better-code/shared/git";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { windowsSystem32Path } from "@better-code/shared/windowsSystem";
+import * as KeyedLock from "@better-code/shared/KeyedLock";
+import { parseBetterProjectFile } from "@better-code/shared/betterProjectFile";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -236,12 +236,12 @@ export class TaskFolders extends Context.Service<
       readonly branch: string;
       readonly recreate: (checkout: TaskFolderCheckout) => Effect.Effect<void, E>;
     }) => Effect.Effect<void, TaskFolderError | TaskFolderCheckoutBlockedError | E>;
-    /** The project's layout commands as its `nowocodexd.json` holds them now, and whether each is approved. */
+    /** The project's layout commands as its `bettercode.json` holds them now, and whether each is approved. */
     readonly layoutCommands: (
       projectId: ProjectId,
     ) => Effect.Effect<WorkspaceLayoutCommandsResult, TaskFolderError>;
   }
->()("nowo/workspace/TaskFolders") {}
+>()("better-code/workspace/TaskFolders") {}
 
 const isTaskFolderError = Schema.is(TaskFolderError);
 
@@ -273,7 +273,7 @@ export type ProjectCommands = "permitted" | "request-not-permitted" | "agent-bel
 export type ProjectCommandsNow = ProjectCommands | Effect.Effect<ProjectCommands>;
 
 /**
- * A layout command is the project owner's own code. A link paired below full access grants Nowo's
+ * A layout command is the project owner's own code. A link paired below full access grants Better's
  * tools only (see `mcp/linkOrigin.ts`), so work it started never runs one.
  */
 export const projectCommandsForLink = (
@@ -305,7 +305,7 @@ export const projectCommandsForAgent = (
 };
 
 /** Only `layoutCommand` makes one, so nothing runs that was not checked there. */
-const cleared: unique symbol = Symbol("nowo/workspace/TaskFolders/cleared");
+const cleared: unique symbol = Symbol("better/workspace/TaskFolders/cleared");
 interface ClearedLayoutCommand {
   readonly [cleared]: true;
   readonly text: string;
@@ -316,7 +316,7 @@ interface ClearedLayoutCommand {
 }
 
 const layoutRefusedDetail = (refusal: string) =>
-  `This project lays out its worktrees with its own command (worktreeLayout in ${NOWO_PROJECT_FILE_NAME}), ${refusal}`;
+  `This project lays out its worktrees with its own command (worktreeLayout in ${BETTER_PROJECT_FILE_NAME}), ${refusal}`;
 
 const failureDetail = (cause: unknown) =>
   typeof cause === "object" &&
@@ -428,10 +428,10 @@ const make = Effect.gen(function* () {
     (cause: unknown): TaskFolderError =>
       new TaskFolderError({ operation, detail: `${prefix}: ${failureDetail(cause)}`, cause });
 
-  // A project that lays its own thread folder out says so in its `nowocodexd.json`.
+  // A project that lays its own thread folder out says so in its `bettercode.json`.
   const projectFile = (projectRoot: string) =>
-    fileSystem.readFileString(path.join(projectRoot, NOWO_PROJECT_FILE_NAME)).pipe(
-      Effect.map(parseNowoProjectFile),
+    fileSystem.readFileString(path.join(projectRoot, BETTER_PROJECT_FILE_NAME)).pipe(
+      Effect.map(parseBetterProjectFile),
       Effect.orElseSucceed(() => null),
     );
   const worktreeLayout = (projectRoot: string) =>
@@ -534,12 +534,12 @@ const make = Effect.gen(function* () {
               ...hostEnvironment,
               // A `GIT_DIR` the server inherited would point the command's Git at another repository.
               ...VcsProcess.unsetInheritedRepositoryEnv(hostEnvironment, hostPlatform),
-              NOWO_PROJECT_ROOT: taskFolder.projectRoot,
-              NOWO_WORKTREE_ROOT: taskFolder.root,
-              NOWO_WORKTREE_PROJECT_PATH: taskFolder.projectPath,
-              NOWO_WORKTREE_BRANCH: branch,
-              NOWO_WORKTREE_BASE: baseBranch ?? "",
-              NOWO_WORKTREE_REPOSITORIES: repositories.join("\n"),
+              BETTER_PROJECT_ROOT: taskFolder.projectRoot,
+              BETTER_WORKTREE_ROOT: taskFolder.root,
+              BETTER_WORKTREE_PROJECT_PATH: taskFolder.projectPath,
+              BETTER_WORKTREE_BRANCH: branch,
+              BETTER_WORKTREE_BASE: baseBranch ?? "",
+              BETTER_WORKTREE_REPOSITORIES: repositories.join("\n"),
             },
             timeoutMs: LAYOUT_COMMAND_TIMEOUT_MS,
           })

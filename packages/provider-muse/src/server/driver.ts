@@ -1,6 +1,6 @@
-import { ProviderDriverKind, type ServerProvider } from "@nowo-code-xd/contracts";
+import { ProviderDriverKind, type ServerProvider } from "@better-code/contracts";
 import { MuseSettings } from "../settings.ts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Ref from "effect/Ref";
@@ -10,20 +10,20 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderLatestVersions from "@nowo-code-xd/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@nowo-code-xd/provider-core/server/ProviderHost";
-import * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
-import { expandHomePath } from "@nowo-code-xd/provider-core/server/pathExpansion";
+import * as ProviderLatestVersions from "@better-code/provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@better-code/provider-core/server/ProviderHost";
+import * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
+import { expandHomePath } from "@better-code/provider-core/server/pathExpansion";
 import { makeMuseTextGeneration } from "./textGeneration.ts";
-import { ProviderDriverError } from "@nowo-code-xd/provider-core/server/errors";
+import { ProviderDriverError } from "@better-code/provider-core/server/errors";
 import { makeMuseAdapterV2 } from "./adapter.ts";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@nowo-code-xd/provider-core/server/ProviderContinuationRequests";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@better-code/provider-core/server/ProviderContinuationRequests";
 import { checkMuseProviderStatus, makePendingMuseProvider } from "./status.ts";
-import * as ProviderEventLoggers from "@nowo-code-xd/provider-core/server/ProviderEventLoggers";
-import { makeManagedServerProvider } from "@nowo-code-xd/provider-core/server/managedProvider";
-import type { ProviderUsageLimitsReport } from "@nowo-code-xd/provider-core/server/snapshot";
-import { makeUsageLimits } from "@nowo-code-xd/provider-core/server/usageLimits";
+import * as ProviderEventLoggers from "@better-code/provider-core/server/ProviderEventLoggers";
+import { makeManagedServerProvider } from "@better-code/provider-core/server/managedProvider";
+import type { ProviderUsageLimitsReport } from "@better-code/provider-core/server/snapshot";
+import { makeUsageLimits } from "@better-code/provider-core/server/usageLimits";
 import { enrichMuseSnapshot, latestMuseVersion, museMaintenance } from "./maintenance.ts";
 import { makeMuseEnvironment } from "./sdk.ts";
 import { museUsageReader } from "./usage.ts";
@@ -32,18 +32,18 @@ import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@nowo-code-xd/provider-core/server/driver";
-import { mergeProviderInstanceEnvironment } from "@nowo-code-xd/provider-core/server/instanceEnvironment";
+} from "@better-code/provider-core/server/driver";
+import { mergeProviderInstanceEnvironment } from "@better-code/provider-core/server/instanceEnvironment";
 import {
   makeCachedProviderMaintenanceResolution,
   resolveProviderMaintenanceCapabilitiesEffect,
-} from "@nowo-code-xd/provider-core/server/maintenanceResolver";
+} from "@better-code/provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@nowo-code-xd/provider-core/server/snapshotSettings";
-import { withInstanceIdentity } from "@nowo-code-xd/provider-core/server/instanceIdentity";
+} from "@better-code/provider-core/server/snapshotSettings";
+import { withInstanceIdentity } from "@better-code/provider-core/server/instanceIdentity";
 
 const DRIVER_KIND = ProviderDriverKind.make("muse");
 const decodeMuseSettings = Schema.decodeSync(MuseSettings);

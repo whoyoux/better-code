@@ -1,16 +1,16 @@
-import { ThreadId } from "@nowo-code-xd/contracts";
+import { ThreadId } from "@better-code/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./better.ts";
 
 test(
   "The drawer removes a terminal closed by another client",
   WEB,
-  async ({ nowo, app, screen }) => {
-    const cwd = await nowo.project("demo");
-    const thread = await nowo.thread({
+  async ({ better, app, screen }) => {
+    const cwd = await better.project("demo");
+    const thread = await better.thread({
       project: cwd,
       title: "Shared terminals",
       messages: ["first"],
@@ -22,13 +22,13 @@ test(
 
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, origin);
+        const client = yield* rpcClient(BETTER_HOME, origin);
         for (const terminalId of [kept, closed]) {
           yield* client["terminal.open"]({ threadId, terminalId, cwd });
         }
       }).pipe(Effect.scoped),
     );
-    await nowo.open(thread);
+    await better.open(thread);
     await screen.getByRole("button", "Toggle terminal drawer").tap();
     await screen.getByRole("button", kept, { exact: true }).tap();
     const closedTab = screen.getByRole("button", closed, { exact: true });
@@ -36,7 +36,7 @@ test(
 
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, origin);
+        const client = yield* rpcClient(BETTER_HOME, origin);
         yield* client["terminal.close"]({ threadId, terminalId: closed, deleteHistory: true });
       }).pipe(Effect.scoped),
     );

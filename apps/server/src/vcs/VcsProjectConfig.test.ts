@@ -14,15 +14,15 @@ const layerTest = VcsProjectConfig.layer.pipe(
 );
 
 describe("VcsProjectConfig", () => {
-  it.layer(layerTest)("discovers .nowocodexd/vcs.json from nested workspaces", (it) => {
+  it.layer(layerTest)("discovers .bettercode/vcs.json from nested workspaces", (it) => {
     it.effect("returns the configured kind", () =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const root = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "nowo-vcs-config-test-",
+          prefix: "better-vcs-config-test-",
         });
-        const configDir = path.join(root, ".nowocodexd");
+        const configDir = path.join(root, ".bettercode");
         const nested = path.join(root, "packages", "app");
         yield* fileSystem.makeDirectory(configDir, { recursive: true });
         yield* fileSystem.makeDirectory(nested, { recursive: true });
@@ -50,9 +50,9 @@ describe("VcsProjectConfig", () => {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const root = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "nowo-vcs-config-test-",
+          prefix: "better-vcs-config-test-",
         });
-        const configDir = path.join(root, ".nowocodexd");
+        const configDir = path.join(root, ".bettercode");
         const cwd = path.join(root, "invalid\0child");
         yield* fileSystem.makeDirectory(configDir, { recursive: true });
         yield* fileSystem.writeFileString(
@@ -64,7 +64,7 @@ describe("VcsProjectConfig", () => {
         const kind = yield* config.resolveKind({ cwd });
 
         assert.equal(kind, "jj");
-        const failedCandidate = path.join(cwd, ".nowocodexd", "vcs.json");
+        const failedCandidate = path.join(cwd, ".bettercode", "vcs.json");
         const [error] = messages[0] as ReadonlyArray<unknown>;
         assert.instanceOf(error, VcsProjectConfig.VcsProjectConfigError);
         assert.equal(
@@ -92,9 +92,9 @@ describe("VcsProjectConfig", () => {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const root = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "nowo-vcs-config-test-",
+          prefix: "better-vcs-config-test-",
         });
-        const configDir = path.join(root, ".nowocodexd");
+        const configDir = path.join(root, ".bettercode");
         yield* fileSystem.makeDirectory(configDir, { recursive: true });
         yield* fileSystem.writeFileString(path.join(configDir, "vcs.json"), "{not json");
 

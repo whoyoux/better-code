@@ -7,7 +7,7 @@ import {
   type OrchestrationV2ServerCommand as OrchestrationCommand,
   type OrchestrationProjectShell,
   SourceControlProviderKind,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -164,7 +164,7 @@ describe("linkCreatedPullRequest", () => {
         result: prResult({
           status: "created",
           number: 42,
-          url: "https://github.com/nowocodexd/nowocodexd/pull/42",
+          url: "https://github.com/bettercode/bettercode/pull/42",
         }),
         cwd: "/work/project",
         commandId,
@@ -179,16 +179,16 @@ describe("linkCreatedPullRequest", () => {
 
       expect(
         (yield* Ref.get(commands)).map((command) => "repository" in command && command.repository),
-      ).toEqual(["nowocodexd/nowocodexd", "platform/tracked"]);
+      ).toEqual(["bettercode/bettercode", "platform/tracked"]);
       expect((yield* Ref.get(commands)).slice(0, 1)).toEqual([
         {
           type: "thread.pull-request.link",
           commandId: "server:pr-created-link:test",
           threadId: THREAD_ID,
           host: "github.com",
-          repository: "nowocodexd/nowocodexd",
+          repository: "bettercode/bettercode",
           number: 42,
-          url: "https://github.com/nowocodexd/nowocodexd/pull/42",
+          url: "https://github.com/bettercode/bettercode/pull/42",
           source: "created",
         },
       ]);

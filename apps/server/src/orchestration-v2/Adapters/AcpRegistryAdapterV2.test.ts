@@ -12,9 +12,9 @@ import {
   ProviderInstanceId,
   ProviderSessionId,
   ThreadId,
-} from "@nowo-code-xd/contracts";
-import { pendingBackgroundTurnItems } from "@nowo-code-xd/shared/orchestrationV2PendingBackgroundWork";
-import { resolveSelfInvocation, selfInvocationArgs } from "@nowo-code-xd/shared/nodeRuntime";
+} from "@better-code/contracts";
+import { pendingBackgroundTurnItems } from "@better-code/shared/orchestrationV2PendingBackgroundWork";
+import { resolveSelfInvocation, selfInvocationArgs } from "@better-code/shared/nodeRuntime";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as DateTime from "effect/DateTime";
@@ -32,37 +32,37 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import { makeProviderFailure } from "@nowo-code-xd/provider-core/server/failure";
-import * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
-import * as TestProviderHost from "@nowo-code-xd/provider-testing/TestProviderHost";
+import { makeProviderFailure } from "@better-code/provider-core/server/failure";
+import * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
+import * as TestProviderHost from "@better-code/provider-testing/TestProviderHost";
 import {
   makeProviderReplayGate,
   type ProviderReplayGate,
-} from "@nowo-code-xd/provider-testing/replayGate";
-import type { ProviderContinuationRequest } from "@nowo-code-xd/provider-core/server/ProviderContinuationRequests";
+} from "@better-code/provider-testing/replayGate";
+import type { ProviderContinuationRequest } from "@better-code/provider-core/server/ProviderContinuationRequests";
 import * as ServerSettings from "../../serverSettings.ts";
-import type { AcpRegistryLiveConfiguration } from "@nowo-code-xd/provider-acp-registry/testing";
-import * as AcpRegistrySupport from "@nowo-code-xd/provider-acp-registry/server/AcpRegistrySupport";
-import * as AcpRegistryRuntimeCoordinator from "@nowo-code-xd/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
-import { ACP_SESSION_MODE_OPTION_ID } from "@nowo-code-xd/provider-acp/server/sessionConfig";
-import * as AcpSessionRuntime from "@nowo-code-xd/provider-acp/server/AcpSessionRuntime";
-import { nowoAcpPromptWithInstructions } from "@nowo-code-xd/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@nowo-code-xd/provider-core/server/runtimeInstructions";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
+import type { AcpRegistryLiveConfiguration } from "@better-code/provider-acp-registry/testing";
+import * as AcpRegistrySupport from "@better-code/provider-acp-registry/server/AcpRegistrySupport";
+import * as AcpRegistryRuntimeCoordinator from "@better-code/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import { ACP_SESSION_MODE_OPTION_ID } from "@better-code/provider-acp/server/sessionConfig";
+import * as AcpSessionRuntime from "@better-code/provider-acp/server/AcpSessionRuntime";
+import { betterAcpPromptWithInstructions } from "@better-code/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@better-code/provider-core/server/runtimeInstructions";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
 import {
   decodeAcpReplayTranscript,
   makeAcpReplayCompletenessAssertion,
   makeAcpReplayRuntime,
   makeTurnInput,
 } from "./AcpAdapterV2.testkit.ts";
-import * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
-import { AcpRegistryAdapterV2Driver } from "@nowo-code-xd/provider-acp-registry/server";
+import * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
+import { AcpRegistryAdapterV2Driver } from "@better-code/provider-acp-registry/server";
 import {
   ACP_REGISTRY_PROVIDER,
   makeAcpRegistryAdapterV2,
   acpRegistryPromptFailure,
   acpRegistryProbeResult,
-} from "@nowo-code-xd/provider-acp-registry/testing";
+} from "@better-code/provider-acp-registry/testing";
 
 const decodeAcpRegistryAdapterSettings = Schema.decodeUnknownEffect(
   AcpRegistryAdapterV2Driver.configSchema,
@@ -217,7 +217,9 @@ const openClaudeReplaySession = Effect.fn("openClaudeReplaySession")(function* (
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const childProcessSpawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-  const replayDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-claude-lifecycle-" });
+  const replayDir = yield* fileSystem.makeTempDirectoryScoped({
+    prefix: "better-claude-lifecycle-",
+  });
   const scriptPath = yield* path.fromFileUrl(
     new URL("../../../scripts/acp-replay-agent.ts", import.meta.url),
   );
@@ -718,7 +720,7 @@ describe("AcpRegistryAdapterV2", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const replayDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-acp-registry-stored-picks-",
+        prefix: "better-acp-registry-stored-picks-",
       });
       const statusPath = path.join(replayDir, "status.json");
       const transcript = yield* decodeAcpReplayTranscript(
@@ -1563,7 +1565,7 @@ describe("AcpRegistryAdapterV2", () => {
     }).pipe(Effect.provide(layerTest)),
   );
 
-  it.effect("gives HTTP-capable agents Nowo's MCP server over HTTP", () =>
+  it.effect("gives HTTP-capable agents Better's MCP server over HTTP", () =>
     Effect.gen(function* () {
       const selfInvocation = yield* resolveSelfInvocation();
       const mockAgentPath = yield* (yield* Path.Path).fromFileUrl(
@@ -1607,7 +1609,7 @@ describe("AcpRegistryAdapterV2", () => {
                   spawn: {
                     command: process.execPath,
                     args: [mockAgentPath],
-                    env: { NOWO_ACP_SESSION_LIFECYCLE: "1", ...agentEnvironment },
+                    env: { BETTER_ACP_SESSION_LIFECYCLE: "1", ...agentEnvironment },
                   },
                 }),
             }),
@@ -1652,7 +1654,7 @@ describe("AcpRegistryAdapterV2", () => {
       const plainHttp = (authorization: string) => [
         {
           type: "http",
-          name: "nowo-code",
+          name: "better-code",
           url: endpoint,
           headers: [{ name: "Authorization", value: authorization }],
         },
@@ -1660,36 +1662,36 @@ describe("AcpRegistryAdapterV2", () => {
       const http = (authorization: string) => [
         {
           type: "http",
-          name: "nowo-code",
+          name: "better-code",
           url: endpoint,
           headers: [
             { name: "Authorization", value: authorization },
-            { name: "nowo-tool-exposure", value: "deferred" },
+            { name: "better-tool-exposure", value: "deferred" },
           ],
         },
       ];
       const stdio = (authorization: string) => [
         {
-          name: "nowo-code",
+          name: "better-code",
           command: selfInvocation.command,
           args: [...selfInvocationArgs(selfInvocation, ["acp-mcp-bridge"])],
           env: [
             { name: "ELECTRON_RUN_AS_NODE", value: "1" },
-            { name: "NOWO_ACP_MCP_ENDPOINT", value: endpoint },
-            { name: "NOWO_ACP_MCP_AUTHORIZATION", value: authorization },
+            { name: "BETTER_ACP_MCP_ENDPOINT", value: endpoint },
+            { name: "BETTER_ACP_MCP_AUTHORIZATION", value: authorization },
           ],
         },
       ];
 
       assert.deepEqual(
-        yield* sessionMcpServers({ agentId: "github-copilot-cli" }, { NOWO_ACP_MCP_HTTP: "1" }),
+        yield* sessionMcpServers({ agentId: "github-copilot-cli" }, { BETTER_ACP_MCP_HTTP: "1" }),
         { new: http("Bearer opened-token"), load: http("Bearer rotated-token") },
       );
-      const acp = [{ type: "acp", name: "nowo-code", serverId: "nowo-code" }];
+      const acp = [{ type: "acp", name: "better-code", serverId: "better-code" }];
       assert.deepEqual(
         yield* sessionMcpServers(
           { agentId: "github-copilot-cli" },
-          { NOWO_ACP_MCP_HTTP: "1", NOWO_ACP_MCP_ACP: "1" },
+          { BETTER_ACP_MCP_HTTP: "1", BETTER_ACP_MCP_ACP: "1" },
         ),
         { new: acp, load: acp },
       );
@@ -1698,7 +1700,7 @@ describe("AcpRegistryAdapterV2", () => {
         load: stdio("Bearer rotated-token"),
       });
       assert.deepEqual(
-        yield* sessionMcpServers({ agentId: "gemini" }, { NOWO_ACP_MCP_HTTP: "1" }),
+        yield* sessionMcpServers({ agentId: "gemini" }, { BETTER_ACP_MCP_HTTP: "1" }),
         {
           new: stdio("Bearer opened-token"),
           load: stdio("Bearer rotated-token"),
@@ -1711,7 +1713,7 @@ describe("AcpRegistryAdapterV2", () => {
           ...agyStdio[0],
           env: [
             ...agyStdio[0]!.env,
-            { name: "NOWO_ACP_MCP_TOOL_EXPOSURE", value: "deferred-proxy" },
+            { name: "BETTER_ACP_MCP_TOOL_EXPOSURE", value: "deferred-proxy" },
           ],
         },
       ];
@@ -1729,14 +1731,14 @@ describe("AcpRegistryAdapterV2", () => {
         expectedAgyStdio,
       );
       // Command Code cannot start the stdio bridge on Windows: it spawns MCP commands through
-      // cmd.exe, which splits the unquoted Nowo executable path at the space.
+      // cmd.exe, which splits the unquoted Better executable path at the space.
       const commandCode = {
         source: "local",
         commandPath: "C:\\tools\\cmdc.exe",
         commandArgs: ["acp"],
       };
       // Command Code is not Copilot: no deferred tool-exposure header.
-      assert.deepEqual(yield* sessionMcpServers(commandCode, { NOWO_ACP_MCP_HTTP: "1" }), {
+      assert.deepEqual(yield* sessionMcpServers(commandCode, { BETTER_ACP_MCP_HTTP: "1" }), {
         new: plainHttp("Bearer opened-token"),
         load: plainHttp("Bearer rotated-token"),
       });
@@ -1748,7 +1750,7 @@ describe("AcpRegistryAdapterV2", () => {
       assert.deepEqual(
         yield* sessionMcpServers(
           { source: "local", commandPath: "C:\\tools\\node.exe", commandArgs: ["agent.mjs"] },
-          { NOWO_ACP_MCP_HTTP: "1" },
+          { BETTER_ACP_MCP_HTTP: "1" },
         ),
         { new: stdio("Bearer opened-token"), load: stdio("Bearer rotated-token") },
       );
@@ -1775,7 +1777,7 @@ describe("AcpRegistryAdapterV2", () => {
       });
       // Several agents can run from one directory at once; the spawn env is how
       // a process the agent starts (an MCP server, a shell tool) finds its own
-      // Nowo thread, the same way Claude and Codex sessions do.
+      // Better thread, the same way Claude and Codex sessions do.
       const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
       const spawnEnvironments: Array<Record<string, unknown> | undefined> = [];
       const capturingSpawner = ChildProcessSpawner.make((command) =>
@@ -1802,7 +1804,7 @@ describe("AcpRegistryAdapterV2", () => {
                   spawn: {
                     command: process.execPath,
                     args: [mockAgentPath],
-                    env: { NOWO_ACP_SESSION_LIFECYCLE: "1" },
+                    env: { BETTER_ACP_SESSION_LIFECYCLE: "1" },
                   },
                 }),
             }),
@@ -1825,12 +1827,12 @@ describe("AcpRegistryAdapterV2", () => {
       );
       yield* withCapturedSpawns(runtime.ensureThread({ threadId, modelSelection, runtimePolicy }));
       const agentEnvironment = spawnEnvironments.find(
-        (environment) => environment?.NOWO_ACP_SESSION_LIFECYCLE === "1",
+        (environment) => environment?.BETTER_ACP_SESSION_LIFECYCLE === "1",
       );
       assert.isDefined(agentEnvironment, "the agent itself must have been spawned");
-      assert.equal(agentEnvironment?.NOWOCODEXD_THREAD_ID, "thread-acp-registry-thread-env");
-      assert.equal(agentEnvironment?.NOWO_ACP_MCP_ENDPOINT, endpoint);
-      assert.equal(agentEnvironment?.NOWO_ACP_MCP_AUTHORIZATION, "Bearer thread-env-token");
+      assert.equal(agentEnvironment?.BETTERCODE_THREAD_ID, "thread-acp-registry-thread-env");
+      assert.equal(agentEnvironment?.BETTER_ACP_MCP_ENDPOINT, endpoint);
+      assert.equal(agentEnvironment?.BETTER_ACP_MCP_AUTHORIZATION, "Bearer thread-env-token");
     }).pipe(Effect.provide(layerTest)),
   );
 
@@ -1847,9 +1849,13 @@ describe("AcpRegistryAdapterV2", () => {
             type: "text",
             text:
               ordinal === 1
-                ? nowoAcpPromptWithInstructions({
+                ? betterAcpPromptWithInstructions({
                     prompt: "test prompt",
-                    state: { interactionMode: "default", hasNowoMcp: false, hasDeviceTools: false },
+                    state: {
+                      interactionMode: "default",
+                      hasBetterMcp: false,
+                      hasDeviceTools: false,
+                    },
                   })
                 : "test prompt",
           },
@@ -3367,7 +3373,8 @@ describe("AcpRegistryAdapterV2", () => {
               ...update("grandchild", {
                 sessionUpdate: "terminal_update",
                 terminalId: "nested-terminal",
-                command: "/usr/bin/node /srv/nowo/bin.ts acp-mcp-call orchestrator_capabilities {}",
+                command:
+                  "/usr/bin/node /srv/better/bin.ts acp-mcp-call orchestrator_capabilities {}",
               }),
               label: "nested-output",
             },
@@ -3556,7 +3563,7 @@ describe("AcpRegistryAdapterV2", () => {
               event.turnItem.nativeItemRef?.nativeId ===
                 "agent-1:session:grandchild:tool:terminal-tool" &&
               event.turnItem.threadId === row.subagent.childThreadId &&
-              event.turnItem.toolName === "nowo-code.orchestrator_capabilities",
+              event.turnItem.toolName === "better-code.orchestrator_capabilities",
           ),
           "embedded agent-terminal commands preserve nested MCP identity",
         );
@@ -3943,7 +3950,9 @@ describe("AcpRegistryAdapterV2", () => {
       const childProcessSpawner = yield* ChildProcessSpawner.ChildProcessSpawner;
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const replayDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-copilot-lost-" });
+      const replayDir = yield* fileSystem.makeTempDirectoryScoped({
+        prefix: "better-copilot-lost-",
+      });
       const scriptPath = yield* path.fromFileUrl(
         new URL("../../../scripts/acp-replay-agent.ts", import.meta.url),
       );

@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { SourceControlProviderKind } from "@better-code/contracts";
 import type {
   EnvironmentId,
   ProjectId,
@@ -6,7 +6,7 @@ import type {
   PullRequestListEntry,
   PullRequestSummary,
   ThreadPullRequestSnapshot,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -65,10 +65,10 @@ function entry(
     provider: SourceControlProviderKind.make("github"),
     host: "github.com",
     projectId: "project-1",
-    projectTitle: "nowocodexd",
-    repository: "whoyoux/nowo-code-xd",
+    projectTitle: "bettercode",
+    repository: "whoyoux/better-code",
     title: "Add the pull requests page",
-    url: `https://github.com/whoyoux/nowo-code-xd/pull/${overrides.number}`,
+    url: `https://github.com/whoyoux/better-code/pull/${overrides.number}`,
     author: { login: "octocat", name: null, avatarUrl: null },
     headBranch: `feat/branch-${overrides.number}`,
     baseBranch: "main",
@@ -98,7 +98,7 @@ describe("visible pull request line-count targets", () => {
       {
         environmentId: ENV_1,
         projectId: "project-1",
-        repository: "whoyoux/nowo-code-xd",
+        repository: "whoyoux/better-code",
         number: 1,
         additions: 1,
         deletions: 1,
@@ -113,7 +113,7 @@ describe("visible pull request line-count targets", () => {
     );
     expect([...keys]).toEqual([secondKey]);
     expect(pullRequestStatsBatches(entriesByKey, keys)[0]?.input.refs).toEqual([
-      { projectId: "project-1", host: "github.com", repository: "whoyoux/nowo-code-xd", number: 2 },
+      { projectId: "project-1", host: "github.com", repository: "whoyoux/better-code", number: 2 },
     ]);
   });
 
@@ -122,7 +122,7 @@ describe("visible pull request line-count targets", () => {
     const stat = {
       environmentId: ENV_1,
       projectId: "project-1",
-      repository: "whoyoux/nowo-code-xd",
+      repository: "whoyoux/better-code",
       number: 42,
       deletions: 0,
     };
@@ -153,7 +153,7 @@ describe("visible pull request line-count targets", () => {
       withDiffStat(
         own,
         mergePullRequestDiffStats(stats, [
-          { ...stat, repository: "PingDotGG/NowoCode", additions: 7 },
+          { ...stat, repository: "PingDotGG/BetterCode", additions: 7 },
         ]),
       ),
     ).toMatchObject({ additions: 7, deletions: 2 });
@@ -502,7 +502,7 @@ describe("remembered pull request list controls", () => {
   // regression: #9188 corrupt stored list controls broke the page
   it("falls back to the default controls when storage is corrupt", () => {
     const storage = makeStorage();
-    storage.setItem("nowo.pullRequests.preferences", "{not json");
+    storage.setItem("better.pullRequests.preferences", "{not json");
     expect(readPullRequestListPreferences(storage)).toEqual({ involvement: "all", state: "open" });
   });
 
@@ -827,7 +827,7 @@ describe("pull request list overrides", () => {
   const entry = (number: number, state: "open" | "closed" | "merged") =>
     ({
       host: "github.com",
-      repository: "whoyoux/nowo-code-xd",
+      repository: "whoyoux/better-code",
       number,
       state,
       isDraft: false,
@@ -935,9 +935,9 @@ describe("linked pull request row details", () => {
   const live = (overrides: Partial<PullRequestSummary>): PullRequestSummary => ({
     provider: SourceControlProviderKind.make("github"),
     projectId: "project-1" as ProjectId,
-    repository: "whoyoux/nowo-code-xd",
+    repository: "whoyoux/better-code",
     number: 1,
-    url: "https://github.com/whoyoux/nowo-code-xd/pull/1",
+    url: "https://github.com/whoyoux/better-code/pull/1",
     title: "Live",
     headBranch: "feat",
     baseBranch: "main",

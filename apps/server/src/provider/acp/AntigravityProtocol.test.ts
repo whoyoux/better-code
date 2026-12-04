@@ -20,13 +20,13 @@ import {
 import {
   mergeToolCallState,
   parseSessionUpdateEvent,
-} from "@nowo-code-xd/provider-acp/server/runtimeModel";
-import { acpToolCallDiffPatch } from "@nowo-code-xd/provider-acp/server/adapter";
-import { acpChangedPathsOfToolCall } from "@nowo-code-xd/provider-acp/server/clientPolicy";
+} from "@better-code/provider-acp/server/runtimeModel";
+import { acpToolCallDiffPatch } from "@better-code/provider-acp/server/adapter";
+import { acpChangedPathsOfToolCall } from "@better-code/provider-acp/server/clientPolicy";
 import {
   MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH,
   toolOutputImages,
-} from "@nowo-code-xd/shared/toolOutput";
+} from "@better-code/shared/toolOutput";
 
 const isSessionNotification = Schema.is(AcpWireSchema.SessionNotification);
 
@@ -752,7 +752,7 @@ describe("Antigravity tool results", () => {
     );
   });
 
-  it("keeps bounded screenshot bytes from Nowo MCP tool results", () => {
+  it("keeps bounded screenshot bytes from Better MCP tool results", () => {
     const png =
       "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=";
     const tooLarge = "A".repeat(MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH + 4);
@@ -904,7 +904,7 @@ describe("Antigravity served reads", () => {
       },
     }).update;
 
-  it("credits a read Nowo served before the agent announced it", () => {
+  it("credits a read Better served before the agent announced it", () => {
     const reads = makeAntigravityReadRepair();
     reads.attempted("/repo/a.ts", true);
     const announced = reads.repair({
@@ -970,15 +970,15 @@ describe("Antigravity served reads", () => {
     });
   });
 
-  it("drops agy's toolSummary from Nowo MCP call arguments only", () => {
-    const nowoCall = normalizeAntigravityToolCall(
+  it("drops agy's toolSummary from Better MCP call arguments only", () => {
+    const betterCall = normalizeAntigravityToolCall(
       parseToolUpdate(
         normalizeAntigravitySessionUpdate({
           sessionId: "session-1",
           update: {
             sessionUpdate: "tool_call",
-            toolCallId: "call_nowo_send",
-            title: "Run mcp_nowo-code_send_to_user",
+            toolCallId: "call_better_send",
+            title: "Run mcp_better-code_send_to_user",
             kind: "other",
             status: "in_progress",
             rawInput: { message: "Hello", toolSummary: "Send greeting" },
@@ -986,16 +986,16 @@ describe("Antigravity served reads", () => {
         }),
       ).toolCall,
     );
-    expect(nowoCall.data.rawInput).toEqual({ message: "Hello" });
+    expect(betterCall.data.rawInput).toEqual({ message: "Hello" });
 
-    const proxiedNowoCall = normalizeAntigravityToolCall(
+    const proxiedBetterCall = normalizeAntigravityToolCall(
       parseToolUpdate(
         normalizeAntigravitySessionUpdate({
           sessionId: "session-1",
           update: {
             sessionUpdate: "tool_call",
-            toolCallId: "call_nowo_proxy_send",
-            title: "Run mcp_nowo-code_tool_call",
+            toolCallId: "call_better_proxy_send",
+            title: "Run mcp_better-code_tool_call",
             kind: "other",
             status: "in_progress",
             rawInput: {
@@ -1007,23 +1007,23 @@ describe("Antigravity served reads", () => {
         }),
       ).toolCall,
     );
-    expect(proxiedNowoCall.data.rawInput).toEqual({
+    expect(proxiedBetterCall.data.rawInput).toEqual({
       name: "send_to_user",
       arguments: { message: "Hello" },
     });
 
-    const callMcpProxiedNowoCall = normalizeAntigravityToolCall(
+    const callMcpProxiedBetterCall = normalizeAntigravityToolCall(
       parseToolUpdate(
         normalizeAntigravitySessionUpdate({
           sessionId: "session-1",
           update: {
             sessionUpdate: "tool_call",
-            toolCallId: "call_nowo_call_mcp_proxy_send",
+            toolCallId: "call_better_call_mcp_proxy_send",
             title: "MCP Tool tool_call",
             kind: "execute",
             status: "in_progress",
             rawInput: {
-              ServerName: "nowo-code",
+              ServerName: "better-code",
               ToolName: "tool_call",
               Arguments: {
                 name: "send_to_user",
@@ -1035,8 +1035,8 @@ describe("Antigravity served reads", () => {
         }),
       ).toolCall,
     );
-    expect(callMcpProxiedNowoCall.data.rawInput).toEqual({
-      ServerName: "nowo-code",
+    expect(callMcpProxiedBetterCall.data.rawInput).toEqual({
+      ServerName: "better-code",
       ToolName: "tool_call",
       Arguments: {
         name: "send_to_user",

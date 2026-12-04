@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ThreadId } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { threadKey } from "./entities.ts";

@@ -1,4 +1,4 @@
-import { NodeId, RunId } from "@nowo-code-xd/contracts";
+import { NodeId, RunId } from "@better-code/contracts";
 import { DateTime } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 

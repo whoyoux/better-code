@@ -69,7 +69,7 @@ console.log(
 const run = NodeCrypto.randomBytes(16).toString("hex");
 const env = {
   ...process.env,
-  NOWO_CACHED_TESTS: JSON.stringify({
+  BETTER_CACHED_TESTS: JSON.stringify({
     run,
     files,
     groupSize,

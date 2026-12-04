@@ -1,22 +1,22 @@
 import { expect } from "e2e";
 import JSZip from "jszip";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "An archive member size uses the German decimal separator",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
+  async ({ better, app, browser, screen }) => {
     const zip = await new JSZip()
       .file("report.txt", "a".repeat(1.5 * 1024 * 1024))
       .generateAsync({ type: "uint8array", compression: "STORE" });
-    await nowo.project("demo", { "reports.zip": zip });
-    await nowo.open("/settings/general");
+    await better.project("demo", { "reports.zip": zip });
+    await better.open("/settings/general");
     await screen.getByLabel("Language", { exact: true }).tap();
     await screen.getByText("Deutsch", { exact: true }).tap();
     await screen.getByLabel("Sprache", { exact: true }).waitFor();
 
-    await nowo.open();
+    await better.open();
     await screen.getByRole("button", "Neuer Thread in demo", { exact: true }).tap();
     await screen.getByTestId("composer-editor").waitFor();
     await browser.keyboard.press("Control+p");

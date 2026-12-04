@@ -5,14 +5,14 @@ import {
   withFileDiffFold,
   withPullRequestDiffFold,
   type FileDiffFoldChoices,
-} from "@nowo-code-xd/client-runtime/pull-request-diff-fold";
+} from "@better-code/client-runtime/pull-request-diff-fold";
 import {
   parsePullRequestAnchor,
   pullRequestDiffPathMatches,
   pullRequestLinkCommit,
   resolvePullRequestAnchorRange,
-} from "@nowo-code-xd/shared/pullRequestAnchor";
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
+} from "@better-code/shared/pullRequestAnchor";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
 import type {
   CodeViewItem,
   DiffLineAnnotation,
@@ -31,8 +31,8 @@ import type {
   PullRequestReviewThread,
   PullRequestThreadCommentsResult,
   ScopedThreadRef,
-} from "@nowo-code-xd/contracts";
-import { SOURCE_CONTROL_MEDIA_ASSET } from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
+import { SOURCE_CONTROL_MEDIA_ASSET } from "@better-code/contracts";
 import {
   ChevronDownIcon,
   ChevronRightIcon,
@@ -80,11 +80,11 @@ import {
 import {
   canEditPullRequestComment,
   canResolvePullRequestThread,
-} from "@nowo-code-xd/client-runtime/pull-request-editing";
-import { fileDiffRows } from "@nowo-code-xd/client-runtime/review-guide-tour";
-import { isTestChangedFile } from "@nowo-code-xd/shared/changedFileKind";
-import { orderDiffFilesForReview } from "@nowo-code-xd/client-runtime/diff-file-order";
-import { isWorkspaceImagePreviewPath } from "@nowo-code-xd/shared/mediaPreview";
+} from "@better-code/client-runtime/pull-request-editing";
+import { fileDiffRows } from "@better-code/client-runtime/review-guide-tour";
+import { isTestChangedFile } from "@better-code/shared/changedFileKind";
+import { orderDiffFilesForReview } from "@better-code/client-runtime/diff-file-order";
+import { isWorkspaceImagePreviewPath } from "@better-code/shared/mediaPreview";
 import {
   buildFileDiffContentVersion,
   buildFileDiffIdentityKey,
@@ -149,7 +149,7 @@ import { getFileViewedRange, isLineInFileDiff } from "./pullRequestDiff.logic";
 import { PullRequestDiffStat, PullRequestMetaLine } from "./pullRequestPresentation";
 import { PullRequestDiffUnavailableState } from "./PullRequestDiffUnavailableState";
 import { usePullRequestFilesViewed } from "./usePullRequestFilesViewed";
-import { hasCutLines } from "@nowo-code-xd/shared/diffCutLines";
+import { hasCutLines } from "@better-code/shared/diffCutLines";
 import { CUT_LINES_CSS, markCutLineNotes } from "./cutLineNotes";
 import {
   nextPendingReviewCommentId,
@@ -194,7 +194,7 @@ type ReviewAnnotation = DiffLineAnnotation<ReviewAnnotationGroup>;
 
 const COMMIT_PAGE_SIZE = 10;
 
-const PULL_REQUEST_FILE_TREE_STORAGE_KEY = "nowocodexd.pullRequestFileTreeOpen";
+const PULL_REQUEST_FILE_TREE_STORAGE_KEY = "bettercode.pullRequestFileTreeOpen";
 
 interface DiffSlice {
   readonly source: PullRequestDiffResult;
@@ -665,7 +665,7 @@ function PullRequestCodeTab({
     for (const path of withheldPaths) atomRegistry.refresh(withheldFileDiff(path));
   });
   const appliedRefreshToken = useRef(refreshToken);
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- a new refresh token clears loaded slices and refetches the first diff page and viewed files
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- a new refresh token clears loaded slices and refetches the first diff page and viewed files
   useEffect(() => {
     if (appliedRefreshToken.current === refreshToken) return;
     appliedRefreshToken.current = refreshToken;
@@ -678,7 +678,7 @@ function PullRequestCodeTab({
     refreshFilesViewed();
   }, [refreshToken, scopeKey, refreshFirstDiffPage, refreshFilesViewed]);
   const appliedBackgroundRefreshToken = useRef(backgroundRefreshToken);
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- a background refresh token refetches the first diff page and viewed files while keeping slices
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- a background refresh token refetches the first diff page and viewed files while keeping slices
   useEffect(() => {
     if (appliedBackgroundRefreshToken.current === backgroundRefreshToken) return;
     appliedBackgroundRefreshToken.current = backgroundRefreshToken;
@@ -1160,7 +1160,7 @@ function PullRequestCodeTab({
         : buildDiffReviewComment({
             id: `pull-request-selection:${diffReviewSelectionId(draftFileKey, anchor.range)}`,
             sectionId: `pull-request:${detail.number}`,
-            // oxlint-disable-next-line nowocodexd/no-untranslated-copy -- context title sent to the agent
+            // oxlint-disable-next-line bettercode/no-untranslated-copy -- context title sent to the agent
             sectionTitle: `PR #${detail.number} review`,
             filePath: anchor.path,
             fileDiff: draftFile,
@@ -1858,7 +1858,7 @@ function PullRequestCodeTab({
     answeredRevealNonce.current = revealRequest.nonce;
     revealFile(revealRequest.path);
   });
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- scrolls the code view to a requested file once loaded, or pages forward until it arrives
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- scrolls the code view to a requested file once loaded, or pages forward until it arrives
   useEffect(() => {
     // oxlint-disable-next-line react/set-state-in-effect -- A reveal for a file not loaded yet pages forward, which sets the slice cursor.
     answerReveal();
@@ -1910,7 +1910,7 @@ function PullRequestCodeTab({
         : undefined,
     );
   });
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- pages and scrolls the virtual diff to a clicked file or line range
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- pages and scrolls the virtual diff to a clicked file or line range
   useEffect(() => {
     // oxlint-disable-next-line react/set-state-in-effect -- revealing unfolds the target and may request the next diff page
     revealLink();
@@ -2112,7 +2112,7 @@ function PullRequestCodeTab({
         {fileTreeOpen ? (
           <FileExplorerPane
             resizable
-            storageKey="nowocodexd:diff-file-tree-width"
+            storageKey="bettercode:diff-file-tree-width"
             defaultWidth={320}
             defaultWidthFraction={0.4}
             minWidth={192}

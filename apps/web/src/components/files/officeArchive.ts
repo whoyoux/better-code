@@ -1,6 +1,6 @@
-import { boundedZip } from "@nowo-code-xd/client-runtime/zip/bounded-zip";
+import { boundedZip } from "@better-code/client-runtime/zip/bounded-zip";
 import JSZip from "jszip";
-import { checkZipDirectory } from "@nowo-code-xd/client-runtime/zip/directory";
+import { checkZipDirectory } from "@better-code/client-runtime/zip/directory";
 import { SaxesParser } from "saxes";
 import { externalUrl } from "./office/links";
 import { columnDigitWidth } from "./office/sheet-sizing";

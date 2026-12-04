@@ -10,7 +10,7 @@ import {
   PEER_LINK_THREAD_STREAM_ROUTE,
   ThreadId,
   TurnItemId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { expect, it } from "@effect/vitest";
 import type * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -196,7 +196,7 @@ it.effect("serves a thread only to a link's own session", () =>
       expect(yield* statusOf({ authorization: `Bearer ${agent.token}` })).toBe(403);
       // A browser page never holds a link's token, so no page's request is served.
       expect(
-        yield* statusOf({ authorization: linkBearer, origin: "https://app.nowocodexd.invalid" }),
+        yield* statusOf({ authorization: linkBearer, origin: "https://app.bettercode.invalid" }),
       ).toBe(403);
       yield* b.settings.updateSettings({ linkedEnvironmentsEnabled: false });
       expect(yield* statusOf({ authorization: linkBearer })).toBe(403);

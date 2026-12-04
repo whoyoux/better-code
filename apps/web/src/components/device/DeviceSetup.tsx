@@ -1,7 +1,7 @@
 import { DeviceHostUpdates } from "./DeviceHostUpdates";
-import type { DevicePlatform, DeviceServiceState, EnvironmentId } from "@nowo-code-xd/contracts";
+import type { DevicePlatform, DeviceServiceState, EnvironmentId } from "@better-code/contracts";
 import { Check, CircleAlert } from "lucide-react";
-import { AuthSettingsWriteScope } from "@nowo-code-xd/contracts";
+import { AuthSettingsWriteScope } from "@better-code/contracts";
 import { useAtomMount } from "@effect/atom-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";

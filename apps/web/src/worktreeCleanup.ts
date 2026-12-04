@@ -1,4 +1,4 @@
-import { normalizeProjectPathForComparison } from "@nowo-code-xd/shared/path";
+import { normalizeProjectPathForComparison } from "@better-code/shared/path";
 
 import type { ThreadShell } from "./types";
 

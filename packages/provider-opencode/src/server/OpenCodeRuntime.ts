@@ -1,11 +1,11 @@
-import { resolveProviderProbeTimeoutMs } from "@nowo-code-xd/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@better-code/provider-core/server/snapshotProbe";
 import * as NodeURL from "node:url";
 
 import type {
   ChatAttachment,
   ModelSelection,
   ProviderApprovalDecision,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   createOpencodeClient,
   type Agent,
@@ -37,20 +37,20 @@ import * as Base64Url from "effect/encoding/Base64Url";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { signalProcessGroup } from "@nowo-code-xd/provider-core/server/processGroup";
-import { isWindowsCommandNotFound } from "@nowo-code-xd/provider-core/server/snapshotProbe";
+import { signalProcessGroup } from "@better-code/provider-core/server/processGroup";
+import { isWindowsCommandNotFound } from "@better-code/provider-core/server/snapshotProbe";
 import * as OpenCodeServerLedger from "./OpenCodeServerLedger.ts";
-import { collectStreamAsString } from "@nowo-code-xd/provider-core/server/snapshotProbe";
-import * as NetService from "@nowo-code-xd/shared/Net";
-import { AgentScope } from "@nowo-code-xd/shared/AgentScope";
-import { imageMimeTypeFromBytes } from "@nowo-code-xd/shared/image";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { collectStreamAsString } from "@better-code/provider-core/server/snapshotProbe";
+import * as NetService from "@better-code/shared/Net";
+import { AgentScope } from "@better-code/shared/AgentScope";
+import { imageMimeTypeFromBytes } from "@better-code/shared/image";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import {
   DEFAULT_VARIANT_CHOICE_ID,
   getModelSelectionStringOptionValue,
-} from "@nowo-code-xd/shared/model";
-import { parseSemver } from "@nowo-code-xd/shared/semver";
-import { resolveSpawnCommand } from "@nowo-code-xd/shared/shell";
+} from "@better-code/shared/model";
+import { parseSemver } from "@better-code/shared/semver";
+import { resolveSpawnCommand } from "@better-code/shared/shell";
 const encodeUnknownJsonStringExit = Schema.encodeUnknownExit(Schema.fromJsonString(Schema.Unknown));
 const OPENCODE_EMPTY_CONFIG_CONTENT = "{}";
 
@@ -375,7 +375,7 @@ export class OpenCodeRuntime extends Context.Service<
       client: OpencodeClient,
     ) => Effect.Effect<ReadonlyArray<OpenCodeSkill>, OpenCodeRuntimeError>;
   }
->()("@nowo-code-xd/provider-opencode/server/OpenCodeRuntime") {}
+>()("@better-code/provider-opencode/server/OpenCodeRuntime") {}
 
 export function parseServerUrlFromOutput(output: string): string | null {
   // The last element is an unfinished line; a chunk can end mid-URL.
@@ -642,7 +642,7 @@ const makeOpenCodeRuntime = Effect.gen(function* () {
       shared: true,
     });
     const spawnCommand = yield* resolveCommand(launch.command, launch.args, input.environment);
-    // A server Nowo starts always has a password; without a configured one it is generated and
+    // A server Better starts always has a password; without a configured one it is generated and
     // kept in memory.
     const serverPassword =
       resolveOpenCodeServerPassword({

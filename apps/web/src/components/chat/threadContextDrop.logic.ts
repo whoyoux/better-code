@@ -1,5 +1,5 @@
-import type { ScopedThreadRef } from "@nowo-code-xd/contracts";
-import { threadContextRecord } from "@nowo-code-xd/shared/composerContextReferences";
+import type { ScopedThreadRef } from "@better-code/contracts";
+import { threadContextRecord } from "@better-code/shared/composerContextReferences";
 
 export type ThreadContextDropRef = ScopedThreadRef & { readonly title?: string };
 

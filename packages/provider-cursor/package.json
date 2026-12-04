@@ -1,5 +1,5 @@
 {
-  "name": "@nowo-code-xd/provider-cursor",
+  "name": "@better-code/provider-cursor",
   "private": true,
   "type": "module",
   "exports": {
@@ -53,18 +53,18 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
+    "@better-code/contracts": "workspace:*",
+    "@better-code/provider-core": "workspace:*",
+    "@better-code/shared": "workspace:*",
     "@cursor/sdk": "1.5.4",
-    "@nowo-code-xd/contracts": "workspace:*",
-    "@nowo-code-xd/provider-core": "workspace:*",
-    "@nowo-code-xd/shared": "workspace:*",
     "effect": "catalog:",
     "jsonc-parser": "3.3.1",
     "yaml": "catalog:"
   },
   "devDependencies": {
+    "@better-code/provider-testing": "workspace:*",
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
-    "@nowo-code-xd/provider-testing": "workspace:*",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }

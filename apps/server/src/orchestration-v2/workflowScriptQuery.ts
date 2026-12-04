@@ -1,4 +1,4 @@
-import { OrchestrationGetWorkflowScriptError } from "@nowo-code-xd/contracts";
+import { OrchestrationGetWorkflowScriptError } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import { readContainedWorkflowFile } from "./workflowFileRead.ts";
 

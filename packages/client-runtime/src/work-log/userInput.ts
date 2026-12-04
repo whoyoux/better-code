@@ -2,8 +2,8 @@ import {
   type OrchestrationV2TurnItem,
   type OrchestrationV2UserInputQuestion,
   type UserInputAttachmentAnswerPayload,
-} from "@nowo-code-xd/contracts";
-import { composerContextProviderTextForDisplay } from "@nowo-code-xd/shared/composerContextReferences";
+} from "@better-code/contracts";
+import { composerContextProviderTextForDisplay } from "@better-code/shared/composerContextReferences";
 
 function record(value: unknown): Record<string, unknown> | undefined {
   return value !== null && typeof value === "object" && !Array.isArray(value)

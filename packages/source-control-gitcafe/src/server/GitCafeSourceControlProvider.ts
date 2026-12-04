@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { SourceControlProviderKind } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
@@ -11,17 +11,17 @@ import {
   SourceControlProviderError,
   TrimmedNonEmptyString,
   type ChangeRequest,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   probeSourceControlProvider,
   providerAuth,
   type SourceControlCliDiscoverySpec,
   type SourceControlManagedCliDiscoverySpec,
-} from "@nowo-code-xd/source-control-core/server/discovery";
-import { randomUuidV4 } from "@nowo-code-xd/provider-core/server/randomUuid";
-import * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
-import * as SourceControlProvider from "@nowo-code-xd/source-control-core/server/SourceControlProvider";
-import { isSshRemoteUrl } from "@nowo-code-xd/shared/sourceControl";
+} from "@better-code/source-control-core/server/discovery";
+import { randomUuidV4 } from "@better-code/provider-core/server/randomUuid";
+import * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
+import * as SourceControlProvider from "@better-code/source-control-core/server/SourceControlProvider";
+import { isSshRemoteUrl } from "@better-code/shared/sourceControl";
 import { parsePullRequestUrl } from "../shared/definition.ts";
 
 import * as GitCafeApi from "./GitCafeApi.ts";

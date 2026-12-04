@@ -31,14 +31,14 @@ import {
   LOCAL_DEVICE_HOST_ID,
   LOCAL_DEVICE_HOST_LABEL,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
-import { extractPng } from "@nowo-code-xd/shared/png";
-import { SshCommandError } from "@nowo-code-xd/ssh/errors";
+} from "@better-code/contracts";
+import { extractPng } from "@better-code/shared/png";
+import { SshCommandError } from "@better-code/ssh/errors";
 import * as FileSystem from "effect/FileSystem";
 import {
   resolveNodeExecutable,
   nodeRuntimeUnavailableMessage,
-} from "@nowo-code-xd/shared/nodeRuntime";
+} from "@better-code/shared/nodeRuntime";
 import * as Path from "effect/Path";
 import {
   DeviceToolchainInstallError,
@@ -76,14 +76,14 @@ import { isLocalSshDeviceHost, remoteSshDeviceHosts } from "./localSshDeviceHost
 
 import { readDeviceDetail, runDeviceAction } from "./DeviceActions.ts";
 import * as ProcessRunner from "../processRunner.ts";
-import * as SecretResolver from "@nowo-code-xd/secret-provider-core/server/SecretResolver";
+import * as SecretResolver from "@better-code/secret-provider-core/server/SecretResolver";
 import * as SecretResolverLayer from "../secrets/SecretResolver.ts";
 import { requireSettingsSecret } from "../secrets/settingsSecretValue.ts";
 import * as DeviceHost from "./DeviceHost.ts";
 import * as SshDeviceHost from "./SshDeviceHost.ts";
 import * as EasDeviceHost from "./EasDeviceHost.ts";
 import * as SimlockDeviceHost from "./SimlockDeviceHost.ts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import { makeExpoApi } from "./ExpoApi.ts";
 import * as Exit from "effect/Exit";
 import * as LocalDeviceHost from "./LocalDeviceHost.ts";
@@ -287,7 +287,7 @@ export class DeviceService extends Context.Service<
       idle: Effect.Effect<boolean>,
     ) => Effect.Effect<boolean, DeviceError>;
   }
->()("nowo/device/DeviceService") {}
+>()("better-code/device/DeviceService") {}
 
 interface ServiceState {
   readonly state: DeviceServiceState;

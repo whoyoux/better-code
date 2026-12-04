@@ -1,9 +1,9 @@
-import { collectComposerModelMentions } from "@nowo-code-xd/client-runtime/composer-model-mentions";
-import type { EnvironmentId, ScopedThreadRef, ServerProviderSkill } from "@nowo-code-xd/contracts";
-import { formatProviderSkillDisplayName } from "@nowo-code-xd/shared/inlineSkills";
+import { collectComposerModelMentions } from "@better-code/client-runtime/composer-model-mentions";
+import type { EnvironmentId, ScopedThreadRef, ServerProviderSkill } from "@better-code/contracts";
+import { formatProviderSkillDisplayName } from "@better-code/shared/inlineSkills";
 import { T, useGT } from "gt-react";
 import { Children, cloneElement, isValidElement, type ReactNode } from "react";
-import { matchInlineSkills } from "@nowo-code-xd/shared/inlineSkills";
+import { matchInlineSkills } from "@better-code/shared/inlineSkills";
 
 import { useRightPanelStore } from "~/rightPanelStore";
 import { SKILL_CHIP_ICON_SVG } from "../composerInlineChip";

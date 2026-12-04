@@ -1,11 +1,11 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import {
   isModifierPairShortcut,
   type SnapShotModifier,
   type SnapShotShortcut,
-} from "@nowo-code-xd/contracts";
-import { parseKeybindingShortcut } from "@nowo-code-xd/shared/keybindings";
+} from "@better-code/contracts";
+import { parseKeybindingShortcut } from "@better-code/shared/keybindings";
 import { useGT } from "gt-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { getDesktopSnapShotBridge } from "../../lib/desktopSnapShot";
@@ -81,7 +81,7 @@ export function useSnapShotShortcutRecorder({
       );
     }
   };
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- releases the desktop bridge's SnapShot shortcut suppression on unmount
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- releases the desktop bridge's SnapShot shortcut suppression on unmount
   useEffect(
     () => () => {
       requests.clear();

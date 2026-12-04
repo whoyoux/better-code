@@ -19,11 +19,11 @@ describe("webhookAddress", () => {
     expect(result.note).toBeNull();
   });
 
-  it("is not copyable and points at Nowo Connect when no base URL exists", () => {
+  it("is not copyable and points at Better Connect when no base URL exists", () => {
     const result = webhookAddress(endpoint, null);
     expect(result.address).toBe("/hooks/abc");
     expect(result.copyable).toBe(false);
-    expect(result.note).toContain("Nowo Connect");
+    expect(result.note).toContain("Better Connect");
   });
 
   it("warns that loopback addresses only work on this computer", () => {

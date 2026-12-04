@@ -1,6 +1,6 @@
-import { withDeviceHubQuery } from "@nowo-code-xd/client-runtime/state/deviceHubAccess";
-import type { DeviceHubAccess } from "@nowo-code-xd/client-runtime/state/deviceHubAccess";
-import type { DevicePlatform } from "@nowo-code-xd/contracts";
+import { withDeviceHubQuery } from "@better-code/client-runtime/state/deviceHubAccess";
+import type { DeviceHubAccess } from "@better-code/client-runtime/state/deviceHubAccess";
+import type { DevicePlatform } from "@better-code/contracts";
 
 export interface DeviceAxElement {
   readonly id: string;

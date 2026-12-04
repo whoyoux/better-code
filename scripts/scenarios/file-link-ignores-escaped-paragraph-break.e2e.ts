@@ -2,21 +2,21 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./better.ts";
 
 test(
   "An escaped paragraph break does not qualify a live file link",
   WEB,
-  async ({ nowo, app, screen }) => {
-    const project = await nowo.project("file links", {
+  async ({ better, app, screen }) => {
+    const project = await better.project("file links", {
       "old/a.ts": "export const old = 1;\n",
       "new/a.ts": "export const current = 2;\n",
     });
-    // nowo.thread starts a replay turn, so wait for its model to be available.
+    // better.thread starts a replay turn, so wait for its model to be available.
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl!);
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl!);
         yield* client.subscribeServerConfig({}).pipe(
           Stream.filter((event) => {
             const providers =
@@ -35,12 +35,12 @@ test(
         );
       }).pipe(Effect.scoped, Effect.timeout("30 seconds")),
     );
-    const thread = await nowo.thread({
+    const thread = await better.thread({
       project,
       title: "Module entry points",
       messages: ["Example [unfinished label\\\n\n](./old/a.ts)\n\nOpen [a.ts](./new/a.ts)."],
     });
-    await nowo.open(thread);
+    await better.open(thread);
     await screen.getByRole("button", /^Agent Example/).tap();
     const link = screen.getByRole("link", /^a\.ts/);
     await link.waitFor();

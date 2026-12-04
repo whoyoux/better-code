@@ -1,5 +1,5 @@
-import type { ServerConfig } from "@nowo-code-xd/contracts";
-import { isLocalLoopbackHost } from "@nowo-code-xd/shared/hostClassification";
+import type { ServerConfig } from "@better-code/contracts";
+import { isLocalLoopbackHost } from "@better-code/shared/hostClassification";
 import * as Option from "effect/Option";
 import { mFallback, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
@@ -149,7 +149,7 @@ export function connectionStatusTitle(
 }
 
 /**
- * The Nowo Connect address wins whenever it is known: it works for agents anywhere, while the
+ * The Better Connect address wins whenever it is known: it works for agents anywhere, while the
  * connected route is often a LAN or loopback address. SSH routes ride a local forward that
  * disappears with the client, so they have no stable address.
  */

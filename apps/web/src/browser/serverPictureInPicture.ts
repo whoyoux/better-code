@@ -2,10 +2,10 @@ import {
   createPreviewFramePainter,
   createPreviewStreamClient,
   type PreviewStreamClient,
-} from "@nowo-code-xd/client-runtime/preview/server-browser-stream";
-import type { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
-import { scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
-import { previewPdfAssetUrl } from "@nowo-code-xd/shared/preview";
+} from "@better-code/client-runtime/preview/server-browser-stream";
+import type { EnvironmentId, ThreadId } from "@better-code/contracts";
+import { scopedThreadKey } from "@better-code/client-runtime/environment";
+import { previewPdfAssetUrl } from "@better-code/shared/preview";
 import { useSyncExternalStore } from "react";
 
 import { readPreviewStreamAccess } from "~/state/previewStream";

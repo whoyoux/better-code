@@ -8,16 +8,16 @@ import {
   type ServerLifecycleWelcomePayload,
   type ServerProvider,
   type ServerSettings,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   AVAILABLE_CONNECTION_STATE,
   presentConnectionState,
   type EnvironmentPresentation,
-} from "@nowo-code-xd/client-runtime/connection";
-import { createServerEnvironmentAtoms } from "@nowo-code-xd/client-runtime/state/server";
-import { createOutdatedServerUpdateCommand } from "@nowo-code-xd/client-runtime/state/outdatedServerUpdate";
-import { createEnvironmentServerConfigsAtom } from "@nowo-code-xd/client-runtime/state/shell";
-import { mergeWithDefaultKeybindings } from "@nowo-code-xd/shared/keybindings";
+} from "@better-code/client-runtime/connection";
+import { createServerEnvironmentAtoms } from "@better-code/client-runtime/state/server";
+import { createOutdatedServerUpdateCommand } from "@better-code/client-runtime/state/outdatedServerUpdate";
+import { createEnvironmentServerConfigsAtom } from "@better-code/client-runtime/state/shell";
+import { mergeWithDefaultKeybindings } from "@better-code/shared/keybindings";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 

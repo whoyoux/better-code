@@ -5,9 +5,9 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./nowo.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 const decodeSettings = Schema.decodeSync(
   Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown)),
@@ -16,13 +16,13 @@ const decodeSettings = Schema.decodeSync(
 test(
   "Cleanup updates the displayed size of a kept worktree",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("cleanup-size", { "README.md": "Example project" });
-    const settingsPath = `${NOWO_HOME}/userdata/settings.json`;
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("cleanup-size", { "README.md": "Example project" });
+    const settingsPath = `${BETTER_HOME}/userdata/settings.json`;
     const original = await runPromise(
       Effect.flatMap(FileSystem.FileSystem, (fs) => fs.readFileString(settingsPath)),
     );
-    const worktree = `${NOWO_HOME}/worktrees/cleanup-size-orphan`;
+    const worktree = `${BETTER_HOME}/worktrees/cleanup-size-orphan`;
     const build = `${worktree}/build`;
     const git = (...args: ReadonlyArray<string>) => runPromise(run("git", args, { cwd: project }));
     await git("worktree", "add", "--detach", worktree, "HEAD");
@@ -48,7 +48,7 @@ test(
         }),
       );
 
-      await nowo.open("/settings/maintenance");
+      await better.open("/settings/maintenance");
       const runCleanup = screen.getByRole("button", "Delete now", { exact: true });
       await runCleanup.tap();
       await screen.getByRole("button", /^Last run/).tap();

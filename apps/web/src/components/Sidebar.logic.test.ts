@@ -1,6 +1,6 @@
-import { presentThreadShell } from "@nowo-code-xd/client-runtime/state/models";
-import { threadKey } from "@nowo-code-xd/client-runtime/state/entities";
-import { isThreadWorking as isSidebarThreadWorking } from "@nowo-code-xd/client-runtime/state/thread-inbox";
+import { presentThreadShell } from "@better-code/client-runtime/state/models";
+import { threadKey } from "@better-code/client-runtime/state/entities";
+import { isThreadWorking as isSidebarThreadWorking } from "@better-code/client-runtime/state/thread-inbox";
 import * as DateTime from "effect/DateTime";
 import { deriveActiveWorkStartedAt } from "../session-logic.ts";
 import { describe, expect, it } from "vite-plus/test";
@@ -42,21 +42,21 @@ import {
   sidebarFolderExpansionKeys,
   withoutRemovedCheckout,
 } from "./Sidebar.logic";
-import { scopeThreadRef, scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
+import { scopeThreadRef, scopedThreadKey } from "@better-code/client-runtime/environment";
 import {
   activeThreadSortKey,
   sortActiveThreadsByOrderKey,
   sortPinnedThreadsByOrderKey,
-} from "@nowo-code-xd/client-runtime/state/thread-sort";
+} from "@better-code/client-runtime/state/thread-sort";
 import { resolveProjectExpanded } from "../uiStateStore";
-import { threadSearchMatchKey } from "@nowo-code-xd/client-runtime/state/thread-search";
+import { threadSearchMatchKey } from "@better-code/client-runtime/state/thread-search";
 import {
   EnvironmentId,
   ProjectId,
   ProviderInstanceId,
   RunId,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import {
   DEFAULT_INTERACTION_MODE,
@@ -166,7 +166,7 @@ function makeLatestRun(overrides?: {
 }
 
 describe("withoutRemovedCheckout", () => {
-  const worktree = { branch: "nowo/task", worktreePath: "/worktrees/task" };
+  const worktree = { branch: "better/task", worktreePath: "/worktrees/task" };
   const local = { branch: "main", worktreePath: null };
   const removed = { branch: null, worktreePath: null };
   const tracking = { trackedFolders: [{ path: "/work/wrapper/api" }] };
@@ -1711,9 +1711,9 @@ describe("resolveSidebarRouteReveal", () => {
 describe("sidebarFolderExpansionKeys", () => {
   it("honors a collapse the legacy sidebar saved under a member's cwd", () => {
     const keys = sidebarFolderExpansionKeys({
-      projectKey: "github.com/whoyoux/nowo-code-xd",
+      projectKey: "github.com/whoyoux/better-code",
       memberProjects: [
-        { physicalProjectKey: "local:/code/nowocodexd", workspaceRoot: "/code/nowocodexd" },
+        { physicalProjectKey: "local:/code/bettercode", workspaceRoot: "/code/bettercode" },
       ],
     });
     const cwdKey = keys.at(-1)!;
@@ -1727,8 +1727,8 @@ describe("sidebarFolderExpansionKeys", () => {
 describe("groupSidebarThreadsByProject", () => {
   it("puts each thread in its project's folder and drops empty projects unless kept", () => {
     const remoteEnvironmentId = EnvironmentId.make("environment-remote");
-    const nowocodexd = ProjectId.make("nowocodexd");
-    const nowocodexdRemote = ProjectId.make("nowocodexd-remote");
+    const bettercode = ProjectId.make("bettercode");
+    const bettercodeRemote = ProjectId.make("bettercode-remote");
     const fleet = ProjectId.make("fleet");
     const thread = (id: string, environmentId: EnvironmentId, projectId: ProjectId) => ({
       id,
@@ -1737,10 +1737,10 @@ describe("groupSidebarThreadsByProject", () => {
     });
     const groups = [
       {
-        projectKey: "nowocodexd",
+        projectKey: "bettercode",
         memberProjectRefs: [
-          { environmentId: localEnvironmentId, projectId: nowocodexd },
-          { environmentId: remoteEnvironmentId, projectId: nowocodexdRemote },
+          { environmentId: localEnvironmentId, projectId: bettercode },
+          { environmentId: remoteEnvironmentId, projectId: bettercodeRemote },
         ],
       },
       {
@@ -1756,9 +1756,9 @@ describe("groupSidebarThreadsByProject", () => {
     ];
 
     const threads = [
-      thread("a", localEnvironmentId, nowocodexd),
+      thread("a", localEnvironmentId, bettercode),
       thread("orphan", localEnvironmentId, ProjectId.make("deleted")),
-      thread("b", remoteEnvironmentId, nowocodexdRemote),
+      thread("b", remoteEnvironmentId, bettercodeRemote),
     ];
     const summarize = (keepEmpty: (group: (typeof groups)[number]) => boolean) =>
       groupSidebarThreadsByProject(groups, threads, keepEmpty).map((folder) => ({
@@ -1767,14 +1767,14 @@ describe("groupSidebarThreadsByProject", () => {
       }));
 
     expect(summarize(() => true)).toEqual([
-      { projectKey: "nowocodexd", threads: ["a", "b"] },
+      { projectKey: "bettercode", threads: ["a", "b"] },
       { projectKey: "fleet", threads: [] },
       { projectKey: "notes", threads: [] },
     ]);
-    expect(summarize(() => false)).toEqual([{ projectKey: "nowocodexd", threads: ["a", "b"] }]);
+    expect(summarize(() => false)).toEqual([{ projectKey: "bettercode", threads: ["a", "b"] }]);
     // A pinned project keeps its empty folder while other empty projects drop out.
     expect(summarize((group) => group.projectKey === "fleet")).toEqual([
-      { projectKey: "nowocodexd", threads: ["a", "b"] },
+      { projectKey: "bettercode", threads: ["a", "b"] },
       { projectKey: "fleet", threads: [] },
     ]);
   });

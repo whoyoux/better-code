@@ -10,7 +10,7 @@ import {
   ThreadId,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2Notification,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -22,8 +22,8 @@ import * as Ref from "effect/Ref";
 import * as Semaphore from "effect/Semaphore";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@nowo-code-xd/provider-core/server/ProviderContinuationRequests";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@better-code/provider-core/server/ProviderContinuationRequests";
 import * as Orchestrator from "./Orchestrator.ts";
 import * as ProviderContinuationService from "./ProviderContinuationService.ts";
 import * as ThreadManagementService from "./ThreadManagementService.ts";

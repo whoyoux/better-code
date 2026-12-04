@@ -1,4 +1,4 @@
-import type { ThreadLinkedPullRequest, ThreadPullRequestKey } from "@nowo-code-xd/contracts";
+import type { ThreadLinkedPullRequest, ThreadPullRequestKey } from "@better-code/contracts";
 
 /**
  * Frozen for migrations 050 and 064: the change request URL parsing and key normalization they

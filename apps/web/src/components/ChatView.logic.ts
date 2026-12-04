@@ -1,36 +1,33 @@
-import { toServerClock } from "@nowo-code-xd/client-runtime/clock";
-import { deriveThreadTitleSeed } from "@nowo-code-xd/client-runtime/operations";
-import { replaceComposerContextReferences } from "@nowo-code-xd/shared/composerContextReferences";
+import { toServerClock } from "@better-code/client-runtime/clock";
+import { deriveThreadTitleSeed } from "@better-code/client-runtime/operations";
+import { replaceComposerContextReferences } from "@better-code/shared/composerContextReferences";
 import { msg, plural, part } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
-import { type OrchestrationV2ProviderTurn, type RunAttemptId } from "@nowo-code-xd/contracts";
+import { type OrchestrationV2ProviderTurn, type RunAttemptId } from "@better-code/contracts";
 import {
   deriveLatestThreadRun,
   deriveThreadRuntime,
-} from "@nowo-code-xd/client-runtime/state/thread-execution";
-import { turnChanges } from "@nowo-code-xd/client-runtime/state/thread-repositories";
-import { COMPACT_COMMAND_PATTERN } from "@nowo-code-xd/client-runtime/state/context-window";
-import { derivePendingBackgroundWork } from "@nowo-code-xd/shared/orchestrationV2PendingBackgroundWork";
+} from "@better-code/client-runtime/state/thread-execution";
+import { turnChanges } from "@better-code/client-runtime/state/thread-repositories";
+import { COMPACT_COMMAND_PATTERN } from "@better-code/client-runtime/state/context-window";
+import { derivePendingBackgroundWork } from "@better-code/shared/orchestrationV2PendingBackgroundWork";
 import {
   latestUnheldRun,
   usageLimitRunPresentedAsLatest,
-} from "@nowo-code-xd/shared/orchestrationV2ThreadError";
+} from "@better-code/shared/orchestrationV2ThreadError";
 import * as Option from "effect/Option";
 import type { SetStateAction } from "react";
 import {
   applyClaudePromptEffortPrefix,
   resolvePromptInjectedEffort,
-} from "@nowo-code-xd/shared/model";
+} from "@better-code/shared/model";
 import { getProviderModelCapabilities } from "../providerModels";
-import {
-  sanitizeThreadErrorMessage,
-  thrownErrorMessage,
-} from "@nowo-code-xd/client-runtime/errors";
+import { sanitizeThreadErrorMessage, thrownErrorMessage } from "@better-code/client-runtime/errors";
 import type {
   EnvironmentThread,
   EnvironmentThreadShell,
   ThreadStructure,
-} from "@nowo-code-xd/client-runtime/state/shell";
+} from "@better-code/client-runtime/state/shell";
 import {
   ANTIGRAVITY_DEFAULT_MODEL,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
@@ -58,22 +55,22 @@ import {
   type ThreadLinkedPullRequest,
   type RunId,
   type WorktreeSetupSnapshot,
-} from "@nowo-code-xd/contracts";
-import { worktreeSetupAgentStarted } from "@nowo-code-xd/client-runtime/worktree-setup";
+} from "@better-code/contracts";
+import { worktreeSetupAgentStarted } from "@better-code/client-runtime/worktree-setup";
 import * as DateTime from "effect/DateTime";
-import { resolveAssetUrl } from "@nowo-code-xd/client-runtime/state/assets";
+import { resolveAssetUrl } from "@better-code/client-runtime/state/assets";
 import {
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import { readComposerImageBytes } from "./chat/composerAttachmentFiles";
-import { videoMimeType } from "@nowo-code-xd/shared/video";
+import { videoMimeType } from "@better-code/shared/video";
 import {
   appendCodexArtifactTemplateUsePrompt,
   codexArtifactTemplateUsePrompt,
   type CodexArtifactTemplate,
-} from "@nowo-code-xd/shared/codexArtifactTemplates";
-import { presentThreadShell } from "@nowo-code-xd/client-runtime/state/shell";
+} from "@better-code/shared/codexArtifactTemplates";
+import { presentThreadShell } from "@better-code/client-runtime/state/shell";
 import {
   type ChatMessage,
   isImageAttachment,
@@ -106,7 +103,7 @@ import {
   reviewCommentContextLabel,
   terminalContextReference,
 } from "../lib/composerContextRecords";
-import type { ComposerDispatchMode } from "@nowo-code-xd/client-runtime/state/composer-dispatch";
+import type { ComposerDispatchMode } from "@better-code/client-runtime/state/composer-dispatch";
 import type { DraftThreadEnvMode } from "../composerDraftStore";
 import { type ComposerSubmissionIntent } from "../composer-logic";
 import type { ReviewCommentContext } from "../reviewCommentContext";
@@ -123,7 +120,7 @@ import {
 type ThreadProjection = EnvironmentThread["projection"];
 type ThreadStructureRow = ThreadStructure["visibleTurnItems"][number];
 
-export const LAST_INVOKED_SCRIPT_BY_PROJECT_KEY = "nowocodexd:last-invoked-script-by-project";
+export const LAST_INVOKED_SCRIPT_BY_PROJECT_KEY = "bettercode:last-invoked-script-by-project";
 export const MAX_HIDDEN_MOUNTED_TERMINAL_THREADS = 10;
 
 export const ENVIRONMENT_RECONNECT_WARNING_GRACE_MS = 2_000;
@@ -322,7 +319,7 @@ export {
   holdWorktreeSetupSnapshot,
   resolveVisibleWorktreeSetup,
   type HeldWorktreeSetup,
-} from "@nowo-code-xd/client-runtime/worktree-setup";
+} from "@better-code/client-runtime/worktree-setup";
 
 export function resolveWorktreeSetupProgress(input: {
   threadId: ThreadId;
@@ -732,7 +729,7 @@ export function collectUserMessageBlobPreviewUrls(message: ChatMessage): string[
 
 export { readFileAsDataUrl } from "../lib/imageCompression";
 
-export { resolveSendEnvMode } from "@nowo-code-xd/shared/projectSettings";
+export { resolveSendEnvMode } from "@better-code/shared/projectSettings";
 
 export function resolveBackgroundDraftWorkspaceOptions(input: {
   envMode: DraftThreadEnvMode;
@@ -1251,7 +1248,7 @@ export function mergeDirectPreviewAnnotation(input: {
   return { images, previewAnnotations };
 }
 
-export { isThreadWokeUnseen } from "@nowo-code-xd/client-runtime/state/thread-settled";
+export { isThreadWokeUnseen } from "@better-code/client-runtime/state/thread-settled";
 
 export function formatOutgoingPrompt(params: {
   provider: ProviderDriverKind;

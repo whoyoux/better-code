@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "@effect/vitest";
-import { withRelayClientTracing } from "@nowo-code-xd/shared/relayTracing";
+import { withRelayClientTracing } from "@better-code/shared/relayTracing";
 import * as Effect from "effect/Effect";
 import * as Tracer from "effect/Tracer";
 // Load the runtime's module graph once at collection, outside the per-test timeout;
@@ -57,7 +57,7 @@ describe("web runtime relay telemetry policy", () => {
       exports: true,
     },
     {
-      // The hosted app is served by no Nowo server, so nothing can answer for it.
+      // The hosted app is served by no Better server, so nothing can answer for it.
       surface: "hosted app",
       desktopBridge: undefined,
       location: new URL("https://app.example.test/"),
@@ -66,8 +66,8 @@ describe("web runtime relay telemetry policy", () => {
   ])("applies $surface before the first relay span", async (surface) => {
     const { desktopBridge, exports } = surface;
     vi.resetModules();
-    vi.stubEnv("NOWOCODEXD_TELEMETRY_ENABLED", "false");
-    vi.stubEnv("NOWOCODEXD_OTEL_SDK_DISABLED", "true");
+    vi.stubEnv("BETTERCODE_TELEMETRY_ENABLED", "false");
+    vi.stubEnv("BETTERCODE_OTEL_SDK_DISABLED", "true");
     vi.stubEnv("OTEL_SDK_DISABLED", "true");
     vi.stubEnv("VITE_RELAY_OTLP_TRACES_URL", "https://telemetry.example.test/v1/traces");
     vi.stubEnv("VITE_RELAY_OTLP_TRACES_DATASET", "relay-test");

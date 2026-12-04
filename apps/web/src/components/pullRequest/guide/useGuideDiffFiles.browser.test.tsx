@@ -1,5 +1,5 @@
 import { RegistryContext } from "@effect/atom-react";
-import { EnvironmentId, ProjectId, type PullRequestDiffResult } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ProjectId, type PullRequestDiffResult } from "@better-code/contracts";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";
 

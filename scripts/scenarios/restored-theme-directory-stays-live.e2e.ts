@@ -2,17 +2,17 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 test(
   "Appearance reflects new edits after the environment theme directory is restored",
   WEB,
-  async ({ nowo, app, screen }) => {
-    await nowo.project("theme-directory");
-    const themes = `${NOWO_HOME}/userdata/themes`;
-    const previous = `${NOWO_HOME}/themes-before-restore`;
-    const restored = `${NOWO_HOME}/themes-to-restore`;
+  async ({ better, app, screen }) => {
+    await better.project("theme-directory");
+    const themes = `${BETTER_HOME}/userdata/themes`;
+    const previous = `${BETTER_HOME}/themes-before-restore`;
+    const restored = `${BETTER_HOME}/themes-to-restore`;
     const file = "restore-fixture.json";
     const contents = (name: string) =>
       JSON.stringify({
@@ -30,7 +30,7 @@ test(
       }),
     );
     try {
-      await nowo.open("/settings/appearance");
+      await better.open("/settings/appearance");
       await screen.getByRole("button", "Use Original Palette theme", { exact: true }).waitFor();
       await runPromise(
         Effect.gen(function* () {

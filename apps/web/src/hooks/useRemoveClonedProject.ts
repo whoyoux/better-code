@@ -1,7 +1,7 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { useRouter } from "@tanstack/react-router";
-import { squashAtomCommandFailure } from "@nowo-code-xd/client-runtime/state/runtime";
-import type { ScopedProjectRef } from "@nowo-code-xd/contracts";
+import { squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
+import type { ScopedProjectRef } from "@better-code/contracts";
 import { msg } from "gt-react";
 
 import { useComposerDraftStore } from "../composerDraftStore";

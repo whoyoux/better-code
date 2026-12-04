@@ -1,16 +1,16 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Editing a repository name supersedes its pending lookup",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
-    const thread = await nowo.thread({ project, title: "Current work", messages: ["Start"] });
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
+    const thread = await better.thread({ project, title: "Current work", messages: ["Start"] });
 
-    await nowo.open(thread);
+    await better.open(thread);
     await screen.getByText("Start", { exact: true }).waitFor({ timeout: 30_000 });
     await browser.evaluate(() => {
       const send = WebSocket.prototype.send;

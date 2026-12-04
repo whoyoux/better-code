@@ -1,4 +1,4 @@
-import { expandHomePath } from "@nowo-code-xd/provider-core/server/pathExpansion";
+import { expandHomePath } from "@better-code/provider-core/server/pathExpansion";
 import * as NodePath from "@effect/platform-node/NodePath";
 import {
   EDITORS,
@@ -13,10 +13,10 @@ import {
   type EditorId,
   type FileManagerRevealKind,
   type LaunchEditorInput,
-} from "@nowo-code-xd/contracts";
-import { resolveEditorCommand } from "@nowo-code-xd/shared/editor";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { isCommandAvailable, resolveSpawnCommand } from "@nowo-code-xd/shared/shell";
+} from "@better-code/contracts";
+import { resolveEditorCommand } from "@better-code/shared/editor";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { isCommandAvailable, resolveSpawnCommand } from "@better-code/shared/shell";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -43,7 +43,7 @@ export {
   ExternalLauncherUnknownEditorError,
   ExternalLauncherUnsupportedEditorError,
   ExternalLauncherUnsupportedTargetError,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 export type { LaunchEditorInput };
 interface EditorLaunch {
   readonly editor: EditorId;
@@ -532,7 +532,7 @@ export class ExternalLauncher extends Context.Service<
     readonly launchBrowser: (target: string) => Effect.Effect<void, ExternalLauncherError>;
     readonly launchEditor: (input: LaunchEditorInput) => Effect.Effect<void, ExternalLauncherError>;
   }
->()("nowo/process/externalLauncher") {}
+>()("better-code/process/externalLauncher") {}
 
 const resolveEditorLaunch = Effect.fn("resolveEditorLaunch")(function* (
   input: LaunchEditorInput,

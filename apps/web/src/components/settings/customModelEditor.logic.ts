@@ -2,8 +2,8 @@ import {
   type ModelCapabilities,
   ProviderDriverKind,
   type ProviderOptionDescriptor,
-} from "@nowo-code-xd/contracts";
-import { type CustomModelDefinition, createModelCapabilities } from "@nowo-code-xd/shared/model";
+} from "@better-code/contracts";
+import { type CustomModelDefinition, createModelCapabilities } from "@better-code/shared/model";
 import { mFallback, msg, type M, type Msg } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";

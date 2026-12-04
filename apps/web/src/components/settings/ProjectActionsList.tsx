@@ -1,4 +1,4 @@
-import type { ProjectScript, ResolvedKeybindingsConfig } from "@nowo-code-xd/contracts";
+import type { ProjectScript, ResolvedKeybindingsConfig } from "@better-code/contracts";
 import { T, useGT } from "gt-react";
 import { SettingsIcon } from "lucide-react";
 import { shortcutLabelForCommand } from "../../keybindings";

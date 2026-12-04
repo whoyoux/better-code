@@ -10,28 +10,28 @@ import {
 
 describe("fileBreadcrumbs", () => {
   it("starts host paths outside the workspace at the filesystem root", () => {
-    expect(fileBreadcrumbs("nowocodexd", "/tmp/nowo-cleanup/report.md")).toEqual([
+    expect(fileBreadcrumbs("bettercode", "/tmp/better-cleanup/report.md")).toEqual([
       { label: "tmp", path: "/tmp", kind: "directory" },
-      { label: "nowo-cleanup", path: "/tmp/nowo-cleanup", kind: "directory" },
-      { label: "report.md", path: "/tmp/nowo-cleanup/report.md", kind: "file" },
+      { label: "better-cleanup", path: "/tmp/better-cleanup", kind: "directory" },
+      { label: "report.md", path: "/tmp/better-cleanup/report.md", kind: "file" },
     ]);
-    expect(fileBreadcrumbs("nowocodexd", "C:\\Temp\\report.md")).toEqual([
+    expect(fileBreadcrumbs("bettercode", "C:\\Temp\\report.md")).toEqual([
       { label: "C:", path: "C:\\", kind: "directory" },
       { label: "Temp", path: "C:\\Temp", kind: "directory" },
       { label: "report.md", path: "C:\\Temp\\report.md", kind: "file" },
     ]);
     expect(
-      fileBreadcrumbs("nowocodexd", "\\\\server\\share\\report.md").map((c) => c.path),
+      fileBreadcrumbs("bettercode", "\\\\server\\share\\report.md").map((c) => c.path),
     ).toEqual(["\\\\server", "\\\\server\\share", "\\\\server\\share\\report.md"]);
   });
 
   it("builds home-relative breadcrumbs with navigable folders", () => {
-    expect(fileBreadcrumbs("nowocodexd", "~/.claude/CLAUDE.md")).toEqual([
+    expect(fileBreadcrumbs("bettercode", "~/.claude/CLAUDE.md")).toEqual([
       { label: "~", path: "~/", kind: "directory" },
       { label: ".claude", path: "~/.claude", kind: "directory" },
       { label: "CLAUDE.md", path: "~/.claude/CLAUDE.md", kind: "file" },
     ]);
-    expect(fileBreadcrumbs("nowocodexd", "~\\.claude/CLAUDE.md")).toEqual([
+    expect(fileBreadcrumbs("bettercode", "~\\.claude/CLAUDE.md")).toEqual([
       { label: "~", path: "~/", kind: "directory" },
       { label: ".claude", path: "~/.claude", kind: "directory" },
       { label: "CLAUDE.md", path: "~/.claude/CLAUDE.md", kind: "file" },
@@ -41,15 +41,15 @@ describe("fileBreadcrumbs", () => {
   });
 
   it("keeps a literal backslash inside a workspace path segment", () => {
-    expect(fileBreadcrumbs("nowocodexd", "dir\\one/report.txt")).toEqual([
-      { label: "nowocodexd", path: "", kind: "project" },
+    expect(fileBreadcrumbs("bettercode", "dir\\one/report.txt")).toEqual([
+      { label: "bettercode", path: "", kind: "project" },
       { label: "dir\\one", path: "dir\\one", kind: "directory" },
       { label: "report.txt", path: "dir\\one/report.txt", kind: "file" },
     ]);
   });
 
   it("keeps a project folder named ~ inside the project", () => {
-    expect(fileBreadcrumbs("nowocodexd", "~").map((crumb) => crumb.path)).toEqual(["", "~"]);
+    expect(fileBreadcrumbs("bettercode", "~").map((crumb) => crumb.path)).toEqual(["", "~"]);
   });
 });
 

@@ -1,10 +1,10 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import * as DateTime from "effect/DateTime";
-import type { TimestampFormat } from "@nowo-code-xd/contracts/settings";
+import type { TimestampFormat } from "@better-code/contracts/settings";
 import { msg, plural, part as gtPart } from "gt-react";
 
 import { resolveDesktopPairingUrl, resolveHostedPairingUrl } from "./pairingUrls";
-import { getPairingTokenFromUrl, setPairingTokenOnUrl } from "@nowo-code-xd/shared/remote";
+import { getPairingTokenFromUrl, setPairingTokenOnUrl } from "@better-code/shared/remote";
 import { readHostedPairingRequest } from "../../hostedPairing";
 import { m, type MessageResolver } from "../../i18n/messages";
 import { formatDateTimeTimestamp } from "../../timestampFormat";
@@ -29,7 +29,7 @@ import {
   type EnvironmentId,
   type ServerAuthPolicy,
   type ServerDirectEndpoint,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   getDesktopUpdateDownloadedVersion,
   resolveDesktopUpdateButtonAction,
@@ -458,7 +458,7 @@ export function resolveCurrentOriginPairingUrl(
   currentHref: string = window.location.href,
 ): string | null {
   const url = new URL("/pair", currentHref);
-  // The packaged desktop window loads from nowocodexd://app, which no other device can open.
+  // The packaged desktop window loads from bettercode://app, which no other device can open.
   if ((url.protocol !== "http:" && url.protocol !== "https:") || isLoopbackHostname(url.hostname)) {
     return null;
   }
@@ -513,7 +513,7 @@ export function resolveAccessEnvironmentId(input: {
   );
 }
 
-/** A short name for a Nowo Connect device: its label, or what it runs on. */
+/** A short name for a Better Connect device: its label, or what it runs on. */
 export function connectDeviceName(
   {
     client,
@@ -525,7 +525,7 @@ export function connectDeviceName(
   return client?.label ?? client?.os ?? client?.browser ?? resolve(msg("this device"));
 }
 
-/** How a Nowo Connect device describes itself. It can say anything, so the code is what to trust. */
+/** How a Better Connect device describes itself. It can say anything, so the code is what to trust. */
 export function describeConnectDeviceClient(
   {
     client,

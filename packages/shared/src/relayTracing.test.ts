@@ -115,7 +115,7 @@ it.effect.each([true, false])("filters relay exports at flush (%s)", (enabledAtF
       layer(
         { tracesUrl: "https://traces.example.com", tracesDataset: "relay", tracesToken: "token" },
         {
-          serviceName: "nowocodexd-test",
+          serviceName: "bettercode-test",
           runtime: "node",
           serviceInstanceId: "id",
           client: "test",

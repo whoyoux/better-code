@@ -1,5 +1,5 @@
 import { assert } from "@effect/vitest";
-import type { ProviderReplayTranscript } from "@nowo-code-xd/contracts";
+import type { ProviderReplayTranscript } from "@better-code/contracts";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import {
@@ -12,7 +12,7 @@ import {
 } from "../shared.ts";
 import { kiroFailedAfterCancel } from "../kiro_subagent_interrupt/output.ts";
 
-/** Tool call ids Kiro reported `in_progress` before Nowo's `session/cancel`. */
+/** Tool call ids Kiro reported `in_progress` before Better's `session/cancel`. */
 function kiroRunningBeforeCancel(transcript: ProviderReplayTranscript): Set<string> {
   const cancelIndex = transcript.entries.findIndex(
     (entry) => entry.type === "expect_outbound" && entry.label === "notification:session/cancel",
@@ -28,7 +28,7 @@ function kiroRunningBeforeCancel(transcript: ProviderReplayTranscript): Set<stri
   );
 }
 
-/** Stop reaches Kiro while its command runs; Kiro fails it and Nowo shows it interrupted. */
+/** Stop reaches Kiro while its command runs; Kiro fails it and Better shows it interrupted. */
 export function assertTurnInterruptMidToolKiroOutput(
   result: OrchestratorV2ScenarioResult,
   transcript: ProviderReplayTranscript,

@@ -4,7 +4,7 @@ import {
   RunId,
   type OrchestrationV2ThreadProjection,
   type ServerProvider,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import {
   resolveHandoffEndpoints,

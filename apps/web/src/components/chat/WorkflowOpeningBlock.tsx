@@ -1,5 +1,5 @@
 import { T, useGT, useMessages } from "gt-react";
-import type { SideThreadOpenIntent } from "@nowo-code-xd/client-runtime/side-thread";
+import type { SideThreadOpenIntent } from "@better-code/client-runtime/side-thread";
 import { useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
 import { useAtomValue } from "@effect/atom-react";
 import {
@@ -8,13 +8,13 @@ import {
   workflowOpeningHeadline,
   type RuntimeSubagent,
   type WorkflowOpening,
-} from "@nowo-code-xd/client-runtime/state/subagentRuntime";
+} from "@better-code/client-runtime/state/subagentRuntime";
 import type {
   EnvironmentId,
   ProviderDriverKind,
   ProviderInstanceId,
   ServerProvider,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { ChevronRightIcon, WorkflowIcon } from "lucide-react";
 import { useState } from "react";
 

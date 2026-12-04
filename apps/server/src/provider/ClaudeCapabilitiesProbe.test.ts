@@ -1,10 +1,10 @@
 // @effect-diagnostics nodeBuiltinImport:off - cleanup uses Node's retrying rm, which the FileSystem service does not expose.
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ClaudeSettings, type ServerProvider } from "@nowo-code-xd/contracts";
+import { ClaudeSettings, type ServerProvider } from "@better-code/contracts";
 import { vi } from "vite-plus/test";
 import * as ClaudeSdk from "@anthropic-ai/claude-agent-sdk";
 import { assert, it } from "@effect/vitest";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -57,7 +57,7 @@ it.live.skipIf(HostProcess.Platform.defaultValue() !== "linux")(
         command: "claude",
         args: ["--probe"],
         cwd: workspace,
-        env: { PATH: `.:${hostPath}`, "BASH_FUNC_nowo_launch%%": '() { echo "$PWD $@"; }' },
+        env: { PATH: `.:${hostPath}`, "BASH_FUNC_better_launch%%": '() { echo "$PWD $@"; }' },
         // @effect-diagnostics-next-line abortControllerInEffect:off - The launcher exits on its own.
         signal: new AbortController().signal,
       });
@@ -74,8 +74,8 @@ it.effect("reports a deleted worktree's scan as finished, not pending", () =>
     const snapshot = yield* probeClaudeWorkspaceSnapshot(
       yield* decodeClaudeSettings({}),
       { skills: [], slashCommands: [{ name: "code-review" }] } as unknown as ServerProvider,
-      "/nonexistent/nowo-deleted-worktree",
-      { HOME: "/nonexistent/nowo-home" },
+      "/nonexistent/better-deleted-worktree",
+      { HOME: "/nonexistent/better-home" },
     );
     assert.strictEqual(snapshot.slashCommandsPending, false);
     // Nothing will ever rescan this cwd, so the machine's commands are all it gets.

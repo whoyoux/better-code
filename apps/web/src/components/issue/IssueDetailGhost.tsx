@@ -1,4 +1,4 @@
-import type { IssueListEntry } from "@nowo-code-xd/contracts";
+import type { IssueListEntry } from "@better-code/contracts";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { ExternalLinkIcon } from "lucide-react";
 

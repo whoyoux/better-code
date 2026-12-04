@@ -3,9 +3,9 @@
     "details": [
       {
         "appIDs": [
-          "ARK85ZXQ4Z.dev.whxx.nowocodexd",
-          "ARK85ZXQ4Z.dev.whxx.nowocodexd.preview",
-          "ARK85ZXQ4Z.dev.whxx.nowocodexd.dev"
+          "ARK85ZXQ4Z.dev.whxx.bettercode",
+          "ARK85ZXQ4Z.dev.whxx.bettercode.preview",
+          "ARK85ZXQ4Z.dev.whxx.bettercode.dev"
         ],
         "components": [{ "/": "/threads/*" }]
       }

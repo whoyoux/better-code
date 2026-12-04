@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@nowo-code-xd/contracts";
+import type { EnvironmentId, ProjectId } from "@better-code/contracts";
 
 import type { OpenPreviewMutation } from "./browser/openFileInPreview";
 import type { ClosedView, ClosedViewEntry } from "./closedViewStore";

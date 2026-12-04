@@ -7,7 +7,7 @@ import {
   type OrchestrationV2Subagent,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2TurnItem,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 
 /**

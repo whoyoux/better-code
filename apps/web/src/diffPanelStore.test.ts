@@ -1,6 +1,6 @@
-import { EnvironmentId, RunId, ThreadId, TurnItemId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, RunId, ThreadId, TurnItemId } from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
-import { scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
+import { scopedThreadKey } from "@better-code/client-runtime/environment";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import {

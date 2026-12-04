@@ -1,4 +1,4 @@
-import type { KeybindingCommand } from "@nowo-code-xd/contracts";
+import type { KeybindingCommand } from "@better-code/contracts";
 
 import { isContextMenuOpen } from "../contextMenuFallback";
 

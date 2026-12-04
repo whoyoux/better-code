@@ -1,12 +1,12 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Escape closes settings after a padded font name saves",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    await nowo.open("/settings/appearance");
+  async ({ better, app, browser, screen }) => {
+    await better.open("/settings/appearance");
 
     await screen.getByRole("textbox", "Interface font family").fill("  monospace  ");
     await screen.getByRole("button", "Reset interface font to default").waitFor();

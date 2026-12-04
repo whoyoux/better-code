@@ -1,9 +1,9 @@
-import { writeFakeCli } from "@nowo-code-xd/provider-testing/fakeCli";
+import { writeFakeCli } from "@better-code/provider-testing/fakeCli";
 import { expect } from "e2e";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./nowo.ts";
+import { makeState, runPromise, test, WEB } from "./better.ts";
 
 const HOST = "forgejo.scenario.invalid";
 
@@ -62,12 +62,12 @@ send(rows);
 test(
   "Loading older pull requests recovers a repository after a temporary error",
   WEB,
-  async ({ nowo, app, screen }) => {
-    const seed = await nowo.project("Pagination fixtures");
-    writeFakeCli({ directory: `${NOWO_HOME}/bin`, name: "gt", source: forgejoCli });
-    const { cli } = makeState(NOWO_HOME);
+  async ({ better, app, screen }) => {
+    const seed = await better.project("Pagination fixtures");
+    writeFakeCli({ directory: `${BETTER_HOME}/bin`, name: "gt", source: forgejoCli });
+    const { cli } = makeState(BETTER_HOME);
     for (const name of ["steady", "flaky"]) {
-      const repository = `${NOWO_HOME}/${name}`;
+      const repository = `${BETTER_HOME}/${name}`;
       await runPromise(run("git", ["clone", "--quiet", seed, repository]));
       await runPromise(
         run("git", ["remote", "set-url", "origin", `https://${HOST}/demo/${name}.git`], {
@@ -77,9 +77,9 @@ test(
       const added = await runPromise(cli(["project", "add", repository]));
       const id = /Added project (\S+) /.exec(added.stdout)?.[1];
       if (!id) throw new Error("The fixture project was not added.");
-      nowo.trackProject(id);
+      better.trackProject(id);
     }
-    await nowo.open(`/pull-requests?host=${HOST}`);
+    await better.open(`/pull-requests?host=${HOST}`);
     await screen.getByText("Flaky change 1", { exact: true }).waitFor();
     await screen.getByText("Steady change 1", { exact: true }).waitFor();
 

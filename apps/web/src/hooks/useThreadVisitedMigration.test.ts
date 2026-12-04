@@ -1,7 +1,7 @@
-import { scopeThreadRef, scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
-import { runAtomCommand } from "@nowo-code-xd/client-runtime/state/runtime";
-import type { EnvironmentThreadShell } from "@nowo-code-xd/client-runtime/state/shell";
-import { EnvironmentId } from "@nowo-code-xd/contracts";
+import { scopeThreadRef, scopedThreadKey } from "@better-code/client-runtime/environment";
+import { runAtomCommand } from "@better-code/client-runtime/state/runtime";
+import type { EnvironmentThreadShell } from "@better-code/client-runtime/state/shell";
+import { EnvironmentId } from "@better-code/contracts";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 import { describe, expect, it, vi } from "vite-plus/test";
 
@@ -13,7 +13,7 @@ const state = vi.hoisted(() => ({
   localVisits: {} as Record<string, string>,
 }));
 
-vi.mock("@nowo-code-xd/client-runtime/state/runtime", () => ({ runAtomCommand: vi.fn() }));
+vi.mock("@better-code/client-runtime/state/runtime", () => ({ runAtomCommand: vi.fn() }));
 vi.mock("../uiStateStore", () => ({
   useUiStateStore: { getState: () => ({ threadLastVisitedAtById: state.localVisits }) },
 }));

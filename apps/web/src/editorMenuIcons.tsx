@@ -1,4 +1,4 @@
-import type { EditorId } from "@nowo-code-xd/contracts";
+import type { EditorId } from "@better-code/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
 import { flushSync } from "react-dom";

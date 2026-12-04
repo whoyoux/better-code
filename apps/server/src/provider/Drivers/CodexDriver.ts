@@ -1,5 +1,5 @@
-import { resolveProviderProbeTimeoutMs } from "@nowo-code-xd/provider-core/server/snapshotProbe";
-import { CodexSettings, ProviderDriverKind } from "@nowo-code-xd/contracts";
+import { resolveProviderProbeTimeoutMs } from "@better-code/provider-core/server/snapshotProbe";
+import { CodexSettings, ProviderDriverKind } from "@better-code/contracts";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import type * as Signature from "effect/crypto/Signature";
@@ -19,11 +19,11 @@ import { ChildProcessSpawner } from "effect/process";
 
 import type * as CodexUsageHistory from "../../usage/CodexUsageHistory.ts";
 import { makeCodexTextGeneration } from "../../textGeneration/CodexTextGeneration.ts";
-import * as ProviderLatestVersions from "@nowo-code-xd/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@nowo-code-xd/provider-core/server/ProviderHost";
+import * as ProviderLatestVersions from "@better-code/provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@better-code/provider-core/server/ProviderHost";
 import * as ServerConfig from "../../config.ts";
-import { expandHomePath } from "@nowo-code-xd/provider-core/server/pathExpansion";
-import * as ProviderEventLoggers from "@nowo-code-xd/provider-core/server/ProviderEventLoggers";
+import { expandHomePath } from "@better-code/provider-core/server/pathExpansion";
+import * as ProviderEventLoggers from "@better-code/provider-core/server/ProviderEventLoggers";
 import {
   createCodexAdapterV2,
   type CodexAdapterV2DriverEnv,
@@ -39,24 +39,24 @@ import {
   withCodexAppServerClient,
 } from "../CodexProvider.ts";
 import { resolveCodexLaunchArgs } from "../codexLaunchArgs.ts";
-import { makeManagedServerProvider } from "@nowo-code-xd/provider-core/server/managedProvider";
-import * as ModelCatalog from "@nowo-code-xd/provider-core/server/ModelCatalog";
+import { makeManagedServerProvider } from "@better-code/provider-core/server/managedProvider";
+import * as ModelCatalog from "@better-code/provider-core/server/ModelCatalog";
 import { applyCodexModelCatalog } from "../codexModelCatalog.ts";
-import type { ProviderDriver, ProviderInstance } from "@nowo-code-xd/provider-core/server/driver";
-import { withInstanceIdentity } from "@nowo-code-xd/provider-core/server/instanceIdentity";
-import { mergeProviderInstanceEnvironment } from "@nowo-code-xd/provider-core/server/instanceEnvironment";
+import type { ProviderDriver, ProviderInstance } from "@better-code/provider-core/server/driver";
+import { withInstanceIdentity } from "@better-code/provider-core/server/instanceIdentity";
+import { mergeProviderInstanceEnvironment } from "@better-code/provider-core/server/instanceEnvironment";
 import {
   enrichProviderSnapshotWithVersionAdvisory,
   makeCachedProviderMaintenanceResolution,
   makePackageManagedProviderMaintenanceResolver,
   resolveProviderMaintenanceCapabilitiesEffect,
   type ProviderMaintenanceCapabilities,
-} from "@nowo-code-xd/provider-core/server/maintenanceResolver";
+} from "@better-code/provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@nowo-code-xd/provider-core/server/snapshotSettings";
+} from "@better-code/provider-core/server/snapshotSettings";
 import {
   codexContinuationIdentity,
   codexHomeLaunchArgs,
@@ -69,7 +69,7 @@ import * as CodexInstallation from "../CodexInstallation.ts";
 import * as CodexManagedTokenBroker from "../CodexManagedTokenBroker.ts";
 import * as ServerSecretStore from "../../auth/ServerSecretStore.ts";
 import * as ServerEnvironment from "../../environment/ServerEnvironment.ts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 const decodeCodexSettings = Schema.decodeSync(CodexSettings);
 
 const DRIVER_KIND = ProviderDriverKind.make("codex");
@@ -421,7 +421,7 @@ export const CodexDriver: ProviderDriver<
           ),
         );
 
-    // `codex login` and `codex logout` rewrite auth.json outside Nowo.
+    // `codex login` and `codex logout` rewrite auth.json outside Better.
     // A missing home cannot be watched, so wait for it, watch it, and recheck once that watch
     // is ready: a login written before then produces no event.
     const authChanges = (

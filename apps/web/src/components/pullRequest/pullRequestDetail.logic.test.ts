@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { SourceControlProviderKind } from "@better-code/contracts";
 import {
   GitCommandError,
   ProjectId,
@@ -11,12 +11,12 @@ import {
   type PullRequestState,
   type RepositoryIdentity,
   type ThreadPullRequestLink,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import {
   formatComposerContextReference,
   projectComposerContextForProvider,
-} from "@nowo-code-xd/shared/composerContextReferences";
+} from "@better-code/shared/composerContextReferences";
 import {
   reviewCommentContextLabel,
   reviewCommentContextRecord,
@@ -717,7 +717,7 @@ describe("fix findings handoff", () => {
   const base = {
     number: 42,
     title: "Add the pull requests page",
-    url: "https://github.com/whoyoux/nowo-code-xd/pull/42",
+    url: "https://github.com/whoyoux/better-code/pull/42",
     headBranch: "feat/page",
     baseBranch: "main",
     state: "open" as const,
@@ -865,7 +865,7 @@ describe("fix findings handoff", () => {
     const handoff = buildFixFindingsHandoff({
       ...base,
       title: "Add the page",
-      url: "https://gitlab.com/whoyoux/nowo-code-xd/-/merge_requests/42",
+      url: "https://gitlab.com/whoyoux/better-code/-/merge_requests/42",
       reviewThreads: [],
       checks: [],
     });
@@ -880,7 +880,7 @@ describe("findings that cannot be attached", () => {
   const base = {
     number: 42,
     title: "Add the pull requests page",
-    url: "https://github.com/whoyoux/nowo-code-xd/pull/42",
+    url: "https://github.com/whoyoux/better-code/pull/42",
     headBranch: "feat/page",
     baseBranch: "main",
     state: "open" as const,
@@ -958,7 +958,7 @@ describe("one finding handed over on its own", () => {
   const base = {
     number: 42,
     title: "Add the pull requests page",
-    url: "https://github.com/whoyoux/nowo-code-xd/pull/42",
+    url: "https://github.com/whoyoux/better-code/pull/42",
     headBranch: "feat/page",
     baseBranch: "main",
     state: "open" as const,
@@ -1104,7 +1104,7 @@ describe("asking about a change rather than working on it", () => {
   const base = {
     number: 42,
     title: "Add the pull requests page",
-    url: "https://github.com/whoyoux/nowo-code-xd/pull/42",
+    url: "https://github.com/whoyoux/better-code/pull/42",
     headBranch: "feat/page",
     baseBranch: "main",
     state: "open" as const,
@@ -1198,7 +1198,7 @@ describe("asking about a change rather than working on it", () => {
     const handoff = buildExplainPullRequestHandoff({
       ...base,
       title: "Add the page",
-      url: "https://gitlab.com/whoyoux/nowo-code-xd/-/merge_requests/42",
+      url: "https://gitlab.com/whoyoux/better-code/-/merge_requests/42",
     });
     expect(handoff.prompt).toBe("Explain this merge request.");
     expect(handoff.reviewComments[0]?.text).toContain("The merge request is #42");
@@ -1206,7 +1206,7 @@ describe("asking about a change rather than working on it", () => {
     expect(
       buildResolveConflictsPrompt({
         ...base,
-        url: "https://gitlab.com/whoyoux/nowo-code-xd/-/merge_requests/42",
+        url: "https://gitlab.com/whoyoux/better-code/-/merge_requests/42",
       }),
     ).toMatch(/^MR #42 /u);
   });
@@ -1215,7 +1215,7 @@ describe("asking about a change rather than working on it", () => {
 describe("adding a remark to the chat", () => {
   const pullRequest = {
     number: 42,
-    url: "https://github.com/whoyoux/nowo-code-xd/pull/42",
+    url: "https://github.com/whoyoux/better-code/pull/42",
     reviewThreads: [],
   };
   const remark = (id: string, body: string): PullRequestComment => ({
@@ -1250,7 +1250,7 @@ describe("adding a remark to the chat", () => {
   });
 
   it("gives a GitHub review summary its link and the line comments it posted", () => {
-    const url = "https://github.com/whoyoux/nowo-code-xd/pull/42";
+    const url = "https://github.com/whoyoux/better-code/pull/42";
     const review: PullRequestComment = {
       ...remark("r9", "One misplaced doc comment inline."),
       kind: "review",
@@ -1356,7 +1356,7 @@ describe("adding a remark to the chat", () => {
     const handedOff = buildAskAboutPullRequestHandoff({
       number: 42,
       title: "Add the pull requests page",
-      url: "https://github.com/whoyoux/nowo-code-xd/pull/42",
+      url: "https://github.com/whoyoux/better-code/pull/42",
       headBranch: "feature",
       baseBranch: "main",
       state: "open",
@@ -1368,9 +1368,9 @@ describe("adding a remark to the chat", () => {
         (comment) => comment.id,
       ),
     ).toEqual([
-      "pr-comment:https://github.com/whoyoux/nowo-code-xd/pull/42:comment:c1",
-      "pr-comment:https://github.com/whoyoux/nowo-code-xd/pull/42:comment:c2",
-      "pull-request-context:https://github.com/whoyoux/nowo-code-xd/pull/42",
+      "pr-comment:https://github.com/whoyoux/better-code/pull/42:comment:c1",
+      "pr-comment:https://github.com/whoyoux/better-code/pull/42:comment:c2",
+      "pull-request-context:https://github.com/whoyoux/better-code/pull/42",
     ]);
   });
 
@@ -1602,7 +1602,7 @@ describe("a second handoff into the same composer", () => {
       buildFixFindingsHandoff({
         number,
         title: "Add the pull requests page",
-        url: `https://github.com/whoyoux/nowo-code-xd/pull/${number}`,
+        url: `https://github.com/whoyoux/better-code/pull/${number}`,
         state: "open",
         isDraft: false,
         headBranch: `feat/${number}`,
@@ -1666,9 +1666,9 @@ describe("pull request panel context beside a thread", () => {
     overrides: Partial<ThreadPullRequestLink> = {},
   ): ThreadPullRequestLink => ({
     host: "github.com",
-    repository: "whoyoux/nowo-code-xd",
+    repository: "whoyoux/better-code",
     number,
-    url: `https://github.com/whoyoux/nowo-code-xd/pull/${number}`,
+    url: `https://github.com/whoyoux/better-code/pull/${number}`,
     source: "manual",
     linkedAt: "2026-09-09T00:00:00Z",
     snapshot: null,
@@ -1681,7 +1681,7 @@ describe("pull request panel context beside a thread", () => {
   ) => ({
     projectId: "proj-a",
     host: "github.com",
-    repository: "whoyoux/nowo-code-xd",
+    repository: "whoyoux/better-code",
     number,
     ...overrides,
   });
@@ -1696,9 +1696,9 @@ describe("pull request panel context beside a thread", () => {
     ],
     linkedPullRequest: {
       projectId: "proj-a",
-      repository: "whoyoux/nowo-code-xd",
+      repository: "whoyoux/better-code",
       number: 10856,
-      url: "https://github.com/whoyoux/nowo-code-xd/pull/10856",
+      url: "https://github.com/whoyoux/better-code/pull/10856",
     },
   };
 
@@ -1714,9 +1714,9 @@ describe("pull request panel context beside a thread", () => {
       pullRequests: [link(11101, { source: "created" }), link(11105, { source: "stack" })],
       linkedPullRequest: {
         projectId: "proj-a",
-        repository: "whoyoux/nowo-code-xd",
+        repository: "whoyoux/better-code",
         number: 11105,
-        url: "https://github.com/whoyoux/nowo-code-xd/pull/11105",
+        url: "https://github.com/whoyoux/better-code/pull/11105",
       },
     };
     expect(pullRequestPanelContext(thread, surface(11101))).toBe("thread");
@@ -1743,9 +1743,9 @@ describe("pull request panel context beside a thread", () => {
 
   it("recognizes an unsynced manual link, and matches host and repository case-insensitively", () => {
     const thread = { projectId: "proj-a", pullRequests: [link(7, { host: "GitHub.com" })] };
-    expect(pullRequestPanelContext(thread, surface(7, { repository: "PingDotGG/NowoCode" }))).toBe(
-      "thread",
-    );
+    expect(
+      pullRequestPanelContext(thread, surface(7, { repository: "PingDotGG/BetterCode" })),
+    ).toBe("thread");
     expect(pullRequestPanelContext(thread, surface(7, { host: undefined }))).toBe("thread");
     expect(pullRequestPanelContext(thread, surface(7, { host: "gitlab.com" }))).toBe("page");
   });
@@ -1761,13 +1761,13 @@ describe("pull request panel context beside a thread", () => {
   it("falls back to the legacy fields only for a thread with no link list and matches the repository case-insensitively", () => {
     const legacy = {
       projectId: "proj-a",
-      repository: "whoyoux/nowo-code-xd",
+      repository: "whoyoux/better-code",
       number: 3,
-      url: "https://github.com/whoyoux/nowo-code-xd/pull/3",
+      url: "https://github.com/whoyoux/better-code/pull/3",
     };
     const mixedCaseLegacy = {
       ...legacy,
-      repository: "PingDotGG/NowoCode",
+      repository: "PingDotGG/BetterCode",
     };
     expect(
       pullRequestPanelContext({ projectId: "proj-a", linkedPullRequest: legacy }, surface(3)),
@@ -1778,7 +1778,7 @@ describe("pull request panel context beside a thread", () => {
     expect(
       pullRequestPanelContext(
         { projectId: "proj-a", linkedPullRequest: legacy },
-        surface(3, { repository: "PingDotGG/NowoCode" }),
+        surface(3, { repository: "PingDotGG/BetterCode" }),
       ),
     ).toBe("thread");
     expect(
@@ -1796,9 +1796,9 @@ describe("pull request panel context beside a thread", () => {
   describe("the Pull request entry's target", () => {
     const legacy = (number: number) => ({
       projectId: ProjectId.make("proj-a"),
-      repository: "whoyoux/nowo-code-xd",
+      repository: "whoyoux/better-code",
       number,
-      url: `https://github.com/whoyoux/nowo-code-xd/pull/${number}`,
+      url: `https://github.com/whoyoux/better-code/pull/${number}`,
     });
 
     it("opens a linked pull request the legacy field never named, ahead of the branch PR", () => {
@@ -1818,7 +1818,7 @@ describe("pull request panel context beside a thread", () => {
         threadPullRequestPanelTarget({
           projectId: "proj-a",
           pullRequests: [
-            link(15046, { host, url: `https://${host}/whoyoux/nowo-code-xd/pull/15046` }),
+            link(15046, { host, url: `https://${host}/whoyoux/better-code/pull/15046` }),
           ],
           linkedPullRequest,
         });
@@ -2153,7 +2153,7 @@ describe("cached pull request detail", () => {
   // regression: #9294 corrupt cached PR chrome broke reopening
   it("shrugs off corrupt storage and no storage at all", () => {
     const storage = makeStorage();
-    storage.setItem("nowo.pullRequests.detail:env-1:project-1:acme/web#7", "{not json");
+    storage.setItem("better.pullRequests.detail:env-1:project-1:acme/web#7", "{not json");
     expect(readPullRequestDetailSnapshot(storage, "env-1", reference)).toBeNull();
     expect(readPullRequestDetailSnapshot(undefined, "env-1", reference)).toBeNull();
     const hosted = { ...reference, host: "github.com" };

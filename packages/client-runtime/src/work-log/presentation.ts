@@ -8,34 +8,34 @@ import {
   type ToolActivityIcon,
   type OrchestrationV2TurnItem,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
-import type { ToolCallVisibility } from "@nowo-code-xd/contracts/settings";
+} from "@better-code/contracts";
+import type { ToolCallVisibility } from "@better-code/contracts/settings";
 import {
-  resolveNowoMcpSummaryAction,
-  resolveNowoMcpToolDefinition,
-  type NowoMcpToolDefinition,
-  type NowoMcpToolSummaryAction,
-} from "@nowo-code-xd/shared/nowoMcpToolPresentation";
-import { classifyMarkdownImageSource } from "@nowo-code-xd/client-runtime/markdown-images";
-import { resolveMediaSource } from "@nowo-code-xd/client-runtime/media-source";
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
-import { isWorkspaceImagePreviewPath } from "@nowo-code-xd/shared/mediaPreview";
-import { formatTokens } from "@nowo-code-xd/shared/usageFormat";
+  resolveBetterMcpSummaryAction,
+  resolveBetterMcpToolDefinition,
+  type BetterMcpToolDefinition,
+  type BetterMcpToolSummaryAction,
+} from "@better-code/shared/betterMcpToolPresentation";
+import { classifyMarkdownImageSource } from "@better-code/client-runtime/markdown-images";
+import { resolveMediaSource } from "@better-code/client-runtime/media-source";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
+import { isWorkspaceImagePreviewPath } from "@better-code/shared/mediaPreview";
+import { formatTokens } from "@better-code/shared/usageFormat";
 import {
   classifyToolActivity,
   collectToolFilePaths,
   formatSearchToolLabel,
-} from "@nowo-code-xd/shared/toolActivity";
-import { toolOutputIndicatesFailure } from "@nowo-code-xd/shared/toolOutput";
+} from "@better-code/shared/toolActivity";
+import { toolOutputIndicatesFailure } from "@better-code/shared/toolOutput";
 
 import {
-  summarizeNowoToolCalls,
-  nowoToolOutcomeLabel,
-  nowoToolResultIndicatesFailure,
-  type NowoToolSummaryCall,
-} from "@nowo-code-xd/client-runtime/nowoToolSummary";
+  summarizeBetterToolCalls,
+  betterToolOutcomeLabel,
+  betterToolResultIndicatesFailure,
+  type BetterToolSummaryCall,
+} from "@better-code/client-runtime/betterToolSummary";
 import { mFallback, msg, plural, part } from "gt-i18n";
-import { nowoToolSentence } from "./nowoToolSentences.ts";
+import { betterToolSentence } from "./betterToolSentences.ts";
 import type { M } from "gt-i18n";
 
 export type WorkLogToolLifecycleStatus = RuntimeItemStatus | "stopped" | "idle";
@@ -91,7 +91,7 @@ export function contextCompactionLabel(item: CompactionLabelItem, resolve: M = m
 }
 
 export interface WorkLogPresentationEntry {
-  readonly questionAnswer?: import("@nowo-code-xd/contracts").UserInputAttachmentAnswerPayload;
+  readonly questionAnswer?: import("@better-code/contracts").UserInputAttachmentAnswerPayload;
   readonly id: string;
   readonly createdAt: string;
   readonly label: string;
@@ -153,7 +153,7 @@ function workEntryToolName(
     return `${data.server}.${data.tool}`;
   }
   if (typeof data?.toolName === "string") return data.toolName;
-  return resolveNowoMcpToolDefinition(entry.toolTitle) ? entry.toolTitle : entry.label;
+  return resolveBetterMcpToolDefinition(entry.toolTitle) ? entry.toolTitle : entry.label;
 }
 
 function workEntryToolInput(
@@ -176,7 +176,7 @@ function workEntryToolOutput(
     : (data?.output ?? data?.result ?? data?.rawOutput ?? data?.content);
 }
 
-function nowoToolStatusKey(status: string | undefined) {
+function betterToolStatusKey(status: string | undefined) {
   return status === "inProgress" ||
     status === "completed" ||
     status === "failed" ||
@@ -186,8 +186,8 @@ function nowoToolStatusKey(status: string | undefined) {
     : "other";
 }
 
-function resolveNowoMcpToolPresentation(
-  definition: NowoMcpToolDefinition | null,
+function resolveBetterMcpToolPresentation(
+  definition: BetterMcpToolDefinition | null,
   status: string | undefined,
   data: unknown,
   resolve: M,
@@ -219,9 +219,9 @@ function resolveNowoMcpToolPresentation(
     number > 0
       ? number
       : null;
-  const sentence = nowoToolSentence(definition.labels);
-  const statusKey = nowoToolStatusKey(status);
-  // A tool added to the shared table after `nowoToolSentences.ts` was generated.
+  const sentence = betterToolSentence(definition.labels);
+  const statusKey = betterToolStatusKey(status);
+  // A tool added to the shared table after `betterToolSentences.ts` was generated.
   const [action, running, completed] = definition.labels;
   const fallbackVerb =
     status === "inProgress"
@@ -307,14 +307,14 @@ export function resolveWorkEntryToolPresentation(
   fallbackStatus?: "inProgress" | "completed",
   resolve: M = mFallback,
 ) {
-  const definition = resolveNowoMcpToolDefinition(
+  const definition = resolveBetterMcpToolDefinition(
     workEntryToolName(entry),
     workEntryToolInput(entry),
   );
   const output = workEntryToolOutput(entry);
-  const failed = definition !== null && nowoToolResultIndicatesFailure(output);
+  const failed = definition !== null && betterToolResultIndicatesFailure(output);
   const status = entry.toolLifecycleStatus ?? fallbackStatus;
-  const presentation = resolveNowoMcpToolPresentation(
+  const presentation = resolveBetterMcpToolPresentation(
     definition,
     failed ? "failed" : status,
     entry.toolData,
@@ -323,7 +323,7 @@ export function resolveWorkEntryToolPresentation(
   if (definition === null || presentation === null || failed || status !== "completed") {
     return presentation;
   }
-  const outcomeLabel = nowoToolOutcomeLabel(
+  const outcomeLabel = betterToolOutcomeLabel(
     definition.summaryAction,
     { input: workEntryToolInput(entry), output, outcome: "completed" },
     resolve,
@@ -360,8 +360,8 @@ function workEntryIndicatesToolFailureFromOutput(
   // "that exit code 2 is expected" as a failed tool.
   if (!workLogEntryIsToolLike(entry) || entry.itemType === "reasoning") return false;
   if (
-    resolveNowoMcpToolDefinition(workEntryToolName(entry)) &&
-    nowoToolResultIndicatesFailure(workEntryToolOutput(entry))
+    resolveBetterMcpToolDefinition(workEntryToolName(entry)) &&
+    betterToolResultIndicatesFailure(workEntryToolOutput(entry))
   ) {
     return true;
   }
@@ -777,7 +777,7 @@ function joinClauses(items: ReadonlyArray<string>, resolve: M): string {
   return resolve(msg`${{ items: items.slice(0, -1).join(", ") }}, and ${{ last: items.at(-1)! }}`);
 }
 
-function nowoToolSummaryCall(entry: WorkLogPresentationEntry): NowoToolSummaryCall {
+function betterToolSummaryCall(entry: WorkLogPresentationEntry): BetterToolSummaryCall {
   return {
     input: workEntryToolInput(entry),
     output: workEntryToolOutput(entry),
@@ -792,7 +792,7 @@ function nowoToolSummaryCall(entry: WorkLogPresentationEntry): NowoToolSummaryCa
   };
 }
 
-function summaryActionPriority(action: ToolGroupAction | NowoMcpToolSummaryAction): number {
+function summaryActionPriority(action: ToolGroupAction | BetterMcpToolSummaryAction): number {
   switch (action) {
     case "command":
     case "edit":
@@ -863,35 +863,39 @@ export function summarizeToolGroup(
   }
   entries = summarizedSteps(toolEntries);
   const groups = new Map<
-    ToolGroupAction | NowoMcpToolSummaryAction,
+    ToolGroupAction | BetterMcpToolSummaryAction,
     {
       action: ToolGroupAction;
-      nowoAction: NowoMcpToolSummaryAction | null;
+      betterAction: BetterMcpToolSummaryAction | null;
       entries: WorkLogPresentationEntry[];
     }
   >();
   const sources = new Map<string, ToolActivitySource>();
   for (const entry of entries) {
-    const nowoAction = resolveNowoMcpSummaryAction(
+    const betterAction = resolveBetterMcpSummaryAction(
       workEntryToolName(entry),
-      nowoToolSummaryCall(entry).input,
+      betterToolSummaryCall(entry).input,
     );
-    if (entry.toolSource && nowoAction === null) {
+    if (entry.toolSource && betterAction === null) {
       sources.set(entry.toolSource.key, entry.toolSource);
       continue;
     }
     const action = toolGroupAction(entry);
-    const key = nowoAction ?? action;
+    const key = betterAction ?? action;
     const group = groups.get(key);
     if (group) group.entries.push(entry);
-    else groups.set(key, { action, nowoAction, entries: [entry] });
+    else groups.set(key, { action, betterAction, entries: [entry] });
   }
   const summaries = [...groups].map(([action, group], index) => ({
     index,
     count: group.entries.length,
     priority: summaryActionPriority(action),
-    ...(group.nowoAction
-      ? summarizeNowoToolCalls(group.nowoAction, group.entries.map(nowoToolSummaryCall), resolve)
+    ...(group.betterAction
+      ? summarizeBetterToolCalls(
+          group.betterAction,
+          group.entries.map(betterToolSummaryCall),
+          resolve,
+        )
       : {
           label: toolGroupActionLabel(
             group.action,
@@ -928,7 +932,7 @@ export function summarizeToolGroup(
   const sourcedCount = entries.filter(
     (entry) =>
       entry.toolSource !== undefined &&
-      resolveNowoMcpToolDefinition(workEntryToolName(entry)) === null,
+      resolveBetterMcpToolDefinition(workEntryToolName(entry)) === null,
   ).length;
   const remainingCount =
     entries.length - sourcedCount - selected.reduce((count, group) => count + group.count, 0);

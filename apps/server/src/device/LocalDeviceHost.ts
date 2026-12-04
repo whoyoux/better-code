@@ -1,21 +1,21 @@
 import { pruneLocalDeviceTools } from "./deviceToolMaintenance.ts";
-import { deviceToolInstallMessage } from "@nowo-code-xd/contracts";
-// The hub runs at origin root; Nowo strips its prefix and the Device panel derives stream URLs from it.
+import { deviceToolInstallMessage } from "@better-code/contracts";
+// The hub runs at origin root; Better strips its prefix and the Device panel derives stream URLs from it.
 import {
   type DeviceHostSummary,
   type DevicePlatform,
   type DevicePlatformAvailability,
   LOCAL_DEVICE_HOST_ID,
   LOCAL_DEVICE_HOST_LABEL,
-} from "@nowo-code-xd/contracts";
-import { waitForHttpReady } from "@nowo-code-xd/shared/httpReadiness";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+} from "@better-code/contracts";
+import { waitForHttpReady } from "@better-code/shared/httpReadiness";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import {
   resolveNodeExecutable,
   type NodeRuntimeUnavailableError,
-} from "@nowo-code-xd/shared/nodeRuntime";
-import * as NetService from "@nowo-code-xd/shared/Net";
-import { isCommandAvailable } from "@nowo-code-xd/shared/shell";
+} from "@better-code/shared/nodeRuntime";
+import * as NetService from "@better-code/shared/Net";
+import { isCommandAvailable } from "@better-code/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -34,7 +34,7 @@ import { HttpClient } from "effect/http";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { writeFileStringAtomically } from "@nowo-code-xd/shared/atomicWrite";
+import { writeFileStringAtomically } from "@better-code/shared/atomicWrite";
 import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../processRunner.ts";
 import { releaseAgentDeviceSession } from "./AgentDeviceTarget.ts";

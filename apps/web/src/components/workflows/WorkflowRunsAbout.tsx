@@ -2,8 +2,8 @@ import {
   allWorkflowRunNodes,
   groupWorkflowRuns,
   readWorkflowQuestion,
-} from "@nowo-code-xd/client-runtime/workflows";
-import type { EnvironmentId, WorkflowRunsAboutInput } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/workflows";
+import type { EnvironmentId, WorkflowRunsAboutInput } from "@better-code/contracts";
 import { Link } from "@tanstack/react-router";
 import { useGT } from "gt-react";
 

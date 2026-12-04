@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ThreadId } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -41,14 +41,14 @@ describe("sanitizeLinkedPrompt", () => {
 describe("parseNewThreadLink", () => {
   it("reads a shared prompt with its optional repository and model", () => {
     const result = parseNewThreadLink(
-      "?prompt=Rate+me&repo=https://github.com/whoyoux/nowo-code-xd.git&provider=Codex&model=gpt-5",
+      "?prompt=Rate+me&repo=https://github.com/whoyoux/better-code.git&provider=Codex&model=gpt-5",
     );
     expect(result).toEqual({
       ok: true,
       value: {
         kind: "new",
         prompt: { text: "Rate me", hiddenCharacters: 0 },
-        repository: { owner: "whoyoux", name: "nowocodexd" },
+        repository: { owner: "whoyoux", name: "bettercode" },
         provider: "codex",
         model: "gpt-5",
       },
@@ -68,15 +68,15 @@ describe("parseNewThreadLink", () => {
 
   it("reads a pull request link, whose prompt is optional", () => {
     for (const pr of [
-      "whoyoux/nowo-code-xd/42",
-      "whoyoux/nowo-code-xd%2342",
-      "https://github.com/whoyoux/nowo-code-xd/pull/42/files",
+      "whoyoux/better-code/42",
+      "whoyoux/better-code%2342",
+      "https://github.com/whoyoux/better-code/pull/42/files",
     ]) {
       expect(parseNewThreadLink(`?pr=${pr}`)).toEqual({
         ok: true,
         value: {
           kind: "pull-request",
-          pullRequest: { owner: "whoyoux", name: "nowocodexd", number: 42 },
+          pullRequest: { owner: "whoyoux", name: "bettercode", number: 42 },
           prompt: null,
         },
       });
@@ -111,7 +111,7 @@ describe("link round trips", () => {
   it("builds a link that parses back to the same prompt", () => {
     const link = buildNewThreadLink({
       prompt: "Swear count & rating?",
-      repository: { owner: "whoyoux", name: "nowocodexd" },
+      repository: { owner: "whoyoux", name: "bettercode" },
       provider: "claudeAgent",
       model: "opus",
     });
@@ -131,32 +131,32 @@ describe("link round trips", () => {
     const path = promptLinkAppPath(link);
     expect(path).toBe("/env-1/mcp%3A1");
     const deepLink = promptLinkDeepLink(path!);
-    expect(deepLink).toBe("nowocodexd://threads/env-1/mcp%3A1");
+    expect(deepLink).toBe("bettercode://threads/env-1/mcp%3A1");
     expect(promptLinkAppPath(deepLink)).toBe(path);
   });
 
   it("maps app scheme and hosted links to in-app paths, and nothing else", () => {
-    expect(promptLinkAppPath("nowocodexd://new?prompt=hi")).toBe("/new?prompt=hi");
-    expect(promptLinkAppPath("nowocodexd-dev://threads/env-1/thread-1")).toBe("/env-1/thread-1");
-    expect(promptLinkAppPath("https://app.nowocodexd.invalid/env-1/thread-1?prompt=go")).toBe(
+    expect(promptLinkAppPath("bettercode://new?prompt=hi")).toBe("/new?prompt=hi");
+    expect(promptLinkAppPath("bettercode-dev://threads/env-1/thread-1")).toBe("/env-1/thread-1");
+    expect(promptLinkAppPath("https://app.bettercode.invalid/env-1/thread-1?prompt=go")).toBe(
       "/env-1/thread-1?prompt=go",
     );
-    expect(promptLinkAppPath("https://app.nowocodexd.invalid/threads/env-1/thread-1")).toBe(
+    expect(promptLinkAppPath("https://app.bettercode.invalid/threads/env-1/thread-1")).toBe(
       "/env-1/thread-1",
     );
     expect(
-      promptLinkAppPath("https://app.nowocodexd.invalid/threads/env-1/thread-1?prompt=go"),
+      promptLinkAppPath("https://app.bettercode.invalid/threads/env-1/thread-1?prompt=go"),
     ).toBe("/env-1/thread-1?prompt=go");
     // The web app's own thread route, reloaded, is no link.
-    expect(promptLinkAppPath("https://app.nowocodexd.invalid/env-1/thread-1")).toBeNull();
-    expect(promptLinkAppPath("https://app.nowocodexd.invalid/threads/env-1")).toBeNull();
-    expect(promptLinkAppPath("https://app.nowocodexd.invalid/settings/general")).toBeNull();
+    expect(promptLinkAppPath("https://app.bettercode.invalid/env-1/thread-1")).toBeNull();
+    expect(promptLinkAppPath("https://app.bettercode.invalid/threads/env-1")).toBeNull();
+    expect(promptLinkAppPath("https://app.bettercode.invalid/settings/general")).toBeNull();
     expect(promptLinkAppPath("https://evil.test/new?prompt=hi")).toBeNull();
-    expect(promptLinkAppPath("nowocodexd://app/index.html")).toBeNull();
+    expect(promptLinkAppPath("bettercode://app/index.html")).toBeNull();
   });
 
   it("normalizes a trailing slash on hosted new-thread prompt links", () => {
-    expect(promptLinkAppPath("https://app.nowocodexd.invalid/new/?prompt=hi")).toBe(
+    expect(promptLinkAppPath("https://app.bettercode.invalid/new/?prompt=hi")).toBe(
       "/new?prompt=hi",
     );
   });
@@ -165,10 +165,10 @@ describe("link round trips", () => {
     const canParse = URL.canParse;
     Reflect.deleteProperty(URL, "canParse");
     try {
-      expect(promptLinkAppPath("https://app.nowocodexd.invalid/new?prompt=hi")).toBe(
+      expect(promptLinkAppPath("https://app.bettercode.invalid/new?prompt=hi")).toBe(
         "/new?prompt=hi",
       );
-      expect(promptLinkAppPath("https://app.nowocodexd.invalid/")).toBeNull();
+      expect(promptLinkAppPath("https://app.bettercode.invalid/")).toBeNull();
       expect(promptLinkAppPath("not a url")).toBeNull();
     } finally {
       URL.canParse = canParse;

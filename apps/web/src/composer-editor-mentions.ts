@@ -1,12 +1,12 @@
-import { collectComposerModelMentions } from "@nowo-code-xd/client-runtime/composer-model-mentions";
-import type { AssistantCitation } from "@nowo-code-xd/contracts";
-import { collectAssistantCitations } from "@nowo-code-xd/shared/assistantCitations";
-import { collectComposerContextReferences } from "@nowo-code-xd/shared/composerContextReferences";
+import { collectComposerModelMentions } from "@better-code/client-runtime/composer-model-mentions";
+import type { AssistantCitation } from "@better-code/contracts";
+import { collectAssistantCitations } from "@better-code/shared/assistantCitations";
+import { collectComposerContextReferences } from "@better-code/shared/composerContextReferences";
 import {
   collectComposerInlineTokens,
   composerMathRanges,
   type ComposerInlineToken,
-} from "@nowo-code-xd/shared/composerInlineTokens";
+} from "@better-code/shared/composerInlineTokens";
 import { markdownMathRanges } from "~/markdown/wordsHast";
 
 export type ComposerPromptSegment =

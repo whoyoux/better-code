@@ -1,7 +1,7 @@
 import {
   isProviderSendTurnSupportedImageMimeType,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Predicate from "effect/Predicate";
 
 import {
@@ -15,7 +15,7 @@ import {
   readMcpAppReference,
   type McpAppReference,
 } from "./mcpApp.ts";
-import { resolveNowoMcpToolId } from "./nowoMcpToolPresentation.ts";
+import { resolveBetterMcpToolId } from "./betterMcpToolPresentation.ts";
 
 export const SEND_TO_USER_TOOL_NAME = "send_to_user";
 // 4,000 UTF-16 units stay inside MAX_PARSED_BYTES even as 3-byte characters.
@@ -151,7 +151,7 @@ export function compactDynamicToolOutput(
   value: unknown,
   toolName?: string | null,
 ): CompactToolOutput | undefined {
-  const readsThread = resolveNowoMcpToolId(toolName) === "nowo_thread_read";
+  const readsThread = resolveBetterMcpToolId(toolName) === "better_thread_read";
   const budget: ResultReadBudget = {
     // Thread-read pages can exceed the generic envelope budget before JSON escaping.
     remainingBytes: readsThread ? 128 * 1024 : MAX_PARSED_BYTES,
@@ -258,7 +258,7 @@ export function compactDynamicToolOutput(
   return Object.keys(output).length === 0 ? undefined : output;
 }
 
-// OpenCode 2 Code Mode reports a script's nested Nowo tool calls as one item with the script's result.
+// OpenCode 2 Code Mode reports a script's nested Better tool calls as one item with the script's result.
 const OPENCODE_CODE_MODE_TOOL_NAME = "execute";
 
 export function htmlRenderFromToolItem(item: {
@@ -267,7 +267,7 @@ export function htmlRenderFromToolItem(item: {
 }): HtmlRenderReference | undefined {
   if (
     item.toolName !== OPENCODE_CODE_MODE_TOOL_NAME &&
-    resolveNowoMcpToolId(item.toolName) !== HTML_RENDER_TOOL_NAME
+    resolveBetterMcpToolId(item.toolName) !== HTML_RENDER_TOOL_NAME
   ) {
     return undefined;
   }
@@ -282,7 +282,7 @@ export function sentMessageFromToolItem(item: {
 }): string | undefined {
   if (
     item.toolName !== OPENCODE_CODE_MODE_TOOL_NAME &&
-    resolveNowoMcpToolId(item.toolName) !== SEND_TO_USER_TOOL_NAME
+    resolveBetterMcpToolId(item.toolName) !== SEND_TO_USER_TOOL_NAME
   ) {
     return undefined;
   }
@@ -295,7 +295,7 @@ export function previewRecordingIdFromToolItem(item: {
   readonly toolName: string | null | undefined;
   readonly output?: unknown;
 }): string | undefined {
-  if (resolveNowoMcpToolId(item.toolName) !== "preview_recording_stop") return undefined;
+  if (resolveBetterMcpToolId(item.toolName) !== "preview_recording_stop") return undefined;
   const budget: ResultReadBudget = {
     remainingBytes: MAX_PARSED_BYTES,
     remainingNodes: MAX_ENVELOPE_NODES,
@@ -306,14 +306,14 @@ export function previewRecordingIdFromToolItem(item: {
 }
 
 /**
- * Compact structured result a Nowo MCP tool carries on its turn item.
+ * Compact structured result a Better MCP tool carries on its turn item.
  * Preserves every metadata field clients, summaries, and attachment retention read.
  */
-export function compactNowoMcpToolOutput(
+export function compactBetterMcpToolOutput(
   toolName: string | null | undefined,
   value: unknown,
 ): Record<string, unknown> | undefined {
-  const resolved = resolveNowoMcpToolId(toolName);
+  const resolved = resolveBetterMcpToolId(toolName);
   if (resolved === null) return undefined;
   const compact = compactDynamicToolOutput(value, resolved);
   if (resolved === "preview_recording_stop" && !compact?.isError) {

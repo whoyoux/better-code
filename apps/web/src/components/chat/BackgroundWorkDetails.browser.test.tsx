@@ -6,7 +6,7 @@ import {
   ProviderInstanceId,
   ThreadId,
   TurnItemId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";

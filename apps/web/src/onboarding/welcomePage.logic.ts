@@ -8,7 +8,7 @@ import {
   resolveProjectProviderInstanceEnabled,
   type ServerProvider,
   type ServerSettings,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import { getOnboardingProviderState } from "./providerReadiness.logic";
 
@@ -87,7 +87,7 @@ export function turnedOnInstance(instance: ProviderInstanceConfig): ProviderInst
   };
 }
 
-/** A CLI the server knows is too old or otherwise broken for Nowo Code; Settings updates it. */
+/** A CLI the server knows is too old or otherwise broken for Better Code; Settings updates it. */
 export function isBrokenVersion(provider: ServerProvider) {
   return provider.installed && provider.compatibilityAdvisory?.status === "broken";
 }
@@ -138,13 +138,13 @@ export function codexNeedsSetup(
 }
 
 /**
- * The phone joins by signing in to Nowo Connect, which shares the primary computer. Another
- * computer, a build without Nowo Connect, or a policy that turns it off gets no Phone section.
+ * The phone joins by signing in to Better Connect, which shares the primary computer. Another
+ * computer, a build without Better Connect, or a policy that turns it off gets no Phone section.
  */
 export function welcomeOffersPhone(input: {
   readonly isPrimary: boolean;
   readonly cloud: boolean;
-  // Relay read and write access, which sharing this computer through Nowo Connect needs.
+  // Relay read and write access, which sharing this computer through Better Connect needs.
   readonly canShare: boolean;
   readonly policy: ManagedPolicySummary | undefined;
 }) {

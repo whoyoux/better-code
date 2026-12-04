@@ -4,10 +4,10 @@ import * as NodeOS from "node:os";
 
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as NetService from "@nowo-code-xd/shared/Net";
-import { resolveGitWorktreePath, resolveWorktreeNowoHome } from "@nowo-code-xd/shared/devHome";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { resolveSpawnCommand } from "@nowo-code-xd/shared/shell";
+import * as NetService from "@better-code/shared/Net";
+import { resolveGitWorktreePath, resolveWorktreeBetterHome } from "@better-code/shared/devHome";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { resolveSpawnCommand } from "@better-code/shared/shell";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -68,36 +68,36 @@ function sharedBackendTargetHost(host: string | undefined): string {
   return "127.0.0.1";
 }
 
-export const DEFAULT_NOWO_HOME = Effect.map(Effect.service(Path.Path), (path) =>
-  path.join(NodeOS.homedir(), ".nowocodexd"),
+export const DEFAULT_BETTER_HOME = Effect.map(Effect.service(Path.Path), (path) =>
+  path.join(NodeOS.homedir(), ".bettercode"),
 );
 
 const MODE_ARGS = {
   dev: [
     "run",
-    "--filter=@nowo-code-xd/contracts",
-    "--filter=@nowo-code-xd/web",
-    "--filter=nowo",
+    "--filter=@better-code/contracts",
+    "--filter=@better-code/web",
+    "--filter=better",
     "--parallel",
     "dev",
   ],
-  "dev:server": ["run", "--filter=nowo", "dev"],
-  "dev:web": ["run", "--filter=@nowo-code-xd/web", "dev"],
-  "dev:desktop": ["run", "--filter=@nowo-code-xd/desktop", "--filter=@nowo-code-xd/web", "dev"],
+  "dev:server": ["run", "--filter=better", "dev"],
+  "dev:web": ["run", "--filter=@better-code/web", "dev"],
+  "dev:desktop": ["run", "--filter=@better-code/desktop", "--filter=@better-code/web", "dev"],
 } as const satisfies Record<string, ReadonlyArray<string>>;
 
 // `--built`: the web package rebuilds into apps/web/dist and the backend serves
 // it, so no Vite dev server runs.
 const BUILT_DEV_ARGS = [
   "run",
-  "--filter=@nowo-code-xd/web",
-  "--filter=nowo",
+  "--filter=@better-code/web",
+  "--filter=better",
   "--parallel",
   "dev:built",
 ] as const;
 
 type DevMode = keyof typeof MODE_ARGS;
-// Only backend ports honor --host/NOWOCODEXD_HOST; web ports stay loopback.
+// Only backend ports honor --host/BETTERCODE_HOST; web ports stay loopback.
 type PortAvailabilityCheck<R = never> = (
   port: number,
   role?: "server" | "web",
@@ -124,7 +124,7 @@ export class DevRunnerConfigurationError extends Schema.TaggedError<DevRunnerCon
 export class DevRunnerInvalidPortOffsetError extends Schema.TaggedError<DevRunnerInvalidPortOffsetError>()(
   "DevRunnerInvalidPortOffsetError",
   {
-    configKey: Schema.Literal("NOWOCODEXD_PORT_OFFSET"),
+    configKey: Schema.Literal("BETTERCODE_PORT_OFFSET"),
     portOffset: Schema.Number,
     minimum: Schema.Number,
   },
@@ -220,8 +220,8 @@ const optionalIntegerConfig = (name: string): Config.Config<number | undefined> 
     Config.map((value) => Option.getOrUndefined(value)),
   );
 const OffsetConfig = Config.all({
-  portOffset: optionalIntegerConfig("NOWOCODEXD_PORT_OFFSET"),
-  devInstance: optionalStringConfig("NOWOCODEXD_DEV_INSTANCE"),
+  portOffset: optionalIntegerConfig("BETTERCODE_PORT_OFFSET"),
+  devInstance: optionalStringConfig("BETTERCODE_DEV_INSTANCE"),
 });
 
 export function resolveOffset(config: {
@@ -236,7 +236,7 @@ export function resolveOffset(config: {
     if (config.portOffset < 0) {
       return Effect.fail(
         new DevRunnerInvalidPortOffsetError({
-          configKey: "NOWOCODEXD_PORT_OFFSET",
+          configKey: "BETTERCODE_PORT_OFFSET",
           portOffset: config.portOffset,
           minimum: 0,
         }),
@@ -244,7 +244,7 @@ export function resolveOffset(config: {
     }
     return Effect.succeed({
       offset: config.portOffset,
-      source: `NOWOCODEXD_PORT_OFFSET=${config.portOffset}`,
+      source: `BETTERCODE_PORT_OFFSET=${config.portOffset}`,
     });
   }
 
@@ -253,12 +253,12 @@ export function resolveOffset(config: {
     if (/^\d+$/.test(seed)) {
       return Effect.succeed({
         offset: Number(seed),
-        source: `numeric NOWOCODEXD_DEV_INSTANCE=${seed}`,
+        source: `numeric BETTERCODE_DEV_INSTANCE=${seed}`,
       });
     }
 
     const offset = ((Hash.string(seed) >>> 0) % MAX_HASH_OFFSET) + 1;
-    return Effect.succeed({ offset, source: `hashed NOWOCODEXD_DEV_INSTANCE=${seed}` });
+    return Effect.succeed({ offset, source: `hashed BETTERCODE_DEV_INSTANCE=${seed}` });
   }
 
   const worktreePath = config.worktreePath?.trim();
@@ -286,7 +286,7 @@ const resolveBaseDir = Effect.fn("dev-runner.resolveBaseDir")(function* (
     return path.resolve(configured);
   }
 
-  return yield* DEFAULT_NOWO_HOME;
+  return yield* DEFAULT_BETTER_HOME;
 });
 
 interface CreateDevRunnerEnvInput {
@@ -294,7 +294,7 @@ interface CreateDevRunnerEnvInput {
   readonly baseEnv: NodeJS.ProcessEnv;
   readonly serverOffset: number;
   readonly webOffset: number;
-  readonly nowoHome: string | undefined;
+  readonly betterHome: string | undefined;
   readonly browser: boolean | undefined;
   readonly autoBootstrapProjectFromCwd: boolean | undefined;
   readonly logWebSocketEvents: boolean | undefined;
@@ -308,7 +308,7 @@ export const createDevRunnerEnv = Effect.fn("dev-runner.createDevRunnerEnv")(fun
   baseEnv,
   serverOffset,
   webOffset,
-  nowoHome,
+  betterHome,
   browser,
   autoBootstrapProjectFromCwd,
   logWebSocketEvents,
@@ -318,7 +318,7 @@ export const createDevRunnerEnv = Effect.fn("dev-runner.createDevRunnerEnv")(fun
 }: CreateDevRunnerEnvInput): Effect.fn.Return<NodeJS.ProcessEnv, never, Path.Path> {
   const serverPort = port ?? BASE_SERVER_PORT + serverOffset;
   const webPort = BASE_WEB_PORT + webOffset;
-  const configuredBaseDir = nowoHome?.trim() || undefined;
+  const configuredBaseDir = betterHome?.trim() || undefined;
   const resolvedBaseDir = yield* resolveBaseDir(configuredBaseDir);
   const isDesktopMode = mode === "dev:desktop";
 
@@ -331,26 +331,26 @@ export const createDevRunnerEnv = Effect.fn("dev-runner.createDevRunnerEnv")(fun
   };
 
   const path = yield* Path.Path;
-  // The server stores an explicit home's state in userdata, which for ~/.nowocodexd is the live
-  // install. Left implicit, dev state goes to ~/.nowocodexd/dev.
-  const isLiveHome = resolvedBaseDir === path.join(yield* HostProcess.HomeDirectory, ".nowocodexd");
+  // The server stores an explicit home's state in userdata, which for ~/.bettercode is the live
+  // install. Left implicit, dev state goes to ~/.bettercode/dev.
+  const isLiveHome = resolvedBaseDir === path.join(yield* HostProcess.HomeDirectory, ".bettercode");
   if (configuredBaseDir !== undefined && !isLiveHome) {
-    output.NOWOCODEXD_HOME = resolvedBaseDir;
+    output.BETTERCODE_HOME = resolvedBaseDir;
   } else {
-    delete output.NOWOCODEXD_HOME;
+    delete output.BETTERCODE_HOME;
   }
 
-  // Managed Nowo service shells leak launcher variables that make dev servers fail version checks.
+  // Managed Better service shells leak launcher variables that make dev servers fail version checks.
   // Dev-runner servers are never launcher-managed (serviceLauncherClient.ts resolveStartup).
-  delete output.NOWO_SERVICE_LAUNCHER_CONTEXT;
-  delete output.NOWO_BOOT_SERVICE_UNIT;
+  delete output.BETTER_SERVICE_LAUNCHER_CONTEXT;
+  delete output.BETTER_BOOT_SERVICE_UNIT;
 
   // Each worktree has its own state, so a dev server would count as a new
   // install of the developer's real accounts. Set it explicitly to opt in.
-  output.NOWOCODEXD_TELEMETRY_ENABLED = baseEnv.NOWOCODEXD_TELEMETRY_ENABLED ?? "false";
+  output.BETTERCODE_TELEMETRY_ENABLED = baseEnv.BETTERCODE_TELEMETRY_ENABLED ?? "false";
 
   if (!isDesktopMode) {
-    output.NOWOCODEXD_PORT = String(serverPort);
+    output.BETTERCODE_PORT = String(serverPort);
     // An inherited HOST pins Vite's HMR socket via explicitHost in apps/web/vite.config.ts.
     // Only desktop mode should set it.
     delete output.HOST;
@@ -364,61 +364,61 @@ export const createDevRunnerEnv = Effect.fn("dev-runner.createDevRunnerEnv")(fun
       // which merges `.env`/`.env.local` *under* this env, so a developer
       // with either URL in their `.env` would get it back and silently lose
       // single-origin mode.
-      output.NOWOCODEXD_SINGLE_ORIGIN_DEV = "1";
+      output.BETTERCODE_SINGLE_ORIGIN_DEV = "1";
     } else {
       output.VITE_HTTP_URL = `http://localhost:${serverPort}`;
       output.VITE_WS_URL = `ws://localhost:${serverPort}`;
-      delete output.NOWOCODEXD_SINGLE_ORIGIN_DEV;
+      delete output.BETTERCODE_SINGLE_ORIGIN_DEV;
     }
   } else {
-    output.NOWOCODEXD_PORT = String(serverPort);
+    output.BETTERCODE_PORT = String(serverPort);
     output.VITE_HTTP_URL = `http://${DESKTOP_DEV_LOOPBACK_HOST}:${serverPort}`;
     output.VITE_WS_URL = `ws://${DESKTOP_DEV_LOOPBACK_HOST}:${serverPort}`;
     // Desktop pins the renderer to loopback on purpose; an ambient marker
     // must not make Vite drop those URLs.
-    delete output.NOWOCODEXD_SINGLE_ORIGIN_DEV;
-    delete output.NOWOCODEXD_MODE;
-    delete output.NOWOCODEXD_NO_BROWSER;
-    delete output.NOWOCODEXD_DEV_AUTH_TOKEN;
+    delete output.BETTERCODE_SINGLE_ORIGIN_DEV;
+    delete output.BETTERCODE_MODE;
+    delete output.BETTERCODE_NO_BROWSER;
+    delete output.BETTERCODE_DEV_AUTH_TOKEN;
   }
 
-  // Agent shells inherit the parent Nowo server's bind settings; only --host widens the dev server.
-  delete output.NOWOCODEXD_LAN;
+  // Agent shells inherit the parent Better server's bind settings; only --host widens the dev server.
+  delete output.BETTERCODE_LAN;
   if (!isDesktopMode && host !== undefined) {
-    output.NOWOCODEXD_HOST = host;
+    output.BETTERCODE_HOST = host;
   } else {
-    delete output.NOWOCODEXD_HOST;
+    delete output.BETTERCODE_HOST;
   }
 
   if (!isDesktopMode) {
-    output.NOWOCODEXD_NO_BROWSER = browser === true ? "0" : "1";
+    output.BETTERCODE_NO_BROWSER = browser === true ? "0" : "1";
   }
 
   if (autoBootstrapProjectFromCwd !== undefined) {
-    output.NOWOCODEXD_AUTO_BOOTSTRAP_PROJECT_FROM_CWD = autoBootstrapProjectFromCwd ? "1" : "0";
+    output.BETTERCODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD = autoBootstrapProjectFromCwd ? "1" : "0";
   } else {
-    delete output.NOWOCODEXD_AUTO_BOOTSTRAP_PROJECT_FROM_CWD;
+    delete output.BETTERCODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD;
   }
 
   if (logWebSocketEvents !== undefined) {
-    output.NOWOCODEXD_LOG_WS_EVENTS = logWebSocketEvents ? "1" : "0";
+    output.BETTERCODE_LOG_WS_EVENTS = logWebSocketEvents ? "1" : "0";
   } else {
-    delete output.NOWOCODEXD_LOG_WS_EVENTS;
+    delete output.BETTERCODE_LOG_WS_EVENTS;
   }
 
   if (mode === "dev") {
-    output.NOWOCODEXD_MODE = "web";
-    delete output.NOWOCODEXD_DESKTOP_WS_URL;
+    output.BETTERCODE_MODE = "web";
+    delete output.BETTERCODE_DESKTOP_WS_URL;
   }
 
   if (mode === "dev:server" || mode === "dev:web") {
-    output.NOWOCODEXD_MODE = "web";
-    delete output.NOWOCODEXD_DESKTOP_WS_URL;
+    output.BETTERCODE_MODE = "web";
+    delete output.BETTERCODE_DESKTOP_WS_URL;
   }
 
   if (isDesktopMode) {
     output.HOST = DESKTOP_DEV_LOOPBACK_HOST;
-    delete output.NOWOCODEXD_DESKTOP_WS_URL;
+    delete output.BETTERCODE_DESKTOP_WS_URL;
   }
 
   return output;
@@ -669,7 +669,7 @@ const prepareFirstStart = Effect.fn("dev-runner.prepareFirstStart")(function* (i
     }
     const source = path.join(
       yield* HostProcess.HomeDirectory,
-      ".nowocodexd",
+      ".bettercode",
       "userdata",
       "statev2.sqlite",
     );
@@ -688,7 +688,7 @@ const prepareFirstStart = Effect.fn("dev-runner.prepareFirstStart")(function* (i
           );
         } else {
           yield* Effect.logInfo(
-            `[dev-runner] seeding ${input.worktreeHome} from ${source} (read-only). --no-seed or NOWOCODEXD_DEV_SEED=0 skips this.`,
+            `[dev-runner] seeding ${input.worktreeHome} from ${source} (read-only). --no-seed or BETTERCODE_DEV_SEED=0 skips this.`,
           );
           yield* runRepoScript(
             "apps/server/scripts/migrate-dev-db.ts",
@@ -707,8 +707,8 @@ const prepareFirstStart = Effect.fn("dev-runner.prepareFirstStart")(function* (i
     const crate = path.join(repoRoot, "native/resource-monitor");
     const binary =
       (yield* HostProcess.Platform) === "win32"
-        ? "nowo-resource-monitor.exe"
-        : "nowo-resource-monitor";
+        ? "better-resource-monitor.exe"
+        : "better-resource-monitor";
     if (
       !(yield* exists(path.join(crate, "target/release", binary))) &&
       !(yield* exists(path.join(crate, "target/debug", binary)))
@@ -748,7 +748,7 @@ const prepareFirstStart = Effect.fn("dev-runner.prepareFirstStart")(function* (i
 
 interface DevRunnerCliInput {
   readonly mode: DevMode;
-  readonly nowoHome: string | undefined;
+  readonly betterHome: string | undefined;
   readonly browser: boolean | undefined;
   readonly autoBootstrapProjectFromCwd: boolean | undefined;
   readonly logWebSocketEvents: boolean | undefined;
@@ -770,7 +770,7 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
     Effect.mapError(
       (cause) =>
         new DevRunnerConfigurationError({
-          configKeys: ["NOWOCODEXD_PORT_OFFSET", "NOWOCODEXD_DEV_INSTANCE"],
+          configKeys: ["BETTERCODE_PORT_OFFSET", "BETTERCODE_DEV_INSTANCE"],
           cause,
         }),
     ),
@@ -806,22 +806,22 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
 
   const hostEnvironment = yield* HostProcess.Environment;
   // A dev server started inside a worktree defaults to that worktree's own
-  // (gitignored) `.nowocodexd` — see @nowo-code-xd/shared/devHome for why this must
-  // outrank an ambient NOWOCODEXD_HOME. `--home-dir` still wins.
-  const worktreeHome = yield* resolveWorktreeNowoHome(yield* HostProcess.WorkingDirectory);
+  // (gitignored) `.bettercode` — see @better-code/shared/devHome for why this must
+  // outrank an ambient BETTERCODE_HOME. `--home-dir` still wins.
+  const worktreeHome = yield* resolveWorktreeBetterHome(yield* HostProcess.WorkingDirectory);
   // Trim before choosing: `--home-dir ""` is not a selection, and treating it
   // as one would skip the worktree default and land on the shared home —
   // exactly the outcome this precedence exists to prevent.
-  const resolvedNowoHome =
-    (input.nowoHome?.trim() || undefined) ??
+  const resolvedBetterHome =
+    (input.betterHome?.trim() || undefined) ??
     worktreeHome ??
-    (hostEnvironment.NOWOCODEXD_HOME?.trim() || undefined);
+    (hostEnvironment.BETTERCODE_HOME?.trim() || undefined);
   const env = yield* createDevRunnerEnv({
     mode: input.mode,
     baseEnv: hostEnvironment,
     serverOffset,
     webOffset,
-    nowoHome: resolvedNowoHome,
+    betterHome: resolvedBetterHome,
     browser: input.browser,
     autoBootstrapProjectFromCwd: input.autoBootstrapProjectFromCwd,
     logWebSocketEvents: input.logWebSocketEvents,
@@ -834,10 +834,10 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
     serverOffset !== offset || webOffset !== offset
       ? ` selectedOffset(server=${serverOffset},web=${webOffset})`
       : "";
-  const baseDir = env.NOWOCODEXD_HOME ?? (yield* DEFAULT_NOWO_HOME);
+  const baseDir = env.BETTERCODE_HOME ?? (yield* DEFAULT_BETTER_HOME);
 
   yield* Effect.logInfo(
-    `[dev-runner] mode=${input.mode} source=${source}${selectionSuffix} serverPort=${String(env.NOWOCODEXD_PORT)} webPort=${String(env.PORT)} baseDir=${baseDir}`,
+    `[dev-runner] mode=${input.mode} source=${source}${selectionSuffix} serverPort=${String(env.BETTERCODE_PORT)} webPort=${String(env.PORT)} baseDir=${baseDir}`,
   );
 
   // Before the share block: --dry-run only resolves and prints. Sharing would
@@ -851,8 +851,8 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
   if (input.mode !== "dev:web") {
     const path = yield* Path.Path;
     yield* acquireDevRunnerLock(
-      env.NOWOCODEXD_HOME ? path.join(env.NOWOCODEXD_HOME, "userdata") : path.join(baseDir, "dev"),
-      `pid ${String(process.pid)}, ${input.mode}, server port ${String(env.NOWOCODEXD_PORT)}, web port ${String(env.PORT)}`,
+      env.BETTERCODE_HOME ? path.join(env.BETTERCODE_HOME, "userdata") : path.join(baseDir, "dev"),
+      `pid ${String(process.pid)}, ${input.mode}, server port ${String(env.BETTERCODE_PORT)}, web port ${String(env.PORT)}`,
     );
   }
 
@@ -879,7 +879,7 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
           ...(input.built
             ? {
                 localTarget: {
-                  port: Number(env.NOWOCODEXD_PORT),
+                  port: Number(env.BETTERCODE_PORT),
                   host: sharedBackendTargetHost(input.host),
                 },
               }
@@ -913,8 +913,8 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
         // The app is reached from the tailnet origin. Vite already allows
         // *.ts.net hosts; the backend needs the origin for credentialed
         // requests that bypass the proxy (desktop renderer, direct calls).
-        env.NOWOCODEXD_DEV_ALLOWED_ORIGINS = [
-          env.NOWOCODEXD_DEV_ALLOWED_ORIGINS,
+        env.BETTERCODE_DEV_ALLOWED_ORIGINS = [
+          env.BETTERCODE_DEV_ALLOWED_ORIGINS,
           new URL(shared.url).origin,
         ]
           .filter((entry) => entry && entry.length > 0)
@@ -924,13 +924,13 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
         }
         if (input.built) {
           built = true;
-          env.NOWOCODEXD_BUILT_DEV = "1";
-        } else if (env.NOWOCODEXD_BUNDLED_DEV === undefined) {
+          env.BETTERCODE_BUILT_DEV = "1";
+        } else if (env.BETTERCODE_BUNDLED_DEV === undefined) {
           // A shared origin serves a remote browser, where unbundled dev's
           // per-module requests each pay a tailnet round trip — a cold module
           // graph takes minutes to first paint. Bundled dev collapses that to a
           // few chunk requests.
-          env.NOWOCODEXD_BUNDLED_DEV = "1";
+          env.BETTERCODE_BUNDLED_DEV = "1";
         }
         yield* Effect.logInfo(`[dev-runner] shared on tailnet: ${shared.url}`);
       } else if (input.built) {
@@ -1010,9 +1010,9 @@ const devRunnerCli = Command.make("dev-runner", {
   mode: Argument.Literals("mode", DEV_RUNNER_MODES).pipe(
     Argument.withDescription("Development mode to run."),
   ),
-  nowoHome: Flag.String("home-dir").pipe(
+  betterHome: Flag.String("home-dir").pipe(
     Flag.withDescription(
-      "Explicit Nowo Code data directory; runtime state is stored under userdata (equivalent to NOWOCODEXD_HOME). Inside a git worktree this defaults to that worktree's own .nowocodexd so dev state stays off the shared home.",
+      "Explicit Better Code data directory; runtime state is stored under userdata (equivalent to BETTERCODE_HOME). Inside a git worktree this defaults to that worktree's own .bettercode so dev state stays off the shared home.",
     ),
     Flag.optional,
     Flag.map(Option.getOrUndefined),
@@ -1023,20 +1023,20 @@ const devRunnerCli = Command.make("dev-runner", {
   ),
   autoBootstrapProjectFromCwd: Flag.Boolean("auto-bootstrap-project-from-cwd").pipe(
     Flag.withDescription(
-      "Auto-bootstrap toggle (equivalent to NOWOCODEXD_AUTO_BOOTSTRAP_PROJECT_FROM_CWD).",
+      "Auto-bootstrap toggle (equivalent to BETTERCODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD).",
     ),
-    Flag.withFallbackConfig(optionalBooleanConfig("NOWOCODEXD_AUTO_BOOTSTRAP_PROJECT_FROM_CWD")),
+    Flag.withFallbackConfig(optionalBooleanConfig("BETTERCODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD")),
   ),
   logWebSocketEvents: Flag.Boolean("log-websocket-events").pipe(
     Flag.withDescription(
-      "WebSocket event logging toggle (equivalent to NOWOCODEXD_LOG_WS_EVENTS).",
+      "WebSocket event logging toggle (equivalent to BETTERCODE_LOG_WS_EVENTS).",
     ),
     Flag.withAlias("log-ws-events"),
-    Flag.withFallbackConfig(optionalBooleanConfig("NOWOCODEXD_LOG_WS_EVENTS")),
+    Flag.withFallbackConfig(optionalBooleanConfig("BETTERCODE_LOG_WS_EVENTS")),
   ),
   host: Flag.String("host").pipe(
     Flag.withDescription(
-      "Server host/interface override (forwards to NOWOCODEXD_HOST). Ambient NOWOCODEXD_HOST is ignored: agent shells inherit it from the Nowo server that spawned them.",
+      "Server host/interface override (forwards to BETTERCODE_HOST). Ambient BETTERCODE_HOST is ignored: agent shells inherit it from the Better server that spawned them.",
     ),
     Flag.optional,
     Flag.map(Option.getOrUndefined),
@@ -1044,7 +1044,7 @@ const devRunnerCli = Command.make("dev-runner", {
   port: Flag.Int("port").pipe(
     Flag.withSchema(Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 65535 }))),
     Flag.withDescription(
-      "Server port override (forwards to NOWOCODEXD_PORT). Ambient NOWOCODEXD_PORT is ignored: agent shells inherit it from the Nowo server that spawned them.",
+      "Server port override (forwards to BETTERCODE_PORT). Ambient BETTERCODE_PORT is ignored: agent shells inherit it from the Better server that spawned them.",
     ),
     Flag.optional,
     Flag.map(Option.getOrUndefined),
@@ -1069,9 +1069,9 @@ const devRunnerCli = Command.make("dev-runner", {
   ),
   seed: Flag.Boolean("seed").pipe(
     Flag.withDescription(
-      "Seed an empty worktree database from ~/.nowocodexd on first start (read-only, via migrate-dev-db) if the source is at most 500 MiB. On by default; --no-seed or NOWOCODEXD_DEV_SEED=0 skips it.",
+      "Seed an empty worktree database from ~/.bettercode on first start (read-only, via migrate-dev-db) if the source is at most 500 MiB. On by default; --no-seed or BETTERCODE_DEV_SEED=0 skips it.",
     ),
-    Flag.withFallbackConfig(optionalBooleanConfig("NOWOCODEXD_DEV_SEED")),
+    Flag.withFallbackConfig(optionalBooleanConfig("BETTERCODE_DEV_SEED")),
   ),
   built: Flag.Boolean("built").pipe(
     Flag.withDescription(
@@ -1082,10 +1082,10 @@ const devRunnerCli = Command.make("dev-runner", {
   memoryLimitGb: Flag.Int("memory-limit-gb").pipe(
     Flag.withSchema(NonNegativeInt),
     Flag.withDescription(
-      "Stop the dev server when it and its child processes use more than this many GiB of RAM plus swap (equivalent to NOWOCODEXD_DEV_MEMORY_LIMIT_GB). Defaults to half of RAM, at most 16. 0 turns it off. Linux only.",
+      "Stop the dev server when it and its child processes use more than this many GiB of RAM plus swap (equivalent to BETTERCODE_DEV_MEMORY_LIMIT_GB). Defaults to half of RAM, at most 16. 0 turns it off. Linux only.",
     ),
     Flag.withFallbackConfig(
-      Config.schema(NonNegativeInt, "NOWOCODEXD_DEV_MEMORY_LIMIT_GB").pipe(
+      Config.schema(NonNegativeInt, "BETTERCODE_DEV_MEMORY_LIMIT_GB").pipe(
         Config.option,
         Config.map(Option.getOrUndefined),
       ),

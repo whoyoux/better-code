@@ -6,7 +6,7 @@ import {
   finishNextImageCompression,
   holdImageCompression,
 } from "./image-compression-hold.ts";
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 /** Copies a PNG over the 2000 px limit, so pasting it compresses; noise keeps it large. */
 const copyWidePng = (browser: Browser, noise: boolean) =>
@@ -30,11 +30,11 @@ const copyWidePng = (browser: Browser, noise: boolean) =>
 test(
   "An image pasted while an earlier pasted image prepares lands after it before a space in the prompt",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
+  async ({ better, app, browser, screen }) => {
     await holdImageCompression(browser);
-    const project = await nowo.project("demo");
-    const thread = await nowo.thread({ project, title: "Screenshots", messages: ["first"] });
-    await nowo.open(thread);
+    const project = await better.project("demo");
+    const thread = await better.thread({ project, title: "Screenshots", messages: ["first"] });
+    await better.open(thread);
     await expect(screen.getByText("first fixture turn complete", { exact: false })).toBeVisible();
 
     const composer = screen.getByRole("textbox");

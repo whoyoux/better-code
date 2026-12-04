@@ -5,12 +5,12 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 // gcc prints a file compiled from its own folder by bare name.
 const DIAGNOSTIC = "main.c:1:25: error: 'missing' undeclared";
-const EDITOR_ARGS = `${NOWO_HOME}/editor-args.txt`;
+const EDITOR_ARGS = `${BETTER_HOME}/editor-args.txt`;
 
 const hostPath = (...segments: ReadonlyArray<string>) =>
   runPromise(Effect.map(Path.Path, (path) => path.join(...segments)));
@@ -28,17 +28,17 @@ const readLines = (file: string) =>
 test(
   "Ctrl+click on a bare compiler filename in the terminal opens that file at its line and column",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
+  async ({ better, app, browser, screen }) => {
     await runPromise(
       Effect.flatMap(FileSystem.FileSystem, (fs) => fs.remove(EDITOR_ARGS, { force: true })),
     );
-    const project = await nowo.project("demo", {
+    const project = await better.project("demo", {
       "main.c": "int main(void) { return missing; }\n",
       // Enough rows that the middle of the terminal shows the diagnostic, whatever its height.
       "build.log": `${DIAGNOSTIC}\n`.repeat(200),
     });
-    const thread = await nowo.thread({ project, title: "Build", messages: ["Build it"] });
-    await nowo.open(thread);
+    const thread = await better.thread({ project, title: "Build", messages: ["Build it"] });
+    await better.open(thread);
 
     await screen.getByRole("button", "Toggle terminal drawer").tap();
     const input = screen.getByRole("textbox", "Terminal input");

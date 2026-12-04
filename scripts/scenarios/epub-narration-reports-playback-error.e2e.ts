@@ -2,7 +2,7 @@
 import { expect } from "e2e";
 import JSZip from "jszip";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 async function readAlongBook() {
   const sampleRate = 8_000;
@@ -47,10 +47,10 @@ async function readAlongBook() {
 test(
   "An EPUB narration decoding error after playback starts is shown in the preview",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
-    const project = await nowo.project("demo", { "read-along.epub": await readAlongBook() });
-    const thread = await nowo.thread({ project, title: "Read a book", messages: ["Start"] });
-    await nowo.open(thread);
+  async ({ better, app, screen, browser }) => {
+    const project = await better.project("demo", { "read-along.epub": await readAlongBook() });
+    const thread = await better.thread({ project, title: "Read a book", messages: ["Start"] });
+    await better.open(thread);
     await screen.getByText("fixture turn complete", { exact: false }).waitFor();
     await browser.keyboard.press("Control+p");
     await screen.getByPlaceholder("Search files…").fill("read-along.epub");

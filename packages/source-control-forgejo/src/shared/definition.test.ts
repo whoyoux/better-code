@@ -1,5 +1,5 @@
-import type { ChangeRequestProjectIdentity } from "@nowo-code-xd/source-control-core/shared/definition";
-import { recognizeRemoteWith } from "@nowo-code-xd/source-control-core/shared/definition";
+import type { ChangeRequestProjectIdentity } from "@better-code/source-control-core/shared/definition";
+import { recognizeRemoteWith } from "@better-code/source-control-core/shared/definition";
 import { describe, expect, it } from "vite-plus/test";
 
 import { definition } from "./definition.ts";

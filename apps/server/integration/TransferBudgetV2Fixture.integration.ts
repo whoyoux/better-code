@@ -19,7 +19,7 @@ import {
   type OrchestrationV2DomainEvent,
   type RepositoryIdentity,
   type OrchestrationV2TurnItem,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import {
   diagnosticOutput,
@@ -810,7 +810,7 @@ export function staleTodoListThreadBatches(
           ordinalWithinScope: index + 1,
           appRunOrdinal: index + 1,
           ref: CheckpointRef.make(
-            `refs/nowo/orchestration-v2/checkpoints/stale-todo-lists/ordinal/${index + 1}`,
+            `refs/better/orchestration-v2/checkpoints/stale-todo-lists/ordinal/${index + 1}`,
           ),
           status: "ready",
           files: Array.from({ length: 12 }, (_, file) => ({
@@ -841,13 +841,13 @@ export function staleTodoListThreadBatches(
 
 const FLEET_PROJECT_ID = ProjectId.make("transfer-project");
 export const FLEET_PROJECT_IDENTITY: RepositoryIdentity = {
-  canonicalKey: "github.com/nowo/transfer-budget",
+  canonicalKey: "github.com/better/transfer-budget",
   locator: {
     source: "git-remote",
     remoteName: "origin",
-    remoteUrl: "git@github.com:nowo/transfer-budget.git",
+    remoteUrl: "git@github.com:better/transfer-budget.git",
   },
-  owner: "nowo",
+  owner: "better",
   name: "transfer-budget",
 };
 

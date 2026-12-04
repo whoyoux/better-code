@@ -1,7 +1,7 @@
 import {
   DESKTOP_APP_ACTIVATION_PROTOCOL_VERSION,
   DesktopAppActivationPlatform,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 import { FolderPlusIcon } from "lucide-react";
 import { useGT } from "gt-react";
@@ -22,7 +22,7 @@ function isFileDrag(event: DragEvent) {
 }
 
 /**
- * Folders dropped from the OS file manager open as projects, like `nowo <dir>`.
+ * Folders dropped from the OS file manager open as projects, like `better <dir>`.
  * Thread rows take file drops for themselves by calling preventDefault first;
  * this zone then stays hidden and only picks up folders from the drop.
  * Browsers expose no absolute paths, so only the desktop app can add them.
@@ -74,7 +74,7 @@ export function SidebarFolderDrop(props: { children: ReactNode }) {
         stackedThreadToast({
           type: "error",
           title: gt`Could not add "${{ name: folder.name }}"`,
-          description: response?.message ?? gt`Nowo Code could not read the folder's path.`,
+          description: response?.message ?? gt`Better Code could not read the folder's path.`,
         }),
       );
     }

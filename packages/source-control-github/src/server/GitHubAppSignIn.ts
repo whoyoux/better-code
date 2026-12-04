@@ -3,9 +3,9 @@ import {
   SourceControlSignInError,
   type SourceControlSignInFailure,
   type SourceControlSignInPrompt,
-} from "@nowo-code-xd/contracts";
-import * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
-import { readSourceControlHostSettings } from "@nowo-code-xd/source-control-core/shared/definition";
+} from "@better-code/contracts";
+import * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
+import { readSourceControlHostSettings } from "@better-code/source-control-core/shared/definition";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -19,7 +19,7 @@ import * as Schema from "effect/Schema";
 import * as Schedule from "effect/Schedule";
 import * as Semaphore from "effect/Semaphore";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
-import * as FeatureFlags from "@nowo-code-xd/shared/FeatureFlags";
+import * as FeatureFlags from "@better-code/shared/FeatureFlags";
 
 import * as GitHubClient from "../shared/definition.ts";
 
@@ -87,7 +87,7 @@ export class GitHubAppSignIn extends Context.Service<
     readonly wait: (host: string) => Effect.Effect<void, SourceControlSignInError>;
     readonly cancel: (host: string) => Effect.Effect<void>;
   }
->()("@nowo-code-xd/source-control-github/server/GitHubAppSignIn") {}
+>()("@better-code/source-control-github/server/GitHubAppSignIn") {}
 
 interface PendingSignIn {
   readonly deferred: Deferred.Deferred<void, SourceControlSignInError>;
@@ -162,7 +162,7 @@ export const make = Effect.gen(function* () {
     httpClient
       .execute(
         HttpClientRequest.post(`https://${host}${path}`).pipe(
-          HttpClientRequest.setHeaders({ accept: "application/json", "user-agent": "nowocodexd" }),
+          HttpClientRequest.setHeaders({ accept: "application/json", "user-agent": "bettercode" }),
           HttpClientRequest.bodyUrlParams(body),
         ),
       )

@@ -3,10 +3,10 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import { ChildProcessSpawner } from "effect/process";
-import { VcsProcessExitError } from "@nowo-code-xd/contracts";
+import { VcsProcessExitError } from "@better-code/contracts";
 
-import type * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@nowo-code-xd/source-control-testing/TestSourceControlHost";
+import type * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@better-code/source-control-testing/TestSourceControlHost";
 import * as GitLabCli from "./GitLabCli.ts";
 import * as GitLabPullRequestCli from "./GitLabPullRequestCli.ts";
 

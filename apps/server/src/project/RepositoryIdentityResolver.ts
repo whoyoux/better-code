@@ -1,9 +1,9 @@
-import type { RepositoryIdentity, SourceControlProviderError } from "@nowo-code-xd/contracts";
-import { parseGitRemoteHost } from "@nowo-code-xd/source-control-core/shared/definition";
-import { repositoryPathFromRemoteUrl } from "@nowo-code-xd/source-control-core/server/SourceControlProvider";
-import { withoutRemoteUrlCredentials } from "@nowo-code-xd/shared/cloneUrl";
-import { canonicalRepositoryPath, normalizeGitRemoteUrl } from "@nowo-code-xd/shared/git";
-import { isSshRemoteUrl } from "@nowo-code-xd/shared/sourceControl";
+import type { RepositoryIdentity, SourceControlProviderError } from "@better-code/contracts";
+import { parseGitRemoteHost } from "@better-code/source-control-core/shared/definition";
+import { repositoryPathFromRemoteUrl } from "@better-code/source-control-core/server/SourceControlProvider";
+import { withoutRemoteUrlCredentials } from "@better-code/shared/cloneUrl";
+import { canonicalRepositoryPath, normalizeGitRemoteUrl } from "@better-code/shared/git";
+import { isSshRemoteUrl } from "@better-code/shared/sourceControl";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
@@ -17,7 +17,7 @@ import * as Path from "effect/Path";
 import * as ProcessRunner from "../processRunner.ts";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 import { explicitBareRepositoryEnv, unsetInheritedRepositoryEnv } from "../vcs/VcsProcess.ts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 
 const DEFAULT_REPOSITORY_IDENTITY_CACHE_CAPACITY = 512;
 // Minute-by-minute sweeps need cached hits; clone, publish and PR discovery force refresh.
@@ -39,7 +39,7 @@ export class RepositoryIdentityResolver extends Context.Service<
       options?: { readonly refresh?: boolean },
     ) => Effect.Effect<RepositoryIdentity | null>;
   }
->()("nowo/project/RepositoryIdentityResolver") {}
+>()("better-code/project/RepositoryIdentityResolver") {}
 
 // Local paths such as GitButler's gb-local=. would give unrelated repos the same identity.
 function isLocalRemoteUrl(url: string): boolean {

@@ -1,24 +1,24 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Finishing a workspace move leaves another thread's move dialog open",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const source = await nowo.project("Source");
-    await nowo.project("Destination");
-    await nowo.open();
+  async ({ better, app, browser, screen }) => {
+    const source = await better.project("Source");
+    await better.project("Destination");
+    await better.open();
     await browser.locator("[data-chat-provider-model-picker-label]").first().tap();
     await screen.getByRole("option", /Multi turn/).waitFor();
     await browser.keyboard.press("Escape");
-    const next = await nowo.thread({
+    const next = await better.thread({
       project: source,
       title: "Next work",
       messages: ["Next prompt"],
     });
-    await nowo.thread({ project: source, title: "First work", messages: ["First prompt"] });
+    await better.thread({ project: source, title: "First work", messages: ["First prompt"] });
     await browser.addInitScript(() => {
       const NativeWebSocket = window.WebSocket;
       window.WebSocket = class extends NativeWebSocket {
@@ -55,7 +55,7 @@ test(
       };
     });
 
-    await nowo.open(next);
+    await better.open(next);
     await screen.getByRole("button", "First work", { exact: false }).first().tap();
     const dialog = screen.getByRole("dialog", "Move thread to project");
     const openMoveDialog = async (thread: string) => {

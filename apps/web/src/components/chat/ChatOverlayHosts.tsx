@@ -5,8 +5,8 @@ import type {
   OrchestrationV2ThreadProjection,
   ScopedThreadRef,
   ThreadId,
-} from "@nowo-code-xd/contracts";
-import { rewindFileRestore } from "@nowo-code-xd/client-runtime/state/thread-repositories";
+} from "@better-code/contracts";
+import { rewindFileRestore } from "@better-code/client-runtime/state/thread-repositories";
 import { useAtomValue } from "@effect/atom-react";
 import { T, Var } from "gt-react";
 import { Atom } from "effect/reactivity";

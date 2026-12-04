@@ -2,14 +2,14 @@ import {
   workflowMemberModelSelection,
   type SubagentWorkflowGroup,
   type RuntimeSubagent,
-} from "@nowo-code-xd/client-runtime/state/subagentRuntime";
-import type { SideThreadOpenIntent } from "@nowo-code-xd/client-runtime/side-thread";
+} from "@better-code/client-runtime/state/subagentRuntime";
+import type { SideThreadOpenIntent } from "@better-code/client-runtime/side-thread";
 import { useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
 import type {
   ProviderDriverKind,
   ProviderInstanceId,
   ServerProvider,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { msg, T, useGT, useMessages, plural, part, type Msg } from "gt-react";
 import { ChevronDownIcon, SquareIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";

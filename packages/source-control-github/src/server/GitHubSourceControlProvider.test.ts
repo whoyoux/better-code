@@ -1,5 +1,5 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { SourceControlProviderKind } from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import { assert, describe, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Effect from "effect/Effect";
@@ -12,11 +12,11 @@ import * as Schema from "effect/Schema";
 import { HttpClient, HttpClientResponse } from "effect/http";
 import { ChildProcessSpawner } from "effect/process";
 import * as TestClock from "effect/testing/TestClock";
-import { userFacingSourceControlDetail } from "@nowo-code-xd/source-control-core/server/SourceControlProvider";
-import * as SourceControlRateLimit from "@nowo-code-xd/source-control-core/server/SourceControlRateLimit";
+import { userFacingSourceControlDetail } from "@better-code/source-control-core/server/SourceControlProvider";
+import * as SourceControlRateLimit from "@better-code/source-control-core/server/SourceControlRateLimit";
 
-import type * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@nowo-code-xd/source-control-testing/TestSourceControlHost";
+import type * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@better-code/source-control-testing/TestSourceControlHost";
 import * as GitHubRest from "./GitHubRest.ts";
 import * as GitHubRequestPolicy from "./GitHubRequestPolicy.ts";
 import * as GitHubCredentials from "./GitHubCredentials.ts";

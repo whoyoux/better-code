@@ -2,14 +2,14 @@
 import { expect } from "e2e";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./nowo.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 test(
   "An open branch picker can find a branch the background fetch downloaded",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo", {
-      "nowocodexd.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo", {
+      "bettercode.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
     });
     const upstream = `${project}-upstream.git`;
     const updater = `${project}-updater`;
@@ -57,7 +57,7 @@ test(
       };
     });
 
-    await nowo.open();
+    await better.open();
     await screen.getByRole("button", "New thread in demo", { exact: true }).first().tap();
     await browser.locator('html[data-behind="0"]').waitFor({ state: "attached" });
     await browser

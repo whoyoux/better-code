@@ -7,8 +7,8 @@ import {
   type TerminalEvent,
   type TerminalOpenInput,
   type TerminalSessionSnapshot,
-} from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+} from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -31,7 +31,7 @@ const event = { threadId, terminalId, sequence: 1, createdAt: "2026-01-01T00:00:
 const openSnapshot = (history: string): TerminalSessionSnapshot => ({
   threadId,
   terminalId,
-  cwd: "/repo/.nowocodexd/worktrees/feature",
+  cwd: "/repo/.bettercode/worktrees/feature",
   worktreePath: null,
   status: "running",
   pid: 123,
@@ -111,7 +111,7 @@ const makeHarness = Effect.fn(function* (options: {
   );
   const start = runner.runForThread({
     threadId,
-    worktreePath: "/repo/.nowocodexd/worktrees/feature",
+    worktreePath: "/repo/.bettercode/worktrees/feature",
     ...(options.trigger ? { trigger: options.trigger } : {}),
     observeCompletion: { onOutputLine: (line) => Queue.offer(outputLines, line) },
     project: {
@@ -154,7 +154,7 @@ describe("ProjectSetupScriptRunner", () => {
   it.effect("keeps setup scripts independent of the interactive shell preference", () =>
     Effect.gen(function* () {
       const { opens } = yield* setup();
-      expect(opens[0]?.env?.NOWOCODEXD_TERMINAL_SHELL).toBe("");
+      expect(opens[0]?.env?.BETTERCODE_TERMINAL_SHELL).toBe("");
     }),
   );
 
@@ -180,16 +180,16 @@ describe("ProjectSetupScriptRunner", () => {
       expect(yield* Queue.size(writes)).toBe(0);
       yield* emit({ ...event, type: "output", data: "> \x1b[?2004h" });
       const written = yield* Queue.take(writes);
-      const sentinel = written.match(/__NOWO_SETUP_DONE___[0-9a-f]{32}:/)?.[0];
+      const sentinel = written.match(/__BETTER_SETUP_DONE___[0-9a-f]{32}:/)?.[0];
       expect(sentinel).toBeDefined();
       expect(written).toBe(
         ` ${[
           "$env.LAST_EXIT_CODE = 0",
-          "let __nowof = try { mktemp --tmpdir-path $env.NOWOCODEXD_WORKTREE_PATH --suffix .nu .nowocodexd-setup-XXXXXXXX } catch {|e| print -e $e.msg; null }",
-          `if $__nowof == null { $env.LAST_EXIT_CODE = 1 } else { try { [$"rm --permanent ($__nowof | to nuon)" "${escaped}"] | str join (char newline) | save --force --raw $__nowof; ^$nu.current-exe --login --commands $"cd $env.NOWOCODEXD_WORKTREE_PATH; source ($__nowof | to nuon)" } catch {|e| if $e != null and $e.exit_code? == null { print -e $e.msg }; if $env.LAST_EXIT_CODE == 0 { $env.LAST_EXIT_CODE = 1 } } }`,
-          "let __nowoc = $env.LAST_EXIT_CODE",
-          "try { if $__nowof != null and ($__nowof | path exists) { rm --permanent $__nowof } } catch {|e| print -e $e.msg }",
-          `print $"\\n${sentinel}($__nowoc)"`,
+          "let __betterf = try { mktemp --tmpdir-path $env.BETTERCODE_WORKTREE_PATH --suffix .nu .bettercode-setup-XXXXXXXX } catch {|e| print -e $e.msg; null }",
+          `if $__betterf == null { $env.LAST_EXIT_CODE = 1 } else { try { [$"rm --permanent ($__betterf | to nuon)" "${escaped}"] | str join (char newline) | save --force --raw $__betterf; ^$nu.current-exe --login --commands $"cd $env.BETTERCODE_WORKTREE_PATH; source ($__betterf | to nuon)" } catch {|e| if $e != null and $e.exit_code? == null { print -e $e.msg }; if $env.LAST_EXIT_CODE == 0 { $env.LAST_EXIT_CODE = 1 } } }`,
+          "let __betterc = $env.LAST_EXIT_CODE",
+          "try { if $__betterf != null and ($__betterf | path exists) { rm --permanent $__betterf } } catch {|e| print -e $e.msg }",
+          `print $"\\n${sentinel}($__betterc)"`,
         ].join("; ")}\r`,
       );
     }),
@@ -219,7 +219,7 @@ describe("ProjectSetupScriptRunner", () => {
       const command = yield* Queue.take(writes);
       expect(command).toContain("vp i");
       expect(yield* Fiber.join(written)).toBe(true);
-      const sentinel = command.match(/__NOWO_SETUP_DONE___[a-f0-9]+:/)?.[0];
+      const sentinel = command.match(/__BETTER_SETUP_DONE___[a-f0-9]+:/)?.[0];
       expect(sentinel).toBeDefined();
       yield* emit({ ...event, type: "output", data: `${sentinel}0\r\n% ` });
       expect(yield* completion).toMatchObject({ exitCode: 0 });
@@ -232,7 +232,7 @@ describe("ProjectSetupScriptRunner", () => {
       if (result.status !== "started") return yield* Effect.die("settle did not start");
       const settleEvent = { ...event, terminalId: result.terminalId };
       yield* emit({ ...settleEvent, type: "output", data: "% \x1b[?2004h" });
-      const sentinel = (yield* Queue.take(writes)).match(/__NOWO_SETUP_DONE___[a-f0-9]+:/)?.[0];
+      const sentinel = (yield* Queue.take(writes)).match(/__BETTER_SETUP_DONE___[a-f0-9]+:/)?.[0];
       // No prompt follows: the prompt hook is still running when the wait for it ends.
       yield* emit({ ...settleEvent, type: "output", data: `\r\n${sentinel}0\r\n` });
       const done = yield* completion.pipe(Effect.forkChild({ startImmediately: true }));
@@ -275,7 +275,7 @@ describe("ProjectSetupScriptRunner", () => {
       expect(submitted).not.toContain("\x1b[200~");
 
       // A program the script ran left bracketed paste off; this shell's prompt never turns it on.
-      const sentinel = submitted.match(/__NOWO_SETUP_DONE___[a-f0-9]+:/)?.[0];
+      const sentinel = submitted.match(/__BETTER_SETUP_DONE___[a-f0-9]+:/)?.[0];
       yield* emit({
         ...event,
         type: "output",

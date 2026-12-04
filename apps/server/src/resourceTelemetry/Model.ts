@@ -6,7 +6,7 @@ import type {
   ResourceTelemetryAggregate,
   ResourceTelemetryProcess,
   ResourceTelemetryProcessCategory,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 
@@ -30,7 +30,7 @@ export interface TelemetryCounters {
   readonly backend: GroupCounters;
   readonly electron: GroupCounters;
   readonly monitor: GroupCounters;
-  readonly allNowo: GroupCounters;
+  readonly allBetter: GroupCounters;
 }
 
 export interface ProcessDelta {
@@ -64,7 +64,7 @@ export interface MergeProcessesResult {
     readonly backend: ResourceTelemetryAggregate;
     readonly electron: ResourceTelemetryAggregate;
     readonly monitor: ResourceTelemetryAggregate;
-    readonly allNowo: ResourceTelemetryAggregate;
+    readonly allBetter: ResourceTelemetryAggregate;
   };
   readonly deltas: ReadonlyArray<ProcessDelta>;
 }
@@ -81,7 +81,7 @@ export const emptyTelemetryCounters = (): TelemetryCounters => ({
   backend: emptyGroupCounters(),
   electron: emptyGroupCounters(),
   monitor: emptyGroupCounters(),
-  allNowo: emptyGroupCounters(),
+  allBetter: emptyGroupCounters(),
 });
 
 export function processIdentityKey(pid: number, startTimeMs: number): string {
@@ -296,7 +296,7 @@ function applyLifecycleCounters(input: {
   let backend = input.counters.backend;
   let electron = input.counters.electron;
   let monitor = input.counters.monitor;
-  let allNowo = input.counters.allNowo;
+  let allBetter = input.counters.allBetter;
   for (const processDelta of input.deltas) {
     const group = categoryGroup(processDelta.category);
     switch (group) {
@@ -310,7 +310,7 @@ function applyLifecycleCounters(input: {
         monitor = incrementCounters(monitor, processDelta);
         break;
     }
-    allNowo = incrementCounters(allNowo, processDelta);
+    allBetter = incrementCounters(allBetter, processDelta);
   }
 
   for (const [identityKey, current] of input.current) {
@@ -327,7 +327,7 @@ function applyLifecycleCounters(input: {
         monitor = incrementCounters(monitor, { processStarts: 1 });
         break;
     }
-    allNowo = incrementCounters(allNowo, { processStarts: 1 });
+    allBetter = incrementCounters(allBetter, { processStarts: 1 });
   }
 
   for (const [identityKey, previous] of input.previous) {
@@ -344,10 +344,10 @@ function applyLifecycleCounters(input: {
         monitor = incrementCounters(monitor, { processExits: 1 });
         break;
     }
-    allNowo = incrementCounters(allNowo, { processExits: 1 });
+    allBetter = incrementCounters(allBetter, { processExits: 1 });
   }
 
-  return { backend, electron, monitor, allNowo };
+  return { backend, electron, monitor, allBetter };
 }
 
 function aggregate(
@@ -606,7 +606,7 @@ export function mergeProcesses(input: MergeProcessesInput): MergeProcessesResult
       backend: aggregate(backendProcesses, counters.backend),
       electron: aggregate(electronProcesses, counters.electron),
       monitor: aggregate(monitorProcesses, counters.monitor),
-      allNowo: aggregate(ordered, counters.allNowo),
+      allBetter: aggregate(ordered, counters.allBetter),
     },
     deltas: processDeltas,
   };

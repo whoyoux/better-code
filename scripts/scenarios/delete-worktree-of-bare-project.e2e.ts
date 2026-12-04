@@ -3,9 +3,9 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./nowo.ts";
+import { makeState, runPromise, test, WEB } from "./better.ts";
 
 const decodeThread = Schema.decodeUnknownSync(
   Schema.fromJsonString(Schema.Struct({ threadId: Schema.String })),
@@ -14,14 +14,14 @@ const decodeThread = Schema.decodeUnknownSync(
 test(
   "Deleting the last thread removes its confirmed worktree",
   WEB,
-  async ({ nowo, app, screen }) => {
-    const project = await nowo.project("demo");
+  async ({ better, app, screen }) => {
+    const project = await better.project("demo");
     const title = "Worktree thread";
     const git = async (...args: string[]) =>
       (await runPromise(run("git", args, { cwd: project }))).stdout.trim();
     const start = (model: string) =>
       runPromise(
-        makeState(NOWO_HOME).cli([
+        makeState(BETTER_HOME).cli([
           "thread",
           "start",
           project,
@@ -64,7 +64,7 @@ test(
     await git("--git-dir=.", "config", "core.bare", "true");
     await git("--git-dir=.", "worktree", "repair", worktree);
 
-    await nowo.open(decodeThread(started.stdout));
+    await better.open(decodeThread(started.stdout));
     await screen.getByRole("button", `Thread actions for ${title}`).tap();
     await screen.getByRole("menuitem", "Delete", { exact: true }).tap();
     const dialog = screen.getByRole("alertdialog");

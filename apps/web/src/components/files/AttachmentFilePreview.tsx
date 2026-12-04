@@ -1,16 +1,16 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
-import { filePreviewDelimiter } from "@nowo-code-xd/shared/delimitedPreview";
-import type { AssetResource, EnvironmentId, ScopedThreadRef } from "@nowo-code-xd/contracts";
-import { formatAttachmentSize } from "@nowo-code-xd/client-runtime/state/attachments";
-import { readFilePreviewResponse } from "@nowo-code-xd/client-runtime/file-preview";
-import { settlePromise } from "@nowo-code-xd/client-runtime/state/runtime";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
+import { filePreviewDelimiter } from "@better-code/shared/delimitedPreview";
+import type { AssetResource, EnvironmentId, ScopedThreadRef } from "@better-code/contracts";
+import { formatAttachmentSize } from "@better-code/client-runtime/state/attachments";
+import { readFilePreviewResponse } from "@better-code/client-runtime/file-preview";
+import { settlePromise } from "@better-code/client-runtime/state/runtime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
 import {
   filePreviewKind,
   officePreviewKind,
   FILE_TEXT_PREVIEW_MAX_BYTES,
-} from "@nowo-code-xd/shared/filePreview";
+} from "@better-code/shared/filePreview";
 import {
   ChevronRightIcon,
   DownloadIcon,
@@ -32,7 +32,7 @@ import { useFormattingLocale } from "~/i18n/I18nProvider";
 
 import { useAssetUrlRefresh } from "~/assets/assetUrls";
 import ChatMarkdown from "~/components/ChatMarkdown";
-import { maskMarkdownFrontmatter } from "@nowo-code-xd/shared/markdownFrontmatter";
+import { maskMarkdownFrontmatter } from "@better-code/shared/markdownFrontmatter";
 import { Button } from "~/components/ui/button";
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { toastManager } from "~/components/ui/toast";
@@ -203,7 +203,7 @@ export function AttachmentFilePreview(props: {
   const [contentError, setContentError] = useState<string | null>(null);
   const copyContents = useRef<(() => Promise<string>) | null>(null);
   const authorizedAt = useRef(0);
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- creates an object URL for the local file and revokes it on cleanup
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- creates an object URL for the local file and revokes it on cleanup
   useEffect(() => {
     if (!props.file) return;
     const url = URL.createObjectURL(props.file);
@@ -211,7 +211,7 @@ export function AttachmentFilePreview(props: {
     setLocalUrl(url);
     return () => URL.revokeObjectURL(url);
   }, [props.file]);
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- authorizes a remote attachment URL from the server and ignores the result after cleanup
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- authorizes a remote attachment URL from the server and ignores the result after cleanup
   useEffect(() => {
     if (props.file) return;
     let cancelled = false;
@@ -241,7 +241,7 @@ export function AttachmentFilePreview(props: {
       (props.sizeBytes === 0 && (!resource || resource._tag === "attachment")));
   const needsText =
     kind === "text" || kind === "markdown" || kind === "mermaid" || (kind === "html" && !rendered);
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- fetches the file's text from its URL or Blob stream and aborts the request on cleanup
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- fetches the file's text from its URL or Blob stream and aborts the request on cleanup
   useEffect(() => {
     if (!needsText || streamsText || !url) return;
     const controller = new AbortController();

@@ -2,7 +2,7 @@ import type {
   ServerProvider,
   ServerProviderVersionAdvisory,
   ServerProviderCompatibilityAdvisory,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";
@@ -73,7 +73,7 @@ export function getProviderSummary(
       headline: resolve(msg({ context: "provider status" })`Disabled`),
       detail:
         provider.message ??
-        resolve(msg("This provider is installed but disabled for new sessions in Nowo Code.")),
+        resolve(msg("This provider is installed but disabled for new sessions in Better Code.")),
     };
   }
   if (!provider.installed) {

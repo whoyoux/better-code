@@ -3,7 +3,7 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { expandHomePath } from "@nowo-code-xd/provider-core/server/pathExpansion";
+import { expandHomePath } from "@better-code/provider-core/server/pathExpansion";
 import {
   parseTimestampMs,
   tokenCount,
@@ -11,8 +11,8 @@ import {
   type ProviderUsageReader,
   type TranscriptUsageFormat,
   type UsageRecord,
-} from "@nowo-code-xd/provider-core/server/usage";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+} from "@better-code/provider-core/server/usage";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import type { PiSettings } from "../settings.ts";
 import { PI_ARGUMENTS_WITH_VALUES, resolvePiLaunchArgs } from "./mcpInjection.ts";
 
@@ -139,7 +139,7 @@ export const piUsageReader: ProviderUsageReader<PiSettings, Path.Path> = {
     const sessionDirArg = config === undefined ? undefined : piLaunchSessionDir(config.launchArgs);
     const launchDir =
       sessionDirArg === undefined ? undefined : expandHomePath(sessionDirArg, launchHome);
-    // --session-dir moves only Nowo-launched sessions; terminal sessions stay in Pi's own directory.
+    // --session-dir moves only Better-launched sessions; terminal sessions stay in Pi's own directory.
     return [
       ...(launchDir !== undefined && path.isAbsolute(launchDir)
         ? [{ dir: path.resolve(launchDir) }]

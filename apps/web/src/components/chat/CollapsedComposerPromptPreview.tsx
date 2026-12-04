@@ -1,8 +1,8 @@
-import { isProviderSkillUserInvocable } from "@nowo-code-xd/client-runtime/providerSkills";
-import type { ServerProviderSkill } from "@nowo-code-xd/contracts";
-import { assistantCitationLabel } from "@nowo-code-xd/shared/assistantCitations";
-import { formatProviderSkillDisplayName } from "@nowo-code-xd/shared/inlineSkills";
-import { fileDisplayName } from "@nowo-code-xd/shared/path";
+import { isProviderSkillUserInvocable } from "@better-code/client-runtime/providerSkills";
+import type { ServerProviderSkill } from "@better-code/contracts";
+import { assistantCitationLabel } from "@better-code/shared/assistantCitations";
+import { formatProviderSkillDisplayName } from "@better-code/shared/inlineSkills";
+import { fileDisplayName } from "@better-code/shared/path";
 import {
   CircleDashedIcon,
   ImageIcon,

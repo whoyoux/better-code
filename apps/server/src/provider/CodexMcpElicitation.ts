@@ -1,4 +1,4 @@
-import type { ProviderApprovalDecision, ProviderApprovalOption } from "@nowo-code-xd/contracts";
+import type { ProviderApprovalDecision, ProviderApprovalOption } from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 import type * as EffectCodexSchema from "effect-codex-app-server/schema";
 
@@ -185,7 +185,7 @@ export function toMcpElicitationResponse(
     return { action: decision };
   }
 
-  // Nowo cannot answer these itself. `decline` reads as the user's refusal, and Codex's browser
+  // Better cannot answer these itself. `decline` reads as the user's refusal, and Codex's browser
   // plugin saves it as a thread-wide site denial; `cancel` leaves no saved decision.
   if (payload.mode === "url") {
     return { action: "cancel" };

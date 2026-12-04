@@ -1,5 +1,5 @@
-import { normalizeHost } from "@nowo-code-xd/source-control-core/server/pullRequestUtils";
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { normalizeHost } from "@better-code/source-control-core/server/pullRequestUtils";
+import { SourceControlProviderKind } from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -9,7 +9,7 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
-import * as SourceControlRateLimit from "@nowo-code-xd/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlRateLimit from "@better-code/source-control-core/server/SourceControlRateLimit";
 
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
@@ -21,7 +21,7 @@ import * as GitHubQuota from "./GitHubQuota.ts";
 const DEFAULT_TIMEOUT = Duration.seconds(30);
 /** GitHub's secondary limits penalize concurrent bursts. */
 const CONCURRENCY = 8;
-const REQUEST_HEADERS = { "x-github-api-version": "2022-11-28", "user-agent": "nowocodexd" };
+const REQUEST_HEADERS = { "x-github-api-version": "2022-11-28", "user-agent": "bettercode" };
 
 /** Pin requests to this host's credential across account switches. Keep it out of RPCs/cache keys. */
 export const PinnedGitHubCredential = Context.Reference<{
@@ -29,7 +29,7 @@ export const PinnedGitHubCredential = Context.Reference<{
   readonly token: Redacted.Redacted<string>;
   readonly credentialFingerprint: string;
   readonly source?: GitHubCredentials.GitHubCredentialSource;
-} | null>("@nowo-code-xd/source-control-github/server/GitHubRequestPolicy/PinnedGitHubCredential", {
+} | null>("@better-code/source-control-github/server/GitHubRequestPolicy/PinnedGitHubCredential", {
   defaultValue: () => null,
 });
 
@@ -243,7 +243,7 @@ export class GitHubRequestPolicy extends Context.Service<
       host: string,
     ) => Effect.Effect<Option.Option<GitHubHeldCredential>, GitHubAppSignIn.GitHubAppSessionError>;
   }
->()("@nowo-code-xd/source-control-github/server/GitHubRequestPolicy") {}
+>()("@better-code/source-control-github/server/GitHubRequestPolicy") {}
 
 export interface GitHubHeldCredential {
   readonly source?: GitHubCredentials.GitHubCredentialSource;

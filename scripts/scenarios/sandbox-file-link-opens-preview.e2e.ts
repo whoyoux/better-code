@@ -4,7 +4,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { runPromise, test, WEB } from "./nowo.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 const LABEL = "Open the generated checklist";
 const FILE = "generated-checklist.txt";
@@ -13,8 +13,8 @@ const CONTENT = "Example checklist content";
 test(
   "A labeled sandbox link opens an absolute file in the thread's right panel",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
     const destination = await runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
@@ -24,12 +24,12 @@ test(
         return `sandbox:${(yield* path.toFileUrl(file)).pathname}`;
       }),
     );
-    const thread = await nowo.thread({
+    const thread = await better.thread({
       project,
       title: "Review generated checklist",
       messages: [`See [${LABEL}](${destination})`],
     });
-    await nowo.open(thread);
+    await better.open(thread);
     await screen.getByRole("button", /^Agent See/).tap();
 
     try {

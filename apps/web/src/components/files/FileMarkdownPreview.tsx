@@ -1,9 +1,9 @@
-import type { ScopedThreadRef } from "@nowo-code-xd/contracts";
+import type { ScopedThreadRef } from "@better-code/contracts";
 
 import ChatMarkdown from "~/components/ChatMarkdown";
 import type { MarkdownExtensions } from "~/markdown/wordsHast";
-import { resolvePathLinkTarget } from "@nowo-code-xd/shared/fileLinks";
-import { maskMarkdownFrontmatter } from "@nowo-code-xd/shared/markdownFrontmatter";
+import { resolvePathLinkTarget } from "@better-code/shared/fileLinks";
+import { maskMarkdownFrontmatter } from "@better-code/shared/markdownFrontmatter";
 
 export function FileMarkdownPreview(props: {
   readonly cwd: string;

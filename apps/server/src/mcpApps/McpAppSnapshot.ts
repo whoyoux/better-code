@@ -1,4 +1,4 @@
-import type { ThreadId } from "@nowo-code-xd/contracts";
+import type { ThreadId } from "@better-code/contracts";
 import {
   injectMcpAppCsp,
   MCP_APP_MAX_HTML_BYTES,
@@ -7,7 +7,7 @@ import {
   readMcpAppCsp,
   readMcpAppPermissions,
   type McpAppReference,
-} from "@nowo-code-xd/shared/mcpApp";
+} from "@better-code/shared/mcpApp";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Predicate from "effect/Predicate";

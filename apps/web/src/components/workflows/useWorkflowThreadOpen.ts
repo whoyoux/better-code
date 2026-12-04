@@ -1,8 +1,8 @@
 import {
   type LinkedThreadOpen,
   resolveLinkedThreadOpen,
-} from "@nowo-code-xd/client-runtime/linked-thread";
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/linked-thread";
+import type { EnvironmentId } from "@better-code/contracts";
 
 import { useConnectedEnvironmentIds, useEnvironment } from "../../state/environments";
 import { useLinkedEnvironments } from "../../state/peerLinks";

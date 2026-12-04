@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "A replayed turn streams a reply, shows its tool calls, and finishes",
   WEB,
-  async ({ nowo, app, screen }) => {
-    await nowo.project("demo", { "src/math.ts": "export const sum = 1 + 1;\n" });
-    await nowo.open();
+  async ({ better, app, screen }) => {
+    await better.project("demo", { "src/math.ts": "export const sum = 1 + 1;\n" });
+    await better.open();
 
     await screen.getByRole("textbox").fill("Give me a short tour");
     await screen.getByRole("textbox").press("Enter");

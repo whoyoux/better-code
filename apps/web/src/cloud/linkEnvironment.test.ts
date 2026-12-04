@@ -3,8 +3,8 @@ import {
   EnvironmentId,
   type RelayClientInstallProgressEvent,
   WS_METHODS,
-} from "@nowo-code-xd/contracts";
-import { RelayWebClientId } from "@nowo-code-xd/contracts/relay";
+} from "@better-code/contracts";
+import { RelayWebClientId } from "@better-code/contracts/relay";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -19,11 +19,11 @@ import {
   BearerConnectionTarget,
   PrimaryConnectionTarget,
   EnvironmentSupervisor,
-} from "@nowo-code-xd/client-runtime/connection";
-import { type RpcSession } from "@nowo-code-xd/client-runtime/rpc";
-import { EnvironmentRegistry } from "@nowo-code-xd/client-runtime/connection";
-import { ManagedRelay } from "@nowo-code-xd/client-runtime/relay";
-import { layerRemoteHttpClient } from "@nowo-code-xd/client-runtime/rpc";
+} from "@better-code/client-runtime/connection";
+import { type RpcSession } from "@better-code/client-runtime/rpc";
+import { EnvironmentRegistry } from "@better-code/client-runtime/connection";
+import { ManagedRelay } from "@better-code/client-runtime/relay";
+import { layerRemoteHttpClient } from "@better-code/client-runtime/rpc";
 import { __resetDesktopPrimaryAuthForTests } from "../environments/primary/desktopAuth";
 
 import { readCloudLinkState, unlinkEnvironmentFromCloud } from "./linkEnvironment";
@@ -189,7 +189,7 @@ function withServices<A, E>(
 
 beforeEach(() => {
   vi.clearAllMocks();
-  vi.stubEnv("VITE_NOWOCODEXD_RELAY_URL", "https://relay.example.test");
+  vi.stubEnv("VITE_BETTERCODE_RELAY_URL", "https://relay.example.test");
   relayClientInstallDialog.requestConfirmation.mockResolvedValue(true);
 });
 
@@ -215,7 +215,7 @@ describe("web cloud link environment client", () => {
       );
       vi.stubGlobal("fetch", fetchMock);
       vi.stubGlobal("window", {
-        location: { origin: "nowocodexd://app" },
+        location: { origin: "bettercode://app" },
         desktopBridge: {
           getLocalEnvironmentBearerToken: vi.fn().mockResolvedValue("desktop-bearer-token"),
         } as unknown as DesktopBridge,
@@ -260,7 +260,7 @@ describe("web cloud link environment client", () => {
       );
       vi.stubGlobal("fetch", fetchMock);
       vi.stubGlobal("window", {
-        location: { origin: "nowocodexd://app" },
+        location: { origin: "bettercode://app" },
         desktopBridge: {
           getLocalEnvironmentBearerToken: vi.fn().mockResolvedValue("desktop-bearer-token"),
         } as unknown as DesktopBridge,
@@ -280,7 +280,7 @@ describe("web cloud link environment client", () => {
       expect(error).toMatchObject({
         _tag: "CloudEnvironmentLinkError",
         message:
-          "Disconnected locally, but Nowo Connect did not confirm it removed this environment: Relay encountered an internal error (upstream_unavailable).",
+          "Disconnected locally, but Better Connect did not confirm it removed this environment: Relay encountered an internal error (upstream_unavailable).",
         traceId: "trace-unlink",
       });
     }),

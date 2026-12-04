@@ -1,11 +1,11 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
-test("Thread search starts snippets with a whole emoji", WEB, async ({ nowo, app, screen }) => {
-  const project = await nowo.project("demo");
-  const thread = await nowo.thread({ project, title: "Weekly notes", messages: ["Start"] });
-  await nowo.open(thread);
+test("Thread search starts snippets with a whole emoji", WEB, async ({ better, app, screen }) => {
+  const project = await better.project("demo");
+  const thread = await better.thread({ project, title: "Weekly notes", messages: ["Start"] });
+  await better.open(thread);
 
   const composer = screen.getByRole("textbox");
   await composer.fill(`x${"👩‍💻".repeat(6)}--needlesample`);

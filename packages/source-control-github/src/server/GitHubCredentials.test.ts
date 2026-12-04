@@ -11,10 +11,10 @@ import {
   DEFAULT_SERVER_SETTINGS,
   SecretProviderId,
   SecretProviderKind,
-} from "@nowo-code-xd/contracts";
-import type * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
-import { applyServerSettingsPatch } from "@nowo-code-xd/shared/serverSettings";
-import * as TestSourceControlHost from "@nowo-code-xd/source-control-testing/TestSourceControlHost";
+} from "@better-code/contracts";
+import type * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
+import { applyServerSettingsPatch } from "@better-code/shared/serverSettings";
+import * as TestSourceControlHost from "@better-code/source-control-testing/TestSourceControlHost";
 import * as GitHubCredentials from "./GitHubCredentials.ts";
 
 const TOKEN_VARIABLES = [

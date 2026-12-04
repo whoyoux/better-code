@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import type { RelayLinkProofRequest } from "@nowo-code-xd/contracts/relay";
+import type { RelayLinkProofRequest } from "@better-code/contracts/relay";
 
 import { linkProofScopes, parseManagedEndpointLocalOrigin } from "./linkChecks.ts";
 

@@ -1,4 +1,4 @@
-import { parseKeybindingShortcut } from "@nowo-code-xd/shared/keybindings";
+import { parseKeybindingShortcut } from "@better-code/shared/keybindings";
 import { readKdlNodes, type KdlNode } from "./captureConfigKdl.ts";
 import { niriCaptureBinding } from "./linuxCaptureSession.ts";
 

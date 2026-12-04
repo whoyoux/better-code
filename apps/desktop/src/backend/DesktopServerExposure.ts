@@ -1,15 +1,15 @@
 import {
   createAdvertisedEndpoint,
   type CreateAdvertisedEndpointInput,
-} from "@nowo-code-xd/shared/advertisedEndpoint";
+} from "@better-code/shared/advertisedEndpoint";
 import {
   DesktopServerExposureModeSchema,
   type AdvertisedEndpoint,
   type AdvertisedEndpointProvider,
   type DesktopServerExposureMode,
   type DesktopServerExposureState,
-} from "@nowo-code-xd/contracts";
-import { isTailscaleIpv4Address, readTailscaleStatus } from "@nowo-code-xd/tailscale";
+} from "@better-code/contracts";
+import { isTailscaleIpv4Address, readTailscaleStatus } from "@better-code/tailscale";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -115,7 +115,7 @@ const resolveDesktopServerExposure = (input: {
   const localHttpUrl = `http://${DESKTOP_LOOPBACK_HOST}:${input.port}`;
   const localWsUrl = `ws://${DESKTOP_LOOPBACK_HOST}:${input.port}`;
 
-  // Nowo Code is local only: the server always binds to loopback, whatever mode was saved.
+  // Better Code is local only: the server always binds to loopback, whatever mode was saved.
   return {
     mode: "local-only",
     bindHost: DESKTOP_LOOPBACK_HOST,
@@ -273,7 +273,7 @@ export class DesktopServerExposure extends Context.Service<
     }) => Effect.Effect<DesktopServerExposureChange, DesktopTailscaleServePersistenceError>;
     readonly getAdvertisedEndpoints: Effect.Effect<readonly AdvertisedEndpoint[]>;
   }
->()("@nowo-code-xd/desktop/backend/DesktopServerExposure") {}
+>()("@better-code/desktop/backend/DesktopServerExposure") {}
 
 interface RuntimeState {
   readonly requestedMode: DesktopServerExposureMode;

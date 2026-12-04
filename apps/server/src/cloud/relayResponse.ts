@@ -1,4 +1,4 @@
-import { RelayProtectedError } from "@nowo-code-xd/contracts/relay";
+import { RelayProtectedError } from "@better-code/contracts/relay";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -28,7 +28,7 @@ export function relayRequestError(cause: unknown): RelayRequestError {
     ? cause
     : new RelayRequestError({
         rejection: "unavailable",
-        description: `Could not complete the Nowo Connect relay request. ${isHttpClientError(cause) ? `The relay request failed (${cause.reason._tag}).` : "The relay returned an unexpected response."} Check this machine's network connection and relay availability, then retry.`,
+        description: `Could not complete the Better Connect relay request. ${isHttpClientError(cause) ? `The relay request failed (${cause.reason._tag}).` : "The relay returned an unexpected response."} Check this machine's network connection and relay availability, then retry.`,
       });
 }
 
@@ -62,16 +62,16 @@ export function relayRetryAfterMillis(error: unknown): number | undefined {
 function recoveryHint(error: RelayProtectedError): string {
   switch (error._tag) {
     case "RelayEnvironmentLinkLimitExceededError":
-      return "Unlink an unused environment in Nowo Connect, then restart Nowo Code on this machine.";
+      return "Unlink an unused environment in Better Connect, then restart Better Code on this machine.";
     case "RelayAuthInvalidError":
-      return "Run `nowo connect login` to check this machine's authorization. If the stored credential was revoked, sign out with `nowo connect logout`, then run `nowo connect` again. Restart Nowo Code after signing in.";
+      return "Run `better connect login` to check this machine's authorization. If the stored credential was revoked, sign out with `better connect logout`, then run `better connect` again. Restart Better Code after signing in.";
     case "RelayEnvironmentLinkProofInvalidError":
       if (error.reason === "environment_key_mismatch") {
-        return "Nowo Connect already has this environment linked with a different key. Unlink it in Nowo Connect, then restart Nowo Code on this machine.";
+        return "Better Connect already has this environment linked with a different key. Unlink it in Better Connect, then restart Better Code on this machine.";
       }
-      return "Check this machine's date and time, update Nowo Code, then restart it.";
+      return "Check this machine's date and time, update Better Code, then restart it.";
     case "RelayEnvironmentLinkProofExpiredError":
-      return "Check this machine's date and time, update Nowo Code, then restart it.";
+      return "Check this machine's date and time, update Better Code, then restart it.";
     default:
       return "Retry when the relay is available. If this continues, include the trace ID when reporting it.";
   }
@@ -87,8 +87,8 @@ export const filterRelayResponse = Effect.fn("cloud.filter_relay_response")(func
   const ray = response.headers["cf-ray"];
   const requestId = ray && /^[a-zA-Z0-9-]{1,128}$/.test(ray) ? ` Cloudflare Ray ID: ${ray}.` : "";
   const description = Option.isSome(decoded)
-    ? `Nowo Connect: ${decoded.value.message}. ${recoveryHint(decoded.value)} Trace ID: ${decoded.value.traceId}.`
-    : `Nowo Connect relay returned HTTP ${response.status} without a recognized error response. Check relay access and any proxy or firewall restrictions, then restart Nowo Code.${requestId}`;
+    ? `Better Connect: ${decoded.value.message}. ${recoveryHint(decoded.value)} Trace ID: ${decoded.value.traceId}.`
+    : `Better Connect relay returned HTTP ${response.status} without a recognized error response. Check relay access and any proxy or firewall restrictions, then restart Better Code.${requestId}`;
 
   // Only a schema-decoded expired-proof 401 is retryable for clock skew; every other 401 is permanent.
   if (

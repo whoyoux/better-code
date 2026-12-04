@@ -14,10 +14,10 @@ import {
   type OrchestrationV2AppThread,
   type OrchestrationV2DomainEvent,
   type OrchestrationV2ProviderThread,
-} from "@nowo-code-xd/contracts";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import * as AcpRegistryRuntimeCoordinator from "@nowo-code-xd/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
-import * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
+} from "@better-code/contracts";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import * as AcpRegistryRuntimeCoordinator from "@better-code/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -567,7 +567,7 @@ it.effect("certifies new native history only with its messages after a partial i
     continued.source.size = 200;
     continued.source.mtimeMs = 3;
     continued.thread.messages.push(
-      { role: "user", text: "Continue outside Nowo", createdAt: timestamp },
+      { role: "user", text: "Continue outside Better", createdAt: timestamp },
       { role: "assistant", text: "Native continuation", createdAt: timestamp },
     );
     expect(yield* (yield* makeImporter([continued])).run).toEqual({
@@ -578,7 +578,7 @@ it.effect("certifies new native history only with its messages after a partial i
       (yield* projections.getThreadRecords(threadId, ["messages"])).messages.map(
         (message) => message.text,
       ),
-    ).toEqual(["Fix it", "Fixed", "Continue outside Nowo", "Native continuation"]);
+    ).toEqual(["Fix it", "Fixed", "Continue outside Better", "Native continuation"]);
     expect(Option.getOrThrow(yield* runtimes.getByThreadId({ threadId }))).toMatchObject({
       runtimePayload: { importedTranscripts: [continued.source] },
     });
@@ -835,7 +835,7 @@ it.effect("re-import leaves an import thread that has runs at its stored message
   Effect.gen(function* () {
     const projections = yield* ProjectionStore.ProjectionStoreV2;
     const sink = yield* EventSink.EventSinkV2;
-    const first = candidate(CODEX_MODEL_SELECTION, "continued-in-nowo");
+    const first = candidate(CODEX_MODEL_SELECTION, "continued-in-better");
     const threadId = importId(first);
     yield* (yield* makeImporter([first])).run;
     const { thread } = yield* projections.getThreadRecords(threadId, []);
@@ -870,7 +870,7 @@ it.effect("re-import leaves an import thread that has runs at its stored message
     continued.source.size = 200;
     continued.source.mtimeMs = 3;
     continued.thread.messages.push(
-      { role: "user", text: "Continue outside Nowo", createdAt: timestamp },
+      { role: "user", text: "Continue outside Better", createdAt: timestamp },
       { role: "assistant", text: "Native continuation", createdAt: timestamp },
     );
 
@@ -1230,7 +1230,7 @@ it.effect("repeated imports reach linked-worktree sessions behind the scan budge
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-import-worktree-budget-" });
+    const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-import-worktree-budget-" });
     const repo = path.join(root, "repo");
     const worktree = path.join(root, "feature");
     const worktreeGitDir = path.join(repo, ".git", "worktrees", "feature");
@@ -1274,7 +1274,7 @@ it.effect("repeated imports reach linked-worktree sessions behind the scan budge
       AgentSessionScanner.layer.pipe(
         Layer.provide(
           Layer.mergeAll(
-            ServerConfig.layerTest(claudeHome, { prefix: "nowo-import-budget-config-" }),
+            ServerConfig.layerTest(claudeHome, { prefix: "better-import-budget-config-" }),
             ServerSettings.layerTest({
               providerInstances: {
                 [ProviderInstanceId.make("claudeAgent")]: {

@@ -4,9 +4,9 @@ import {
   editIssueCommentDraft,
   finishIssueCommentPost,
   issueCommentDraftAtom,
-} from "@nowo-code-xd/client-runtime/state/issues";
-import { squashAtomCommandFailure } from "@nowo-code-xd/client-runtime/state/runtime";
-import type { EnvironmentId, IssueCommentAudience, IssueRef } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/state/issues";
+import { squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
+import type { EnvironmentId, IssueCommentAudience, IssueRef } from "@better-code/contracts";
 import { msg, useGT } from "gt-react";
 import { ArrowUpIcon, ChevronDownIcon } from "lucide-react";
 import { useContext, useRef } from "react";

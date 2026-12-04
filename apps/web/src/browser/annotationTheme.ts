@@ -1,4 +1,4 @@
-import type { DesktopPreviewAnnotationTheme } from "@nowo-code-xd/contracts";
+import type { DesktopPreviewAnnotationTheme } from "@better-code/contracts";
 
 const readVariable = (styles: CSSStyleDeclaration, name: string, fallback: string): string =>
   styles.getPropertyValue(name).trim() || fallback;

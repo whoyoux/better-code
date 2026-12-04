@@ -9,10 +9,10 @@ import * as NodePath from "node:path";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import type { DesktopAppActivationRequest } from "@nowo-code-xd/contracts";
-import { resolveDesktopAppControlAddress } from "@nowo-code-xd/shared/desktopAppControl";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as NetService from "@nowo-code-xd/shared/Net";
+import type { DesktopAppActivationRequest } from "@better-code/contracts";
+import { resolveDesktopAppControlAddress } from "@better-code/shared/desktopAppControl";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as NetService from "@better-code/shared/Net";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -156,9 +156,9 @@ const withTempDirectory = <A, E, R>(
     (root) => Effect.promise(() => NodeFSP.rm(root, { recursive: true, force: true })),
   );
 
-describe("nowo server command safety", () => {
+describe("better server command safety", () => {
   it.effect("rejects unknown command words without creating a home or project", () =>
-    withTempDirectory("nowo-cli-unknown-", (root) =>
+    withTempDirectory("better-cli-unknown-", (root) =>
       Effect.gen(function* () {
         const baseDir = NodePath.join(root, "home");
         for (const word of [
@@ -191,7 +191,7 @@ describe("nowo server command safety", () => {
   );
 
   it.effect("refuses manual startup over a live server before creating directories", () =>
-    withTempDirectory("nowo-cli-running-", (root) =>
+    withTempDirectory("better-cli-running-", (root) =>
       Effect.gen(function* () {
         const baseDir = NodePath.join(root, "home");
         const stateDir = NodePath.join(baseDir, "userdata");
@@ -219,14 +219,14 @@ describe("nowo server command safety", () => {
           [newDirectory],
           ["start", newDirectory],
         ]) {
-          const error = yield* runCli(args, { NOWOCODEXD_HOME: baseDir }).pipe(
+          const error = yield* runCli(args, { BETTERCODE_HOME: baseDir }).pipe(
             Effect.provideService(
               HostProcess.Platform,
               args[0] === "C:new-project" ? "win32" : platform,
             ),
             Effect.flip,
           );
-          expect(String(error)).toContain("A Nowo Code server is already running");
+          expect(String(error)).toContain("A Better Code server is already running");
           expect(yield* Effect.promise(() => NodeFSP.readFile(statePath, "utf8"))).toBe(record);
           expect(yield* pathExists(newDirectory)).toBe(false);
           expect(yield* Effect.promise(() => NodeFSP.readdir(stateDir))).toEqual([
@@ -238,7 +238,7 @@ describe("nowo server command safety", () => {
   );
 });
 
-describe("nowo app", () => {
+describe("better app", () => {
   it.live.each(["permissions", "owner", "symlink", "missing owner"] as const)(
     "rejects unsafe %s on the socket directory before sending",
     (unsafe) =>
@@ -246,14 +246,14 @@ describe("nowo app", () => {
         const platform = yield* HostProcess.Platform;
         if (platform === "win32") return;
         yield* withTempDirectory(
-          "nowo-app-unsafe-",
+          "better-app-unsafe-",
           (root) =>
             Effect.gen(function* () {
               yield* Effect.acquireRelease(
                 Effect.sync(() => setProcessEnv("TMPDIR", root)),
                 (restore) => Effect.sync(restore),
               );
-              const baseDir = NodePath.join(root, ".nowocodexd");
+              const baseDir = NodePath.join(root, ".bettercode");
               const userId = yield* HostProcess.UserId;
               assert(userId !== undefined);
               const expectedUserId =
@@ -286,16 +286,16 @@ describe("nowo app", () => {
       }),
   );
 
-  it.effect("uses NOWOCODEXD_HOME or --base-dir and sends the default or explicit path", () =>
-    withTempDirectory("nowo-app-command-test-", (root) =>
+  it.effect("uses BETTERCODE_HOME or --base-dir and sends the default or explicit path", () =>
+    withTempDirectory("better-app-command-test-", (root) =>
       Effect.gen(function* () {
-        const baseDir = NodePath.join(root, "nowo-home");
+        const baseDir = NodePath.join(root, "better-home");
         const explicitPath = NodePath.join(root, "project");
         const platform = yield* HostProcess.Platform;
         const workingDirectory = yield* HostProcess.WorkingDirectory;
         const desktop = yield* fakeDesktop({ baseDir });
 
-        yield* runCli(["app"], { NOWOCODEXD_HOME: baseDir });
+        yield* runCli(["app"], { BETTERCODE_HOME: baseDir });
         yield* runCli(["app", explicitPath, "--base-dir", baseDir]);
 
         expect(desktop.received.map((request) => request.workspaceRoot)).toEqual([
@@ -308,9 +308,9 @@ describe("nowo app", () => {
   );
 
   it.effect("prefers the installed desktop app when a dev desktop is also running", () =>
-    withTempDirectory("nowo-app-preferred-test-", (root) =>
+    withTempDirectory("better-app-preferred-test-", (root) =>
       Effect.gen(function* () {
-        const baseDir = NodePath.join(root, ".nowocodexd");
+        const baseDir = NodePath.join(root, ".bettercode");
         const desktop = yield* fakeDesktop({ baseDir });
         const development = yield* fakeDesktop({ baseDir, stateSubdirectory: "dev" });
 
@@ -323,13 +323,13 @@ describe("nowo app", () => {
   );
 
   it.effect("finds the dev desktop when the default desktop socket is absent", () =>
-    withTempDirectory("nowo-app-dev-test-", (root) =>
+    withTempDirectory("better-app-dev-test-", (root) =>
       Effect.gen(function* () {
-        const baseDir = NodePath.join(root, ".nowocodexd");
+        const baseDir = NodePath.join(root, ".bettercode");
         const development = yield* fakeDesktop({ baseDir, stateSubdirectory: "dev" });
 
         yield* runCli(["app"]);
-        yield* runCli(["app"], { NOWOCODEXD_HOME: "   " });
+        yield* runCli(["app"], { BETTERCODE_HOME: "   " });
 
         expect(development.received).toHaveLength(2);
         expect(yield* pathExists(baseDir)).toBe(false);
@@ -337,14 +337,14 @@ describe("nowo app", () => {
     ),
   );
 
-  it.effect("never searches a dev state directory for an explicit Nowo home", () =>
-    withTempDirectory("nowo-app-explicit-test-", (root) =>
+  it.effect("never searches a dev state directory for an explicit Better home", () =>
+    withTempDirectory("better-app-explicit-test-", (root) =>
       Effect.gen(function* () {
-        const baseDir = NodePath.join(root, ".nowocodexd");
+        const baseDir = NodePath.join(root, ".bettercode");
         const development = yield* fakeDesktop({ baseDir, stateSubdirectory: "dev" });
 
         const flagError = yield* runCli(["app", "--base-dir", baseDir]).pipe(Effect.flip);
-        const envError = yield* runCli(["app"], { NOWOCODEXD_HOME: baseDir }).pipe(Effect.flip);
+        const envError = yield* runCli(["app"], { BETTERCODE_HOME: baseDir }).pipe(Effect.flip);
 
         expect(flagError).toMatchObject({ _tag: "DesktopAppUnreachableError" });
         expect(envError).toMatchObject({ _tag: "DesktopAppUnreachableError" });
@@ -356,9 +356,9 @@ describe("nowo app", () => {
   it.effect.each(["failure", "invalid"] as const)(
     "never falls back after the default desktop sends a %s response",
     (responseKind) =>
-      withTempDirectory("nowo-app-response-test-", (root) =>
+      withTempDirectory("better-app-response-test-", (root) =>
         Effect.gen(function* () {
-          const baseDir = NodePath.join(root, ".nowocodexd");
+          const baseDir = NodePath.join(root, ".bettercode");
           const desktop = yield* fakeDesktop({
             baseDir,
             reply: (request) =>

@@ -1,4 +1,4 @@
-import { ProviderDriverKind } from "@nowo-code-xd/contracts";
+import { ProviderDriverKind } from "@better-code/contracts";
 import {
   makeCachedProviderMaintenanceResolution,
   makePackageManagedProviderMaintenanceResolver,
@@ -6,9 +6,9 @@ import {
   resolveProviderMaintenanceCapabilitiesEffect,
   type ProviderMaintenanceCapabilities,
   type ProviderMaintenanceResolverServices,
-} from "@nowo-code-xd/provider-core/server/maintenanceResolver";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { fromLenientJson } from "@nowo-code-xd/shared/schemaJson";
+} from "@better-code/provider-core/server/maintenanceResolver";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { fromLenientJson } from "@better-code/shared/schemaJson";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";

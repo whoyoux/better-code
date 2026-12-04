@@ -2,19 +2,19 @@ import {
   type EnvironmentId,
   isProviderSendTurnSupportedImageMimeType,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   clampFileAttachmentUploadBytes,
   fileAttachmentTooLargeMessage,
-} from "@nowo-code-xd/client-runtime/state/attachments";
+} from "@better-code/client-runtime/state/attachments";
 import { msg } from "gt-react";
 
 import type { ComposerFileAttachment, ComposerImageAttachment } from "../../composerDraftStore";
 import { m, type MessageResolver } from "../../i18n/messages";
 import { isHeicImageFile } from "../../lib/imageCompression";
 import { isVideoAttachment, videoMimeType } from "../../types";
-import { isSvgAttachment } from "@nowo-code-xd/shared/image";
-import { isWorkspaceImagePreviewPath } from "@nowo-code-xd/shared/mediaPreview";
+import { isSvgAttachment } from "@better-code/shared/image";
+import { isWorkspaceImagePreviewPath } from "@better-code/shared/mediaPreview";
 
 type ComposerAttachmentFileKind = "image" | "file" | "unsupported-image";
 

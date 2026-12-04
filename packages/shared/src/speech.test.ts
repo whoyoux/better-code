@@ -3,7 +3,7 @@ import {
   DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS,
   SPEECH_MAX_OPTIONS_BYTES,
   SpeechTranscriptionOptions,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { Schema } from "effect";
 
 import {
@@ -101,9 +101,9 @@ describe("resolveSpeechVocabulary", () => {
     const resolved = resolveSpeechVocabulary({
       personal,
       project: [{ term: "effect", aliases: ["a fact"] }],
-      hints: ["  Nowo   Code ", "word1", "", "x".repeat(51), "nowo code"],
+      hints: ["  Better   Code ", "word1", "", "x".repeat(51), "better code"],
     });
-    expect(resolved.speechHints).toEqual(["Nowo Code"]);
+    expect(resolved.speechHints).toEqual(["Better Code"]);
     expect(resolved.speechCustomWords).toHaveLength(100);
     expect(resolved.speechCustomWords.slice(0, 2)).toEqual([
       { term: "effect", aliases: ["a fact"] },

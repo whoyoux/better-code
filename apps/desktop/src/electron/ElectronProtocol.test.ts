@@ -39,12 +39,12 @@ describe("ElectronProtocol", () => {
       });
       const protocol = yield* ElectronProtocol.ElectronProtocol;
       yield* protocol.registerDesktopProtocol({
-        scheme: "nowocodexd",
+        scheme: "bettercode",
         assetDirectory: directory,
         clerkFrontendApiHostname: undefined,
       });
       const request = (pathname: string, init?: RequestInit) =>
-        Effect.promise(() => handler!(new Request(`nowocodexd://app${pathname}`, init)));
+        Effect.promise(() => handler!(new Request(`bettercode://app${pathname}`, init)));
 
       const page = yield* request("/settings/connections");
       assert.equal(yield* Effect.promise(() => page.text()), "<html>app</html>");
@@ -78,19 +78,19 @@ describe("ElectronProtocol", () => {
         Effect.gen(function* () {
           const protocol = yield* ElectronProtocol.ElectronProtocol;
           yield* protocol.registerDesktopProtocol({
-            scheme: "nowocodexd-dev",
+            scheme: "bettercode-dev",
             targetOrigin: new URL("http://127.0.0.1:3773/"),
-            clerkFrontendApiHostname: "clerk.nowocodexd.invalid",
+            clerkFrontendApiHostname: "clerk.bettercode.invalid",
           });
           assert.isDefined(handler);
 
           const response = yield* Effect.promise(() =>
             handler!(
-              new Request("nowocodexd-dev://app/api/health?verbose=1", {
+              new Request("bettercode-dev://app/api/health?verbose=1", {
                 headers: {
                   accept: "application/json",
-                  origin: "nowocodexd-dev://app",
-                  referer: "nowocodexd-dev://app/",
+                  origin: "bettercode-dev://app",
+                  referer: "bettercode-dev://app/",
                   "sec-fetch-site": "same-origin",
                 },
               }),
@@ -99,7 +99,7 @@ describe("ElectronProtocol", () => {
           assert.equal(yield* Effect.promise(() => response.text()), "ok");
           assert.include(
             response.headers.get("content-security-policy") ?? "",
-            "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://clerk.nowocodexd.invalid https://challenges.cloudflare.com",
+            "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://clerk.bettercode.invalid https://challenges.cloudflare.com",
           );
           assert.include(
             response.headers.get("content-security-policy") ?? "",
@@ -107,18 +107,18 @@ describe("ElectronProtocol", () => {
           );
           assert.include(
             response.headers.get("content-security-policy") ?? "",
-            "img-src 'self' nowocodexd-dev: blob: data: http: https:",
+            "img-src 'self' bettercode-dev: blob: data: http: https:",
           );
           assert.include(
             response.headers.get("content-security-policy") ?? "",
-            "font-src 'self' nowocodexd-dev: data:",
+            "font-src 'self' bettercode-dev: data:",
           );
         }),
       );
 
       assert.deepEqual(
         handleMock.mock.calls.map((call) => call[0]),
-        ["nowocodexd-dev"],
+        ["bettercode-dev"],
       );
       assert.equal(netFetchMock.mock.calls[0]?.[0], "http://127.0.0.1:3773/api/health?verbose=1");
       const forwardedHeaders = new Headers(netFetchMock.mock.calls[0]?.[1]?.headers);
@@ -126,7 +126,7 @@ describe("ElectronProtocol", () => {
       assert.isNull(forwardedHeaders.get("origin"));
       assert.isNull(forwardedHeaders.get("referer"));
       assert.isNull(forwardedHeaders.get("sec-fetch-site"));
-      assert.deepEqual(unhandleMock.mock.calls, [["nowocodexd-dev"]]);
+      assert.deepEqual(unhandleMock.mock.calls, [["bettercode-dev"]]);
     }).pipe(Effect.provide(layerProtocol)),
   );
 
@@ -142,14 +142,14 @@ describe("ElectronProtocol", () => {
         Effect.gen(function* () {
           const protocol = yield* ElectronProtocol.ElectronProtocol;
           yield* protocol.registerDesktopProtocol({
-            scheme: "nowocodexd-dev",
+            scheme: "bettercode-dev",
             targetOrigin: new URL("http://127.0.0.1:5733/"),
             clerkFrontendApiHostname: undefined,
           });
           yield* Effect.promise(() =>
-            handler!(new Request("nowocodexd-dev://app//example.com/src/main.tsx?t=1")),
+            handler!(new Request("bettercode-dev://app//example.com/src/main.tsx?t=1")),
           );
-          yield* Effect.promise(() => handler!(new Request("nowocodexd-dev://app/\\example.com/")));
+          yield* Effect.promise(() => handler!(new Request("bettercode-dev://app/\\example.com/")));
         }),
       );
 
@@ -174,11 +174,11 @@ describe("ElectronProtocol", () => {
         Effect.gen(function* () {
           const protocol = yield* ElectronProtocol.ElectronProtocol;
           yield* protocol.registerDesktopProtocol({
-            scheme: "nowocodexd",
+            scheme: "bettercode",
             targetOrigin: new URL("http://127.0.0.1:3773/"),
             clerkFrontendApiHostname: undefined,
           });
-          return yield* Effect.promise(() => handler!(new Request("nowocodexd://other/")));
+          return yield* Effect.promise(() => handler!(new Request("bettercode://other/")));
         }),
       );
 

@@ -1,6 +1,6 @@
 import { useMessages } from "gt-react";
-import { hasFeatureFlag } from "@nowo-code-xd/client-runtime/state/server";
-import { AuthEnvironmentMaintainScope } from "@nowo-code-xd/contracts";
+import { hasFeatureFlag } from "@better-code/client-runtime/state/server";
+import { AuthEnvironmentMaintainScope } from "@better-code/contracts";
 
 import { usePrimaryCloudLinkState } from "~/cloud/cloudLinkState";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";

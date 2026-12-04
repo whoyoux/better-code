@@ -3,7 +3,7 @@ import {
   ClientCapabilities,
   PlatformConnectionSource,
   Persistence,
-} from "@nowo-code-xd/client-runtime/platform";
+} from "@better-code/client-runtime/platform";
 import {
   BearerConnectionCredential,
   BearerConnectionProfile,
@@ -19,15 +19,15 @@ import {
   PrimaryConnectionTarget,
   sshTargetKey,
   Wakeups,
-} from "@nowo-code-xd/client-runtime/connection";
-import { bootstrapRemoteBearerSession } from "@nowo-code-xd/client-runtime/authorization";
-import { fetchRemoteEnvironmentDescriptor } from "@nowo-code-xd/client-runtime/environment";
+} from "@better-code/client-runtime/connection";
+import { bootstrapRemoteBearerSession } from "@better-code/client-runtime/authorization";
+import { fetchRemoteEnvironmentDescriptor } from "@better-code/client-runtime/environment";
 import {
   managedRelayAccountChanges,
   managedRelaySessionAtom,
-} from "@nowo-code-xd/client-runtime/relay";
-import { EnvironmentRpcRequestObserver } from "@nowo-code-xd/client-runtime/rpc";
-import { clearIssueCommentDraftsEnvironment } from "@nowo-code-xd/client-runtime/state/issues";
+} from "@better-code/client-runtime/relay";
+import { EnvironmentRpcRequestObserver } from "@better-code/client-runtime/rpc";
+import { clearIssueCommentDraftsEnvironment } from "@better-code/client-runtime/state/issues";
 import {
   AuthStandardClientScopes,
   type DesktopBridge,
@@ -36,7 +36,7 @@ import {
   type DesktopSshEnvironmentTarget,
   type EnvironmentId,
   PRIMARY_LOCAL_ENVIRONMENT_ID,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -328,7 +328,7 @@ const authenticateDesktopSshEnvironment = Effect.fn(
       return new ConnectionBlockedError({
         reason: "configuration",
         detail: m(
-          msg`${{ label: descriptor.label }} runs Nowo Code ${{ serverVersion: descriptor.serverVersion }}, but this desktop is ${{ appVersion: APP_VERSION }}, and that server could not accept its pairing. Restart the Nowo server on ${{ label: descriptor.label }} so it runs ${{ appVersion: APP_VERSION }}, then retry.`,
+          msg`${{ label: descriptor.label }} runs Better Code ${{ serverVersion: descriptor.serverVersion }}, but this desktop is ${{ appVersion: APP_VERSION }}, and that server could not accept its pairing. Restart the Better server on ${{ label: descriptor.label }} so it runs ${{ appVersion: APP_VERSION }}, then retry.`,
         ),
       });
     },
@@ -392,7 +392,7 @@ export const prepareDesktopSshEnvironment = Effect.fn("web.connectionPlatform.ss
   },
 );
 
-const ANALYTICS_DEVICE_ID_KEY = "nowocodexd:analytics-device-id";
+const ANALYTICS_DEVICE_ID_KEY = "bettercode:analytics-device-id";
 
 // Lives as long as this browser profile's site data. Storage can be blocked, which only drops the id.
 const analyticsDevice = {
@@ -421,7 +421,7 @@ const layerCapabilities = Layer.effectContext(
         if (session === null) {
           return yield* new ConnectionBlockedError({
             reason: "authentication",
-            detail: m(msg("Sign in to Nowo Connect to connect this environment.")),
+            detail: m(msg("Sign in to Better Connect to connect this environment.")),
           });
         }
         const token = yield* session.readClerkToken().pipe(
@@ -436,7 +436,7 @@ const layerCapabilities = Layer.effectContext(
         if (token === null) {
           return yield* new ConnectionBlockedError({
             reason: "authentication",
-            detail: m(msg("The Nowo Connect session is unavailable.")),
+            detail: m(msg("The Better Connect session is unavailable.")),
           });
         }
         return token;

@@ -1,7 +1,7 @@
 import {
   trimOptionalString as trimmed,
   normalizeRefName,
-} from "@nowo-code-xd/source-control-core/server/pullRequestUtils";
+} from "@better-code/source-control-core/server/pullRequestUtils";
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 import * as Result from "effect/Result";
@@ -14,9 +14,9 @@ import type {
   PullRequestMergeMethod,
   PullRequestMergeability,
   PullRequestState,
-} from "@nowo-code-xd/contracts";
-import { GitRefName, TrimmedNonEmptyString } from "@nowo-code-xd/contracts";
-import { decodeJsonResult } from "@nowo-code-xd/shared/schemaJson";
+} from "@better-code/contracts";
+import { GitRefName, TrimmedNonEmptyString } from "@better-code/contracts";
+import { decodeJsonResult } from "@better-code/shared/schemaJson";
 
 import { azureDevOpsPullRequestWebUrl } from "./azureDevOpsPullRequests.ts";
 

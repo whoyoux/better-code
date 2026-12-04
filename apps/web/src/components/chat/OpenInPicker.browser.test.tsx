@@ -2,8 +2,8 @@ import {
   AuthOrchestrationOperateScope,
   EnvironmentId,
   type EditorId,
-} from "@nowo-code-xd/contracts";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@nowo-code-xd/shared/keybindings";
+} from "@better-code/contracts";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@better-code/shared/keybindings";
 import { Cause } from "effect";
 import { AsyncResult } from "effect/reactivity";
 import { describe, expect, it, vi } from "vite-plus/test";

@@ -1,5 +1,5 @@
 import { thrownErrorMessage } from "../errors/translatable.ts";
-import { MessageId, type ProviderUploadFeedbackResult } from "@nowo-code-xd/contracts";
+import { MessageId, type ProviderUploadFeedbackResult } from "@better-code/contracts";
 
 import {
   isAtomCommandInterrupted,

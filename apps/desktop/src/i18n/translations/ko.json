@@ -1,6 +1,6 @@
 {
-  "d13740005a66dbb8": "Nowo Code를 시작하지 못했습니다",
-  "9cd76ce86bc1b5f8": "이 Nowo 홈을 사용할 수 없습니다",
+  "fbca2430dbf22b16": "Better Code를 시작하지 못했습니다",
+  "83ce5ba81504bf1c": "이 Better 홈을 사용할 수 없습니다",
   "0d4569fb5cff90e0": "새 버전을 확인하는 중…",
   "be924a534cb8ecc5": [
     "버전 ",
@@ -8,15 +8,15 @@
     "을(를) 사용할 수 있습니다. 문제가 수정되었을 수 있습니다."
   ],
   "72dea87608e4858d": [["version"], "(으)로 업데이트"],
-  "81953f517989ffb2": [
+  "58190548a964eecf": [
     ["version"],
-    "을(를) 다운로드하는 중입니다. 다운로드가 끝나면 Nowo Code가 다시 시작됩니다."
+    "을(를) 다운로드하는 중입니다. 다운로드가 끝나면 Better Code가 다시 시작됩니다."
   ],
-  "c7296602623765b1": [
+  "60fb63ba03129ad1": [
     ["version"],
     "을(를) 다운로드하는 중입니다(",
     ["percent"],
-    "%). 다운로드가 끝나면 Nowo Code가 다시 시작됩니다."
+    "%). 다운로드가 끝나면 Better Code가 다시 시작됩니다."
   ],
   "bf2b26aeee1552f1": [
     "버전 ",
@@ -26,69 +26,69 @@
   "518893f91e445430": [["version"], " 다운로드"],
   "60372d4553a730fd": "릴리스 페이지에서 다른 버전을 받으세요.",
   "c53bda742e62e95f": "릴리스 열기",
-  "64cd6cb3a3074b4e": "조직의 관리 정책 때문에 Nowo Code를 시작하지 못했습니다. 아래 세부 정보를 IT 관리자에게 보내세요.",
-  "935fc4bf04d7ce57": "Nowo Code를 시작할 수 없습니다",
+  "9b3e347b42e4ec0c": "조직의 관리 정책 때문에 Better Code를 시작하지 못했습니다. 아래 세부 정보를 IT 관리자에게 보내세요.",
+  "315a0ac770c499b9": "Better Code를 시작할 수 없습니다",
   "2a1bb6d6e945a5e9": "세부 정보 복사",
   "36376190a4b2e0fa": "종료",
   "8ac85f6f6b935f15": "서버가 출력을 남기지 않았습니다.",
-  "f85932bc7b64f1b1": [
+  "577f2b4e0b8c06c5": [
     "버전 ",
     ["version"],
-    ". Nowo Code가 백그라운드에서 다시 시도합니다. 로그: ",
+    ". Better Code가 백그라운드에서 다시 시도합니다. 로그: ",
     ["logDir"]
   ],
   "4f12f349194f1c68": "WSL 백엔드를 여전히 사용할 수 없습니다",
-  "12f9f491ba994286": "이번 실행에서는 Nowo Code가 Windows 백엔드를 사용하고, 다음에 앱을 시작할 때 WSL을 다시 시도합니다.",
+  "89c94368b7e1344b": "이번 실행에서는 Better Code가 Windows 백엔드를 사용하고, 다음에 앱을 시작할 때 WSL을 다시 시도합니다.",
   "1d2cdba7f33a334f": "WSL 백엔드를 시작할 수 없습니다",
-  "3730092823a052b8": "Nowo Code를 열 수 있도록 Windows 백엔드로 전환합니다. WSL 배포판을 고친 후 설정 > 공유 및 액세스에서 WSL 백엔드를 다시 켜세요.",
-  "e4edb44a807c422e": "백그라운드 서비스 같은 다른 Nowo Code 서버가 이 데이터 디렉터리를 사용 중이거나, 이 디렉터리에 이전 백그라운드 서비스가 설정되어 있습니다. 해당 서버를 중지하거나 `nowo update`를 실행해 보세요. 이전 실행기를 업데이트할 수 없으면 `nowo service uninstall`을 실행하고, 필요하면 최신 CLI에서 `nowo service install`로 다시 설치하세요. `nowo`이 없거나 오래되었으면 `npx nowo@latest`를 사용하고, 각 명령에 서비스의 Nowo 홈과 함께 `--base-dir`을 전달하세요. 그런 다음 Nowo Code를 다시 여세요. 별도의 NOWOCODEXD_HOME을 설정하고 실행 중인 서버와 페어링할 수도 있습니다.",
-  "c45e21dae0a1463e": [
-    "Nowo Code 백그라운드 서비스가 이 Nowo 홈을 사용 중입니다(PID ",
+  "c94f370b46be9d00": "Better Code를 열 수 있도록 Windows 백엔드로 전환합니다. WSL 배포판을 고친 후 설정 > 공유 및 액세스에서 WSL 백엔드를 다시 켜세요.",
+  "f078d2e8708a034a": "백그라운드 서비스 같은 다른 Better Code 서버가 이 데이터 디렉터리를 사용 중이거나, 이 디렉터리에 이전 백그라운드 서비스가 설정되어 있습니다. 해당 서버를 중지하거나 `better update`를 실행해 보세요. 이전 실행기를 업데이트할 수 없으면 `better service uninstall`을 실행하고, 필요하면 최신 CLI에서 `better service install`로 다시 설치하세요. `better`이 없거나 오래되었으면 `npx better@latest`를 사용하고, 각 명령에 서비스의 Better 홈과 함께 `--base-dir`을 전달하세요. 그런 다음 Better Code를 다시 여세요. 별도의 BETTERCODE_HOME을 설정하고 실행 중인 서버와 페어링할 수도 있습니다.",
+  "37cc50e6d7218a24": [
+    "Better Code 백그라운드 서비스가 이 Better 홈을 사용 중입니다(PID ",
     ["pid"],
     ", 포트 ",
     ["port"],
     ", 버전 ",
     ["version"],
-    "). 이 Nowo 홈과 함께 `--base-dir`을 전달해 `nowo service uninstall`로 중지한 후 Nowo Code를 다시 여세요. 별도의 NOWOCODEXD_HOME을 설정하고 실행 중인 서버와 페어링할 수도 있습니다."
+    "). 이 Better 홈과 함께 `--base-dir`을 전달해 `better service uninstall`로 중지한 후 Better Code를 다시 여세요. 별도의 BETTERCODE_HOME을 설정하고 실행 중인 서버와 페어링할 수도 있습니다."
   ],
-  "578ce9a1e1cccf51": [
-    "Nowo Code 백그라운드 서비스가 이 Nowo 홈을 사용 중입니다(PID ",
+  "0c68f217739daa85": [
+    "Better Code 백그라운드 서비스가 이 Better 홈을 사용 중입니다(PID ",
     ["pid"],
     ", 포트 ",
     ["port"],
-    "). 이 Nowo 홈과 함께 `--base-dir`을 전달해 `nowo service uninstall`로 중지한 후 Nowo Code를 다시 여세요. 별도의 NOWOCODEXD_HOME을 설정하고 실행 중인 서버와 페어링할 수도 있습니다."
+    "). 이 Better 홈과 함께 `--base-dir`을 전달해 `better service uninstall`로 중지한 후 Better Code를 다시 여세요. 별도의 BETTERCODE_HOME을 설정하고 실행 중인 서버와 페어링할 수도 있습니다."
   ],
-  "45604d6a04166f16": [
-    "다른 Nowo Code 서버(예: `nowo serve` 또는 SSH로 시작한 서버)가 이 Nowo 홈을 사용 중입니다(PID ",
+  "3f2fd0db9f1be442": [
+    "다른 Better Code 서버(예: `better serve` 또는 SSH로 시작한 서버)가 이 Better 홈을 사용 중입니다(PID ",
     ["pid"],
     ", 포트 ",
     ["port"],
     ", 버전 ",
     ["version"],
-    "). 다른 머신의 Nowo Code 앱이 SSH로 시작했다면 그 앱이 서버를 다시 시작합니다. 그 앱에서 해당 SSH 환경을 제거하거나 연결을 끊거나, 앱을 종료하세요. 그런 다음 서버를 중지하고 Nowo Code를 다시 여세요. 별도의 NOWOCODEXD_HOME을 설정하고 실행 중인 서버와 페어링할 수도 있습니다."
+    "). 다른 머신의 Better Code 앱이 SSH로 시작했다면 그 앱이 서버를 다시 시작합니다. 그 앱에서 해당 SSH 환경을 제거하거나 연결을 끊거나, 앱을 종료하세요. 그런 다음 서버를 중지하고 Better Code를 다시 여세요. 별도의 BETTERCODE_HOME을 설정하고 실행 중인 서버와 페어링할 수도 있습니다."
   ],
-  "2af507ef7f296285": [
-    "다른 Nowo Code 서버(예: `nowo serve` 또는 SSH로 시작한 서버)가 이 Nowo 홈을 사용 중입니다(PID ",
+  "30c0750dd005b3bf": [
+    "다른 Better Code 서버(예: `better serve` 또는 SSH로 시작한 서버)가 이 Better 홈을 사용 중입니다(PID ",
     ["pid"],
     ", 포트 ",
     ["port"],
-    "). 다른 머신의 Nowo Code 앱이 SSH로 시작했다면 그 앱이 서버를 다시 시작합니다. 그 앱에서 해당 SSH 환경을 제거하거나 연결을 끊거나, 앱을 종료하세요. 그런 다음 서버를 중지하고 Nowo Code를 다시 여세요. 별도의 NOWOCODEXD_HOME을 설정하고 실행 중인 서버와 페어링할 수도 있습니다."
+    "). 다른 머신의 Better Code 앱이 SSH로 시작했다면 그 앱이 서버를 다시 시작합니다. 그 앱에서 해당 SSH 환경을 제거하거나 연결을 끊거나, 앱을 종료하세요. 그런 다음 서버를 중지하고 Better Code를 다시 여세요. 별도의 BETTERCODE_HOME을 설정하고 실행 중인 서버와 페어링할 수도 있습니다."
   ],
   "90ccaf218f2b1927": "화면 기록 설정",
   "bec9cd92b8557fb9": "손쉬운 사용 설정",
   "b4083a48aa3b4572": "전체 디스크 접근 권한 설정",
   "399c67c8d01fcfa7": "권한 도우미 닫기",
-  "6c3c7bbbe8e6ddf4": "↑ Nowo Code를 위 목록으로 끌어 놓으세요",
-  "0a50a467af560a19": "Nowo Code를 시스템 설정으로 끌어 놓거나, 클릭하여 Finder에서 보기",
+  "c3eb630f7ac1561a": "↑ Better Code를 위 목록으로 끌어 놓으세요",
+  "f2a8dbff0ed3e1f9": "Better Code를 시스템 설정으로 끌어 놓거나, 클릭하여 Finder에서 보기",
   "8930286b4c6e67d8": "신뢰할 수 있는 기관에서 발급한 인증서가 아닙니다.",
   "fafa28a9a0c86ad8": "이 주소용 인증서가 아닙니다.",
   "534feb3050ddeb82": "이 인증서는 만료되었거나 아직 유효하지 않습니다.",
   "b5c3a0e2519a5be0": [["origin"], "에서 카메라와 마이크를 사용하려고 합니다"],
   "b1ae3d5ae4066f18": [["origin"], "에서 마이크를 사용하려고 합니다"],
   "fae6dfa023d0a4a4": [["origin"], "에서 카메라를 사용하려고 합니다"],
-  "d889464194dec160": "macOS가 Nowo Code의 카메라 및 마이크 사용을 차단했습니다",
-  "75984428cc58b7a4": "macOS가 Nowo Code의 마이크 사용을 차단했습니다",
-  "4462d4b07c63fc09": "macOS가 Nowo Code의 카메라 사용을 차단했습니다",
+  "b29a08451ef3fbc7": "macOS가 Better Code의 카메라 및 마이크 사용을 차단했습니다",
+  "905a49cb29db7229": "macOS가 Better Code의 마이크 사용을 차단했습니다",
+  "6e65aba1f824bec4": "macOS가 Better Code의 카메라 사용을 차단했습니다",
   "c345d00924a92be1": "열기",
   "744985ab3a0d1e4e": "취소",
   "7fbe6d61df6b59b8": ["이 ", ["protocol"], " 링크를 열까요?"],
@@ -101,13 +101,13 @@
   "b6885e2f5a4dda1a": ["지문: ", ["fingerprint"]],
   "adb80c5e0028772a": "이 인증서가 해당 사이트의 것임을 알 때만 신뢰하세요. 이 브라우저 프로필의 쿠키를 지우면 신뢰 정보도 삭제됩니다.",
   "08b5d738539b7463": [["host"], "의 인증서를 신뢰할 수 없습니다"],
-  "2a3a094b4b274316": "Nowo Code가 이 승인을 저장하지 못해 페이지가 계속 차단됩니다. 디스크가 가득 차지 않았는지, 데이터 폴더에 쓸 수 있는지 확인한 후 다시 시도하세요.",
+  "cf56da50c0653930": "Better Code가 이 승인을 저장하지 못해 페이지가 계속 차단됩니다. 디스크가 가득 차지 않았는지, 데이터 폴더에 쓸 수 있는지 확인한 후 다시 시도하세요.",
   "68efd8afc5acda41": "허용",
   "b99b41c2bbd45a69": "차단",
   "50f30c68d9047924": [["origin"], "에서 위치 정보에 접근하려고 합니다"],
   "d2531b5fc19c58b3": [["origin"], "에서 클립보드에 복사된 텍스트와 이미지를 보려고 합니다"],
   "e65bbe9fcd576a10": "확인",
-  "6c6f7105440b092e": "시스템 설정 › 개인정보 보호 및 보안에서 Nowo Code를 허용한 다음 Nowo Code를 다시 시작하세요.",
+  "256f128538cd8501": "시스템 설정 › 개인정보 보호 및 보안에서 Better Code를 허용한 다음 Better Code를 다시 시작하세요.",
   "2605288cfd106cc8": ["미리 보기 · ", ["title"]],
   "5fc83e63e028cfed": "브라우저 미리 보기",
   "9a977b37cce7d9ea": "이름 없는 패스키",
@@ -115,20 +115,20 @@
   "936b24e87270b744": "Nightly",
   "e0b83984bb26f730": "Stable",
   "401d077e95c45668": "최신 버전입니다!",
-  "edea0e078f129174": ["Nowo Code ", ["version"], "이(가) 현재 사용 가능한 최신 버전입니다."],
+  "7eafdd296bfec5ca": ["Better Code ", ["version"], "이(가) 현재 사용 가능한 최신 버전입니다."],
   "bc180ba81f137d59": "업데이트 사용 가능",
-  "9d6474295567721e": "새 버전의 Nowo Code를 사용할 수 있습니다.",
-  "d6389d0b59703b06": ["Nowo Code ", ["version"], "을(를) 사용할 수 있습니다."],
-  "8c1fc5fca2e06db0": ["Nowo Code ", ["version"], "을(를) 실행 중입니다."],
+  "474b95f09f972779": "새 버전의 Better Code를 사용할 수 있습니다.",
+  "57dae30bd8c522ce": ["Better Code ", ["version"], "을(를) 사용할 수 있습니다."],
+  "3f0a2a9f2fc5d26b": ["Better Code ", ["version"], "을(를) 실행 중입니다."],
   "716c7a6c7bba40ad": "다운로드",
   "e821adbeb7085e2f": "나중에",
   "6b1b0f96f8c91702": "업데이트 다운로드 중",
-  "2cb302e0a75ca6b5": "새 버전의 Nowo Code를 이미 다운로드하고 있습니다.",
-  "0a2b299e6d24ca03": ["Nowo Code ", ["version"], "을(를) 이미 다운로드하고 있습니다."],
+  "69e59bc669c63c05": "새 버전의 Better Code를 이미 다운로드하고 있습니다.",
+  "45f9923c95c3f329": ["Better Code ", ["version"], "을(를) 이미 다운로드하고 있습니다."],
   "e53efea34895f488": "업데이트 준비됨",
-  "4fc3c77071a8e017": "새 버전의 Nowo Code를 설치할 준비가 되었습니다.",
-  "aae8c3b878b606f9": ["Nowo Code ", ["version"], "을(를) 설치할 준비가 되었습니다."],
-  "44e653f2b1ac109f": "설치하려면 Nowo Code가 다시 시작됩니다. 실행 중인 작업은 중단됩니다.",
+  "582eade2c20dafec": "새 버전의 Better Code를 설치할 준비가 되었습니다.",
+  "c424be85ebc3e818": ["Better Code ", ["version"], "을(를) 설치할 준비가 되었습니다."],
+  "b1fbd11c69fe75cd": "설치하려면 Better Code가 다시 시작됩니다. 실행 중인 작업은 중단됩니다.",
   "2a756fa33474e953": "다시 시작",
   "ff98238d55935e08": "업데이트 확인 실패",
   "fd5639b545281ae6": "업데이트를 확인할 수 없습니다.",

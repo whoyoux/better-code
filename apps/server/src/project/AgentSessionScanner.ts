@@ -15,7 +15,7 @@ import {
   type AgentSessionProjectGit,
   type AgentSessionScanResult,
   type ProviderInstanceConfig,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -30,19 +30,19 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
-import { isBareGitConfig, parseOriginUrlFromGitConfig } from "@nowo-code-xd/shared/git";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { normalizeProjectPathForComparison } from "@nowo-code-xd/shared/path";
-import { repositoryPathFromRemoteUrl } from "@nowo-code-xd/source-control-core/server/SourceControlProvider";
+import { isBareGitConfig, parseOriginUrlFromGitConfig } from "@better-code/shared/git";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { normalizeProjectPathForComparison } from "@better-code/shared/path";
+import { repositoryPathFromRemoteUrl } from "@better-code/source-control-core/server/SourceControlProvider";
 
 import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../processRunner.ts";
 import * as ProjectStore from "../orchestration-v2/ProjectStore.ts";
 import * as ProviderSessionRuntime from "../persistence/ProviderSessionRuntime.ts";
 import { resolveCodexHomeLayout } from "../provider/Drivers/CodexHomeLayout.ts";
-import { mergeProviderInstanceEnvironment } from "@nowo-code-xd/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@nowo-code-xd/provider-core/server/pathExpansion";
-import { piHome, resolvePiSessionsDir } from "@nowo-code-xd/provider-pi/server/usage";
+import { mergeProviderInstanceEnvironment } from "@better-code/provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@better-code/provider-core/server/pathExpansion";
+import { piHome, resolvePiSessionsDir } from "@better-code/provider-pi/server/usage";
 import * as ServerSettings from "../serverSettings.ts";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 import { parseGitfileTarget } from "./worktreeContainer.ts";
@@ -252,7 +252,7 @@ export class AgentSessionScanner extends Context.Service<
       completedSources?: ReadonlyArray<AgentSessionImportSource>,
     ) => Stream.Stream<AgentSessionRecentThread, AgentSessionScanError>;
   }
->()("nowo/project/AgentSessionScanner") {}
+>()("better-code/project/AgentSessionScanner") {}
 
 type AgentSessionSource = AgentSessionProjectCandidate["sources"][number];
 
@@ -883,7 +883,7 @@ function normalizeForWorktreeMatch(value: string, caseFold: boolean): string {
   return caseFold ? normalized.toLowerCase() : normalized;
 }
 
-function isNowoManagedWorktree(
+function isBetterManagedWorktree(
   candidatePath: string,
   worktreesDir: string,
   caseFold: boolean,
@@ -891,7 +891,7 @@ function isNowoManagedWorktree(
   const normalized = normalizeForWorktreeMatch(candidatePath, caseFold);
   return (
     normalized.startsWith(normalizeForWorktreeMatch(worktreesDir, caseFold)) ||
-    normalized.includes("/.nowocodexd/worktrees/")
+    normalized.includes("/.bettercode/worktrees/")
   );
 }
 
@@ -979,16 +979,16 @@ export const make = Effect.gen(function* () {
   const serverSettings = yield* ServerSettings.ServerSettingsService;
   const projectStore = yield* ProjectStore.ProjectStoreV2;
   const runtimes = yield* ProviderSessionRuntime.ProviderSessionRuntimeRepository;
-  const configuredNowoDirs = {
+  const configuredBetterDirs = {
     baseDir: path.resolve(serverConfig.baseDir),
     worktreesDir: path.resolve(serverConfig.worktreesDir),
   };
-  // Resolved candidates are compared with Nowo's folders as resolved too, so a symlinked base still matches.
+  // Resolved candidates are compared with Better's folders as resolved too, so a symlinked base still matches.
   const realPathOf = (directory: string) =>
     fileSystem.realPath(directory).pipe(Effect.orElseSucceed(() => directory));
-  const realNowoDirs = {
-    baseDir: yield* realPathOf(configuredNowoDirs.baseDir),
-    worktreesDir: yield* realPathOf(configuredNowoDirs.worktreesDir),
+  const realBetterDirs = {
+    baseDir: yield* realPathOf(configuredBetterDirs.baseDir),
+    worktreesDir: yield* realPathOf(configuredBetterDirs.worktreesDir),
   };
   const platform = yield* HostProcess.Platform;
   const isWindows = platform === "win32";
@@ -1013,12 +1013,12 @@ export const make = Effect.gen(function* () {
         normalizeForWorktreeMatch(ancestor, foldWorktreeCase),
       ),
     );
-  const isNowoOwnedPath = (candidatePath: string, nowoDirs = configuredNowoDirs) =>
+  const isBetterOwnedPath = (candidatePath: string, betterDirs = configuredBetterDirs) =>
     normalizeForWorktreeMatch(candidatePath, foldWorktreeCase).startsWith(
-      normalizeForWorktreeMatch(nowoDirs.baseDir, foldWorktreeCase),
-    ) || isNowoManagedWorktree(candidatePath, nowoDirs.worktreesDir, foldWorktreeCase);
-  const isExcludedProjectPath = (candidatePath: string, nowoDirs = configuredNowoDirs) =>
-    isScratchPath(candidatePath) || isNowoOwnedPath(candidatePath, nowoDirs);
+      normalizeForWorktreeMatch(betterDirs.baseDir, foldWorktreeCase),
+    ) || isBetterManagedWorktree(candidatePath, betterDirs.worktreesDir, foldWorktreeCase);
+  const isExcludedProjectPath = (candidatePath: string, betterDirs = configuredBetterDirs) =>
+    isScratchPath(candidatePath) || isBetterOwnedPath(candidatePath, betterDirs);
 
   const listDirectory = (directory: string) =>
     fileSystem.readDirectory(directory).pipe(Effect.orElseSucceed((): ReadonlyArray<string> => []));
@@ -1079,7 +1079,7 @@ export const make = Effect.gen(function* () {
       .realPath(directory)
       .pipe(Effect.orElseSucceed(() => directory));
     // Symlinks can disguise excluded worktree paths; re-check their targets.
-    return isExcludedProjectPath(realPath, realNowoDirs) ? Option.none() : stats;
+    return isExcludedProjectPath(realPath, realBetterDirs) ? Option.none() : stats;
   });
 
   // Paths whose own read outlived the deadline, mapped to when they may be read
@@ -1702,16 +1702,16 @@ export const make = Effect.gen(function* () {
     }).pipe(Effect.orElseSucceed((): ReadonlyMap<string, ReadonlyArray<string>> => new Map()));
   });
 
-  // Only chats left in a scratch folder, such as Codex's, take their project's root; Nowo's own stay excluded.
+  // Only chats left in a scratch folder, such as Codex's, take their project's root; Better's own stay excluded.
   const projectCwd = Effect.fnUntraced(function* (
     cwd: string,
     projectRoots: ReadonlyArray<string> | undefined,
   ) {
     if (projectRoots === undefined) return cwd;
     const resolved = path.resolve(expandHomePath(cwd.trim(), homeDir));
-    if (!isScratchPath(resolved) || isNowoOwnedPath(resolved)) return cwd;
+    if (!isScratchPath(resolved) || isBetterOwnedPath(resolved)) return cwd;
     const realCwd = yield* realPathOf(resolved);
-    return isNowoOwnedPath(realCwd, realNowoDirs) ? cwd : projectRoots[0]!;
+    return isBetterOwnedPath(realCwd, realBetterDirs) ? cwd : projectRoots[0]!;
   });
 
   const discoverCodexTranscripts = Effect.fn("AgentSessionScanner.discoverCodexTranscripts")(
@@ -2190,7 +2190,7 @@ export const make = Effect.gen(function* () {
   ) {
     const root = path.resolve(expandHomePath(workspaceRoot, homeDir));
     const realRoot = yield* fileSystem.realPath(root).pipe(Effect.orElseSucceed(() => root));
-    if (isExcludedProjectPath(root) || isExcludedProjectPath(realRoot, realNowoDirs)) {
+    if (isExcludedProjectPath(root) || isExcludedProjectPath(realRoot, realBetterDirs)) {
       return Stream.empty;
     }
     const rootIdentity = yield* directoryIdentity(root);

@@ -9,12 +9,12 @@ import {
   type UsageSummary,
   type UsageProviderKind,
   type UsageSummaryInput,
-} from "@nowo-code-xd/contracts";
-import { refreshUsage, usageSummaryInput } from "@nowo-code-xd/client-runtime/state/usage";
+} from "@better-code/contracts";
+import { refreshUsage, usageSummaryInput } from "@better-code/client-runtime/state/usage";
 import {
   resolveUsageAccess,
   unansweredUsageAccessRequests,
-} from "@nowo-code-xd/client-runtime/state/usage-access";
+} from "@better-code/client-runtime/state/usage-access";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { msg } from "gt-react";
 import { useState } from "react";
@@ -23,7 +23,7 @@ import {
   mergeUsage,
   type EnvironmentUsage,
   type MergedUsage,
-} from "@nowo-code-xd/shared/usageMerge";
+} from "@better-code/shared/usageMerge";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { environmentPresentations } from "./presentation";
 import { serverEnvironment } from "./server";

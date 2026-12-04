@@ -12,7 +12,7 @@ import {
   type IssueListEntry,
   type IssueListResult,
   WS_METHODS,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -399,7 +399,7 @@ describe("createMergedIssueListAtoms", () => {
         return new WeakRef(targets);
       });
       // Let the registry remove all three unmounted queries and the WeakRefs leave their creation job.
-      // oxlint-disable-next-line nowocodexd/no-real-time-wait-in-tests -- a zero-delay macrotask boundary, not a wait for time
+      // oxlint-disable-next-line bettercode/no-real-time-wait-in-tests -- a zero-delay macrotask boundary, not a wait for time
       await NodeTimersPromises.setImmediate();
       gc();
 

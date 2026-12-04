@@ -3,7 +3,7 @@ import {
   type MessageId,
   type ProviderInstanceId,
   type RuntimeRequestId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { useState } from "react";
 import { type ComposerSubmissionIntent } from "../../composer-logic";
 import { type SessionPhase, type Thread } from "../../types";

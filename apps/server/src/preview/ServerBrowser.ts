@@ -49,13 +49,13 @@ import {
   type PreviewAppearancePreference,
   PREVIEW_TITLE_MAX_LENGTH,
   truncatePreviewTitle,
-} from "@nowo-code-xd/contracts";
-import { AgentScope, agentScopeLauncherScript } from "@nowo-code-xd/shared/AgentScope";
-import { writeFileStringAtomically } from "@nowo-code-xd/shared/atomicWrite";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { appLinkUrl } from "@nowo-code-xd/shared/appLinks";
-import { normalizePreviewUrl } from "@nowo-code-xd/shared/preview";
-import { resolvePreviewViewport } from "@nowo-code-xd/shared/previewViewport";
+} from "@better-code/contracts";
+import { AgentScope, agentScopeLauncherScript } from "@better-code/shared/AgentScope";
+import { writeFileStringAtomically } from "@better-code/shared/atomicWrite";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { appLinkUrl } from "@better-code/shared/appLinks";
+import { normalizePreviewUrl } from "@better-code/shared/preview";
+import { resolvePreviewViewport } from "@better-code/shared/previewViewport";
 import * as NodeCrypto from "node:crypto";
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
@@ -413,7 +413,7 @@ export class ServerBrowser extends Context.Service<
 
     readonly profileReporter: Effect.Effect<ProfileReporter, never, Scope.Scope>;
   }
->()("nowo/preview/ServerBrowser") {}
+>()("better-code/preview/ServerBrowser") {}
 
 interface ViewerState {
   readonly id: string;
@@ -437,7 +437,7 @@ interface ViewerState {
 }
 
 interface EncoderWindow {
-  __nowoRecorder: {
+  __betterRecorder: {
     cursor(x: number, y: number, click: boolean): void;
     frame(data: string, width: number): Promise<boolean>;
     stop(): Promise<{ mimeType: string | null; count: number; bytes: number }>;
@@ -646,7 +646,7 @@ const editingCommand = (key: string, modifiers: number) => {
   return command ? { commands: [command] } : null;
 };
 
-const TITLE_WORLD = "nowo-preview-title";
+const TITLE_WORLD = "better-preview-title";
 // Observe root replacement without subscribing to body subtree mutations.
 const titleChange = (reported: string) => `new Promise((resolve) => {
   const truncate = (title) => {
@@ -686,7 +686,7 @@ const titleChange = (reported: string) => `new Promise((resolve) => {
 })`;
 
 const CLIPBOARD_TEXT_LIMIT = 1024 * 1024;
-const CLIPBOARD_WORLD = "nowo-preview-clipboard";
+const CLIPBOARD_WORLD = "better-preview-clipboard";
 // Chromium shares its clipboard across contexts; capture real copy/cut keys in a page-inaccessible world instead.
 const CLIPBOARD_SCRIPT = `(() => {
   let keying = false;
@@ -1065,7 +1065,7 @@ const make = Effect.gen(function* () {
       const { frameTree } = await tab.cdp.send("Page.getFrameTree");
       const { executionContextId } = await tab.cdp.send("Page.createIsolatedWorld", {
         frameId: frameTree.frame.id,
-        worldName: "nowo-preview-viewport",
+        worldName: "better-preview-viewport",
       });
       const { result } = await tab.cdp.send("Runtime.evaluate", {
         expression: "({ width: innerWidth, height: innerHeight })",
@@ -1195,7 +1195,7 @@ const make = Effect.gen(function* () {
   const unloadDesktopPage = async (page: Page) => {
     const unloaded = Promise.withResolvers<void>();
     const timeout = setTimeout(unloaded.resolve, PAGE_CLOSE_GRACE_MS);
-    const binding = `__nowoPreviewUnloaded${NodeCrypto.randomUUID().replaceAll("-", "")}`;
+    const binding = `__betterPreviewUnloaded${NodeCrypto.randomUUID().replaceAll("-", "")}`;
     void (async () => {
       await page.exposeFunction(binding, unloaded.resolve);
       await page.evaluate((name) => {
@@ -2065,7 +2065,7 @@ const make = Effect.gen(function* () {
   const assertTabCapacity = (agentSessionId: string) => {
     if (atTabLimit(agentSessionId))
       throw new BrowserControlInterrupted({
-        message: `Too many server browser tabs are open (${AGENT_TAB_LIMIT} per agent session, ${SERVER_TAB_LIMIT} per server). Close one with nowo_preview_close or reuse one from preview_status tabs.`,
+        message: `Too many server browser tabs are open (${AGENT_TAB_LIMIT} per agent session, ${SERVER_TAB_LIMIT} per server). Close one with better_preview_close or reuse one from preview_status tabs.`,
         reason: "tabLimit",
       });
   };
@@ -2531,7 +2531,7 @@ const make = Effect.gen(function* () {
         });
         await encoder.evaluate(
           ([data, width]) =>
-            (globalThis as unknown as EncoderWindow).__nowoRecorder.frame(data, width),
+            (globalThis as unknown as EncoderWindow).__betterRecorder.frame(data, width),
           [firstFrame, tab.page.viewportSize()?.width ?? UNATTACHED_FILL_VIEWPORT.width] as const,
         );
         const opened = await tab.page.context().newCDPSession(tab.page);
@@ -2547,7 +2547,7 @@ const make = Effect.gen(function* () {
             const accepted = await encoder
               .evaluate(
                 ([data, width]) =>
-                  (globalThis as unknown as EncoderWindow).__nowoRecorder.frame(data, width),
+                  (globalThis as unknown as EncoderWindow).__betterRecorder.frame(data, width),
                 next,
               )
               .catch(() => true);
@@ -2670,7 +2670,7 @@ const make = Effect.gen(function* () {
             await recording.encoder
               .evaluate(
                 ([data, width]) =>
-                  (globalThis as unknown as EncoderWindow).__nowoRecorder.frame(data, width),
+                  (globalThis as unknown as EncoderWindow).__betterRecorder.frame(data, width),
                 [
                   finalFrame,
                   tab.page.viewportSize()?.width ?? UNATTACHED_FILL_VIEWPORT.width,
@@ -2680,7 +2680,7 @@ const make = Effect.gen(function* () {
           }
         }
         const { mimeType, count, bytes } = await recording.encoder.evaluate(() =>
-          (globalThis as unknown as EncoderWindow).__nowoRecorder.stop(),
+          (globalThis as unknown as EncoderWindow).__betterRecorder.stop(),
         );
         // Checked before the transfer so an oversized video never lands in this process.
         if (bytes > PROVIDER_SEND_TURN_MAX_FILE_BYTES) {
@@ -2707,7 +2707,7 @@ const make = Effect.gen(function* () {
                 timeout: RECORDING_DOWNLOAD_TIMEOUT_MS,
               }),
               recording.encoder.evaluate(() =>
-                (globalThis as unknown as EncoderWindow).__nowoRecorder.download(),
+                (globalThis as unknown as EncoderWindow).__betterRecorder.download(),
               ),
             ]);
             await download.saveAs(stagedPath);
@@ -2723,7 +2723,7 @@ const make = Effect.gen(function* () {
           for (let index = 0; index < count; index += 1) {
             const chunk = await recording.encoder.evaluate(
               (chunkIndex) =>
-                (globalThis as unknown as EncoderWindow).__nowoRecorder.chunk(chunkIndex),
+                (globalThis as unknown as EncoderWindow).__betterRecorder.chunk(chunkIndex),
               index,
             );
             chunks.push(Buffer.from(chunk, "base64"));
@@ -2773,7 +2773,7 @@ const make = Effect.gen(function* () {
         void encoder
           ?.evaluate(
             ([px, py, click]) =>
-              (globalThis as unknown as EncoderWindow).__nowoRecorder?.cursor(px, py, click),
+              (globalThis as unknown as EncoderWindow).__betterRecorder?.cursor(px, py, click),
             [x, y, next === "click"] as const,
           )
           .catch(constVoid);
@@ -3194,7 +3194,7 @@ const make = Effect.gen(function* () {
           throw new ServerBrowserPage.ServerBrowserOperationError({
             tag: "PreviewAutomationExecutionError",
             message:
-              "The desktop did not draw the page at the new size. Show or restore the Nowo Code window and try again.",
+              "The desktop did not draw the page at the new size. Show or restore the Better Code window and try again.",
           });
         }
         // Only a read after the draw, with no page resize or load during it, measures this resize.
@@ -3933,7 +3933,7 @@ const make = Effect.gen(function* () {
     (yield* PreviewBrowserHost.sandboxBlocked)
   ) {
     yield* Effect.logWarning(
-      `This host blocks the sandbox Nowo's browser runs in, so browser tabs and HTML previews will not start. Run \`${setupCommand}\` once to allow it.`,
+      `This host blocks the sandbox Better's browser runs in, so browser tabs and HTML previews will not start. Run \`${setupCommand}\` once to allow it.`,
     );
   }
 

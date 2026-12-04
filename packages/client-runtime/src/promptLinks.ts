@@ -8,10 +8,10 @@ import {
   type ThreadLinkedPullRequest,
   type ThreadId,
   type ThreadPullRequestLink,
-} from "@nowo-code-xd/contracts";
-import { resolveSelectableModel, type SelectableModelOption } from "@nowo-code-xd/shared/model";
+} from "@better-code/contracts";
+import { resolveSelectableModel, type SelectableModelOption } from "@better-code/shared/model";
 import type { AsyncResult } from "effect/reactivity";
-import type { PromptLinkPullRequest, PromptLinkRepository } from "@nowo-code-xd/shared/promptLinks";
+import type { PromptLinkPullRequest, PromptLinkRepository } from "@better-code/shared/promptLinks";
 import {
   threadPullRequestKeyOf,
   threadPullRequestsOf,

@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
+import type { EnvironmentId } from "@better-code/contracts";
 import { type ReactNode, useState } from "react";
 
 import { useAssetUrlState } from "~/assets/assetUrls";

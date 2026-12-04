@@ -5,8 +5,8 @@ import {
   ProviderInstanceId,
   ServerSettingsError,
   type ServerProvider,
-} from "@nowo-code-xd/contracts";
-import { createModelCapabilities } from "@nowo-code-xd/shared/model";
+} from "@better-code/contracts";
+import { createModelCapabilities } from "@better-code/shared/model";
 import * as Cache from "effect/Cache";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -109,10 +109,10 @@ function layerProviderHost(input: {
       compatibility: () => Effect.undefined,
       paths: {
         cwd: process.cwd(),
-        baseDir: "/nowo",
-        stateDir: "/nowo/userdata",
-        providerStatusCacheDir: "/nowo/caches",
-        attachmentsDir: "/nowo/userdata/attachments",
+        baseDir: "/better",
+        stateDir: "/better/userdata",
+        providerStatusCacheDir: "/better/caches",
+        attachmentsDir: "/better/userdata/attachments",
       },
       settings: input.settings ?? {
         get: Effect.succeed(DEFAULT_SERVER_SETTINGS),
@@ -604,7 +604,7 @@ describe("makeManagedServerProvider", () => {
                 : count === 2
                   ? Effect.fail(
                       new ServerSettingsError({
-                        settingsPath: "/nowo/userdata/settings.json",
+                        settingsPath: "/better/userdata/settings.json",
                         operation: "read-file",
                       }),
                     )

@@ -1,6 +1,6 @@
 // Client-supplied worktrees count only under managed folders or when Git lists them for the project.
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as NodeSqliteClient from "@nowo-code-xd/shared/nodeSqliteClient";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as NodeSqliteClient from "@better-code/shared/nodeSqliteClient";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -44,7 +44,7 @@ export class KnownWorkspaces extends Context.Service<
     /** Fails unless `cwd` exists and resolves inside a known workspace. */
     readonly assertContains: (cwd: string) => Effect.Effect<void, UnknownWorkspaceError>;
   }
->()("nowo/workspace/KnownWorkspaces") {}
+>()("better-code/workspace/KnownWorkspaces") {}
 
 /** @public */
 export const make = Effect.gen(function* () {

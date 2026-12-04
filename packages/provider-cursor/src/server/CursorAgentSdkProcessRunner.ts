@@ -1,7 +1,7 @@
 import type { AgentMessage, InteractionUpdate, RunResult, SteerAckOutcome } from "@cursor/sdk";
-import * as ProviderEventLoggers from "@nowo-code-xd/provider-core/server/ProviderEventLoggers";
-import { AgentScope } from "@nowo-code-xd/shared/AgentScope";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as ProviderEventLoggers from "@better-code/provider-core/server/ProviderEventLoggers";
+import { AgentScope } from "@better-code/shared/AgentScope";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";

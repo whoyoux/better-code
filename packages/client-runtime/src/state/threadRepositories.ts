@@ -4,7 +4,7 @@ import {
   repositoryRewindCheckpoint,
   TASK_FOLDER_DEFAULT_REPOSITORIES_MAX,
   type TaskFolder,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type {
   CheckpointScopeId,
   OrchestrationV2Checkpoint,
@@ -15,8 +15,8 @@ import type {
   ThreadTurnRepositoryDiff,
   VcsStatusResult,
   WorkspaceFolder,
-} from "@nowo-code-xd/contracts";
-import { fileBasename, isAbsolutePath } from "@nowo-code-xd/shared/path";
+} from "@better-code/contracts";
+import { fileBasename, isAbsolutePath } from "@better-code/shared/path";
 
 type ChangedFiles = OrchestrationV2Checkpoint["files"];
 

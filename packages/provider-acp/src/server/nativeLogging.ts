@@ -1,15 +1,15 @@
-import type { ProviderDriverKind, ThreadId } from "@nowo-code-xd/contracts";
-import { causeErrorTag } from "@nowo-code-xd/shared/observability";
+import type { ProviderDriverKind, ThreadId } from "@better-code/contracts";
+import { causeErrorTag } from "@better-code/shared/observability";
 import * as Cause from "effect/Cause";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 
-import type * as ProviderEventLoggers from "@nowo-code-xd/provider-core/server/ProviderEventLoggers";
+import type * as ProviderEventLoggers from "@better-code/provider-core/server/ProviderEventLoggers";
 import {
   structuralProtocolMethod,
   summarizeNativeProtocolPayload,
-} from "@nowo-code-xd/provider-core/server/nativeProtocolLogging";
+} from "@better-code/provider-core/server/nativeProtocolLogging";
 import type * as AcpSessionRuntime from "./AcpSessionRuntime.ts";
 
 function formatRequestLogPayload(event: AcpSessionRuntime.AcpSessionRequestLogEvent) {

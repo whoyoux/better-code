@@ -5,7 +5,7 @@ import {
   isWindowsDrivePath,
   normalizeProjectPathForComparison,
   normalizeProjectPathForDispatch,
-} from "@nowo-code-xd/shared/path";
+} from "@better-code/shared/path";
 
 export { normalizeProjectPathForComparison };
 

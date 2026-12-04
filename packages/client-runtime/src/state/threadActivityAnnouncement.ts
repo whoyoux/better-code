@@ -1,5 +1,5 @@
-import type { OrchestrationV2Run, OrchestrationV2RunStatus, RunId } from "@nowo-code-xd/contracts";
-import { latestExecutedRun } from "@nowo-code-xd/shared/orchestrationV2ThreadError";
+import type { OrchestrationV2Run, OrchestrationV2RunStatus, RunId } from "@better-code/contracts";
+import { latestExecutedRun } from "@better-code/shared/orchestrationV2ThreadError";
 import { mFallback, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@nowo-code-xd/contracts";
+import type { ProviderDriverKind } from "@better-code/contracts";
 
 import type { ModelEsque } from "./providerIconUtils";
 

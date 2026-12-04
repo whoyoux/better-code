@@ -10,7 +10,7 @@ import {
   ProviderInstanceId,
   ThreadId,
   WorktreeMcpHandoffInput,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -385,7 +385,7 @@ const runStatus = (harness: ReturnType<typeof makeHarness>) =>
 
 const decodeHandoffInput = Schema.decodeUnknownEffect(WorktreeMcpHandoffInput);
 
-describe("nowo_worktree_handoff", () => {
+describe("better_worktree_handoff", () => {
   // regression: #22971 a separate send let the detach settle the run before its follow-up existed
   it.effect("commits the continuation with the thread binding", () => {
     const harness = makeHarness();
@@ -687,7 +687,7 @@ describe("nowo_worktree_handoff", () => {
   });
 });
 
-describe("nowo_worktree_status", () => {
+describe("better_worktree_status", () => {
   it.effect("reports an attached thread's worktree and branch", () => {
     const harness = makeHarness({
       thread: {
@@ -708,7 +708,7 @@ describe("nowo_worktree_status", () => {
   });
 });
 
-describe("nowo_worktree_list", () => {
+describe("better_worktree_list", () => {
   const listRefs = (harness: ReturnType<typeof makeHarness>, worktreePath: string | null) =>
     Effect.gen(function* () {
       const service = yield* WorktreeMcpService.WorktreeMcpService;

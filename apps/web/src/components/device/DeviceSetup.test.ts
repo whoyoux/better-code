@@ -1,4 +1,4 @@
-import type { DeviceServiceState } from "@nowo-code-xd/contracts";
+import type { DeviceServiceState } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { deviceHubReadiness, platformSetupStatus } from "./DeviceSetup";

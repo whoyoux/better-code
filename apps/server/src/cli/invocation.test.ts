@@ -1,6 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -31,69 +31,69 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
       Effect.provideService(HostProcess.Environment, { PATH: input.path ?? "", ...input.env }),
     );
 
-  const pathWithNowo = Effect.gen(function* () {
+  const pathWithBetter = Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const bin = yield* fs.makeTempDirectoryScoped();
-    yield* fs.writeFileString(path.join(bin, "nowo"), "#!/bin/sh\n", { mode: 0o755 });
+    yield* fs.writeFileString(path.join(bin, "better"), "#!/bin/sh\n", { mode: 0o755 });
     return bin;
   });
 
   it.effect("keeps a user-installed Node reachable when the command runs under sudo", () =>
     Effect.gen(function* () {
-      const npx = "/home/theo/.npm/_npx/abc/node_modules/nowo/dist/bin.mjs";
+      const npx = "/home/theo/.npm/_npx/abc/node_modules/better/dist/bin.mjs";
       expect(yield* rootCommand({ node: "/usr/bin/node", entry: npx })).toBe(
-        "sudo npx nowo browser setup",
+        "sudo npx better browser setup",
       );
       expect(
         yield* rootCommand({ node: "/home/theo/.nvm/versions/node/v24/bin/node", entry: npx }),
-      ).toBe('sudo env "PATH=$PATH" npx nowo browser setup');
+      ).toBe('sudo env "PATH=$PATH" npx better browser setup');
       expect(
         yield* rootCommand({
           node: "/home/theo/.local/node/bin/node",
-          entry: "/home/theo/.local/lib/node_modules/nowo/dist/bin.mjs",
-          path: yield* pathWithNowo,
+          entry: "/home/theo/.local/lib/node_modules/better/dist/bin.mjs",
+          path: yield* pathWithBetter,
         }),
-      ).toBe('sudo env "PATH=$PATH" nowo browser setup');
+      ).toBe('sudo env "PATH=$PATH" better browser setup');
     }),
   );
 
-  it.effect("keeps the arguments, so root runs setup on the same Nowo home", () =>
+  it.effect("keeps the arguments, so root runs setup on the same Better home", () =>
     Effect.gen(function* () {
-      const args = ["--base-dir", "/srv/nowo home"];
+      const args = ["--base-dir", "/srv/better home"];
       expect(
         yield* rootCommand({
           node: "/home/theo/.local/node/bin/node",
-          entry: "/home/theo/.local/lib/node_modules/nowo/dist/bin.mjs",
-          path: yield* pathWithNowo,
+          entry: "/home/theo/.local/lib/node_modules/better/dist/bin.mjs",
+          path: yield* pathWithBetter,
           args,
         }),
-      ).toBe(`sudo env "PATH=$PATH" nowo browser setup --base-dir '/srv/nowo home'`);
+      ).toBe(`sudo env "PATH=$PATH" better browser setup --base-dir '/srv/better home'`);
       expect(
         yield* rootCommand({
-          node: "/opt/nowo/nowo",
-          entry: "/opt/nowo/nowo",
+          node: "/opt/better/better",
+          entry: "/opt/better/better",
           executable: true,
           args,
         }),
-      ).toBe("sudo /opt/nowo/nowo browser setup --base-dir '/srv/nowo home'");
+      ).toBe("sudo /opt/better/better browser setup --base-dir '/srv/better home'");
     }),
   );
 
-  it.effect("keeps a user-local nowo reachable under sudo with system Node", () =>
+  it.effect("keeps a user-local better reachable under sudo with system Node", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const prefix = yield* fs.makeTempDirectoryScoped();
       const bin = path.join(prefix, "npm bin");
-      const launcher = path.join(bin, "nowo");
+      const launcher = path.join(bin, "better");
       yield* fs.makeDirectory(bin);
       yield* fs.writeFileString(launcher, "#!/bin/sh\n", { mode: 0o755 });
 
       expect(
         yield* rootCommand({
           node: "/usr/bin/node",
-          entry: path.join(prefix, "lib/node_modules/nowo/dist/bin.mjs"),
+          entry: path.join(prefix, "lib/node_modules/better/dist/bin.mjs"),
           path: bin,
           args: ["--base-dir", "/tmp/my home"],
         }),
@@ -101,76 +101,76 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
     }),
   );
 
-  it.effect("names this install's launcher when nowo is not on PATH", () =>
+  it.effect("names this install's launcher when better is not on PATH", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const home = yield* fs.makeTempDirectoryScoped();
-      const shim = path.join(home, ".local bin", "nowo");
+      const shim = path.join(home, ".local bin", "better");
       yield* fs.makeDirectory(path.dirname(shim), { recursive: true });
       yield* fs.writeFileString(shim, "#!/bin/sh\n", { mode: 0o755 });
       const desktop = {
-        node: "/tmp/.mount_Nowoabc/nowocodexd",
-        entry: "/tmp/.mount_Nowoabc/resources/app.asar/apps/server/dist/bin.mjs",
-        env: { NOWOCODEXD_CLI_PATH: shim },
+        node: "/tmp/.mount_Betterabc/bettercode",
+        entry: "/tmp/.mount_Betterabc/resources/app.asar/apps/server/dist/bin.mjs",
+        env: { BETTERCODE_CLI_PATH: shim },
       };
 
       expect(yield* rootCommand(desktop)).toBe(`sudo '${shim}' browser setup`);
 
-      // An unrelated `nowo` on PATH, such as an older npm global, is another install's CLI.
-      expect(yield* rootCommand({ ...desktop, path: yield* pathWithNowo })).toBe(
+      // An unrelated `better` on PATH, such as an older npm global, is another install's CLI.
+      expect(yield* rootCommand({ ...desktop, path: yield* pathWithBetter })).toBe(
         `sudo '${shim}' browser setup`,
       );
 
-      // The link the app installs onto PATH leads to its own launcher, so plain `nowo` is right.
+      // The link the app installs onto PATH leads to its own launcher, so plain `better` is right.
       const linked = yield* fs.makeTempDirectoryScoped();
-      yield* fs.symlink(shim, path.join(linked, "nowo"));
+      yield* fs.symlink(shim, path.join(linked, "better"));
       expect(yield* rootCommand({ ...desktop, path: linked })).toBe(
-        'sudo env "PATH=$PATH" nowo browser setup',
+        'sudo env "PATH=$PATH" better browser setup',
       );
 
       expect(
         yield* rootCommand({
-          node: "/opt/nowo/nowo",
-          entry: "/opt/nowo/nowo",
+          node: "/opt/better/better",
+          entry: "/opt/better/better",
           executable: true,
         }),
-      ).toBe("sudo /opt/nowo/nowo browser setup");
+      ).toBe("sudo /opt/better/better browser setup");
 
       // A standalone executable started directly (systemd, no launcher) is still this install.
       expect(
         yield* rootCommand({
-          node: "/opt/nowo/nowo",
-          entry: "/opt/nowo/nowo",
+          node: "/opt/better/better",
+          entry: "/opt/better/better",
           executable: true,
-          path: yield* pathWithNowo,
+          path: yield* pathWithBetter,
         }),
-      ).toBe("sudo /opt/nowo/nowo browser setup");
+      ).toBe("sudo /opt/better/better browser setup");
 
-      // A global npm launcher runs the downloaded executable; PATH's `nowo` is that launcher.
+      // A global npm launcher runs the downloaded executable; PATH's `better` is that launcher.
       const prefix = path.join(home, "npm");
-      const npmLauncher = path.join(prefix, "lib/node_modules/nowo/bin/nowo.mjs");
+      const npmLauncher = path.join(prefix, "lib/node_modules/better/bin/better.mjs");
       yield* fs.makeDirectory(path.dirname(npmLauncher), { recursive: true });
       yield* fs.makeDirectory(path.join(prefix, "bin"));
       yield* fs.writeFileString(npmLauncher, "", { mode: 0o755 });
       yield* fs.writeFileString(
-        path.join(prefix, "lib/node_modules/nowo/package.json"),
-        `{"name":"nowo","version":"${packageJson.version}"}`,
+        path.join(prefix, "lib/node_modules/better/package.json"),
+        `{"name":"better","version":"${packageJson.version}"}`,
       );
-      yield* fs.symlink(npmLauncher, path.join(prefix, "bin/nowo"));
+      yield* fs.symlink(npmLauncher, path.join(prefix, "bin/better"));
       expect(
         yield* rootCommand({
-          node: "/home/theo/.nowocodexd/runtime/versions/1.0.0/nowo",
-          entry: "/home/theo/.nowocodexd/runtime/versions/1.0.0/nowo",
+          node: "/home/theo/.bettercode/runtime/versions/1.0.0/better",
+          entry: "/home/theo/.bettercode/runtime/versions/1.0.0/better",
           executable: true,
           path: path.join(prefix, "bin"),
-          env: { NOWOCODEXD_NPM_LAUNCHER_PATH: npmLauncher },
+          env: { BETTERCODE_NPM_LAUNCHER_PATH: npmLauncher },
         }),
-      ).toBe('sudo env "PATH=$PATH" nowo browser setup');
+      ).toBe('sudo env "PATH=$PATH" better browser setup');
 
       expect(
-        yield* rootCommand({ ...desktop, env: { NOWOCODEXD_CLI_PATH: path.join(home, "gone") } }),
-      ).toBe('sudo env "PATH=$PATH" nowo browser setup');
+        yield* rootCommand({ ...desktop, env: { BETTERCODE_CLI_PATH: path.join(home, "gone") } }),
+      ).toBe('sudo env "PATH=$PATH" better browser setup');
     }),
   );
 });
@@ -181,60 +181,60 @@ it.layer(NodeServices.layer)("host CLI commands", (it) => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const home = yield* fs.makeTempDirectoryScoped();
-      const shim = path.join(home, "nowo.cmd");
+      const shim = path.join(home, "better.cmd");
       yield* fs.writeFileString(shim, "@echo off\r\n");
       const hostCommand = (platform: NodeJS.Platform, env: Record<string, string>) =>
-        resolveHostCliCommand("doctor", ["--base-dir", "C:\\Users\\Jane Doe\\.nowocodexd"]).pipe(
+        resolveHostCliCommand("doctor", ["--base-dir", "C:\\Users\\Jane Doe\\.bettercode"]).pipe(
           Effect.provideService(
             HostProcess.ExecutablePath,
-            "C:\\Program Files\\Nowo Code\\nowo.exe",
+            "C:\\Program Files\\Better Code\\better.exe",
           ),
           Effect.provideService(HostProcess.Arguments, [
-            "C:\\Program Files\\Nowo Code\\nowo.exe",
-            "C:\\Program Files\\Nowo Code\\resources\\app.asar\\apps\\server\\dist\\bin.mjs",
+            "C:\\Program Files\\Better Code\\better.exe",
+            "C:\\Program Files\\Better Code\\resources\\app.asar\\apps\\server\\dist\\bin.mjs",
           ]),
           Effect.provideService(HostProcess.IsExecutable, false),
           Effect.provideService(HostProcess.Platform, platform),
           Effect.provideService(HostProcess.Environment, { PATH: "", ...env }),
         );
-      expect((yield* hostCommand("win32", { NOWOCODEXD_CLI_PATH: shim })).command).toBe(
-        `& "${shim}" doctor "--base-dir" "C:\\Users\\Jane Doe\\.nowocodexd"`,
+      expect((yield* hostCommand("win32", { BETTERCODE_CLI_PATH: shim })).command).toBe(
+        `& "${shim}" doctor "--base-dir" "C:\\Users\\Jane Doe\\.bettercode"`,
       );
       expect((yield* hostCommand("win32", {})).command).toBe(
-        'nowo doctor "--base-dir" "C:\\Users\\Jane Doe\\.nowocodexd"',
+        'better doctor "--base-dir" "C:\\Users\\Jane Doe\\.bettercode"',
       );
       expect(
         (yield* resolveHostCliCommand("doctor", [
           "--base-dir",
-          "C:\\Nowo\\\u201CArchive\u201D",
+          "C:\\Better\\\u201CArchive\u201D",
         ]).pipe(
           Effect.provideService(HostProcess.Platform, "win32"),
           Effect.provideService(HostProcess.Environment, { PATH: "" }),
-          Effect.provideService(HostProcess.ExecutablePath, "C:\\nowo.exe"),
-          Effect.provideService(HostProcess.Arguments, ["C:\\nowo.exe", "C:\\bin.mjs"]),
+          Effect.provideService(HostProcess.ExecutablePath, "C:\\better.exe"),
+          Effect.provideService(HostProcess.Arguments, ["C:\\better.exe", "C:\\bin.mjs"]),
           Effect.provideService(HostProcess.IsExecutable, false),
         )).command,
-      ).toBe('nowo doctor "--base-dir" "C:\\Nowo\\\u201C\u201CArchive\u201D\u201D"');
-      expect((yield* hostCommand("linux", { NOWOCODEXD_CLI_PATH: shim })).command).toMatch(
-        / doctor --base-dir 'C:\\Users\\Jane Doe\\\.nowocodexd'$/,
+      ).toBe('better doctor "--base-dir" "C:\\Better\\\u201C\u201CArchive\u201D\u201D"');
+      expect((yield* hostCommand("linux", { BETTERCODE_CLI_PATH: shim })).command).toMatch(
+        / doctor --base-dir 'C:\\Users\\Jane Doe\\\.bettercode'$/,
       );
     }),
   );
 
   it.effect.skipIf(HostProcess.Platform.defaultValue() === "win32")(
-    "names the absolute path of a nowo found through a relative PATH entry",
+    "names the absolute path of a better found through a relative PATH entry",
     () =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const bin = yield* fs.makeTempDirectoryScoped();
-        yield* fs.writeFileString(path.join(bin, "nowo"), "#!/bin/sh\n", { mode: 0o755 });
+        yield* fs.writeFileString(path.join(bin, "better"), "#!/bin/sh\n", { mode: 0o755 });
         const hostCommand = (searchPath: string) =>
           resolveHostCliCommand("doctor").pipe(
             Effect.provideService(HostProcess.ExecutablePath, "/usr/bin/node"),
             Effect.provideService(HostProcess.Arguments, [
               "/usr/bin/node",
-              "/opt/nowo/lib/node_modules/nowo/dist/bin.mjs",
+              "/opt/better/lib/node_modules/better/dist/bin.mjs",
             ]),
             Effect.provideService(HostProcess.IsExecutable, false),
             Effect.provideService(HostProcess.Platform, "linux"),
@@ -243,15 +243,15 @@ it.layer(NodeServices.layer)("host CLI commands", (it) => {
 
         // A relative entry was searched from this process's directory, unlike the user's shell.
         expect(yield* hostCommand(path.relative(process.cwd(), bin))).toEqual({
-          command: `${hostShellWord("linux", path.join(bin, "nowo"))} doctor`,
+          command: `${hostShellWord("linux", path.join(bin, "better"))} doctor`,
           launcher: false,
         });
         // An empty entry makes the shell search its own directory first, wherever that is.
         expect(yield* hostCommand(`:${bin}`)).toEqual({
-          command: `${hostShellWord("linux", path.join(bin, "nowo"))} doctor`,
+          command: `${hostShellWord("linux", path.join(bin, "better"))} doctor`,
           launcher: false,
         });
-        expect(yield* hostCommand(bin)).toEqual({ command: "nowo doctor", launcher: false });
+        expect(yield* hostCommand(bin)).toEqual({ command: "better doctor", launcher: false });
       }),
   );
 });
@@ -262,30 +262,30 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      const executable = path.join(root, ".nowocodexd/runtime/versions/1.0.0/nowo");
+      const executable = path.join(root, ".bettercode/runtime/versions/1.0.0/better");
       yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
       yield* fs.writeFileString(executable, "");
       for (const [relative, kind] of [
-        ["npm/_npx/hash/node_modules/nowo/dist/bin.mjs", "npx"],
-        ["npm/_npx/hash/node_modules/nowo/bin/nowo.mjs", "npx"],
-        ["pnpm/dlx/hash/node_modules/nowo/dist/bin.mjs", "pnpm-dlx"],
-        [".bun/install/cache/nowo/dist/bin.mjs", "bunx"],
+        ["npm/_npx/hash/node_modules/better/dist/bin.mjs", "npx"],
+        ["npm/_npx/hash/node_modules/better/bin/better.mjs", "npx"],
+        ["pnpm/dlx/hash/node_modules/better/dist/bin.mjs", "pnpm-dlx"],
+        [".bun/install/cache/better/dist/bin.mjs", "bunx"],
       ] as const) {
         const entry = path.join(root, relative);
         yield* fs.makeDirectory(path.dirname(entry), { recursive: true });
         yield* fs.writeFileString(entry, "");
         yield* fs.writeFileString(
           path.join(path.dirname(entry), "../package.json"),
-          `{"name":"nowo","version":"${packageJson.version}","bin":{"nowo":"./bin/nowo.mjs"}}`,
+          `{"name":"better","version":"${packageJson.version}","bin":{"better":"./bin/better.mjs"}}`,
         );
-        const launchedBy = entry.endsWith("nowo.mjs");
+        const launchedBy = entry.endsWith("better.mjs");
         const installation = yield* resolveServerInstallation.pipe(
           Effect.provideService(HostProcess.Arguments, [launchedBy ? executable : "node", entry]),
           Effect.provideService(HostProcess.ExecutablePath, executable),
           Effect.provideService(HostProcess.IsExecutable, launchedBy),
           Effect.provideService(
             HostProcess.Environment,
-            launchedBy ? { NOWOCODEXD_NPM_LAUNCHER_PATH: entry } : {},
+            launchedBy ? { BETTERCODE_NPM_LAUNCHER_PATH: entry } : {},
           ),
         );
         expect(installation).toEqual({ kind });
@@ -299,15 +299,15 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
       const prefix = path.join(root, "bunx-tools");
-      const packageRoot = path.join(prefix, "lib/node_modules/nowo");
+      const packageRoot = path.join(prefix, "lib/node_modules/better");
       const entry = path.join(packageRoot, "dist/bin.mjs");
-      const globalBin = path.join(prefix, "bin/nowo");
+      const globalBin = path.join(prefix, "bin/better");
       yield* fs.makeDirectory(path.dirname(entry), { recursive: true });
       yield* fs.makeDirectory(path.dirname(globalBin), { recursive: true });
       yield* fs.writeFileString(entry, "");
       yield* fs.writeFileString(
         path.join(packageRoot, "package.json"),
-        '{"name":"nowo","version":"0.0.45","bin":{"nowo":"./dist/bin.mjs"}}',
+        '{"name":"better","version":"0.0.45","bin":{"better":"./dist/bin.mjs"}}',
       );
       const resolve = resolveServerInstallation.pipe(
         Effect.provideService(HostProcess.Arguments, ["node", entry]),
@@ -318,7 +318,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       yield* fs.symlink(entry, globalBin);
       expect(yield* resolve).toEqual({ kind: "npm-global", prefix });
       yield* fs.remove(globalBin);
-      yield* fs.writeFileString(globalBin, "an unrelated nowo command");
+      yield* fs.writeFileString(globalBin, "an unrelated better command");
       expect(yield* resolve).toBeNull();
       expect(yield* resolve.pipe(Effect.provideService(HostProcess.Platform, "win32"))).toBeNull();
     }),
@@ -330,21 +330,21 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
       const prefix = path.join(root, "bunx-tools");
-      const packageRoot = path.join(prefix, "lib/node_modules/nowo");
-      const launcher = path.join(packageRoot, "bin/nowo.mjs");
-      const executable = path.join(root, ".nowocodexd/runtime/versions/1.0.0/nowo");
+      const packageRoot = path.join(prefix, "lib/node_modules/better");
+      const launcher = path.join(packageRoot, "bin/better.mjs");
+      const executable = path.join(root, ".bettercode/runtime/versions/1.0.0/better");
       yield* fs.makeDirectory(path.dirname(launcher), { recursive: true });
       yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
       yield* fs.makeDirectory(path.join(prefix, "bin"));
       yield* fs.writeFileString(launcher, "");
       yield* fs.writeFileString(executable, "");
-      yield* fs.symlink(launcher, path.join(prefix, "bin/nowo"));
+      yield* fs.symlink(launcher, path.join(prefix, "bin/better"));
       const resolve = resolveServerInstallation.pipe(
         Effect.provideService(HostProcess.ExecutablePath, executable),
         Effect.provideService(HostProcess.Arguments, [executable, executable]),
         Effect.provideService(HostProcess.IsExecutable, true),
         Effect.provideService(HostProcess.Platform, "linux"),
-        Effect.provideService(HostProcess.Environment, { NOWOCODEXD_NPM_LAUNCHER_PATH: launcher }),
+        Effect.provideService(HostProcess.Environment, { BETTERCODE_NPM_LAUNCHER_PATH: launcher }),
       );
       for (const [version, expected] of [
         ["0.0.1", null],
@@ -352,7 +352,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       ] as const) {
         yield* fs.writeFileString(
           path.join(packageRoot, "package.json"),
-          `{"name":"nowo","version":"${version}","bin":{"nowo":"./bin/nowo.mjs"}}`,
+          `{"name":"better","version":"${version}","bin":{"better":"./bin/better.mjs"}}`,
         );
         expect(yield* resolve).toEqual(expected);
       }
@@ -364,20 +364,20 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.realPath(yield* fs.makeTempDirectoryScoped());
-      // The install script's launcher names ~/.nowocodexd, which here links to a home elsewhere.
-      const executable = path.join(root, "data/nowo/runtime/versions/1.0.0/nowo");
-      const launcher = path.join(root, "bin/nowo");
-      const copy = path.join(root, "bin/nowo-copy");
+      // The install script's launcher names ~/.bettercode, which here links to a home elsewhere.
+      const executable = path.join(root, "data/better/runtime/versions/1.0.0/better");
+      const launcher = path.join(root, "bin/better");
+      const copy = path.join(root, "bin/better-copy");
       yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
       yield* fs.makeDirectory(path.dirname(launcher), { recursive: true });
       yield* fs.writeFileString(executable, "", { mode: 0o755 });
       yield* fs.writeFileString(copy, "", { mode: 0o755 });
-      yield* fs.symlink(path.join(root, "data/nowo"), path.join(root, ".nowocodexd"));
-      yield* fs.symlink(path.join(root, ".nowocodexd/runtime/versions/1.0.0/nowo"), launcher);
-      // Earlier PATH entries hold a directory and a non-executable file named nowo.
-      yield* fs.makeDirectory(path.join(root, "shadow-dir/nowo"), { recursive: true });
+      yield* fs.symlink(path.join(root, "data/better"), path.join(root, ".bettercode"));
+      yield* fs.symlink(path.join(root, ".bettercode/runtime/versions/1.0.0/better"), launcher);
+      // Earlier PATH entries hold a directory and a non-executable file named better.
+      yield* fs.makeDirectory(path.join(root, "shadow-dir/better"), { recursive: true });
       yield* fs.makeDirectory(path.join(root, "shadow-file"));
-      yield* fs.writeFileString(path.join(root, "shadow-file/nowo"), "");
+      yield* fs.writeFileString(path.join(root, "shadow-file/better"), "");
       const resolve = (invokedAs: string, PATH = "shadow-dir:shadow-file:bin") =>
         resolveServerInstallation.pipe(
           Effect.provideService(HostProcess.ExecutablePath, executable),
@@ -388,10 +388,10 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
           Effect.provideService(HostProcess.HomeDirectory, root),
           Effect.provideService(HostProcess.Platform, "linux"),
         );
-      const baseDir = path.join(root, ".nowocodexd");
+      const baseDir = path.join(root, ".bettercode");
 
-      expect(yield* resolve("nowo")).toEqual({ kind: "nowo-launcher", launcher, baseDir });
-      expect(yield* resolve(launcher)).toEqual({ kind: "nowo-launcher", launcher, baseDir });
+      expect(yield* resolve("better")).toEqual({ kind: "better-launcher", launcher, baseDir });
+      expect(yield* resolve(launcher)).toEqual({ kind: "better-launcher", launcher, baseDir });
       expect(yield* resolve(executable)).toBeNull();
       expect(yield* resolve(copy)).toBeNull();
 
@@ -399,11 +399,11 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       yield* fs.remove(launcher);
       yield* fs.writeFileString(
         launcher,
-        posixLauncherScript(path.join(root, ".nowocodexd/runtime/versions/1.0.0/nowo")),
+        posixLauncherScript(path.join(root, ".bettercode/runtime/versions/1.0.0/better")),
         { mode: 0o755 },
       );
       expect(yield* resolve(executable, path.join(root, "bin"))).toEqual({
-        kind: "nowo-launcher",
+        kind: "better-launcher",
         launcher,
         baseDir,
       });
@@ -416,9 +416,9 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
       for (const relative of [
-        "project/node_modules/nowo/dist/bin.mjs",
+        "project/node_modules/better/dist/bin.mjs",
         "project/apps/server/dist/bin.mjs",
-        ".nowocodexd/runtime/0.0.45/nowo",
+        ".bettercode/runtime/0.0.45/better",
         "missing/dist/bin.mjs",
       ]) {
         const entry = path.join(root, relative);

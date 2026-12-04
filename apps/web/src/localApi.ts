@@ -3,7 +3,7 @@ import type {
   ContextMenuItem,
   ContextMenuSource,
   LocalApi,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { msg } from "gt-react";
 
 import { isWebUrl } from "./browser/webUrl";

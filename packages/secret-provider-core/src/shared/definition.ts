@@ -1,4 +1,4 @@
-import type { SecretProviderKind } from "@nowo-code-xd/contracts";
+import type { SecretProviderKind } from "@better-code/contracts";
 import type * as Schema from "effect/Schema";
 
 /** What clients and the server both need to know about one kind of secret provider. */

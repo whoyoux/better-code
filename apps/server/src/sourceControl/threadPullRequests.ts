@@ -1,8 +1,8 @@
-import { makeThreadPullRequests } from "@nowo-code-xd/source-control-core/shared/threadPullRequests";
+import { makeThreadPullRequests } from "@better-code/source-control-core/shared/threadPullRequests";
 
 import { sourceControlDefinitions } from "./sourceControlDefinitions.ts";
 
-export { visibleThreadPullRequests } from "@nowo-code-xd/shared/threadPullRequests";
+export { visibleThreadPullRequests } from "@better-code/shared/threadPullRequests";
 
 export const {
   normalizeThreadPullRequestKey,

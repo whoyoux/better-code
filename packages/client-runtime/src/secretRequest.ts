@@ -7,8 +7,8 @@ import {
   type SecretRequestAnswerInput,
   type ServerConfig,
   type ServerSettings,
-} from "@nowo-code-xd/contracts";
-import { builtInSecretProviderDefinitions } from "@nowo-code-xd/secret-provider-definitions/registry";
+} from "@better-code/contracts";
+import { builtInSecretProviderDefinitions } from "@better-code/secret-provider-definitions/registry";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { mFallback, msg, type Msg } from "gt-i18n";

@@ -1,4 +1,4 @@
-import type { ThreadId } from "@nowo-code-xd/contracts";
+import type { ThreadId } from "@better-code/contracts";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 
@@ -14,7 +14,7 @@ export class ProviderEventLoggers extends Context.Service<
     readonly native: EventNdjsonLogger | undefined;
     readonly canonical: EventNdjsonLogger | undefined;
   }
->()("@nowo-code-xd/provider-core/server/ProviderEventLoggers") {}
+>()("@better-code/provider-core/server/ProviderEventLoggers") {}
 
 export const NoOpProviderEventLoggers: ProviderEventLoggers["Service"] = {
   native: undefined,

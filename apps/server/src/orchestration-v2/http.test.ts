@@ -15,9 +15,9 @@ import {
   OrchestrationV2ThreadTranscript,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { expect, it } from "@effect/vitest";
-import { threadTranscriptHeader } from "@nowo-code-xd/shared/threadTranscript";
+import { threadTranscriptHeader } from "@better-code/shared/threadTranscript";
 import * as Effect from "effect/Effect";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";

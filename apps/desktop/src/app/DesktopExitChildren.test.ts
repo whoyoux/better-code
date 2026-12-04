@@ -47,8 +47,8 @@ describe.runIf(NodeFS.existsSync("/proc/self/task"))("stopChildProcessesBeforeEx
       return child;
     };
     // Chromium rewrites a zygote's argv into one space-separated title.
-    const zygote = await spawnTitled("/opt/Nowo Code/nowocodexd --type=zygote --no-sandbox");
-    const utility = await spawnTitled("/opt/Nowo Code/nowocodexd --type=utility");
+    const zygote = await spawnTitled("/opt/Better Code/bettercode --type=zygote --no-sandbox");
+    const utility = await spawnTitled("/opt/Better Code/bettercode --type=utility");
     try {
       stopZygotesBeforeExit(process.pid);
 

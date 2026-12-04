@@ -2,11 +2,11 @@ import {
   AuthTerminalOperateScope,
   AuthTerminalReadScope,
   type ScopedThreadRef,
-} from "@nowo-code-xd/contracts";
-import { scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
-import { isAtomCommandInterrupted } from "@nowo-code-xd/client-runtime/state/runtime";
-import { projectScriptCwd, projectScriptRuntimeEnv } from "@nowo-code-xd/shared/projectScripts";
-import { nextTerminalId } from "@nowo-code-xd/shared/terminalLabels";
+} from "@better-code/contracts";
+import { scopeProjectRef } from "@better-code/client-runtime/environment";
+import { isAtomCommandInterrupted } from "@better-code/client-runtime/state/runtime";
+import { projectScriptCwd, projectScriptRuntimeEnv } from "@better-code/shared/projectScripts";
+import { nextTerminalId } from "@better-code/shared/terminalLabels";
 import { useComposerDraftStore } from "../../composerDraftStore";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { randomUUID } from "~/lib/utils";

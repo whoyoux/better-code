@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Renders every Nowo Code app icon from the vector mark below: the macOS, Linux,
+// Renders every Better Code app icon from the vector mark below: the macOS, Linux,
 // Windows and web exports in assets/, the Icon Composer layers, and the web
 // favicons in apps/web/public. Run `vp run icons:generate` after changing the mark.
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
@@ -29,7 +29,7 @@ const PALETTES = {
 type Brand = keyof typeof PALETTES;
 
 const FILE_PREFIX: Record<Brand, string> = {
-  prod: "nowo-black",
+  prod: "better-black",
   dev: "blueprint",
   nightly: "nightly",
 };

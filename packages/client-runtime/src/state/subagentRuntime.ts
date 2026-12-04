@@ -6,11 +6,11 @@ import type {
   OrchestrationV2Subagent,
   OrchestrationV2SubagentWorkflow,
   OrchestrationV2TurnItem,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   isOrchestrationV2WorkActive,
   isProviderNativeSubagentThread,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { mFallback, msg, plural, part } from "gt-i18n";
 import type { M } from "gt-i18n";
 

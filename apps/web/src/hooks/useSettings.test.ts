@@ -1,5 +1,5 @@
-import { DEFAULT_SERVER_SETTINGS, ProviderInstanceId } from "@nowo-code-xd/contracts";
-import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@nowo-code-xd/contracts/settings";
+import { DEFAULT_SERVER_SETTINGS, ProviderInstanceId } from "@better-code/contracts";
+import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@better-code/contracts/settings";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 const persistenceMocks = vi.hoisted(() => ({
@@ -21,7 +21,7 @@ import {
   persistClientSettingsUpdate,
   prepareModelPreferencesPatch,
 } from "./useSettings";
-import { applyServerSettingsPatch } from "@nowo-code-xd/shared/serverSettings";
+import { applyServerSettingsPatch } from "@better-code/shared/serverSettings";
 
 beforeEach(() => {
   persistenceMocks.getClientSettings.mockReset().mockResolvedValue(null);
@@ -204,7 +204,7 @@ describe("persistClientSettingsPatch", () => {
       const otherTabSettings = { ...DEFAULT_CLIENT_SETTINGS, timestampFormat: "12-hour" as const };
       persistenceMocks.getClientSettings.mockResolvedValue(otherTabSettings);
       window.dispatchEvent(
-        Object.assign(new Event("storage"), { key: "nowocodexd:client-settings:v1" }),
+        Object.assign(new Event("storage"), { key: "bettercode:client-settings:v1" }),
       );
 
       await persistClientSettingsPatch({ wordWrap: false });

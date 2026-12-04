@@ -1,4 +1,4 @@
-import type { DesktopBridge } from "@nowo-code-xd/contracts";
+import type { DesktopBridge } from "@better-code/contracts";
 import { afterEach, describe, expect, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -52,7 +52,7 @@ describe("primary environment HTTP layer", { concurrent: false }, () => {
     Object.defineProperty(globalThis, "window", {
       configurable: true,
       value: {
-        location: { origin: "nowocodexd://app" },
+        location: { origin: "bettercode://app" },
         desktopBridge: {
           getLocalEnvironmentBootstrap: () => ({
             label: "Local environment",

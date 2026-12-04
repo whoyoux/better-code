@@ -1,6 +1,6 @@
-import { isWindowsAbsolutePath } from "@nowo-code-xd/shared/path";
+import { isWindowsAbsolutePath } from "@better-code/shared/path";
 
-import { safeDecodeURIComponent } from "@nowo-code-xd/shared/markdownLinks";
+import { safeDecodeURIComponent } from "@better-code/shared/markdownLinks";
 
 export type MediaReference =
   | {

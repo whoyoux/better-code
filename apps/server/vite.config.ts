@@ -28,21 +28,21 @@ const buildVersion =
 const cliBuildChannel = /^[^-+]+-(?:nightly|preview)\./.test(buildVersion) ? "nightly" : "latest";
 // Official release workflows set the telemetry channel; local builds and forks use "dev".
 const TELEMETRY_CHANNELS = ["stable", "nightly", "preview", "dev"];
-const telemetryChannel = process.env.NOWOCODEXD_TELEMETRY_CHANNEL?.trim() || "dev";
+const telemetryChannel = process.env.BETTERCODE_TELEMETRY_CHANNEL?.trim() || "dev";
 if (!TELEMETRY_CHANNELS.includes(telemetryChannel)) {
   throw new Error(
-    `NOWOCODEXD_TELEMETRY_CHANNEL must be one of ${TELEMETRY_CHANNELS.join(", ")}, got "${telemetryChannel}".`,
+    `BETTERCODE_TELEMETRY_CHANNEL must be one of ${TELEMETRY_CHANNELS.join(", ")}, got "${telemetryChannel}".`,
   );
 }
 
 // tsdown SEA needs one chunk (sourcemaps count) and Node >=25.7, so package separately.
-// "bundle" emits the embedded CLI. "1" builds dist-exe/nowo from the bootstrap.
+// "bundle" emits the embedded CLI. "1" builds dist-exe/better from the bootstrap.
 // TEMPORARY one-time Node fix. Remove when fixed: https://github.com/nodejs/node/issues/67048
 // "bootstrap" stops at bin.mjs for scripts/cli.ts to inject (linux-arm64).
-const packMode = process.env.NOWOCODEXD_PACK_EXE;
+const packMode = process.env.BETTERCODE_PACK_EXE;
 const packBootstrap = packMode === "1" || packMode === "bootstrap";
 const packExecutable = packBootstrap || packMode === "bundle";
-const cliAssetDir = process.env.NOWOCODEXD_CLI_ASSET_DIR ?? "";
+const cliAssetDir = process.env.BETTERCODE_CLI_ASSET_DIR ?? "";
 if (packExecutable && !cliAssetDir) throw new Error("Build the executable with build:exe.");
 // TEMPORARY one-time Node fix. Remove when fixed: https://github.com/nodejs/node/issues/67048
 // No linux-arm64: --build-sea output cannot load on 16/64 KiB page kernels, so it builds natively.
@@ -53,7 +53,7 @@ const SEA_TARGETS = {
   "win-arm64": { platform: "win", arch: "arm64" },
   "win-x64": { platform: "win", arch: "x64" },
 } as const;
-const packExecutableTarget = process.env.NOWOCODEXD_PACK_EXE_TARGET?.trim();
+const packExecutableTarget = process.env.BETTERCODE_PACK_EXE_TARGET?.trim();
 const cliNodeVersion = rootPackageJson.engines.node;
 if (packExecutable && !packExecutableTarget && process.versions.node !== cliNodeVersion) {
   throw new Error(
@@ -62,7 +62,7 @@ if (packExecutable && !packExecutableTarget && process.versions.node !== cliNode
 }
 if (packExecutableTarget && !Object.hasOwn(SEA_TARGETS, packExecutableTarget)) {
   throw new Error(
-    `NOWOCODEXD_PACK_EXE_TARGET must be one of ${Object.keys(SEA_TARGETS).join(", ")}, got "${packExecutableTarget}".`,
+    `BETTERCODE_PACK_EXE_TARGET must be one of ${Object.keys(SEA_TARGETS).join(", ")}, got "${packExecutableTarget}".`,
   );
 }
 const packExecutableTargets = packExecutableTarget
@@ -87,7 +87,7 @@ export default mergeConfig(
       tasks: {
         build: {
           command: "node scripts/cli.ts build",
-          dependsOn: ["@nowo-code-xd/web#build"],
+          dependsOn: ["@better-code/web#build"],
           cache: false,
         },
         // A local tsbuildinfo is leftover build state, not a typecheck input.
@@ -101,7 +101,7 @@ export default mergeConfig(
       plugins: [
         {
           // Every server module reads its version from this manifest import.
-          name: "nowocodexd:build-version",
+          name: "bettercode:build-version",
           load(id) {
             if (NodePath.resolve(id) !== serverManifestPath) return;
             return {
@@ -125,7 +125,7 @@ export default mergeConfig(
       ...(packMode === "1"
         ? {
             exe: {
-              fileName: "nowo",
+              fileName: "better",
               outDir: "dist-exe",
               ...(packExecutableTargets ? { targets: packExecutableTargets } : {}),
               // Node SEA useCodeCache breaks import(), which the server needs.
@@ -151,23 +151,23 @@ export default mergeConfig(
         js: "#!/usr/bin/env node\n",
       },
       define: {
-        __NOWOCODEXD_BUILD_CHANNEL__: JSON.stringify(cliBuildChannel),
-        __NOWOCODEXD_TELEMETRY_CHANNEL__: JSON.stringify(telemetryChannel),
-        __NOWOCODEXD_BUILD_RELAY_URL__: JSON.stringify(repoEnv.NOWOCODEXD_RELAY_URL?.trim() ?? ""),
-        __NOWOCODEXD_BUILD_CLERK_PUBLISHABLE_KEY__: JSON.stringify(
-          repoEnv.NOWOCODEXD_CLERK_PUBLISHABLE_KEY?.trim() ?? "",
+        __BETTERCODE_BUILD_CHANNEL__: JSON.stringify(cliBuildChannel),
+        __BETTERCODE_TELEMETRY_CHANNEL__: JSON.stringify(telemetryChannel),
+        __BETTERCODE_BUILD_RELAY_URL__: JSON.stringify(repoEnv.BETTERCODE_RELAY_URL?.trim() ?? ""),
+        __BETTERCODE_BUILD_CLERK_PUBLISHABLE_KEY__: JSON.stringify(
+          repoEnv.BETTERCODE_CLERK_PUBLISHABLE_KEY?.trim() ?? "",
         ),
-        __NOWOCODEXD_BUILD_CLERK_CLI_OAUTH_CLIENT_ID__: JSON.stringify(
-          repoEnv.NOWOCODEXD_CLERK_CLI_OAUTH_CLIENT_ID?.trim() ?? "",
+        __BETTERCODE_BUILD_CLERK_CLI_OAUTH_CLIENT_ID__: JSON.stringify(
+          repoEnv.BETTERCODE_CLERK_CLI_OAUTH_CLIENT_ID?.trim() ?? "",
         ),
-        __NOWOCODEXD_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__: JSON.stringify(
-          repoEnv.NOWOCODEXD_RELAY_CLIENT_OTLP_TRACES_URL?.trim() ?? "",
+        __BETTERCODE_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__: JSON.stringify(
+          repoEnv.BETTERCODE_RELAY_CLIENT_OTLP_TRACES_URL?.trim() ?? "",
         ),
-        __NOWOCODEXD_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__: JSON.stringify(
-          repoEnv.NOWOCODEXD_RELAY_CLIENT_OTLP_TRACES_DATASET?.trim() ?? "",
+        __BETTERCODE_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__: JSON.stringify(
+          repoEnv.BETTERCODE_RELAY_CLIENT_OTLP_TRACES_DATASET?.trim() ?? "",
         ),
-        __NOWOCODEXD_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__: JSON.stringify(
-          repoEnv.NOWOCODEXD_RELAY_CLIENT_OTLP_TRACES_TOKEN?.trim() ?? "",
+        __BETTERCODE_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__: JSON.stringify(
+          repoEnv.BETTERCODE_RELAY_CLIENT_OTLP_TRACES_TOKEN?.trim() ?? "",
         ),
       },
     },

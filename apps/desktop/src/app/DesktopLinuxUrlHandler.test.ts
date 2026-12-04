@@ -1,6 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -36,11 +36,11 @@ const makeEnvironment = (path: Path.Path, overrides: Record<string, unknown> = {
     platform: "linux",
     isPackaged: true,
     isDevelopment: false,
-    displayName: "Nowo Code (Alpha)",
-    linuxDesktopEntryName: "dev.whxx.NowoCode.desktop",
+    displayName: "Better Code (Alpha)",
+    linuxDesktopEntryName: "dev.whxx.BetterCode.desktop",
     linuxApplicationsDir: "/home/alice/.local/share/applications",
     desktopLauncherPath: Option.none(),
-    appImagePath: Option.some("/home/alice/Applications/Nowo-Code.AppImage"),
+    appImagePath: Option.some("/home/alice/Applications/Better-Code.AppImage"),
     path,
     ...overrides,
   } as unknown as DesktopEnvironment.DesktopEnvironment["Service"]);
@@ -189,50 +189,54 @@ const emptyRecording = (): RecordedRegistration => ({
 describe("DesktopLinuxUrlHandler", () => {
   it("renders a scheme-handler desktop entry with freedesktop Exec quoting", () => {
     const entry = DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
-      displayName: "Nowo Code (Nightly)",
-      execTarget: '/home/al ice/Apps/Nowo "100%" $HOME\\x.AppImage',
-      scheme: "nowocodexd",
-      iconPath: "/home/al ice/icons/Nowo\\x.png",
+      displayName: "Better Code (Nightly)",
+      execTarget: '/home/al ice/Apps/Better "100%" $HOME\\x.AppImage',
+      scheme: "bettercode",
+      iconPath: "/home/al ice/icons/Better\\x.png",
     });
 
     assert.include(entry, "[Desktop Entry]");
-    assert.include(entry, "Name=Nowo Code (Nightly)");
+    assert.include(entry, "Name=Better Code (Nightly)");
     assert.include(
       entry,
-      'Exec="/home/al ice/Apps/Nowo \\\\"100%%\\\\" \\\\$HOME\\\\\\\\x.AppImage" %U',
+      'Exec="/home/al ice/Apps/Better \\\\"100%%\\\\" \\\\$HOME\\\\\\\\x.AppImage" %U',
     );
     assert.include(entry, "NoDisplay=true");
     assert.notInclude(entry, "StartupWMClass=");
-    assert.include(entry, "MimeType=x-scheme-handler/nowocodexd;");
-    assert.include(entry, "Icon=/home/al ice/icons/Nowo\\\\x.png");
+    assert.include(entry, "MimeType=x-scheme-handler/bettercode;");
+    assert.include(entry, "Icon=/home/al ice/icons/Better\\\\x.png");
   });
 
   it.each([
-    { from: "Nowo-Code-0.1.8-x86_64.AppImage", to: "Nowo-Code-x86_64.AppImage", restored: true },
     {
-      from: "Nowo-Code-0.1.9-nightly.20261110.4449-arm64.AppImage",
-      to: "Nowo-Code-Nightly-arm64.AppImage",
+      from: "Better-Code-0.1.8-x86_64.AppImage",
+      to: "Better-Code-x86_64.AppImage",
       restored: true,
     },
     {
-      from: "Nowo-Code-0.1.8-x86_64.AppImage",
-      to: "Nowo-Code-0.1.9-x86_64.AppImage",
+      from: "Better-Code-0.1.9-nightly.20261110.4449-arm64.AppImage",
+      to: "Better-Code-Nightly-arm64.AppImage",
+      restored: true,
+    },
+    {
+      from: "Better-Code-0.1.8-x86_64.AppImage",
+      to: "Better-Code-0.1.9-x86_64.AppImage",
       restored: false,
     },
-    { from: "nowocodexd.AppImage", to: "Nowo-Code-x86_64.AppImage", restored: false },
-    { from: "Nowo-Code-x86_64.AppImage", to: "Nowo-Code-x86_64.AppImage", restored: false },
+    { from: "bettercode.AppImage", to: "Better-Code-x86_64.AppImage", restored: false },
+    { from: "Better-Code-x86_64.AppImage", to: "Better-Code-x86_64.AppImage", restored: false },
     {
-      from: "../Nowo-Code-0.1.8-x86_64.AppImage",
-      to: "Nowo-Code-x86_64.AppImage",
+      from: "../Better-Code-0.1.8-x86_64.AppImage",
+      to: "Better-Code-x86_64.AppImage",
       restored: false,
     },
   ])("finds the launch path an update from $from to $to removed", ({ from, to, restored }) => {
     for (const dir of ["/home/alice/Applications", '/home/al ice/My "100%" $Apps\\x']) {
       const previous = dir + "/" + from;
       const previousEntry = DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
-        displayName: "Nowo Code",
+        displayName: "Better Code",
         execTarget: previous,
-        scheme: "nowocodexd",
+        scheme: "bettercode",
       });
       assert.equal(
         DesktopLinuxUrlHandler.replacedVersionedAppImagePath({
@@ -256,13 +260,13 @@ describe("DesktopLinuxUrlHandler", () => {
         assert.equal(recorded.files.length, 1);
         assert.equal(
           recorded.files[0]?.path,
-          "/home/alice/.local/share/applications/dev.whxx.NowoCode.desktop",
+          "/home/alice/.local/share/applications/dev.whxx.BetterCode.desktop",
         );
         assert.include(
           recorded.files[0]?.content,
-          "Exec=/home/alice/Applications/Nowo-Code.AppImage %U",
+          "Exec=/home/alice/Applications/Better-Code.AppImage %U",
         );
-        assert.include(recorded.files[0]?.content, "MimeType=x-scheme-handler/nowocodexd;");
+        assert.include(recorded.files[0]?.content, "MimeType=x-scheme-handler/bettercode;");
         assert.deepEqual(recorded.commands, [
           {
             command: "update-desktop-database",
@@ -270,7 +274,7 @@ describe("DesktopLinuxUrlHandler", () => {
           },
           {
             command: "xdg-mime",
-            args: ["default", "dev.whxx.NowoCode.desktop", "x-scheme-handler/nowocodexd"],
+            args: ["default", "dev.whxx.BetterCode.desktop", "x-scheme-handler/bettercode"],
           },
         ]);
       });
@@ -286,10 +290,10 @@ describe("DesktopLinuxUrlHandler", () => {
       assert.include(
         recorded.files[0]?.content,
         DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
-          displayName: "Nowo Code (Alpha)",
+          displayName: "Better Code (Alpha)",
           execTarget: process.execPath,
-          scheme: "nowocodexd",
-          iconPath: "/home/alice/.local/share/icons/dev.whxx.NowoCode.desktop.png",
+          scheme: "bettercode",
+          iconPath: "/home/alice/.local/share/icons/dev.whxx.BetterCode.desktop.png",
         }),
       );
     });
@@ -300,10 +304,10 @@ describe("DesktopLinuxUrlHandler", () => {
 
     return Effect.gen(function* () {
       yield* runRegister(recorded, {
-        environment: { desktopLauncherPath: Option.some("/opt/Nowo Code/nowocodexd") },
+        environment: { desktopLauncherPath: Option.some("/opt/Better Code/bettercode") },
       });
 
-      assert.include(recorded.files[0]?.content, 'Exec="/opt/Nowo Code/nowocodexd" %U');
+      assert.include(recorded.files[0]?.content, 'Exec="/opt/Better Code/bettercode" %U');
     });
   });
 
@@ -313,10 +317,10 @@ describe("DesktopLinuxUrlHandler", () => {
     return Effect.gen(function* () {
       yield* runRegister(recorded, {
         existingEntry: DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
-          displayName: "Nowo Code (Alpha)",
-          execTarget: "/home/alice/Applications/Nowo-Code.AppImage",
-          scheme: "nowocodexd",
-          iconPath: "/home/alice/.local/share/icons/dev.whxx.NowoCode.desktop.png",
+          displayName: "Better Code (Alpha)",
+          execTarget: "/home/alice/Applications/Better-Code.AppImage",
+          scheme: "bettercode",
+          iconPath: "/home/alice/.local/share/icons/dev.whxx.BetterCode.desktop.png",
         }),
       });
 
@@ -329,7 +333,7 @@ describe("DesktopLinuxUrlHandler", () => {
         },
         {
           command: "xdg-mime",
-          args: ["default", "dev.whxx.NowoCode.desktop", "x-scheme-handler/nowocodexd"],
+          args: ["default", "dev.whxx.BetterCode.desktop", "x-scheme-handler/bettercode"],
         },
       ]);
     });
@@ -337,14 +341,14 @@ describe("DesktopLinuxUrlHandler", () => {
 
   it.effect("installs a persistent icon even when the desktop entry is already current", () => {
     const recorded = emptyRecording();
-    const iconPath = "/home/alice/.local/share/icons/dev.whxx.NowoCode.desktop.png";
+    const iconPath = "/home/alice/.local/share/icons/dev.whxx.BetterCode.desktop.png";
     return Effect.gen(function* () {
       yield* runRegister(recorded, {
-        iconSource: "/tmp/.mount_Nowo/resources/icon.png",
+        iconSource: "/tmp/.mount_Better/resources/icon.png",
         existingEntry: DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
-          displayName: "Nowo Code (Alpha)",
-          execTarget: "/home/alice/Applications/Nowo-Code.AppImage",
-          scheme: "nowocodexd",
+          displayName: "Better Code (Alpha)",
+          execTarget: "/home/alice/Applications/Better-Code.AppImage",
+          scheme: "bettercode",
           iconPath,
         }),
       });
@@ -359,7 +363,7 @@ describe("DesktopLinuxUrlHandler", () => {
     const recorded = emptyRecording();
     return Effect.gen(function* () {
       yield* runRegister(recorded, {
-        iconSource: "/tmp/.mount_Nowo/resources/icon.png",
+        iconSource: "/tmp/.mount_Better/resources/icon.png",
         iconWriteError: PlatformError.systemError({
           _tag: "PermissionDenied",
           module: "FileSystem",
@@ -384,14 +388,14 @@ describe("DesktopLinuxUrlHandler", () => {
       yield* runRegister(unpackaged, {
         environment: {
           isPackaged: false,
-          linuxDesktopEntryName: "dev.whxx.NowoCode.Development.desktop",
+          linuxDesktopEntryName: "dev.whxx.BetterCode.Development.desktop",
         },
       });
 
       assert.deepEqual(nonLinux.files, []);
       assert.equal(
         unpackaged.files[0]?.path,
-        "/home/alice/.local/share/applications/dev.whxx.NowoCode.Development.desktop",
+        "/home/alice/.local/share/applications/dev.whxx.BetterCode.Development.desktop",
       );
       assert.deepEqual(unpackaged.commands, []);
     });
@@ -411,7 +415,7 @@ describe("DesktopLinuxUrlHandler", () => {
           module: "FileSystem",
           method: "writeFileString",
           description: "read-only filesystem",
-          pathOrDescriptor: "/home/alice/.local/share/applications/dev.whxx.NowoCode.desktop",
+          pathOrDescriptor: "/home/alice/.local/share/applications/dev.whxx.BetterCode.desktop",
         }),
       });
 
@@ -594,7 +598,7 @@ const themeIconFixture = (source: Uint8Array) =>
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-theme-icons-" });
+    const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "better-theme-icons-" });
     yield* fileSystem.makeDirectory(path.join(root, "resources", "icons"), { recursive: true });
     yield* fileSystem.writeFile(path.join(root, "resources", "icons", "256x256.png"), source);
     const hicolorDir = path.join(root, "icons", "hicolor");
@@ -626,17 +630,17 @@ it.layer(NodeServices.layer)("DesktopLinuxUrlHandler theme icons", (it) => {
 
       yield* registerWithRealFileSystem(run);
       assert.deepEqual([...(yield* fileSystem.readDirectory(fixture.appsDir))].sort(), [
-        "dev.whxx.NowoCode.png",
-        "dev.whxx.nowocodexd.png",
+        "dev.whxx.BetterCode.png",
+        "dev.whxx.bettercode.png",
       ]);
-      for (const name of ["dev.whxx.nowocodexd", "dev.whxx.NowoCode"]) {
+      for (const name of ["dev.whxx.bettercode", "dev.whxx.BetterCode"]) {
         const target = path.join(fixture.appsDir, `${name}.png`);
         assert.deepEqual([...(yield* fileSystem.readFile(target))], [...icon]);
         yield* fileSystem.utimes(target, fixture.pastSeconds, fixture.pastSeconds);
       }
 
       yield* registerWithRealFileSystem(run);
-      for (const name of ["dev.whxx.nowocodexd", "dev.whxx.NowoCode"]) {
+      for (const name of ["dev.whxx.bettercode", "dev.whxx.BetterCode"]) {
         const info = yield* fileSystem.stat(path.join(fixture.appsDir, `${name}.png`));
         assert.equal(Option.getOrThrow(info.mtime).getTime(), fixture.pastSeconds * 1000);
       }
@@ -651,8 +655,8 @@ it.layer(NodeServices.layer)("DesktopLinuxUrlHandler theme icons", (it) => {
       const path = yield* Path.Path;
       const fixture = yield* themeIconFixture(new Uint8Array([1, 2, 3]));
       yield* fixture.seedCache;
-      const lower = path.join(fixture.appsDir, "dev.whxx.nowocodexd.png");
-      const upper = path.join(fixture.appsDir, "dev.whxx.NowoCode.png");
+      const lower = path.join(fixture.appsDir, "dev.whxx.bettercode.png");
+      const upper = path.join(fixture.appsDir, "dev.whxx.BetterCode.png");
       yield* fileSystem.writeFile(lower, new Uint8Array([3, 2, 1]));
       yield* fileSystem.writeFile(upper, new Uint8Array([1, 2, 3]));
       for (const target of [lower, upper]) {
@@ -693,7 +697,9 @@ it.layer(NodeServices.layer)("DesktopLinuxUrlHandler theme icons", (it) => {
 
       yield* registerWithRealFileSystem(run);
 
-      assert.isTrue(yield* fileSystem.exists(path.join(fixture.appsDir, "dev.whxx.NowoCode.png")));
+      assert.isTrue(
+        yield* fileSystem.exists(path.join(fixture.appsDir, "dev.whxx.BetterCode.png")),
+      );
       assert.equal(iconCacheRuns(run), 1);
     }),
   );

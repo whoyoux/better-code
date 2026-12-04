@@ -1,8 +1,8 @@
-import { WS_METHODS } from "@nowo-code-xd/contracts";
+import { WS_METHODS } from "@better-code/contracts";
 import {
   createEnvironmentRpcCommand,
   createEnvironmentRpcQueryAtomFamily,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

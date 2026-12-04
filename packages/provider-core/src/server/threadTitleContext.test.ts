@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
-import { ChatAttachmentId } from "@nowo-code-xd/contracts";
-import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@nowo-code-xd/shared/composerContextReferences";
+import { ChatAttachmentId } from "@better-code/contracts";
+import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@better-code/shared/composerContextReferences";
 import { formatThreadTitleContext, limitTitleMessage } from "./threadTitleContext.ts";
 
 describe("thread title context", () => {

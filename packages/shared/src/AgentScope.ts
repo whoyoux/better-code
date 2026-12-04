@@ -42,7 +42,7 @@ export interface AgentScopeShape {
 }
 
 export interface AgentControlGroups {
-  /** Relative to the cgroup root, such as `/user.slice/.../app-nowocodexd-agents.slice`. */
+  /** Relative to the cgroup root, such as `/user.slice/.../app-bettercode-agents.slice`. */
   readonly slice: string;
   readonly scopes: ReadonlyArray<{
     readonly path: string;
@@ -62,7 +62,7 @@ export interface AgentScopeCommand {
   readonly shell?: string | undefined;
 }
 
-export const AgentScope = Context.Reference<AgentScopeShape>("@nowo-code-xd/shared/AgentScope", {
+export const AgentScope = Context.Reference<AgentScopeShape>("@better-code/shared/AgentScope", {
   defaultValue: () => ({
     wrap: ({ command, args }) => Effect.succeed({ command, args }),
     oomKilled: () => Effect.succeed(false),
@@ -74,7 +74,7 @@ export const AgentScope = Context.Reference<AgentScopeShape>("@nowo-code-xd/shar
 });
 
 export const AgentScopeThreadId = Context.Reference<string | undefined>(
-  "@nowo-code-xd/shared/AgentScope/ThreadId",
+  "@better-code/shared/AgentScope/ThreadId",
   { defaultValue: () => undefined },
 );
 
@@ -125,14 +125,14 @@ export function agentScopeCommand(input: {
 }): AgentScopeCommand {
   const { command, args, scope, shell = DEFAULT_SHELL } = input;
   if (scope === undefined) {
-    return { command: shell, args: ["-c", LAUNCH_SCRIPT, "nowo-agent", command, ...args], shell };
+    return { command: shell, args: ["-c", LAUNCH_SCRIPT, "better-agent", command, ...args], shell };
   }
   return {
     command: shell,
     args: [
       "-c",
       SCOPED_LAUNCH_SCRIPT,
-      "nowo-agent",
+      "better-agent",
       scope.runtimeDir,
       scope.systemdRun,
       "--user",

@@ -15,11 +15,11 @@ import {
   SystemSettingsPaneSchema,
   type DesktopEnvironmentBootstrap,
   type PickedThemeFile,
-} from "@nowo-code-xd/contracts";
-import { PROJECT_FAVICON_EXTENSIONS } from "@nowo-code-xd/shared/projectFavicon";
-import { resolveEditorCommand } from "@nowo-code-xd/shared/editor";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { isRelayTracingEnabled } from "@nowo-code-xd/shared/otelEnvironment";
+} from "@better-code/contracts";
+import { PROJECT_FAVICON_EXTENSIONS } from "@better-code/shared/projectFavicon";
+import { resolveEditorCommand } from "@better-code/shared/editor";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { isRelayTracingEnabled } from "@better-code/shared/otelEnvironment";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Effect from "effect/Effect";

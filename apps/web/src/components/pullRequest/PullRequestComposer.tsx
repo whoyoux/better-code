@@ -1,5 +1,5 @@
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
-import type { EnvironmentId, PullRequestDetailView, PullRequestRef } from "@nowo-code-xd/contracts";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
+import type { EnvironmentId, PullRequestDetailView, PullRequestRef } from "@better-code/contracts";
 import { MessageSquareIcon, Trash2Icon, XIcon } from "lucide-react";
 import { T, useGT, plural, part, select } from "gt-react";
 import { useRef, useState } from "react";

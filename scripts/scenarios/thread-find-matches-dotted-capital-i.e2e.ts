@@ -1,18 +1,18 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Find in thread matches İstanbul with istanbul",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
-    const project = await nowo.project("demo");
-    const thread = await nowo.thread({
+  async ({ better, app, screen, browser }) => {
+    const project = await better.project("demo");
+    const thread = await better.thread({
       project,
       title: "Travel notes",
       messages: ["Travel notes for İstanbul"],
     });
-    await nowo.open(thread);
+    await better.open(thread);
     await screen.getByRole("button", /^Agent Travel notes for İstanbul/).tap();
     await browser
       .locator("[data-user-message-body]")

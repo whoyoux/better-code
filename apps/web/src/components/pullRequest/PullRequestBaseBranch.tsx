@@ -1,4 +1,4 @@
-import type { PullRequestUpdateMethod } from "@nowo-code-xd/contracts";
+import type { PullRequestUpdateMethod } from "@better-code/contracts";
 import { T, useGT, plural, part } from "gt-react";
 import { TriangleAlertIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";

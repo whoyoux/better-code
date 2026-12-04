@@ -4,7 +4,7 @@ import type {
   AuthConnectDevice,
   AuthConnectDeviceRequest,
   AuthPairingLink,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 
 import type { IssuedBearerSession, IssuedPairingLink } from "./auth/EnvironmentAuth.ts";
@@ -230,7 +230,7 @@ export function formatConnectDeviceList(
         (request) => `  ${request.verificationCode}  ${describe(request.client)}`,
       ),
       "",
-      devices.trusted.length === 0 ? "No trusted Nowo Connect devices." : "Trusted:",
+      devices.trusted.length === 0 ? "No trusted Better Connect devices." : "Trusted:",
       ...devices.trusted.map(
         (device) =>
           `  ${device.verificationCode}  ${describe(device.client)}  since ${toIsoString(device.approvedAt)}`,

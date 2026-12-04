@@ -210,15 +210,15 @@ describe("acpProviderOptionDescriptors", () => {
     ]);
   });
 
-  it("keeps an empty choice distinct from a literal _nowo/empty value", () => {
-    const values = ["", "_nowo/empty", "_nowo/empty/literal"];
+  it("keeps an empty choice distinct from a literal _better/empty value", () => {
+    const values = ["", "_better/empty", "_better/empty/literal"];
     const [descriptor] = acpProviderOptionDescriptors({
       configOptions: [
         {
           id: "setting",
           name: "Setting",
           type: "select",
-          currentValue: "_nowo/empty",
+          currentValue: "_better/empty",
           options: values.map((value) => ({ value, name: value ? " " : "Auto" })),
         },
       ],
@@ -227,9 +227,9 @@ describe("acpProviderOptionDescriptors", () => {
 
     expect(descriptor).toMatchObject({
       options: [
-        { id: "_nowo/empty", label: "Auto" },
-        { id: ACP_LITERAL_EMPTY_OPTION_VALUE, label: "_nowo/empty" },
-        { id: "_nowo/empty/literal", label: "_nowo/empty/literal" },
+        { id: "_better/empty", label: "Auto" },
+        { id: ACP_LITERAL_EMPTY_OPTION_VALUE, label: "_better/empty" },
+        { id: "_better/empty/literal", label: "_better/empty/literal" },
       ],
       currentValue: ACP_LITERAL_EMPTY_OPTION_VALUE,
     });

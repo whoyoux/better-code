@@ -3,8 +3,8 @@ import * as Tracer from "effect/Tracer";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
 
-import type { ProviderReplayTranscript } from "@nowo-code-xd/contracts";
-import { materializeReplayTranscriptWorkspace } from "@nowo-code-xd/provider-testing/replayTranscript";
+import type { ProviderReplayTranscript } from "@better-code/contracts";
+import { materializeReplayTranscriptWorkspace } from "@better-code/provider-testing/replayTranscript";
 import { CodexOrchestratorReplayHarness } from "../Adapters/CodexAdapterV2.testkit.ts";
 import {
   findReplayFixture,

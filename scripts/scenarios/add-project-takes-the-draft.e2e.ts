@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "A project added from the draft's project picker takes the draft's prompt with it",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
-    const workspace = await nowo.project("demo", { "next/README.md": "" });
-    await nowo.open();
+  async ({ better, app, screen, browser }) => {
+    const workspace = await better.project("demo", { "next/README.md": "" });
+    await better.open();
 
     const composer = screen.getByRole("textbox");
     await composer.fill("Plan the next project");

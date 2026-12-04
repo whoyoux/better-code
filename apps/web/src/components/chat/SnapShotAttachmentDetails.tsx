@@ -1,4 +1,4 @@
-import type { SnapShotSource } from "@nowo-code-xd/contracts";
+import type { SnapShotSource } from "@better-code/contracts";
 import { T, useGT } from "gt-react";
 import { CheckIcon, CopyIcon, ImageIcon, TextIcon } from "lucide-react";
 import { Suspense, useRef, useState } from "react";

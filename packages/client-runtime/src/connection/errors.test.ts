@@ -2,8 +2,8 @@ import {
   RelayAuthInvalidError,
   RelayEnvironmentConnectNotAuthorizedError,
   RelayEnvironmentEndpointTimedOutError,
-} from "@nowo-code-xd/contracts/relay";
-import { EnvironmentAuthInvalidError } from "@nowo-code-xd/contracts";
+} from "@better-code/contracts/relay";
+import { EnvironmentAuthInvalidError } from "@better-code/contracts";
 import { describe, expect, it } from "@effect/vitest";
 
 import {
@@ -55,13 +55,13 @@ describe("mapManagedRelayError", () => {
     expect(mapConnectRefusal("managed_endpoint_allocation_not_ready")).toMatchObject({
       _tag: "ConnectionTransientError",
       reason: "endpoint-unavailable",
-      detail: "The environment's Nowo Connect tunnel is still being set up.",
+      detail: "The environment's Better Connect tunnel is still being set up.",
       traceId: "trace-connect-refused",
     });
     expect(mapConnectRefusal("endpoint_provider_not_managed")).toMatchObject({
       _tag: "ConnectionBlockedError",
       reason: "permission",
-      detail: expect.stringContaining("turn Nowo Connect on"),
+      detail: expect.stringContaining("turn Better Connect on"),
     });
     expect(mapConnectRefusal(undefined)).toMatchObject({
       _tag: "ConnectionBlockedError",

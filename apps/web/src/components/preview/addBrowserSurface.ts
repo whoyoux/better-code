@@ -1,8 +1,8 @@
 import {
   mapAtomCommandResult,
   type AtomCommandResult,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import type { PreviewSessionSnapshot, ScopedThreadRef } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/state/runtime";
+import type { PreviewSessionSnapshot, ScopedThreadRef } from "@better-code/contracts";
 
 import type { BrowserSettingsReadError, OpenPreviewMutation } from "~/browser/openFileInPreview";
 import { selectThreadRightPanelState, useRightPanelStore } from "~/rightPanelStore";

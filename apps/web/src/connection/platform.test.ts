@@ -5,16 +5,16 @@ import {
   type DesktopBridge,
   type DesktopSshEnvironmentBootstrap,
   type DesktopSshEnvironmentTarget,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import { afterEach, vi } from "vite-plus/test";
-import { ClientCapabilities } from "@nowo-code-xd/client-runtime/platform";
+import { ClientCapabilities } from "@better-code/client-runtime/platform";
 import {
   ConnectionBlockedError,
   ConnectionTransientError,
-} from "@nowo-code-xd/client-runtime/connection";
+} from "@better-code/client-runtime/connection";
 
 import {
   canRetainCachedPlatformRegistrationAfterRefreshFailure,

@@ -3,7 +3,7 @@ import {
   type GitRunStackedActionResult,
   type RepositoryIdentity,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

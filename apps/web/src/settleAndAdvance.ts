@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@nowo-code-xd/contracts";
+import type { ScopedThreadRef } from "@better-code/contracts";
 
 type SettleAndAdvance = (threadRef: ScopedThreadRef) => void;
 

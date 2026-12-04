@@ -7,22 +7,22 @@ import {
   type Project,
   type RuntimeRequestId,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   RelayApi,
   type RelayAgentActivityPublishProofPayload,
   type RelayAgentActivityState,
-} from "@nowo-code-xd/contracts/relay";
+} from "@better-code/contracts/relay";
 import {
   type SubagentRequestAwareness,
   projectThreadAwarenessV2,
   subagentAwaitsUser,
   turnItemCanChangeUserWait,
-} from "@nowo-code-xd/shared/agentAwareness";
-import { turnItemUpdateCanEndBackgroundWork } from "@nowo-code-xd/shared/orchestrationV2PendingBackgroundWork";
-import { makeDrainableWorker } from "@nowo-code-xd/shared/DrainableWorker";
-import { withRelayClientTracing } from "@nowo-code-xd/shared/relayTracing";
-import { normalizeRelayIssuer, RELAY_ACTIVITY_PUBLISH_TYP } from "@nowo-code-xd/shared/relayJwt";
+} from "@better-code/shared/agentAwareness";
+import { turnItemUpdateCanEndBackgroundWork } from "@better-code/shared/orchestrationV2PendingBackgroundWork";
+import { makeDrainableWorker } from "@better-code/shared/DrainableWorker";
+import { withRelayClientTracing } from "@better-code/shared/relayTracing";
+import { normalizeRelayIssuer, RELAY_ACTIVITY_PUBLISH_TYP } from "@better-code/shared/relayJwt";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -63,7 +63,7 @@ export class AgentAwarenessRelay extends Context.Service<
     readonly requestCatchUp: () => Effect.Effect<void>;
     readonly start: () => Effect.Effect<void, never, Scope.Scope>;
   }
->()("nowo/relay/AgentAwarenessRelay") {}
+>()("better-code/relay/AgentAwarenessRelay") {}
 
 function eventThreadId(event: OrchestrationV2DomainEvent): ThreadId {
   return event.threadId;
@@ -277,7 +277,7 @@ const makePublishProof = Effect.fn("makePublishProof")(function* (input: {
   const now = yield* DateTime.now;
   const expiresAt = DateTime.add(now, { minutes: 5 });
   const payload = {
-    iss: `nowo-env:${input.environmentId}`,
+    iss: `better-env:${input.environmentId}`,
     aud: normalizeRelayIssuer(input.relayIssuer),
     sub: input.environmentId,
     jti: input.jti,
@@ -905,7 +905,7 @@ export const make = Effect.gen(function* () {
   });
 
   // Many environments never link, so while unlinked the retry backs off from 5
-  // s to 60 s. A linked environment keeps the 5 s retry, because `nowo connect
+  // s to 60 s. A linked environment keeps the 5 s retry, because `better connect
   // publish` can turn publishing on from another process. Keep this untraced:
   // an unlinked environment can retry for the lifetime of the process.
   const publishActiveThreadsWhenConfigured = Effect.fnUntraced(function* (
@@ -963,11 +963,13 @@ export const make = Effect.gen(function* () {
       switch (startupState) {
         case "waiting-for-link":
           yield* Effect.logInfo(
-            "agent activity publishing standby; waiting for Nowo Connect link reconciliation",
+            "agent activity publishing standby; waiting for Better Connect link reconciliation",
           );
           break;
         case "disabled":
-          yield* Effect.logInfo("agent activity publishing disabled by Nowo Connect configuration");
+          yield* Effect.logInfo(
+            "agent activity publishing disabled by Better Connect configuration",
+          );
           break;
         case "enabled":
           yield* Effect.logInfo("agent activity publishing enabled", {

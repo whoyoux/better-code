@@ -1,12 +1,12 @@
 // @effect-diagnostics nodeBuiltinImport:off -- The scenario stages a local ACP executable.
 import * as NodePath from "node:path";
 
-import { ProviderDriverKind, ProviderInstanceId } from "@nowo-code-xd/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@better-code/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./better.ts";
 
 const ACP = `
 import { createInterface } from "node:readline";
@@ -50,12 +50,12 @@ for await (const line of createInterface({ input: process.stdin })) {
 test(
   "Load more stays available when an ACP session page has an empty cursor",
   WEB,
-  async ({ nowo, app, screen }) => {
-    const project = await nowo.project("demo", { "session-agent.mjs": ACP });
+  async ({ better, app, screen }) => {
+    const project = await better.project("demo", { "session-agent.mjs": ACP });
     const instanceId = ProviderInstanceId.make("scenario-empty-session-cursor");
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl ?? "");
         yield* client["server.updateSettings"]({
           patch: {},
           providerInstanceMutation: {
@@ -76,7 +76,7 @@ test(
       }).pipe(Effect.scoped),
     );
 
-    await nowo.open(`/settings/providers?instanceId=${instanceId}`);
+    await better.open(`/settings/providers?instanceId=${instanceId}`);
     await screen.getByRole("button", "List sessions", { exact: true }).tap({ timeout: 60_000 });
     await screen.getByText("Native conversation 1", { exact: true }).waitFor();
     const more = screen.getByRole("button", "Load more", { exact: true });

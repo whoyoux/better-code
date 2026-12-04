@@ -1,4 +1,4 @@
-import type { ClientSettings, VoiceMicrophoneEntry } from "@nowo-code-xd/contracts";
+import type { ClientSettings, VoiceMicrophoneEntry } from "@better-code/contracts";
 
 import type { BrowserMicrophone } from "./browserMicrophones";
 

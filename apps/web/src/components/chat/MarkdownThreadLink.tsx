@@ -1,4 +1,4 @@
-import type { EnvironmentId, ScopedThreadRef } from "@nowo-code-xd/contracts";
+import type { EnvironmentId, ScopedThreadRef } from "@better-code/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { useGT, useMessages } from "gt-react";
 import { MessagesSquareIcon } from "lucide-react";
@@ -7,9 +7,9 @@ import {
   guessThreadLinkRef,
   threadLinkCandidates,
   type ThreadLink,
-} from "@nowo-code-xd/shared/threadLinks";
-import { unknownThreadLinkLabel } from "@nowo-code-xd/shared/threadLinksCopy";
-import { resolveLinkedThreadOpen } from "@nowo-code-xd/client-runtime/linked-thread";
+} from "@better-code/shared/threadLinks";
+import { unknownThreadLinkLabel } from "@better-code/shared/threadLinksCopy";
+import { resolveLinkedThreadOpen } from "@better-code/client-runtime/linked-thread";
 
 import { configuredHostedAppUrl } from "../../hostedPairing";
 import { useThreadRefs, useThreadShell } from "../../state/entities";

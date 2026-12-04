@@ -1,6 +1,6 @@
-import { OrchestratorMcpFailure } from "@nowo-code-xd/contracts";
-import { THEME_GUIDE } from "@nowo-code-xd/shared/themeCss";
-import { MOBILE_THEME_IDS } from "@nowo-code-xd/shared/themePalettes";
+import { OrchestratorMcpFailure } from "@better-code/contracts";
+import { THEME_GUIDE } from "@better-code/shared/themeCss";
+import { MOBILE_THEME_IDS } from "@better-code/shared/themePalettes";
 import * as Effect from "effect/Effect";
 import * as Struct from "effect/Struct";
 import * as EnvironmentTheme from "../../../environmentTheme.ts";
@@ -11,7 +11,7 @@ import { unavailable } from "../../threadAccess.ts";
 import { ThemeToolkit } from "./tools.ts";
 
 export const layer = McpToolAccess.toLayer(ThemeToolkit, {
-  nowo_theme_read: McpToolAccess.reads(({ themeId }) =>
+  better_theme_read: McpToolAccess.reads(({ themeId }) =>
     Effect.gen(function* () {
       const themes = yield* EnvironmentTheme.EnvironmentThemeService;
       const {
@@ -43,7 +43,7 @@ export const layer = McpToolAccess.toLayer(ThemeToolkit, {
       };
     }),
   ),
-  nowo_theme_set: McpToolAccess.writesEnvironment(({ themeId, theme, appearance }, check) =>
+  better_theme_set: McpToolAccess.writesEnvironment(({ themeId, theme, appearance }, check) =>
     Effect.gen(function* () {
       const input =
         themeId !== undefined

@@ -3,7 +3,7 @@ import { translatableError } from "./errors/translatable.ts";
 import {
   decodeFilePreviewText,
   FILE_TEXT_PREVIEW_MAX_BYTES,
-} from "@nowo-code-xd/shared/filePreview";
+} from "@better-code/shared/filePreview";
 
 /** Consume only a bounded prefix, even when a host ignores the requested HTTP range. */
 export async function readFilePreviewResponse(

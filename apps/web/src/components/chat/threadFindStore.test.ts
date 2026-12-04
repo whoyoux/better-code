@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import { EnvironmentId, MessageId, ThreadId } from "@nowo-code-xd/contracts";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
+import { EnvironmentId, MessageId, ThreadId } from "@better-code/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { hostRightPanel } from "../../rightPanelStore";

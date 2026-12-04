@@ -2,13 +2,13 @@ import type {
   OrchestrationThreadSearchMatch,
   OrchestrationV2SearchThreadResult,
   ScopedThreadRef,
-} from "@nowo-code-xd/contracts";
-import { parseScopedThreadKey, scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
+} from "@better-code/contracts";
+import { parseScopedThreadKey, scopedThreadKey } from "@better-code/client-runtime/environment";
 import {
   findSearchTokenRanges,
   messagePhrase,
   messageSearchTokens,
-} from "@nowo-code-xd/shared/paletteSearch";
+} from "@better-code/shared/paletteSearch";
 import { create } from "zustand";
 import type { ThemeAppearance } from "~/themePalette";
 import { rightPanelHostRef } from "../../rightPanelStore";

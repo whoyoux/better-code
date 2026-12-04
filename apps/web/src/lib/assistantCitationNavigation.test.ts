@@ -1,16 +1,11 @@
-import {
-  EnvironmentId,
-  MessageId,
-  ThreadId,
-  type AssistantCitation,
-} from "@nowo-code-xd/contracts";
+import { EnvironmentId, MessageId, ThreadId, type AssistantCitation } from "@better-code/contracts";
 import {
   createMemoryHistory,
   createRootRoute,
   createRoute,
   createRouter,
 } from "@tanstack/react-router";
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
 import { describe, expect, it } from "vite-plus/test";
 
 import { selectActiveRightPanelSurface, useRightPanelStore } from "../rightPanelStore";

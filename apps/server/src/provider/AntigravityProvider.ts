@@ -1,4 +1,4 @@
-import { resolveProviderProbeTimeoutMs } from "@nowo-code-xd/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@better-code/provider-core/server/snapshotProbe";
 import {
   ANTIGRAVITY_DEFAULT_MODEL,
   ProviderDriverKind,
@@ -9,8 +9,8 @@ import {
   type ServerProviderModel,
   type ServerProviderSlashCommand,
   type ServerProviderUsageLimits,
-} from "@nowo-code-xd/contracts";
-import { createModelCapabilities } from "@nowo-code-xd/shared/model";
+} from "@better-code/contracts";
+import { createModelCapabilities } from "@better-code/shared/model";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -27,23 +27,23 @@ import * as SubscriptionRef from "effect/SubscriptionRef";
 import type * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import type * as AcpSessionRuntime from "@nowo-code-xd/provider-acp/server/AcpSessionRuntime";
-import { parseSessionModeState } from "@nowo-code-xd/provider-acp/server/runtimeModel";
-import { acpProviderOptionDescriptors } from "@nowo-code-xd/provider-acp/server/sessionConfig";
+import type * as AcpSessionRuntime from "@better-code/provider-acp/server/AcpSessionRuntime";
+import { parseSessionModeState } from "@better-code/provider-acp/server/runtimeModel";
+import { acpProviderOptionDescriptors } from "@better-code/provider-acp/server/sessionConfig";
 import {
   DeferringFailedCheck,
   makeManagedServerProvider,
-} from "@nowo-code-xd/provider-core/server/managedProvider";
+} from "@better-code/provider-core/server/managedProvider";
 import {
   makeManualOnlyProviderMaintenanceCapabilities,
   type ProviderMaintenanceCapabilities,
-} from "@nowo-code-xd/provider-core/server/maintenanceResolver";
+} from "@better-code/provider-core/server/maintenanceResolver";
 import {
   buildServerProvider,
   isCommandMissingCause,
   type ServerProviderDraft,
-} from "@nowo-code-xd/provider-core/server/snapshotProbe";
-import { resolveUsageLimitsAfterProbe } from "@nowo-code-xd/provider-core/server/usageLimits";
+} from "@better-code/provider-core/server/snapshotProbe";
+import { resolveUsageLimitsAfterProbe } from "@better-code/provider-core/server/usageLimits";
 
 import { antigravityThinkingConfig } from "./acp/AntigravityAcpSupport.ts";
 
@@ -56,7 +56,7 @@ const AUTH_UNCHECKED_MESSAGE =
 // Set while a finished quota read republishes, so that health check does not read again.
 // Each read launches agy, which unpacks about 1 GB, so minute-long health checks read less often.
 const USAGE_REFRESH_INTERVAL_MS = 5 * 60_000;
-const PublishingUsage = Context.Reference<boolean>("nowo/provider/AntigravityPublishingUsage", {
+const PublishingUsage = Context.Reference<boolean>("better/provider/AntigravityPublishingUsage", {
   defaultValue: () => false,
 });
 
@@ -277,7 +277,7 @@ export const makeAntigravityProvider = Effect.fn("makeAntigravityProvider")(func
         auth: { status: "unknown", ...(options.auth ? { type: options.auth.type } : {}) },
         message: settings.enabled
           ? "Checking Antigravity availability."
-          : "Antigravity is disabled in Nowo Code settings.",
+          : "Antigravity is disabled in Better Code settings.",
       },
     }),
     setup: { canAuthenticate: true, canInstall: true },

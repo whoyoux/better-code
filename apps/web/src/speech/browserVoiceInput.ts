@@ -1,4 +1,4 @@
-import { cloudSpeechLanguages, effectiveSpeechLanguage } from "@nowo-code-xd/shared/speech";
+import { cloudSpeechLanguages, effectiveSpeechLanguage } from "@better-code/shared/speech";
 import {
   requireCloudSpeechKey,
   transcribeCloudPcm,
@@ -10,14 +10,14 @@ import {
   type VoiceInputErrorCode,
   VoiceTranscriptionError,
   type VoiceTranscriptionOptions,
-} from "@nowo-code-xd/client-runtime/voice-input";
-import type { PreparedConnection } from "@nowo-code-xd/client-runtime/connection";
+} from "@better-code/client-runtime/voice-input";
+import type { PreparedConnection } from "@better-code/client-runtime/connection";
 import type {
   SpeechTranscriptionOptions,
   SpeechStreamText,
   EnvironmentSpeechStatus,
-} from "@nowo-code-xd/contracts";
-import type { CloudSpeechModelId, CloudSpeechProvider } from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
+import type { CloudSpeechModelId, CloudSpeechProvider } from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 
 import { readAppleSpeechLocales, resolveAppleSpeechLocale } from "./appleSpeech";

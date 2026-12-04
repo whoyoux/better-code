@@ -6,7 +6,7 @@ import {
   type ServerProvider,
   type UsageLimitSourceAccount,
   UsageLimitSourceId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -1933,7 +1933,7 @@ describe("external usage settings", () => {
     expect(collectLimitNotices(presentations)).toEqual(["Host · codex: Could not read limits."]);
   });
 
-  it("names the providers a hub lists when it has no account Nowo Code reads", () => {
+  it("names the providers a hub lists when it has no account Better Code reads", () => {
     const hub = (unreadProviders?: readonly string[]) =>
       new Map([
         [

@@ -4,17 +4,17 @@ import {
   type ChangeRequest,
   type SourceControlProviderAuth,
   type SourceControlProviderDiscoveryItem,
-} from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+} from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import {
   isExecutableOnPath,
   isMissingExecutable,
   providerAuth,
   type SourceControlManagedCliDiscoverySpec,
-} from "@nowo-code-xd/source-control-core/server/discovery";
-import * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
-import * as SourceControlProvider from "@nowo-code-xd/source-control-core/server/SourceControlProvider";
-import { readSourceControlHostSettings } from "@nowo-code-xd/source-control-core/shared/definition";
+} from "@better-code/source-control-core/server/discovery";
+import * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
+import * as SourceControlProvider from "@better-code/source-control-core/server/SourceControlProvider";
+import { readSourceControlHostSettings } from "@better-code/source-control-core/shared/definition";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -596,10 +596,10 @@ export const make = Effect.gen(function* () {
             args: ["fetch", "--no-tags", remoteName, `+refs/pull/${pull.number}/head:${tracking}`],
           });
           const exists = branches.includes(localBranch);
-          // Nowo records which pull request it made `pr-<n>` for, and reuses only that branch, and
+          // Better records which pull request it made `pr-<n>` for, and reuses only that branch, and
           // only while it holds nothing the pull request lacks: an unrelated branch of the name,
           // or local commits, are never switched to, moved or lost.
-          const ownerKey = `branch.${localBranch}.nowoTanstackSourcePull`;
+          const ownerKey = `branch.${localBranch}.betterTanstackSourcePull`;
           const owner = `${pullRepository ?? ""}#${pull.number}`;
           if (exists && input.force !== true) {
             const recorded = yield* git

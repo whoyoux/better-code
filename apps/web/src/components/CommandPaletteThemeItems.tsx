@@ -1,4 +1,4 @@
-import { BUILT_IN_THEMES } from "@nowo-code-xd/shared/themePalettes";
+import { BUILT_IN_THEMES } from "@better-code/shared/themePalettes";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { MonitorIcon, MoonIcon, PaletteIcon, SunIcon } from "lucide-react";
 

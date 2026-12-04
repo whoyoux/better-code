@@ -5,15 +5,15 @@ import type { FileDiffContentsLoader, FileDiffMetadata } from "@pierre/diffs";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import { safeErrorLogAttributes } from "@nowo-code-xd/client-runtime/errors";
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+} from "@better-code/client-runtime/state/runtime";
+import { safeErrorLogAttributes } from "@better-code/client-runtime/errors";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
 import {
   CHECKPOINT_DIFF_TRUNCATED_MARKER,
   type ReviewBranchCommitsResult,
   type ScopedThreadRef,
   type RunId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   ArrowRightIcon,
   CheckIcon,
@@ -47,7 +47,7 @@ import {
   branchChangesStatusRevision,
   revisionedQuery,
   workingTreeStatusRevision,
-} from "@nowo-code-xd/client-runtime/state/revisionedQuery";
+} from "@better-code/client-runtime/state/revisionedQuery";
 import { cn } from "~/lib/utils";
 import {
   type DiffPanelSelection,
@@ -59,9 +59,9 @@ import {
   useDiffPanelStore,
 } from "../diffPanelStore";
 import { useLocalStorage } from "../hooks/useLocalStorage";
-import { isTestChangedFile } from "@nowo-code-xd/shared/changedFileKind";
-import { workspaceRelativeFilePath } from "@nowo-code-xd/shared/path";
-import { isWorkspaceImagePreviewPath } from "@nowo-code-xd/shared/mediaPreview";
+import { isTestChangedFile } from "@better-code/shared/changedFileKind";
+import { workspaceRelativeFilePath } from "@better-code/shared/path";
+import { isWorkspaceImagePreviewPath } from "@better-code/shared/mediaPreview";
 import { ChatMarkdownAssetImage } from "./chat/ChatMarkdownMedia";
 import { workspaceAssetResource } from "./files/filePreviewMode";
 import { useHideTestFiles } from "./diffs/useHideTestFiles";
@@ -139,7 +139,7 @@ import { useReviewFilePatches } from "./diffs/useReviewFilePatches";
 import { DiffFileLoadingBoundary } from "./diffs/DiffFileLoadingBoundary";
 import { DiffFileStatus } from "./diffs/DiffFileStatus";
 import { useThreadRouteRef } from "../hooks/useThreadRouteTarget";
-import { projectCommitUrl } from "@nowo-code-xd/client-runtime/change-request-links";
+import { projectCommitUrl } from "@better-code/client-runtime/change-request-links";
 import {
   isRelativePathInsideFolder,
   repositorySectionForPath,
@@ -147,7 +147,7 @@ import {
   threadGitRepositories,
   turnDiffSections,
   type TurnDiffSection,
-} from "@nowo-code-xd/client-runtime/state/thread-repositories";
+} from "@better-code/client-runtime/state/thread-repositories";
 import { useOpenLink } from "../browser/useOpenLink";
 
 type DiffThemeType = "light" | "dark";
@@ -156,7 +156,7 @@ const ALL_REPOSITORIES = "__all_repositories__";
 const THREAD_FOLDER = "__thread_folder__";
 const NO_GIT_REPOSITORIES: ReturnType<typeof threadChangedRepositories> = Object.freeze([]);
 const NO_TURN_DIFF_SECTIONS: ReadonlyArray<TurnDiffSection> = [];
-const DIFF_FILE_TREE_STORAGE_KEY = "nowocodexd.diffFileTreeOpen";
+const DIFF_FILE_TREE_STORAGE_KEY = "bettercode.diffFileTreeOpen";
 
 const EMPTY_COLLAPSED_DIFF_FILE_KEYS: ReadonlySet<string> = new Set();
 
@@ -419,7 +419,7 @@ export default function DiffPanel({
   );
   const toolCallItem = toolCallDetail.data?.item;
 
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- rewrites the persisted diff store selection to the latest turn when the selected turn disappears
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- rewrites the persisted diff store selection to the latest turn when the selected turn disappears
   useEffect(() => {
     if (!routeThreadRef || storedDiffSelection.kind !== "turn") return;
     useDiffPanelStore.getState().reconcileTurnSelection(
@@ -787,7 +787,7 @@ export default function DiffPanel({
   const refreshBranchDiffPreview = refreshPreviewQuery;
   const diffRefreshKey = `diff:${activeThreadRefreshKey ?? ""}`;
 
-  // The panel stays mounted while hidden, and edits made outside Nowo Code bump no mutation id, so
+  // The panel stays mounted while hidden, and edits made outside Better Code bump no mutation id, so
   // showing it revalidates the diff; that also stands in for focus events missed while hidden.
   // A git diff is too costly to repeat on a timer nobody asked for. A diff read within the floor,
   // such as a mutation's refetch while hidden, already counts as that revalidation.
@@ -914,7 +914,7 @@ export default function DiffPanel({
   // A file another view asked to reveal (a chat diff link): retried as the diff loads until it
   // holds the file, then not again until a new request, so it does not undo what the user did since.
   const externalRevealRef = useRef<string | null>(null);
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- reveals an externally requested file in the diff viewer, retrying as the diff DOM loads
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- reveals an externally requested file in the diff viewer, retrying as the diff DOM loads
   useEffect(() => {
     if (!selectedFilePath) {
       externalRevealRef.current = null;
@@ -1912,7 +1912,7 @@ export default function DiffPanel({
                 {fileTreeOpen ? (
                   <FileExplorerPane
                     resizable
-                    storageKey="nowocodexd:diff-file-tree-width"
+                    storageKey="bettercode:diff-file-tree-width"
                     defaultWidthFraction={0.4}
                     resizeLabel={gt`Resize Changes files`}
                   >

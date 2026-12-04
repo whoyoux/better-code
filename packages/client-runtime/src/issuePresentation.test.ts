@@ -1,4 +1,4 @@
-import type { IssueDetail, IssueState } from "@nowo-code-xd/contracts";
+import type { IssueDetail, IssueState } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { issueWriteAccess } from "./issuePresentation.ts";

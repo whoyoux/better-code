@@ -1,9 +1,9 @@
-import { removeAgentCredits } from "@nowo-code-xd/source-control-core/server/mergeMessage";
-import { isCommitSha } from "@nowo-code-xd/source-control-core/server/pullRequestUtils";
+import { removeAgentCredits } from "@better-code/source-control-core/server/mergeMessage";
+import { isCommitSha } from "@better-code/source-control-core/server/pullRequestUtils";
 import {
   diffFileSection,
   truncateLongDiffLines,
-} from "@nowo-code-xd/source-control-core/server/diffFileRevisions";
+} from "@better-code/source-control-core/server/diffFileRevisions";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
@@ -12,8 +12,8 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
-import { resolvePullRequestAuthorFilter, VcsProcessExitError } from "@nowo-code-xd/contracts";
-import { quoteGitPatchPath } from "@nowo-code-xd/shared/gitPatchPath";
+import { resolvePullRequestAuthorFilter, VcsProcessExitError } from "@better-code/contracts";
+import { quoteGitPatchPath } from "@better-code/shared/gitPatchPath";
 import type {
   PullRequestAction,
   PullRequestActor,
@@ -37,7 +37,7 @@ import type {
   PullRequestConversationThread,
   PullRequestReviewVerdict,
   PullRequestReviewerCandidateList,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import * as GitLabCli from "./GitLabCli.ts";
 import {
@@ -105,7 +105,7 @@ import {
   type ProviderListCursor,
   type ProviderRepositoryRef,
   tailLogLines,
-} from "@nowo-code-xd/source-control-core/server/PullRequestProvider";
+} from "@better-code/source-control-core/server/PullRequestProvider";
 
 export class GitLabMergeRequestReadError extends Schema.TaggedError<GitLabMergeRequestReadError>()(
   "GitLabMergeRequestReadError",
@@ -711,7 +711,7 @@ export class GitLabPullRequestCli extends Context.Service<
       readonly reacted: boolean;
     }) => Effect.Effect<void, GitLabPullRequestCliError>;
   }
->()("@nowo-code-xd/source-control-gitlab/server/GitLabPullRequestCli") {}
+>()("@better-code/source-control-gitlab/server/GitLabPullRequestCli") {}
 
 function projectPath(repository: string): string {
   return encodeURIComponent(repository.trim());

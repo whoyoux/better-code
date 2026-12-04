@@ -1,11 +1,11 @@
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/models";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/models";
 import {
   EnvironmentId,
   ProjectId,
   SourceControlProviderKind,
   type PullRequestListResult,
-} from "@nowo-code-xd/contracts";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@nowo-code-xd/shared/keybindings";
+} from "@better-code/contracts";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@better-code/shared/keybindings";
 import { createRef, type RefObject, useState } from "react";
 import { page, userEvent } from "vite-plus/test/browser";
 import { describe, expect, it, vi } from "vite-plus/test";

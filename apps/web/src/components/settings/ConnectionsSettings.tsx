@@ -1,6 +1,6 @@
-import { errorDisplayMessage, thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { errorDisplayMessage, thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
-import { managedCapabilityDenial } from "@nowo-code-xd/client-runtime/contract-labels";
+import { managedCapabilityDenial } from "@better-code/client-runtime/contract-labels";
 import { SessionPermissions } from "./SessionPermissions";
 import { useSearch } from "@tanstack/react-router";
 import { ChevronRightIcon, EllipsisIcon } from "lucide-react";
@@ -23,12 +23,12 @@ import {
   type DesktopWslState,
   EnvironmentId,
   resolveEnvironmentMachineKind,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 
 import { isLocalEnvironmentDisabled } from "../../localEnvironment";
@@ -96,7 +96,7 @@ import {
   supportsDesktopAppUpdate,
 } from "~/versionSkew";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
-import { RemoveNowoConnectEnvironmentDialog } from "../clerk/RemoveNowoConnectEnvironmentDialog";
+import { RemoveBetterConnectEnvironmentDialog } from "../clerk/RemoveBetterConnectEnvironmentDialog";
 import { authEnvironment } from "~/state/auth";
 import { environmentCatalog } from "~/connection/catalog";
 import {
@@ -158,7 +158,7 @@ import {
   RevokeConnectDeviceDialog,
 } from "./RevokeConnectDeviceDialog";
 
-// Sessions Nowo Connect minted for a device signed in to the linked account.
+// Sessions Better Connect minted for a device signed in to the linked account.
 const CLOUD_CONNECT_SESSION_SUBJECT = "cloud-connect";
 const DEFAULT_TAILSCALE_SERVE_PORT = 443;
 const EMPTY_ADVERTISED_ENDPOINTS: ReadonlyArray<AdvertisedEndpoint> = [];
@@ -775,13 +775,13 @@ function ConnectionsSettingsContent({
     }
   };
 
-  // Removing a Nowo Connect route preserves account registration; use a separate dialog pointing to
+  // Removing a Better Connect route preserves account registration; use a separate dialog pointing to
   // deregistration.
-  const [pendingNowoConnectRemoval, setPendingNowoConnectRemoval] =
+  const [pendingBetterConnectRemoval, setPendingBetterConnectRemoval] =
     useState<EnvironmentPresentation | null>(null);
   const handleRemoveSavedBackend = async (environment: EnvironmentPresentation) => {
     if (environment.relayManaged && hasCloudPublicConfig()) {
-      setPendingNowoConnectRemoval(environment);
+      setPendingBetterConnectRemoval(environment);
       return;
     }
     const confirmed = await requestConfirmDialog(
@@ -792,7 +792,7 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
     if (confirmed === true) await removeSavedBackend(environment);
   };
 
-  // Nowo Connect devices waiting for approval have their own list.
+  // Better Connect devices waiting for approval have their own list.
   const visibleDesktopPairingLinks = desktopPairingLinks.filter(
     (pairingLink) => pairingLink.connectDeviceRequest === undefined,
   );
@@ -807,7 +807,7 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
   const updateAccessSettings = useUpdateEnvironmentSettings(accessEnvironmentId);
   const [pendingConnectRevoke, setPendingConnectRevoke] =
     useState<ConnectDeviceRevokeRequest | null>(null);
-  // With approval off a revoked Nowo Connect device signs straight back in, so offer to turn it
+  // With approval off a revoked Better Connect device signs straight back in, so offer to turn it
   // on. Older servers have no such setting, and revoking there goes ahead as before.
   const connectApprovalOff =
     accessEnvironment?.serverConfig?.settings.requireConnectDeviceApproval === false;
@@ -1126,7 +1126,7 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
         {desktopWslState.enabled ? (
           <SettingsRow
             title={gt`WSL only`}
-            description={gt`Run only the WSL backend. Nowo Code restarts when this changes.`}
+            description={gt`Run only the WSL backend. Better Code restarts when this changes.`}
             className="bg-muted/20 pl-7 sm:pl-8"
             control={
               <Switch
@@ -1524,8 +1524,8 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
                 </AlertDialogTitle>
                 <AlertDialogDescription>
                   {pendingDesktopServerExposureMode === "network-accessible"
-                    ? gt`Let your other devices connect to Nowo Code over the network. Pair devices to give them access. Nowo Code will restart.`
-                    : gt`Devices connected over your local network will disconnect. Existing tunnels, such as Nowo Connect or Tailscale HTTPS, keep working. Nowo Code will restart.`}
+                    ? gt`Let your other devices connect to Better Code over the network. Pair devices to give them access. Better Code will restart.`
+                    : gt`Devices connected over your local network will disconnect. Existing tunnels, such as Better Connect or Tailscale HTTPS, keep working. Better Code will restart.`}
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
@@ -1583,15 +1583,15 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
                 <AlertDialogDescription>
                   {pendingWslChange?.kind === "disable"
                     ? pendingWslChange.wasWslOnly
-                      ? gt`Nowo Code will restart on the Windows backend. Threads and projects opened against WSL stay safe inside the distro and become available again when you re-enable WSL.`
-                      : gt`The WSL backend will stop. Threads and projects opened against WSL stay safe inside the distro, but they'll be unavailable in Nowo Code until you re-enable WSL.`
+                      ? gt`Better Code will restart on the Windows backend. Threads and projects opened against WSL stay safe inside the distro and become available again when you re-enable WSL.`
+                      : gt`The WSL backend will stop. Threads and projects opened against WSL stay safe inside the distro, but they'll be unavailable in Better Code until you re-enable WSL.`
                     : pendingWslChange?.kind === "distro"
-                      ? gt`Nowo Code will restart the WSL backend on the new distro. Sessions still running on the current distro will be interrupted.`
+                      ? gt`Better Code will restart the WSL backend on the new distro. Sessions still running on the current distro will be interrupted.`
                       : pendingWslChange?.kind === "enable"
                         ? gt`Run the WSL backend alongside the Windows one, or stop the Windows backend and use only WSL? You can change this later from Settings.`
                         : pendingWslChange?.nextValue
-                          ? gt`Nowo Code will restart and start only the WSL backend. Your Windows-side projects won't be accessible until you turn this off again.`
-                          : gt`Nowo Code will restart and bring the Windows backend back up alongside WSL.`}
+                          ? gt`Better Code will restart and start only the WSL backend. Your Windows-side projects won't be accessible until you turn this off again.`
+                          : gt`Better Code will restart and bring the Windows backend back up alongside WSL.`}
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
@@ -1679,7 +1679,7 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
                   <T>Disable Tailscale HTTPS?</T>
                 </AlertDialogTitle>
                 <AlertDialogDescription>
-                  <T>Nowo Code will restart the local backend without Tailscale Serve.</T>
+                  <T>Better Code will restart the local backend without Tailscale Serve.</T>
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
@@ -1720,7 +1720,7 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
                 </DialogTitle>
                 <DialogDescription>
                   <T>
-                    Nowo Code will restart the local backend with Tailscale Serve enabled and ask
+                    Better Code will restart the local backend with Tailscale Serve enabled and ask
                     Tailscale to proxy HTTPS traffic to this backend.
                   </T>
                 </DialogDescription>
@@ -1898,14 +1898,14 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
         )}
       </SettingsSection>
       {hasCloudPublicConfig() ? (
-        <RemoveNowoConnectEnvironmentDialog
-          environmentLabel={pendingNowoConnectRemoval?.label ?? null}
-          environmentId={pendingNowoConnectRemoval?.environmentId ?? null}
-          onCancel={() => setPendingNowoConnectRemoval(null)}
+        <RemoveBetterConnectEnvironmentDialog
+          environmentLabel={pendingBetterConnectRemoval?.label ?? null}
+          environmentId={pendingBetterConnectRemoval?.environmentId ?? null}
+          onCancel={() => setPendingBetterConnectRemoval(null)}
           onConfirm={() => {
-            if (!pendingNowoConnectRemoval) return;
-            setPendingNowoConnectRemoval(null);
-            void removeSavedBackend(pendingNowoConnectRemoval);
+            if (!pendingBetterConnectRemoval) return;
+            setPendingBetterConnectRemoval(null);
+            void removeSavedBackend(pendingBetterConnectRemoval);
           }}
         />
       ) : null}

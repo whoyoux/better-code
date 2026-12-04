@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
+import type { EnvironmentId } from "@better-code/contracts";
 
 export interface ComposerPathSearchEntry {
   readonly path: string;

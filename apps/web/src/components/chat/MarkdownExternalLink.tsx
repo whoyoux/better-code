@@ -1,8 +1,8 @@
-import { faviconUrlForOrigin } from "@nowo-code-xd/shared/favicon";
+import { faviconUrlForOrigin } from "@better-code/shared/favicon";
 import { GlobeIcon } from "lucide-react";
 import { Children, memo, useState, type ReactNode } from "react";
 
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
 
 import { cn } from "../../lib/utils";
 import { sourceControlIcon } from "../../sourceControlPresentation";

@@ -1,4 +1,4 @@
-import { settlePromise } from "@nowo-code-xd/client-runtime/state/runtime";
+import { settlePromise } from "@better-code/client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
 import { PlayIcon, RotateCwIcon, TriangleAlertIcon } from "lucide-react";
 import { useGT } from "gt-react";

@@ -1,15 +1,15 @@
-import { resolveProviderProbeTimeoutMs } from "@nowo-code-xd/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@better-code/provider-core/server/snapshotProbe";
 import {
   type ModelCapabilities,
   ProviderDriverKind,
   type ProviderOptionDescriptor,
   type ServerProviderAuth,
   type ServerProviderModel,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type { KiroSettings } from "../settings.ts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { createModelCapabilities } from "@nowo-code-xd/shared/model";
-import { resolveSpawnCommand } from "@nowo-code-xd/shared/shell";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { createModelCapabilities } from "@better-code/shared/model";
+import { resolveSpawnCommand } from "@better-code/shared/shell";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -35,7 +35,7 @@ import {
   type ServerProviderDraft,
   providerProbeEnvironment,
   spawnAndCollect,
-} from "@nowo-code-xd/provider-core/server/snapshotProbe";
+} from "@better-code/provider-core/server/snapshotProbe";
 
 const KIRO_DRIVER_KIND = ProviderDriverKind.make("kiro");
 const KIRO_PRESENTATION = {
@@ -106,7 +106,7 @@ export const buildInitialKiroProviderSnapshot = Effect.fn(
     auth: { status: "unknown" },
     message: settings.enabled
       ? "Checking Kiro CLI availability..."
-      : "Kiro is disabled in Nowo Code settings.",
+      : "Kiro is disabled in Better Code settings.",
   });
 });
 
@@ -350,7 +350,7 @@ const probeKiroAgents = Effect.fn("KiroProvider.probeKiroAgents")(function* (
     settings,
     environment,
     cwd: yield* HostProcess.WorkingDirectory,
-    clientInfo: { name: "nowo-code-provider-probe", version: "0.0.0" },
+    clientInfo: { name: "better-code-provider-probe", version: "0.0.0" },
   });
   yield* runtime.initialize();
   return kiroAgentDescriptor(yield* runtime.request("_kiro/config/template", {}));
@@ -371,7 +371,7 @@ export const checkKiroProviderStatus = Effect.fn("checkKiroProviderStatus")(func
       version: null,
       status: "warning",
       auth: { status: "unknown" },
-      message: "Kiro is disabled in Nowo Code settings.",
+      message: "Kiro is disabled in Better Code settings.",
     });
   }
 

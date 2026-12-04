@@ -1,8 +1,4 @@
-import type {
-  EnvironmentId,
-  SecretProviderConfig,
-  SecretProviderId,
-} from "@nowo-code-xd/contracts";
+import type { EnvironmentId, SecretProviderConfig, SecretProviderId } from "@better-code/contracts";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";
@@ -51,7 +47,7 @@ export function SecretsSettingsPanel() {
         <SettingsSection {...setting("secret-providers")}>
           <p className="px-4 py-3 text-sm text-muted-foreground">
             <T>
-              Update Nowo Code on <Var>{environment.label}</Var> to manage its secret providers.
+              Update Better Code on <Var>{environment.label}</Var> to manage its secret providers.
             </T>
           </p>
         </SettingsSection>

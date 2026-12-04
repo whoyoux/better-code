@@ -5,8 +5,8 @@ import {
   type ProjectId,
   type ProjectScript,
   type ServerSettings,
-} from "@nowo-code-xd/contracts";
-import { resolveProjectScripts } from "@nowo-code-xd/shared/projectScripts";
+} from "@better-code/contracts";
+import { resolveProjectScripts } from "@better-code/shared/projectScripts";
 import * as Schema from "effect/Schema";
 const isScriptRunCommand = Schema.is(SCRIPT_RUN_COMMAND_PATTERN);
 

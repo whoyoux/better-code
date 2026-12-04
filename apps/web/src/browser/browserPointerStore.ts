@@ -1,4 +1,4 @@
-import type { DesktopPreviewPointerEvent } from "@nowo-code-xd/contracts";
+import type { DesktopPreviewPointerEvent } from "@better-code/contracts";
 import { create } from "zustand";
 
 interface BrowserPointerStoreState {

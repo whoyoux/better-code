@@ -1,5 +1,5 @@
-import { scopedThreadKey, scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
-import { EnvironmentId, ProjectId, ThreadId } from "@nowo-code-xd/contracts";
+import { scopedThreadKey, scopeProjectRef } from "@better-code/client-runtime/environment";
+import { EnvironmentId, ProjectId, ThreadId } from "@better-code/contracts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 const metadata = vi.hoisted(() => ({

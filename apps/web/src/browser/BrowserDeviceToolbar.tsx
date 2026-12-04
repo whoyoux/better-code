@@ -3,11 +3,11 @@ import {
   PREVIEW_VIEWPORT_MAX_DIMENSION,
   PREVIEW_VIEWPORT_MIN_DIMENSION,
   type PreviewViewportSetting,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   PREVIEW_VIEWPORT_PRESETS,
   resolvePreviewViewport,
-} from "@nowo-code-xd/shared/previewViewport";
+} from "@better-code/shared/previewViewport";
 import { Link2, Unlink2, X } from "lucide-react";
 import { useState } from "react";
 import { msg, T, useGT, useMessages } from "gt-react";

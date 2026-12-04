@@ -1,5 +1,5 @@
-extern "env" fn nowo_write_pty(terminal: u32, userdata: u32, data: u32, len: u32) void;
+extern "env" fn better_write_pty(terminal: u32, userdata: u32, data: u32, len: u32) void;
 
 export fn ghostty_write_pty(terminal: u32, userdata: u32, data: u32, len: u32) void {
-    nowo_write_pty(terminal, userdata, data, len);
+    better_write_pty(terminal, userdata, data, len);
 }

@@ -1,12 +1,9 @@
-import {
-  mediaFileReference,
-  mediaUrlReference,
-} from "@nowo-code-xd/client-runtime/media-reference";
+import { mediaFileReference, mediaUrlReference } from "@better-code/client-runtime/media-reference";
 import type {
   AssetResource,
   EnvironmentId,
   SOURCE_CONTROL_MEDIA_ASSET,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { msg, useGT, useMessages } from "gt-react";
 import { TriangleAlertIcon } from "lucide-react";
 import {

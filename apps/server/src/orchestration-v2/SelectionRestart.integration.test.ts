@@ -17,7 +17,7 @@ import {
   type RunId,
   ThreadId,
   TurnItemId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -34,8 +34,8 @@ import * as Orchestrator from "./Orchestrator.ts";
 import * as ProviderAdapterRegistry from "./ProviderAdapterRegistry.ts";
 import * as ProviderSessionManager from "./ProviderSessionManager.ts";
 import * as ProviderReplayHarness from "./testkit/ProviderReplayHarness.ts";
-import { checkpointWorkspace } from "@nowo-code-xd/provider-testing/replayWorkspace";
-import * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
+import { checkpointWorkspace } from "@better-code/provider-testing/replayWorkspace";
+import * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
 
 const driver = ProviderDriverKind.make("codex");
 const providerInstanceId = ProviderInstanceId.make("codex-restart-test");
@@ -573,8 +573,8 @@ it.live.each(["pooled", "exclusive"] as const)(
                             parentItemId: null,
                             ordinal: 1,
                             status: "running",
-                            title: "nowo_worktree_handoff",
-                            toolName: "nowo-code.nowo_worktree_handoff",
+                            title: "better_worktree_handoff",
+                            toolName: "better-code.better_worktree_handoff",
                             input: {},
                             output: null,
                             startedAt: now,
@@ -672,7 +672,7 @@ it.live.each(["pooled", "exclusive"] as const)(
             Stream.runDrain,
             Effect.forkScoped,
           );
-        // What nowo_worktree_handoff dispatches while the calling turn is still running.
+        // What better_worktree_handoff dispatches while the calling turn is still running.
         const bound = yield* orchestrator.dispatch({
           type: "thread.metadata.update",
           commandId: CommandId.make("command:workspace-handoff:rebind"),

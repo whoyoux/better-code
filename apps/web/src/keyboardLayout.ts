@@ -1,4 +1,4 @@
-import type { ShortcutKeyboardLayoutMap } from "@nowo-code-xd/shared/keybindings";
+import type { ShortcutKeyboardLayoutMap } from "@better-code/shared/keybindings";
 
 interface KeyboardLayoutSource extends Partial<
   Pick<EventTarget, "addEventListener" | "removeEventListener">

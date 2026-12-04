@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@nowo-code-xd/contracts";
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
+import { EnvironmentId } from "@better-code/contracts";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
 import * as Option from "effect/Option";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

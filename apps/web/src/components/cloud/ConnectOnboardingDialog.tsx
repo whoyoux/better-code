@@ -1,13 +1,13 @@
 import { useAuth } from "@clerk/react";
 import { useAtomValue } from "@effect/atom-react";
-import { managedCapabilityDenial } from "@nowo-code-xd/client-runtime/contract-labels";
+import { managedCapabilityDenial } from "@better-code/client-runtime/contract-labels";
 import {
   AuthAccessWriteScope,
   AuthRelayReadScope,
   AuthRelayWriteScope,
   type AuthSessionState,
   type EnvironmentId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
@@ -37,9 +37,9 @@ import {
   useEnvironmentScope,
 } from "~/state/session";
 import {
-  type NowoConnectAccountPageUrl,
-  useNowoConnectAccountPage,
-} from "../clerk/NowoConnectAccountPages";
+  type BetterConnectAccountPageUrl,
+  useBetterConnectAccountPage,
+} from "../clerk/BetterConnectAccountPages";
 import { CloudEnvironmentConnectRows } from "./CloudEnvironmentConnectList";
 import { TunnelLimitAlert } from "./TunnelUsage";
 import { Button } from "../ui/button";
@@ -104,7 +104,7 @@ function ConfiguredConnectOnboardingDialog() {
     primaryEnvironmentId === null ? environmentsReady : primarySessionState._tag !== "Initial";
 
   const controller = useCloudLinkController(primaryEnvironmentId);
-  const accountPage = useNowoConnectAccountPage();
+  const accountPage = useBetterConnectAccountPage();
   const showPublishStep = canManageRelay && controller.linkState.target !== null;
   const steps: ReadonlyArray<OnboardingStep> = showPublishStep
     ? ["publish", "devices"]
@@ -225,9 +225,9 @@ function ConfiguredConnectOnboardingDialog() {
     if (!ok) return;
     toastManager.add({
       type: "success",
-      title: gt`Nowo Connect enabled`,
+      title: gt`Better Connect enabled`,
       description: exposeEnvironment
-        ? gt`This environment is available to your other devices through Nowo Connect.`
+        ? gt`This environment is available to your other devices through Better Connect.`
         : gt`This environment publishes agent activity to your mobile clients.`,
     });
     setStep("devices");
@@ -236,7 +236,7 @@ function ConfiguredConnectOnboardingDialog() {
   const openAccountPage = accountPage.open;
   // The account page is a Clerk modal, so close this dialog before it opens.
   const leaveForAccountPage = openAccountPage
-    ? (page: NowoConnectAccountPageUrl) => {
+    ? (page: BetterConnectAccountPageUrl) => {
         complete();
         openAccountPage(page);
       }
@@ -251,7 +251,7 @@ function ConfiguredConnectOnboardingDialog() {
     >
       <WizardPopup>
         <WizardHeader
-          title={gt`Set up Nowo Connect`}
+          title={gt`Set up Better Connect`}
           description={
             <T>
               Mesh your devices together. Publish this environment and connect the rest, all in one
@@ -360,7 +360,7 @@ function PublishStep({
   readonly disabled: boolean;
   readonly operationError: string | null;
   readonly tunnelLimit: number | null;
-  readonly onOpenAccountPage: ((page: NowoConnectAccountPageUrl) => void) | null;
+  readonly onOpenAccountPage: ((page: BetterConnectAccountPageUrl) => void) | null;
   readonly onExposeEnvironmentChange: (enabled: boolean) => void;
   readonly onPublishAgentActivityChange: (enabled: boolean) => void;
 }) {
@@ -370,7 +370,7 @@ function PublishStep({
       <div className="rounded-lg border">
         <OnboardingToggleRow
           title={gt`Publish this environment`}
-          description={gt`Make this environment available to your other devices through Nowo Connect.`}
+          description={gt`Make this environment available to your other devices through Better Connect.`}
           checked={exposeEnvironment}
           disabled={disabled}
           onCheckedChange={onExposeEnvironmentChange}
@@ -385,7 +385,7 @@ function PublishStep({
         {requireDeviceApproval !== null ? (
           <OnboardingToggleRow
             title={gt`Require approval for new devices`}
-            description={gt`Devices that sign in to your Nowo Connect account wait until someone already connected here approves them.`}
+            description={gt`Devices that sign in to your Better Connect account wait until someone already connected here approves them.`}
             checked={requireDeviceApproval}
             disabled={disabled || requireDeviceApprovalLocked}
             onCheckedChange={onRequireDeviceApprovalChange}
@@ -403,14 +403,14 @@ function PublishStep({
 function OnboardingTunnelLimitAlert({
   onOpenAccountPage,
 }: {
-  readonly onOpenAccountPage: ((page: NowoConnectAccountPageUrl) => void) | null;
+  readonly onOpenAccountPage: ((page: BetterConnectAccountPageUrl) => void) | null;
 }) {
   const { upgrade } = useManagedTunnelUsage();
   return (
     <TunnelLimitAlert
       upgrade={upgrade}
-      onLinkNowoChat={onOpenAccountPage ? () => onOpenAccountPage("nowo-chat") : null}
-      onManageTunnels={onOpenAccountPage ? () => onOpenAccountPage("nowo-connect") : null}
+      onLinkBetterChat={onOpenAccountPage ? () => onOpenAccountPage("better-chat") : null}
+      onManageTunnels={onOpenAccountPage ? () => onOpenAccountPage("better-connect") : null}
     />
   );
 }

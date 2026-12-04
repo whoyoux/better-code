@@ -1,16 +1,16 @@
-import type { ClaudeSettings, ServerProviderSkill } from "@nowo-code-xd/contracts";
+import type { ClaudeSettings, ServerProviderSkill } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { tokenizeCliArgs } from "@nowo-code-xd/shared/cliArgs";
-import { fromLenientJson } from "@nowo-code-xd/shared/schemaJson";
-import { SKILL_MENTION_PATTERN } from "@nowo-code-xd/shared/composerInlineTokens";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { tokenizeCliArgs } from "@better-code/shared/cliArgs";
+import { fromLenientJson } from "@better-code/shared/schemaJson";
+import { SKILL_MENTION_PATTERN } from "@better-code/shared/composerInlineTokens";
 import { parse as parseYamlDocument } from "yaml";
 
-import { expandHomePath } from "@nowo-code-xd/provider-core/server/pathExpansion";
+import { expandHomePath } from "@better-code/provider-core/server/pathExpansion";
 
 import { claudeAccountConfigPath, readClaudeOauthAccount } from "../claudeResetCredits.ts";
 import { parseGitfileTarget } from "../../project/worktreeContainer.ts";
@@ -787,7 +787,7 @@ const decodeSettingsEnv = Schema.decodeUnknownEffect(
   fromLenientJson(Schema.Struct({ env: Schema.optional(SettingsEnv) })),
 );
 
-/** The `env` values Nowo Code reads from Claude's user and managed settings; later files win. */
+/** The `env` values Better Code reads from Claude's user and managed settings; later files win. */
 export const readClaudeSettingsEnv = Effect.fn("readClaudeSettingsEnv")(function* (
   config: Pick<ClaudeSettings, "homePath">,
   cwd: string | undefined,

@@ -1,12 +1,12 @@
-import { ProviderDriverKind, type CodexSettings } from "@nowo-code-xd/contracts";
+import { ProviderDriverKind, type CodexSettings } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as PlatformError from "effect/PlatformError";
 
-import { expandHomePath } from "@nowo-code-xd/provider-core/server/pathExpansion";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { expandHomePath } from "@better-code/provider-core/server/pathExpansion";
+import * as HostProcess from "@better-code/shared/HostProcess";
 
 export interface CodexHomeLayout {
   readonly mode: "direct" | "authOverlay";

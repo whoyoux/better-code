@@ -1,4 +1,4 @@
-import "@nowo-code-xd/client-runtime/highlighting-extensions";
+import "@better-code/client-runtime/highlighting-extensions";
 import {
   getSharedHighlighter,
   type DiffsHighlighter,

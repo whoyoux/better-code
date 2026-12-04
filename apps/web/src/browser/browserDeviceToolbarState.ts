@@ -1,4 +1,4 @@
-import type { PreviewViewportSetting } from "@nowo-code-xd/contracts";
+import type { PreviewViewportSetting } from "@better-code/contracts";
 
 export async function commitViewportAndAspectRatio(
   setting: PreviewViewportSetting,

@@ -1,10 +1,10 @@
 import {
   makeThreadTriageOutboxStore,
   ThreadTriageOutboxStorageError,
-} from "@nowo-code-xd/client-runtime/platform";
+} from "@better-code/client-runtime/platform";
 import * as Effect from "effect/Effect";
 
-const KEY = "nowocodexd:thread-triage-outbox";
+const KEY = "bettercode:thread-triage-outbox";
 
 /** In localStorage, so tabs share it and clearing the environment cache keeps unsynced changes. */
 export const browserThreadTriageOutboxStore = makeThreadTriageOutboxStore((next) =>

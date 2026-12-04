@@ -1,21 +1,21 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "A Markdown preview keeps sample headings inside a fence after an inline tag",
   WEB,
-  async ({ nowo, app, screen }) => {
+  async ({ better, app, screen }) => {
     const markdown =
       "Background for this release. ".repeat(180) +
       "\n<span>\n```md\nSample Markdown\n\n# Sample heading\n```\n";
-    const project = await nowo.project("documentation", { "release.md": markdown });
-    const thread = await nowo.thread({
+    const project = await better.project("documentation", { "release.md": markdown });
+    const thread = await better.thread({
       project,
       title: "Release",
       messages: ['See :codex-file-citation{path="release.md"}'],
     });
-    await nowo.open(thread);
+    await better.open(thread);
 
     await screen.getByRole("button", /^Agent See/).tap();
     await screen.getByRole("link", /^release\.md/).tap();

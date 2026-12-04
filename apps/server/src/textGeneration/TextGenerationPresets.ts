@@ -1,4 +1,4 @@
-import type { TextGenerationPolicy } from "@nowo-code-xd/provider-core/server/textGenerationPolicy";
+import type { TextGenerationPolicy } from "@better-code/provider-core/server/textGenerationPolicy";
 
 export const conventionalCommitsTextGenerationPolicy: TextGenerationPolicy = {
   kind: "conventional_commits",

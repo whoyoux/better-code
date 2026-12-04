@@ -2,7 +2,7 @@ import type {
   EnvironmentId,
   ServerSettingsPatch,
   UsageModelPriceOverride,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { msg } from "gt-react";
 
 import { m } from "~/i18n/messages";

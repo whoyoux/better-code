@@ -1,4 +1,4 @@
-import type { PickedElementPayload } from "@nowo-code-xd/contracts";
+import type { PickedElementPayload } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { normalizeElementContextSelection } from "./elementContext";

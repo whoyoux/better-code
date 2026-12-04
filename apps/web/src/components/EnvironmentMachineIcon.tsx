@@ -1,4 +1,4 @@
-import type { EnvironmentMachineKind } from "@nowo-code-xd/contracts";
+import type { EnvironmentMachineKind } from "@better-code/contracts";
 import { msg, type Msg } from "gt-react";
 import { CloudIcon, LaptopIcon, MonitorIcon, ServerIcon, type LucideProps } from "lucide-react";
 import type { FunctionComponent, SVGProps } from "react";

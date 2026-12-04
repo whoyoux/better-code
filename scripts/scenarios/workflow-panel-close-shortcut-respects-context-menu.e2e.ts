@@ -4,36 +4,36 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./better.ts";
 
-const DEFINITION = `export default Nowo.workflow("panel-demo", {
+const DEFINITION = `export default Better.workflow("panel-demo", {
   version: 1, payload: Schema.Struct({}),
 }, Effect.fn(function* () {
-  yield* Nowo.title("Nightly check");
+  yield* Better.title("Nightly check");
 }));`;
 
 test(
   "The right-panel shortcuts leave the run open while its tab menu has focus",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    await nowo.project("demo");
+  async ({ better, app, browser, screen }) => {
+    await better.project("demo");
     await runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const directory = path.join(NOWO_HOME, "workflows");
+        const directory = path.join(BETTER_HOME, "workflows");
         yield* fs.makeDirectory(directory, { recursive: true });
         yield* fs.writeFileString(path.join(directory, "panel-demo.ts"), DEFINITION);
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl);
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl);
         yield* client["server.updateSettings"]({ patch: { workflowsEnabled: true } });
         yield* client["server.upsertKeybinding"]({ key: "alt+w", command: "rightPanel.close" });
       }).pipe(Effect.scoped),
     );
     await runPromise(
-      makeState(NOWO_HOME).cli(["workflow", "start", "panel-demo", "--key", "nightly"]),
+      makeState(BETTER_HOME).cli(["workflow", "start", "panel-demo", "--key", "nightly"]),
     );
-    await nowo.open("/workflows");
+    await better.open("/workflows");
 
     const run = screen.getByRole("heading", "Nightly check");
     await run.waitFor({ timeout: 30_000 });

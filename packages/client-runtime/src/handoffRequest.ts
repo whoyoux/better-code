@@ -4,7 +4,7 @@ import type {
   AuthMcpClientAccess,
   EnvironmentId,
   OrchestrationV2TurnItem,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import type { LinkableMachine } from "./linkRequest.ts";
 

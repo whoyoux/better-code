@@ -1,5 +1,5 @@
-import { AuthTerminalOperateScope, type EnvironmentId } from "@nowo-code-xd/contracts";
-import { isLoopbackHost } from "@nowo-code-xd/shared/preview";
+import { AuthTerminalOperateScope, type EnvironmentId } from "@better-code/contracts";
+import { isLoopbackHost } from "@better-code/shared/preview";
 import { msg } from "gt-react";
 
 import { isElectron } from "~/env";

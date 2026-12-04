@@ -1,25 +1,25 @@
-import { CommandId, ProviderInstanceId, ThreadId } from "@nowo-code-xd/contracts";
+import { CommandId, ProviderInstanceId, ThreadId } from "@better-code/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { stubIssueDetail } from "./issue-link-picker-fixture.ts";
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
-import { environmentId, makeState, rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { environmentId, makeState, rpcClient, runPromise, test, WEB } from "./better.ts";
 
 const olderTitle = "Older deployment notes";
 
 test(
   "The issue link picker explains why an older thread on another environment cannot be linked",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
+  async ({ better, app, screen, browser }) => {
     const primary = app.baseUrl ?? "";
-    const localProject = await nowo.project("demo");
+    const localProject = await better.project("demo");
     const localProjectId = await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, primary);
+        const client = yield* rpcClient(BETTER_HOME, primary);
         const { projects } = yield* client["orchestration.getArchivedShellSnapshot"]({});
         const id = projects.find((project) => project.workspaceRoot === localProject)?.id;
         if (id === undefined) throw new Error("The issue project was not found.");
@@ -82,7 +82,7 @@ test(
       );
 
       await stubIssueDetail(browser);
-      await nowo.open("/settings/connections");
+      await better.open("/settings/connections");
       await screen.getByRole("button", "List", { exact: true }).tap();
       await screen.getByRole("button", "Add environment").tap();
       const pairing = screen.getByRole("dialog");
@@ -91,7 +91,7 @@ test(
       await pairing.getByRole("button", "Add environment").tap();
       await screen.getByRole("button", "More actions for Scenario").waitFor({ timeout: 60_000 });
 
-      await nowo.open(
+      await better.open(
         `/issues?selectedEnvironmentId=${localEnvironmentId}&selectedProjectId=${localProjectId}&tracker=github&scope=example/demo&key=42`,
       );
       await screen.getByText("Publish the release notes", { exact: true }).waitFor();

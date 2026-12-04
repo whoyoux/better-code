@@ -1,5 +1,5 @@
-import type { SnoozePresetSetting } from "@nowo-code-xd/contracts/settings";
-import { resolveSnoozePreset } from "@nowo-code-xd/client-runtime/state/thread-settled";
+import type { SnoozePresetSetting } from "@better-code/contracts/settings";
+import { resolveSnoozePreset } from "@better-code/client-runtime/state/thread-settled";
 import * as Equal from "effect/Equal";
 
 /**

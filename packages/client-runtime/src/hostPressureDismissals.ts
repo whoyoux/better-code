@@ -3,7 +3,7 @@ import {
   type HostPressure,
   HostPressureKind,
   severeHostPressureKinds,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 
 /** One machine's warning of one kind, hidden on this device. */

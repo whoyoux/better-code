@@ -3,7 +3,7 @@ import {
   ThreadId,
   type DeviceServiceState,
   type ScopedThreadRef,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type { ReactNode } from "react";
 import { page } from "vite-plus/test/browser";
 import { describe, expect, it, vi } from "vite-plus/test";

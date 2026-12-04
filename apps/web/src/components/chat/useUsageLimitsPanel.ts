@@ -5,11 +5,11 @@ import type {
   ProviderInstanceId,
   ServerProvider,
   UsageLimitSourceSnapshots,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   collectProviderUsageLimits,
   hasProviderUsageLimits,
-} from "@nowo-code-xd/shared/usageLimits";
+} from "@better-code/shared/usageLimits";
 import { useState } from "react";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { toastManager } from "../ui/toast";

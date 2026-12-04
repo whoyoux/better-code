@@ -25,7 +25,7 @@ import {
   type UsageSummary,
   type WorkflowRunsSnapshot,
   WS_METHODS,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
@@ -133,7 +133,7 @@ export class ServerUpdateResumeTimeoutError extends Schema.TaggedError<ServerUpd
 
   get i18nMessage(): MarkedText {
     return [
-      msg`Could not confirm that the server resumed on nowo@${{ version: this.targetVersion }}. Reconnect to check the update outcome.`,
+      msg`Could not confirm that the server resumed on better@${{ version: this.targetVersion }}. Reconnect to check the update outcome.`,
     ];
   }
 }
@@ -150,7 +150,7 @@ export class ServerUpdateProgressIncompleteError extends Schema.TaggedError<Serv
 
   get i18nMessage(): MarkedText {
     return [
-      msg`The nowo@${{ version: this.targetVersion }} update ended before the server accepted the restart.`,
+      msg`The better@${{ version: this.targetVersion }} update ended before the server accepted the restart.`,
     ];
   }
 }
@@ -183,11 +183,11 @@ export class ServerUpdateTerminalError extends Schema.TaggedError<ServerUpdateTe
     const version = this.targetVersion;
     switch (this.status) {
       case "committed":
-        return [msg`The nowo@${{ version }} update committed.`];
+        return [msg`The better@${{ version }} update committed.`];
       case "rolled-back":
-        return [msg`The nowo@${{ version }} update rolled-back.`];
+        return [msg`The better@${{ version }} update rolled-back.`];
       case "failed":
-        return [msg`The nowo@${{ version }} update failed.`];
+        return [msg`The better@${{ version }} update failed.`];
     }
   }
 }

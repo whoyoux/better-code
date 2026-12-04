@@ -1,8 +1,8 @@
-import { OrchestrationV2ThreadProjectionJson } from "@nowo-code-xd/contracts";
+import { OrchestrationV2ThreadProjectionJson } from "@better-code/contracts";
 import {
   omitLocalVisibleTurnItems,
   restoreLocalVisibleTurnItems,
-} from "@nowo-code-xd/shared/orchestrationV2BoundedSnapshot";
+} from "@better-code/shared/orchestrationV2BoundedSnapshot";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

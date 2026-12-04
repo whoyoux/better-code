@@ -5,7 +5,7 @@ import * as Layer from "effect/Layer";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import { runMigrations } from "../Migrations.ts";
-import * as NodeSqliteClient from "@nowo-code-xd/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@better-code/shared/nodeSqliteClient";
 
 const encodeJson = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
 
@@ -67,7 +67,7 @@ layer("050_ProjectionThreadPullRequests", (it) => {
             'project-1',
             'GitHub link',
             '{"instanceId":"codex","model":"gpt-5.4"}',
-            '{"projectId":"project-1","repository":"PingDotGG/NowoCode","number":42,"url":"https://GitHub.com/whoyoux/nowo-code-xd/pull/42"}',
+            '{"projectId":"project-1","repository":"PingDotGG/BetterCode","number":42,"url":"https://GitHub.com/whoyoux/better-code/pull/42"}',
             '2026-03-01T00:00:01.000Z',
             '2026-03-02T00:00:00.000Z'
           ),
@@ -132,9 +132,9 @@ layer("050_ProjectionThreadPullRequests", (it) => {
         {
           threadId: "thread-github",
           host: "github.com",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
           number: 42,
-          url: "https://GitHub.com/whoyoux/nowo-code-xd/pull/42",
+          url: "https://GitHub.com/whoyoux/better-code/pull/42",
           source: "manual",
           linkedAt: "2026-03-02T00:00:00.000Z",
           snapshotJson: null,

@@ -1,6 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { DEFAULT_SERVER_SETTINGS, ProviderInstanceId } from "@nowo-code-xd/contracts";
+import { DEFAULT_SERVER_SETTINGS, ProviderInstanceId } from "@better-code/contracts";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -12,10 +12,10 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderLatestVersions from "@nowo-code-xd/provider-core/server/ProviderLatestVersions";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
-import * as TestProviderHost from "@nowo-code-xd/provider-testing/TestProviderHost";
+import * as ProviderLatestVersions from "@better-code/provider-core/server/ProviderLatestVersions";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
+import * as TestProviderHost from "@better-code/provider-testing/TestProviderHost";
 import type { PiSettings } from "../settings.ts";
 import { PiDriver } from "./driver.ts";
 

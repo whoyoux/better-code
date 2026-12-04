@@ -1,9 +1,9 @@
-import type { OrchestrationV2CommandOutputFrame } from "@nowo-code-xd/contracts";
+import type { OrchestrationV2CommandOutputFrame } from "@better-code/contracts";
 import {
   appendTerminalOutput,
   EMPTY_TERMINAL_OUTPUT,
   type TerminalOutputState,
-} from "@nowo-code-xd/shared/terminalOutput";
+} from "@better-code/shared/terminalOutput";
 
 /** One command row's output as a client holds it. */
 export interface CommandOutputView {

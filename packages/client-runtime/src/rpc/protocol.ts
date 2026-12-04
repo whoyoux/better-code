@@ -1,4 +1,4 @@
-import { WsRpcGroup } from "@nowo-code-xd/contracts";
+import { WsRpcGroup } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import { RpcClient } from "effect/rpc";
 

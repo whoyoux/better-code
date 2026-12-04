@@ -1,29 +1,29 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "A BOM-prefixed paste keeps its fenced thread link literal and chips the link after it",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
-    const linked = await nowo.thread({
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
+    const linked = await better.thread({
       project,
       title: "Release notes",
       messages: ["Draft the notes"],
     });
-    const thread = await nowo.thread({
+    const thread = await better.thread({
       project,
       title: "Follow-up",
       messages: ["Start a follow-up"],
     });
-    await nowo.open(thread);
+    await better.open(thread);
     const composer = screen.getByRole("textbox");
     await composer.tap();
     await browser.evaluate((threadId: string) => {
       const environmentId = decodeURIComponent(window.location.pathname.split("/")[1]!);
-      const link = `<nowo-thread://v2/${environmentId}/${threadId}>`;
+      const link = `<better-thread://v2/${environmentId}/${threadId}>`;
       const clipboardData = new DataTransfer();
       clipboardData.setData("text/plain", `\uFEFF~~~\n${link}\n~~~\n${link}`);
       const editor = document.activeElement;
@@ -34,7 +34,7 @@ test(
     }, linked.threadId);
     await composer.getByText("Plain text", { exact: true }).waitFor();
     await app.screenshot("pasted-bom-fence");
-    await expect(composer.getByText(/^<nowo-thread:\/\/v2\//)).toBeVisible();
+    await expect(composer.getByText(/^<better-thread:\/\/v2\//)).toBeVisible();
     await expect(composer.getByText("Release notes", { exact: true })).toBeVisible();
   },
 );

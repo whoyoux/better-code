@@ -1,4 +1,4 @@
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@nowo-code-xd/contracts";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@better-code/contracts";
 
 export function remainingComposerAttachmentSlots(
   attachmentCount: number,

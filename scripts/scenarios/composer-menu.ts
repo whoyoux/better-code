@@ -3,7 +3,7 @@
 import type { Browser } from "@e2e-dev/web";
 import { expect, type Screen } from "e2e";
 
-import type { Nowo } from "./nowo.ts";
+import type { Better } from "./better.ts";
 
 const FILE_NAMES = Array.from(
   { length: 40 },
@@ -11,11 +11,11 @@ const FILE_NAMES = Array.from(
 );
 
 /** Seeds a project with enough files to overflow the menu and opens a thread in it. */
-export async function openThreadWithManyFiles(nowo: Nowo) {
+export async function openThreadWithManyFiles(better: Better) {
   const files = Object.fromEntries(FILE_NAMES.map((name) => [`src/${name}`, `export {};\n`]));
-  const project = await nowo.project("demo", files);
-  const thread = await nowo.thread({ project, title: "Short window", messages: ["hello"] });
-  await nowo.open(thread);
+  const project = await better.project("demo", files);
+  const thread = await better.thread({ project, title: "Short window", messages: ["hello"] });
+  await better.open(thread);
 }
 
 /** Types a fourteen-line draft, then opens the `@` file suggestions at its end. */

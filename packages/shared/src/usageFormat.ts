@@ -4,7 +4,7 @@ import {
   type UsageResolution,
   type UsageSource,
   type UsageSummaryInput,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import { sourceIdentity } from "./usageMerge.ts";
 

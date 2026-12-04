@@ -16,18 +16,15 @@ import {
   EnvironmentHttpUnauthorizedError,
   EnvironmentId,
   WS_METHODS,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   type RelayEnvironmentLinkResponse,
   type RelayManagedEndpointProviderKind,
-} from "@nowo-code-xd/contracts/relay";
-import {
-  EnvironmentRegistry,
-  EnvironmentSupervisor,
-} from "@nowo-code-xd/client-runtime/connection";
-import { request, runStream } from "@nowo-code-xd/client-runtime/rpc";
-import { ManagedRelay, relayRequestFailureDetail } from "@nowo-code-xd/client-runtime/relay";
-import { executeConnectedEnvironmentHttpRequest } from "@nowo-code-xd/client-runtime/state/environmentHttpAuth";
+} from "@better-code/contracts/relay";
+import { EnvironmentRegistry, EnvironmentSupervisor } from "@better-code/client-runtime/connection";
+import { request, runStream } from "@better-code/client-runtime/rpc";
+import { ManagedRelay, relayRequestFailureDetail } from "@better-code/client-runtime/relay";
+import { executeConnectedEnvironmentHttpRequest } from "@better-code/client-runtime/state/environmentHttpAuth";
 
 import { m } from "../i18n/messages";
 import { resolveCloudPublicConfig } from "./publicConfig";
@@ -72,7 +69,7 @@ const ensureRelayClientAvailable = Effect.fn("linkEnvironment.ensureRelayClientA
     if (status.status === "unsupported") {
       return yield* new CloudEnvironmentLinkError({
         message: m(
-          msg`Nowo Code cannot install the relay client automatically on ${{ platform: status.platform }}-${{ arch: status.arch }}.`,
+          msg`Better Code cannot install the relay client automatically on ${{ platform: status.platform }}-${{ arch: status.arch }}.`,
         ),
       });
     }
@@ -110,7 +107,7 @@ const ensureRelayClientAvailable = Effect.fn("linkEnvironment.ensureRelayClientA
         message:
           installedStatus.status === "unsupported"
             ? m(
-                msg`Nowo Code cannot install the relay client automatically on ${{ platform: installedStatus.platform }}-${{ arch: installedStatus.arch }}.`,
+                msg`Better Code cannot install the relay client automatically on ${{ platform: installedStatus.platform }}-${{ arch: installedStatus.arch }}.`,
               )
             : m(msg("The relay client is still unavailable after installation.")),
       });
@@ -284,7 +281,7 @@ export const readCloudLinkState: (input: {
     );
   });
 
-/** Runs the environment's Nowo Connect reachability check now; the link state then reports it. */
+/** Runs the environment's Better Connect reachability check now; the link state then reports it. */
 export const checkCloudReachability: (input: {
   readonly target: CloudLinkTarget;
 }) => Effect.Effect<EnvironmentConnectReachability, CloudEnvironmentLinkError, CloudLinkServices> =
@@ -299,9 +296,9 @@ export const checkCloudReachability: (input: {
         request: ({ client, headers }) => client.checkReachability({ headers }),
       },
       {
-        message: msg("Could not check Nowo Connect."),
+        message: msg("Could not check Better Connect."),
         withDetail: ({ detail }: { detail: string }) =>
-          msg`Could not check Nowo Connect: ${{ detail }}`,
+          msg`Could not check Better Connect: ${{ detail }}`,
       },
     );
   });
@@ -371,7 +368,7 @@ export const unlinkEnvironmentFromCloud: (input: {
           decodedRelayClientError(
             m(
               msg(
-                "Disconnected locally, but Nowo Connect did not confirm it removed this environment",
+                "Disconnected locally, but Better Connect did not confirm it removed this environment",
               ),
             ),
           ),
@@ -400,7 +397,7 @@ export const linkEnvironmentToCloud: (input: {
   const configuredRelayUrl = relayUrl();
   if (!configuredRelayUrl) {
     return yield* new CloudEnvironmentLinkError({
-      message: m(msg`${{ name: "NOWOCODEXD_RELAY_URL" }} is not configured.`),
+      message: m(msg`${{ name: "BETTERCODE_RELAY_URL" }} is not configured.`),
     });
   }
   const managedTunnelsEnabled = (input.mode ?? "managed") === "managed";

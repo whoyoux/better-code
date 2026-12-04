@@ -7,8 +7,8 @@
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import type { IssueComment, IssueEvent, IssueState, IssueTemplate } from "@nowo-code-xd/contracts";
-import type { TrackerIssueSummary } from "@nowo-code-xd/source-control-core/server/IssueTracker";
+import type { IssueComment, IssueEvent, IssueState, IssueTemplate } from "@better-code/contracts";
+import type { TrackerIssueSummary } from "@better-code/source-control-core/server/IssueTracker";
 
 import {
   ForgejoComment,

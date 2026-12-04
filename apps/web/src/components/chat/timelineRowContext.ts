@@ -1,12 +1,12 @@
 import type { ToolCallDiffTarget } from "../../diffPanelStore";
-import type { SideThreadOpenIntent } from "@nowo-code-xd/client-runtime/side-thread";
-import type { ThreadRunSummary } from "@nowo-code-xd/client-runtime/state/models";
+import type { SideThreadOpenIntent } from "@better-code/client-runtime/side-thread";
+import type { ThreadRunSummary } from "@better-code/client-runtime/state/models";
 import type {
   ProviderApprovalDecision,
   ResponseContextRecord,
   RuntimeRequestId,
   WorktreeSetupSnapshot,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   type EnvironmentId,
   type MessageId,
@@ -17,19 +17,19 @@ import {
   type RunId,
   ThreadId,
   type TurnItemId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type { AsyncResult, Atom } from "effect/reactivity";
-import type { CommandOutputView } from "@nowo-code-xd/client-runtime/state/command-output";
-import type { WorkflowOpening } from "@nowo-code-xd/client-runtime/state/subagentRuntime";
+import type { CommandOutputView } from "@better-code/client-runtime/state/command-output";
+import type { WorkflowOpening } from "@better-code/client-runtime/state/subagentRuntime";
 import { createContext, type MouseEvent, type ReactNode } from "react";
 import { type LegendListRef } from "@legendapp/list/react";
-import type { CodexArtifactTemplate } from "@nowo-code-xd/shared/codexArtifactTemplates";
+import type { CodexArtifactTemplate } from "@better-code/shared/codexArtifactTemplates";
 import type { PendingApproval } from "../../session-logic";
 import { type ChatFileAttachment } from "../../types";
 import { type ExpandedImageItem, ExpandedImagePreview } from "./ExpandedImagePreview";
 import { type AssistantCitationTarget } from "./AssistantCitationSource";
 import { type MessagesTimelineRow, type WorkGroupScrollAnchor } from "./MessagesTimeline.logic";
-import { type TimestampFormat } from "@nowo-code-xd/contracts/settings";
+import { type TimestampFormat } from "@better-code/contracts/settings";
 import type { TurnItemDetailSource } from "../../state/queries";
 import { type HandoffTimelineRun } from "./V2LifecycleRow";
 

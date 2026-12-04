@@ -3,10 +3,10 @@ import {
   ChatAttachmentId,
   getProviderAttachmentLimitError,
   type ChatAttachment,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import { isSvgAttachment } from "@nowo-code-xd/shared/image";
+import { isSvgAttachment } from "@better-code/shared/image";
 
 import {
   parseThreadSegmentFromAttachmentId,

@@ -1,6 +1,6 @@
-import type { DesktopSshPasswordPromptRequest } from "@nowo-code-xd/contracts";
-import { DesktopSshPasswordPromptResolutionInputSchema } from "@nowo-code-xd/contracts";
-import type { SshPasswordRequest } from "@nowo-code-xd/ssh/auth";
+import type { DesktopSshPasswordPromptRequest } from "@better-code/contracts";
+import { DesktopSshPasswordPromptResolutionInputSchema } from "@better-code/contracts";
+import type { SshPasswordRequest } from "@better-code/ssh/auth";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
@@ -67,7 +67,7 @@ export class DesktopSshPromptWindowUnavailableError extends Schema.TaggedError<D
 ) {
   override get message(): string {
     const request = this.requestId === null ? "before a request id was assigned" : this.requestId;
-    return `Nowo Code window is unavailable during ${this.stage} for SSH authentication to ${this.destination} (request: ${request}).`;
+    return `Better Code window is unavailable during ${this.stage} for SSH authentication to ${this.destination} (request: ${request}).`;
   }
 }
 
@@ -190,7 +190,7 @@ export class DesktopSshPasswordPrompts extends Context.Service<
       input: DesktopSshPasswordPromptResolutionInput,
     ) => Effect.Effect<void, DesktopSshPasswordPromptResolveError>;
   }
->()("@nowo-code-xd/desktop/ssh/DesktopSshPasswordPrompts") {}
+>()("@better-code/desktop/ssh/DesktopSshPasswordPrompts") {}
 
 interface PendingSshPasswordPrompt {
   readonly requestId: string;

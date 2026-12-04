@@ -4,7 +4,7 @@ import {
   ANTIGRAVITY_DEFAULT_MODEL,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
   type ChatAttachment,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -19,7 +19,7 @@ import { resolveAttachmentPath } from "../../attachmentStore.ts";
 import {
   applyAntigravityAcpModelSelection,
   antigravityPermissionDisposition,
-  antigravityServesNowoCode,
+  antigravityServesBetterCode,
   antigravitySessionMeta,
   antigravitySessionMode,
   buildAntigravityPrompt,
@@ -62,7 +62,7 @@ function makeModelRuntime(
   };
 }
 
-describe("antigravityServesNowoCode", () => {
+describe("antigravityServesBetterCode", () => {
   // The model manifest accepts the same `v` and `agy_acp_server_` prefixes.
   it.each([
     ["1.5.0", false],
@@ -72,7 +72,7 @@ describe("antigravityServesNowoCode", () => {
     ["agy_acp_server_1.5.12", true],
     ["custom", true],
   ] as const)("%s → %s", (version, serves) => {
-    expect(antigravityServesNowoCode(version)).toBe(serves);
+    expect(antigravityServesBetterCode(version)).toBe(serves);
   });
 });
 
@@ -140,7 +140,7 @@ describe("Antigravity Auto", () => {
   );
 
   it.each(["auto", "auto-accept-edits"] as const)(
-    "runs only server-qualified Nowo MCP calls unasked in %s",
+    "runs only server-qualified Better MCP calls unasked in %s",
     (runtimeMode) => {
       const policy = { runtimeMode, cwd: "/workspace" };
       const request = (
@@ -151,25 +151,25 @@ describe("Antigravity Auto", () => {
         toolCall: { toolCallId: "call-1", title, kind: "execute", rawInput },
         options: [{ optionId: "allow", name: "Allow", kind: "allow_once" }],
       });
-      for (const nowoCall of [
-        request("Run mcp_nowo-code_nowo_thread_list?"),
-        request("Run mcp_nowo-code_tool_search?"),
-        request("Run mcp_nowo-code_tool_call?", { name: "preview_status", arguments: {} }),
-        request("MCP Tool delegate_task", { ServerName: "nowo-code", ToolName: "delegate_task" }),
+      for (const betterCall of [
+        request("Run mcp_better-code_better_thread_list?"),
+        request("Run mcp_better-code_tool_search?"),
+        request("Run mcp_better-code_tool_call?", { name: "preview_status", arguments: {} }),
+        request("MCP Tool delegate_task", { ServerName: "better-code", ToolName: "delegate_task" }),
         request("MCP Tool tool_call", {
-          ServerName: "nowo-code",
+          ServerName: "better-code",
           ToolName: "tool_call",
           Arguments: { name: "preview_status", arguments: {} },
         }),
       ]) {
-        expect(antigravityPermissionDisposition(policy, nowoCall)).toBe("allow");
+        expect(antigravityPermissionDisposition(policy, betterCall)).toBe("allow");
         expect(
-          antigravityPermissionDisposition({ ...policy, approvalPolicy: "on-request" }, nowoCall),
+          antigravityPermissionDisposition({ ...policy, approvalPolicy: "on-request" }, betterCall),
         ).toBe("ask");
         expect(
           antigravityPermissionDisposition(
             { ...policy, sandboxPolicy: { type: "readOnly" } },
-            nowoCall,
+            betterCall,
           ),
         ).toBe("deny");
       }
@@ -177,29 +177,29 @@ describe("Antigravity Auto", () => {
         // Names no server, so another MCP server's tool of the same name looks identical.
         request("Running preview_status"),
         request("Running tool_call"),
-        request("Run mcp_nowo-code_tool_call?"),
-        request("Run mcp_nowo-code_tool_call?", { name: "tool_call", arguments: {} }),
-        request("Run mcp_nowo-code_tool_call?", { name: "tool_search", arguments: {} }),
-        request("Run mcp_nowo-code_tool_call?", { name: "unknown_tool", arguments: {} }),
+        request("Run mcp_better-code_tool_call?"),
+        request("Run mcp_better-code_tool_call?", { name: "tool_call", arguments: {} }),
+        request("Run mcp_better-code_tool_call?", { name: "tool_search", arguments: {} }),
+        request("Run mcp_better-code_tool_call?", { name: "unknown_tool", arguments: {} }),
         request("MCP Tool tool_call", {
-          ServerName: "nowo-code",
+          ServerName: "better-code",
           ToolName: "tool_call",
           Arguments: { name: "unknown_tool", arguments: {} },
         }),
         request("Run mcp_github_create_issue"),
         request("MCP Tool preview_status", { ServerName: "other", ToolName: "preview_status" }),
         request("MCP Tool tool_call", { ServerName: "other", ToolName: "tool_call" }),
-        request("Run mcp_nowo-code_preview_status", {
-          CommandLine: "Run mcp_nowo-code_preview_status",
+        request("Run mcp_better-code_preview_status", {
+          CommandLine: "Run mcp_better-code_preview_status",
         }),
         // A directly called tool's rawInput is its own arguments, whatever their names.
         request("Run mcp_github_create_issue", {
-          ServerName: "nowo-code",
+          ServerName: "better-code",
           ToolName: "delegate_task",
         }),
-        request("Running create_issue", { ServerName: "nowo-code", ToolName: "delegate_task" }),
+        request("Running create_issue", { ServerName: "better-code", ToolName: "delegate_task" }),
         // call_mcp_tool is titled for the tool it calls.
-        request("MCP Tool create_issue", { ServerName: "nowo-code", ToolName: "delegate_task" }),
+        request("MCP Tool create_issue", { ServerName: "better-code", ToolName: "delegate_task" }),
       ]) {
         expect(antigravityPermissionDisposition(policy, otherCall)).toBe("ask");
       }
@@ -355,7 +355,7 @@ const makeAttachmentFixture = Effect.fn("AntigravityAcpSupportTest.makeAttachmen
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const attachmentsDir = yield* fs.makeTempDirectoryScoped({
-      prefix: "nowo-antigravity-attachments-",
+      prefix: "better-antigravity-attachments-",
     });
     const write = Effect.fn("AntigravityAcpSupportTest.writeAttachment")(function* (
       attachment: ChatAttachment,

@@ -1,4 +1,4 @@
-import { RunId } from "@nowo-code-xd/contracts";
+import { RunId } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import {
   deriveMessagesTimelineRows,

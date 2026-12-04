@@ -17,9 +17,9 @@ import {
   mcpClientScopes,
   parseMcpApprovalCode,
   type RuntimeMode,
-} from "@nowo-code-xd/contracts";
-import { DEFAULT_HOSTED_APP_URL } from "@nowo-code-xd/shared/connectAuth";
-import { encodeOAuthScope } from "@nowo-code-xd/shared/oauthScope";
+} from "@better-code/contracts";
+import { DEFAULT_HOSTED_APP_URL } from "@better-code/shared/connectAuth";
+import { encodeOAuthScope } from "@better-code/shared/oauthScope";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -87,7 +87,7 @@ export const protectedResourceMetadata = (
   authorization_servers: [urls.issuer],
   scopes_supported: MCP_OAUTH_SCOPES,
   bearer_methods_supported: ["header"],
-  resource_name: "Nowo Code",
+  resource_name: "Better Code",
 });
 
 export const authorizationServerMetadata = (
@@ -149,7 +149,7 @@ const ClientIdPayload = Schema.Struct({
   v: Schema.Literal(1),
   n: Schema.String,
   r: Schema.Array(Schema.String),
-  /** Registered as another Nowo Code environment's peer link. */
+  /** Registered as another Better Code environment's peer link. */
   p: Schema.optionalKey(Schema.Literal(1)),
 });
 const decodeClientIdPayload = Schema.decodeUnknownOption(Schema.fromJsonString(ClientIdPayload));
@@ -214,7 +214,7 @@ export class McpOAuth extends Context.Service<
       readonly urls: McpOAuthUrls;
       readonly request: AuthMcpAuthorizationRequest;
     }) => Effect.Effect<AuthorizationRequest, McpOAuthPageError | McpOAuthRedirectError>;
-    /** A browser cookie session, or a Nowo Connect session from the hosted app, that may approve. */
+    /** A browser cookie session, or a Better Connect session from the hosted app, that may approve. */
     readonly approvingSession: (
       request: HttpServerRequest.HttpServerRequest,
       authorization: AuthorizationRequest,
@@ -238,7 +238,7 @@ export class McpOAuth extends Context.Service<
       readonly token: AuthMcpTokenRequest;
     }) => Effect.Effect<AuthMcpTokenResult, AuthMcpTokenError>;
   }
->()("nowo/auth/McpOAuth") {}
+>()("better-code/auth/McpOAuth") {}
 
 const redirectWith = (
   redirectUri: string,
@@ -353,7 +353,7 @@ const make = Effect.gen(function* () {
         return yield* new AuthMcpRegistrationError({
           error: "invalid_client_metadata",
           error_description:
-            'Linked environments is off on that machine. Turn it on in its Settings → Labs, or without a desktop, set "linkedEnvironmentsEnabled": true in userdata/settings.json in its Nowo home (~/.nowocodexd by default).',
+            'Linked environments is off on that machine. Turn it on in its Settings → Labs, or without a desktop, set "linkedEnvironmentsEnabled": true in userdata/settings.json in its Better home (~/.bettercode by default).',
         });
       }
       const clientId = yield* signClientId(name, redirectUris, peerLink);
@@ -621,7 +621,7 @@ export const layerMcpClientAuthenticator = Layer.effect(
     const environmentId = yield* environment.getEnvironmentId;
     const hostedAppUrl = yield* hostedAppUrlConfig.pipe(
       Effect.catch((cause) =>
-        Effect.logWarning("Outside MCP clients get app.nowocodexd.invalid thread links", {
+        Effect.logWarning("Outside MCP clients get app.bettercode.invalid thread links", {
           cause,
         }).pipe(Effect.as(DEFAULT_HOSTED_APP_URL)),
       ),

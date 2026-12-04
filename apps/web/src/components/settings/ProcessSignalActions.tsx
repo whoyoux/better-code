@@ -1,4 +1,4 @@
-import type { ServerProcessSignal } from "@nowo-code-xd/contracts";
+import type { ServerProcessSignal } from "@better-code/contracts";
 import { T, useGT, Var } from "gt-react";
 
 import { InlineButton } from "../ui/button";

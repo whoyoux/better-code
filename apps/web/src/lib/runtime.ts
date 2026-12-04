@@ -3,8 +3,8 @@ import type * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Socket from "effect/socket/Socket";
 
-import { layerRemoteHttpClient } from "@nowo-code-xd/client-runtime/rpc";
-import * as RelayTracing from "@nowo-code-xd/shared/relayTracing";
+import { layerRemoteHttpClient } from "@better-code/client-runtime/rpc";
+import * as RelayTracing from "@better-code/shared/relayTracing";
 import * as PrimaryEnvironmentHttpClient from "../environments/primary/httpClient";
 import * as PrimaryEnvironmentHttpLayer from "../environments/primary/httpLayer";
 
@@ -25,7 +25,7 @@ const layerHttpClient = layerRemoteHttpClient((input, init) => globalThis.fetch(
 const layerRelayTracing = RelayTracing.layer(
   resolveRelayTracingConfig(),
   {
-    serviceName: "nowocodexd-web",
+    serviceName: "bettercode-web",
     serviceVersion: import.meta.env.APP_VERSION,
     runtime: "browser",
     serviceInstanceId: ClientTracer.serviceInstanceId,

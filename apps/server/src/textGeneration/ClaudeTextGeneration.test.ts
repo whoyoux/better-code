@@ -1,8 +1,8 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it } from "@effect/vitest";
-import { ClaudeSettings, ProviderInstanceId } from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { createModelSelection } from "@nowo-code-xd/shared/model";
+import { ClaudeSettings, ProviderInstanceId } from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { createModelSelection } from "@better-code/shared/model";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -19,13 +19,13 @@ import {
   SYNTHETIC_CLAUDE_STANDARD_MODEL,
 } from "../provider/ClaudeModelCatalog.testFixtures.ts";
 import * as TextGeneration from "./TextGeneration.ts";
-import { sanitizeThreadTitle } from "@nowo-code-xd/provider-core/server/textGenerationUtils";
+import { sanitizeThreadTitle } from "@better-code/provider-core/server/textGenerationUtils";
 import { makeClaudeTextGeneration } from "./ClaudeTextGeneration.ts";
-import { writeFakeCli } from "@nowo-code-xd/provider-testing/fakeCli";
+import { writeFakeCli } from "@better-code/provider-testing/fakeCli";
 const decodeClaudeSettings = Schema.decodeSync(ClaudeSettings);
 
 const layerClaudeTextGenerationTest = ServerConfig.ServerConfig.layerTest(process.cwd(), {
-  prefix: "nowocodexd-claude-text-generation-test-",
+  prefix: "bettercode-claude-text-generation-test-",
 }).pipe(Layer.provideMerge(NodeServices.layer));
 
 // The stub behaviour lives in Node so the same implementation runs on Windows,
@@ -76,30 +76,31 @@ function withFakeClaudeEnv<A, E, R>(
 ) {
   return Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
-    const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowocodexd-claude-text-" });
+    const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: "bettercode-claude-text-" });
     const binDir = yield* makeFakeClaudeBinary(tempDir, input.lifecyclePort);
     const pathDelimiter = (yield* HostProcess.isWindows) ? ";" : ":";
     const hostEnv = yield* HostProcess.Environment;
     const fakeClaudeEnv: Record<string, string | undefined> = {
-      NOWO_FAKE_CLAUDE_OUTPUT: input.output,
-      NOWO_FAKE_CLAUDE_REJECTS_NO_SESSION_PERSISTENCE: input.rejectsNoSessionPersistence
+      BETTER_FAKE_CLAUDE_OUTPUT: input.output,
+      BETTER_FAKE_CLAUDE_REJECTS_NO_SESSION_PERSISTENCE: input.rejectsNoSessionPersistence
         ? "1"
         : undefined,
-      NOWO_FAKE_CLAUDE_EXIT_CODE: input.exitCode === undefined ? undefined : String(input.exitCode),
-      NOWO_FAKE_CLAUDE_STDERR: input.stderr,
-      NOWO_FAKE_CLAUDE_EXPECTED_TOOLS: input.expectedTools,
-      NOWO_FAKE_CLAUDE_ARGS_MUST_CONTAIN: input.argsMustContain,
-      NOWO_FAKE_CLAUDE_ARGS_MUST_NOT_CONTAIN: input.argsMustNotContain,
-      NOWO_FAKE_CLAUDE_STDIN_MUST_CONTAIN: input.stdinMustContain,
-      NOWO_FAKE_CLAUDE_IMAGE_REJECTION: input.imageRejection,
-      NOWO_FAKE_CLAUDE_IMAGE_ATTEMPT_LOG: input.imageAttemptLog,
-      NOWO_FAKE_CLAUDE_CWD_MUST_NOT_BE: input.cwdMustNotBe,
-      NOWO_FAKE_CLAUDE_SETTINGS_LOG: input.settingsLog,
-      NOWO_FAKE_CLAUDE_CONFIG_DIR_MUST_BE: input.configDirMustBe,
+      BETTER_FAKE_CLAUDE_EXIT_CODE:
+        input.exitCode === undefined ? undefined : String(input.exitCode),
+      BETTER_FAKE_CLAUDE_STDERR: input.stderr,
+      BETTER_FAKE_CLAUDE_EXPECTED_TOOLS: input.expectedTools,
+      BETTER_FAKE_CLAUDE_ARGS_MUST_CONTAIN: input.argsMustContain,
+      BETTER_FAKE_CLAUDE_ARGS_MUST_NOT_CONTAIN: input.argsMustNotContain,
+      BETTER_FAKE_CLAUDE_STDIN_MUST_CONTAIN: input.stdinMustContain,
+      BETTER_FAKE_CLAUDE_IMAGE_REJECTION: input.imageRejection,
+      BETTER_FAKE_CLAUDE_IMAGE_ATTEMPT_LOG: input.imageAttemptLog,
+      BETTER_FAKE_CLAUDE_CWD_MUST_NOT_BE: input.cwdMustNotBe,
+      BETTER_FAKE_CLAUDE_SETTINGS_LOG: input.settingsLog,
+      BETTER_FAKE_CLAUDE_CONFIG_DIR_MUST_BE: input.configDirMustBe,
     };
     const environment: NodeJS.ProcessEnv = {
       ...Object.fromEntries(
-        Object.entries(hostEnv).filter(([name]) => !name.startsWith("NOWO_FAKE_CLAUDE_")),
+        Object.entries(hostEnv).filter(([name]) => !name.startsWith("BETTER_FAKE_CLAUDE_")),
       ),
       ...Object.fromEntries(
         Object.entries(fakeClaudeEnv).filter(([, value]) => value !== undefined),
@@ -135,7 +136,7 @@ it.layer(layerClaudeTextGenerationTest)("ClaudeTextGeneration", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowocodexd-claude-guide-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "bettercode-claude-guide-" });
       const project = path.join(root, "project");
       const checkout = path.join(root, "checkout");
       for (const [directory, origin] of [
@@ -174,7 +175,7 @@ it.layer(layerClaudeTextGenerationTest)("ClaudeTextGeneration", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowocodexd-claude-guide-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "bettercode-claude-guide-" });
       const home = path.join(root, "home");
       yield* fs.makeDirectory(home);
       yield* fs.writeFileString(
@@ -359,7 +360,7 @@ it.layer(layerClaudeTextGenerationTest)("ClaudeTextGeneration", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const logDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowocodexd-claude-image-log-" });
+      const logDir = yield* fs.makeTempDirectoryScoped({ prefix: "bettercode-claude-image-log-" });
       const imageAttemptLog = path.join(logDir, "image-attempts.log");
       return yield* withFakeClaudeEnv(
         {

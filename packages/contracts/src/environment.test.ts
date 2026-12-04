@@ -21,7 +21,7 @@ describe("ExecutionEnvironmentDescriptor", () => {
     for (const installation of [
       { kind: "npx" },
       { kind: "npm-global", prefix: "/opt/node" },
-      { kind: "nowo-launcher", launcher: "/opt/bin/nowo", baseDir: "/data/nowo" },
+      { kind: "better-launcher", launcher: "/opt/bin/better", baseDir: "/data/better" },
     ]) {
       expect(
         decodeDescriptor({
@@ -30,7 +30,11 @@ describe("ExecutionEnvironmentDescriptor", () => {
         }).capabilities.serverInstallation,
       ).toEqual(installation);
     }
-    const spaced = { kind: "nowo-launcher", launcher: "/opt/bin/nowo ", baseDir: " /data/nowo " };
+    const spaced = {
+      kind: "better-launcher",
+      launcher: "/opt/bin/better ",
+      baseDir: " /data/better ",
+    };
     expect(
       decodeDescriptor({
         ...descriptor,
@@ -40,7 +44,7 @@ describe("ExecutionEnvironmentDescriptor", () => {
     for (const installation of [
       { kind: "future-manager" },
       { kind: "npm-global" },
-      { kind: "nowo-launcher", launcher: "nowo" },
+      { kind: "better-launcher", launcher: "better" },
     ]) {
       expect(
         decodeDescriptor({

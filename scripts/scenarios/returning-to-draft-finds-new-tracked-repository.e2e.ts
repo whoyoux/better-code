@@ -3,14 +3,14 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./nowo.ts";
+import { makeState, runPromise, test, WEB } from "./better.ts";
 
 test(
   "Returning to a draft offers a new worktree after a tracked folder becomes a Git repository",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
+  async ({ better, app, browser, screen }) => {
     const root = await runPromise(
       FileSystem.FileSystem.use((fs) => fs.makeTempDirectory({ prefix: "tracked-git-" })),
     );
@@ -28,7 +28,7 @@ test(
       ),
     );
     const added = await runPromise(
-      makeState(NOWO_HOME).cli([
+      makeState(BETTER_HOME).cli([
         "project",
         "add",
         workspace,
@@ -40,9 +40,9 @@ test(
     );
     const projectId = /Added project (\S+) /.exec(added.stdout)?.[1];
     if (!projectId) throw new Error("The scenario project was not added");
-    nowo.trackProject(projectId);
+    better.trackProject(projectId);
 
-    await nowo.open("/");
+    await better.open("/");
     const workspacePicker = browser
       .locator('[data-composer-shortcut~="composer.workspace"]:visible')
       .first();

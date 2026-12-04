@@ -1,4 +1,4 @@
-import type { DeviceHostSummary, DevicePlatform } from "@nowo-code-xd/contracts";
+import type { DeviceHostSummary, DevicePlatform } from "@better-code/contracts";
 import {
   Camera,
   ChevronLeft,

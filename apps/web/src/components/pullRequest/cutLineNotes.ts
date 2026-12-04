@@ -1,6 +1,6 @@
-import { cutLineNoteStart } from "@nowo-code-xd/shared/diffCutLines";
+import { cutLineNoteStart } from "@better-code/shared/diffCutLines";
 
-const HIGHLIGHT_NAME = "nowo-cut-line-note";
+const HIGHLIGHT_NAME = "better-cut-line-note";
 
 /**
  * Goes in the diff's shadow root, where the highlighted text lives. A file with cut lines cannot

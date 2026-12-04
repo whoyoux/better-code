@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@nowo-code-xd/contracts";
-import { isPrivateNetworkHost, isPublicFaviconHost } from "@nowo-code-xd/shared/hostClassification";
+import { EnvironmentId } from "@better-code/contracts";
+import { isPrivateNetworkHost, isPublicFaviconHost } from "@better-code/shared/hostClassification";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 const readPreparedConnection = vi.fn();

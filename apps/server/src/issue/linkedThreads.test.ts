@@ -1,4 +1,4 @@
-import { IssueTrackerKind } from "@nowo-code-xd/contracts";
+import { IssueTrackerKind } from "@better-code/contracts";
 import { expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

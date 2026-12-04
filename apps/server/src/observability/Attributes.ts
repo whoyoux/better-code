@@ -1,4 +1,4 @@
-import { ANTIGRAVITY_DEFAULT_MODEL } from "@nowo-code-xd/contracts";
+import { ANTIGRAVITY_DEFAULT_MODEL } from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 

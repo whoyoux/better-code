@@ -17,7 +17,7 @@ export class MacPermissions extends Context.Service<
       isGranted?: () => boolean | Promise<boolean>,
     ) => Effect.Effect<void>;
   }
->()("@nowo-code-xd/desktop/permissions/MacPermissions") {}
+>()("@better-code/desktop/permissions/MacPermissions") {}
 
 class MacPermissionHelperError extends Schema.TaggedError<MacPermissionHelperError>()(
   "MacPermissionHelperError",

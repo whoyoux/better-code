@@ -1,10 +1,10 @@
-import { squashAtomCommandFailure } from "@nowo-code-xd/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
 import {
   findProjectByPath,
   inferProjectTitleFromPath,
-} from "@nowo-code-xd/client-runtime/state/projects";
+} from "@better-code/client-runtime/state/projects";
 import { useAtomValue } from "@effect/atom-react";
-import type { DesktopAppActivationRequest } from "@nowo-code-xd/contracts";
+import type { DesktopAppActivationRequest } from "@better-code/contracts";
 import { msg } from "gt-react";
 
 import { handleDesktopAppActivationRequest } from "../desktopAppActivation";
@@ -22,7 +22,7 @@ import { useNewThreadHandler } from "./useHandleNewThread";
 
 /**
  * Opens a folder on this computer as a project in this computer's environment: an
- * existing project opens (and unarchives), a new one is added. Used by `nowo <dir>`
+ * existing project opens (and unarchives), a new one is added. Used by `better <dir>`
  * activations and folders dropped on the sidebar. `ready` is false until that
  * environment's projects have loaded, so a known folder is not added twice.
  */
@@ -74,7 +74,7 @@ export function useOpenLocalWorkspace() {
           const error = squashAtomCommandFailure(result);
           throw error instanceof Error
             ? error
-            : new Error(m(msg("Nowo Code could not add the project.")));
+            : new Error(m(msg("Better Code could not add the project.")));
         }
         return projectId;
       },

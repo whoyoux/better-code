@@ -1,12 +1,12 @@
-import * as AzureDevOpsDriver from "@nowo-code-xd/source-control-azure-devops/server/driver";
-import * as BitbucketDriver from "@nowo-code-xd/source-control-bitbucket/server/driver";
-import * as CursorOriginDriver from "@nowo-code-xd/source-control-cursor-origin/server/driver";
-import { builtInSourceControlDefinitions } from "@nowo-code-xd/source-control-definitions/registry";
-import * as ForgejoDriver from "@nowo-code-xd/source-control-forgejo/server/driver";
-import * as GitCafeDriver from "@nowo-code-xd/source-control-gitcafe/server/driver";
-import * as GitHubDriver from "@nowo-code-xd/source-control-github/server/driver";
-import * as GitLabDriver from "@nowo-code-xd/source-control-gitlab/server/driver";
-import * as TanStackSourceDriver from "@nowo-code-xd/source-control-tanstack-source/server/driver";
+import * as AzureDevOpsDriver from "@better-code/source-control-azure-devops/server/driver";
+import * as BitbucketDriver from "@better-code/source-control-bitbucket/server/driver";
+import * as CursorOriginDriver from "@better-code/source-control-cursor-origin/server/driver";
+import { builtInSourceControlDefinitions } from "@better-code/source-control-definitions/registry";
+import * as ForgejoDriver from "@better-code/source-control-forgejo/server/driver";
+import * as GitCafeDriver from "@better-code/source-control-gitcafe/server/driver";
+import * as GitHubDriver from "@better-code/source-control-github/server/driver";
+import * as GitLabDriver from "@better-code/source-control-gitlab/server/driver";
+import * as TanStackSourceDriver from "@better-code/source-control-tanstack-source/server/driver";
 
 /**
  * In the shared registry's order, which is the order hosts are listed and probed in. Feature

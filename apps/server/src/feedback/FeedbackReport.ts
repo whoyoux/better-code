@@ -1,5 +1,5 @@
-import { AgentFeedbackKind, AgentFeedbackTrace } from "@nowo-code-xd/contracts";
-import { resolveNowoMcpToolId } from "@nowo-code-xd/shared/nowoMcpToolPresentation";
+import { AgentFeedbackKind, AgentFeedbackTrace } from "@better-code/contracts";
+import { resolveBetterMcpToolId } from "@better-code/shared/betterMcpToolPresentation";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
@@ -12,7 +12,9 @@ export const FEEDBACK_TRACE_TURNS = 5;
 
 const reportFields = {
   kind: AgentFeedbackKind,
-  subject: Schema.String.annotate({ description: "Nowo tool name, `nowo` command, or `general`." }),
+  subject: Schema.String.annotate({
+    description: "Better tool name, `better` command, or `general`.",
+  }),
   expected: FeedbackText,
   actual: FeedbackText,
   workaround: FeedbackText.annotate({ description: "What you did instead, or empty." }),
@@ -48,7 +50,7 @@ export const FeedbackReport = Schema.Struct({
   trace: Schema.NullOr(FeedbackTrace),
 });
 
-/** What `nowo_feedback` answers: the report, with only the size of what its trace attached. */
+/** What `better_feedback` answers: the report, with only the size of what its trace attached. */
 export const FeedbackSubmitResult = Schema.Struct({
   ...reportFields,
   ...storedFields,
@@ -58,7 +60,7 @@ export const FeedbackSubmitResult = Schema.Struct({
 export const FEEDBACK_AWAITING_APPROVAL_NOTE =
   "The user sees this report in a card and chooses there whether to send it and whether to include the conversation. Nothing is sent until they do, and you will not learn their choice. Do not wait for it or send it another way. Call again only if the user asks to change it; that shows a new card.";
 
-/** What `nowo_feedback` answers for a requested report: shown to the user, not yet sent. */
+/** What `better_feedback` answers for a requested report: shown to the user, not yet sent. */
 export const FeedbackAwaitingApproval = Schema.Struct({
   status: Schema.Literal("awaiting_approval"),
   note: Schema.String,
@@ -66,7 +68,7 @@ export const FeedbackAwaitingApproval = Schema.Struct({
 export type FeedbackAwaitingApproval = typeof FeedbackAwaitingApproval.Type;
 
 export const FEEDBACK_OFF_MESSAGE =
-  "Agent feedback is off. Turn it on in Nowo Code under Settings > Labs, then try again.";
+  "Agent feedback is off. Turn it on in Better Code under Settings > Labs, then try again.";
 
 export class FeedbackOffError extends Schema.TaggedError<FeedbackOffError>()(
   "FeedbackOffError",
@@ -81,7 +83,7 @@ export type FeedbackSource = "mcp" | "cli";
 
 // Requested reports count when their card is shown, unprompted ones when stored.
 export const MAX_REPORTS_PER_TURN = 3;
-// Reports from no turn, such as `nowo feedback`, have no turn to count in.
+// Reports from no turn, such as `better feedback`, have no turn to count in.
 export const MAX_REPORTS_OUTSIDE_TURNS_PER_HOUR = 10;
 
 // One machine sends a problem (a subject and the failed call it follows) once in this long, so a
@@ -124,118 +126,119 @@ export class FeedbackStorageError extends Schema.TaggedError<FeedbackStorageErro
   }
 }
 
-/** The MCP client label `nowo feedback` signs in with, so its reports count as `cli`. */
-export const FEEDBACK_CLI_CLIENT_LABEL = "nowo feedback cli";
+/** The MCP client label `better feedback` signs in with, so its reports count as `cli`. */
+export const FEEDBACK_CLI_CLIENT_LABEL = "better feedback cli";
 
-/** Listed `nowo` command paths a report may name. A CLI test keeps this in step with binCli. */
-export const NOWO_CLI_COMMANDS: ReadonlyArray<string> = [
-  "nowo",
-  "nowo help",
-  "nowo serve",
-  "nowo app",
-  "nowo pair",
-  "nowo auth",
-  "nowo auth connect-device",
-  "nowo auth connect-device approve",
-  "nowo auth connect-device list",
-  "nowo auth connect-device revoke",
-  "nowo auth pairing",
-  "nowo auth pairing create",
-  "nowo auth pairing list",
-  "nowo auth pairing revoke",
-  "nowo auth session",
-  "nowo auth session issue",
-  "nowo auth session list",
-  "nowo auth session revoke",
-  "nowo environment",
-  "nowo environment link",
-  "nowo environment list",
-  "nowo environment unlink",
-  "nowo browser",
-  "nowo browser setup",
-  "nowo project",
-  "nowo project add",
-  "nowo project remove",
-  "nowo project rename",
-  "nowo thread",
-  "nowo thread list",
-  "nowo thread start",
-  "nowo thread send",
-  "nowo thread show",
-  "nowo feedback",
-  "nowo feedback list",
-  "nowo workflow",
-  "nowo workflow start",
-  "nowo workflow list",
-  "nowo workflow show",
-  "nowo workflow resume",
-  "nowo workflow cancel",
-  "nowo workflow signal",
-  "nowo workflow withdraw",
-  "nowo workflow questions",
-  "nowo workflow hooks",
-  "nowo workflow store",
-  "nowo workflow store list",
-  "nowo workflow store set",
-  "nowo workflow store delete",
-  "nowo up",
-  "nowo status",
-  "nowo service",
-  "nowo service install",
-  "nowo service restart",
-  "nowo service uninstall",
-  "nowo service status",
-  "nowo service protect",
-  "nowo update",
-  "nowo install",
-  "nowo uninstall",
-  "nowo theme",
-  "nowo theme set",
-  "nowo theme clear",
-  "nowo theme show",
-  "nowo trace",
-  "nowo trace summary",
-  "nowo doctor",
-  "nowo policy",
-  "nowo policy show",
-  "nowo policy check",
-  "nowo policy templates",
-  "nowo policy settings",
-  "nowo triage",
-  "nowo connect",
-  "nowo connect link",
-  "nowo connect login",
-  "nowo connect logout",
-  "nowo connect publish",
-  "nowo connect status",
-  "nowo connect unlink",
+/** Listed `better` command paths a report may name. A CLI test keeps this in step with binCli. */
+export const BETTER_CLI_COMMANDS: ReadonlyArray<string> = [
+  "better",
+  "better help",
+  "better serve",
+  "better app",
+  "better pair",
+  "better auth",
+  "better auth connect-device",
+  "better auth connect-device approve",
+  "better auth connect-device list",
+  "better auth connect-device revoke",
+  "better auth pairing",
+  "better auth pairing create",
+  "better auth pairing list",
+  "better auth pairing revoke",
+  "better auth session",
+  "better auth session issue",
+  "better auth session list",
+  "better auth session revoke",
+  "better environment",
+  "better environment link",
+  "better environment list",
+  "better environment unlink",
+  "better browser",
+  "better browser setup",
+  "better project",
+  "better project add",
+  "better project remove",
+  "better project rename",
+  "better thread",
+  "better thread list",
+  "better thread start",
+  "better thread send",
+  "better thread show",
+  "better feedback",
+  "better feedback list",
+  "better workflow",
+  "better workflow start",
+  "better workflow list",
+  "better workflow show",
+  "better workflow resume",
+  "better workflow cancel",
+  "better workflow signal",
+  "better workflow withdraw",
+  "better workflow questions",
+  "better workflow hooks",
+  "better workflow store",
+  "better workflow store list",
+  "better workflow store set",
+  "better workflow store delete",
+  "better up",
+  "better status",
+  "better service",
+  "better service install",
+  "better service restart",
+  "better service uninstall",
+  "better service status",
+  "better service protect",
+  "better update",
+  "better install",
+  "better uninstall",
+  "better theme",
+  "better theme set",
+  "better theme clear",
+  "better theme show",
+  "better trace",
+  "better trace summary",
+  "better doctor",
+  "better policy",
+  "better policy show",
+  "better policy check",
+  "better policy templates",
+  "better policy settings",
+  "better triage",
+  "better connect",
+  "better connect link",
+  "better connect login",
+  "better connect logout",
+  "better connect publish",
+  "better connect status",
+  "better connect unlink",
 ];
 
 export type FeedbackInput = typeof FeedbackInput.Type;
 export type FeedbackReport = typeof FeedbackReport.Type;
 
 // The shared resolver knows the presented tools; the prefix covers the rest, such as these.
-// Codex also registers `nowo-code-direct` for Nowo tools it keeps out of Code Mode.
-const NOWO_PREFIX = /^(?:mcp__nowo[-_]?code(?:[-_]direct)?__|nowo[-_]?code(?:[-_]direct)?[.:/])/iu;
+// Codex also registers `better-code-direct` for Better tools it keeps out of Code Mode.
+const BETTER_PREFIX =
+  /^(?:mcp__better[-_]?code(?:[-_]direct)?__|better[-_]?code(?:[-_]direct)?[.:/])/iu;
 
-/** The bare name of a registered Nowo tool however a provider prefixed it, else undefined. */
-export const resolveNowoToolName = (name: string, toolNames: ReadonlyArray<string>) => {
-  const tool = resolveNowoMcpToolId(name) ?? name.replace(NOWO_PREFIX, "");
+/** The bare name of a registered Better tool however a provider prefixed it, else undefined. */
+export const resolveBetterToolName = (name: string, toolNames: ReadonlyArray<string>) => {
+  const tool = resolveBetterMcpToolId(name) ?? name.replace(BETTER_PREFIX, "");
   if (toolNames.includes(tool)) return tool;
-  // OpenCode 2 prefixes tools with `nowo-code-<thread>_`, underscores and all: the longest name wins.
-  if (!/^nowo-code-/iu.test(name)) return undefined;
+  // OpenCode 2 prefixes tools with `better-code-<thread>_`, underscores and all: the longest name wins.
+  if (!/^better-code-/iu.test(name)) return undefined;
   return toolNames
     .filter((candidate) => name.endsWith(`_${candidate}`))
     .toSorted((a, b) => b.length - a.length)[0];
 };
 
 /**
- * The stored subject: a Nowo tool, a `nowo` command, or `general` for anything else. An agent names
+ * The stored subject: a Better tool, a `better` command, or `general` for anything else. An agent names
  * what it had trouble with, such as a bundled CLI; refusing that loses the report, and storing it
  * would send its free text.
  */
 export const resolveFeedbackSubject = (value: string, toolNames: ReadonlyArray<string>) => {
   const subject = value.trim();
-  if (NOWO_CLI_COMMANDS.includes(subject)) return subject;
-  return resolveNowoToolName(subject, toolNames) ?? "general";
+  if (BETTER_CLI_COMMANDS.includes(subject)) return subject;
+  return resolveBetterToolName(subject, toolNames) ?? "general";
 };

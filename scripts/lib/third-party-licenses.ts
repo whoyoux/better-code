@@ -130,7 +130,7 @@ const NOTICE_TEXT_EXTENSIONS = new Set([
   ".txt",
   ".unlicense",
 ]);
-const FIRST_PARTY_PACKAGE_PREFIX = "@nowo-code-xd/";
+const FIRST_PARTY_PACKAGE_PREFIX = "@better-code/";
 
 function isNoticeTextFile(fileName: string): boolean {
   return (
@@ -1032,7 +1032,7 @@ function serializeManifest(manifest: ThirdPartyLicenseManifest): string {
 
 export function thirdPartyLicensesPlugin(options: ThirdPartyLicensesPluginOptions): Plugin {
   return {
-    name: "nowocodexd:third-party-licenses",
+    name: "bettercode:third-party-licenses",
     configureServer(server) {
       let manifestPromise: Promise<ThirdPartyLicenseManifest> | null = null;
       server.middlewares.use((request, response, next) => {

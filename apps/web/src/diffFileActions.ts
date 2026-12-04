@@ -1,11 +1,11 @@
-import type { ScopedThreadRef } from "@nowo-code-xd/contracts";
-import { joinPath } from "@nowo-code-xd/shared/fileLinks";
+import type { ScopedThreadRef } from "@better-code/contracts";
+import { joinPath } from "@better-code/shared/fileLinks";
 import {
   isAbsolutePath,
   isWindowsAbsolutePath,
   normalizeFileMetadataPath,
   workspaceRelativeFilePath,
-} from "@nowo-code-xd/shared/path";
+} from "@better-code/shared/path";
 
 import { useRightPanelStore } from "./rightPanelStore";
 

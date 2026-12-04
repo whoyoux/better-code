@@ -6,7 +6,7 @@ import {
   ProviderInstanceId,
   ProviderSetupError,
   type ProviderAuthState,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -23,11 +23,11 @@ import {
   type AntigravityAuth,
   type AntigravityAuthRuntime,
 } from "./AntigravityAuth.ts";
-import type * as AcpSessionRuntime from "@nowo-code-xd/provider-acp/server/AcpSessionRuntime";
+import type * as AcpSessionRuntime from "@better-code/provider-acp/server/AcpSessionRuntime";
 
 const instanceId = ProviderInstanceId.make("antigravity-auth-test");
-const owner = "nowo-auth-session-owner";
-const otherOwner = "nowo-auth-session-other";
+const owner = "better-auth-session-owner";
+const otherOwner = "better-auth-session-other";
 const authorizationUrl =
   "https://accounts.google.com/o/oauth2/v2/auth?response_type=code&redirect_uri=http%3A%2F%2F127.0.0.1%3A51234%2F&state=test-state";
 const callbackUrl = "http://127.0.0.1:51234/?state=test-state&code=test-code";
@@ -350,7 +350,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("AntigravityAuth"
       const harness = yield* makeHarness({ interactive: false });
       yield* harness.auth.controller.start(owner);
       yield* Deferred.await(harness.authenticateCalled);
-      const detail = "Antigravity 1.5.0 only serves allowlisted editors, not Nowo Code.";
+      const detail = "Antigravity 1.5.0 only serves allowlisted editors, not Better Code.";
       yield* Deferred.fail(
         harness.authenticated,
         new AcpErrors.AcpTransportError({

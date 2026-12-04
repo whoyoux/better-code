@@ -1,18 +1,18 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { useParams } from "@tanstack/react-router";
-import { scopedProjectKey, scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
+import { scopedProjectKey, scopeProjectRef } from "@better-code/client-runtime/environment";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import {
   projectCloneDisplayName,
   type EnvironmentId,
   type ProjectCloneSnapshot,
   type ProjectId,
-} from "@nowo-code-xd/contracts";
-import { projectCloneProgressSummary } from "@nowo-code-xd/client-runtime/contract-labels";
+} from "@better-code/contracts";
+import { projectCloneProgressSummary } from "@better-code/client-runtime/contract-labels";
 import { useEffect, useRef } from "react";
 import { msg } from "gt-react";
 
@@ -96,7 +96,7 @@ function EnvironmentCloneToasts({ environmentId }: { environmentId: EnvironmentI
     void handleNewThread(scopeProjectRef(environmentId, projectId));
   };
 
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- opens, updates and closes imperative toastManager toasts to match the current project clones
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- opens, updates and closes imperative toastManager toasts to match the current project clones
   useEffect(() => {
     const seen = new Set<ProjectId>();
     for (const clone of clones) {
@@ -241,7 +241,7 @@ function EnvironmentCloneToasts({ environmentId }: { environmentId: EnvironmentI
     toastHolds,
   ]);
 
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- closes every tracked clone toast in toastManager when the coordinator unmounts
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- closes every tracked clone toast in toastManager when the coordinator unmounts
   useEffect(
     () => () => {
       for (const tracked of toasts.current.values()) toastManager.close(tracked.toastId);

@@ -2,18 +2,18 @@ import {
   scopedProjectKey,
   scopedThreadKey,
   scopeProjectRef,
-} from "@nowo-code-xd/client-runtime/environment";
+} from "@better-code/client-runtime/environment";
 import {
   type EnvironmentId,
   INCOGNITO_BROWSER_PROFILE_ID,
   type PreviewSessionSnapshot,
   type ScopedProjectRef,
   type ScopedThreadRef,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { create } from "zustand";
 import { useShallow } from "zustand/react/shallow";
 
-import { normalizePreviewUrl } from "@nowo-code-xd/shared/preview";
+import { normalizePreviewUrl } from "@better-code/shared/preview";
 import {
   previewStateAtom,
   previewThreadRefsAtom,
@@ -44,7 +44,7 @@ import {
   derivePhysicalProjectKey,
   selectProjectGroupingSettings,
   type ProjectGroupingSettings,
-} from "@nowo-code-xd/client-runtime/state/project-grouping";
+} from "@better-code/client-runtime/state/project-grouping";
 import { buildPhysicalToLogicalProjectKeyMap } from "./sidebarProjectGrouping";
 import type { Project } from "./types";
 
@@ -176,7 +176,7 @@ export function migratePersistedBrowserHistoryState(persistedState: unknown): {
   return { byProjectKey: evictExcessProjects(byProjectKey) };
 }
 
-const BROWSER_HISTORY_STORAGE_KEY = "nowocodexd:browser-history:v1";
+const BROWSER_HISTORY_STORAGE_KEY = "bettercode:browser-history:v1";
 
 const MAX_PERSISTED_THREAD_MAPPINGS = 100;
 const PENDING_MAX_PER_THREAD = 10;

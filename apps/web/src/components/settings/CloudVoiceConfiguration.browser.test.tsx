@@ -1,5 +1,5 @@
-import { PrimaryConnectionTarget } from "@nowo-code-xd/client-runtime/connection";
-import { EnvironmentId } from "@nowo-code-xd/contracts";
+import { PrimaryConnectionTarget } from "@better-code/client-runtime/connection";
+import { EnvironmentId } from "@better-code/contracts";
 import * as Option from "effect/Option";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
@@ -38,7 +38,7 @@ vi.mock("../../state/environments", async (importOriginal) => ({
 }));
 
 const id = EnvironmentId.make("voice-host");
-const grantKey = "nowocodexd:voice-audio-grant:v1";
+const grantKey = "bettercode:voice-audio-grant:v1";
 
 async function withVoicePanel(
   route: (url: URL, request: RequestInfo | URL, init?: RequestInit) => Promise<Response> | null,

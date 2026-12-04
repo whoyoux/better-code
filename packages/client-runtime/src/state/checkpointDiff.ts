@@ -3,7 +3,7 @@ import type {
   OrchestrationGetFullThreadDiffResult,
   OrchestrationGetTurnDiffResult,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 export type CheckpointDiffResult =
   | OrchestrationGetTurnDiffResult

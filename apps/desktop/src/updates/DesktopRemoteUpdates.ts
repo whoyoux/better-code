@@ -2,7 +2,7 @@ import type {
   DesktopTelemetryRequestDesktopUpdate,
   DesktopUpdateRemoteOutcome,
   DesktopUpdateState,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Duration from "effect/Duration";
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";
@@ -10,8 +10,8 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Queue from "effect/Queue";
 import * as Ref from "effect/Ref";
-import { desktopUpdateChannelOf } from "@nowo-code-xd/shared/cliRelease";
-import { compareSemverVersions } from "@nowo-code-xd/shared/semver";
+import { desktopUpdateChannelOf } from "@better-code/shared/cliRelease";
+import { compareSemverVersions } from "@better-code/shared/semver";
 import type * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 

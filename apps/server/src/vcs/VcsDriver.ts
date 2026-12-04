@@ -7,8 +7,8 @@ import type {
   VcsListRemotesResult,
   VcsListWorkspaceFilesResult,
   VcsRepositoryIdentity,
-} from "@nowo-code-xd/contracts";
-import { CheckpointRef } from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
+import { CheckpointRef } from "@better-code/contracts";
 import * as VcsProcess from "./VcsProcess.ts";
 
 export interface VcsCaptureCheckpointInput {
@@ -159,4 +159,4 @@ export class VcsDriver extends Context.Service<
     ) => Effect.Effect<ReadonlyArray<string>, VcsError>;
     readonly initRepository: (input: VcsInitInput) => Effect.Effect<void, VcsError>;
   }
->()("nowo/vcs/VcsDriver") {}
+>()("better-code/vcs/VcsDriver") {}

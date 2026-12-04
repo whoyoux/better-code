@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Importing light and dark theme files together keeps their shared custom CSS",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
-    await nowo.project("demo");
-    await nowo.open("/settings/appearance");
+  async ({ better, app, screen, browser }) => {
+    await better.project("demo");
+    await better.open("/settings/appearance");
     await screen.getByRole("button", "Add theme", { exact: true }).tap();
     const dialog = screen.getByRole("dialog", "Add a theme");
     await browser.evaluate(() => {

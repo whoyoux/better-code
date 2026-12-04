@@ -2,14 +2,14 @@
 import { expect } from "e2e";
 import * as FileSystem from "effect/FileSystem";
 
-import { runPromise, test, WEB } from "./nowo.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 test(
   "An older autosave error clears when the editor saves the current draft",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo", { "notes.txt": "Original notes" });
-    const thread = await nowo.thread({ project, title: "Edit notes", messages: ["Start"] });
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo", { "notes.txt": "Original notes" });
+    const thread = await better.thread({ project, title: "Edit notes", messages: ["Start"] });
 
     const path = `${project}/notes.txt`;
     const chmod = (mode: number) =>
@@ -41,7 +41,7 @@ test(
       };
     });
 
-    await nowo.open(thread);
+    await better.open(thread);
     await screen
       .getByRole("button", "Fork from this response", { exact: true })
       .waitFor({ state: "attached" });

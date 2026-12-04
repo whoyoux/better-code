@@ -1,4 +1,4 @@
-import { EnvironmentId, type AssetResource } from "@nowo-code-xd/contracts";
+import { EnvironmentId, type AssetResource } from "@better-code/contracts";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 import { describe, expect, it } from "vite-plus/test";
 

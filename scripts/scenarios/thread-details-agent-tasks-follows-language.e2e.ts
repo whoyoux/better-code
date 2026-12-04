@@ -1,15 +1,15 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
-test("Agent tasks follows the German language setting", WEB, async ({ nowo, app, screen }) => {
-  await nowo.project("demo");
-  await nowo.open("/settings/general");
+test("Agent tasks follows the German language setting", WEB, async ({ better, app, screen }) => {
+  await better.project("demo");
+  await better.open("/settings/general");
   await screen.getByLabel("Language", { exact: true }).tap({ timeout: 120_000 });
   await screen.getByText("Deutsch", { exact: true }).tap();
   await screen.getByLabel("Sprache", { exact: true }).waitFor();
 
-  await nowo.open("/settings/appearance");
+  await better.open("/settings/appearance");
   await screen.getByRole("button", /^Thread-Details: \d+ von \d+ an$/).tap({ timeout: 120_000 });
   await screen.getByText("In Thread-Details anzeigen", { exact: true }).waitFor();
 

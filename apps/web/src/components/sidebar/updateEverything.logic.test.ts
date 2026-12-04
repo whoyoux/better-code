@@ -1,4 +1,4 @@
-import { EnvironmentId, type ServerSelfUpdateCapability } from "@nowo-code-xd/contracts";
+import { EnvironmentId, type ServerSelfUpdateCapability } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -112,13 +112,13 @@ describe("collectServerUpdateTargets", () => {
       ["no-scope", "no permission"],
       ["busy", "already updating"],
       ["manual", "needs a manual update"],
-      ["wsl-backend", "update Nowo Code on that machine"],
+      ["wsl-backend", "update Better Code on that machine"],
     ]);
   });
 
   it("says why a disconnected server was skipped when its connection says", () => {
     const replaced =
-      "This address now runs a different Nowo Code install (b7a4, not 0359). Remove this connection and add it again.";
+      "This address now runs a different Better Code install (b7a4, not 0359). Remove this connection and add it again.";
     const { skipped } = collectServerUpdateTargets(
       [
         machine("replaced", "0.0.40", "boot-service", {
@@ -182,7 +182,7 @@ describe("collectServerUpdateTargets", () => {
         entry.label,
         entry.reason,
       ]),
-    ).toEqual([["off", "Example Corp manages Nowo Code updates."]]);
+    ).toEqual([["off", "Example Corp manages Better Code updates."]]);
     expect(
       collectServerUpdateTargets(
         machines.map((entry) => ({
@@ -258,7 +258,7 @@ describe("collectChannelSwitchTargets", () => {
     ]);
     expect(targets.every((target) => target.targetDatabaseMigration === 69)).toBe(true);
     expect(skipped.map((entry) => [entry.label, entry.reason])).toEqual([
-      ["newer-service", "run `nowo update --channel stable --allow-downgrade` there"],
+      ["newer-service", "run `better update --channel stable --allow-downgrade` there"],
       [
         "new-service",
         "its database has changes 0.1.3 does not support yet; stay on Nightly until Stable has them",
@@ -307,10 +307,10 @@ describe("collectChannelSwitchTargets", () => {
         `its database has changes ${NIGHTLY} does not support yet; stay on Stable until Nightly has them`,
       ],
       ["old-desktop", "change the update track on that machine"],
-      ["behind-desktop", "update Nowo Code on that machine"],
+      ["behind-desktop", "update Better Code on that machine"],
       [
         "no-nightly",
-        "Example Corp manages Nowo Code updates. Only stable releases can be installed.",
+        "Example Corp manages Better Code updates. Only stable releases can be installed.",
       ],
     ]);
   });
@@ -460,7 +460,7 @@ describe("runUpdateEverything", () => {
 });
 
 describe("describeUpdateEverything", () => {
-  it("gives each machine one row with its Nowo Code and provider updates", () => {
+  it("gives each machine one row with its Better Code and provider updates", () => {
     const id = EnvironmentId.make;
     const { rows } = describeUpdateEverything({
       localVersion: "1.1.0",

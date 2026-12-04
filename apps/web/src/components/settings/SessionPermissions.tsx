@@ -1,8 +1,8 @@
-import { type EnvironmentId, sessionGrantsScope } from "@nowo-code-xd/contracts";
+import { type EnvironmentId, sessionGrantsScope } from "@better-code/contracts";
 import {
   AUTH_SCOPE_OPTIONS,
   sessionPermissionsUnavailableMessage,
-} from "@nowo-code-xd/shared/authScopeOptions";
+} from "@better-code/shared/authScopeOptions";
 import { T, useGT, useMessages } from "gt-react";
 import { useEnvironmentSessionState } from "~/state/session";
 

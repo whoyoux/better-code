@@ -5,22 +5,22 @@ import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 test(
   "Opening a diff file from its context menu keeps its leading space",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
+  async ({ better, app, browser, screen }) => {
     const file = " notes.txt";
-    const editorArgs = `${NOWO_HOME}/editor-args.txt`;
-    const project = await nowo.project("demo", {
+    const editorArgs = `${BETTER_HOME}/editor-args.txt`;
+    const project = await better.project("demo", {
       [file]: "Notes being edited\n",
       "notes.txt": "A different file\n",
     });
-    await nowo.open("/");
+    await better.open("/");
     await screen.getByRole("textbox").waitFor();
-    const thread = await nowo.thread({
+    const thread = await better.thread({
       project,
       title: "Open the changed notes",
       messages: ["first"],
@@ -33,7 +33,7 @@ test(
       }),
     );
 
-    await nowo.open(thread);
+    await better.open(thread);
     await screen.getByRole("button", "Toggle right panel", { exact: true }).tap();
     await screen.getByText("Diff", { exact: true }).tap();
     const title = browser.locator("[data-title]").filter({ hasText: "notes.txt" });
@@ -64,7 +64,7 @@ test(
     const openedPath = runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        return yield* fs.watch(NOWO_HOME, { onReady: watching.resolve }).pipe(
+        return yield* fs.watch(BETTER_HOME, { onReady: watching.resolve }).pipe(
           Stream.filter((event) => event._tag === "Create" && event.path === "editor-args.txt"),
           Stream.mapEffect(() => fs.readFileString(editorArgs)),
           Stream.map((args) => args.split("\n").at(-2)),

@@ -1,6 +1,6 @@
-import type { ScopedProjectRef } from "@nowo-code-xd/contracts";
-import { resolveProjectSettings } from "@nowo-code-xd/shared/projectSettings";
-import { resolveNewThreadModelSelection } from "@nowo-code-xd/shared/usageLimits";
+import type { ScopedProjectRef } from "@better-code/contracts";
+import { resolveProjectSettings } from "@better-code/shared/projectSettings";
+import { resolveNewThreadModelSelection } from "@better-code/shared/usageLimits";
 
 import { type DraftId, useComposerDraftStore } from "../composerDraftStore";
 import { resolveProjectDefaultProviderModelSelection } from "../providerInstances";

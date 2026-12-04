@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
+import type { EnvironmentId, ThreadId } from "@better-code/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 

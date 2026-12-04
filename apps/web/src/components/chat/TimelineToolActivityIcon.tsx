@@ -1,9 +1,9 @@
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
-import { type ToolActivityIcon } from "@nowo-code-xd/contracts";
-import { toolActivityFaviconUrl } from "@nowo-code-xd/shared/favicon";
-import { getProjectFaviconCacheKey } from "@nowo-code-xd/shared/projectFavicon";
+import { type ToolActivityIcon } from "@better-code/contracts";
+import { toolActivityFaviconUrl } from "@better-code/shared/favicon";
+import { getProjectFaviconCacheKey } from "@better-code/shared/projectFavicon";
 import { use, useState } from "react";
-import { NowoWordmark } from "../NowoWordmark";
+import { BetterWordmark } from "../BetterWordmark";
 import {
   BotIcon,
   BrainIcon,
@@ -51,7 +51,7 @@ export type WorkEntryIconName =
   | "square-pen"
   | "terminal"
   | "pull-request"
-  | "nowo-code"
+  | "better-code"
   | "wrench"
   | "x"
   | "zap";
@@ -245,8 +245,8 @@ function WorkEntryIcon({ name, className }: { name: WorkEntryIconName; className
       return <Code2Icon className={className} aria-hidden />;
     case "device":
       return <SmartphoneIcon className={className} aria-hidden />;
-    case "nowo-code":
-      return <NowoWordmark className={className} aria-hidden />;
+    case "better-code":
+      return <BetterWordmark className={className} aria-hidden />;
     case "check":
       return <CheckIcon className={className} aria-hidden />;
     case "list-todo":

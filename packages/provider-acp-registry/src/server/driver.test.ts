@@ -5,12 +5,12 @@ import {
   DEFAULT_SERVER_SETTINGS,
   ProviderInstanceId,
   type ServerProvider,
-} from "@nowo-code-xd/contracts";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
-import * as ProviderEventLoggers from "@nowo-code-xd/provider-core/server/ProviderEventLoggers";
-import * as TestProviderHost from "@nowo-code-xd/provider-testing/TestProviderHost";
-import { toCustomModelSetting } from "@nowo-code-xd/shared/model";
+} from "@better-code/contracts";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
+import * as ProviderEventLoggers from "@better-code/provider-core/server/ProviderEventLoggers";
+import * as TestProviderHost from "@better-code/provider-testing/TestProviderHost";
+import { toCustomModelSetting } from "@better-code/shared/model";
 import { AcpRegistrySettings } from "../settings.ts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";

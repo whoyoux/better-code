@@ -4,7 +4,7 @@ import {
   RpcClientId,
   type HostPowerSnapshot,
   type ClientActivityReportInput,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

@@ -2,7 +2,7 @@ import type {
   EnvironmentId,
   PullRequestRef,
   PullRequestReviewGuideStop,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { ScrollTextIcon, TriangleAlertIcon } from "lucide-react";
 import { useEffect, useEffectEvent } from "react";
@@ -89,7 +89,7 @@ export function PullRequestGuideTab({
   const guide = data?.guide ?? null;
   const tourShown = active && guide !== null;
   const reportTourShown = useEffectEvent(() => onTourShown?.());
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- tells the parent once the loaded guide tour is on screen, which data arrival can cause
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- tells the parent once the loaded guide tour is on screen, which data arrival can cause
   useEffect(() => {
     if (tourShown) reportTourShown();
   }, [tourShown]);

@@ -1,6 +1,6 @@
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
-import { TrimmedNonEmptyString } from "@nowo-code-xd/contracts";
+import { TrimmedNonEmptyString } from "@better-code/contracts";
 import type {
   IssueActor,
   IssueComment,
@@ -11,9 +11,9 @@ import type {
   IssueTemplate,
   IssueViewerPermissions,
   PullRequestState,
-} from "@nowo-code-xd/contracts";
-import { decodeJsonResult } from "@nowo-code-xd/shared/schemaJson";
-import type { TrackerIssueSummary } from "@nowo-code-xd/source-control-core/server/IssueTracker";
+} from "@better-code/contracts";
+import { decodeJsonResult } from "@better-code/shared/schemaJson";
+import type { TrackerIssueSummary } from "@better-code/source-control-core/server/IssueTracker";
 
 import type * as Issues from "./issues.graphql.ts";
 import { toReactions } from "./gitHubPullRequestJson.ts";

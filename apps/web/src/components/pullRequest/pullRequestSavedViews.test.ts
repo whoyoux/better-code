@@ -1,5 +1,5 @@
-import { EnvironmentId, ProjectId } from "@nowo-code-xd/contracts";
-import { savedViewNameError } from "@nowo-code-xd/client-runtime/saved-views";
+import { EnvironmentId, ProjectId } from "@better-code/contracts";
+import { savedViewNameError } from "@better-code/client-runtime/saved-views";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

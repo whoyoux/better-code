@@ -1,4 +1,4 @@
-import { minuteTick } from "@nowo-code-xd/client-runtime/clock";
+import { minuteTick } from "@better-code/client-runtime/clock";
 import { useSyncExternalStore } from "react";
 
 export function useNowMinute(): string {

@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ThreadId } from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 

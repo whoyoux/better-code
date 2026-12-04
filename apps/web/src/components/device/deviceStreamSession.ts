@@ -1,13 +1,13 @@
-import { createCanvasFrameSink } from "@nowo-code-xd/client-runtime/device/frame";
-import type { DuoControlState } from "@nowo-code-xd/client-runtime/device/duo-control";
+import { createCanvasFrameSink } from "@better-code/client-runtime/device/frame";
+import type { DuoControlState } from "@better-code/client-runtime/device/duo-control";
 import {
   createDeviceStreamClient,
   type DeviceScreenSize,
   type DeviceStreamClient,
   type DeviceStreamStatus,
-} from "@nowo-code-xd/client-runtime/device/stream";
-import type { DeviceHubAccess } from "@nowo-code-xd/client-runtime/state/deviceHubAccess";
-import type { DevicePlatform, EnvironmentId } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/device/stream";
+import type { DeviceHubAccess } from "@better-code/client-runtime/state/deviceHubAccess";
+import type { DevicePlatform, EnvironmentId } from "@better-code/contracts";
 import { Atom } from "effect/reactivity";
 
 import { m } from "~/i18n/messages";

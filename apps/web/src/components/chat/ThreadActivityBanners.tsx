@@ -4,19 +4,19 @@ import type {
   OrchestrationV2ProviderGoal,
   OrchestrationV2ProviderSession,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type {
   EnvironmentThreadShell,
   ThreadStructure,
-} from "@nowo-code-xd/client-runtime/state/shell";
+} from "@better-code/client-runtime/state/shell";
 import {
   presentPendingBackgroundWork,
   presentProviderGoal,
   type RunStopPresentation,
-} from "@nowo-code-xd/client-runtime/state/thread-execution";
-import { childThreadInputsTitle } from "@nowo-code-xd/client-runtime/state/threads";
-import { commandDisplayText } from "@nowo-code-xd/client-runtime/work-log/command-label";
-import { formatDuration } from "@nowo-code-xd/shared/orchestrationTimingCopy";
+} from "@better-code/client-runtime/state/thread-execution";
+import { childThreadInputsTitle } from "@better-code/client-runtime/state/threads";
+import { commandDisplayText } from "@better-code/client-runtime/work-log/command-label";
+import { formatDuration } from "@better-code/shared/orchestrationTimingCopy";
 import * as DateTime from "effect/DateTime";
 import { msg, T, Var } from "gt-react";
 import {

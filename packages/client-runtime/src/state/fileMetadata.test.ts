@@ -7,7 +7,7 @@ import {
   type FilesystemEntryMetadata,
   type FilesystemGetMetadataInput,
   WS_METHODS,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";

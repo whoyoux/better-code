@@ -7,19 +7,19 @@ import {
   threadRepositorySections,
   type ThreadRepositorySection,
   type ThreadRepositorySections as RepositorySections,
-} from "@nowo-code-xd/client-runtime/state/thread-repositories";
-import { formatDiffCount } from "@nowo-code-xd/client-runtime/diff-count";
+} from "@better-code/client-runtime/state/thread-repositories";
+import { formatDiffCount } from "@better-code/client-runtime/diff-count";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import type {
   EnvironmentId,
   ProjectId,
   ScopedThreadRef,
   TaskFolder,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import {
   ChevronDownIcon,

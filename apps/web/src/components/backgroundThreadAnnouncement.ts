@@ -1,8 +1,8 @@
-import type { OrchestrationV2RunStatus, RunId } from "@nowo-code-xd/contracts";
+import type { OrchestrationV2RunStatus, RunId } from "@better-code/contracts";
 import {
   backgroundWorkHoldsCompletion,
   monitorHoldsWakeCompletion,
-} from "@nowo-code-xd/shared/orchestrationV2PendingBackgroundWork";
+} from "@better-code/shared/orchestrationV2PendingBackgroundWork";
 
 import { msg } from "gt-react";
 
@@ -11,7 +11,7 @@ import type { SidebarThreadSummary } from "../types";
 import {
   runOutcomeText,
   THREAD_STATUS_TEXT,
-} from "@nowo-code-xd/client-runtime/state/thread-activity-announcement";
+} from "@better-code/client-runtime/state/thread-activity-announcement";
 
 export interface BackgroundThreadSnapshot {
   readonly key: string;

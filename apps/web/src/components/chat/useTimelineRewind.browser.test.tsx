@@ -1,5 +1,5 @@
-import { scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
-import { EnvironmentId, RunId, type ScopedThreadRef, ThreadId } from "@nowo-code-xd/contracts";
+import { scopedThreadKey } from "@better-code/client-runtime/environment";
+import { EnvironmentId, RunId, type ScopedThreadRef, ThreadId } from "@better-code/contracts";
 import { useRouterState } from "@tanstack/react-router";
 import { useRef } from "react";
 import { expect, it, vi } from "vite-plus/test";

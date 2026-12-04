@@ -1,4 +1,4 @@
-import { managedCapabilityDenial } from "@nowo-code-xd/client-runtime/contract-labels";
+import { managedCapabilityDenial } from "@better-code/client-runtime/contract-labels";
 import { SessionPermissions } from "./SessionPermissions";
 import {
   ChevronRightIcon,
@@ -15,7 +15,7 @@ import {
   connectReachabilityHelpUrl,
   formatConnectReachable,
   resolveEnvironmentMachineKind,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   connectionRoutes,
   hasSavedBearerRoute,
@@ -24,7 +24,7 @@ import {
   environmentMcpUrl,
   localEnvironmentMcpUrl,
   type ConnectionCatalogEntry,
-} from "@nowo-code-xd/client-runtime/connection";
+} from "@better-code/client-runtime/connection";
 import * as Option from "effect/Option";
 import { msg, T, useGT, useMessages, plural, part } from "gt-react";
 import { m, type MessageResolver } from "../../i18n/messages";
@@ -56,12 +56,12 @@ import {
   supportsDesktopAppUpdate,
 } from "~/versionSkew";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
-import { useNowoConnectTurnOn } from "~/cloud/useNowoConnectTurnOn";
+import { useBetterConnectTurnOn } from "~/cloud/useBetterConnectTurnOn";
 import { useCloudLinkController } from "~/cloud/useCloudLinkController";
 import { usePrimaryCloudLinkState } from "~/cloud/cloudLinkState";
-import { nowoConnectMcpUrl } from "~/cloud/nowoConnectState";
+import { betterConnectMcpUrl } from "~/cloud/betterConnectState";
 import { useManagedTunnelUsage } from "~/cloud/managedRelayState";
-import { useNowoConnectAccountPage } from "../clerk/NowoConnectAccountPages";
+import { useBetterConnectAccountPage } from "../clerk/BetterConnectAccountPages";
 import { TunnelLimitAlert, TunnelUsageMeter, TunnelUsageMeterSkeleton } from "../cloud/TunnelUsage";
 import { environmentCatalog } from "~/connection/catalog";
 import { isLoopbackHostname } from "~/environments/primary/target";
@@ -78,7 +78,7 @@ import {
   ServerUpdateProgress,
 } from "../ServerUpdateAction";
 import { CloudEnvironmentConnectRows } from "../cloud/CloudEnvironmentConnectList";
-import { useNowoConnectAuthPrompt } from "../clerk/useNowoConnectAuthPrompt";
+import { useBetterConnectAuthPrompt } from "../clerk/useBetterConnectAuthPrompt";
 
 type SavedBackendListRowProps = {
   environment: EnvironmentPresentation;
@@ -142,7 +142,7 @@ function useCopyMcpUrl() {
       toastManager.add({
         type: "success",
         title: gt`MCP URL copied`,
-        description: gt`Add it to an agent, e.g. claude mcp add --transport http nowo ${{ url }}`,
+        description: gt`Add it to an agent, e.g. claude mcp add --transport http better ${{ url }}`,
       });
     },
     onError: (error) => {
@@ -403,7 +403,7 @@ export function SavedBackendListRow({
         <OutdatedServerUpdateAction
           environmentId={environmentId}
           serverLabel={gt({
-            context: "names a Nowo server inside sentences such as {serverLabel} updated",
+            context: "names a Better server inside sentences such as {serverLabel} updated",
           })`${{ label: environment.label }} server`}
           fromVersion={lastDescriptor?.serverVersion}
           targetVersion={APP_VERSION}
@@ -414,7 +414,7 @@ export function SavedBackendListRow({
         <ServerUpdateAction
           environmentId={environmentId}
           serverLabel={gt({
-            context: "names a Nowo server inside sentences such as {serverLabel} updated",
+            context: "names a Better server inside sentences such as {serverLabel} updated",
           })`${{ label: environment.label }} server`}
           selfUpdate={resolveServerSelfUpdateCapability(environment.serverConfig)}
           installation={environment.serverConfig?.environment.capabilities.serverInstallation}
@@ -501,7 +501,7 @@ export function LocalEnvironmentMcpUrlRow({ entry }: { readonly entry: Connectio
   const setting = useSearchableSetting();
   const gt = useGT();
   const { copyToClipboard: copyMcpUrl } = useCopyMcpUrl();
-  const tunnelMcpUrl = nowoConnectMcpUrl({
+  const tunnelMcpUrl = betterConnectMcpUrl({
     thisMachine: true,
     tunnelHostname: cloudLink.data?.tunnelHostname,
     relayEndpoint: undefined,
@@ -518,7 +518,7 @@ export function LocalEnvironmentMcpUrlRow({ entry }: { readonly entry: Connectio
         tunnelReachability?.status === "reachable"
           ? gt`Tunnel connected. Give this URL to a hosted agent, such as ChatGPT: ${{ url: mcpUrl }}`
           : tunnelReachability?.status === "unreachable"
-            ? gt`Nowo Connect is unreachable right now, so a hosted agent can use this URL after the tunnel recovers: ${{ url: mcpUrl }}`
+            ? gt`Better Connect is unreachable right now, so a hosted agent can use this URL after the tunnel recovers: ${{ url: mcpUrl }}`
             : tunnelAvailable
               ? gt`Give this URL to a hosted agent, such as ChatGPT: ${{ url: mcpUrl }}`
               : loopback
@@ -550,7 +550,7 @@ function CloudLinkSwitch({
   const gt = useGT();
   const control = (
     <Switch
-      aria-label={ariaLabel ?? gt`Enable Nowo Connect`}
+      aria-label={ariaLabel ?? gt`Enable Better Connect`}
       checked={checked}
       disabled={disabled}
       {...(onCheckedChange ? { onCheckedChange } : {})}
@@ -567,9 +567,9 @@ function CloudLinkSwitch({
 }
 
 /** Tunnel meter, plus the upgrade prompt after the relay refuses a tunnel at the cap. */
-function NowoConnectTunnelUsage({ tunnelLimit }: { readonly tunnelLimit: number | null }) {
+function BetterConnectTunnelUsage({ tunnelLimit }: { readonly tunnelLimit: number | null }) {
   const usage = useManagedTunnelUsage();
-  const accountPage = useNowoConnectAccountPage();
+  const accountPage = useBetterConnectAccountPage();
   const openAccountPage = accountPage.open;
   // Usage when the relay refused. The relay also counts tunnels still being set up, so only
   // a freed tunnel or a higher cap clears the alert, not a meter that merely shows room.
@@ -591,11 +591,11 @@ function NowoConnectTunnelUsage({ tunnelLimit }: { readonly tunnelLimit: number 
         action={
           // At the cap the alert below carries the same actions.
           !openAccountPage || showLimitAlert ? null : usage.upgrade ? (
-            <InlineButton onClick={() => openAccountPage("nowo-chat")}>
+            <InlineButton onClick={() => openAccountPage("better-chat")}>
               <T>Get more tunnels</T>
             </InlineButton>
           ) : usage.used >= usage.limit ? (
-            <InlineButton onClick={() => openAccountPage("nowo-connect")}>
+            <InlineButton onClick={() => openAccountPage("better-connect")}>
               <T>Manage tunnels</T>
             </InlineButton>
           ) : null
@@ -612,8 +612,8 @@ function NowoConnectTunnelUsage({ tunnelLimit }: { readonly tunnelLimit: number 
           {showLimitAlert ? (
             <TunnelLimitAlert
               upgrade={usage.upgrade}
-              onLinkNowoChat={openAccountPage ? () => openAccountPage("nowo-chat") : null}
-              onManageTunnels={openAccountPage ? () => openAccountPage("nowo-connect") : null}
+              onLinkBetterChat={openAccountPage ? () => openAccountPage("better-chat") : null}
+              onManageTunnels={openAccountPage ? () => openAccountPage("better-connect") : null}
             />
           ) : null}
         </div>
@@ -649,7 +649,7 @@ function ConfiguredCloudLinkRow({
     needsRelayConfiguration,
     reconcileCloudState,
   } = useCloudLinkController(environmentId);
-  const { openAuthPrompt } = useNowoConnectAuthPrompt();
+  const { openAuthPrompt } = useBetterConnectAuthPrompt();
   // The server unlinks and refuses relay changes under such a policy; unlinking stays possible.
   const messages = useMessages();
   const connectDenial = managedCapabilityDenial(
@@ -657,7 +657,7 @@ function ConfiguredCloudLinkRow({
     "connect",
     messages,
   );
-  const turnOn = useNowoConnectTurnOn(environmentId);
+  const turnOn = useBetterConnectTurnOn(environmentId);
   // Turning on needs relay configuration permission; turning off works from anywhere.
   const showSwitch = turnOn.kind !== "on-host" || managedTunnelActive;
   const [isUpdating, setIsUpdating] = useState(false);
@@ -665,7 +665,7 @@ function ConfiguredCloudLinkRow({
 
   const disabledReason = canManageRelay
     ? null
-    : gt`Your session does not have permission to manage Nowo Connect access.`;
+    : gt`Your session does not have permission to manage Better Connect access.`;
   const isBusy = isUpdating || isUpdatingPreference;
   const switchDisabled =
     !canManageRelay ||
@@ -673,7 +673,7 @@ function ConfiguredCloudLinkRow({
     cloudLinkState.data === null ||
     cloudLinkState.isPending ||
     isBusy;
-  const configureReason = gt`This connection needs the relay configuration permission to configure Nowo Connect.`;
+  const configureReason = gt`This connection needs the relay configuration permission to configure Better Connect.`;
   const tunnelNeedsConfigure = needsRelayConfiguration({
     managedTunnel: !managedTunnelActive,
     publish: publishAgentActivity,
@@ -699,7 +699,7 @@ function ConfiguredCloudLinkRow({
   });
   // The server rechecks reachability when the tunnel's 30 s readiness poll changes.
   // Poll while mounted, so a failed read does not stop later ones.
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- refreshes the cloud link state on open and every 30 s while mounted
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- refreshes the cloud link state on open and every 30 s while mounted
   useEffect(() => {
     refreshOnOpen();
     const interval = window.setInterval(() => refreshLinkState(), 30_000);
@@ -733,15 +733,15 @@ function ConfiguredCloudLinkRow({
       toastManager.add({
         type: "success",
         title: enabled
-          ? gt`Nowo Connect linked`
+          ? gt`Better Connect linked`
           : publishAgentActivity
-            ? gt`Nowo Connect tunnel disabled`
-            : gt`Nowo Connect unlinked`,
+            ? gt`Better Connect tunnel disabled`
+            : gt`Better Connect unlinked`,
         description: enabled
-          ? gt`This environment is available through Nowo Connect.`
+          ? gt`This environment is available through Better Connect.`
           : publishAgentActivity
             ? gt`The managed tunnel was removed. Agent activity publishing stays on.`
-            : gt`This environment is no longer available through Nowo Connect.`,
+            : gt`This environment is no longer available through Better Connect.`,
       });
     }
     setIsUpdating(false);
@@ -775,7 +775,7 @@ function ConfiguredCloudLinkRow({
         type: "success",
         title: enabled ? gt`Webhooks held while offline` : gt`Webhooks no longer held`,
         description: enabled
-          ? gt`Nowo Connect keeps webhook requests for up to 24 hours while this environment is offline.`
+          ? gt`Better Connect keeps webhook requests for up to 24 hours while this environment is offline.`
           : gt`Requests to an offline environment now fail. Anything already held is still delivered.`,
       });
     }
@@ -786,23 +786,23 @@ function ConfiguredCloudLinkRow({
     <>
       {showSwitch ? (
         <SettingsRow
-          title={setting("nowo-connect").title}
+          title={setting("better-connect").title}
           description={
             connectDenial !== undefined && !managedTunnelActive
               ? connectDenial
               : signedOut
-                ? gt`Sign in to make this environment available to your other devices through Nowo Connect.`
+                ? gt`Sign in to make this environment available to your other devices through Better Connect.`
                 : linkRevoked
-                  ? gt`This environment was removed from Nowo Connect. Turn it on to link it again.`
+                  ? gt`This environment was removed from Better Connect. Turn it on to link it again.`
                   : managedTunnelActive
                     ? reachability?.status === "unreachable"
-                      ? gt`Nowo Connect is on, but other devices cannot reach this environment.`
+                      ? gt`Better Connect is on, but other devices cannot reach this environment.`
                       : reachability?.status === "reachable"
-                        ? gt`This environment is available to your other devices through Nowo Connect.`
-                        : gt`Nowo Connect is on. Reachability has not been checked yet.`
+                        ? gt`This environment is available to your other devices through Better Connect.`
+                        : gt`Better Connect is on. Reachability has not been checked yet.`
                     : managedTunnelOutOfSync
-                      ? gt`Nowo Connect is out of sync. This environment is linked only to publish agent activity, so other devices cannot connect. Turn Nowo Connect on to repair it.`
-                      : gt`Make this environment available to your other devices through Nowo Connect.`
+                      ? gt`Better Connect is out of sync. This environment is linked only to publish agent activity, so other devices cannot connect. Turn Better Connect on to repair it.`
+                      : gt`Make this environment available to your other devices through Better Connect.`
           }
           status={operationError ?? cloudLinkState.error ?? reachabilityStatus}
           managed={managedTunnelActive ? undefined : connectDenial}
@@ -820,18 +820,18 @@ function ConfiguredCloudLinkRow({
           }
         >
           {signedOut || connectDenial !== undefined ? null : (
-            <NowoConnectTunnelUsage tunnelLimit={tunnelLimit} />
+            <BetterConnectTunnelUsage tunnelLimit={tunnelLimit} />
           )}
         </SettingsRow>
       ) : linkRevoked ? (
         <SettingsRow
-          title={setting("nowo-connect").title}
-          description={gt`This environment was removed from Nowo Connect. Run \`nowo connect link\` on the host to link it again.`}
+          title={setting("better-connect").title}
+          description={gt`This environment was removed from Better Connect. Run \`better connect link\` on the host to link it again.`}
         />
       ) : (
         <SettingsRow
-          title={setting("nowo-connect").title}
-          description={gt`Run \`nowo connect link\` on the host, then restart Nowo Code there.`}
+          title={setting("better-connect").title}
+          description={gt`Run \`better connect link\` on the host, then restart Better Code there.`}
         />
       )}
       {signedOut && showSwitch ? null : (
@@ -840,7 +840,7 @@ function ConfiguredCloudLinkRow({
           description={
             signedOut
               ? gt`Sign in to send activity to mobile notifications and Live Activities.`
-              : gt`Send activity to mobile notifications and Live Activities without Nowo Connect.`
+              : gt`Send activity to mobile notifications and Live Activities without Better Connect.`
           }
           managed={connectDenial}
           control={
@@ -861,7 +861,7 @@ function ConfiguredCloudLinkRow({
       {managedTunnelActive && !signedOut ? (
         <SettingsRow
           title={setting("hold-webhooks-while-offline").title}
-          description={gt`Keep webhook requests for up to 24 hours while this environment is offline, then deliver them. Off: Nowo Connect only forwards requests and stores nothing.`}
+          description={gt`Keep webhook requests for up to 24 hours while this environment is offline, then deliver them. Off: Better Connect only forwards requests and stores nothing.`}
           managed={connectDenial}
           control={
             <CloudLinkSwitch
@@ -877,11 +877,11 @@ function ConfiguredCloudLinkRow({
       {managedTunnelActive && connectDeviceApproval ? (
         <SettingsRow
           title={setting("connect-device-approval").title}
-          description={gt`Devices that sign in to your Nowo Connect account wait until someone already connected here approves them.`}
+          description={gt`Devices that sign in to your Better Connect account wait until someone already connected here approves them.`}
           managed={connectDenial}
           control={
             <CloudLinkSwitch
-              ariaLabel={gt`Require approval for new Nowo Connect devices`}
+              ariaLabel={gt`Require approval for new Better Connect devices`}
               checked={connectDeviceApproval.required}
               disabled={!connectDeviceApproval.canManage}
               disabledReason={
@@ -922,7 +922,7 @@ export function CloudLinkRow({
   if (!canReadRelay) {
     return (
       <SettingsRow
-        title={gt`Nowo Connect`}
+        title={gt`Better Connect`}
         description={gt`To edit these settings, pair this connection with both View relay and Manage relay permissions.`}
       />
     );
@@ -949,7 +949,7 @@ function EmptyRemoteEnvironments({ cloudEnabled = true }: { readonly cloudEnable
         </EmptyTitle>
         <EmptyDescription>
           {cloudEnabled
-            ? gt`Click “Add environment” to pair another environment, or connect one from Nowo Connect.`
+            ? gt`Click “Add environment” to pair another environment, or connect one from Better Connect.`
             : gt`Click “Add environment” to pair another environment.`}
         </EmptyDescription>
       </EmptyHeader>

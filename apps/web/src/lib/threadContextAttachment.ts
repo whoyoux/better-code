@@ -1,7 +1,7 @@
-import type { EnvironmentId, OrchestrationV2ThreadTranscript } from "@nowo-code-xd/contracts";
-import { splitsSurrogatePair } from "@nowo-code-xd/shared/assistantCitations";
-import { toKindScopedComposerContextId } from "@nowo-code-xd/shared/composerContextReferences";
-import { threadTranscriptHeader } from "@nowo-code-xd/shared/threadTranscript";
+import type { EnvironmentId, OrchestrationV2ThreadTranscript } from "@better-code/contracts";
+import { splitsSurrogatePair } from "@better-code/shared/assistantCitations";
+import { toKindScopedComposerContextId } from "@better-code/shared/composerContextReferences";
+import { threadTranscriptHeader } from "@better-code/shared/threadTranscript";
 import * as DateTime from "effect/DateTime";
 
 export function threadContextAttachment(

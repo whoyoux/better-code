@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
-import type { SourceControlDefinition } from "@nowo-code-xd/client-runtime/source-control-clients";
+import type { EnvironmentId } from "@better-code/contracts";
+import type { SourceControlDefinition } from "@better-code/client-runtime/source-control-clients";
 import * as Equal from "effect/Equal";
 import { T } from "gt-react";
 import { useState } from "react";

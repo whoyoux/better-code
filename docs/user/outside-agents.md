@@ -1,32 +1,32 @@
 # Outside agents
 
-Connect external agents (Claude Code or Codex in your terminal, ChatGPT, or any OAuth-capable MCP client) to your Nowo Code environment over MCP to read projects/threads, launch and message threads, and monitor events.
+Connect external agents (Claude Code or Codex in your terminal, ChatGPT, or any OAuth-capable MCP client) to your Better Code environment over MCP to read projects/threads, launch and message threads, and monitor events.
 
 ## Quick setup
 
-Open the command palette (`Cmd/Ctrl+K`) and run **Use Nowo Code in another app (MCP)** (or open **Settings → Sharing & access**), pick your app, and follow the prompts.
+Open the command palette (`Cmd/Ctrl+K`) and run **Use Better Code in another app (MCP)** (or open **Settings → Sharing & access**), pick your app, and follow the prompts.
 
-- Cloud assistants (like ChatGPT or Claude) require **Nowo Connect** enabled on the environment.
+- Cloud assistants (like ChatGPT or Claude) require **Better Connect** enabled on the environment.
 - To also reach other machines through the same connection, enable **Settings → Labs → Linked environments** and [link them](./remote-access.md#link-another-environment).
-- To copy the raw MCP endpoint (`https://<environment-address>/mcp`) of the machine you are on, use **MCP URL** in **Settings → Sharing & access**: it is the Nowo Connect address when the tunnel is on, otherwise a `localhost` or `https://` address. For a saved remote environment, open its menu in **Settings → Environments → Copy MCP URL**. OAuth requires `https://` or `localhost` (plain `http://` LAN/Tailscale addresses cannot complete OAuth).
+- To copy the raw MCP endpoint (`https://<environment-address>/mcp`) of the machine you are on, use **MCP URL** in **Settings → Sharing & access**: it is the Better Connect address when the tunnel is on, otherwise a `localhost` or `https://` address. For a saved remote environment, open its menu in **Settings → Environments → Copy MCP URL**. OAuth requires `https://` or `localhost` (plain `http://` LAN/Tailscale addresses cannot complete OAuth).
 
 ### CLI clients and ChatGPT
 
 - **Claude Code**:
   ```sh
-  claude mcp add --transport http nowo https://<environment-address>/mcp
-  claude mcp login nowo   # add --no-browser on headless hosts
+  claude mcp add --transport http better https://<environment-address>/mcp
+  claude mcp login better   # add --no-browser on headless hosts
   ```
 - **Codex**:
   ```sh
-  codex mcp add nowo --url https://<environment-address>/mcp
-  codex mcp login nowo    # add --no-browser on headless hosts
+  codex mcp add better --url https://<environment-address>/mcp
+  codex mcp login better    # add --no-browser on headless hosts
   ```
 - **ChatGPT / other OAuth MCP clients**: Add a custom remote MCP server pointing to `https://<environment-address>/mcp` with **OAuth** authentication (no client ID or secret needed).
 
 ## Approve access and permissions
 
-The first time an outside agent connects, approve its sign-in page (via your Nowo Connect account, an already-authorized browser, or a one-time pairing code from **Settings → Sharing & access** / `nowo auth pairing create`).
+The first time an outside agent connects, approve its sign-in page (via your Better Connect account, an already-authorized browser, or a one-time pairing code from **Settings → Sharing & access** / `better auth pairing create`).
 
 - **Read only**: Inspect projects, threads, providers, and models.
 - **Supervised → Full access**: Also launch, message, and stop threads up to the granted permission mode. Managing [workflow runs](./workflows.md) or using approval-skipping agent modes requires **Full access** (or your policy's maximum mode).
@@ -34,21 +34,21 @@ The first time an outside agent connects, approve its sign-in page (via your Now
 
 ## Available tools and limits
 
-Tools that act as a running Nowo thread (`delegate_task`, `create_threads`, `request_secret`, `html_render`, `preview_*`, `device_*`, `nowo_worktree_handoff`) only work for agents running **inside** Nowo Code.
+Tools that act as a running Better thread (`delegate_task`, `create_threads`, `request_secret`, `html_render`, `preview_*`, `device_*`, `better_worktree_handoff`) only work for agents running **inside** Better Code.
 
-- Use `nowo_thread_launch` + `nowo_thread_wait` / `nowo_thread_read` to run and follow work.
-- Pass `projectId` or `threadId` explicitly (or `allProjects: true` on `nowo_thread_list`).
-- **MCP Events (`io.modelcontextprotocol/events`)**: Bots can poll, stream, or subscribe via HTTPS webhooks (up to 1-hour leases; latest 1,000 milestones buffered in memory) for turn, approval, guest, PR watch, and workflow events. For local webhook testing, set `NOWOCODEXD_MCP_WEBHOOK_ALLOWED_HOSTS=localhost,127.0.0.1` on the server.
+- Use `better_thread_launch` + `better_thread_wait` / `better_thread_read` to run and follow work.
+- Pass `projectId` or `threadId` explicitly (or `allProjects: true` on `better_thread_list`).
+- **MCP Events (`io.modelcontextprotocol/events`)**: Bots can poll, stream, or subscribe via HTTPS webhooks (up to 1-hour leases; latest 1,000 milestones buffered in memory) for turn, approval, guest, PR watch, and workflow events. For local webhook testing, set `BETTERCODE_MCP_WEBHOOK_ALLOWED_HOSTS=localhost,127.0.0.1` on the server.
 
-## Host scripts (`nowo thread`)
+## Host scripts (`better thread`)
 
 On the server machine itself, drive threads directly without OAuth:
 
 ```sh
-id=$(nowo thread start . "Find why the tests are slow")
-nowo thread send "$id" "Now fix it" --wait
-nowo thread show "$id"
-nowo thread list
+id=$(better thread start . "Find why the tests are slow")
+better thread send "$id" "Now fix it" --wait
+better thread show "$id"
+better thread list
 ```
 
 - Pass `--worktree <base-branch>`, `--title` / `--generate-title`, `--provider <id> --model <slug>`, `--option id=value` (e.g. `reasoningEffort=high` for Codex, `effort=high` for Claude), or `-` to read the prompt from stdin.

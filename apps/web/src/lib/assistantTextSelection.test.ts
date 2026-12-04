@@ -4,11 +4,11 @@ import {
   EnvironmentId,
   MessageId,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   formatAssistantCitationHref,
   parseAssistantCitationHref,
-} from "@nowo-code-xd/shared/assistantCitations";
+} from "@better-code/shared/assistantCitations";
 
 import {
   type AssistantTextSelector,
@@ -262,7 +262,7 @@ describe("captureAssistantTextSelection", () => {
     const viewport = new SelectionNode("MAIN").append(
       source,
       new SelectionNode("DIV", "", { "data-select-none": "" }).append(textNode("echo ok")),
-      new SelectionNode("H3", "", { "data-select-none": "" }).append(textNode("Nowo Code")),
+      new SelectionNode("H3", "", { "data-select-none": "" }).append(textNode("Better Code")),
       assistantSource(nextParagraph),
     );
 

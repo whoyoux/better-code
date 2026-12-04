@@ -1,8 +1,8 @@
-import { ClientSettingsSchema, type ClientSettings } from "@nowo-code-xd/contracts";
+import { ClientSettingsSchema, type ClientSettings } from "@better-code/contracts";
 
 import { getLocalStorageItem, setLocalStorageItem } from "./hooks/useLocalStorage";
 
-const CLIENT_SETTINGS_STORAGE_KEY = "nowocodexd:client-settings:v1";
+const CLIENT_SETTINGS_STORAGE_KEY = "bettercode:client-settings:v1";
 
 function hasWindow(): boolean {
   return typeof window !== "undefined";

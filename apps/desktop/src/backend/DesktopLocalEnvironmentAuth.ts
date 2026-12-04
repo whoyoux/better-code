@@ -1,7 +1,7 @@
-import { bootstrapRemoteBearerSession } from "@nowo-code-xd/client-runtime/authorization";
-import type { RemoteEnvironmentRequestError } from "@nowo-code-xd/client-runtime/rpc";
-import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@nowo-code-xd/contracts";
-import { currentDesktopBootstrapToken } from "@nowo-code-xd/shared/desktopBootstrapToken";
+import { bootstrapRemoteBearerSession } from "@better-code/client-runtime/authorization";
+import type { RemoteEnvironmentRequestError } from "@better-code/client-runtime/rpc";
+import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@better-code/contracts";
+import { currentDesktopBootstrapToken } from "@better-code/shared/desktopBootstrapToken";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -63,7 +63,7 @@ export class DesktopLocalEnvironmentAuth extends Context.Service<
   {
     readonly getBearerToken: Effect.Effect<string, DesktopLocalEnvironmentAuthError>;
   }
->()("@nowo-code-xd/desktop/backend/DesktopLocalEnvironmentAuth") {}
+>()("@better-code/desktop/backend/DesktopLocalEnvironmentAuth") {}
 
 /** @public */
 export const make = Effect.gen(function* () {
@@ -111,7 +111,7 @@ export const make = Effect.gen(function* () {
             httpBaseUrl: config.httpBaseUrl.href,
             credential,
             clientMetadata: {
-              label: "Nowo Code Desktop",
+              label: "Better Code Desktop",
               deviceType: "desktop",
             },
           }).pipe(Effect.provideService(HttpClient.HttpClient, httpClient));

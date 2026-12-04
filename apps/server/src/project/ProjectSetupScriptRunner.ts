@@ -3,15 +3,15 @@ import {
   ProjectId,
   type ProjectScript,
   ThreadId,
-} from "@nowo-code-xd/contracts";
-import { splitsSurrogatePair } from "@nowo-code-xd/shared/assistantCitations";
+} from "@better-code/contracts";
+import { splitsSurrogatePair } from "@better-code/shared/assistantCitations";
 import {
   projectScriptRuntimeEnv,
   projectScriptTerminalInput,
   resolveProjectScripts,
   settleProjectScript,
   setupProjectScript,
-} from "@nowo-code-xd/shared/projectScripts";
+} from "@better-code/shared/projectScripts";
 
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -58,7 +58,7 @@ export interface ProjectSetupScriptOutputLine {
 
 /**
  * A thread a link below full access started does not run this project's setup
- * script: the script is the user's own code, and such a link only grants Nowo's
+ * script: the script is the user's own code, and such a link only grants Better's
  * tools (see `mcp/linkOrigin.ts`).
  */
 export interface ProjectSetupScriptRunnerResultSkippedForLink {
@@ -139,11 +139,11 @@ export class ProjectSetupScriptRunner extends Context.Service<
       input: ProjectSetupScriptRunnerInput,
     ) => Effect.Effect<ProjectSetupScriptRunnerResult, ProjectSetupScriptRunnerError>;
   }
->()("nowo/project/ProjectSetupScriptRunner") {}
+>()("better-code/project/ProjectSetupScriptRunner") {}
 
 /** @public */
 // Random per-run tokens prevent script output from spoofing completion.
-const COMPLETION_SENTINEL_PREFIX = "__NOWO_SETUP_DONE__";
+const COMPLETION_SENTINEL_PREFIX = "__BETTER_SETUP_DONE__";
 const OUTPUT_LINE_MAX_LENGTH = 400;
 const PARTIAL_LINE_MAX_LENGTH = 4_096;
 
@@ -192,7 +192,7 @@ function resolveCompletionShell(shell: string): CompletionShell | null {
 const utf8 = new TextEncoder();
 // Canonical TTY input (before a line editor starts reading) caps a line below 1 KiB on Linux.
 const POSIX_MAX_LINE_BYTES = 1_023;
-const POSIX_APPEND = '__nowo_command="$__nowo_command"';
+const POSIX_APPEND = '__better_command="$__better_command"';
 
 function encodePosixScript(text: string): string {
   let encoded = "";
@@ -214,13 +214,13 @@ function wrapPosixCommand(command: string, sentinel: string): string {
   const normalized = command.replace(/\r\n/g, "\n");
   // The `_` suffix keeps trailing newlines; the subshell contains exits and syntax errors.
   const evaluate = (payload: string) =>
-    `( __nowo_command=$(printf '%b_' ${payload}); eval "\${__nowo_command%_}" ); printf '\\n${sentinel}%s\\n' "$?"`;
+    `( __better_command=$(printf '%b_' ${payload}); eval "\${__better_command%_}" ); printf '\\n${sentinel}%s\\n' "$?"`;
   const inline = evaluate(`'${encodePosixScript(normalized)}'`);
   if (utf8.encode(` ${inline}\r`).byteLength <= POSIX_MAX_LINE_BYTES) return inline;
 
   const maxChunkBytes = POSIX_MAX_LINE_BYTES - utf8.encode(` ${POSIX_APPEND}''\r`).byteLength;
   const lines: string[] = [];
-  let prefix = "__nowo_command=";
+  let prefix = "__better_command=";
   let chunk = "";
   let chunkBytes = 0;
   for (const character of normalized) {
@@ -235,7 +235,7 @@ function wrapPosixCommand(command: string, sentinel: string): string {
     chunk += encoded;
     chunkBytes += bytes;
   }
-  lines.push(`${prefix}'${chunk}'`, `${evaluate('"$__nowo_command"')}; unset __nowo_command`);
+  lines.push(`${prefix}'${chunk}'`, `${evaluate('"$__better_command"')}; unset __better_command`);
   // The leading space gives every line the history suppression a short command gets.
   return lines.join("\r ");
 }
@@ -248,7 +248,7 @@ function wrapCommandForCompletion(
   const body = command.replace(/\r?\n/g, "\r");
   switch (shell) {
     case "powershell":
-      return `$global:LASTEXITCODE = $null; & {\r${body}\r}; if ($null -ne $LASTEXITCODE) { $__nowoc = $LASTEXITCODE } elseif ($?) { $__nowoc = 0 } else { $__nowoc = 1 }; Write-Host "${sentinel}$__nowoc"`;
+      return `$global:LASTEXITCODE = $null; & {\r${body}\r}; if ($null -ne $LASTEXITCODE) { $__betterc = $LASTEXITCODE } elseif ($?) { $__betterc = 0 } else { $__betterc = 1 }; Write-Host "${sentinel}$__betterc"`;
     case "fish":
       return `begin\r${body}\rend; printf '\\n${sentinel}%s\\n' $status`;
     case "nushell": {
@@ -258,11 +258,11 @@ function wrapCommandForCompletion(
       // Nu resolves imports before running cd; source a file rooted in the worktree.
       return [
         "$env.LAST_EXIT_CODE = 0",
-        "let __nowof = try { mktemp --tmpdir-path $env.NOWOCODEXD_WORKTREE_PATH --suffix .nu .nowocodexd-setup-XXXXXXXX } catch {|e| print -e $e.msg; null }",
-        `if $__nowof == null { $env.LAST_EXIT_CODE = 1 } else { try { [$"rm --permanent ($__nowof | to nuon)" "${escaped}"] | str join (char newline) | save --force --raw $__nowof; ^$nu.current-exe --login --commands $"cd $env.NOWOCODEXD_WORKTREE_PATH; source ($__nowof | to nuon)" } catch {|e| if $e != null and $e.exit_code? == null { print -e $e.msg }; if $env.LAST_EXIT_CODE == 0 { $env.LAST_EXIT_CODE = 1 } } }`,
-        "let __nowoc = $env.LAST_EXIT_CODE",
-        "try { if $__nowof != null and ($__nowof | path exists) { rm --permanent $__nowof } } catch {|e| print -e $e.msg }",
-        `print $"\\n${sentinel}($__nowoc)"`,
+        "let __betterf = try { mktemp --tmpdir-path $env.BETTERCODE_WORKTREE_PATH --suffix .nu .bettercode-setup-XXXXXXXX } catch {|e| print -e $e.msg; null }",
+        `if $__betterf == null { $env.LAST_EXIT_CODE = 1 } else { try { [$"rm --permanent ($__betterf | to nuon)" "${escaped}"] | str join (char newline) | save --force --raw $__betterf; ^$nu.current-exe --login --commands $"cd $env.BETTERCODE_WORKTREE_PATH; source ($__betterf | to nuon)" } catch {|e| if $e != null and $e.exit_code? == null { print -e $e.msg }; if $env.LAST_EXIT_CODE == 0 { $env.LAST_EXIT_CODE = 1 } } }`,
+        "let __betterc = $env.LAST_EXIT_CODE",
+        "try { if $__betterf != null and ($__betterf | path exists) { rm --permanent $__betterf } } catch {|e| print -e $e.msg }",
+        `print $"\\n${sentinel}($__betterc)"`,
       ].join("; ");
     }
     case "posix":
@@ -553,7 +553,7 @@ export const make = Effect.gen(function* () {
       // Before client attachment, truecolor probes wait for terminal replies nobody can send.
       COLORTERM: "",
       // Project scripts keep the default shell; the preference is for interactive terminals only.
-      NOWOCODEXD_TERMINAL_SHELL: "",
+      BETTERCODE_TERMINAL_SHELL: "",
     };
     const observe = input.observeCompletion;
     const completionToken = observe ? (yield* random.uuidV4()).replaceAll("-", "") : null;

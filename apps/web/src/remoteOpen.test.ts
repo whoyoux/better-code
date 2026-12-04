@@ -5,8 +5,8 @@ import {
   RelayConnectionTarget,
   SshConnectionProfile,
   SshConnectionTarget,
-} from "@nowo-code-xd/client-runtime/connection";
-import { buildRemoteOpenUrl, EnvironmentId } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/connection";
+import { buildRemoteOpenUrl, EnvironmentId } from "@better-code/contracts";
 import * as Option from "effect/Option";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -80,9 +80,9 @@ describe("resolveRemoteOpenState", () => {
     ).toEqual({ mode: "local-exec" });
   });
 
-  it("keeps exec behavior for the environment that owns the desktop's Nowo home", () => {
+  it("keeps exec behavior for the environment that owns the desktop's Better home", () => {
     // With Local environment off, a background service on this machine can own the
-    // desktop's home and still be reached through Nowo Connect.
+    // desktop's home and still be reached through Better Connect.
     expect(
       resolveRemoteOpenState({
         target: new RelayConnectionTarget({ environmentId, label: "sol" }),

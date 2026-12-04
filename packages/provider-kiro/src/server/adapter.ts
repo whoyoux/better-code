@@ -1,12 +1,12 @@
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { resolveSelfInvocation, type SelfInvocation } from "@nowo-code-xd/shared/nodeRuntime";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { resolveSelfInvocation, type SelfInvocation } from "@better-code/shared/nodeRuntime";
 import {
   type ModelSelection,
   ProviderDriverKind,
   type OrchestrationV2ProviderCapabilities,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { KiroSettings } from "../settings.ts";
-import { getModelSelectionStringOptionValue } from "@nowo-code-xd/shared/model";
+import { getModelSelectionStringOptionValue } from "@better-code/shared/model";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";
@@ -19,27 +19,27 @@ import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import type * as AcpSessionRuntime from "@nowo-code-xd/provider-acp/server/AcpSessionRuntime";
+import type * as AcpSessionRuntime from "@better-code/provider-acp/server/AcpSessionRuntime";
 import {
   AcpProviderCapabilitiesV2,
   makeAcpAdapterV2,
   type AcpAdapterV2Flavor,
   type AcpAdapterV2RuntimeInput,
   type AcpAdapterV2SubagentUpdate,
-} from "@nowo-code-xd/provider-acp/server/adapter";
-import type { AcpToolCallState } from "@nowo-code-xd/provider-acp/server/runtimeModel";
-import { makeAcpNativeLoggerFactory } from "@nowo-code-xd/provider-acp/server/nativeLogging";
+} from "@better-code/provider-acp/server/adapter";
+import type { AcpToolCallState } from "@better-code/provider-acp/server/runtimeModel";
+import { makeAcpNativeLoggerFactory } from "@better-code/provider-acp/server/nativeLogging";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@nowo-code-xd/provider-core/server/adapterDriver";
-import { makeProviderFailure } from "@nowo-code-xd/provider-core/server/failure";
-import type * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import { mergeProviderInstanceEnvironment } from "@nowo-code-xd/provider-core/server/instanceEnvironment";
-import type * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
-import * as ProviderEventLoggers from "@nowo-code-xd/provider-core/server/ProviderEventLoggers";
-import type * as ProviderHost from "@nowo-code-xd/provider-core/server/ProviderHost";
+} from "@better-code/provider-core/server/adapterDriver";
+import { makeProviderFailure } from "@better-code/provider-core/server/failure";
+import type * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import { mergeProviderInstanceEnvironment } from "@better-code/provider-core/server/instanceEnvironment";
+import type * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
+import * as ProviderEventLoggers from "@better-code/provider-core/server/ProviderEventLoggers";
+import type * as ProviderHost from "@better-code/provider-core/server/ProviderHost";
 import {
   KIRO_AGENT_CONFIG_ID,
   KIRO_AUTOPILOT_CONFIG_ID,
@@ -52,7 +52,7 @@ import {
 } from "./acpSupport.ts";
 
 export const KIRO_PROVIDER = ProviderDriverKind.make("kiro");
-/** Nowo's slug for "Kiro default", and Kiro's documented default model id. */
+/** Better's slug for "Kiro default", and Kiro's documented default model id. */
 const KIRO_DEFAULT_MODEL = "default";
 const KIRO_COMPACT_METHOD = "_kiro/session/compact";
 const KIRO_STEER_METHOD = "_session/steer";
@@ -98,7 +98,7 @@ const decodeKiroExtensionMethods = Schema.decodeUnknownOption(
 );
 
 /**
- * Kiro answers a `/compact` prompt as chat, so Nowo compacts with Kiro's own request,
+ * Kiro answers a `/compact` prompt as chat, so Better compacts with Kiro's own request,
  * on deployments whose `initialize` result lists it among Kiro's extension methods.
  */
 const kiroCompactSession = {
@@ -252,7 +252,7 @@ const applyKiroModel = Effect.fn("KiroAdapterV2.applyKiroModel")(function* (
 });
 
 /**
- * Bound on waiting for Kiro to advertise the model Nowo just wrote. Kiro 2.27.0
+ * Bound on waiting for Kiro to advertise the model Better just wrote. Kiro 2.27.0
  * sent it 40-90 ms after the write's result.
  */
 const KIRO_MODEL_ADVERT_BOUND = "2 seconds";
@@ -553,7 +553,7 @@ function makeKiroAcpAdapterFlavor(options: KiroAdapterV2Options): AcpAdapterV2Fl
     capabilities: KiroProviderCapabilitiesV2,
     // Kiro V3 loads the user's hooks only when the client opts in. `v2` makes
     // Kiro run them itself; `enabled` alone hands them to the client as
-    // `_kiro/hooks/*` requests, which Nowo does not answer.
+    // `_kiro/hooks/*` requests, which Better does not answer.
     clientCapabilitiesMeta: { kiro: { hooks: { enabled: true, v2: true } } },
     makeRuntime,
     promptFailure: kiroPromptFailure,
@@ -570,7 +570,7 @@ function makeKiroAcpAdapterFlavor(options: KiroAdapterV2Options): AcpAdapterV2Fl
     // there would put the agent's own model back.
     ownedModelOptionIds: ["reasoningEffort", KIRO_AGENT_CONFIG_ID],
     // With Autopilot off (Supervised) Kiro asks the user to accept a turn's
-    // changes before it ends. Nowo's runtime policy answers its per-tool prompts
+    // changes before it ends. Better's runtime policy answers its per-tool prompts
     // either way, and a runtime-mode change reopens the session to reapply it.
     sessionConfigForPolicy: (policy) => [
       { id: KIRO_AUTOPILOT_CONFIG_ID, value: kiroAutopilotValue(policy) },

@@ -1,4 +1,4 @@
-import { MCP_APP_DOCUMENT_MESSAGE } from "@nowo-code-xd/shared/mcpApp";
+import { MCP_APP_DOCUMENT_MESSAGE } from "@better-code/shared/mcpApp";
 
 const MAX_UNCONFIRMED_MESSAGES = 256;
 
@@ -40,7 +40,7 @@ export function attachMcpAppDocumentLink(
       if (current.link === false) return;
       if (current.link === null) {
         const port =
-          event.data?.nowocodexd === MCP_APP_DOCUMENT_MESSAGE ? (event.ports[0] ?? null) : null;
+          event.data?.bettercode === MCP_APP_DOCUMENT_MESSAGE ? (event.ports[0] ?? null) : null;
         if (port === null) {
           current.link = false;
           current.onMissing();

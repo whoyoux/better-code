@@ -1,16 +1,16 @@
-import { writeFakeCli } from "@nowo-code-xd/provider-testing/fakeCli";
+import { writeFakeCli } from "@better-code/provider-testing/fakeCli";
 import { expect } from "e2e";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./nowo.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 test(
   "Reusing a merged request's worktree keeps the recorded head",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo", {
-      "nowocodexd.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo", {
+      "bettercode.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
     });
     const checkoutPath = `${project}-existing-worktree`;
     const upstream = `${project}-upstream.git`;
@@ -59,7 +59,7 @@ test(
       target_branch: "main",
     };
     writeFakeCli({
-      directory: `${NOWO_HOME}/bin`,
+      directory: `${BETTER_HOME}/bin`,
       name: "glab",
       source: `
         const [command, subcommand] = process.argv.slice(2);
@@ -67,7 +67,7 @@ test(
           ? JSON.stringify(${JSON.stringify(mergeRequest)}) : "[]");
       `,
     });
-    await nowo.open("/");
+    await better.open("/");
     await browser
       .locator('[data-slot="combobox-trigger"][aria-label^="Branch:"]:visible')
       .first()

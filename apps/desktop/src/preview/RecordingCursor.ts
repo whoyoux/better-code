@@ -1,7 +1,7 @@
 import type {
   DesktopPreviewAnnotationTheme,
   DesktopPreviewRecordingInput,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import {
   DEFAULT_RECORDING_INPUT_OPTIONS,
@@ -26,10 +26,10 @@ export function installRecordingCursor(
 ) {
   const style = document.createElement("style");
   style.textContent =
-    "html, html * { cursor: none !important; } [data-nowocodexd-recording-cursor]::backdrop, [data-nowocodexd-recording-agent-cursor]::backdrop { display: none !important; } @media (prefers-reduced-motion: reduce) { [data-nowocodexd-recording-agent-cursor] { transition: none !important; } }";
+    "html, html * { cursor: none !important; } [data-bettercode-recording-cursor]::backdrop, [data-bettercode-recording-agent-cursor]::backdrop { display: none !important; } @media (prefers-reduced-motion: reduce) { [data-bettercode-recording-agent-cursor] { transition: none !important; } }";
   const cursor = document.createElement("div");
   cursor.setAttribute("aria-hidden", "true");
-  cursor.setAttribute("data-nowocodexd-recording-cursor", "");
+  cursor.setAttribute("data-bettercode-recording-cursor", "");
   cursor.popover = "manual";
   cursor.style.cssText =
     POPOVER_RESET +
@@ -54,7 +54,7 @@ export function installRecordingCursor(
   );
   const agentCursor = document.createElement("div");
   agentCursor.setAttribute("aria-hidden", "true");
-  agentCursor.setAttribute("data-nowocodexd-recording-agent-cursor", "");
+  agentCursor.setAttribute("data-bettercode-recording-agent-cursor", "");
   agentCursor.popover = "manual";
   agentCursor.style.cssText =
     POPOVER_RESET +

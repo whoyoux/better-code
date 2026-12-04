@@ -1,4 +1,4 @@
-import type { ServerProviderSubProvider } from "@nowo-code-xd/contracts";
+import type { ServerProviderSubProvider } from "@better-code/contracts";
 
 export interface SubProviderGroup<Model> {
   readonly subProvider: ServerProviderSubProvider;

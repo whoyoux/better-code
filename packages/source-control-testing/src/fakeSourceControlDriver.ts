@@ -2,14 +2,14 @@ import {
   SourceControlProviderKind,
   type PullRequestReviewCapabilities,
   type PullRequestReviewerCapabilities,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   providerAuth,
   type SourceControlProviderDiscoverySpec,
-} from "@nowo-code-xd/source-control-core/server/discovery";
-import type { SourceControlDriverInstance } from "@nowo-code-xd/source-control-core/server/driver";
-import type { PullRequestProviderApi } from "@nowo-code-xd/source-control-core/server/PullRequestProvider";
-import type * as SourceControlProvider from "@nowo-code-xd/source-control-core/server/SourceControlProvider";
+} from "@better-code/source-control-core/server/discovery";
+import type { SourceControlDriverInstance } from "@better-code/source-control-core/server/driver";
+import type { PullRequestProviderApi } from "@better-code/source-control-core/server/PullRequestProvider";
+import type * as SourceControlProvider from "@better-code/source-control-core/server/SourceControlProvider";
 import * as Effect from "effect/Effect";
 
 const FULL_REVIEW: PullRequestReviewCapabilities = {

@@ -1,15 +1,15 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
 import { ThreadContextDragGhost } from "./chat/ThreadContextDragGhost";
-import { threadPullRequestLinkMode } from "@nowo-code-xd/client-runtime/thread-pull-request-compatibility";
-import { visibleThreadPullRequests } from "@nowo-code-xd/shared/threadPullRequests";
+import { threadPullRequestLinkMode } from "@better-code/client-runtime/thread-pull-request-compatibility";
+import { visibleThreadPullRequests } from "@better-code/shared/threadPullRequests";
 
 import {
   scopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@nowo-code-xd/client-runtime/environment";
+} from "@better-code/client-runtime/environment";
 import {
   canCreateProjectInEnvironment,
   getCloneDestinationBrowsePath,
@@ -31,22 +31,22 @@ import {
   sortAddProjectProviderSources,
   type AddProjectRemoteSource,
   type AddProjectRemoteSourceReadiness,
-} from "@nowo-code-xd/client-runtime/operations/projects";
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
-import { connectionStatusText } from "@nowo-code-xd/client-runtime/connection";
-import { resolveThreadReferenceCopyTarget } from "@nowo-code-xd/client-runtime/thread-reference";
+} from "@better-code/client-runtime/operations/projects";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
+import { connectionStatusText } from "@better-code/client-runtime/connection";
+import { resolveThreadReferenceCopyTarget } from "@better-code/client-runtime/thread-reference";
 import {
   canPreloadBrowsePath,
   createBrowseNavigationCoordinator,
   filterFilesystemBrowseEntries,
   getFilesystemBrowsePath,
   getFilesystemBrowseTabCompletion,
-} from "@nowo-code-xd/client-runtime/state/filesystem";
+} from "@better-code/client-runtime/state/filesystem";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
@@ -59,8 +59,8 @@ import {
   type Project,
   resolveEnvironmentMachineKind,
   type ScopedProjectRef,
-} from "@nowo-code-xd/contracts";
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
+} from "@better-code/contracts";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/shell";
 import { useLocation, useNavigate, useRouter } from "@tanstack/react-router";
 import {
   ArrowLeftIcon,
@@ -160,7 +160,7 @@ import {
 import {
   isShownUnderParent,
   visibleLinkedThreads,
-} from "@nowo-code-xd/client-runtime/state/threads";
+} from "@better-code/client-runtime/state/threads";
 import {
   resolveThreadActionProjectRef,
   startNewThreadFromContext,
@@ -177,8 +177,8 @@ import {
   isScratchProject,
   isUnsupportedWindowsProjectPath,
   resolveProjectPathForDispatch,
-} from "@nowo-code-xd/client-runtime/state/projects";
-import { resolvePastedPath } from "@nowo-code-xd/shared/path";
+} from "@better-code/client-runtime/state/projects";
+import { resolvePastedPath } from "@better-code/shared/path";
 import {
   dispatchCommandPalette,
   getCommandPaletteReturnFocus,
@@ -193,8 +193,8 @@ import {
 import {
   getLatestThreadForProject,
   sortThreads,
-} from "@nowo-code-xd/client-runtime/state/thread-sort";
-import { effectiveSnoozed } from "@nowo-code-xd/client-runtime/state/thread-settled";
+} from "@better-code/client-runtime/state/thread-sort";
+import { effectiveSnoozed } from "@better-code/client-runtime/state/thread-settled";
 import {
   cn,
   getLocalFileManagerName,
@@ -299,14 +299,14 @@ import type { ChatComposerHandle } from "./chat/ChatComposer";
 import {
   isPickableProjectMember,
   pickableProjectGroups,
-} from "@nowo-code-xd/client-runtime/state/project-grouping";
+} from "@better-code/client-runtime/state/project-grouping";
 import { buildSidebarProjectPickerEntries } from "../sidebarProjectGrouping";
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
 import { readPullRequestListPreferences } from "~/components/pullRequest/pullRequestListPreferences";
 import { readIssueListPreferences } from "~/components/issue/issueListPreferences";
 import { IssueGlyph } from "~/components/issue/issuePresentation";
 import { useThreadRouteTarget } from "../hooks/useThreadRouteTarget";
-import { threadRecentUse } from "@nowo-code-xd/shared/paletteSearch";
+import { threadRecentUse } from "@better-code/shared/paletteSearch";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
 
 const EMPTY_BROWSE_ENTRIES: FilesystemBrowseResult["entries"] = [];
@@ -948,7 +948,7 @@ function OpenCommandPaletteDialog(props: {
     });
   };
 
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- invalidates the browse navigation coordinator and in-flight clone lookups when the palette session unmounts
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- invalidates the browse navigation coordinator and in-flight clone lookups when the palette session unmounts
   useEffect(
     () => () => {
       browseNavigation.invalidate();
@@ -1530,7 +1530,7 @@ function OpenCommandPaletteDialog(props: {
       value: "action:triage",
       searchTerms: ["triage", "bug", "issue", "report", "broken", "debug", "help", "support"],
       title: gt`Triage an issue`,
-      description: gt`An agent investigates a Nowo Code problem and helps file an issue`,
+      description: gt`An agent investigates a Better Code problem and helps file an issue`,
       icon: <BugIcon className={ITEM_ICON_CLASS} />,
       run: () => startTriage(triageEnvironmentId),
     });
@@ -1870,7 +1870,7 @@ function OpenCommandPaletteDialog(props: {
       "openclaw",
       "hermes",
     ],
-    title: gt`Use Nowo Code in another app (MCP)`,
+    title: gt`Use Better Code in another app (MCP)`,
     icon: <PlugIcon className={ITEM_ICON_CLASS} />,
     run: async () => {
       openUseInAnotherApp(
@@ -1976,7 +1976,7 @@ function OpenCommandPaletteDialog(props: {
         "grouping",
         "checkout",
         "remove",
-        "nowocodexd.json",
+        "bettercode.json",
       ],
       title: gt`Project settings`,
       description: contextualProjectGroup.displayName,

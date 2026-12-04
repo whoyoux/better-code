@@ -1,15 +1,15 @@
 /**
  * Records a Kiro ACP replay transcript through the real orchestrator and
  * KiroAdapterV2, teeing only the protocol logger. Run from apps/server, signed in
- * with `kiro-cli login`, with `kiro-cli` on PATH (or NOWO_KIRO_BIN):
+ * with `kiro-cli login`, with `kiro-cli` on PATH (or BETTER_KIRO_BIN):
  *   node scripts/record-kiro-acp-replay-fixture.ts --scenario simple
  */
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import type { ProviderReplayEntry } from "@nowo-code-xd/contracts";
-import { KiroSettings } from "@nowo-code-xd/provider-kiro/settings";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { resolveSelfInvocation } from "@nowo-code-xd/shared/nodeRuntime";
+import type { ProviderReplayEntry } from "@better-code/contracts";
+import { KiroSettings } from "@better-code/provider-kiro/settings";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { resolveSelfInvocation } from "@better-code/shared/nodeRuntime";
 import * as Clock from "effect/Clock";
 import * as Console from "effect/Console";
 import * as Config from "effect/Config";
@@ -21,26 +21,26 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import type * as EffectAcpProtocol from "effect-acp/protocol";
 
-import * as TestProviderHost from "@nowo-code-xd/provider-testing/TestProviderHost";
-import { KIRO_PROVIDER, makeKiroAdapterV2 } from "@nowo-code-xd/provider-kiro/testing";
-import { ACP_PROTOCOL } from "@nowo-code-xd/provider-acp/server/adapter";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import type * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
+import * as TestProviderHost from "@better-code/provider-testing/TestProviderHost";
+import { KIRO_PROVIDER, makeKiroAdapterV2 } from "@better-code/provider-kiro/testing";
+import { ACP_PROTOCOL } from "@better-code/provider-acp/server/adapter";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import type * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
 import * as ProviderAdapterRegistry from "../src/orchestration-v2/ProviderAdapterRegistry.ts";
 import { provideDeterministicTestRuntime } from "../src/orchestration-v2/testkit/DeterministicRuntime.ts";
 import { ORCHESTRATOR_REPLAY_FIXTURES } from "../src/orchestration-v2/testkit/fixtures/index.ts";
 import { materializeFixtureInput } from "../src/orchestration-v2/testkit/fixtures/shared.ts";
 import { runOrchestratorV2Scenario } from "../src/orchestration-v2/testkit/OrchestratorScenario.ts";
 import * as ProviderReplayHarness from "../src/orchestration-v2/testkit/ProviderReplayHarness.ts";
-import { checkpointWorkspace } from "@nowo-code-xd/provider-testing/replayWorkspace";
-import { makeKiroAcpRuntime } from "@nowo-code-xd/provider-kiro/testing";
-import { buildRuntimeInstructions } from "@nowo-code-xd/provider-core/server/runtimeInstructions";
+import { checkpointWorkspace } from "@better-code/provider-testing/replayWorkspace";
+import { makeKiroAcpRuntime } from "@better-code/provider-kiro/testing";
+import { buildRuntimeInstructions } from "@better-code/provider-core/server/runtimeInstructions";
 
 const wallClock = Clock.Clock.defaultValue();
 const encodeJson = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
 const decodeJson = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Unknown));
 
-// Kiro broadcasts Nowo never reads. They carry the account's governance flags,
+// Kiro broadcasts Better never reads. They carry the account's governance flags,
 // the full text of Kiro's bundled steering documents, its powers, the user's
 // hooks, the session roster and memory sync state; the client ignores every
 // one of them (no handler is registered).
@@ -122,7 +122,7 @@ function makeWireTee() {
     };
   };
   // Kiro settles every turn through the session/prompt response, so it is
-  // done once each prompt Nowo sent has been answered.
+  // done once each prompt Better sent has been answered.
   const kiroHasPendingWork = () => {
     const pending = new Set<string>();
     for (const wireMessage of wire) {
@@ -154,13 +154,13 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
   readonly droppedFrames: number;
 } {
   const entries: Array<ProviderReplayEntry> = [];
-  const nowoRequests = new Map<string, string>();
+  const betterRequests = new Map<string, string>();
   const agentRequests = new Map<string, string>();
   let droppedFrames = 0;
   for (const wireMessage of wire) {
     if (wireMessage.direction === "respawn") {
       // JSON-RPC ids restart with the process.
-      nowoRequests.clear();
+      betterRequests.clear();
       agentRequests.clear();
       entries.push({ type: "runtime_exit", status: "success" });
       continue;
@@ -174,7 +174,7 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
       }
       const isRequest = message.id !== undefined && message.id !== null;
       if (isRequest) {
-        (direction === "outgoing" ? nowoRequests : agentRequests).set(
+        (direction === "outgoing" ? betterRequests : agentRequests).set(
           String(message.id),
           message.method,
         );
@@ -191,10 +191,10 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
       });
       continue;
     }
-    const pending = direction === "outgoing" ? agentRequests : nowoRequests;
+    const pending = direction === "outgoing" ? agentRequests : betterRequests;
     const method = pending.get(String(message.id));
     if (method === undefined) {
-      // A response to a request Nowo never saw; Nowo's protocol drops it, so replay
+      // A response to a request Better never saw; Better's protocol drops it, so replay
       // never sees it either.
       droppedFrames += 1;
       continue;
@@ -214,19 +214,20 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
   return { entries, droppedFrames };
 }
 
-const NOWO_INSTRUCTIONS_BODY = /<nowo_code_instructions>\n[\s\S]*?\n<\/nowo_code_instructions>/u;
+const BETTER_INSTRUCTIONS_BODY =
+  /<better_code_instructions>\n[\s\S]*?\n<\/better_code_instructions>/u;
 // A turn on another model sends its own runtime info, which the filter below
 // keeps; its model stays pinned and the linking guidance does not.
 const PULL_REQUEST_LINKING_BODY = /<pull_request_linking>\n[\s\S]*?\n<\/pull_request_linking>/u;
 
-/** Replaces Nowo-owned request content so prompt wording changes do not invalidate recordings. */
+/** Replaces Better-owned request content so prompt wording changes do not invalidate recordings. */
 function normalizeOutboundFrame(frame: Record<string, unknown>, runtimeInstructions: string) {
   const params = isRecord(frame.params) ? frame.params : undefined;
   if (params === undefined) return frame;
   switch (frame.method) {
     case "initialize":
-      // Pin what Nowo advertises (fs and terminal capabilities decide whether
-      // Kiro routes file and shell work through Nowo); the rest is <any>.
+      // Pin what Better advertises (fs and terminal capabilities decide whether
+      // Kiro routes file and shell work through Better); the rest is <any>.
       return {
         ...frame,
         params: Object.fromEntries(
@@ -257,8 +258,8 @@ function normalizeOutboundFrame(frame: Record<string, unknown>, runtimeInstructi
                   ...part,
                   text: part.text
                     .replace(
-                      NOWO_INSTRUCTIONS_BODY,
-                      "<nowo_code_instructions>\n<any>\n</nowo_code_instructions>",
+                      BETTER_INSTRUCTIONS_BODY,
+                      "<better_code_instructions>\n<any>\n</better_code_instructions>",
                     )
                     .replace(
                       PULL_REQUEST_LINKING_BODY,
@@ -406,11 +407,11 @@ function normalizeEntries(input: {
 
 const KIRO_RECORDING_SETTINGS = Schema.decodeSync(KiroSettings)({
   enabled: true,
-  binaryPath: process.env.NOWO_KIRO_BIN ?? "kiro-cli",
+  binaryPath: process.env.BETTER_KIRO_BIN ?? "kiro-cli",
 });
 
 const RecorderEnv = Config.all({
-  NOWO_KIRO_VERSION: Config.String("NOWO_KIRO_VERSION").pipe(
+  BETTER_KIRO_VERSION: Config.String("BETTER_KIRO_VERSION").pipe(
     Config.option,
     Config.map(Option.getOrUndefined),
   ),
@@ -556,9 +557,9 @@ const recordScenario = Effect.fn("recordKiroScenario")(function* (fixtureName: s
     scenario: fixtureName,
     metadata: {
       generatedBy: "live-kiro-recorder",
-      kiroVersion: recorderEnv.NOWO_KIRO_VERSION ?? "unknown",
+      kiroVersion: recorderEnv.BETTER_KIRO_VERSION ?? "unknown",
       normalization:
-        "Session ids are fixed sess_ UUIDs and other UUIDs (message and request ids) are numbered in first-seen order, the workspace is <workspace>, HOME is /home/kiro-replay and the recording user is kiro-replay. Nowo-owned prompt text, MCP servers and initialize params other than clientCapabilities and _meta are <any>. Kiro's log directory, user-scoped commands and agents, and the _kiro/* broadcasts Nowo ignores (governance, steering documents, powers, tools, hooks, MCP status, session roster, memory sync) are removed. Timestamps are kept as recorded.",
+        "Session ids are fixed sess_ UUIDs and other UUIDs (message and request ids) are numbered in first-seen order, the workspace is <workspace>, HOME is /home/kiro-replay and the recording user is kiro-replay. Better-owned prompt text, MCP servers and initialize params other than clientCapabilities and _meta are <any>. Kiro's log directory, user-scoped commands and agents, and the _kiro/* broadcasts Better ignores (governance, steering documents, powers, tools, hooks, MCP status, session roster, memory sync) are removed. Timestamps are kept as recorded.",
       droppedFrames,
     },
     entries: [

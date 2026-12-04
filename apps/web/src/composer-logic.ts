@@ -1,19 +1,19 @@
-import type { ClientSettings } from "@nowo-code-xd/contracts/settings";
+import type { ClientSettings } from "@better-code/contracts/settings";
 import type {
   AssistantCitation,
   EnvironmentId,
   ResolvedKeybindingsConfig,
-} from "@nowo-code-xd/contracts";
-import type { ComposerPathSearchTarget } from "@nowo-code-xd/client-runtime/state/threads";
+} from "@better-code/contracts";
+import type { ComposerPathSearchTarget } from "@better-code/client-runtime/state/threads";
 import {
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@nowo-code-xd/shared/assistantCitations";
+} from "@better-code/shared/assistantCitations";
 import {
   detectComposerPullRequestTrigger,
   isCurrencyAmountQuery,
   isPathWord,
-} from "@nowo-code-xd/shared/composerTrigger";
+} from "@better-code/shared/composerTrigger";
 import {
   splitPromptIntoComposerSegments,
   type ComposerPromptSegment,
@@ -337,4 +337,4 @@ export function extendReplacementRangeForTrailingSpace(
   return text[rangeEnd] === " " ? rangeEnd + 1 : rangeEnd;
 }
 
-export { replaceTextRange } from "@nowo-code-xd/shared/composerTrigger";
+export { replaceTextRange } from "@better-code/shared/composerTrigger";

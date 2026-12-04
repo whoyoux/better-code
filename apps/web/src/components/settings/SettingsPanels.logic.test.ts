@@ -1,4 +1,4 @@
-import { DEFAULT_UNIFIED_SETTINGS } from "@nowo-code-xd/contracts";
+import { DEFAULT_UNIFIED_SETTINGS } from "@better-code/contracts";
 import * as Duration from "effect/Duration";
 import { describe, expect, it } from "vite-plus/test";
 import {

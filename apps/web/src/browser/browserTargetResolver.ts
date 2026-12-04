@@ -2,17 +2,17 @@ import type {
   BrowserNavigationTarget,
   EnvironmentId,
   PreviewUrlResolution,
-} from "@nowo-code-xd/contracts";
-import { isLoopbackHost, normalizePreviewUrl } from "@nowo-code-xd/shared/preview";
-import { isLocalLoopbackHost, isPrivateNetworkHost } from "@nowo-code-xd/shared/hostClassification";
+} from "@better-code/contracts";
+import { isLoopbackHost, normalizePreviewUrl } from "@better-code/shared/preview";
+import { isLocalLoopbackHost, isPrivateNetworkHost } from "@better-code/shared/hostClassification";
 
-import type { ConnectionTarget } from "@nowo-code-xd/client-runtime/connection";
+import type { ConnectionTarget } from "@better-code/client-runtime/connection";
 
 import { isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";
 import { isElectron } from "~/env";
 import { readPreparedConnection } from "~/state/session";
 
-export { normalizeHostname, isLocalLoopbackHost } from "@nowo-code-xd/shared/hostClassification";
+export { normalizeHostname, isLocalLoopbackHost } from "@better-code/shared/hostClassification";
 
 const readEnvironmentUrl = (environmentId: EnvironmentId): URL => {
   const connection = readPreparedConnection(environmentId);

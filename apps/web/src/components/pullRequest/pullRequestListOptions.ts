@@ -1,4 +1,4 @@
-import type { PullRequestInvolvement, PullRequestListState } from "@nowo-code-xd/contracts";
+import type { PullRequestInvolvement, PullRequestListState } from "@better-code/contracts";
 import {
   CalendarArrowDownIcon,
   CalendarArrowUpIcon,

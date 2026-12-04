@@ -3,7 +3,7 @@ import type {
   AuthClientPresentationMetadata,
   ClientOs,
   DesktopBridge,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 export interface BrowserIdentity {
   readonly userAgent: string;
@@ -77,8 +77,8 @@ export function clientPresentationMetadata(input: {
 }): AuthClientPresentationMetadata {
   if (input.desktopBridge !== undefined) {
     return {
-      // oxlint-disable-next-line nowocodexd/no-untranslated-copy -- client label stored on the server
-      label: "Nowo Code Desktop",
+      // oxlint-disable-next-line bettercode/no-untranslated-copy -- client label stored on the server
+      label: "Better Code Desktop",
       deviceType: "desktop",
       os: clientOsFromElectronPlatform(input.desktopBridge.getClientPlatform()),
       surface: "desktop",
@@ -87,8 +87,8 @@ export function clientPresentationMetadata(input: {
   }
 
   return {
-    // oxlint-disable-next-line nowocodexd/no-untranslated-copy -- client label stored on the server
-    label: "Nowo Code Web",
+    // oxlint-disable-next-line bettercode/no-untranslated-copy -- client label stored on the server
+    label: "Better Code Web",
     deviceType: browserDeviceType(input.identity),
     os: browserClientOs(input.identity),
     surface: "web",

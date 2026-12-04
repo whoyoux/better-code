@@ -1,4 +1,4 @@
-import type { DevicePlatformAvailability } from "@nowo-code-xd/contracts";
+import type { DevicePlatformAvailability } from "@better-code/contracts";
 import { useGT } from "gt-react";
 import { Check, Minus } from "lucide-react";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";

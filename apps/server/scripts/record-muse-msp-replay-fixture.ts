@@ -4,7 +4,7 @@ import * as NodeChildProcess from "node:child_process";
 
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { createUuidV7Mint } from "@muse-code/sdk";
-import type { ProviderReplayEntry, ProviderReplayTranscript } from "@nowo-code-xd/contracts";
+import type { ProviderReplayEntry, ProviderReplayTranscript } from "@better-code/contracts";
 import * as Console from "effect/Console";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -22,14 +22,14 @@ import {
   museRecordLabel,
   MuseOrchestratorReplayHarness,
 } from "../src/orchestration-v2/Adapters/MuseAdapterV2.testkit.ts";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
 import {
   makeMuseEnvironment,
   museLaunch,
   museServeArgs,
   museWorkspaceRoot,
   parseMuseVersion,
-} from "@nowo-code-xd/provider-muse/testing";
+} from "@better-code/provider-muse/testing";
 import { provideDeterministicTestRuntime } from "../src/orchestration-v2/testkit/DeterministicRuntime.ts";
 import { ORCHESTRATOR_REPLAY_FIXTURES } from "../src/orchestration-v2/testkit/fixtures/index.ts";
 import { materializeFixtureInput } from "../src/orchestration-v2/testkit/fixtures/shared.ts";
@@ -37,7 +37,7 @@ import { runOrchestratorV2ProviderReplayScenario } from "../src/orchestration-v2
 import {
   checkpointWorkspace,
   makeCheckpointWorkspace,
-} from "@nowo-code-xd/provider-testing/replayWorkspace";
+} from "@better-code/provider-testing/replayWorkspace";
 
 const CLOCK_TICK = Duration.millis(20);
 
@@ -56,8 +56,8 @@ if (fixture === undefined || variant === undefined) {
   throw new Error(`Pass --scenario with a fixture that registers Muse: ${names.join(", ")}`);
 }
 
-const museBinary = process.env.NOWO_MUSE_BIN ?? "muse";
-// Match Nowo's launch so Windows needs no NOWO_MUSE_BIN for `muse.cmd`.
+const museBinary = process.env.BETTER_MUSE_BIN ?? "muse";
+// Match Better's launch so Windows needs no BETTER_MUSE_BIN for `muse.cmd`.
 const museStart = Effect.runSync(museLaunch(museBinary));
 const home = process.env.HOME ?? "";
 

@@ -1,14 +1,14 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Composer arrow keys recall prompts across timeline pages",
   WEB,
-  async ({ nowo, app, screen }) => {
-    const project = await nowo.project("prompt-history");
-    const thread = await nowo.thread({ project, title: "Prompt history", messages: ["Start"] });
-    await nowo.open(thread);
+  async ({ better, app, screen }) => {
+    const project = await better.project("prompt-history");
+    const thread = await better.thread({ project, title: "Prompt history", messages: ["Start"] });
+    await better.open(thread);
 
     const composer = screen.getByTestId("composer-editor");
     const submit = screen.getByRole("button", { name: "Submit message", exact: true });
@@ -20,7 +20,7 @@ test(
       await expect(submit).toBeDisabled();
     }
 
-    await nowo.open(thread);
+    await better.open(thread);
     try {
       for (const prompt of prompts.toReversed()) {
         await composer.press("ArrowUp");

@@ -1,6 +1,6 @@
-import { normalizeGitRemoteUrl } from "@nowo-code-xd/shared/git";
-import { isSshRemoteUrl } from "@nowo-code-xd/shared/sourceControl";
-import { parseGitRemoteHost } from "@nowo-code-xd/source-control-core/shared/definition";
+import { normalizeGitRemoteUrl } from "@better-code/shared/git";
+import { isSshRemoteUrl } from "@better-code/shared/sourceControl";
+import { parseGitRemoteHost } from "@better-code/source-control-core/shared/definition";
 import { definition } from "../shared/definition.ts";
 import { isGitHubHost } from "./GitHubCredentials.ts";
 

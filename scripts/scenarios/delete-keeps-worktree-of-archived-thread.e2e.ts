@@ -1,14 +1,14 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import { CommandId, ProjectId, ProviderInstanceId, ThreadId } from "@nowo-code-xd/contracts";
+import { CommandId, ProjectId, ProviderInstanceId, ThreadId } from "@better-code/contracts";
 import { expect } from "e2e";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./better.ts";
 
 const decodeThread = Schema.decodeUnknownSync(
   Schema.fromJsonString(Schema.Struct({ threadId: Schema.String })),
@@ -18,7 +18,7 @@ const uuid = Effect.flatMap(SecureRandom.SecureRandom, (random) => random.uuidV4
 /** Starts a second thread in `worktreePath` and archives the first one. */
 const shareThenArchive = Effect.fn("scenario.shareThenArchive")(
   function* (origin: string, archivedThreadId: string, worktreePath: string, model: string) {
-    const client = yield* rpcClient(NOWO_HOME, origin);
+    const client = yield* rpcClient(BETTER_HOME, origin);
     const archived = yield* client["orchestration.getThreadProjection"]({
       threadId: ThreadId.make(archivedThreadId),
     });
@@ -45,13 +45,13 @@ const shareThenArchive = Effect.fn("scenario.shareThenArchive")(
 test(
   "Deleting a thread keeps a worktree an archived thread still uses",
   WEB,
-  async ({ nowo, app, screen }) => {
-    const project = await nowo.project("demo");
+  async ({ better, app, screen }) => {
+    const project = await better.project("demo");
     const git = async (...args: string[]) =>
       (await runPromise(run("git", args, { cwd: project }))).stdout.trim();
     const start = (model: string) =>
       runPromise(
-        makeState(NOWO_HOME).cli([
+        makeState(BETTER_HOME).cli([
           "thread",
           "start",
           project,
@@ -93,7 +93,7 @@ test(
       ),
     );
 
-    await nowo.open({ threadId: activeThreadId });
+    await better.open({ threadId: activeThreadId });
     await screen.getByRole("button", "Thread actions for Active thread").tap();
     await screen.getByRole("menuitem", "Delete", { exact: true }).tap();
     const dialog = screen.getByRole("alertdialog");

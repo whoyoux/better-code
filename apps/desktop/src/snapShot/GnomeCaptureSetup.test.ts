@@ -12,7 +12,7 @@ let dataHome: string;
 const bundle = NodePath.resolve(import.meta.dirname, "../../gnome-extension");
 const installedPath = () => NodePath.join(dataHome, "gnome-shell/extensions", GNOME_CAPTURE_UUID);
 beforeEach(async () => {
-  dataHome = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "nowo-gnome-setup-test-"));
+  dataHome = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "better-gnome-setup-test-"));
 });
 afterEach(async () => {
   await NodeFSP.rm(dataHome, { recursive: true, force: true });
@@ -72,7 +72,7 @@ it("preserves the replaced extension as a recoverable backup", async () => {
   await installGnomeCaptureBundle({ bundle, dataHome });
   await NodeFSP.writeFile(NodePath.join(installedPath(), "custom.txt"), "local change");
   await installGnomeCaptureBundle({ bundle, dataHome });
-  const backups = NodePath.join(dataHome, "nowocodexd/extension-backups");
+  const backups = NodePath.join(dataHome, "bettercode/extension-backups");
   const [backup] = await NodeFSP.readdir(backups);
   expect(
     await NodeFSP.readFile(

@@ -1,14 +1,14 @@
 /// <reference lib="dom" />
-import type { IssueDetail, IssueRef } from "@nowo-code-xd/contracts";
+import type { IssueDetail, IssueRef } from "@better-code/contracts";
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "A failed issue refresh tells the reader what went wrong",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    await nowo.project("demo");
+  async ({ better, app, browser, screen }) => {
+    await better.project("demo");
     await browser.addInitScript(() => {
       let rateLimited = false;
       Object.assign(window, {
@@ -102,7 +102,7 @@ test(
       };
     });
 
-    await nowo.open("/issues?selectedProjectId=demo&tracker=github&scope=example/demo&key=42");
+    await better.open("/issues?selectedProjectId=demo&tracker=github&scope=example/demo&key=42");
     await screen.getByText("Issue before the rate limit", { exact: true }).waitFor();
     await browser.evaluate(() => {
       (window as unknown as { armIssueRefreshFailure: () => void }).armIssueRefreshFailure();

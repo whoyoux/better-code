@@ -1,4 +1,4 @@
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@nowo-code-xd/shared/keybindings";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@better-code/shared/keybindings";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { composerTargetKey, DraftId } from "../../composerDraftStore";

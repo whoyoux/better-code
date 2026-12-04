@@ -17,13 +17,13 @@ import type {
   ProviderTurnId,
   ThreadId,
   TurnItemId,
-} from "@nowo-code-xd/contracts";
-import { backgroundWorkHoldsCompletion } from "@nowo-code-xd/shared/orchestrationV2PendingBackgroundWork";
-import { runRanAfter } from "@nowo-code-xd/shared/orchestrationV2ThreadError";
+} from "@better-code/contracts";
+import { backgroundWorkHoldsCompletion } from "@better-code/shared/orchestrationV2PendingBackgroundWork";
+import { runRanAfter } from "@better-code/shared/orchestrationV2ThreadError";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import { derive } from "./IdAllocator.ts";
-import { isOrchestrationV2WorkActive, latestProviderTurnForAttempt } from "@nowo-code-xd/contracts";
+import { isOrchestrationV2WorkActive, latestProviderTurnForAttempt } from "@better-code/contracts";
 
 function trimmed(value: string | null | undefined): string | undefined {
   const result = value?.trim();

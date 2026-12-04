@@ -1,4 +1,4 @@
-import { ProviderDriverKind, ProviderInstanceId, type RuntimeMode } from "@nowo-code-xd/contracts";
+import { ProviderDriverKind, ProviderInstanceId, type RuntimeMode } from "@better-code/contracts";
 import { type ReactNode, useRef, useState } from "react";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";

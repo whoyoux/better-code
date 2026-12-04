@@ -5,15 +5,15 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ServerProvider,
-} from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+} from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import {
   enrichProviderSnapshotWithVersionAdvisory,
   invalidateLatestProviderVersion,
-} from "@nowo-code-xd/provider-core/server/maintenanceResolver";
-import * as ProviderLatestVersions from "@nowo-code-xd/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@nowo-code-xd/provider-core/server/ProviderHost";
-import { makeManagedServerProvider } from "@nowo-code-xd/provider-core/server/managedProvider";
+} from "@better-code/provider-core/server/maintenanceResolver";
+import * as ProviderLatestVersions from "@better-code/provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@better-code/provider-core/server/ProviderHost";
+import { makeManagedServerProvider } from "@better-code/provider-core/server/managedProvider";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";

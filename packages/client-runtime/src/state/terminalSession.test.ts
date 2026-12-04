@@ -7,7 +7,7 @@ import {
   terminalSequenceStateAfter,
   TerminalSessionSnapshot,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import {
   applyTerminalAttachStreamEvent,

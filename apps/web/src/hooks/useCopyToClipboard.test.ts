@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
-import { COMPOSER_CONTEXT_CLIPBOARD_MIME } from "@nowo-code-xd/shared/composerContextClipboard";
+import { COMPOSER_CONTEXT_CLIPBOARD_MIME } from "@better-code/shared/composerContextClipboard";
 
 import { writePngToClipboard, writeTextToClipboard } from "./useCopyToClipboard";
 
@@ -75,7 +75,7 @@ describe("writeTextToClipboard", () => {
     const items = write.mock.calls[0]![0] as Array<{ data: Record<string, Blob> }>;
     const html = await items[0]!.data["text/html"]!.text();
     expect(html).toContain(rich);
-    expect(html).toContain("data-nowo-context-fragment=");
+    expect(html).toContain("data-better-context-fragment=");
   });
 });
 

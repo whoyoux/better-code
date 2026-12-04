@@ -1,4 +1,4 @@
-import type { BrowserLinkTarget } from "@nowo-code-xd/contracts";
+import type { BrowserLinkTarget } from "@better-code/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { resolveLinkTarget } from "./browserLinkTarget";

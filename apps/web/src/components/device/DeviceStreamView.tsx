@@ -1,4 +1,4 @@
-import type { DevicePlatform, EnvironmentId } from "@nowo-code-xd/contracts";
+import type { DevicePlatform, EnvironmentId } from "@better-code/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { T, useGT } from "gt-react";
@@ -7,7 +7,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cn } from "~/lib/utils";
 import { Button } from "~/components/ui/button";
 import { renewDeviceHubAccess, useDeviceHubAccess } from "~/state/device";
-import { resolveDeviceShape } from "@nowo-code-xd/client-runtime/device/shape-profile";
+import { resolveDeviceShape } from "@better-code/client-runtime/device/shape-profile";
 import { deviceKeyboard, deviceModel } from "./deviceModels";
 import { fitDeviceFrame } from "./deviceFrameLayout";
 import { DeviceDuoViewport } from "./DeviceDuoViewport";
@@ -26,7 +26,7 @@ import {
 import type {
   DeviceHardwareButton,
   DeviceScreenSize,
-} from "@nowo-code-xd/client-runtime/device/stream";
+} from "@better-code/client-runtime/device/stream";
 import { observeResize } from "~/lib/observeResize";
 
 const NO_SESSION_ATOM = Atom.make<DeviceStreamSession | null>(null).pipe(
@@ -210,7 +210,7 @@ export function DeviceStreamView(props: {
   const axElements = AsyncResult.getOrElse(axResult, () => NO_AX_ELEMENTS);
 
   const activePointer = useRef<{ id: number; x: number; y: number } | null>(null);
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- clears pointer ownership when its device input connection disconnects or is replaced
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- clears pointer ownership when its device input connection disconnects or is replaced
   useEffect(() => {
     if (!client || !inputState.connected) return;
     return () => {

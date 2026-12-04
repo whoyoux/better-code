@@ -1,4 +1,4 @@
-import type { EnvironmentId, SecretReference, UnifiedSettings } from "@nowo-code-xd/contracts";
+import type { EnvironmentId, SecretReference, UnifiedSettings } from "@better-code/contracts";
 import { T, useGT, Var } from "gt-react";
 import { useId, useState } from "react";
 

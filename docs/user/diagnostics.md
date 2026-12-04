@@ -1,6 +1,6 @@
 # Maintenance, power, and diagnostics
 
-Control how aggressively Nowo Code runs background checks, keep your computer awake while agents work, inspect server health, and analyze local trace files.
+Control how aggressively Better Code runs background checks, keep your computer awake while agents work, inspect server health, and analyze local trace files.
 
 ## Background activity and power
 
@@ -23,14 +23,14 @@ Open **Settings → Maintenance → Diagnostics** (select an environment) to ins
 
 On mobile, startup crashes from the last 7 days are recorded under **Settings → Diagnostics** for bug reports.
 
-## Inspect local trace files (`nowo trace`)
+## Inspect local trace files (`better trace`)
 
 Summarize latency, rates, interrupts, and failures from the server's rotated trace files directly from the host terminal:
 
 ```sh
-nowo trace summary                    # Top 25 busiest spans
-nowo trace summary --since 30m        # Spans ended in the last 30 minutes
-nowo trace summary --since 2h --limit 50
+better trace summary                    # Top 25 busiest spans
+better trace summary --since 30m        # Spans ended in the last 30 minutes
+better trace summary --since 2h --limit 50
 ```
 
-Pass `--base-dir <path>` (or set `NOWOCODEXD_HOME`) for a non-default data directory.
+Pass `--base-dir <path>` (or set `BETTERCODE_HOME`) for a non-default data directory.

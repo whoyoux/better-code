@@ -1,10 +1,10 @@
 import { assert } from "@effect/vitest";
-import type { ProviderReplayTranscript } from "@nowo-code-xd/contracts";
+import type { ProviderReplayTranscript } from "@better-code/contracts";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import { assertSemanticProjectionIntegrity, projectionFor } from "../shared.ts";
 
-/** Tool call ids Kiro reported `failed` after Nowo's `session/cancel`. */
+/** Tool call ids Kiro reported `failed` after Better's `session/cancel`. */
 export function kiroFailedAfterCancel(transcript: ProviderReplayTranscript): Array<string> {
   const cancelIndex = transcript.entries.findIndex(
     (entry) => entry.type === "expect_outbound" && entry.label === "notification:session/cancel",
@@ -21,7 +21,7 @@ export function kiroFailedAfterCancel(transcript: ProviderReplayTranscript): Arr
   });
 }
 
-/** Kiro fails the sub-agent and its running command on cancel; Nowo shows both interrupted. */
+/** Kiro fails the sub-agent and its running command on cancel; Better shows both interrupted. */
 export function assertKiroSubagentInterruptOutput(
   result: OrchestratorV2ScenarioResult,
   transcript: ProviderReplayTranscript,

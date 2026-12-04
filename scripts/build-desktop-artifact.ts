@@ -15,10 +15,10 @@ import {
   type DirectoryRecord,
 } from "@electron/asar";
 
-import { fromYaml } from "@nowo-code-xd/shared/schemaYaml";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { clerkFrontendApiHostnameFromPublishableKey } from "@nowo-code-xd/shared/relayAuth";
-import { resolveSpawnCommand } from "@nowo-code-xd/shared/shell";
+import { fromYaml } from "@better-code/shared/schemaYaml";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { clerkFrontendApiHostnameFromPublishableKey } from "@better-code/shared/relayAuth";
+import { resolveSpawnCommand } from "@better-code/shared/shell";
 import rootPackageJson from "../package.json" with { type: "json" };
 import desktopPackageJson from "../apps/desktop/package.json" with { type: "json" };
 import gnomeCaptureBundle from "../apps/desktop/gnome-extension/bundle.json" with { type: "json" };
@@ -63,9 +63,9 @@ import { Command, Flag } from "effect/cli";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 const LINUX_ICON_SIZES = [16, 22, 24, 32, 48, 64, 128, 256, 512] as const;
-const DESKTOP_APP_ID = "dev.whxx.nowocodexd";
+const DESKTOP_APP_ID = "dev.whxx.bettercode";
 // Installed apps check this repository's GitHub Releases for updates.
-const DEFAULT_DESKTOP_UPDATE_REPOSITORY = "whoyoux/nowo-code-xd";
+const DEFAULT_DESKTOP_UPDATE_REPOSITORY = "whoyoux/better-code";
 const APPLE_TEAM_ID_PATTERN = /^[A-Z0-9]{10}$/u;
 
 const BuildPlatform = Schema.Literals(["mac", "linux", "win"]);
@@ -157,7 +157,7 @@ export function resolveResourceMonitorRustTargets(
 }
 
 export function resourceMonitorExecutableName(platform: typeof BuildPlatform.Type): string {
-  return platform === "win" ? "nowo-resource-monitor.exe" : "nowo-resource-monitor";
+  return platform === "win" ? "better-resource-monitor.exe" : "better-resource-monitor";
 }
 
 const PLATFORM_CONFIG: Record<typeof BuildPlatform.Type, PlatformConfig> = {
@@ -968,8 +968,8 @@ interface StagePackageJson {
   readonly name: string;
   readonly version: string;
   readonly buildVersion: string;
-  readonly nowocodexdCommitHash: string;
-  readonly nowocodexdWebAuthn?: MacWebAuthnEntitlements;
+  readonly bettercodeCommitHash: string;
+  readonly bettercodeWebAuthn?: MacWebAuthnEntitlements;
   readonly private: true;
   readonly packageManager: string;
   readonly description: string;
@@ -1167,7 +1167,7 @@ export class InvalidAppleTeamIdError extends Schema.TaggedError<InvalidAppleTeam
   },
 ) {
   override get message(): string {
-    return `NOWOCODEXD_APPLE_TEAM_ID '${this.teamId}' must be a 10-character Apple Developer Team ID.`;
+    return `BETTERCODE_APPLE_TEAM_ID '${this.teamId}' must be a 10-character Apple Developer Team ID.`;
   }
 }
 
@@ -1176,7 +1176,7 @@ export class MissingMacPasskeyProvisioningProfileError extends Schema.TaggedErro
   {},
 ) {
   override get message(): string {
-    return "NOWOCODEXD_MACOS_PROVISIONING_PROFILE must point to an Associated Domains provisioning profile.";
+    return "BETTERCODE_MACOS_PROVISIONING_PROFILE must point to an Associated Domains provisioning profile.";
   }
 }
 
@@ -1185,7 +1185,7 @@ export class MissingMacPasskeyDomainConfigurationError extends Schema.TaggedErro
   {},
 ) {
   override get message(): string {
-    return "NOWOCODEXD_CLERK_PUBLISHABLE_KEY or NOWOCODEXD_CLERK_PASSKEY_RP_DOMAINS is required for signed macOS passkey builds.";
+    return "BETTERCODE_CLERK_PUBLISHABLE_KEY or BETTERCODE_CLERK_PASSKEY_RP_DOMAINS is required for signed macOS passkey builds.";
   }
 }
 
@@ -1196,7 +1196,7 @@ export class InvalidMacPasskeyPublishableKeyError extends Schema.TaggedError<Inv
   },
 ) {
   override get message(): string {
-    return "NOWOCODEXD_CLERK_PUBLISHABLE_KEY is invalid.";
+    return "BETTERCODE_CLERK_PUBLISHABLE_KEY is invalid.";
   }
 }
 
@@ -1264,22 +1264,22 @@ function normalizePasskeyRpDomain(value: string): string {
 export function resolveMacPasskeySigningConfiguration(
   env: Readonly<Record<string, string | undefined>>,
 ): MacPasskeySigningConfiguration {
-  const teamId = env.NOWOCODEXD_APPLE_TEAM_ID?.trim().toUpperCase() ?? "";
+  const teamId = env.BETTERCODE_APPLE_TEAM_ID?.trim().toUpperCase() ?? "";
   if (!APPLE_TEAM_ID_PATTERN.test(teamId)) {
     throw new InvalidAppleTeamIdError({ teamId });
   }
 
-  const provisioningProfilePath = env.NOWOCODEXD_MACOS_PROVISIONING_PROFILE?.trim() ?? "";
+  const provisioningProfilePath = env.BETTERCODE_MACOS_PROVISIONING_PROFILE?.trim() ?? "";
   if (provisioningProfilePath.length === 0) {
     throw new MissingMacPasskeyProvisioningProfileError();
   }
 
-  const configuredRpDomains = env.NOWOCODEXD_CLERK_PASSKEY_RP_DOMAINS?.trim();
+  const configuredRpDomains = env.BETTERCODE_CLERK_PASSKEY_RP_DOMAINS?.trim();
   let rpDomains: readonly string[];
   if (configuredRpDomains) {
     rpDomains = configuredRpDomains.split(",").map(normalizePasskeyRpDomain);
   } else {
-    const publishableKey = env.NOWOCODEXD_CLERK_PUBLISHABLE_KEY?.trim();
+    const publishableKey = env.BETTERCODE_CLERK_PUBLISHABLE_KEY?.trim();
     if (!publishableKey) {
       throw new MissingMacPasskeyDomainConfigurationError();
     }
@@ -1650,20 +1650,20 @@ const AzureTrustedSigningOptionsConfig = Config.all({
 });
 
 const BuildEnvConfig = Config.all({
-  platform: Config.schema(BuildPlatform, "NOWOCODEXD_DESKTOP_PLATFORM").pipe(Config.option),
-  target: Config.String("NOWOCODEXD_DESKTOP_TARGET").pipe(Config.option),
-  arch: Config.schema(BuildArch, "NOWOCODEXD_DESKTOP_ARCH").pipe(Config.option),
-  version: Config.String("NOWOCODEXD_DESKTOP_VERSION").pipe(Config.option),
-  outputDir: Config.String("NOWOCODEXD_DESKTOP_OUTPUT_DIR").pipe(Config.option),
-  skipBuild: Config.Boolean("NOWOCODEXD_DESKTOP_SKIP_BUILD").pipe(Config.withDefault(false)),
-  keepStage: Config.Boolean("NOWOCODEXD_DESKTOP_KEEP_STAGE").pipe(Config.withDefault(false)),
-  signed: Config.Boolean("NOWOCODEXD_DESKTOP_SIGNED").pipe(Config.withDefault(false)),
-  verbose: Config.Boolean("NOWOCODEXD_DESKTOP_VERBOSE").pipe(Config.withDefault(false)),
-  mockUpdates: Config.Boolean("NOWOCODEXD_DESKTOP_MOCK_UPDATES").pipe(Config.withDefault(false)),
-  mockUpdateServerPort: Config.String("NOWOCODEXD_DESKTOP_MOCK_UPDATE_SERVER_PORT").pipe(
+  platform: Config.schema(BuildPlatform, "BETTERCODE_DESKTOP_PLATFORM").pipe(Config.option),
+  target: Config.String("BETTERCODE_DESKTOP_TARGET").pipe(Config.option),
+  arch: Config.schema(BuildArch, "BETTERCODE_DESKTOP_ARCH").pipe(Config.option),
+  version: Config.String("BETTERCODE_DESKTOP_VERSION").pipe(Config.option),
+  outputDir: Config.String("BETTERCODE_DESKTOP_OUTPUT_DIR").pipe(Config.option),
+  skipBuild: Config.Boolean("BETTERCODE_DESKTOP_SKIP_BUILD").pipe(Config.withDefault(false)),
+  keepStage: Config.Boolean("BETTERCODE_DESKTOP_KEEP_STAGE").pipe(Config.withDefault(false)),
+  signed: Config.Boolean("BETTERCODE_DESKTOP_SIGNED").pipe(Config.withDefault(false)),
+  verbose: Config.Boolean("BETTERCODE_DESKTOP_VERBOSE").pipe(Config.withDefault(false)),
+  mockUpdates: Config.Boolean("BETTERCODE_DESKTOP_MOCK_UPDATES").pipe(Config.withDefault(false)),
+  mockUpdateServerPort: Config.String("BETTERCODE_DESKTOP_MOCK_UPDATE_SERVER_PORT").pipe(
     Config.option,
   ),
-  wslRuntime: Config.String("NOWOCODEXD_DESKTOP_WSL_RUNTIME").pipe(Config.option),
+  wslRuntime: Config.String("BETTERCODE_DESKTOP_WSL_RUNTIME").pipe(Config.option),
 });
 
 const MockUpdateServerPortSchema = Schema.NumberFromString.check(
@@ -1935,10 +1935,10 @@ export const preflightLinuxDesktopBuild = Effect.fn("preflightLinuxDesktopBuild"
   arch: typeof BuildArch.Type = "x64",
 ) {
   const reuseResourceMonitor = yield* Config.Boolean(
-    "NOWOCODEXD_DESKTOP_REUSE_RESOURCE_MONITOR",
+    "BETTERCODE_DESKTOP_REUSE_RESOURCE_MONITOR",
   ).pipe(Config.withDefault(false));
   const reuseCaptureHelpers = yield* Config.Boolean(
-    "NOWOCODEXD_DESKTOP_REUSE_LINUX_CAPTURE_HELPERS",
+    "BETTERCODE_DESKTOP_REUSE_LINUX_CAPTURE_HELPERS",
   ).pipe(Config.withDefault(false));
   const needsRust = !reuseResourceMonitor || !reuseCaptureHelpers;
   const rustTarget = resolveResourceMonitorRustTargets("linux", arch)[0]!;
@@ -1976,7 +1976,7 @@ export const preflightMacDesktopBuild = Effect.fn("preflightMacDesktopBuild")(fu
 ) {
   const rustTargets = resolveResourceMonitorRustTargets("mac", arch);
   const reuseResourceMonitor = yield* Config.Boolean(
-    "NOWOCODEXD_DESKTOP_REUSE_RESOURCE_MONITOR",
+    "BETTERCODE_DESKTOP_REUSE_RESOURCE_MONITOR",
   ).pipe(Config.withDefault(false));
   const checks = yield* Effect.all(
     {
@@ -2033,7 +2033,7 @@ export const preflightWindowsDesktopBuild = Effect.fn("preflightWindowsDesktopBu
   function* (input: { readonly arch: typeof BuildArch.Type; readonly bundlesWslRuntime: boolean }) {
     const rustTarget = resolveResourceMonitorRustTargets("win", input.arch)[0]!;
     const reuseResourceMonitor = yield* Config.Boolean(
-      "NOWOCODEXD_DESKTOP_REUSE_RESOURCE_MONITOR",
+      "BETTERCODE_DESKTOP_REUSE_RESOURCE_MONITOR",
     ).pipe(Config.withDefault(false));
     const python = yield* resolvePythonForNodeGyp();
     const checks = yield* Effect.all(
@@ -2224,7 +2224,7 @@ export const verifyPackagedBundleIsSelfContained = Effect.fn("verifyPackagedBund
   function* (input: { readonly asarPath: string; readonly verbose: boolean }) {
     // A PR preview's bundle is untrusted and this job may hold signing secrets, so never run it.
     if (
-      yield* Config.Boolean("NOWOCODEXD_DESKTOP_UNTRUSTED_BUNDLE").pipe(Config.withDefault(false))
+      yield* Config.Boolean("BETTERCODE_DESKTOP_UNTRUSTED_BUNDLE").pipe(Config.withDefault(false))
     ) {
       yield* Effect.log(
         "[desktop-artifact] Skipped the bundle self-check for an untrusted bundle.",
@@ -2235,7 +2235,7 @@ export const verifyPackagedBundleIsSelfContained = Effect.fn("verifyPackagedBund
     const path = yield* Path.Path;
 
     const probeRoot = yield* fs.makeTempDirectoryScoped({
-      prefix: "nowocodexd-bundle-selfcheck-",
+      prefix: "bettercode-bundle-selfcheck-",
     });
     const extractedApp = path.join(probeRoot, "extracted");
     const probeApp = path.join(probeRoot, "app");
@@ -2316,14 +2316,14 @@ export const stageLinuxCaptureHelper = Effect.fn("stageLinuxCaptureHelper")(func
   const path = yield* Path.Path;
   const [rustTarget] = resolveResourceMonitorRustTargets("linux", input.arch);
   // CI skips Rust on helper-cache hits; allow reuse without rebuilding.
-  const reuseHelpers = yield* Config.Boolean("NOWOCODEXD_DESKTOP_REUSE_LINUX_CAPTURE_HELPERS").pipe(
+  const reuseHelpers = yield* Config.Boolean("BETTERCODE_DESKTOP_REUSE_LINUX_CAPTURE_HELPERS").pipe(
     Config.withDefault(false),
   );
   const binaryPath = path.join(
     input.repoRoot,
     `native/${input.backend}-snap-shot/target`,
     rustTarget!,
-    `release/nowo-${input.backend}-snap-shot`,
+    `release/better-${input.backend}-snap-shot`,
   );
   if (!reuseHelpers) {
     const spawnCommand = yield* resolveSpawnCommand("cargo", [
@@ -2355,7 +2355,7 @@ export const stageLinuxCaptureHelper = Effect.fn("stageLinuxCaptureHelper")(func
   }
   const destination = path.join(input.stageResourcesDir, `${input.backend}-capture`);
   yield* fs.makeDirectory(destination, { recursive: true });
-  const executable = path.join(destination, `nowo-${input.backend}-snap-shot`);
+  const executable = path.join(destination, `better-${input.backend}-snap-shot`);
   yield* fs.copyFile(binaryPath, executable);
   yield* fs.chmod(executable, 0o755);
   if (input.backend === "hyprland") {
@@ -2380,7 +2380,7 @@ export const stageResourceMonitor = Effect.fn("stageResourceMonitor")(function* 
   const executableName = resourceMonitorExecutableName(input.platform);
   const rustTargets = resolveResourceMonitorRustTargets(input.platform, input.arch);
   const reuseResourceMonitor = yield* Config.Boolean(
-    "NOWOCODEXD_DESKTOP_REUSE_RESOURCE_MONITOR",
+    "BETTERCODE_DESKTOP_REUSE_RESOURCE_MONITOR",
   ).pipe(Config.withDefault(false));
   const builtBinaries: string[] = [];
 
@@ -2472,7 +2472,7 @@ export const stageBrowserSecret = Effect.fn("stageBrowserSecret")(function* (inp
         "--arch",
         input.arch === "arm64" ? "arm64" : "x64",
         "--output",
-        path.join(input.stageResourcesDir, "browser-secret", "nowo-browser-secret"),
+        path.join(input.stageResourcesDir, "browser-secret", "better-browser-secret"),
       ],
       { cwd: input.repoRoot },
     ),
@@ -2497,7 +2497,7 @@ export const stageAppleSpeech = Effect.fn("stageAppleSpeech")(function* (input: 
         "--arch",
         input.arch,
         "--output",
-        path.join(input.stageResourcesDir, "apple-speech", "nowo-apple-speech"),
+        path.join(input.stageResourcesDir, "apple-speech", "better-apple-speech"),
       ],
       { cwd: input.repoRoot },
     ),
@@ -2555,7 +2555,7 @@ const stageMacIcons = Effect.fn("build-desktop-artifact.stageMacIcons")(function
   }
 
   const tmpRoot = yield* fs.makeTempDirectoryScoped({
-    prefix: "nowocodexd-icon-build-",
+    prefix: "bettercode-icon-build-",
   });
 
   const iconPngPath = path.join(stageResourcesDir, "icon.png");
@@ -2737,7 +2737,7 @@ export const resolveGitHubPublishConfig = Effect.fn("resolveGitHubPublishConfig"
   updateChannel: "latest" | "nightly",
 ) {
   const env = yield* Config.all({
-    updateRepository: Config.String("NOWOCODEXD_DESKTOP_UPDATE_REPOSITORY").pipe(Config.option),
+    updateRepository: Config.String("BETTERCODE_DESKTOP_UPDATE_REPOSITORY").pipe(Config.option),
     githubRepository: Config.String("GITHUB_REPOSITORY").pipe(Config.option),
   });
   const rawRepo = (
@@ -2804,8 +2804,8 @@ export function resolvePackageManagerUserAgent(packageManager: string): string {
 
 export function resolveDesktopProductName(version: string): string {
   return resolveDesktopUpdateChannel(version) === "nightly"
-    ? "Nowo Code (Nightly)"
-    : (desktopPackageJson.productName ?? "Nowo Code");
+    ? "Better Code (Nightly)"
+    : (desktopPackageJson.productName ?? "Better Code");
 }
 
 export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
@@ -2828,9 +2828,9 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
     afterPack: (yield* Path.Path).join(yield* RepoRoot, "scripts/prepare-server-compile-cache.cjs"),
     appId: DESKTOP_APP_ID,
     productName: resolveDesktopProductName(version),
-    artifactName: "Nowo-Code-${version}-${arch}.${ext}",
+    artifactName: "Better-Code-${version}-${arch}.${ext}",
     electronLanguages: [...DESKTOP_ELECTRON_LANGUAGES],
-    // runAsNode stays on: the app starts its server, helpers and the `nowo` shim by running this
+    // runAsNode stays on: the app starts its server, helpers and the `better` shim by running this
     // binary as Node, and that mode still accepts inspector flags.
     electronFuses: {
       enableNodeCliInspectArguments: false,
@@ -2897,23 +2897,23 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
         // macOS 26 offers Messages/Mail codes in every text field unless opted out.
         NSAutoFillRequiresTextContentTypeForOneTimeCodeOnMac: true,
         NSLocalNetworkUsageDescription:
-          "Nowo Code connects to devices on your local network for remote environments and commands run by terminals and coding agents.",
+          "Better Code connects to devices on your local network for remote environments and commands run by terminals and coding agents.",
         NSCalendarsUsageDescription:
-          "Commands you run in Nowo Code may need access to your calendars.",
+          "Commands you run in Better Code may need access to your calendars.",
         NSCalendarsFullAccessUsageDescription:
-          "Commands you run in Nowo Code may need to read and write your calendar events.",
+          "Commands you run in Better Code may need to read and write your calendar events.",
         NSCalendarsWriteOnlyAccessUsageDescription:
-          "Commands you run in Nowo Code may need to add events to your calendars.",
+          "Commands you run in Better Code may need to add events to your calendars.",
         NSScreenCaptureUsageDescription:
-          "Nowo Code captures the active window when you use the window capture shortcut.",
+          "Better Code captures the active window when you use the window capture shortcut.",
         NSCameraUsageDescription:
-          "Nowo Code lets commands run by terminals and coding agents use the camera.",
+          "Better Code lets commands run by terminals and coding agents use the camera.",
         NSMicrophoneUsageDescription:
-          "Nowo Code lets commands run by terminals and coding agents use the microphone.",
+          "Better Code lets commands run by terminals and coding agents use the microphone.",
         NSAppleEventsUsageDescription:
-          "Nowo Code lets commands run by terminals and coding agents control other apps.",
+          "Better Code lets commands run by terminals and coding agents control other apps.",
         NSSpeechRecognitionUsageDescription:
-          "Nowo Code transcribes your dictation on this Mac when you choose Apple Speech.",
+          "Better Code transcribes your dictation on this Mac when you choose Apple Speech.",
         // macOS lists an app under Default web browser only when it opens web
         // pages as documents as well as http and https links (see protocols).
         CFBundleDocumentTypes: [
@@ -2927,8 +2927,8 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
       },
       protocols: [
         {
-          name: "Nowo Code",
-          schemes: ["nowocodexd", "nowocodexd-dev"],
+          name: "Better Code",
+          schemes: ["bettercode", "bettercode-dev"],
         },
         {
           name: "Web site URL",
@@ -2973,21 +2973,21 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
     buildConfig.afterPack = path.join(repoRoot, "scripts/linux-after-pack.ts");
     buildConfig.linux = {
       target: target === "AppImage" ? [target, "deb"] : [target],
-      executableName: "nowocodexd",
+      executableName: "bettercode",
       icon: "icons",
       category: "Development",
       synopsis: "Desktop GUI for coding agents",
-      maintainer: "whoyoux <hello@nowocodexd.invalid>",
+      maintainer: "whoyoux <hello@bettercode.invalid>",
       protocols: [
         {
-          name: "Nowo Code",
-          schemes: ["nowocodexd", "nowocodexd-dev"],
+          name: "Better Code",
+          schemes: ["bettercode", "bettercode-dev"],
         },
       ],
       desktop: {
         entry: {
           // Match Electron's WM_CLASS from setDesktopName so docks use this launcher.
-          StartupWMClass: "dev.whxx.NowoCode",
+          StartupWMClass: "dev.whxx.BetterCode",
         },
       },
     };
@@ -2996,15 +2996,15 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
       buildConfig.appImage = {
         artifactName:
           updateChannel === "nightly"
-            ? "Nowo-Code-Nightly-${arch}.${ext}"
-            : "Nowo-Code-${arch}.${ext}",
+            ? "Better-Code-Nightly-${arch}.${ext}"
+            : "Better-Code-${arch}.${ext}",
       };
     }
     buildConfig.deb = {
       // FPM runs outside the staged app directory, so source paths must be absolute.
       fpm: [
-        `${path.join(repoRoot, "apps/desktop/resources/linux/dev.whxx.nowocodexd.metainfo.xml")}=/usr/share/metainfo/dev.whxx.nowocodexd.metainfo.xml`,
-        `${path.join(repoRoot, "LICENSE")}=/usr/share/doc/nowocodexd/copyright`,
+        `${path.join(repoRoot, "apps/desktop/resources/linux/dev.whxx.bettercode.metainfo.xml")}=/usr/share/metainfo/dev.whxx.bettercode.metainfo.xml`,
+        `${path.join(repoRoot, "LICENSE")}=/usr/share/doc/bettercode/copyright`,
       ],
       // Debian 13 and Ubuntu 24.04 use 64-bit-time names; retain old-name fallbacks.
       depends: [
@@ -3104,7 +3104,7 @@ export const stageWslRuntimeArchive = Effect.fn("stageWslRuntimeArchive")(functi
 
 // Match cliArchiveStem without its circular import. WSL uses the Windows host's architecture.
 export const wslRuntimeArchiveStem = (version: string, arch: typeof BuildArch.Type): string =>
-  `nowo-${version}-linux-${arch}`;
+  `better-${version}-linux-${arch}`;
 
 export const parseWslRuntimeArchiveMembers = (listing: string): ReadonlyArray<string> =>
   listing
@@ -3189,7 +3189,7 @@ export const stageWindowsServerSidecar = Effect.fn("stageWindowsServerSidecar")(
     sidecarDependencies,
   );
   const sidecarPackageJson = {
-    name: "nowocodexd-server",
+    name: "bettercode-server",
     version: input.appVersion,
     private: true,
     packageManager: rootPackageJson.packageManager,
@@ -3308,7 +3308,7 @@ export const verifyWindowsPrimaryFffNativeLoad = Effect.fn(
   if (hostPlatform !== "win32" || hostArchitecture !== input.targetArch) return;
 
   const probeRoot = yield* fs.makeTempDirectoryScoped({
-    prefix: "nowocodexd-windows-primary-native-probe-",
+    prefix: "bettercode-windows-primary-native-probe-",
   });
   const fffEntryPath = path.join(input.asarPath, "node_modules/@ff-labs/fff-node/dist/index.js");
   const probeEnv = { ...process.env };
@@ -3488,7 +3488,7 @@ export const validateWindowsPackagedPayload = Effect.fn(
     return yield* new WindowsPackagedPayloadValidationError({
       reason: "resource-monitor-missing",
       packagedAppDir,
-      missingFiles: ["resource-monitor/nowo-resource-monitor.exe"],
+      missingFiles: ["resource-monitor/better-resource-monitor.exe"],
     });
   }
 
@@ -3555,7 +3555,7 @@ export const validateWindowsPackagedPayload = Effect.fn(
       );
     }
     const members = parseWslRuntimeArchiveMembers(listing.stdout);
-    // The WSL installer finds nowo under the archive's single stem-named directory.
+    // The WSL installer finds better under the archive's single stem-named directory.
     const stem = wslRuntimeArchiveStem(input.appVersion, input.targetArch);
     const topLevel = new Set(members.map((member) => member.split("/")[0]));
     if (topLevel.size !== 1 || !topLevel.has(stem)) {
@@ -3565,7 +3565,7 @@ export const validateWindowsPackagedPayload = Effect.fn(
         ),
       );
     }
-    const requiredMembers = [`${stem}/nowo`, `${stem}/client`, `${stem}/node_modules`];
+    const requiredMembers = [`${stem}/better`, `${stem}/client`, `${stem}/node_modules`];
     const missingMembers = requiredMembers.filter((member) => !members.includes(member));
     const ptyCandidates = [
       `${stem}/node_modules/node-pty/build/Release/pty.node`,
@@ -3759,7 +3759,7 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
   const commitHash = yield* resolveGitCommitHash(repoRoot);
   const mkdir = options.keepStage ? fs.makeTempDirectory : fs.makeTempDirectoryScoped;
   const stageRoot = yield* mkdir({
-    prefix: `nowocodexd-desktop-${options.platform}-stage-`,
+    prefix: `bettercode-desktop-${options.platform}-stage-`,
   });
 
   const stageAppDir = path.join(stageRoot, "app");
@@ -3980,18 +3980,18 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
       ? path.join(stageAppDir, WINDOWS_SERVER_RESOURCE_SOURCE_DIR, WINDOWS_SERVER_ASAR_RESOURCE)
       : undefined;
   const stagePackageJson: StagePackageJson = {
-    name: "nowocodexd",
+    name: "bettercode",
     version: appVersion,
     buildVersion: appVersion,
-    nowocodexdCommitHash: commitHash,
+    bettercodeCommitHash: commitHash,
     // Read by apps/desktop/src/preview/Passkeys.ts; must match the signed entitlements.
-    ...(macWebAuthn ? { nowocodexdWebAuthn: macWebAuthn } : {}),
+    ...(macWebAuthn ? { bettercodeWebAuthn: macWebAuthn } : {}),
     private: true,
     packageManager: rootPackageJson.packageManager,
     description:
-      "Nowo Code is an open-source desktop app for coding agents. Work with your existing agent subscriptions, review code changes, and run commands in your projects. Connect from desktop, web, or mobile to continue working remotely.",
+      "Better Code is an open-source desktop app for coding agents. Work with your existing agent subscriptions, review code changes, and run commands in your projects. Connect from desktop, web, or mobile to continue working remotely.",
     license: "MIT",
-    homepage: "https://github.com/whoyoux/nowo-code-xd",
+    homepage: "https://github.com/whoyoux/better-code",
     author: "whoyoux",
     main: "apps/desktop/dist-electron/boot.cjs",
     build: yield* createBuildConfig(
@@ -4135,7 +4135,7 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
   const builderArgs = [
     "exec",
     "--filter",
-    "@nowo-code-xd/desktop",
+    "@better-code/desktop",
     "--",
     "electron-builder",
     "--projectDir",
@@ -4153,7 +4153,7 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
       shell: builderCommand.shell,
     }),
     {
-      label: `vp exec --filter @nowo-code-xd/desktop -- electron-builder --projectDir ${stageAppDir} ${platformConfig.cliFlag} --${options.arch} --publish never`,
+      label: `vp exec --filter @better-code/desktop -- electron-builder --projectDir ${stageAppDir} ${platformConfig.cliFlag} --${options.arch} --publish never`,
       verbose: options.verbose,
     },
   );
@@ -4258,70 +4258,70 @@ export const copyDesktopBuildArtifacts = Effect.fn("copyDesktopBuildArtifacts")(
 
 const buildDesktopArtifactCli = Command.make("build-desktop-artifact", {
   platform: Flag.Literals("platform", BuildPlatform.literals).pipe(
-    Flag.withDescription("Build platform (env: NOWOCODEXD_DESKTOP_PLATFORM)."),
+    Flag.withDescription("Build platform (env: BETTERCODE_DESKTOP_PLATFORM)."),
     Flag.optional,
   ),
   target: Flag.String("target").pipe(
     Flag.withDescription(
-      "Artifact target, for example dmg/AppImage/nsis (env: NOWOCODEXD_DESKTOP_TARGET).",
+      "Artifact target, for example dmg/AppImage/nsis (env: BETTERCODE_DESKTOP_TARGET).",
     ),
     Flag.optional,
   ),
   arch: Flag.Literals("arch", BuildArch.literals).pipe(
     Flag.withDescription(
-      "Build arch, for example arm64/x64/universal (env: NOWOCODEXD_DESKTOP_ARCH).",
+      "Build arch, for example arm64/x64/universal (env: BETTERCODE_DESKTOP_ARCH).",
     ),
     Flag.optional,
   ),
   buildVersion: Flag.String("build-version").pipe(
     Flag.withDescription(
-      "Compiled bundle and desktop package version (env: NOWOCODEXD_DESKTOP_VERSION).",
+      "Compiled bundle and desktop package version (env: BETTERCODE_DESKTOP_VERSION).",
     ),
     Flag.optional,
   ),
   outputDir: Flag.String("output-dir").pipe(
-    Flag.withDescription("Output directory for artifacts (env: NOWOCODEXD_DESKTOP_OUTPUT_DIR)."),
+    Flag.withDescription("Output directory for artifacts (env: BETTERCODE_DESKTOP_OUTPUT_DIR)."),
     Flag.optional,
   ),
   skipBuild: Flag.Boolean("skip-build").pipe(
     Flag.withDescription(
-      "Skip `vp run build:desktop` and use existing dist artifacts (env: NOWOCODEXD_DESKTOP_SKIP_BUILD).",
+      "Skip `vp run build:desktop` and use existing dist artifacts (env: BETTERCODE_DESKTOP_SKIP_BUILD).",
     ),
     Flag.optional,
   ),
   keepStage: Flag.Boolean("keep-stage").pipe(
-    Flag.withDescription("Keep temporary staging files (env: NOWOCODEXD_DESKTOP_KEEP_STAGE)."),
+    Flag.withDescription("Keep temporary staging files (env: BETTERCODE_DESKTOP_KEEP_STAGE)."),
     Flag.optional,
   ),
   signed: Flag.Boolean("signed").pipe(
     Flag.withDescription(
-      "Enable signing/notarization discovery; Windows uses Azure Trusted Signing (env: NOWOCODEXD_DESKTOP_SIGNED).",
+      "Enable signing/notarization discovery; Windows uses Azure Trusted Signing (env: BETTERCODE_DESKTOP_SIGNED).",
     ),
     Flag.optional,
   ),
   verbose: Flag.Boolean("verbose").pipe(
-    Flag.withDescription("Stream subprocess stdout (env: NOWOCODEXD_DESKTOP_VERBOSE)."),
+    Flag.withDescription("Stream subprocess stdout (env: BETTERCODE_DESKTOP_VERBOSE)."),
     Flag.optional,
   ),
   mockUpdates: Flag.Boolean("mock-updates").pipe(
-    Flag.withDescription("Enable mock updates (env: NOWOCODEXD_DESKTOP_MOCK_UPDATES)."),
+    Flag.withDescription("Enable mock updates (env: BETTERCODE_DESKTOP_MOCK_UPDATES)."),
     Flag.optional,
   ),
   mockUpdateServerPort: Flag.Int("mock-update-server-port").pipe(
     Flag.withSchema(Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 65535 }))),
     Flag.withDescription(
-      "Mock update server port (env: NOWOCODEXD_DESKTOP_MOCK_UPDATE_SERVER_PORT).",
+      "Mock update server port (env: BETTERCODE_DESKTOP_MOCK_UPDATE_SERVER_PORT).",
     ),
     Flag.optional,
   ),
   wslRuntime: Flag.String("wsl-runtime").pipe(
     Flag.withDescription(
-      "Path to the Linux CLI release archive (nowo-<version>-linux-x64.tar.gz) to embed as the WSL runtime of a Windows build (env: NOWOCODEXD_DESKTOP_WSL_RUNTIME).",
+      "Path to the Linux CLI release archive (better-<version>-linux-x64.tar.gz) to embed as the WSL runtime of a Windows build (env: BETTERCODE_DESKTOP_WSL_RUNTIME).",
     ),
     Flag.optional,
   ),
 }).pipe(
-  Command.withDescription("Build a desktop artifact for Nowo Code."),
+  Command.withDescription("Build a desktop artifact for Better Code."),
   Command.withHandler((input) => Effect.flatMap(resolveBuildOptions(input), buildDesktopArtifact)),
 );
 

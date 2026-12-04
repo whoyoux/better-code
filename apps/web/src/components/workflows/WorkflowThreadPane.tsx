@@ -1,4 +1,4 @@
-import { type EnvironmentId, type ScopedThreadRef } from "@nowo-code-xd/contracts";
+import { type EnvironmentId, type ScopedThreadRef } from "@better-code/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { useGT } from "gt-react";
 

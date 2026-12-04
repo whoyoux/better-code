@@ -18,7 +18,7 @@ import {
   type PullRequestStack,
   type PullRequestRef,
   type RepositoryOrigin,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import * as ServerConfig from "../config.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
@@ -63,7 +63,7 @@ const git = (cwd: string, args: ReadonlyArray<string>) =>
 
 const makeRepositories = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
-  const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-review-guide-" });
+  const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-review-guide-" });
   const remote = `${root}/remote`;
   const workspace = `${root}/workspace`;
   yield* fs.makeDirectory(remote);
@@ -216,12 +216,12 @@ const makeLayer = (input: {
       } as unknown as TextGeneration.TextGeneration["Service"]),
     ),
     Layer.provide(ServerSettings.layerTest({ reviewGuidesEnabled: input.enabled ?? true })),
-    Layer.provide(ServerConfig.layerTest(input.root, { prefix: "nowo-review-guide-config-" })),
+    Layer.provide(ServerConfig.layerTest(input.root, { prefix: "better-review-guide-config-" })),
   );
 
 const layerBase = Layer.mergeAll(
   GitVcsDriver.layer.pipe(
-    Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "nowo-review-guide-git-" })),
+    Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "better-review-guide-git-" })),
     Layer.provideMerge(VcsProcess.layer),
   ),
   SqlitePersistence.layerMemory,
@@ -592,7 +592,7 @@ it.layer(layerBase, { excludeTestServices: true })("PullRequestReviewGuideServic
       assert.strictEqual(
         yield* git(repositories.workspace, [
           "for-each-ref",
-          "refs/nowo/review-guide/",
+          "refs/better/review-guide/",
           "--format=%(refname)",
         ]),
         "",

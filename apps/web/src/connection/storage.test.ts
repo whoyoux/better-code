@@ -1,9 +1,9 @@
 import {
   ConnectionTransientError,
   PrimaryConnectionTarget,
-} from "@nowo-code-xd/client-runtime/connection";
-import { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
-import { ConnectionCatalogDocument, Persistence } from "@nowo-code-xd/client-runtime/platform";
+} from "@better-code/client-runtime/connection";
+import { EnvironmentId, ThreadId } from "@better-code/contracts";
+import { ConnectionCatalogDocument, Persistence } from "@better-code/client-runtime/platform";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";

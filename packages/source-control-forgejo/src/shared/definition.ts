@@ -1,5 +1,5 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
-import { canonicalRepositoryPath } from "@nowo-code-xd/shared/git";
+import { SourceControlProviderKind } from "@better-code/contracts";
+import { canonicalRepositoryPath } from "@better-code/shared/git";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -14,7 +14,7 @@ import {
   repositoryUrlFromPagePath,
   projectChangeRequestHost,
   remoteWebOrigin,
-} from "@nowo-code-xd/source-control-core/shared/definition";
+} from "@better-code/source-control-core/shared/definition";
 import { icon } from "./icon.ts";
 
 const CHECKOUT_COMMAND = /^(?:gt\s+pr|tea\s+(?:pr|pulls?))\s+(?:checkout|co)\s+(.+)$/i;

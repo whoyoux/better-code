@@ -6,17 +6,17 @@ import {
   createRouter,
   RouterProvider,
 } from "@tanstack/react-router";
-import type { EnvironmentServerConfig } from "@nowo-code-xd/client-runtime/connection";
+import type { EnvironmentServerConfig } from "@better-code/client-runtime/connection";
 import {
   scopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@nowo-code-xd/client-runtime/environment";
-import { threadKey } from "@nowo-code-xd/client-runtime/state/entities";
-import * as ThreadUndo from "@nowo-code-xd/client-runtime/state/thread-undo";
+} from "@better-code/client-runtime/environment";
+import { threadKey } from "@better-code/client-runtime/state/entities";
+import * as ThreadUndo from "@better-code/client-runtime/state/thread-undo";
 import * as shelfHooks from "../state/olderSettledShelf";
 import { createWorkspaceFocusController, workspaceAreaProps } from "../lib/workspaceFocus";
-import type { EnvironmentThreadShell } from "@nowo-code-xd/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@better-code/client-runtime/state/shell";
 import {
   DEFAULT_CLIENT_SETTINGS,
   EnvironmentId,
@@ -26,9 +26,9 @@ import {
   ProviderInstanceId,
   ThreadId,
   type ScopedThreadRef,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { resolveSidebarRowLayout } from "./sidebar/sidebarRowLayout";
-import { isMacPlatform } from "@nowo-code-xd/shared/keybindings";
+import { isMacPlatform } from "@better-code/shared/keybindings";
 import { AsyncResult } from "effect/reactivity";
 import { useSyncExternalStore } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
@@ -86,7 +86,7 @@ vi.mock("../localApi", { spy: true });
 vi.mock("../state/terminalSessions", { spy: true });
 vi.mock(import("../state/server"), async (original) => {
   const { Atom } = await import("effect/reactivity");
-  const { compileResolvedKeybindingsConfig } = await import("@nowo-code-xd/shared/keybindings");
+  const { compileResolvedKeybindingsConfig } = await import("@better-code/shared/keybindings");
   // The desktop defaults: holding Mod alone already matches a thread jump.
   const keybindings = compileResolvedKeybindingsConfig([
     { key: "mod+1", command: "thread.jump.1" },
@@ -1449,9 +1449,9 @@ describe("sidebar thread card layout", () => {
           pullRequests: [
             {
               host: "github.com",
-              repository: "whoyoux/nowo-code-xd",
+              repository: "whoyoux/better-code",
               number: 4242,
-              url: "https://github.com/whoyoux/nowo-code-xd/pull/4242",
+              url: "https://github.com/whoyoux/better-code/pull/4242",
               source: "manual" as const,
               linkedAt: "2026-01-01T00:00:00.000Z",
               snapshot: null,
@@ -1462,10 +1462,10 @@ describe("sidebar thread card layout", () => {
             {
               tracker: IssueTrackerKind.make("github"),
               host: "github.com",
-              scope: "whoyoux/nowo-code-xd",
+              scope: "whoyoux/better-code",
               key: "123",
               projectId: shortProject.id,
-              url: "https://github.com/whoyoux/nowo-code-xd/issues/123",
+              url: "https://github.com/whoyoux/better-code/issues/123",
               source: "manual" as const,
               linkedAt: "2026-01-01T00:00:00.000Z",
               displayKey: "#123",

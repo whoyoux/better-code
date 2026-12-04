@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { NowoWordmark } from "../NowoWordmark";
+import { BetterWordmark } from "../BetterWordmark";
 
 export function StandalonePage({ children }: { readonly children: ReactNode }) {
   return (
@@ -23,9 +23,9 @@ export function StandalonePageHeader({
   return (
     <>
       <div className="flex items-baseline justify-between gap-3 text-muted-foreground">
-        <span className="flex items-baseline gap-1.5" role="img" aria-label="Nowo Code">
-          <NowoWordmark className="h-3 w-auto shrink-0 text-foreground" aria-hidden />
-          {/* oxlint-disable-next-line nowocodexd/no-untranslated-copy -- product wordmark */}
+        <span className="flex items-baseline gap-1.5" role="img" aria-label="Better Code">
+          <BetterWordmark className="h-3 w-auto shrink-0 text-foreground" aria-hidden />
+          {/* oxlint-disable-next-line bettercode/no-untranslated-copy -- product wordmark */}
           <span className="text-lg font-medium tracking-tight">Code</span>
         </span>
         {context ? <span className="text-sm">{context}</span> : null}

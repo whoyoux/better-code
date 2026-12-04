@@ -1,4 +1,4 @@
-import { createReviewEnvironmentAtoms } from "@nowo-code-xd/client-runtime/state/review";
+import { createReviewEnvironmentAtoms } from "@better-code/client-runtime/state/review";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

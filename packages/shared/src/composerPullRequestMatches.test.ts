@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import type { ThreadPullRequestKey, ThreadPullRequestLink } from "@nowo-code-xd/contracts";
+import type { ThreadPullRequestKey, ThreadPullRequestLink } from "@better-code/contracts";
 
 import {
   composerPullRequestsFromLinks,

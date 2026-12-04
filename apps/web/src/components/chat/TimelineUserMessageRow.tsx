@@ -1,6 +1,6 @@
 import { copySnapshot as copySnapshotToClipboard } from "./copySnapshot";
 import { InlineAudioPreview } from "../files/InlineAudioPreview";
-import { filePreviewKind } from "@nowo-code-xd/shared/filePreview";
+import { filePreviewKind } from "@better-code/shared/filePreview";
 import type { MarkdownExtensions } from "~/markdown/wordsHast";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { findRevealRef } from "./markdownFindContext";
@@ -11,17 +11,17 @@ import {
   type ScheduledTaskId,
   type ServerProviderSkill,
   ThreadId,
-} from "@nowo-code-xd/contracts";
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import { resolveUserMessagePresentation } from "@nowo-code-xd/client-runtime/user-message";
+} from "@better-code/contracts";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
+import { resolveUserMessagePresentation } from "@better-code/client-runtime/user-message";
 import { Link } from "@tanstack/react-router";
 import { useQuietThreadShell } from "../../state/entities";
 import { useEnvironment, useEnvironmentMachines } from "../../state/environments";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
 import { useEnvironmentQuery } from "../../state/query";
 import { serverEnvironment } from "../../state/server";
-import { replaceComposerContextReferences } from "@nowo-code-xd/shared/composerContextReferences";
-import { composerFileLinksToPlainText } from "@nowo-code-xd/shared/composerInlineTokens";
+import { replaceComposerContextReferences } from "@better-code/shared/composerContextReferences";
+import { composerFileLinksToPlainText } from "@better-code/shared/composerInlineTokens";
 import { memo, use, useState, type ReactNode } from "react";
 import {
   createMessageAttachmentPreviewProjector,
@@ -75,12 +75,12 @@ import {
 import {
   collectComposerContextReferences,
   formatComposerContextReference,
-} from "@nowo-code-xd/shared/composerContextReferences";
+} from "@better-code/shared/composerContextReferences";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextClipboardHtml,
   encodeComposerContextFragment,
-} from "@nowo-code-xd/shared/composerContextClipboard";
+} from "@better-code/shared/composerContextClipboard";
 import { chatMarkdownClipboardPayload } from "../../markdown-clipboard";
 import type { ChatMarkdownContextReference } from "../ChatMarkdown";
 import { cn } from "~/lib/utils";
@@ -963,12 +963,12 @@ function UserTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "message" 
       className="group @container flex flex-col items-end gap-1"
       data-user-message-attribution={folded ? "agent" : undefined}
     >
-      {userMessage.attribution === "nowocodexd" ? (
+      {userMessage.attribution === "bettercode" ? (
         <p
           className="me-1 text-2xs text-muted-foreground/70"
-          data-user-message-attribution="nowocodexd"
+          data-user-message-attribution="bettercode"
         >
-          <T>Sent by Nowo Code</T>
+          <T>Sent by Better Code</T>
         </p>
       ) : null}
       {/* The row's heading already names the guest for screen readers. */}

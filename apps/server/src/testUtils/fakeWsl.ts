@@ -1,4 +1,4 @@
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -7,8 +7,8 @@ import * as Path from "effect/Path";
 export const makeFakeWslHost = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const mountRoot = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowocodexd-wsl-mnt-" });
-  const binDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowocodexd-wsl-bin-" });
+  const mountRoot = yield* fileSystem.makeTempDirectoryScoped({ prefix: "bettercode-wsl-mnt-" });
+  const binDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "bettercode-wsl-bin-" });
   const wslpath = path.join(binDir, "wslpath");
   yield* fileSystem
     .writeFileString(

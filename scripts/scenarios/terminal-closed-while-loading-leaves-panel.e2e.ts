@@ -1,20 +1,20 @@
 /// <reference lib="dom" />
-import { ThreadId } from "@nowo-code-xd/contracts";
+import { ThreadId } from "@better-code/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./better.ts";
 
 type Observed = { attached: string[]; closedEvents: number };
 
 test(
   "A panel terminal closed by another client while it loads leaves the panel",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
+  async ({ better, app, browser, screen }) => {
     await browser.emulateMedia({ colorScheme: "dark" });
-    const cwd = await nowo.project("demo");
-    const thread = await nowo.thread({
+    const cwd = await better.project("demo");
+    const thread = await better.thread({
       project: cwd,
       title: "Loading terminal",
       messages: ["first"],
@@ -55,7 +55,7 @@ test(
       await route.continue();
     });
 
-    await nowo.open(thread);
+    await better.open(thread);
     const togglePanel = screen.getByRole("button", "Toggle right panel");
     await togglePanel.waitFor();
     holdRenderer = true;
@@ -70,7 +70,7 @@ test(
 
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl ?? "");
         yield* client["terminal.close"]({ threadId, terminalId, deleteHistory: true });
       }).pipe(Effect.scoped),
     );

@@ -6,7 +6,7 @@ import {
   type ExecutionEnvironmentDescriptor,
   type ServerConfig,
   type ServerConfigStreamEvent,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -69,7 +69,7 @@ import * as EnvironmentSupervisor from "./supervisor.ts";
 import * as ConnectionWakeups from "./wakeups.ts";
 import { watchDiscoveredCompatibility } from "./layer.ts";
 import * as RelayEnvironmentDiscovery from "../relay/discovery.ts";
-import type { RelayEnvironmentStatusResponse } from "@nowo-code-xd/contracts/relay";
+import type { RelayEnvironmentStatusResponse } from "@better-code/contracts/relay";
 import { runDesktopCommitWithReconnectObserver } from "../state/server.ts";
 import { v2ShellSnapshot } from "../state/orchestrationV2TestFixtures.ts";
 
@@ -954,7 +954,7 @@ describe("EnvironmentRegistry", () => {
         httpBaseUrl: "https://fixture.tail1234.ts.net/",
         wsBaseUrl: "wss://fixture.tail1234.ts.net/",
         learned: true,
-        authorization: "nowo-connect",
+        authorization: "better-connect",
       });
       const rejection = yield* Ref.make<ConnectionBlockedError | undefined>(
         new ConnectionBlockedError({
@@ -1042,7 +1042,7 @@ describe("EnvironmentRegistry", () => {
         const profile = new BearerConnectionProfile({
           ...BEARER_PROFILE,
           learned: true,
-          authorization: "nowo-connect",
+          authorization: "better-connect",
         });
         const harness = yield* makeHarness(
           learned ? [relay, BEARER_TARGET] : [relay],
@@ -2240,7 +2240,7 @@ describe("EnvironmentRegistry routes", () => {
   const lanRegistration = (target = LAN_TARGET, profile = LAN_PROFILE) =>
     new BearerConnectionRegistration({ target, profile, credential: BEARER_CREDENTIAL });
 
-  it.effect("adds a paired LAN route ahead of Nowo Connect instead of replacing it", () =>
+  it.effect("adds a paired LAN route ahead of Better Connect instead of replacing it", () =>
     Effect.gen(function* () {
       const harness = yield* makeHarness([RELAY_TARGET]);
       yield* Effect.gen(function* () {
@@ -2347,7 +2347,7 @@ describe("EnvironmentRegistry routes", () => {
       }),
   );
 
-  it.effect("signing out of Nowo Connect keeps an environment that still has a LAN route", () =>
+  it.effect("signing out of Better Connect keeps an environment that still has a LAN route", () =>
     Effect.gen(function* () {
       const harness = yield* makeHarness(
         [LAN_TARGET, RELAY_TARGET, SECOND_RELAY_TARGET],

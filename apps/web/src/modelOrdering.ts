@@ -1,4 +1,4 @@
-import type { ProviderInstanceId } from "@nowo-code-xd/contracts";
+import type { ProviderInstanceId } from "@better-code/contracts";
 import * as Arr from "effect/Array";
 import * as Order from "effect/Order";
 

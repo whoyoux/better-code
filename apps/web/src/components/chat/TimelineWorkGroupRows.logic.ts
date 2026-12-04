@@ -1,6 +1,6 @@
-import { toServerClock } from "@nowo-code-xd/client-runtime/clock";
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
-import { formatDuration } from "@nowo-code-xd/shared/orchestrationTimingCopy";
+import { toServerClock } from "@better-code/client-runtime/clock";
+import type { EnvironmentId } from "@better-code/contracts";
+import { formatDuration } from "@better-code/shared/orchestrationTimingCopy";
 import { msg } from "gt-react";
 import { m } from "~/i18n/messages";
 

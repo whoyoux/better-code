@@ -1,5 +1,5 @@
-import { OrchestratorMcpFailure } from "@nowo-code-xd/contracts";
-import { SEND_TO_USER_MAX_LENGTH, SEND_TO_USER_TOOL_NAME } from "@nowo-code-xd/shared/toolOutput";
+import { OrchestratorMcpFailure } from "@better-code/contracts";
+import { SEND_TO_USER_MAX_LENGTH, SEND_TO_USER_TOOL_NAME } from "@better-code/shared/toolOutput";
 import * as Schema from "effect/Schema";
 import { McpSchema, Tool, Toolkit } from "effect/ai";
 

@@ -1,21 +1,21 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Edit from here keeps every dialog button inside the dialog in Portuguese (Brazil)",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
-    const thread = await nowo.thread({ project, title: "Review work", messages: ["Start"] });
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
+    const thread = await better.thread({ project, title: "Review work", messages: ["Start"] });
 
-    await nowo.open("/settings/general");
+    await better.open("/settings/general");
     await screen.getByLabel("Language", { exact: true }).tap();
     await screen.getByText("Português (Brasil)", { exact: true }).tap();
     await screen.getByLabel("Idioma", { exact: true }).waitFor();
 
-    await nowo.open(thread);
+    await better.open(thread);
     const composer = screen.getByRole("textbox");
     await composer.pressSequentially("Review the changes");
     await browser.keyboard.press("Enter");

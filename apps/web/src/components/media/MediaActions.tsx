@@ -1,18 +1,15 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { contextMenuSourceOf } from "../../contextMenuSource";
 import {
   formatFilePathForClipboard,
   type MediaActionId,
-} from "@nowo-code-xd/client-runtime/media-actions";
+} from "@better-code/client-runtime/media-actions";
 import {
   mediaReferenceFileName,
   type MediaReference,
-} from "@nowo-code-xd/client-runtime/media-reference";
-import { resolveAssetUrl } from "@nowo-code-xd/client-runtime/state/assets";
-import {
-  settlePromise,
-  squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/media-reference";
+import { resolveAssetUrl } from "@better-code/client-runtime/state/assets";
+import { settlePromise, squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
 import {
   AuthFilesystemReadScope,
   type AssetResource,
@@ -21,7 +18,7 @@ import {
   sessionGrantsScope,
   type SessionGrantInput,
   type ContextMenuSource,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-react";
 import { useRef, useState, type ReactElement } from "react";

@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "The right panel shortcut closes and reopens the Issues panel",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    await nowo.project("demo");
-    await nowo.open("/issues?selectedProjectId=demo&tracker=github&scope=example/demo&key=42");
+  async ({ better, app, browser, screen }) => {
+    await better.project("demo");
+    await better.open("/issues?selectedProjectId=demo&tracker=github&scope=example/demo&key=42");
 
     const toggle = screen.getByRole("button", "Toggle right panel");
     await screen.getByRole("button", { name: "Toggle right panel", pressed: true }).waitFor();

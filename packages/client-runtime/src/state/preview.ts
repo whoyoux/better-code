@@ -1,5 +1,5 @@
-import { HtmlPreviewColor, WS_METHODS, type ScopedThreadRef } from "@nowo-code-xd/contracts";
-import type { HtmlRenderTheme } from "@nowo-code-xd/shared/htmlRender";
+import { HtmlPreviewColor, WS_METHODS, type ScopedThreadRef } from "@better-code/contracts";
+import type { HtmlRenderTheme } from "@better-code/shared/htmlRender";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import { Atom } from "effect/reactivity";

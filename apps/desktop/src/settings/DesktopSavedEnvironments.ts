@@ -1,5 +1,5 @@
-import { EnvironmentId, type PersistedSavedEnvironmentRecord } from "@nowo-code-xd/contracts";
-import { fromLenientJson } from "@nowo-code-xd/shared/schemaJson";
+import { EnvironmentId, type PersistedSavedEnvironmentRecord } from "@better-code/contracts";
+import { fromLenientJson } from "@better-code/shared/schemaJson";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Base64 from "effect/encoding/Base64";
@@ -142,7 +142,7 @@ export class DesktopSavedEnvironments extends Context.Service<
       environmentId: string,
     ) => Effect.Effect<Option.Option<string>, DesktopSavedEnvironmentsGetSecretError>;
   }
->()("@nowo-code-xd/desktop/settings/DesktopSavedEnvironments") {}
+>()("@better-code/desktop/settings/DesktopSavedEnvironments") {}
 
 function toPersistedSavedEnvironmentRecord(
   record: PersistedSavedEnvironmentStorageRecord,

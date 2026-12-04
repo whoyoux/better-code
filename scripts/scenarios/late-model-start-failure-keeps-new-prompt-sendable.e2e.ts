@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 declare global {
   interface Window {
@@ -12,9 +12,9 @@ declare global {
 test(
   "A late model start failure leaves a different prompt sendable",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
-    const thread = await nowo.thread({ project, title: "Project work", messages: ["Start"] });
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
+    const thread = await better.thread({ project, title: "Project work", messages: ["Start"] });
     await browser.addInitScript(() => {
       const pending = Promise.withResolvers<() => void>();
       window.firstModelStartFailure = pending.promise;
@@ -70,7 +70,7 @@ test(
       };
     });
 
-    await nowo.open(thread);
+    await better.open(thread);
     await screen.getByRole("button", "New thread in demo", { exact: true }).tap();
     const picker = browser.locator("[data-chat-provider-model-picker]");
     await picker.tap();

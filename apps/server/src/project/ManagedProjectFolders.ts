@@ -6,8 +6,8 @@ import {
   type ProjectScript,
   type ThreadId,
   VcsProcessSpawnError,
-} from "@nowo-code-xd/contracts";
-import { foldLatinDiacritics, newProjectFolderName } from "@nowo-code-xd/shared/path";
+} from "@better-code/contracts";
+import { foldLatinDiacritics, newProjectFolderName } from "@better-code/shared/path";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -39,7 +39,7 @@ export class ScratchUnavailableError extends Schema.TaggedError<ScratchUnavailab
     if (this.repositoryRoot === undefined) {
       return "Threads without a project are not available on this environment.";
     }
-    return `Threads without a project are off because the Nowo home ${this.baseDir} is inside the Git repository ${this.repositoryRoot}. If that repository was created by mistake, move ${this.repositoryRoot}/.git out of the way; otherwise point NOWOCODEXD_HOME (or --base-dir) at a folder outside it. Then restart Nowo Code.`;
+    return `Threads without a project are off because the Better home ${this.baseDir} is inside the Git repository ${this.repositoryRoot}. If that repository was created by mistake, move ${this.repositoryRoot}/.git out of the way; otherwise point BETTERCODE_HOME (or --base-dir) at a folder outside it. Then restart Better Code.`;
   }
 }
 
@@ -67,7 +67,7 @@ export class ScratchProjectError extends Schema.TaggedError<ScratchProjectError>
   }
 }
 
-/** Where No project threads keep their folders, whether or not this Nowo home allows them. */
+/** Where No project threads keep their folders, whether or not this Better home allows them. */
 export const scratchFolderRoot = (baseDir: string, path: Path.Path) =>
   path.resolve(baseDir, "scratch");
 
@@ -134,7 +134,7 @@ export class ManagedProjectFolders extends Context.Service<
       NamedProjectError
     >;
   }
->()("nowo/project/ManagedProjectFolders") {}
+>()("better-code/project/ManagedProjectFolders") {}
 
 const folderWords = (text: string) =>
   foldLatinDiacritics(text)
@@ -203,7 +203,7 @@ function namedProjectReadme(name: string): string {
     "",
     `# ${name}`,
     "",
-    "Created in [Nowo Code](https://github.com/whoyoux/nowo-code-xd).",
+    "Created in [Better Code](https://github.com/whoyoux/better-code).",
     "",
   ].join("\n");
 }

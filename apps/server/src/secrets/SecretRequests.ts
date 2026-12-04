@@ -11,8 +11,8 @@ import {
   type SecretReference,
   type SecretRequestAnswerInput,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
-import * as SecretResolver from "@nowo-code-xd/secret-provider-core/server/SecretResolver";
+} from "@better-code/contracts";
+import * as SecretResolver from "@better-code/secret-provider-core/server/SecretResolver";
 
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -98,7 +98,7 @@ export class SecretRequests extends Context.Service<
       readonly value: string;
     }) => Effect.Effect<string, SecretRequestError>;
   }
->()("nowo/secrets/SecretRequests") {}
+>()("better-code/secrets/SecretRequests") {}
 
 const make = Effect.gen(function* () {
   const store = yield* ServerSecretStore.ServerSecretStore;

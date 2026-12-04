@@ -4,7 +4,7 @@ import {
   type AuthEnvironmentScope,
   type DpopFailureReason,
   ORCHESTRATION_PROTOCOL_VERSION,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { assert, describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -47,7 +47,7 @@ const layerClientPresentation = Layer.succeed(
   ClientCapabilities.ClientPresentation,
   ClientCapabilities.ClientPresentation.of({
     metadata: {
-      label: "Nowo Code Test",
+      label: "Better Code Test",
       deviceType: "desktop",
       os: "Test OS",
     },
@@ -73,7 +73,7 @@ function layerPairingHttp(
     const url = String(input);
     calls.push({ url, init });
 
-    if (url.endsWith("/.well-known/nowo/environment")) {
+    if (url.endsWith("/.well-known/better/environment")) {
       if (options?.failDescriptor === true) {
         return Promise.resolve(
           Response.json({ message: "descriptor unavailable" }, { status: 503 }),
@@ -154,7 +154,7 @@ function layerPairingHttp(
             policy: "remote-reachable",
             bootstrapMethods: ["one-time-token"],
             sessionMethods: ["bearer-access-token"],
-            sessionCookieName: "nowo_session",
+            sessionCookieName: "better_session",
           },
           scopes: sessionScopes,
           sessionMethod: "bearer-access-token",
@@ -273,7 +273,7 @@ describe("connection onboarding", () => {
         },
       });
       expect(calls.map((call) => call.url)).toEqual([
-        "https://remote.example.test/.well-known/nowo/environment",
+        "https://remote.example.test/.well-known/better/environment",
         "https://remote.example.test/oauth/token",
       ]);
 
@@ -285,7 +285,7 @@ describe("connection onboarding", () => {
       const tokenParams = new URLSearchParams(tokenBody);
       expect(tokenParams.get("subject_token")).toBe("pairing-token");
       expect(tokenParams.has("scope")).toBe(false);
-      expect(tokenParams.get("client_label")).toBe("Nowo Code Test");
+      expect(tokenParams.get("client_label")).toBe("Better Code Test");
       expect(tokenParams.get("client_device_type")).toBe("desktop");
       expect(tokenParams.get("client_os")).toBe("Test OS");
     }),
@@ -330,7 +330,7 @@ describe("connection onboarding", () => {
       expect(error).toMatchObject({ _tag: "ConnectionBlockedError", reason: "configuration" });
       expect(yield* SubscriptionRef.get(registry.entries)).toEqual(before);
       expect(calls.map((call) => call.url)).toEqual([
-        "https://attacker.example.test/.well-known/nowo/environment",
+        "https://attacker.example.test/.well-known/better/environment",
       ]);
     }).pipe(Effect.provide(layerPairingOnboarding(undefined, calls)));
   });
@@ -623,7 +623,7 @@ describe("connection onboarding", () => {
       );
       expect(error).toMatchObject({ reason: "unsupported" });
       expect(calls.map((call) => call.url)).toEqual([
-        "https://remote.example.test/.well-known/nowo/environment",
+        "https://remote.example.test/.well-known/better/environment",
       ]);
     }),
   );
@@ -746,7 +746,7 @@ describe("connection onboarding", () => {
       expect(error).toMatchObject({ reason: "configuration" });
       expect(error.message).toContain("different machine");
       expect(calls.map((call) => call.url)).toEqual([
-        "https://remote.example.test/.well-known/nowo/environment",
+        "https://remote.example.test/.well-known/better/environment",
       ]);
     }),
   );
@@ -766,7 +766,7 @@ describe("connection onboarding", () => {
       expect(error).toMatchObject({ reason: "unsupported" });
       expect(error).not.toHaveProperty("serverUpdateRequired");
       expect(calls.map((call) => call.url)).toEqual([
-        "https://remote.example.test/.well-known/nowo/environment",
+        "https://remote.example.test/.well-known/better/environment",
       ]);
     }),
   );
@@ -781,7 +781,7 @@ describe("connection onboarding", () => {
       }).pipe(Effect.provide(layerPairingOnboarding({ failDescriptor: true }, calls)), Effect.flip);
 
       expect(calls.map((call) => call.url)).toEqual([
-        "https://remote.example.test/.well-known/nowo/environment",
+        "https://remote.example.test/.well-known/better/environment",
       ]);
     }),
   );

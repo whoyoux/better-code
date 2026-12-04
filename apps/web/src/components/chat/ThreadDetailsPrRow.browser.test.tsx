@@ -1,5 +1,5 @@
 import { ThreadDetailsIssueRows } from "./ThreadDetailsIssueRows";
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/shell";
 import {
   EnvironmentId,
   IssueTrackerKind,
@@ -9,7 +9,7 @@ import {
   type PullRequestCheck,
   type ScopedThreadRef,
   type ThreadIssueLink,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { DraftId } from "~/composerDraftStore";
 import { AsyncResult } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";
@@ -144,7 +144,7 @@ const scratchProject = {
   id: ProjectId.make("scratch"),
   environmentId: EnvironmentId.make("environment"),
   title: "No project",
-  workspaceRoot: "/home/user/.nowocodexd/scratch",
+  workspaceRoot: "/home/user/.bettercode/scratch",
   scripts: [],
 };
 const repositoryProject = {

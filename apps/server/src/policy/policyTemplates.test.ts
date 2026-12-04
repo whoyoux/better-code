@@ -1,10 +1,10 @@
 import { assert, it } from "@effect/vitest";
-import { ProviderDriverKind } from "@nowo-code-xd/contracts";
+import { ProviderDriverKind } from "@better-code/contracts";
 import {
   WINDOWS_POLICY_GROUPS,
   WINDOWS_POLICY_LISTS,
   WINDOWS_POLICY_VALUES,
-} from "@nowo-code-xd/shared/managedPolicyFile";
+} from "@better-code/shared/managedPolicyFile";
 
 import { macosProfile, windowsAdmx } from "./policyTemplates.ts";
 
@@ -14,7 +14,7 @@ it("gives every registry value the Windows reader accepts a Group Policy control
     assert.include(admx, `valueName="${name}"`);
   }
   for (const key of Object.keys(WINDOWS_POLICY_LISTS)) {
-    assert.include(admx, `key="SOFTWARE\\Policies\\NowoCodeXd\\NowoCode\\${key}"`);
+    assert.include(admx, `key="SOFTWARE\\Policies\\BetterCode\\BetterCode\\${key}"`);
   }
   for (const name of Object.keys(WINDOWS_POLICY_GROUPS)) {
     assert.include(admx, `valueName="${name}"`);

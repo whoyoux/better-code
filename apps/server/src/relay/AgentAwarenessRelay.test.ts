@@ -14,8 +14,8 @@ import {
   RuntimeRequestId,
   ThreadId,
   TurnItemId,
-} from "@nowo-code-xd/contracts";
-import { RelayAgentActivityState } from "@nowo-code-xd/contracts/relay";
+} from "@better-code/contracts";
+import { RelayAgentActivityState } from "@better-code/contracts/relay";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

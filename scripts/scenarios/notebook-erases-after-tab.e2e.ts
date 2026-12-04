@@ -1,11 +1,11 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "A notebook stream erases the old status after a tab",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
+  async ({ better, app, screen, browser }) => {
     const notebook = {
       nbformat: 4,
       nbformat_minor: 5,
@@ -27,8 +27,8 @@ test(
         },
       ],
     };
-    await nowo.project("demo", { "results.ipynb": JSON.stringify(notebook) });
-    await nowo.open();
+    await better.project("demo", { "results.ipynb": JSON.stringify(notebook) });
+    await better.open();
     await screen.getByTestId("composer-editor").waitFor();
     await browser.keyboard.press("Control+p");
     await screen.getByPlaceholder("Search files…").fill("results.ipynb");

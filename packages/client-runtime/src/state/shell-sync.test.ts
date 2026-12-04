@@ -6,7 +6,7 @@ import {
   type OrchestrationV2ShellStreamItem,
   ThreadId,
   type ThreadPullRequestLink,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
@@ -985,9 +985,9 @@ describe("environment shell synchronization", () => {
     Effect.gen(function* () {
       const link = (number: number): ThreadPullRequestLink => ({
         host: "github.com",
-        repository: "whoyoux/nowo-code-xd",
+        repository: "whoyoux/better-code",
         number,
-        url: `https://github.com/whoyoux/nowo-code-xd/pull/${number}`,
+        url: `https://github.com/whoyoux/better-code/pull/${number}`,
         source: "agent",
         linkedAt: "2026-06-20T00:00:00.000Z",
         snapshot: null,
@@ -1080,9 +1080,9 @@ describe("environment shell synchronization", () => {
     Effect.gen(function* () {
       const link = (number: number): ThreadPullRequestLink => ({
         host: "github.com",
-        repository: "whoyoux/nowo-code-xd",
+        repository: "whoyoux/better-code",
         number,
-        url: `https://github.com/whoyoux/nowo-code-xd/pull/${number}`,
+        url: `https://github.com/whoyoux/better-code/pull/${number}`,
         source: "agent",
         linkedAt: "2026-06-20T00:00:00.000Z",
         snapshot: null,

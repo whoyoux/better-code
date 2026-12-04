@@ -1,19 +1,19 @@
-import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@nowo-code-xd/contracts";
+import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@better-code/contracts";
 import {
   makeLocalFileTracer,
   makeTraceSink,
   nodeProcessRuntimeAttributes,
   processServiceInstanceId,
   type SignalExport,
-} from "@nowo-code-xd/shared/observability";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as SharedObservability from "@nowo-code-xd/shared/observability";
-import * as OtelEnvironment from "@nowo-code-xd/shared/otelEnvironment";
-import { releaseChannelOf, releaseResourceAttributes } from "@nowo-code-xd/shared/releaseResource";
+} from "@better-code/shared/observability";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as SharedObservability from "@better-code/shared/observability";
+import * as OtelEnvironment from "@better-code/shared/otelEnvironment";
+import { releaseChannelOf, releaseResourceAttributes } from "@better-code/shared/releaseResource";
 import {
   parsePersistedServerObservabilitySettings,
   type PersistedServerObservabilitySettings,
-} from "@nowo-code-xd/shared/serverSettings";
+} from "@better-code/shared/serverSettings";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -64,7 +64,7 @@ export class DesktopBackendOutputLogFactory extends Context.Service<
   {
     readonly forInstance: (id: string) => Effect.Effect<DesktopBackendOutputLogShape>;
   }
->()("@nowo-code-xd/desktop/app/DesktopObservability/DesktopBackendOutputLogFactory") {}
+>()("@better-code/desktop/app/DesktopObservability/DesktopBackendOutputLogFactory") {}
 
 const textEncoder = new TextEncoder();
 
@@ -653,12 +653,12 @@ const layerTelemetry = Layer.unwrap(
       ? environment.appVersion
       : desktopPackageJson.version;
     const resource = {
-      serviceName: "nowocodexd-desktop",
+      serviceName: "bettercode-desktop",
       serviceVersion,
       attributes: {
-        "service.namespace": "nowocodexd",
+        "service.namespace": "bettercode",
         "service.runtime": "desktop",
-        "nowocodexd.desktop.mode": environment.isDevelopment ? "development" : "packaged",
+        "bettercode.desktop.mode": environment.isDevelopment ? "development" : "packaged",
         "service.instance.id": processServiceInstanceId(endpoints.resourceAttributes),
         ...releaseResourceAttributes(
           environment.isDevelopment ? "dev" : releaseChannelOf(serviceVersion),

@@ -5,7 +5,7 @@ import type {
   AdvertisedEndpointReachability,
   AdvertisedEndpointSource,
   AdvertisedEndpointStatus,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 export interface CreateAdvertisedEndpointInput {
   readonly id: string;

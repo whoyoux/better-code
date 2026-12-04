@@ -1,11 +1,11 @@
-import type { UsageTokenTotals } from "@nowo-code-xd/contracts";
+import type { UsageTokenTotals } from "@better-code/contracts";
 import {
   isModelCostUnknown,
   type CategoryCost,
   type ModelTotals,
   type SpeedCost,
-} from "@nowo-code-xd/shared/usageMerge";
-import { formatDateTimeShort, formatHourShort } from "@nowo-code-xd/shared/usageFormat";
+} from "@better-code/shared/usageMerge";
+import { formatDateTimeShort, formatHourShort } from "@better-code/shared/usageFormat";
 
 import { msg } from "gt-react";
 

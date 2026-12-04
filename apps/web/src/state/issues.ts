@@ -5,10 +5,10 @@ import {
   type IssueCandidatesTarget,
   type IssueListTarget,
   type MergedIssueList,
-} from "@nowo-code-xd/client-runtime/state/issues";
+} from "@better-code/client-runtime/state/issues";
 import { useAtomValue } from "@effect/atom-react";
-import { selectEnvironmentQueryData } from "@nowo-code-xd/client-runtime/state/runtime";
-import type { EnvironmentId, IssueState, ThreadIssueLink } from "@nowo-code-xd/contracts";
+import { selectEnvironmentQueryData } from "@better-code/client-runtime/state/runtime";
+import type { EnvironmentId, IssueState, ThreadIssueLink } from "@better-code/contracts";
 import { Atom } from "effect/reactivity";
 
 import { connectionAtomRuntime } from "../connection/runtime";

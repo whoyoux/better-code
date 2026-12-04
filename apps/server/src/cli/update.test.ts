@@ -1,7 +1,7 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import type { ManagedUpdatesPolicy } from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import type { ManagedUpdatesPolicy } from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -58,7 +58,7 @@ it.effect("authenticates each release page until the requested channel is found"
     const httpClient = HttpClient.make((request) => {
       const url = new URL(request.url);
       assert.equal(url.origin, "https://api.github.com");
-      assert.equal(url.pathname, "/repos/whoyoux/nowo-code-xd/releases");
+      assert.equal(url.pathname, "/repos/whoyoux/better-code/releases");
       assert.equal(request.headers.accept, "application/vnd.github+json");
       assert.equal(request.headers.authorization, "Bearer gh-token");
       const page = url.searchParams.get("page") ?? "";
@@ -119,7 +119,7 @@ it.effect(
       );
       assert.equal(
         unauthenticated.message,
-        "No published preview release was found. If it's behind auth, run `nowo update --channel preview --github-token $(gh auth token)`.",
+        "No published preview release was found. If it's behind auth, run `better update --channel preview --github-token $(gh auth token)`.",
       );
 
       const rejected = yield* resolveNewestVersion("preview", "bad-token").pipe(
@@ -143,7 +143,7 @@ it.effect("reads the newest version from the update feed file a mirror publishes
     const requested: string[] = [];
     const mirror = {
       organization: "Example Corp",
-      feedUrl: "https://updates.example.com/nowocodexd/?token=abc",
+      feedUrl: "https://updates.example.com/bettercode/?token=abc",
     };
     const resolve = (
       channel: "stable" | "nightly" | "preview",
@@ -174,8 +174,8 @@ it.effect("reads the newest version from the update feed file a mirror publishes
       "1.5.0-nightly.20261101.2",
     );
     assert.deepStrictEqual(requested, [
-      "https://updates.example.com/nowocodexd/latest-mac.yml?token=abc",
-      "https://updates.example.com/nowocodexd/nightly-linux-arm64.yml?token=abc",
+      "https://updates.example.com/bettercode/latest-mac.yml?token=abc",
+      "https://updates.example.com/bettercode/nightly-linux-arm64.yml?token=abc",
     ]);
     // A feed for the wrong track is not trusted to mean the requested one.
     assert.include(
@@ -186,7 +186,7 @@ it.effect("reads the newest version from the update feed file a mirror publishes
   }),
 );
 
-it.layer(NodeServices.layer)("nowo update under a managed policy", (it) => {
+it.layer(NodeServices.layer)("better update under a managed policy", (it) => {
   const runWithPolicy = (
     updates: ManagedUpdatesPolicy,
     input: { readonly channel?: "stable" | "nightly"; readonly requestedVersion?: string } = {},
@@ -221,7 +221,7 @@ it.layer(NodeServices.layer)("nowo update under a managed policy", (it) => {
   it.effect("refuses to update when updates are off", () =>
     Effect.gen(function* () {
       const error = yield* runWithPolicy({ mode: "off" });
-      assert.equal(error.message, "Example Corp manages Nowo Code updates.");
+      assert.equal(error.message, "Example Corp manages Better Code updates.");
     }),
   );
 
@@ -238,7 +238,7 @@ it.layer(NodeServices.layer)("nowo update under a managed policy", (it) => {
       for (const error of [byChannel, byVersion]) {
         assert.equal(
           error.message,
-          "Example Corp manages Nowo Code updates. Only stable releases can be installed.",
+          "Example Corp manages Better Code updates. Only stable releases can be installed.",
         );
       }
     }),
@@ -248,7 +248,7 @@ it.layer(NodeServices.layer)("nowo update under a managed policy", (it) => {
     Effect.gen(function* () {
       const requested: string[] = [];
       const error = yield* runWithPolicy(
-        { mode: "auto", feedUrl: "https://updates.example.com/nowocodexd" },
+        { mode: "auto", feedUrl: "https://updates.example.com/bettercode" },
         { channel: "stable" },
         HttpClient.make((request) => {
           requested.push(new URL(request.url).origin);
@@ -263,15 +263,15 @@ it.layer(NodeServices.layer)("nowo update under a managed policy", (it) => {
   );
 });
 
-it.layer(NodeServices.layer)("nowo update launcher", (it) => {
+it.layer(NodeServices.layer)("better update launcher", (it) => {
   it.effect("replaces a legacy symlink with a script that execs the new version", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-update-" });
-      const oldExe = path.join(root, "runtime/versions/1.0.0/nowo");
-      const newExe = path.join(root, "runtime/versions/2.0.0/nowo");
-      const launcher = path.join(root, "bin/nowo");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-update-" });
+      const oldExe = path.join(root, "runtime/versions/1.0.0/better");
+      const newExe = path.join(root, "runtime/versions/2.0.0/better");
+      const launcher = path.join(root, "bin/better");
       for (const file of [oldExe, newExe]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "");
@@ -299,9 +299,9 @@ it.layer(NodeServices.layer)("nowo update launcher", (it) => {
       const root = yield* fs.makeTempDirectoryScoped();
       const baseDir = path.join(root, "home");
       const runtimeDir = path.join(baseDir, "runtime");
-      const launcher = path.join(root, "custom bin", "nowo.cmd");
-      const launchedAs = path.join(runtimeDir, "versions", "1.0.0", "nowo.exe");
-      const targetEntryPath = path.join(runtimeDir, "versions", "2.0.0", "nowo.exe");
+      const launcher = path.join(root, "custom bin", "better.cmd");
+      const launchedAs = path.join(runtimeDir, "versions", "1.0.0", "better.exe");
+      const targetEntryPath = path.join(runtimeDir, "versions", "2.0.0", "better.exe");
       yield* fs.makeDirectory(runtimeDir, { recursive: true });
       yield* fs.makeDirectory(path.dirname(launcher), { recursive: true });
       yield* fs.writeFileString(launcher, `@echo off\r\n"${launchedAs}" %*`);
@@ -326,19 +326,19 @@ it.layer(NodeServices.layer)("nowo update launcher", (it) => {
         const path = yield* Path.Path;
         const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
         const root = yield* fs.realPath(
-          yield* fs.makeTempDirectoryScoped({ prefix: "nowo-update-" }),
+          yield* fs.makeTempDirectoryScoped({ prefix: "better-update-" }),
         );
         // A quote and a space in the home path exercise the script's quoting.
         const home = path.join(root, "it's home");
-        const entry = (version: string) => path.join(home, "runtime/versions", version, "nowo");
+        const entry = (version: string) => path.join(home, "runtime/versions", version, "better");
         for (const version of ["1.0.0", "2.0.0"]) {
           yield* fs.makeDirectory(path.dirname(entry(version)), { recursive: true });
           yield* fs.writeFileString(entry(version), '#!/bin/sh\nprintf \'[%s]\\n\' "$0" "$@"\n', {
             mode: 0o755,
           });
         }
-        const launcher = path.join(root, "bin/nowo");
-        const alias = path.join(root, "alias/nowo");
+        const launcher = path.join(root, "bin/better");
+        const alias = path.join(root, "alias/better");
         yield* fs.makeDirectory(path.dirname(launcher), { recursive: true });
         yield* fs.makeDirectory(path.dirname(alias), { recursive: true });
         yield* fs.writeFileString(launcher, posixLauncherScript(entry("1.0.0")), { mode: 0o755 });
@@ -364,7 +364,7 @@ it.layer(NodeServices.layer)("nowo update launcher", (it) => {
 
         // Like the shell, a relative PATH entry resolves from the working directory, and a
         // script nobody can execute is passed over.
-        const unrunnable = path.join(root, "unrunnable/nowo");
+        const unrunnable = path.join(root, "unrunnable/better");
         yield* fs.makeDirectory(path.dirname(unrunnable), { recursive: true });
         yield* fs.writeFileString(unrunnable, posixLauncherScript(entry("2.0.0")), { mode: 0o644 });
         yield* fs.writeFileString(launcher, posixLauncherScript(entry("2.0.0")), { mode: 0o755 });
@@ -392,37 +392,37 @@ it.layer(NodeServices.layer)("nowo update launcher", (it) => {
   it.effect.each([
     { name: "no launcher records", recorded: undefined },
     { name: "an empty launcher record", recorded: "" },
-    { name: "whole launcher records", recorded: "/opt/nowo\n" },
-    { name: "Windows launcher records", recorded: "C:\\nowo.cmd\r\n" },
+    { name: "whole launcher records", recorded: "/opt/better\n" },
+    { name: "Windows launcher records", recorded: "C:\\better.cmd\r\n" },
     // An interrupted append cut this record short.
     { name: "an unterminated launcher record", recorded: "/opt/t" },
-    // Another process's append is cut short after nowo update reads the records.
-    { name: "a record cut short after the read", recorded: "/opt/nowo\n", cut: "/opt/t" },
+    // Another process's append is cut short after better update reads the records.
+    { name: "a record cut short after the read", recorded: "/opt/better\n", cut: "/opt/t" },
   ])("keeps the runtime a repointed launcher off PATH points at with $name", ({ recorded, cut }) =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-update-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-update-" });
       yield* TestClock.setTime(Duration.toMillis(Duration.days(1)));
       for (const version of ["1.0.0", "2.0.0"]) {
         const directory = path.join(root, "runtime/versions", version);
         yield* fs.makeDirectory(directory, { recursive: true });
-        yield* fs.writeFileString(path.join(directory, "nowo"), "");
+        yield* fs.writeFileString(path.join(directory, "better"), "");
         yield* fs.writeFileString(path.join(directory, ".install-complete"), `${version}\n`);
         yield* fs.utimes(path.join(directory, ".install-complete"), 0, 0);
       }
       if (recorded !== undefined) {
         yield* fs.writeFileString(path.join(root, "runtime/launchers"), recorded);
       }
-      // A launcher in the Nowo home itself, which neither PATH nor the default bin dir reaches.
-      const launcher = path.join(root, "nowo");
-      yield* fs.symlink(path.join(root, "runtime/versions/1.0.0/nowo"), launcher);
+      // A launcher in the Better home itself, which neither PATH nor the default bin dir reaches.
+      const launcher = path.join(root, "better");
+      yield* fs.symlink(path.join(root, "runtime/versions/1.0.0/better"), launcher);
 
       const launchersFile = path.join(root, "runtime/launchers");
       yield* repointLauncher({
         launchedAs: launcher,
         baseDir: root,
-        targetEntryPath: path.join(root, "runtime/versions/2.0.0/nowo"),
+        targetEntryPath: path.join(root, "runtime/versions/2.0.0/better"),
       }).pipe(
         Effect.provideService(FileSystem.FileSystem, {
           ...fs,
@@ -438,7 +438,7 @@ it.layer(NodeServices.layer)("nowo update launcher", (it) => {
               ),
         }),
       );
-      // A later server start prunes with no idea how this machine launches nowo.
+      // A later server start prunes with no idea how this machine launches better.
       const removed = yield* prunePinnedRuntimes({ baseDir: root, keep: [] }).pipe(
         Effect.provideService(ProcessRunner.ProcessRunner, unrelatedLsof),
         Effect.provideService(HostProcess.Platform, "darwin"),
@@ -449,7 +449,7 @@ it.layer(NodeServices.layer)("nowo update launcher", (it) => {
       assert.deepStrictEqual(removed, ["1.0.0"]);
       assert.equal(
         yield* readPosixLauncherTarget(launcher),
-        path.join(root, "runtime/versions/2.0.0/nowo"),
+        path.join(root, "runtime/versions/2.0.0/better"),
       );
     }).pipe(Effect.provideService(HostProcess.Platform, "linux")),
   );
@@ -457,10 +457,10 @@ it.layer(NodeServices.layer)("nowo update launcher", (it) => {
   const launcherFixture = Effect.fnUntraced(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-update-" });
-    const oldExe = path.join(root, "runtime/versions/1.0.0/nowo");
-    const newExe = path.join(root, "runtime/versions/2.0.0/nowo");
-    const launcher = path.join(root, "nowo");
+    const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-update-" });
+    const oldExe = path.join(root, "runtime/versions/1.0.0/better");
+    const newExe = path.join(root, "runtime/versions/2.0.0/better");
+    const launcher = path.join(root, "better");
     for (const file of [oldExe, newExe]) {
       yield* fs.makeDirectory(path.dirname(file), { recursive: true });
       yield* fs.writeFileString(file, "");
@@ -504,7 +504,7 @@ it.layer(NodeServices.layer)("nowo update launcher", (it) => {
   );
 
   it.effect.each(["recording", "repointing"] as const)(
-    "never leaves a repointed launcher unrecorded when nowo update dies while %s",
+    "never leaves a repointed launcher unrecorded when better update dies while %s",
     (step) =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
@@ -519,11 +519,11 @@ it.layer(NodeServices.layer)("nowo update launcher", (it) => {
             ...fs,
             writeFileString: (path, data, options) =>
               step === "recording" && path === launchersFile
-                ? Effect.die("nowo update was killed")
+                ? Effect.die("better update was killed")
                 : fs.writeFileString(path, data, options),
             rename: (from, to) =>
               step === "repointing" && to === launcher
-                ? Effect.die("nowo update was killed")
+                ? Effect.die("better update was killed")
                 : fs.rename(from, to),
           }),
           Effect.exit,
@@ -543,13 +543,13 @@ it.layer(NodeServices.layer)("nowo update launcher", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-update-" });
-      const newExe = path.join(root, "runtime/versions/2.0.0/nowo");
-      const copy = path.join(root, "copy/nowo");
-      const foreign = path.join(root, "foreign/nowo");
-      const elsewhere = path.join(root, "elsewhere/nowo");
-      const otherHome = path.join(root, "other/runtime/versions/1.0.0/nowo");
-      const otherLauncher = path.join(root, "other/bin/nowo");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-update-" });
+      const newExe = path.join(root, "runtime/versions/2.0.0/better");
+      const copy = path.join(root, "copy/better");
+      const foreign = path.join(root, "foreign/better");
+      const elsewhere = path.join(root, "elsewhere/better");
+      const otherHome = path.join(root, "other/runtime/versions/1.0.0/better");
+      const otherLauncher = path.join(root, "other/bin/better");
       for (const file of [newExe, copy, elsewhere, otherHome]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "");
@@ -577,25 +577,25 @@ it.layer(NodeServices.layer)("nowo update launcher", (it) => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const delimiter = (yield* HostProcess.Platform) === "win32" ? ";" : ":";
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-update-" });
-      const launcher = path.join(root, "bin/nowo");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-update-" });
+      const launcher = path.join(root, "bin/better");
       yield* fs.makeDirectory(path.dirname(launcher), { recursive: true });
       yield* fs.writeFileString(launcher, "", { mode: 0o755 });
 
       const bare = yield* resolveLauncherPath.pipe(
-        Effect.provideService(HostProcess.InvokedAs, "nowo"),
+        Effect.provideService(HostProcess.InvokedAs, "better"),
         Effect.provideService(HostProcess.Environment, {
           PATH: [path.join(root, "missing"), path.join(root, "bin")].join(delimiter),
         }),
         Effect.provideService(HostProcess.WorkingDirectory, root),
       );
       const relative = yield* resolveLauncherPath.pipe(
-        Effect.provideService(HostProcess.InvokedAs, "./bin/nowo"),
+        Effect.provideService(HostProcess.InvokedAs, "./bin/better"),
         Effect.provideService(HostProcess.Environment, { PATH: "" }),
         Effect.provideService(HostProcess.WorkingDirectory, root),
       );
       const absent = yield* resolveLauncherPath.pipe(
-        Effect.provideService(HostProcess.InvokedAs, "nowo"),
+        Effect.provideService(HostProcess.InvokedAs, "better"),
         Effect.provideService(HostProcess.Environment, { PATH: path.join(root, "missing") }),
         Effect.provideService(HostProcess.WorkingDirectory, root),
       );
@@ -625,21 +625,21 @@ const withoutTerminals = Effect.acquireRelease(
     }),
 );
 
-it.layer(NodeServices.layer)("nowo update with a background service", (it) => {
+it.layer(NodeServices.layer)("better update with a background service", (it) => {
   it.effect("names the version a service with a pending restart still runs", () =>
     Effect.gen(function* () {
       yield* withoutTerminals;
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo update " });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "better update " });
       const version = packageJson.version;
       const runtime = pinnedRuntimePaths(path, baseDir, version, "linux");
       yield* fs.makeDirectory(runtime.versionDir, { recursive: true });
       yield* fs.writeFileString(runtime.entryPath, "");
       yield* fs.writeFileString(runtime.sentinelPath, `${version}\n`);
-      const unitPath = path.join(baseDir, "nowocodexd.service");
+      const unitPath = path.join(baseDir, "bettercode.service");
       const logPath = path.join(baseDir, "boot-service.log");
-      // An earlier `nowo update` pointed the service at this version without restarting it.
+      // An earlier `better update` pointed the service at this version without restarting it.
       const service = Layer.mock(BootService.BootService, {
         status: Effect.succeed<BootService.BootServiceStatus>({
           supported: true,
@@ -698,7 +698,7 @@ it.layer(NodeServices.layer)("nowo update with a background service", (it) => {
 
       assert.include(
         output,
-        `Background service still running the version before ${version}. Run \`nowo service restart\` when you are ready to switch it to ${version}.`,
+        `Background service still running the version before ${version}. Run \`better service restart\` when you are ready to switch it to ${version}.`,
       );
       // The home holds a space, so the printed command is quoted to paste into a shell.
       assert.include(output, `  Run '${runtime.entryPath}'`);
@@ -709,20 +709,20 @@ it.layer(NodeServices.layer)("nowo update with a background service", (it) => {
   );
 });
 
-it.layer(NodeServices.layer)("nowo update with a service whose home it cannot read", (it) => {
+it.layer(NodeServices.layer)("better update with a service whose home it cannot read", (it) => {
   it.effect("says the service's home could not be determined, not that it serves another", () =>
     Effect.gen(function* () {
       yield* withoutTerminals;
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-update-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "better-update-" });
       const targetVersion = "99.0.0";
       const runtime = pinnedRuntimePaths(path, baseDir, targetVersion, "linux");
       yield* fs.makeDirectory(runtime.versionDir, { recursive: true });
       yield* fs.writeFileString(runtime.entryPath, "");
       yield* fs.writeFileString(runtime.sentinelPath, `${targetVersion}\n`);
-      const unitPath = path.join(baseDir, "nowocodexd.service");
-      // A unit that names no home Nowo Code can read, such as a quoted Environment= line.
+      const unitPath = path.join(baseDir, "bettercode.service");
+      // A unit that names no home Better Code can read, such as a quoted Environment= line.
       const service = Layer.mock(BootService.BootService, {
         status: Effect.succeed<BootService.BootServiceStatus>({
           supported: true,
@@ -775,10 +775,10 @@ it.layer(NodeServices.layer)("nowo update with a service whose home it cannot re
         ),
       );
 
-      assert.notInclude(output, "another Nowo home");
+      assert.notInclude(output, "another Better home");
       assert.include(
         output,
-        `A background service definition was found, but its Nowo home could not be determined, so it was left unchanged. Check ${unitPath}.`,
+        `A background service definition was found, but its Better home could not be determined, so it was left unchanged. Check ${unitPath}.`,
       );
     }).pipe(
       Effect.provideService(HostProcess.Platform, "linux"),
@@ -787,7 +787,7 @@ it.layer(NodeServices.layer)("nowo update with a service whose home it cannot re
   );
 });
 
-it.layer(NodeServices.layer)("nowo update checks the database before switching", (it) => {
+it.layer(NodeServices.layer)("better update checks the database before switching", (it) => {
   const preflightOutput = (stdout: string, code = 0) => ({
     stdout,
     stderr: code === 0 ? "" : "Unknown command: __service-preflight",
@@ -798,7 +798,7 @@ it.layer(NodeServices.layer)("nowo update checks the database before switching",
     stdoutInvalidUtf8: false,
     stderrInvalidUtf8: false,
   });
-  const blockedReason = "This database has migrations that nowo@0.1.8 does not know: 79_example.";
+  const blockedReason = "This database has migrations that better@0.1.8 does not know: 79_example.";
 
   it.effect.each([
     {
@@ -825,7 +825,7 @@ it.layer(NodeServices.layer)("nowo update checks the database before switching",
       launcherProtocol: 3,
       preflight: preflightOutput("", 1),
       failure:
-        "nowo@0.1.8 could not confirm it supports this database (its check exited with code 1), so nowo did not switch to it.",
+        "better@0.1.8 could not confirm it supports this database (its check exited with code 1), so better did not switch to it.",
     },
     {
       // Newer builds keep accepting the current launcher protocol, which may drop 3.
@@ -845,7 +845,7 @@ it.layer(NodeServices.layer)("nowo update checks the database before switching",
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-update-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "better-update-" });
       const databasePath = path.join(baseDir, "userdata", "statev2.sqlite");
       const runtime = pinnedRuntimePaths(path, baseDir, targetVersion, "linux");
       yield* fs.makeDirectory(runtime.versionDir, { recursive: true });
@@ -856,7 +856,7 @@ it.layer(NodeServices.layer)("nowo update checks the database before switching",
           supported: true,
           installed: false,
           current: false,
-          unitPath: path.join(baseDir, "nowocodexd.service"),
+          unitPath: path.join(baseDir, "bettercode.service"),
           logPath: path.join(baseDir, "boot-service.log"),
         }),
       });
@@ -869,7 +869,7 @@ it.layer(NodeServices.layer)("nowo update checks the database before switching",
           }
           // A target's --version always answers, whatever its database support.
           return input.args?.includes("--version") === true
-            ? Effect.succeed(preflightOutput(`nowo v${targetVersion}\n`))
+            ? Effect.succeed(preflightOutput(`better v${targetVersion}\n`))
             : unrelatedLsof.run(input);
         },
       });
@@ -921,13 +921,13 @@ it.layer(NodeServices.layer)("nowo update checks the database before switching",
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-update-404-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "better-update-404-" });
       const service = Layer.mock(BootService.BootService, {
         status: Effect.succeed<BootService.BootServiceStatus>({
           supported: true,
           installed: false,
           current: false,
-          unitPath: path.join(baseDir, "nowocodexd.service"),
+          unitPath: path.join(baseDir, "bettercode.service"),
           logPath: path.join(baseDir, "boot-service.log"),
         }),
       });
@@ -963,7 +963,7 @@ it.layer(NodeServices.layer)("nowo update checks the database before switching",
 
       assert.equal(
         error.message,
-        "No release archive was found for nowo@99.0.0. If it's behind auth, run `nowo update 99.0.0 --yes --github-token $(gh auth token)`.",
+        "No release archive was found for better@99.0.0. If it's behind auth, run `better update 99.0.0 --yes --github-token $(gh auth token)`.",
       );
     }).pipe(
       Effect.provideService(HostProcess.Platform, "linux"),
@@ -976,13 +976,13 @@ it.layer(NodeServices.layer)("nowo update checks the database before switching",
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-update-mirror-401-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "better-update-mirror-401-" });
       const service = Layer.mock(BootService.BootService, {
         status: Effect.succeed<BootService.BootServiceStatus>({
           supported: true,
           installed: false,
           current: false,
-          unitPath: path.join(baseDir, "nowocodexd.service"),
+          unitPath: path.join(baseDir, "bettercode.service"),
           logPath: path.join(baseDir, "boot-service.log"),
         }),
       });
@@ -1027,7 +1027,7 @@ it.layer(NodeServices.layer)("nowo update checks the database before switching",
       Effect.provideService(HostProcess.Environment, {
         PATH: "",
         GH_TOKEN: "gh-secret",
-        NOWOCODEXD_RELEASE_BASE_URL: "https://mirror.example.com/nowocodexd",
+        BETTERCODE_RELEASE_BASE_URL: "https://mirror.example.com/bettercode",
       }),
     ),
   );

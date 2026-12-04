@@ -91,7 +91,7 @@ fragment LinearPageInfo on PageInfo {
   endCursor
 }
 
-query NowoViewer {
+query BetterViewer {
   viewer {
     ...LinearUser
   }
@@ -107,7 +107,7 @@ query NowoViewer {
   }
 }
 
-query NowoIssues($first: Int!, $after: String, $filter: IssueFilter!, $orderBy: PaginationOrderBy!) {
+query BetterIssues($first: Int!, $after: String, $filter: IssueFilter!, $orderBy: PaginationOrderBy!) {
   issues(first: $first, after: $after, filter: $filter, orderBy: $orderBy) {
     nodes {
       ...LinearIssue
@@ -118,7 +118,7 @@ query NowoIssues($first: Int!, $after: String, $filter: IssueFilter!, $orderBy: 
   }
 }
 
-query NowoIssue($id: String!, $comments: Int!) {
+query BetterIssue($id: String!, $comments: Int!) {
   issue(id: $id) {
     ...LinearIssue
     description
@@ -183,7 +183,7 @@ query NowoIssue($id: String!, $comments: Int!) {
   }
 }
 
-query NowoComments($id: String!, $first: Int!, $after: String) {
+query BetterComments($id: String!, $first: Int!, $after: String) {
   issue(id: $id) {
     comments(first: $first, after: $after, orderBy: createdAt) {
       nodes {
@@ -196,7 +196,7 @@ query NowoComments($id: String!, $first: Int!, $after: String) {
   }
 }
 
-query NowoTeam($key: String!) {
+query BetterTeam($key: String!) {
   teams(first: 1, filter: { key: { eq: $key } }) {
     nodes {
       id
@@ -249,7 +249,7 @@ query NowoTeam($key: String!) {
   }
 }
 
-mutation NowoIssueCreate($input: IssueCreateInput!) {
+mutation BetterIssueCreate($input: IssueCreateInput!) {
   issueCreate(input: $input) {
     success
     issue {
@@ -259,31 +259,31 @@ mutation NowoIssueCreate($input: IssueCreateInput!) {
   }
 }
 
-mutation NowoIssueUpdate($id: String!, $input: IssueUpdateInput!) {
+mutation BetterIssueUpdate($id: String!, $input: IssueUpdateInput!) {
   issueUpdate(id: $id, input: $input) {
     success
   }
 }
 
-mutation NowoCommentCreate($input: CommentCreateInput!) {
+mutation BetterCommentCreate($input: CommentCreateInput!) {
   commentCreate(input: $input) {
     success
   }
 }
 
-mutation NowoReactionCreate($input: ReactionCreateInput!) {
+mutation BetterReactionCreate($input: ReactionCreateInput!) {
   reactionCreate(input: $input) {
     success
   }
 }
 
-mutation NowoReactionDelete($id: String!) {
+mutation BetterReactionDelete($id: String!) {
   reactionDelete(id: $id) {
     success
   }
 }
 
-query NowoIssueReactions($id: String!) {
+query BetterIssueReactions($id: String!) {
   issue(id: $id) {
     reactions {
       ...LinearReaction
@@ -291,7 +291,7 @@ query NowoIssueReactions($id: String!) {
   }
 }
 
-query NowoCommentReactions($id: String!) {
+query BetterCommentReactions($id: String!) {
   comment(id: $id) {
     issue {
       id

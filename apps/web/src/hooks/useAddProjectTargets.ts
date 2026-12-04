@@ -1,9 +1,6 @@
-import { canCreateProjectInEnvironment } from "@nowo-code-xd/client-runtime/operations/projects";
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
-import {
-  AuthSourceControlWriteScope,
-  resolveEnvironmentMachineKind,
-} from "@nowo-code-xd/contracts";
+import { canCreateProjectInEnvironment } from "@better-code/client-runtime/operations/projects";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/shell";
+import { AuthSourceControlWriteScope, resolveEnvironmentMachineKind } from "@better-code/contracts";
 
 import type { EnvironmentOption } from "../components/BranchToolbar.logic";
 import { useEnvironments } from "../state/environments";

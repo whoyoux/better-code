@@ -1,4 +1,4 @@
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Console from "effect/Console";
@@ -37,18 +37,18 @@ type Routes = Readonly<Record<Route, boolean>>;
 /** How other devices reach this machine now. */
 interface Setup {
   readonly service: BootService.BootServiceStatus;
-  /** Null in builds without Nowo Connect. Off when Nowo Connect revoked the link. */
+  /** Null in builds without Better Connect. Off when Better Connect revoked the link. */
   readonly connect: boolean | null;
-  /** Nowo Connect revoked the link; `nowo connect` links again. */
+  /** Better Connect revoked the link; `better connect` links again. */
   readonly connectRevoked: boolean;
   readonly lan: boolean;
-  /** An installed service with no NOWOCODEXD_LAN or NOWOCODEXD_HOST keeps the old default: on. */
+  /** An installed service with no BETTERCODE_LAN or BETTERCODE_HOST keeps the old default: on. */
   readonly lanFromOldDefault: boolean;
   readonly host: string | undefined;
 }
 
 /**
- * Nowo Connect is on when this CLI asked for a managed link, or when the desktop or
+ * Better Connect is on when this CLI asked for a managed link, or when the desktop or
  * web app made one: that saves the tunnel config but no CLI marker. Revoked is off.
  */
 export const connectEnabled = (link: {
@@ -65,7 +65,7 @@ const readSetup = Effect.fn("cli.up.read_setup")(function* () {
   const service = yield* (yield* BootService.BootService).status;
   const { entries } = yield* CliService.readServiceEnv(baseDir);
   // Parsed as the server parses it.
-  const lan = yield* Config.Boolean("NOWOCODEXD_LAN")
+  const lan = yield* Config.Boolean("BETTERCODE_LAN")
     .pipe(Config.option)
     .parse(ConfigProvider.fromEnv({ env: entries }));
   const secrets = yield* ServerSecretStore.ServerSecretStore;
@@ -87,14 +87,14 @@ const readSetup = Effect.fn("cli.up.read_setup")(function* () {
     connectRevoked,
     lan: Option.getOrElse(lan, () => servesThisHome),
     lanFromOldDefault:
-      Option.isNone(lan) && servesThisHome && entries.NOWOCODEXD_HOST === undefined,
-    host: entries.NOWOCODEXD_HOST,
+      Option.isNone(lan) && servesThisHome && entries.BETTERCODE_HOST === undefined,
+    host: entries.BETTERCODE_HOST,
   } satisfies Setup;
 });
 
 /**
- * The routes `nowo up` starts from. With no route flag it asks about every
- * route, starting a machine with no service from Nowo Connect. Any route flag
+ * The routes `better up` starts from. With no route flag it asks about every
+ * route, starting a machine with no service from Better Connect. Any route flag
  * means it asks nothing and keeps the routes not named as they are.
  */
 export const planRoutes = (
@@ -117,12 +117,12 @@ export const planRoutes = (
   };
 };
 
-/** A running service reads NOWOCODEXD_LAN and its Nowo Connect link only when it starts. */
+/** A running service reads BETTERCODE_LAN and its Better Connect link only when it starts. */
 const needsRestart = (before: Routes, after: Routes) =>
   after.lan !== before.lan || (after.connect && !before.connect);
 
 const CHOICES = {
-  connect: { title: "Nowo Connect", description: "Creates a tunnel to control your PC." },
+  connect: { title: "Better Connect", description: "Creates a tunnel to control your PC." },
   lan: { title: "Local network", description: "LAN and tailnet. Pairing code required." },
 } satisfies Record<Route, { readonly title: string; readonly description: string }>;
 
@@ -149,7 +149,7 @@ const formatSetup = (setup: Setup, hints: Hints) => {
   // This home's access settings reach no service, so only the service is shown.
   if (service.otherBaseDir !== undefined) {
     return [
-      `  ${"Service".padEnd(15)}installed for another Nowo home · ${service.otherBaseDir}`,
+      `  ${"Service".padEnd(15)}installed for another Better home · ${service.otherBaseDir}`,
       "",
       `Pass \`${BootService.formatBootServiceBaseDirOption(service.otherBaseDir)}\` to manage it.`,
     ].join("\n");
@@ -160,16 +160,16 @@ const formatSetup = (setup: Setup, hints: Hints) => {
       !service.supported
         ? "unavailable"
         : service.installed
-          ? `installed · nowo@${service.installedVersion ?? packageJson.version}`
+          ? `installed · better@${service.installedVersion ?? packageJson.version}`
           : "not installed",
     ],
     ...(setup.connect === null
       ? []
       : [
           [
-            "Nowo Connect",
+            "Better Connect",
             setup.connect
-              ? "on · your Nowo account"
+              ? "on · your Better account"
               : setup.connectRevoked
                 ? `off · link revoked. Run \`${hints.connect}\`.`
                 : "off",
@@ -178,7 +178,7 @@ const formatSetup = (setup: Setup, hints: Hints) => {
     [
       "Local network",
       setup.host !== undefined
-        ? `overridden · NOWOCODEXD_HOST=${setup.host}`
+        ? `overridden · BETTERCODE_HOST=${setup.host}`
         : setup.lanFromOldDefault
           ? "on · kept from an older install"
           : setup.lan
@@ -203,15 +203,15 @@ const formatSetup = (setup: Setup, hints: Hints) => {
 const formatNextSteps = (routes: Routes, serviceInstalled: boolean, hints: Hints) =>
   [
     ...(routes.connect
-      ? ["On your other device, sign in to Nowo Connect with the same account."]
+      ? ["On your other device, sign in to Better Connect with the same account."]
       : []),
     ...(routes.lan ? [`Run \`${hints.pair}\`. Use the code on your other device.`] : []),
     ...(routes.connect || routes.lan
       ? []
       : [
           serviceInstalled
-            ? "Remote access is off. Nowo Code still runs here in the background."
-            : `Remote access is off. Run \`${hints.run}\` to use Nowo Code here.`,
+            ? "Remote access is off. Better Code still runs here in the background."
+            : `Remote access is off. Run \`${hints.run}\` to use Better Code here.`,
         ]),
   ].join("\n");
 
@@ -242,7 +242,7 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
   if (before.connect === null && Option.getOrElse(flags.connect, () => false)) {
     return yield* new CliError.UserError({
       cause: "connect",
-      userMessage: "Nowo Connect is unavailable in this build.",
+      userMessage: "Better Connect is unavailable in this build.",
     });
   }
 
@@ -278,7 +278,7 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
       cause: "routes",
       userMessage: `No terminal. Choose access with ${
         before.connect === null ? "--lan" : "--connect or --lan"
-      }, or use --yes for the default. See \`nowo up --help\`.`,
+      }, or use --yes for the default. See \`better up --help\`.`,
     });
   }
   if (routes.connect && !current.connect) yield* requireConnectAllowed;
@@ -293,7 +293,7 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
     if (current.connect || before.connectRevoked) {
       yield* disconnectCloud({ clearAuthorization: false });
     }
-    if (current.lan) yield* CliService.writeServiceEnv(baseDir, { NOWOCODEXD_LAN: "false" });
+    if (current.lan) yield* CliService.writeServiceEnv(baseDir, { BETTERCODE_LAN: "false" });
     return yield* Console.log(formatNextSteps(routes, false, hints));
   }
   const { installedVersion } = before.service;
@@ -315,7 +315,7 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
     const confirmed = yield* Prompt.run(
       Prompt.Confirm({
         message: update
-          ? "Update and restart Nowo Code? Running agent turns will stop."
+          ? "Update and restart Better Code? Running agent turns will stop."
           : "Apply changes and restart? Running agent turns will stop.",
         initial: true,
       }),
@@ -330,7 +330,7 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
     });
     if (linked === null) return;
     yield* Console.log(
-      `✓ Signed in to Nowo Connect${linked.identity ? ` as ${linked.identity}` : ""}`,
+      `✓ Signed in to Better Connect${linked.identity ? ` as ${linked.identity}` : ""}`,
     );
   }
   // A running server unlinks live; when that fails, only a restart stops its tunnel.
@@ -338,15 +338,15 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
     !routes.connect && (current.connect || before.connectRevoked)
       ? (yield* disconnectCloud({ clearAuthorization: false })).status === "failed"
       : false;
-  const previousLan = (yield* CliService.readServiceEnv(baseDir)).entries.NOWOCODEXD_LAN;
-  // Also with no service manager: the file records the choice that `nowo status` shows.
-  yield* CliService.writeServiceEnv(baseDir, { NOWOCODEXD_LAN: String(routes.lan) });
+  const previousLan = (yield* CliService.readServiceEnv(baseDir)).entries.BETTERCODE_LAN;
+  // Also with no service manager: the file records the choice that `better status` shows.
+  yield* CliService.writeServiceEnv(baseDir, { BETTERCODE_LAN: String(routes.lan) });
   // When the service step fails, an installed service still runs with the old
   // value, so the file goes back to match it.
-  // A new Nowo Connect link is undone too, with any tunnel the failed start saved, so a
+  // A new Better Connect link is undone too, with any tunnel the failed start saved, so a
   // rerun sees it as a change and restarts. The sign-in stays.
   const restoreServiceEnv = before.service.installed
-    ? CliService.writeServiceEnv(baseDir, { NOWOCODEXD_LAN: previousLan }).pipe(
+    ? CliService.writeServiceEnv(baseDir, { BETTERCODE_LAN: previousLan }).pipe(
         Effect.andThen(
           !routes.connect || current.connect
             ? Effect.void
@@ -363,22 +363,22 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
     : Effect.void;
   if (before.host !== undefined) {
     yield* Console.warn(
-      `NOWOCODEXD_HOST=${before.host} in service.env overrides the network choice. Remove it to apply it.`,
+      `BETTERCODE_HOST=${before.host} in service.env overrides the network choice. Remove it to apply it.`,
     );
   }
 
   const printServeCommand = Effect.fn(function* (reason: string) {
     const { command } = yield* resolveHostCliCommand("serve", [
       ...baseDirArgs,
-      // Explicit either way, so a NOWOCODEXD_LAN in the shell cannot override the choice.
+      // Explicit either way, so a BETTERCODE_LAN in the shell cannot override the choice.
       routes.lan ? "--lan" : "--no-lan",
     ]);
     yield* Console.log(`${reason} Keep this command running:\n  ${command}`);
     // A host wins over --lan and --no-lan, as it does in service.env.
-    const shellHost = (yield* HostProcess.Environment).NOWOCODEXD_HOST;
+    const shellHost = (yield* HostProcess.Environment).BETTERCODE_HOST;
     if (shellHost !== undefined) {
       yield* Console.warn(
-        `NOWOCODEXD_HOST=${shellHost} in this shell overrides that choice. Unset it before you run the command.`,
+        `BETTERCODE_HOST=${shellHost} in this shell overrides that choice. Unset it before you run the command.`,
       );
     }
   });
@@ -387,10 +387,10 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
     yield* printServeCommand("Background service unavailable.");
   } else {
     if (newer) {
-      yield* Console.log(`Keeping installed service version nowo@${installedVersion}.`);
+      yield* Console.log(`Keeping installed service version better@${installedVersion}.`);
     }
     if (update && !interactive) {
-      yield* Console.log("Updating Nowo Code. Running agent turns will stop.");
+      yield* Console.log("Updating Better Code. Running agent turns will stop.");
     }
     const result = newer
       ? ({ changed: false } as const)
@@ -419,16 +419,16 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
         (yield* Prompt.run(
           Prompt.Confirm({
             message:
-              "The running service still has Nowo Connect on. Restart it? Running agent turns will stop.",
+              "The running service still has Better Connect on. Restart it? Running agent turns will stop.",
             initial: true,
           }),
         ).pipe(Effect.catchTags({ QuitError: () => Effect.succeed(false) })));
       if (!confirmed) {
         const { command } = yield* resolveHostCliCommand("service restart", baseDirArgs);
-        yield* Console.log(`Run \`${command}\` to turn Nowo Connect off.`);
+        yield* Console.log(`Run \`${command}\` to turn Better Connect off.`);
       } else {
         if (!interactive && !stopped) {
-          yield* Console.log("Restarting Nowo Code. Running agent turns will stop.");
+          yield* Console.log("Restarting Better Code. Running agent turns will stop.");
         }
         const outcome = yield* service.restart.pipe(Effect.tapError(() => rollBack));
         if (outcome === "queued") {
@@ -436,7 +436,7 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
         }
         if (outcome === "skipped") {
           yield* Console.log(
-            "The installed service was not restarted. Run `nowo service status` to see why.",
+            "The installed service was not restarted. Run `better service status` to see why.",
           );
         }
         started = outcome === "restarted";
@@ -460,7 +460,7 @@ export const upCommand = Command.make("up", {
   ...projectLocationFlags,
   connect: Flag.Boolean("connect").pipe(
     Flag.withDescription(
-      "Allow access through Nowo Connect with your Nowo account. Turn off with --no-connect.",
+      "Allow access through Better Connect with your Better account. Turn off with --no-connect.",
     ),
     Flag.optional,
   ),
@@ -472,23 +472,23 @@ export const upCommand = Command.make("up", {
   ),
   yes: Flag.Boolean("yes").pipe(
     Flag.withDescription(
-      "Ask nothing. Keep the access settings; a new machine gets Nowo Connect. A restart stops running agent turns.",
+      "Ask nothing. Keep the access settings; a new machine gets Better Connect. A restart stops running agent turns.",
     ),
     Flag.withDefault(false),
   ),
   headless: headlessFlag,
 }).pipe(
-  Command.withShortDescription("Set up remote access and the Nowo Code background service."),
+  Command.withShortDescription("Set up remote access and the Better Code background service."),
   Command.withDescription(
-    "Set up remote access and the Nowo Code background service. Access flags skip the question, and routes not named keep their settings. Without a terminal, a needed restart runs without asking and stops running agent turns.",
+    "Set up remote access and the Better Code background service. Access flags skip the question, and routes not named keep their settings. Without a terminal, a needed restart runs without asking and stops running agent turns.",
   ),
   Command.withExamples([
-    { command: "nowo up", description: "Choose remote access." },
-    { command: "nowo up --connect", description: "Turn on Nowo Connect. Keep other settings." },
-    { command: "nowo up --lan", description: "Allow LAN access with pairing codes." },
-    { command: "nowo up --no-lan", description: "Stop LAN access." },
-    { command: "nowo up --yes", description: "Take the defaults with no questions." },
-    { command: "nowo status --json", description: "Read the settings from a script." },
+    { command: "better up", description: "Choose remote access." },
+    { command: "better up --connect", description: "Turn on Better Connect. Keep other settings." },
+    { command: "better up --lan", description: "Allow LAN access with pairing codes." },
+    { command: "better up --no-lan", description: "Stop LAN access." },
+    { command: "better up --yes", description: "Take the defaults with no questions." },
+    { command: "better status --json", description: "Read the settings from a script." },
   ]),
   Command.withHandler((flags) => runCloudCommand(flags, setUp(flags), { quietLogs: true })),
 );
@@ -497,7 +497,7 @@ export const connectCommand = Command.make("connect", {
   ...projectLocationFlags,
   headless: headlessFlag,
 }).pipe(
-  Command.withDescription("Set up Nowo Connect for this machine. Same as `nowo up --connect`."),
+  Command.withDescription("Set up Better Connect for this machine. Same as `better up --connect`."),
   Command.withHandler((flags) =>
     runCloudCommand(
       flags,
@@ -508,7 +508,7 @@ export const connectCommand = Command.make("connect", {
   Command.withSubcommands(connectSubcommands),
 );
 
-/** `nowo status --json`, for scripts and agents. */
+/** `better status --json`, for scripts and agents. */
 const setupJson = (setup: Setup) =>
   JSON.stringify(
     {
@@ -539,15 +539,15 @@ export const statusCommand = Command.make("status", {
 }).pipe(
   Command.withDescription("Show service setup and remote access settings."),
   Command.withExamples([
-    { command: "nowo status", description: "Show the settings." },
-    { command: "nowo status --json", description: "Print them for scripts and agents." },
+    { command: "better status", description: "Show the settings." },
+    { command: "better status --json", description: "Print them for scripts and agents." },
   ]),
   Command.withHandler(
     Effect.fn("cli.status")(function* (flags) {
       const config = yield* resolveCliAuthConfig(flags, yield* GlobalFlag.LogLevel, {
         quietLogs: flags.json,
       });
-      // Only what readSetup reads: no database, unlike the Nowo Connect commands.
+      // Only what readSetup reads: no database, unlike the Better Connect commands.
       const setup = yield* readSetup().pipe(
         Effect.provide(
           Layer.merge(CliService.layer(config), ServerSecretStore.layer).pipe(

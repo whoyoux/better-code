@@ -1,6 +1,6 @@
 import { useId, type CSSProperties, type SVGProps } from "react";
 
-import type { ProviderIcon } from "@nowo-code-xd/provider-core/client";
+import type { ProviderIcon } from "@better-code/provider-core/client";
 
 import { cn } from "~/lib/utils";
 

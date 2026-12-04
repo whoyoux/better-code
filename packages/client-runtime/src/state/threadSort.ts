@@ -1,16 +1,16 @@
-import type { ProjectId } from "@nowo-code-xd/contracts";
+import type { ProjectId } from "@better-code/contracts";
 import type {
   SidebarProjectSortOrder,
   SidebarThreadSortOrder,
-} from "@nowo-code-xd/contracts/settings";
+} from "@better-code/contracts/settings";
 import {
   generateSpreadPinOrderKeys,
   LEADING_ORDER_TIER,
   pinOrderKeyBetween,
-} from "@nowo-code-xd/shared/pinOrderKey";
+} from "@better-code/shared/pinOrderKey";
 import type { EnvironmentThreadShell } from "./models.ts";
 
-export { generateSpreadPinOrderKeys, pinOrderKeyBetween } from "@nowo-code-xd/shared/pinOrderKey";
+export { generateSpreadPinOrderKeys, pinOrderKeyBetween } from "@better-code/shared/pinOrderKey";
 
 export interface ThreadSortInput {
   readonly createdAt: string;

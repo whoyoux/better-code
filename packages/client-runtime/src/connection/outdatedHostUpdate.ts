@@ -7,7 +7,7 @@ import {
   type ServerSelfUpdateInput,
   type ServerSelfUpdateResult,
   WS_METHODS,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -116,7 +116,7 @@ export const updateOutdatedHost = Effect.fn("clientRuntime.connection.updateOutd
       return yield* new OutdatedHostUpdateError({
         environmentId,
         ...translatableMessage(
-          msg`Update Nowo Code on ${{ host: descriptor.label }} manually; it cannot update itself.`,
+          msg`Update Better Code on ${{ host: descriptor.label }} manually; it cannot update itself.`,
         ),
       });
     }
@@ -239,7 +239,7 @@ export const updateOutdatedHost = Effect.fn("clientRuntime.connection.updateOutd
       return yield* new OutdatedHostUpdateError({
         environmentId,
         ...translatableMessage(
-          msg`${{ host: descriptor.label }} did not come back on a compatible Nowo Code version.`,
+          msg`${{ host: descriptor.label }} did not come back on a compatible Better Code version.`,
         ),
       });
     }

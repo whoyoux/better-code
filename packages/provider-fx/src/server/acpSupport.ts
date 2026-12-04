@@ -4,9 +4,9 @@ import {
   type ProviderOptionDescriptor,
   ProviderDriverKind,
   type RuntimeMode,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type { FxSettings } from "../settings.ts";
-import { getModelSelectionStringOptionValue } from "@nowo-code-xd/shared/model";
+import { getModelSelectionStringOptionValue } from "@better-code/shared/model";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -16,16 +16,16 @@ import type * as Scope from "effect/Scope";
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import * as AcpSessionRuntime from "@nowo-code-xd/provider-acp/server/AcpSessionRuntime";
-import { collectSessionConfigOptionValues } from "@nowo-code-xd/provider-acp/server/runtimeModel";
+import * as AcpSessionRuntime from "@better-code/provider-acp/server/AcpSessionRuntime";
+import { collectSessionConfigOptionValues } from "@better-code/provider-acp/server/runtimeModel";
 import {
   acpPermissionDisposition,
   type AcpPermissionDisposition,
-} from "@nowo-code-xd/provider-acp/server/clientPolicy";
-import type * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
+} from "@better-code/provider-acp/server/clientPolicy";
+import type * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
 
 export const FX_DRIVER_KIND = ProviderDriverKind.make("fx");
-/** Nowo's slug for "Default": the model `fx status` reports, never an fx model id. */
+/** Better's slug for "Default": the model `fx status` reports, never an fx model id. */
 export const FX_DEFAULT_MODEL_SLUG = "default";
 const FX_PROVIDER_CONFIG_ID = "provider";
 const FX_MODEL_CONFIG_ID = "model";

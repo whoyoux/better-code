@@ -1,4 +1,4 @@
-import { createEnvironmentCatalogAtoms } from "@nowo-code-xd/client-runtime/state/connections";
+import { createEnvironmentCatalogAtoms } from "@better-code/client-runtime/state/connections";
 
 import { connectionAtomRuntime } from "./runtime";
 

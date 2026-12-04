@@ -1,4 +1,4 @@
-import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@nowo-code-xd/contracts";
+import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@better-code/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

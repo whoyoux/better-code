@@ -1,5 +1,5 @@
-import { claimThreadOpen } from "@nowo-code-xd/client-runtime/state/thread-search";
-import { EnvironmentId, type ScopedThreadRef, ThreadId } from "@nowo-code-xd/contracts";
+import { claimThreadOpen } from "@better-code/client-runtime/state/thread-search";
+import { EnvironmentId, type ScopedThreadRef, ThreadId } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import { Atom } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";

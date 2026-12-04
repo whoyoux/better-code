@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 interface ReopenGate {
   readonly closed: Promise<void>;
@@ -19,10 +19,10 @@ declare global {
 test(
   "A browser tab finishing its reopen leaves the newer conversation on screen",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
-    const owner = await nowo.thread({ project, title: "Browser owner", messages: ["first"] });
-    await nowo.thread({
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
+    const owner = await better.thread({ project, title: "Browser owner", messages: ["first"] });
+    await better.thread({
       project,
       title: "Newer conversation",
       messages: ["Stay in this conversation"],
@@ -38,7 +38,7 @@ test(
       const setItem = Storage.prototype.setItem;
       Storage.prototype.setItem = function (key, value) {
         setItem.call(this, key, value);
-        if (key !== "nowocodexd:closed-views:v2") return;
+        if (key !== "bettercode:closed-views:v2") return;
         const hasBrowser = value.includes('"kind":"browser"');
         if (hasBrowser) closed.resolve();
         else if (hasClosedBrowser) restored.resolve();
@@ -73,7 +73,7 @@ test(
       };
     });
 
-    await nowo.open(owner);
+    await better.open(owner);
     await screen.getByRole("button", "Toggle right panel").tap();
     await screen.getByRole("button", "Browser B").tap();
     await screen.getByRole("button", "Close Browser", { exact: true }).tap();

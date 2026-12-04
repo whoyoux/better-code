@@ -2,13 +2,13 @@ import type {
   ProviderApprovalOption,
   ProviderUserInputAnswers,
   UserInputQuestion,
-} from "@nowo-code-xd/contracts";
-import { isWorkspaceImagePreviewPath } from "@nowo-code-xd/shared/filePreview";
-import { resolveNowoMcpToolId } from "@nowo-code-xd/shared/nowoMcpToolPresentation";
+} from "@better-code/contracts";
+import { isWorkspaceImagePreviewPath } from "@better-code/shared/filePreview";
+import { resolveBetterMcpToolId } from "@better-code/shared/betterMcpToolPresentation";
 import {
   MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH,
   MAX_TOOL_OUTPUT_IMAGES,
-} from "@nowo-code-xd/shared/toolOutput";
+} from "@better-code/shared/toolOutput";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
@@ -18,13 +18,13 @@ import * as AcpWireSchema from "effect-acp/schema-v1";
 import {
   ACP_RAW_INPUT_PATH_KEYS,
   acpChangedPathsOfToolCall,
-} from "@nowo-code-xd/provider-acp/server/clientPolicy";
-import type { AcpAdapterV2Flavor } from "@nowo-code-xd/provider-acp/server/adapter";
-import { parseElicitationForm } from "@nowo-code-xd/provider-acp/server/elicitationForm";
+} from "@better-code/provider-acp/server/clientPolicy";
+import type { AcpAdapterV2Flavor } from "@better-code/provider-acp/server/adapter";
+import { parseElicitationForm } from "@better-code/provider-acp/server/elicitationForm";
 import {
   extractMcpToolCallIdentity,
   type AcpToolCallState,
-} from "@nowo-code-xd/provider-acp/server/runtimeModel";
+} from "@better-code/provider-acp/server/runtimeModel";
 
 import {
   ANTIGRAVITY_EDIT_DIFF_OMITTED,
@@ -418,7 +418,7 @@ function antigravityClientReadPath(update: {
 
 /**
  * The agent never completes a subagent's `client_view_file` call, then fails every open call
- * with the next unrelated step error. Report reads Nowo served as completed instead.
+ * with the next unrelated step error. Report reads Better served as completed instead.
  */
 export function makeAntigravityReadRepair() {
   type Outcome = "served" | "refused";
@@ -436,7 +436,7 @@ export function makeAntigravityReadRepair() {
     },
     /**
      * Each `fs/read_text_file` request answers the oldest open read of its path, in order.
-     * Returns the call a served read completes, so Nowo can report it without waiting.
+     * Returns the call a served read completes, so Better can report it without waiting.
      */
     attempted: (path: string, served: boolean) => {
       const outcome = served ? "served" : "refused";
@@ -517,11 +517,11 @@ function stripAntigravityToolSummary(value: unknown): unknown {
 }
 
 /**
- * agy adds its own `toolSummary` to MCP call arguments. Nowo records its MCP results under the
+ * agy adds its own `toolSummary` to MCP call arguments. Better records its MCP results under the
  * arguments it received, so the summary is dropped before the shared adapter matches them.
- * Untitled updates cannot be identified and are stripped too; titled non-Nowo calls keep it.
+ * Untitled updates cannot be identified and are stripped too; titled non-Better calls keep it.
  */
-function withoutNowoMcpToolSummary(
+function withoutBetterMcpToolSummary(
   update: Extract<
     EffectAcpSchema.SessionNotification["update"],
     { readonly sessionUpdate: "tool_call" | "tool_call_update" }
@@ -541,7 +541,7 @@ function withoutNowoMcpToolSummary(
     });
     if (
       identity === undefined ||
-      resolveNowoMcpToolId(`${identity.server}.${identity.tool}`) === null
+      resolveBetterMcpToolId(`${identity.server}.${identity.tool}`) === null
     ) {
       return rawInput;
     }
@@ -550,7 +550,7 @@ function withoutNowoMcpToolSummary(
 }
 
 /** Stands in for a content entry the size limits removed or cut, so its paths read as unknown. */
-const UNREAD_TOOL_CONTENT = { type: "_nowo_unknown", originalType: "unread", raw: null } as const;
+const UNREAD_TOOL_CONTENT = { type: "_better_unknown", originalType: "unread", raw: null } as const;
 
 function namesSamePaths(
   sent: { readonly content: ReadonlyArray<unknown> },
@@ -605,7 +605,7 @@ export function normalizeAntigravitySessionUpdate(
         ? {
             rawInput: withSentRawInputPaths(
               update.rawInput,
-              sanitizeAntigravityToolPayload(withoutNowoMcpToolSummary(update)),
+              sanitizeAntigravityToolPayload(withoutBetterMcpToolSummary(update)),
             ),
           }
         : {}),

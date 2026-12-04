@@ -1,11 +1,11 @@
-import { expandHomePath } from "@nowo-code-xd/provider-core/server/pathExpansion";
+import { expandHomePath } from "@better-code/provider-core/server/pathExpansion";
 import {
   totalTokens,
   type ProviderUsageReader,
   type UsageRecord,
-} from "@nowo-code-xd/provider-core/server/usage";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as NodeSqliteClient from "@nowo-code-xd/shared/nodeSqliteClient";
+} from "@better-code/provider-core/server/usage";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as NodeSqliteClient from "@better-code/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

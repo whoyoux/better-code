@@ -1,4 +1,4 @@
-import { recognizeRemoteWith } from "@nowo-code-xd/source-control-core/shared/definition";
+import { recognizeRemoteWith } from "@better-code/source-control-core/shared/definition";
 import { describe, expect, it } from "vite-plus/test";
 
 import { canonicalizePullRequestUrl, definition, parsePullRequestUrl } from "./definition.ts";
@@ -52,11 +52,11 @@ describe("GitCafe change request URLs", () => {
 
   it("reads its canonical /pull/ path and the older /pulls/ path on its own hosts", () => {
     for (const path of ["pull", "pulls"]) {
-      expect(parse(`https://git.cafe/PingDotGG/NowoCode/${path}/23897`), path).toEqual({
+      expect(parse(`https://git.cafe/PingDotGG/BetterCode/${path}/23897`), path).toEqual({
         host: "git.cafe",
-        repository: "whoyoux/nowo-code-xd",
+        repository: "whoyoux/better-code",
         number: 23897,
-        repositoryUrl: "https://git.cafe/PingDotGG/NowoCode",
+        repositoryUrl: "https://git.cafe/PingDotGG/BetterCode",
       });
     }
     expect(parse("https://staging.git.cafe/team/repo/pull/7/files")).toMatchObject({
@@ -70,9 +70,9 @@ describe("GitCafe change request URLs", () => {
     for (const url of [
       "https://github.com/team/repo/pull/7",
       "https://forge.example/team/repo/pulls/7",
-      "https://git.cafe/whoyoux/nowo-code-xd/issues/23897",
-      "https://git.cafe/whoyoux/nowo-code-xd/pull/abc",
-      "https://git.cafe/whoyoux/nowo-code-xd",
+      "https://git.cafe/whoyoux/better-code/issues/23897",
+      "https://git.cafe/whoyoux/better-code/pull/abc",
+      "https://git.cafe/whoyoux/better-code",
     ]) {
       expect(parse(url), url).toBeNull();
     }

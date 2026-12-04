@@ -13,19 +13,19 @@ import {
   type SecretRequestItem,
   type SecretRequestReply,
   type SecretRequestSource,
-} from "@nowo-code-xd/client-runtime/secret-request";
+} from "@better-code/client-runtime/secret-request";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import {
   AuthProvidersManageScope,
   type EnvironmentId,
   type OrchestrationV2ProjectedTurnItem,
   type SecretProviderId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { useAtomValue } from "@effect/atom-react";
-import { hasFeatureFlag } from "@nowo-code-xd/client-runtime/state/server";
+import { hasFeatureFlag } from "@better-code/client-runtime/state/server";
 import { T, useGT, useMessages, Var } from "gt-react";
 import {
   CheckIcon,

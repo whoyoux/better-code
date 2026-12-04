@@ -2,14 +2,14 @@
 // The DOM lib types the function this scenario runs in the page.
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 const FILE = "reports/100% #1? draft.md";
 
 test(
   "A relative Codex citation whose name has % # ? opens its file",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
+  async ({ better, app, browser, screen }) => {
     // The editor renders in a shadow root that locators do not reach.
     const editorText = () =>
       browser.evaluate(() => {
@@ -20,14 +20,14 @@ test(
         return null;
       });
 
-    const project = await nowo.project("demo", { [FILE]: "Title\nQuarterly draft body\n" });
+    const project = await better.project("demo", { [FILE]: "Title\nQuarterly draft body\n" });
     // User messages render Codex directives through the same Markdown pipeline as replies.
-    const thread = await nowo.thread({
+    const thread = await better.thread({
       project,
       title: "Citation",
       messages: [`See :codex-file-citation{path="${FILE}" line_range_start="2"}`],
     });
-    await nowo.open(thread);
+    await better.open(thread);
     // A message sent through the CLI shows collapsed under its sender.
     await screen.getByRole("button", /^Agent See/).tap();
 

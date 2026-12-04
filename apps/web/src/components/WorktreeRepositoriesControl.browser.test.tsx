@@ -1,5 +1,5 @@
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
-import { EnvironmentId, ProjectId } from "@nowo-code-xd/contracts";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/shell";
+import { EnvironmentId, ProjectId } from "@better-code/contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 

@@ -13,11 +13,11 @@ const repoRoot = NodePath.resolve(desktopDir, "..", "..");
 const devBundleIdSuffix = NodePath.basename(repoRoot)
   .toLowerCase()
   .replaceAll(/[^a-z0-9]+/g, "");
-const APP_DISPLAY_NAME = isDevelopment ? "Nowo Code (Dev)" : "Nowo Code";
+const APP_DISPLAY_NAME = isDevelopment ? "Better Code (Dev)" : "Better Code";
 const APP_BUNDLE_ID = isDevelopment
-  ? `dev.whxx.nowocodexd.dev.${devBundleIdSuffix || "local"}`
-  : "dev.whxx.nowocodexd";
-const APP_PROTOCOL_SCHEMES = isDevelopment ? ["nowocodexd-dev"] : ["nowocodexd"];
+  ? `dev.whxx.bettercode.dev.${devBundleIdSuffix || "local"}`
+  : "dev.whxx.bettercode";
+const APP_PROTOCOL_SCHEMES = isDevelopment ? ["bettercode-dev"] : ["bettercode"];
 const LAUNCHER_VERSION = 20;
 const developmentMacIconPngPath = NodePath.join(
   repoRoot,
@@ -26,7 +26,7 @@ const developmentMacIconPngPath = NodePath.join(
   "blueprint-macos-1024.png",
 );
 const productionMacIconPngPath = NodePath.join(repoRoot, "assets", "prod", "black-macos-1024.png");
-// oxlint-disable-next-line nowocodexd/no-global-process-runtime -- Standalone launcher script has no Effect runtime.
+// oxlint-disable-next-line bettercode/no-global-process-runtime -- Standalone launcher script has no Effect runtime.
 const hostPlatform = NodeOS.platform();
 
 function setPlistString(plistPath, key, value) {
@@ -109,14 +109,14 @@ function shellSingleQuote(value) {
 export function makeDevelopmentEnvironmentScript(environment) {
   const envEntries = [
     ["VITE_DEV_SERVER_URL", environment.VITE_DEV_SERVER_URL],
-    ["NOWOCODEXD_PORT", environment.NOWOCODEXD_PORT],
-    ["NOWOCODEXD_HOME", environment.NOWOCODEXD_HOME],
-    ["NOWOCODEXD_COMMIT_HASH", environment.NOWOCODEXD_COMMIT_HASH],
-    ["NOWOCODEXD_OTLP_TRACES_URL", environment.NOWOCODEXD_OTLP_TRACES_URL],
-    ["NOWOCODEXD_OTLP_EXPORT_INTERVAL_MS", environment.NOWOCODEXD_OTLP_EXPORT_INTERVAL_MS],
-    ["NOWOCODEXD_OTLP_HEADERS", environment.NOWOCODEXD_OTLP_HEADERS],
-    ["NOWOCODEXD_OTLP_PROTOCOL", environment.NOWOCODEXD_OTLP_PROTOCOL],
-    ["NOWOCODEXD_DESKTOP_APP_USER_MODEL_ID", APP_BUNDLE_ID],
+    ["BETTERCODE_PORT", environment.BETTERCODE_PORT],
+    ["BETTERCODE_HOME", environment.BETTERCODE_HOME],
+    ["BETTERCODE_COMMIT_HASH", environment.BETTERCODE_COMMIT_HASH],
+    ["BETTERCODE_OTLP_TRACES_URL", environment.BETTERCODE_OTLP_TRACES_URL],
+    ["BETTERCODE_OTLP_EXPORT_INTERVAL_MS", environment.BETTERCODE_OTLP_EXPORT_INTERVAL_MS],
+    ["BETTERCODE_OTLP_HEADERS", environment.BETTERCODE_OTLP_HEADERS],
+    ["BETTERCODE_OTLP_PROTOCOL", environment.BETTERCODE_OTLP_PROTOCOL],
+    ["BETTERCODE_DESKTOP_APP_USER_MODEL_ID", APP_BUNDLE_ID],
   ].filter((entry) => typeof entry[1] === "string" && entry[1].trim().length > 0);
   return [
     ...envEntries.map(
@@ -136,7 +136,7 @@ export function makeDevelopmentLauncherScript({
   return [
     "#!/bin/sh",
     `if [ -f ${shellSingleQuote(environmentFilePath)} ]; then . ${shellSingleQuote(environmentFilePath)}; fi`,
-    `exec ${shellSingleQuote(electronBinaryPath)} --nowocodexd-dev-root=${shellSingleQuote(desktopRoot)} ${shellSingleQuote(mainEntryPath)} "$@"`,
+    `exec ${shellSingleQuote(electronBinaryPath)} --bettercode-dev-root=${shellSingleQuote(desktopRoot)} ${shellSingleQuote(mainEntryPath)} "$@"`,
     "",
   ].join("\n");
 }
@@ -268,8 +268,9 @@ function resolveMacBundleInfoPlistStrings(executableName) {
     CFBundleExecutable: executableName,
     CFBundleIconFile: "icon.icns",
     NSScreenCaptureUsageDescription:
-      "Nowo Code captures the active window when you use the snapshot shortcut.",
-    NSDocumentsFolderUsageDescription: "Nowo Code reads project files you open in the desktop app.",
+      "Better Code captures the active window when you use the snapshot shortcut.",
+    NSDocumentsFolderUsageDescription:
+      "Better Code reads project files you open in the desktop app.",
   };
 }
 

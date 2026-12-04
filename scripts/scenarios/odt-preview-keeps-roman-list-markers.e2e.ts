@@ -1,12 +1,12 @@
 import { expect } from "e2e";
 import JSZip from "jszip";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "An ODT preview keeps a list's uppercase Roman numeral markers",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
+  async ({ better, app, browser, screen }) => {
     const document = await new JSZip()
       .file("mimetype", "application/vnd.oasis.opendocument.text", { compression: "STORE" })
       .file(
@@ -24,13 +24,13 @@ test(
         </office:document-content>`,
       )
       .generateAsync({ type: "uint8array" });
-    const project = await nowo.project("demo", { "procedure.odt": document });
-    const thread = await nowo.thread({
+    const project = await better.project("demo", { "procedure.odt": document });
+    const thread = await better.thread({
       project,
       title: "Review the procedure",
       messages: ["Start"],
     });
-    await nowo.open(thread);
+    await better.open(thread);
     await screen.getByText("fixture turn complete", { exact: false }).waitFor();
     await browser.keyboard.press("Control+p");
     await screen.getByPlaceholder("Search files…").fill("procedure.odt");

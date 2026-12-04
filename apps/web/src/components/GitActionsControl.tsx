@@ -1,5 +1,5 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
-import { sourceControlInstallHintText } from "@nowo-code-xd/client-runtime/contract-labels";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
+import { sourceControlInstallHintText } from "@better-code/client-runtime/contract-labels";
 import { msg, T, useGT, useMessages, Var, select } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
 import { changeRequestTermKind } from "./pullRequest/changeRequestTerm";
@@ -12,11 +12,11 @@ import {
   type ProjectId,
   type ScopedThreadRef,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import type {
   GitStackedAction,
   SourceControlCloneProtocol,
@@ -24,7 +24,7 @@ import type {
   SourceControlPublishRepositoryResult,
   SourceControlRepositoryVisibility,
   VcsStatusResult,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import * as Option from "effect/Option";
 import { memo, useEffect, useEffectEvent, useId, useRef, useState } from "react";
@@ -108,7 +108,7 @@ import { reviewEnvironment } from "~/state/review";
 import {
   branchChangesStatusRevision,
   revisionedQuery,
-} from "@nowo-code-xd/client-runtime/state/revisionedQuery";
+} from "@better-code/client-runtime/state/revisionedQuery";
 import {
   selectThreadBranchBaseRef,
   useDiffPanelSessionStore,
@@ -134,10 +134,10 @@ import { getSourceControlPresentation, sourceControlIcon } from "~/sourceControl
 import {
   isSourceControlProviderOffered,
   type OfferedSourceControlProviders,
-} from "@nowo-code-xd/client-runtime/operations/projects";
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
-import { scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
-import { formatDiffCount } from "@nowo-code-xd/client-runtime/diff-count";
+} from "@better-code/client-runtime/operations/projects";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
+import { scopeProjectRef } from "@better-code/client-runtime/environment";
+import { formatDiffCount } from "@better-code/client-runtime/diff-count";
 import { ChangeBreakdownGrid } from "./pullRequest/ChangeBreakdownGrid";
 import { useOpenLink } from "~/browser/useOpenLink";
 
@@ -2152,7 +2152,7 @@ export default function ThreadGitActionsControl({
   );
   const isProjectCloning = activeProjectClone !== null && activeProjectClone.phase !== "done";
 
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- persists the draft thread branch when the live git status subscription reports a different branch
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- persists the draft thread branch when the live git status subscription reports a different branch
   useEffect(() => {
     if (isGitActionRunning || isSelectingWorktreeBase || activeServerThread || isProjectCloning) {
       return;

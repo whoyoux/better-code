@@ -1,19 +1,19 @@
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import { deriveThreadQueueWorkflowState } from "@nowo-code-xd/client-runtime/state/thread-workflows";
+} from "@better-code/client-runtime/state/runtime";
+import { deriveThreadQueueWorkflowState } from "@better-code/client-runtime/state/thread-workflows";
 import {
   assistantCitationsToPlainText,
   collectAssistantCitations,
-} from "@nowo-code-xd/shared/assistantCitations";
-import { isSlashCommand } from "@nowo-code-xd/shared/composerTrigger";
+} from "@better-code/shared/assistantCitations";
+import { isSlashCommand } from "@better-code/shared/composerTrigger";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@nowo-code-xd/shared/composerContextReferences";
-import { composerFileLinksToPlainText } from "@nowo-code-xd/shared/composerInlineTokens";
+} from "@better-code/shared/composerContextReferences";
+import { composerFileLinksToPlainText } from "@better-code/shared/composerInlineTokens";
 import {
   parseGoalCommand,
   type ChatAttachment as ContractChatAttachment,
@@ -21,8 +21,8 @@ import {
   type MessageId,
   type RunId,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
-import { resolveUserMessagePresentation } from "@nowo-code-xd/client-runtime/user-message";
+} from "@better-code/contracts";
+import { resolveUserMessagePresentation } from "@better-code/client-runtime/user-message";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowUpIcon,
@@ -35,7 +35,7 @@ import {
 } from "lucide-react";
 import * as DateTime from "effect/DateTime";
 import { msg, T, useGT, useMessages, plural, part } from "gt-react";
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { useId, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
 
 import { useAssetUrls } from "../../assets/assetUrls";
@@ -50,7 +50,7 @@ import { Button, InlineButton } from "../ui/button";
 import { toastManager } from "../ui/toast";
 import { m } from "../../i18n/messages";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
-import type { TimestampFormat } from "@nowo-code-xd/contracts/settings";
+import type { TimestampFormat } from "@better-code/contracts/settings";
 import { AssistantCitationChip } from "./AssistantCitationChip";
 import { GuestMessageName } from "./guestMessageStyle";
 import { TimelineRowTimestamp } from "./TimelineRowParts";
@@ -546,9 +546,9 @@ function QueuedMessage(props: {
 
   return (
     <>
-      {attribution === "nowocodexd" ? (
+      {attribution === "bettercode" ? (
         <p className="me-1 text-2xs text-muted-foreground/70">
-          <T>Sent by Nowo Code</T>
+          <T>Sent by Better Code</T>
         </p>
       ) : null}
       {presentation?.guestName === undefined ? null : (

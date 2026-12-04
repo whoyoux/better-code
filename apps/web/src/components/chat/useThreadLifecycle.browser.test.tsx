@@ -1,7 +1,7 @@
 import * as Cause from "effect/Cause";
-import { scopedThreadKey, scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@nowo-code-xd/client-runtime/state/shell";
-import { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
+import { scopedThreadKey, scopeThreadRef } from "@better-code/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@better-code/client-runtime/state/shell";
+import { EnvironmentId, ThreadId } from "@better-code/contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 

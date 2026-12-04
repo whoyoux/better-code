@@ -4,8 +4,8 @@ import {
   ProviderDriverKind,
   type ModelSelection,
   type ServerProvider,
-} from "@nowo-code-xd/contracts";
-import type { ProviderInstance } from "@nowo-code-xd/provider-core/server/driver";
+} from "@better-code/contracts";
+import type { ProviderInstance } from "@better-code/provider-core/server/driver";
 import * as ProviderInstallationGate from "../provider/ProviderInstallationGate.ts";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
 import * as ServerSettings from "../serverSettings.ts";
@@ -21,17 +21,17 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
-import { createModelSelection } from "@nowo-code-xd/shared/model";
+import { createModelSelection } from "@better-code/shared/model";
 import { expect } from "vite-plus/test";
 
-import { CodexSettings, ProviderInstanceId } from "@nowo-code-xd/contracts";
+import { CodexSettings, ProviderInstanceId } from "@better-code/contracts";
 
 import * as ServerConfig from "../config.ts";
 import { makeProcessProbe, processProbeSource } from "../testUtils/processProbe.ts";
 import * as TextGeneration from "./TextGeneration.ts";
 import * as TextGenerators from "./TextGenerators.ts";
 import { makeCodexTextGeneration } from "./CodexTextGeneration.ts";
-import { writeFakeCli } from "@nowo-code-xd/provider-testing/fakeCli";
+import { writeFakeCli } from "@better-code/provider-testing/fakeCli";
 const decodeCodexSettings = Schema.decodeSync(CodexSettings);
 
 const DEFAULT_TEST_MODEL_SELECTION = createModelSelection(
@@ -40,7 +40,7 @@ const DEFAULT_TEST_MODEL_SELECTION = createModelSelection(
 );
 
 const layerCodexTextGenerationTest = ServerConfig.ServerConfig.layerTest(process.cwd(), {
-  prefix: "nowocodexd-codex-text-generation-test-",
+  prefix: "bettercode-codex-text-generation-test-",
 }).pipe(Layer.provideMerge(NodeServices.layer));
 
 interface FakeCodexInput {
@@ -217,7 +217,7 @@ function withFakeCodexEnv<A, E, R>(
 ) {
   return Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
-    const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowocodexd-codex-text-" });
+    const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: "bettercode-codex-text-" });
     const codexPath = yield* makeFakeCodexBinary(tempDir, input);
     const config = decodeCodexSettings({
       binaryPath: codexPath,
@@ -425,11 +425,11 @@ it.layer(layerCodexTextGenerationTest)("CodexTextGeneration", (it) => {
     withFakeCodexEnv(
       {
         output: JSON.stringify({ title: "Remove default shapes" }),
-        launchArgs: `-c 'mcp_servers.nowo-code.url="http://127.0.0.1:1/mcp"' -c 'mcp_servers.nowo-code.enabled=true'`,
-        mcpServers: [{ name: "nowo-code", enabled: true }],
-        requireMcpServersOff: ["nowo-code"],
+        launchArgs: `-c 'mcp_servers.better-code.url="http://127.0.0.1:1/mcp"' -c 'mcp_servers.better-code.enabled=true'`,
+        mcpServers: [{ name: "better-code", enabled: true }],
+        requireMcpServersOff: ["better-code"],
         requireArg:
-          "--config features.apps=false --config mcp_servers.nowo-code.enabled=false --ephemeral",
+          "--config features.apps=false --config mcp_servers.better-code.enabled=false --ephemeral",
       },
       (textGeneration) =>
         Effect.gen(function* () {
@@ -574,9 +574,9 @@ it.layer(layerCodexTextGenerationTest)("CodexTextGeneration", (it) => {
     ),
   );
 
-  it.effect("identifies codex exec as Nowo Code", () =>
+  it.effect("identifies codex exec as Better Code", () =>
     withFakeCodexEnv(
-      { output: JSON.stringify({ title: "Live title" }), requireOriginator: "Nowo Code" },
+      { output: JSON.stringify({ title: "Live title" }), requireOriginator: "Better Code" },
       (textGeneration) =>
         Effect.gen(function* () {
           const result = yield* textGeneration.generateThreadTitle({

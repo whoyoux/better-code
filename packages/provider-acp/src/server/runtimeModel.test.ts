@@ -137,7 +137,7 @@ describe("AcpRuntimeModel", () => {
     } as EffectAcpSchema.InitializeResponse);
 
     expect(response.modes).toBeUndefined();
-    expect(response._meta).toMatchObject({ nowoSessionLoadReady: "replay_idle" });
+    expect(response._meta).toMatchObject({ betterSessionLoadReady: "replay_idle" });
   });
 
   it("keeps initialize mode state whose modes have null descriptions", () => {
@@ -765,7 +765,10 @@ describe("AcpRuntimeModel", () => {
       { locations: [...inside, {}] },
       { locations: inside, rawInput: { path: 7 } },
       { locations: inside, content: [{ type: "diff", changes: [{ operation: "_swap" }] }] },
-      { locations: inside, content: [{ type: "_nowo_unknown", originalType: "_patch", raw: {} }] },
+      {
+        locations: inside,
+        content: [{ type: "_better_unknown", originalType: "_patch", raw: {} }],
+      },
     ]) {
       const tracked = trackedToolCall(update);
       // The card still lists the paths it can show.
@@ -1274,7 +1277,7 @@ describe("AcpRuntimeModel", () => {
   it("turns future ACP content and session updates into explicit placeholders", () => {
     expect(
       acpContentBlockDisplayText({
-        type: "_nowo_unknown",
+        type: "_better_unknown",
         originalType: "chart",
         raw: { type: "chart", points: [] },
       }),
@@ -1284,7 +1287,7 @@ describe("AcpRuntimeModel", () => {
       parseSessionUpdateEvent({
         sessionId: "session-1",
         update: {
-          sessionUpdate: "_nowo_unknown",
+          sessionUpdate: "_better_unknown",
           originalSessionUpdate: "timeline_update",
           raw: { sessionUpdate: "timeline_update", entries: [] },
         },
@@ -1626,14 +1629,14 @@ describe("extractMcpToolCallIdentity", () => {
       sessionUpdate: "tool_call",
       toolCallId: "exec-f4591587-0754-4bb4-990b-f2767894ba93",
       kind: "execute",
-      title: "mcp.nowo-code.orchestrator_capabilities",
+      title: "mcp.better-code.orchestrator_capabilities",
       status: "in_progress",
-      rawInput: { server: "nowo-code", tool: "orchestrator_capabilities", arguments: {} },
+      rawInput: { server: "better-code", tool: "orchestrator_capabilities", arguments: {} },
       _meta: { is_mcp_tool_call: true },
     });
 
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "nowo-code",
+      server: "better-code",
       tool: "orchestrator_capabilities",
     });
   });
@@ -1660,7 +1663,7 @@ describe("extractMcpToolCallIdentity", () => {
     });
   });
 
-  it("recovers Nowo identity from acp-mcp-call fallback commands", () => {
+  it("recovers Better identity from acp-mcp-call fallback commands", () => {
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
       toolCallId: "exec-1",
@@ -1672,19 +1675,19 @@ describe("extractMcpToolCallIdentity", () => {
     expect(
       extractMcpToolCallIdentity(toolCall, {
         embeddedTerminalCommands: [
-          '/usr/bin/node /srv/nowo/bin.ts acp-mcp-call delegate_task {"task":"x"}',
+          '/usr/bin/node /srv/better/bin.ts acp-mcp-call delegate_task {"task":"x"}',
         ],
       }),
-    ).toEqual({ server: "nowo-code", tool: "delegate_task", input: { task: "x" } });
+    ).toEqual({ server: "better-code", tool: "delegate_task", input: { task: "x" } });
   });
 
-  it("recovers Nowo identity from pi-acp title-only fallback execs", () => {
+  it("recovers Better identity from pi-acp title-only fallback execs", () => {
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
       toolCallId: "call_JdxnvzjHHrbvyASTLVekLYWV|fc_08f5a805a7159aa6016a7ec4afad548191",
       kind: "execute",
       title:
-        '"$NOWO_ACP_MCP_NODE" "$NOWO_ACP_MCP_ENTRYPOINT" acp-mcp-call orchestrator_capabilities \'{}\'',
+        '"$BETTER_ACP_MCP_NODE" "$BETTER_ACP_MCP_ENTRYPOINT" acp-mcp-call orchestrator_capabilities \'{}\'',
       status: "in_progress",
       rawInput: null,
       content: [
@@ -1697,18 +1700,18 @@ describe("extractMcpToolCallIdentity", () => {
 
     expect(toolCall.title).toBe("Ran command");
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "nowo-code",
+      server: "better-code",
       tool: "orchestrator_capabilities",
       input: {},
     });
   });
 
-  it("recovers Nowo identity from server-namespaced titles across titleless updates", () => {
+  it("recovers Better identity from server-namespaced titles across titleless updates", () => {
     const created = toolCallFromUpdate({
       sessionUpdate: "tool_call",
       toolCallId: "chatcmpl-tool-b2a6142ee1a510a5",
       kind: "other",
-      title: "nowo-code_orchestrator_capabilities",
+      title: "better-code_orchestrator_capabilities",
       status: "pending",
       locations: [],
       rawInput: {},
@@ -1723,19 +1726,19 @@ describe("extractMcpToolCallIdentity", () => {
 
     expect(merged.title).toBe(created.title);
     expect(extractMcpToolCallIdentity(merged)).toEqual({
-      server: "nowo-code",
+      server: "better-code",
       tool: "orchestrator_capabilities",
     });
   });
 
-  it("recovers Nowo identity across the registry agents' naming conventions", () => {
+  it("recovers Better identity across the registry agents' naming conventions", () => {
     for (const title of [
-      "nowo-code___delegate_task",
-      "nowo-code-delegate_task",
-      'mcp__nowo_code__delegate_task: {"mode":"async"}',
-      'nowo-code__delegate_task: {"mode":"async"}',
-      "delegate_task_nowo-code",
-      "nowo-code/delegate_task",
+      "better-code___delegate_task",
+      "better-code-delegate_task",
+      'mcp__better_code__delegate_task: {"mode":"async"}',
+      'better-code__delegate_task: {"mode":"async"}',
+      "delegate_task_better-code",
+      "better-code/delegate_task",
       "delegate_task",
       'delegate_task: {"mode":"async"}',
       // Kimi retitles with partial JSON and middle-truncates args over 50 characters.
@@ -1743,8 +1746,8 @@ describe("extractMcpToolCallIdentity", () => {
       'delegate_task: {"mode":"async","task":"Ru...cho child-result-42\'"}',
       // Antigravity: "Running <tool>" before agy 1.5.8, "Run mcp_<server>_<tool>" since, "?" on prompts.
       "Running delegate_task",
-      "Run mcp_nowo-code_delegate_task",
-      "Run mcp_nowo-code_delegate_task?",
+      "Run mcp_better-code_delegate_task",
+      "Run mcp_better-code_delegate_task?",
     ]) {
       const toolCall = toolCallFromUpdate({
         sessionUpdate: "tool_call",
@@ -1754,13 +1757,13 @@ describe("extractMcpToolCallIdentity", () => {
         status: "pending",
       });
       expect(extractMcpToolCallIdentity(toolCall), title).toEqual({
-        server: "nowo-code",
+        server: "better-code",
         tool: "delegate_task",
       });
     }
   });
 
-  it("unwraps Nowo tool_call proxy invocations to the target tool and arguments", () => {
+  it("unwraps Better tool_call proxy invocations to the target tool and arguments", () => {
     const htmlArgs = { title: "Chart", html: "<p>hi</p>", height: 320 };
     expect(
       extractMcpToolCallIdentity(
@@ -1768,13 +1771,13 @@ describe("extractMcpToolCallIdentity", () => {
           sessionUpdate: "tool_call",
           toolCallId: "proxy-1",
           kind: "other",
-          title: "Run mcp_nowo-code_tool_call",
+          title: "Run mcp_better-code_tool_call",
           status: "pending",
           rawInput: { name: "html_render", arguments: htmlArgs },
         }),
       ),
     ).toEqual({
-      server: "nowo-code",
+      server: "better-code",
       tool: "html_render",
       input: htmlArgs,
     });
@@ -1788,20 +1791,20 @@ describe("extractMcpToolCallIdentity", () => {
           title: "Running tool_call",
           status: "pending",
           rawInput: {
-            server: "nowo-code",
+            server: "better-code",
             tool: "tool_call",
-            arguments: { name: "nowo_thread_read", arguments: { threadId: "thread-1" } },
+            arguments: { name: "better_thread_read", arguments: { threadId: "thread-1" } },
           },
           _meta: { is_mcp_tool_call: true },
         }),
       ),
     ).toEqual({
-      server: "nowo-code",
-      tool: "nowo_thread_read",
+      server: "better-code",
+      tool: "better_thread_read",
       input: { threadId: "thread-1" },
     });
 
-    // A bare non-Nowo `tool_call` title must not be misclassified as a Nowo proxy call.
+    // A bare non-Better `tool_call` title must not be misclassified as a Better proxy call.
     expect(
       extractMcpToolCallIdentity(
         toolCallFromUpdate({
@@ -1816,7 +1819,7 @@ describe("extractMcpToolCallIdentity", () => {
     ).toBeUndefined();
   });
 
-  it("recovers Nowo identity from Hermes editor-renamed MCP tool titles", () => {
+  it("recovers Better identity from Hermes editor-renamed MCP tool titles", () => {
     const identityFor = (title: string) =>
       extractMcpToolCallIdentity(
         toolCallFromUpdate({
@@ -1829,8 +1832,8 @@ describe("extractMcpToolCallIdentity", () => {
         }),
       );
 
-    expect(identityFor("mcp__editor_nowo_code_f6129534__html_render")).toEqual({
-      server: "nowo-code",
+    expect(identityFor("mcp__editor_better_code_f6129534__html_render")).toEqual({
+      server: "better-code",
       tool: "html_render",
     });
     expect(identityFor("mcp__editor_github_1234abcd__html_render")).toEqual({
@@ -1839,22 +1842,22 @@ describe("extractMcpToolCallIdentity", () => {
     });
   });
 
-  it("recovers Nowo identity from Kiro's @-scoped titles", () => {
-    for (const tool of ["html_render", "nowo_thread_read", "delegate_task"]) {
+  it("recovers Better identity from Kiro's @-scoped titles", () => {
+    for (const tool of ["html_render", "better_thread_read", "delegate_task"]) {
       const toolCall = toolCallFromUpdate({
         sessionUpdate: "tool_call",
         toolCallId: "kiro-1",
         kind: "other",
-        title: `@nowo-code/${tool}`,
+        title: `@better-code/${tool}`,
         status: "pending",
-        rawInput: { tool_id: `nowo-code::${tool}`, arguments: { threadId: "thread-1" } },
+        rawInput: { tool_id: `better-code::${tool}`, arguments: { threadId: "thread-1" } },
       });
-      expect(extractMcpToolCallIdentity(toolCall), tool).toEqual({ server: "nowo-code", tool });
+      expect(extractMcpToolCallIdentity(toolCall), tool).toEqual({ server: "better-code", tool });
     }
   });
 
   // regression: #33667 OMP mounts MCP tools as xd:// devices and calls them through `write`.
-  it("recovers Nowo identity from OMP xd:// device writes but not its doc reads", () => {
+  it("recovers Better identity from OMP xd:// device writes but not its doc reads", () => {
     const args = {
       html: '<svg width="320" height="120"><rect width="300" height="100" fill="#4f46e5"/></svg>',
       title: "Static SVG",
@@ -1870,7 +1873,7 @@ describe("extractMcpToolCallIdentity", () => {
       title: "Rendering static SVG",
       kind: "execute",
       status: "pending",
-      rawInput: { path: "xd://mcp__nowo_code_html_render", content: JSON.stringify(args) },
+      rawInput: { path: "xd://mcp__better_code_html_render", content: JSON.stringify(args) },
     });
     const completed = mergeToolCallState(
       created,
@@ -1882,12 +1885,12 @@ describe("extractMcpToolCallIdentity", () => {
           content: [{ type: "text", text }],
           details: {
             xdev: {
-              tool: "mcp__nowo_code_html_render",
+              tool: "mcp__better_code_html_render",
               mode: "execute",
               args,
               tier: "write",
               inner: {
-                serverName: "nowo-code",
+                serverName: "better-code",
                 mcpToolName: "html_render",
                 rawContent: [{ type: "text", text }],
                 provider: "acp",
@@ -1906,18 +1909,19 @@ describe("extractMcpToolCallIdentity", () => {
       title: "Reading html_render schema",
       kind: "read",
       status: "pending",
-      rawInput: { path: "xd://mcp__nowo_code_html_render" },
+      rawInput: { path: "xd://mcp__better_code_html_render" },
     });
 
-    const expected = { server: "nowo-code", tool: "html_render", input: args };
+    const expected = { server: "better-code", tool: "html_render", input: args };
     expect(extractMcpToolCallIdentity(created), "pending write").toEqual(expected);
     expect(extractMcpToolCallIdentity(completed), "completed write").toEqual(expected);
     expect(extractMcpToolCallIdentity(docRead), "doc read").toBeUndefined();
   });
 
   // regression: #48623 omp 19.1 replaced xd:// devices with tool commands run through `bash`.
-  it("recovers Nowo identity from OMP tool commands run through bash", () => {
-    const command = 'mcp__nowo_code_html_render "clean-call probe" 80 --path /tmp/probe/probe.html';
+  it("recovers Better identity from OMP tool commands run through bash", () => {
+    const command =
+      'mcp__better_code_html_render "clean-call probe" 80 --path /tmp/probe/probe.html';
     const text = JSON.stringify({
       htmlRender: {
         attachmentId: "synthetic-attachment-html",
@@ -1944,12 +1948,12 @@ describe("extractMcpToolCallIdentity", () => {
       }),
     );
 
-    const expected = { server: "nowo-code", tool: "html_render" };
+    const expected = { server: "better-code", tool: "html_render" };
     expect(extractMcpToolCallIdentity(created), "pending call").toMatchObject(expected);
     expect(extractMcpToolCallIdentity(completed), "completed call").toMatchObject(expected);
   });
 
-  it("does not claim an agent's own tool that shares a Nowo tool name", () => {
+  it("does not claim an agent's own tool that shares a Better tool name", () => {
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
       toolCallId: "own-delegate-1",
@@ -1960,7 +1964,7 @@ describe("extractMcpToolCallIdentity", () => {
     expect(extractMcpToolCallIdentity(toolCall)).toBeUndefined();
   });
 
-  it("recovers Nowo identity from goose _meta despite LLM-rewritten titles", () => {
+  it("recovers Better identity from goose _meta despite LLM-rewritten titles", () => {
     // goose titles change asynchronously; only _meta.goose.toolCall is stable.
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
@@ -1969,19 +1973,19 @@ describe("extractMcpToolCallIdentity", () => {
       status: "in_progress",
       _meta: {
         goose: {
-          toolCall: { toolName: "nowo-code__task_status", extensionName: "nowo-code" },
+          toolCall: { toolName: "better-code__task_status", extensionName: "better-code" },
           messageId: "message-1",
         },
       },
     });
 
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "nowo-code",
+      server: "better-code",
       tool: "task_status",
     });
   });
 
-  it("recovers Nowo identity from qwen serverId meta regardless of prefix format", () => {
+  it("recovers Better identity from qwen serverId meta regardless of prefix format", () => {
     // qwen-code 0.21.12 serverId asserts MCP origin even when tool prefixes change.
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
@@ -1990,15 +1994,15 @@ describe("extractMcpToolCallIdentity", () => {
       title: "unrelated display title",
       status: "pending",
       _meta: {
-        toolName: "mcp::nowo-code::nowo_thread_send",
-        serverId: "nowo-code",
+        toolName: "mcp::better-code::better_thread_send",
+        serverId: "better-code",
         provenance: "mcp",
       },
     });
 
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "nowo-code",
-      tool: "nowo_thread_send",
+      server: "better-code",
+      tool: "better_thread_send",
     });
   });
 
@@ -2039,12 +2043,12 @@ describe("extractMcpToolCallIdentity", () => {
     },
   );
 
-  it("uses the asserted server instead of a misleading Nowo title", () => {
+  it("uses the asserted server instead of a misleading Better title", () => {
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
       toolCallId: "foreign-1",
       kind: "other",
-      title: "nowo-code_delegate_task",
+      title: "better-code_delegate_task",
       status: "pending",
       _meta: { toolName: "delegate_task", serverId: "other-orchestrator" },
     });
@@ -2057,9 +2061,9 @@ describe("extractMcpToolCallIdentity", () => {
 
   it("does not brand path-like or unknown-tool titles", () => {
     for (const title of [
-      "nowo-code/README.md",
-      "nowo-code_not_a_real_tool",
-      "Run mcp_nowo-code_not_a_real_tool",
+      "better-code/README.md",
+      "better-code_not_a_real_tool",
+      "Run mcp_better-code_not_a_real_tool",
       "Run manage_task",
     ]) {
       const toolCall = toolCallFromUpdate({
@@ -2102,7 +2106,7 @@ describe("extractMcpToolCallIdentity", () => {
     expect(extractMcpToolCallIdentity(toolCall)).toBeUndefined();
   });
 
-  it("unwraps Nowo tool_call when Antigravity routes it through call_mcp_tool", () => {
+  it("unwraps Better tool_call when Antigravity routes it through call_mcp_tool", () => {
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
       toolCallId: "call-mcp-proxy-1",
@@ -2110,7 +2114,7 @@ describe("extractMcpToolCallIdentity", () => {
       title: "MCP Tool tool_call",
       status: "completed",
       rawInput: {
-        ServerName: "nowo-code",
+        ServerName: "better-code",
         ToolName: "tool_call",
         Arguments: {
           name: "html_render",
@@ -2120,7 +2124,7 @@ describe("extractMcpToolCallIdentity", () => {
     });
 
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "nowo-code",
+      server: "better-code",
       tool: "html_render",
       input: { title: "Chart", html: "<p>hi</p>", height: 240 },
     });
@@ -2137,12 +2141,12 @@ describe("embeddedTerminalIdsFromSessionUpdate", () => {
           toolCallId: "call_1",
           status: "in_progress",
           content: [
-            { type: "terminal", terminalId: "nowo-term-9" },
+            { type: "terminal", terminalId: "better-term-9" },
             { type: "content", content: { type: "text", text: "noise" } },
           ],
         },
       }),
-    ).toEqual({ toolCallId: "call_1", terminalIds: ["nowo-term-9"] });
+    ).toEqual({ toolCallId: "call_1", terminalIds: ["better-term-9"] });
     expect(
       embeddedTerminalIdsFromSessionUpdate({
         sessionId: "session-1",

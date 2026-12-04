@@ -2,7 +2,7 @@ import type {
   PullRequestCheck,
   PullRequestChecks,
   PullRequestDetail,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 export function resolvePullRequestDetailChecks(
   detail: PullRequestDetail | null,

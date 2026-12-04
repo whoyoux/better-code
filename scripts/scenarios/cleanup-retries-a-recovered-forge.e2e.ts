@@ -1,20 +1,20 @@
-import { CommandId, ProviderInstanceId, ThreadId } from "@nowo-code-xd/contracts";
-import { writeFakeCli } from "@nowo-code-xd/provider-testing/fakeCli";
+import { CommandId, ProviderInstanceId, ThreadId } from "@better-code/contracts";
+import { writeFakeCli } from "@better-code/provider-testing/fakeCli";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { rpcClient, runPromise, test, WEB } from "./better.ts";
 
 test(
   "Retrying merged worktree cleanup reads a forge that has recovered",
   WEB,
-  async ({ nowo, app, screen }) => {
+  async ({ better, app, screen }) => {
     const exists = (path: string) =>
       runPromise(Effect.flatMap(FileSystem.FileSystem, (fs) => fs.exists(path)));
-    const project = await nowo.project("cleanup-demo");
+    const project = await better.project("cleanup-demo");
     const upstream = `${project}-upstream.git`;
     const recovered = `${project}/../forge-recovered.json`;
     const git = (...args: string[]) => runPromise(run("git", args, { cwd: project }));
@@ -34,7 +34,7 @@ test(
     await git("symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main");
 
     const branch = "merged-review";
-    const worktree = `${NOWO_HOME}/worktrees/cleanup-demo-merged-review`;
+    const worktree = `${BETTER_HOME}/worktrees/cleanup-demo-merged-review`;
     await git("worktree", "add", "-b", branch, worktree);
     const gitInWorktree = (...args: string[]) => runPromise(run("git", args, { cwd: worktree }));
     await gitInWorktree(
@@ -57,7 +57,7 @@ test(
 
     const withClient = <A, E, R>(
       use: (client: Effect.Success<ReturnType<typeof rpcClient>>) => Effect.Effect<A, E, R>,
-    ) => Effect.flatMap(rpcClient(NOWO_HOME, app.baseUrl ?? ""), use);
+    ) => Effect.flatMap(rpcClient(BETTER_HOME, app.baseUrl ?? ""), use);
     const setCleanup = (worktreeOnMerge: boolean) =>
       runPromise(
         withClient((client) =>
@@ -89,7 +89,7 @@ test(
     );
     try {
       writeFakeCli({
-        directory: `${NOWO_HOME}/bin`,
+        directory: `${BETTER_HOME}/bin`,
         name: "glab",
         source: `
           const { existsSync, readFileSync } = await import("node:fs");
@@ -106,7 +106,7 @@ test(
         `,
       });
       await setCleanup(true);
-      await nowo.open("/settings/maintenance");
+      await better.open("/settings/maintenance");
       const deleteNow = screen.getByRole("button", "Delete now", { exact: true });
       await deleteNow.tap();
       await screen.getByText(/Cleanup failed on/).waitFor();
@@ -140,7 +140,7 @@ test(
         Effect.flatMap(FileSystem.FileSystem, (fs) =>
           Effect.forEach(
             ["glab", "glab-stub.mjs", "glab-env.json"],
-            (name) => fs.remove(`${NOWO_HOME}/bin/${name}`, { force: true }),
+            (name) => fs.remove(`${BETTER_HOME}/bin/${name}`, { force: true }),
             { discard: true },
           ),
         ),

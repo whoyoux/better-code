@@ -5,8 +5,8 @@ import type {
   OrchestrationV2ThreadShell,
   Project,
   ThreadId,
-} from "@nowo-code-xd/contracts";
-import { ProviderInstanceId, RuntimeRequestId } from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
+import { ProviderInstanceId, RuntimeRequestId } from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 
 import { projectThreadAwarenessV2 } from "./agentAwareness.ts";
@@ -14,7 +14,7 @@ import { projectThreadAwarenessV2 } from "./agentAwareness.ts";
 const NOW = "2026-05-22T12:00:00.000Z";
 
 const project = {
-  title: "nowocodexd",
+  title: "bettercode",
 } satisfies Pick<Project, "title">;
 
 describe("projectThreadAwarenessV2", () => {

@@ -1,5 +1,5 @@
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@nowo-code-xd/contracts";
-import { applyServerSettingsPatch } from "@nowo-code-xd/shared/serverSettings";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@better-code/contracts";
+import { applyServerSettingsPatch } from "@better-code/shared/serverSettings";
 import { describe, expect, it } from "vite-plus/test";
 
 import { sourceIdFromUrl } from "./AddUsageLimitSourceDialog.logic";

@@ -1,8 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@nowo-code-xd/client-runtime/errors";
-import { scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
-import { squashAtomCommandFailure } from "@nowo-code-xd/client-runtime/state/runtime";
-import type { ProjectId, ScopedThreadRef } from "@nowo-code-xd/contracts";
+import { errorDisplayMessage } from "@better-code/client-runtime/errors";
+import { scopeProjectRef } from "@better-code/client-runtime/environment";
+import { squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
+import type { ProjectId, ScopedThreadRef } from "@better-code/contracts";
 import { T, useGT } from "gt-react";
 import { FolderXIcon } from "lucide-react";
 import { useState } from "react";

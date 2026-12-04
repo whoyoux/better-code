@@ -1,29 +1,29 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "A pasted thread link after a carriage-return blank line becomes a chip",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
-    const linked = await nowo.thread({
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
+    const linked = await better.thread({
       project,
       title: "Release notes",
       messages: ["Draft the notes"],
     });
-    const thread = await nowo.thread({
+    const thread = await better.thread({
       project,
       title: "Follow-up",
       messages: ["Start a follow-up"],
     });
-    await nowo.open(thread);
+    await better.open(thread);
     const composer = screen.getByRole("textbox");
     await composer.tap();
     await browser.evaluate((threadId: string) => {
       const environmentId = decodeURIComponent(window.location.pathname.split("/")[1]!);
-      const href = `nowo-thread://v2/${environmentId}/${threadId}`;
+      const href = `better-thread://v2/${environmentId}/${threadId}`;
       const clipboardData = new DataTransfer();
       clipboardData.setData("text/plain", `First paragraph \`\r\r<${href}>\rSecond paragraph \``);
       const editor = document.activeElement;

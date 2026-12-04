@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId, type ServerConfig } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ProjectId, type ServerConfig } from "@better-code/contracts";
 import { Atom, AtomRegistry } from "effect/reactivity";
 import * as Option from "effect/Option";
 import { describe, expect, it } from "vite-plus/test";

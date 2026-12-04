@@ -3,8 +3,8 @@ import {
   PrimaryConnectionTarget,
   SshConnectionTarget,
   RelayConnectionTarget,
-} from "@nowo-code-xd/client-runtime/connection";
-import { EnvironmentId } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/connection";
+import { EnvironmentId } from "@better-code/contracts";
 import { Atom, AtomRegistry } from "effect/reactivity";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -34,7 +34,7 @@ describe("localEnvironmentIdAtom", () => {
     ).toBe(PRIMARY);
   });
 
-  it("uses the connected background service sharing the app's Nowo home when there is no primary", () => {
+  it("uses the connected background service sharing the app's Better home when there is no primary", () => {
     expect(localEnvironmentId({ primary: null, host: "service", catalog: [REMOTE, SERVICE] })).toBe(
       SERVICE,
     );

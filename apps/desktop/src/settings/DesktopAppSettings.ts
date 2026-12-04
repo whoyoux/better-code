@@ -3,9 +3,9 @@ import {
   DesktopUpdateChannelSchema,
   type DesktopServerExposureMode,
   type DesktopUpdateChannel,
-} from "@nowo-code-xd/contracts";
-import { fromLenientJson } from "@nowo-code-xd/shared/schemaJson";
-import { resolveSymlinkTarget } from "@nowo-code-xd/shared/symlink";
+} from "@better-code/contracts";
+import { fromLenientJson } from "@better-code/shared/schemaJson";
+import { resolveSymlinkTarget } from "@better-code/shared/symlink";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -24,7 +24,7 @@ import {
   normalizeLinuxPasswordStorePreference,
   type LinuxPasswordStorePreference,
 } from "../linuxSecretStorage.ts";
-import { desktopUpdateChannelOf } from "@nowo-code-xd/shared/cliRelease";
+import { desktopUpdateChannelOf } from "@better-code/shared/cliRelease";
 import { isValidDistroName } from "../wsl/wslPathParsing.ts";
 
 export interface DesktopSettings {
@@ -185,7 +185,7 @@ export class DesktopAppSettings extends Context.Service<
     >;
     readonly applyWslWindowsFallbackInMemory: Effect.Effect<DesktopSettingsChange>;
   }
->()("@nowo-code-xd/desktop/settings/DesktopAppSettings") {}
+>()("@better-code/desktop/settings/DesktopAppSettings") {}
 
 export function resolveDefaultDesktopSettings(appVersion: string): DesktopSettings {
   return {

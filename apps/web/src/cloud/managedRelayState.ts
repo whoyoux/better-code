@@ -1,25 +1,25 @@
 import { useAtomValue } from "@effect/atom-react";
 import {
   createManagedRelayQueryManager,
-  createManagedRelayNowoChatLinkRequest,
+  createManagedRelayBetterChatLinkRequest,
   deregisterManagedRelayEnvironment,
   ManagedRelay,
   managedRelaySessionAtom,
   readManagedRelaySnapshotState,
-  unlinkManagedRelayNowoChat,
-} from "@nowo-code-xd/client-runtime/relay";
+  unlinkManagedRelayBetterChat,
+} from "@better-code/client-runtime/relay";
 import {
   createAtomCommandScheduler,
   createRuntimeCommand,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import {
   DEFAULT_MANAGED_TUNNEL_LIMIT,
-  NOWOCHAT_PLAN_TUNNEL_LIMITS,
+  BETTERCHAT_PLAN_TUNNEL_LIMITS,
   type RelayClientDeviceRecord,
   type RelayClientEnvironmentRecord,
-  type RelayNowoChatLinkResponse,
-} from "@nowo-code-xd/contracts/relay";
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
+  type RelayBetterChatLinkResponse,
+} from "@better-code/contracts/relay";
+import type { EnvironmentId } from "@better-code/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -60,39 +60,39 @@ const accountSerial = {
   key: (input: { readonly accountId: string }) => input.accountId,
 } as const;
 
-export const createManagedRelayNowoChatLinkRequestCommand = createRuntimeCommand(
+export const createManagedRelayBetterChatLinkRequestCommand = createRuntimeCommand(
   managedRelayAtomRuntime,
   {
-    label: "web:managed-relay:create-nowochat-link-request",
+    label: "web:managed-relay:create-betterchat-link-request",
     scheduler: managedRelayMutationScheduler,
     concurrency: accountSerial,
     execute: (input: { readonly accountId: string }, registry) =>
-      createManagedRelayNowoChatLinkRequest(registry, input),
+      createManagedRelayBetterChatLinkRequest(registry, input),
   },
 );
 
-export const unlinkManagedRelayNowoChatCommand = createRuntimeCommand(managedRelayAtomRuntime, {
-  label: "web:managed-relay:unlink-nowochat",
+export const unlinkManagedRelayBetterChatCommand = createRuntimeCommand(managedRelayAtomRuntime, {
+  label: "web:managed-relay:unlink-betterchat",
   scheduler: managedRelayMutationScheduler,
   concurrency: accountSerial,
   execute: (input: { readonly accountId: string }, registry) =>
-    unlinkManagedRelayNowoChat(registry, input),
+    unlinkManagedRelayBetterChat(registry, input),
 });
 
-const EMPTY_NOWOCHAT_LINK_ATOM = Atom.make(
-  AsyncResult.success<RelayNowoChatLinkResponse>({ available: false, link: null }),
-).pipe(Atom.keepAlive, Atom.withLabel("managed-relay:web:nowochat-link:null"));
+const EMPTY_BETTERCHAT_LINK_ATOM = Atom.make(
+  AsyncResult.success<RelayBetterChatLinkResponse>({ available: false, link: null }),
+).pipe(Atom.keepAlive, Atom.withLabel("managed-relay:web:betterchat-link:null"));
 
-export function useManagedRelayNowoChatLink() {
+export function useManagedRelayBetterChatLink() {
   const session = useAtomValue(managedRelaySessionAtom);
   const accountId = session?.accountId ?? null;
   const atom = accountId
-    ? managedRelayQueryManager.nowoChatLinkAtom(accountId)
-    : EMPTY_NOWOCHAT_LINK_ATOM;
+    ? managedRelayQueryManager.betterChatLinkAtom(accountId)
+    : EMPTY_BETTERCHAT_LINK_ATOM;
   const snapshot = readManagedRelaySnapshotState(useAtomValue(atom));
   const refresh = () => {
     if (accountId) {
-      managedRelayQueryManager.refreshNowoChatLink(appAtomRegistry, accountId);
+      managedRelayQueryManager.refreshBetterChatLink(appAtomRegistry, accountId);
     }
   };
 
@@ -147,23 +147,23 @@ export function useManagedRelayDevices() {
   };
 }
 
-/** How this account can raise its tunnel cap: link Nowo Chat, or upgrade the linked plan. */
+/** How this account can raise its tunnel cap: link Better Chat, or upgrade the linked plan. */
 export type ManagedTunnelUpgrade = "link" | "pro" | "premier" | null;
 
-// Mirrors the relay's cap: a manual override is exact, otherwise the Nowo Chat plan raises the default.
-function managedTunnelCap(nowoChat: RelayNowoChatLinkResponse): {
+// Mirrors the relay's cap: a manual override is exact, otherwise the Better Chat plan raises the default.
+function managedTunnelCap(betterChat: RelayBetterChatLinkResponse): {
   readonly limit: number;
   readonly upgrade: ManagedTunnelUpgrade;
 } {
-  if (nowoChat.maxTunnelsOverride !== undefined) {
-    return { limit: nowoChat.maxTunnelsOverride, upgrade: null };
+  if (betterChat.maxTunnelsOverride !== undefined) {
+    return { limit: betterChat.maxTunnelsOverride, upgrade: null };
   }
-  if (!nowoChat.available) return { limit: DEFAULT_MANAGED_TUNNEL_LIMIT, upgrade: null };
-  switch (nowoChat.link?.plan) {
+  if (!betterChat.available) return { limit: DEFAULT_MANAGED_TUNNEL_LIMIT, upgrade: null };
+  switch (betterChat.link?.plan) {
     case "premier":
-      return { limit: NOWOCHAT_PLAN_TUNNEL_LIMITS.premier, upgrade: null };
+      return { limit: BETTERCHAT_PLAN_TUNNEL_LIMITS.premier, upgrade: null };
     case "pro":
-      return { limit: NOWOCHAT_PLAN_TUNNEL_LIMITS.pro, upgrade: "premier" };
+      return { limit: BETTERCHAT_PLAN_TUNNEL_LIMITS.pro, upgrade: "premier" };
     case "free":
       return { limit: DEFAULT_MANAGED_TUNNEL_LIMIT, upgrade: "pro" };
     case undefined:
@@ -171,32 +171,33 @@ function managedTunnelCap(nowoChat: RelayNowoChatLinkResponse): {
   }
 }
 
-/** Refetches the account's environments and Nowo Chat plan after a tunnel changes. */
+/** Refetches the account's environments and Better Chat plan after a tunnel changes. */
 export function refreshManagedTunnelUsage() {
   const accountId = appAtomRegistry.get(managedRelaySessionAtom)?.accountId;
   if (!accountId) return;
   managedRelayQueryManager.refreshEnvironments(appAtomRegistry, accountId);
-  managedRelayQueryManager.refreshNowoChatLink(appAtomRegistry, accountId);
+  managedRelayQueryManager.refreshBetterChatLink(appAtomRegistry, accountId);
 }
 
 /** Managed tunnels on this account and its cap. Null fields are still loading or failed. */
 export function useManagedTunnelUsage() {
   const environments = useManagedRelayEnvironments();
-  const nowoChat = useManagedRelayNowoChatLink();
+  const betterChat = useManagedRelayBetterChatLink();
   const used =
     environments.accountId === null
       ? null
       : (environments.data?.filter(
           (environment) => environment.endpoint.providerKind === "cloudflare_tunnel",
         ).length ?? null);
-  const cap = nowoChat.accountId !== null && nowoChat.data ? managedTunnelCap(nowoChat.data) : null;
+  const cap =
+    betterChat.accountId !== null && betterChat.data ? managedTunnelCap(betterChat.data) : null;
   const firstLoad = (query: { accountId: string | null; data: unknown; isPending: boolean }) =>
     query.accountId !== null && query.data === null && query.isPending;
   return {
     used,
     limit: cap?.limit ?? null,
     upgrade: cap?.upgrade ?? null,
-    loading: firstLoad(environments) || firstLoad(nowoChat),
+    loading: firstLoad(environments) || firstLoad(betterChat),
     refresh: refreshManagedTunnelUsage,
   };
 }

@@ -1,5 +1,5 @@
-import { rankComposerModelMentions } from "@nowo-code-xd/client-runtime/composer-model-mentions";
-import type { ProviderInstanceId } from "@nowo-code-xd/contracts";
+import { rankComposerModelMentions } from "@better-code/client-runtime/composer-model-mentions";
+import type { ProviderInstanceId } from "@better-code/contracts";
 
 import { isProviderInstancePickerReady, type ProviderInstanceEntry } from "../../providerInstances";
 import type { ComposerCommandItem } from "./ComposerCommandMenu";

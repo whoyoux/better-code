@@ -2,7 +2,7 @@ import type {
   ModelSelection,
   OrchestrationV2ThreadShell,
   ServerProvider,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import { BUNDLED_MODEL_MANIFEST } from "../provider/ModelManifest.ts";
 
@@ -169,7 +169,7 @@ export function handoffSettings(tool: string, args: unknown, result: unknown): F
         targetChosen: threads.some((thread) => asFields(thread).target !== undefined),
       };
     }
-    case "nowo_thread_launch":
+    case "better_thread_launch":
       return defined({
         targetChosen: input.modelSelection !== undefined,
         workspace:
@@ -181,7 +181,7 @@ export function handoffSettings(tool: string, args: unknown, result: unknown): F
                 "existing_worktree",
               ]) ?? "root"),
       });
-    case "nowo_thread_send":
+    case "better_thread_send":
       return defined({
         delivery: oneOf(stringField(output, "delivery"), [
           "started",
@@ -190,7 +190,7 @@ export function handoffSettings(tool: string, args: unknown, result: unknown): F
           "restarted",
         ]),
       });
-    case "nowo_thread_send_attachments":
+    case "better_thread_send_attachments":
       return { delivery: "auto" };
     case "schedule_task": {
       // Omitting the input lets the server decide, so read the saved task.

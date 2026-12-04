@@ -1,4 +1,4 @@
-import { parseDelimitedPreview } from "@nowo-code-xd/shared/delimitedPreview";
+import { parseDelimitedPreview } from "@better-code/shared/delimitedPreview";
 import { expect, it, vi } from "vite-plus/test";
 
 import {

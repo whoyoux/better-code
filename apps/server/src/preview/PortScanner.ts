@@ -5,11 +5,11 @@ import {
   ThreadId,
   type DiscoveredLocalServer,
   type PreviewStopLocalServerInput,
-} from "@nowo-code-xd/contracts";
-import { signalProcessGroup } from "@nowo-code-xd/provider-core/server/processGroup";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { windowsSystem32Path } from "@nowo-code-xd/shared/windowsSystem";
-import { isLoopbackHost, LSOF_LOCAL_HOST_TOKENS } from "@nowo-code-xd/shared/preview";
+} from "@better-code/contracts";
+import { signalProcessGroup } from "@better-code/provider-core/server/processGroup";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { windowsSystem32Path } from "@better-code/shared/windowsSystem";
+import { isLoopbackHost, LSOF_LOCAL_HOST_TOKENS } from "@better-code/shared/preview";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -71,13 +71,13 @@ export class PortDiscovery extends Context.Service<
       input: PreviewStopLocalServerInput,
     ) => Effect.Effect<void, PreviewStopLocalServerError>;
   }
->()("nowo/preview/PortScanner/PortDiscovery") {}
+>()("better-code/preview/PortScanner/PortDiscovery") {}
 
 /**
  * Agents launch with this set to their thread, and every job they start inherits it, so a
  * server stays attributed after its launching shell exits or the agent settles.
  */
-export const AGENT_THREAD_ENV = "NOWOCODEXD_THREAD_ID";
+export const AGENT_THREAD_ENV = "BETTERCODE_THREAD_ID";
 
 export interface AgentCommandStopWatcher {
   /** The variable the CLI sets on each command it starts, naming that command. */
@@ -88,7 +88,7 @@ export interface AgentCommandStopWatcher {
 }
 
 /** `0` turns off listener discovery; configured preview URLs are still probed. */
-const PORT_DISCOVERY_ENV = "NOWOCODEXD_PORT_DISCOVERY";
+const PORT_DISCOVERY_ENV = "BETTERCODE_PORT_DISCOVERY";
 
 const POLL_INTERVAL = Duration.seconds(3);
 const LSOF_TIMEOUT_MS = 5_000;

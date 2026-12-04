@@ -1,4 +1,4 @@
-import { scopeProjectRef, scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+import { scopeProjectRef, scopeThreadRef } from "@better-code/client-runtime/environment";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
@@ -7,7 +7,7 @@ import {
   type GitResolvePullRequestResult,
   ProjectId,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import { AsyncResult, Atom } from "effect/reactivity";

@@ -6,12 +6,12 @@ import * as SqlClient from "effect/sql/SqlClient";
 import * as ClaudeAdapterV2 from "../orchestration-v2/Adapters/ClaudeAdapterV2.ts";
 import * as CodexAdapterV2 from "../orchestration-v2/Adapters/CodexAdapterV2.ts";
 import * as ProviderProcesses from "../process/providerProcesses.ts";
-import type * as CursorAgentSdk from "@nowo-code-xd/provider-cursor/server/CursorAgentSdk";
-import * as CursorAgentSdkProcessRunner from "@nowo-code-xd/provider-cursor/server/CursorAgentSdkProcessRunner";
-import * as CursorSdk from "@nowo-code-xd/provider-cursor/server/CursorSdk";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@nowo-code-xd/provider-core/server/ProviderContinuationRequests";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import type * as CursorAgentSdk from "@better-code/provider-cursor/server/CursorAgentSdk";
+import * as CursorAgentSdkProcessRunner from "@better-code/provider-cursor/server/CursorAgentSdkProcessRunner";
+import * as CursorSdk from "@better-code/provider-cursor/server/CursorSdk";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@better-code/provider-core/server/ProviderContinuationRequests";
+import * as HostProcess from "@better-code/shared/HostProcess";
 
 export type ProviderOrchestrationAdapterInfrastructure =
   | ClaudeAdapterV2.ClaudeAgentSdkQueryRunner

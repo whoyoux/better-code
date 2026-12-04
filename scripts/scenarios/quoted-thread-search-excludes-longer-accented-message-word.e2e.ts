@@ -2,17 +2,17 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./better.ts";
 
 test(
   "Quoted single-word search excludes longer message words after an accent",
   WEB,
-  async ({ nowo, app, screen }) => {
-    const project = await nowo.project("demo");
+  async ({ better, app, screen }) => {
+    const project = await better.project("demo");
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl);
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl);
         yield* client.subscribeServerConfig({}).pipe(
           Stream.filter((event) => {
             const providers =
@@ -36,8 +36,8 @@ test(
       ["Lunch notes", "Cafe\u0301teria"],
       ["Break notes", "Cafe today"],
     ] as const) {
-      const thread = await nowo.thread({ project, title, messages: ["Start"] });
-      await nowo.open(thread);
+      const thread = await better.thread({ project, title, messages: ["Start"] });
+      await better.open(thread);
       await screen.getByText("first fixture turn complete").waitFor();
       const composer = screen.getByRole("textbox");
       await composer.fill(message);

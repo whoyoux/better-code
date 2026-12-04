@@ -16,113 +16,114 @@ import type * as AcpCompat from "effect-acp/compat";
 
 import { beginAcpMockPrompt } from "./acpMockCancellationState.ts";
 
-const requestLogPath = process.env.NOWO_ACP_REQUEST_LOG_PATH;
-const sessionListNextCursor = process.env.NOWO_ACP_SESSION_LIST_NEXT_CURSOR;
-const listedAdditionalDirectory = process.env.NOWO_ACP_LIST_ADDITIONAL_DIRECTORY;
-const antigravityProfile = process.env.NOWO_ACP_ANTIGRAVITY === "1";
-const antigravityThoughtLevel = process.env.NOWO_ACP_ANTIGRAVITY_THOUGHT_LEVEL === "1";
-const antigravityResumeThoughtLevel = process.env.NOWO_ACP_RESUME_THOUGHT_LEVEL;
+const requestLogPath = process.env.BETTER_ACP_REQUEST_LOG_PATH;
+const sessionListNextCursor = process.env.BETTER_ACP_SESSION_LIST_NEXT_CURSOR;
+const listedAdditionalDirectory = process.env.BETTER_ACP_LIST_ADDITIONAL_DIRECTORY;
+const antigravityProfile = process.env.BETTER_ACP_ANTIGRAVITY === "1";
+const antigravityThoughtLevel = process.env.BETTER_ACP_ANTIGRAVITY_THOUGHT_LEVEL === "1";
+const antigravityResumeThoughtLevel = process.env.BETTER_ACP_RESUME_THOUGHT_LEVEL;
 // GitHub Copilot CLI advertises URL-shaped session mode ids.
-const copilotModesProfile = process.env.NOWO_ACP_COPILOT_MODES === "1";
+const copilotModesProfile = process.env.BETTER_ACP_COPILOT_MODES === "1";
 const copilotModeId = (name: string) =>
   `https://agentclientprotocol.com/protocol/session-modes#${name}`;
-const modeOptionCategory = process.env.NOWO_ACP_MODE_OPTION_CATEGORY ?? "mode";
+const modeOptionCategory = process.env.BETTER_ACP_MODE_OPTION_CATEGORY ?? "mode";
 // Comma-separated command names the mock advertises, so `/compact` support is testable.
-const advertisedCommandNames = (process.env.NOWO_ACP_AVAILABLE_COMMANDS ?? "")
+const advertisedCommandNames = (process.env.BETTER_ACP_AVAILABLE_COMMANDS ?? "")
   .split(",")
   .map((name) => name.trim())
   .filter((name) => name.length > 0);
 // Agents that load their commands from disk advertise them after session/new answers.
-const advertisedCommandsDelayMs = Number(process.env.NOWO_ACP_AVAILABLE_COMMANDS_DELAY_MS ?? "");
-const loadedCommandNames = process.env.NOWO_ACP_LOADED_COMMANDS?.split(",").filter(Boolean);
+const advertisedCommandsDelayMs = Number(process.env.BETTER_ACP_AVAILABLE_COMMANDS_DELAY_MS ?? "");
+const loadedCommandNames = process.env.BETTER_ACP_LOADED_COMMANDS?.split(",").filter(Boolean);
 // omp advertises a loaded session's commands only after it answers session/load.
-const loadedCommandsDelayMs = Number(process.env.NOWO_ACP_LOADED_COMMANDS_DELAY_MS ?? "");
-const emitToolCalls = process.env.NOWO_ACP_EMIT_TOOL_CALLS === "1";
+const loadedCommandsDelayMs = Number(process.env.BETTER_ACP_LOADED_COMMANDS_DELAY_MS ?? "");
+const emitToolCalls = process.env.BETTER_ACP_EMIT_TOOL_CALLS === "1";
 const emitInterleavedAssistantToolCalls =
-  process.env.NOWO_ACP_EMIT_INTERLEAVED_ASSISTANT_TOOL_CALLS === "1";
-const emitV2Fidelity = process.env.NOWO_ACP_EMIT_V2_FIDELITY === "1";
-const emitNotice = process.env.NOWO_ACP_EMIT_NOTICE === "1";
-const hangCloseSession = process.env.NOWO_ACP_HANG_CLOSE_SESSION === "1";
-const vibeRetryOutcome = process.env.NOWO_ACP_VIBE_RETRY_OUTCOME;
-const emitGenericToolPlaceholders = process.env.NOWO_ACP_EMIT_GENERIC_TOOL_PLACEHOLDERS === "1";
+  process.env.BETTER_ACP_EMIT_INTERLEAVED_ASSISTANT_TOOL_CALLS === "1";
+const emitV2Fidelity = process.env.BETTER_ACP_EMIT_V2_FIDELITY === "1";
+const emitNotice = process.env.BETTER_ACP_EMIT_NOTICE === "1";
+const hangCloseSession = process.env.BETTER_ACP_HANG_CLOSE_SESSION === "1";
+const vibeRetryOutcome = process.env.BETTER_ACP_VIBE_RETRY_OUTCOME;
+const emitGenericToolPlaceholders = process.env.BETTER_ACP_EMIT_GENERIC_TOOL_PLACEHOLDERS === "1";
 const emitInTurnTaskOutputThenLateDuplicate =
-  process.env.NOWO_ACP_EMIT_IN_TURN_TASKOUTPUT_THEN_LATE_DUPLICATE === "1";
+  process.env.BETTER_ACP_EMIT_IN_TURN_TASKOUTPUT_THEN_LATE_DUPLICATE === "1";
 const emitBackgroundToolDuringAnswer =
-  process.env.NOWO_ACP_EMIT_BACKGROUND_TOOL_DURING_ANSWER === "1";
+  process.env.BETTER_ACP_EMIT_BACKGROUND_TOOL_DURING_ANSWER === "1";
 const emitMcpToolApprovalElicitation =
-  process.env.NOWO_ACP_EMIT_MCP_TOOL_APPROVAL_ELICITATION === "1";
-const emitElicitation = process.env.NOWO_ACP_EMIT_ELICITATION === "1";
-const elicitationSchema = process.env.NOWO_ACP_ELICITATION_SCHEMA;
+  process.env.BETTER_ACP_EMIT_MCP_TOOL_APPROVAL_ELICITATION === "1";
+const emitElicitation = process.env.BETTER_ACP_EMIT_ELICITATION === "1";
+const elicitationSchema = process.env.BETTER_ACP_ELICITATION_SCHEMA;
 const decodeElicitationSchema = Schema.decodeUnknownSync(
   Schema.fromJsonString(AcpSchema.ElicitationSchema),
 );
-const elicitationResponseLogPath = process.env.NOWO_ACP_ELICITATION_RESPONSE_LOG_PATH;
-const emitForeignSessionUpdates = process.env.NOWO_ACP_EMIT_FOREIGN_SESSION_UPDATES === "1";
-const omitInitializeModelState = process.env.NOWO_ACP_OMIT_INITIALIZE_MODEL_STATE === "1";
-const completeFirstPromptOnCancel = process.env.NOWO_ACP_COMPLETE_FIRST_PROMPT_ON_CANCEL === "1";
-const floodStderr = process.env.NOWO_ACP_FLOOD_STDERR === "1";
-const hangPromptForever = process.env.NOWO_ACP_HANG_PROMPT_FOREVER === "1";
-const agentVersion = process.env.NOWO_ACP_AGENT_VERSION ?? "0.0.0";
+const elicitationResponseLogPath = process.env.BETTER_ACP_ELICITATION_RESPONSE_LOG_PATH;
+const emitForeignSessionUpdates = process.env.BETTER_ACP_EMIT_FOREIGN_SESSION_UPDATES === "1";
+const omitInitializeModelState = process.env.BETTER_ACP_OMIT_INITIALIZE_MODEL_STATE === "1";
+const completeFirstPromptOnCancel = process.env.BETTER_ACP_COMPLETE_FIRST_PROMPT_ON_CANCEL === "1";
+const floodStderr = process.env.BETTER_ACP_FLOOD_STDERR === "1";
+const hangPromptForever = process.env.BETTER_ACP_HANG_PROMPT_FOREVER === "1";
+const agentVersion = process.env.BETTER_ACP_AGENT_VERSION ?? "0.0.0";
 const geminiApiKey = process.env.GEMINI_API_KEY;
-const idleError = process.env.NOWO_ACP_IDLE_ERROR;
-const emitTrackedToolCallKindThenHang = process.env.NOWO_ACP_EMIT_TRACKED_TOOL_CALL_KIND_THEN_HANG;
+const idleError = process.env.BETTER_ACP_IDLE_ERROR;
+const emitTrackedToolCallKindThenHang =
+  process.env.BETTER_ACP_EMIT_TRACKED_TOOL_CALL_KIND_THEN_HANG;
 // A JSON array of `update` objects written as they are, valid or not, for the tool call
 // "edit-tracked"; an edit permission request naming only that id follows them.
 const editUpdatesThenRequest =
-  process.env.NOWO_ACP_EMIT_EDIT_UPDATES_THEN_REQUEST === undefined
+  process.env.BETTER_ACP_EMIT_EDIT_UPDATES_THEN_REQUEST === undefined
     ? undefined
     : Schema.decodeSync(Schema.fromJsonString(Schema.Array(Schema.Unknown)))(
-        process.env.NOWO_ACP_EMIT_EDIT_UPDATES_THEN_REQUEST,
+        process.env.BETTER_ACP_EMIT_EDIT_UPDATES_THEN_REQUEST,
       );
-const clientFsProbePath = process.env.NOWO_ACP_CLIENT_FS_PROBE_PATH;
-const clientFsProbeLogPath = process.env.NOWO_ACP_CLIENT_FS_PROBE_LOG_PATH;
+const clientFsProbePath = process.env.BETTER_ACP_CLIENT_FS_PROBE_PATH;
+const clientFsProbeLogPath = process.env.BETTER_ACP_CLIENT_FS_PROBE_LOG_PATH;
 const encodeJson = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
-const emitEmptySuccessfulBash = process.env.NOWO_ACP_EMIT_EMPTY_SUCCESSFUL_BASH === "1";
+const emitEmptySuccessfulBash = process.env.BETTER_ACP_EMIT_EMPTY_SUCCESSFUL_BASH === "1";
 const emitEmptySuccessfulBashThenHang =
-  process.env.NOWO_ACP_EMIT_EMPTY_SUCCESSFUL_BASH_THEN_HANG === "1";
-const failLoadSession = process.env.NOWO_ACP_FAIL_LOAD_SESSION === "1";
+  process.env.BETTER_ACP_EMIT_EMPTY_SUCCESSFUL_BASH_THEN_HANG === "1";
+const failLoadSession = process.env.BETTER_ACP_FAIL_LOAD_SESSION === "1";
 const failLoadSessionAfterConfigReplay =
-  process.env.NOWO_ACP_FAIL_LOAD_SESSION_AFTER_CONFIG_REPLAY === "1";
-const emitLoadReplay = process.env.NOWO_ACP_EMIT_LOAD_REPLAY === "1";
-const delayLoadSessionAfterReplay = process.env.NOWO_ACP_DELAY_LOAD_SESSION_AFTER_REPLAY === "1";
-const loadSessionDelayMs = Number(process.env.NOWO_ACP_LOAD_SESSION_DELAY_MS ?? "5000");
-const modeNotifiedBeforeDelayedLoadReply = process.env.NOWO_ACP_NOTIFY_MODE_BEFORE_LOAD_REPLY;
+  process.env.BETTER_ACP_FAIL_LOAD_SESSION_AFTER_CONFIG_REPLAY === "1";
+const emitLoadReplay = process.env.BETTER_ACP_EMIT_LOAD_REPLAY === "1";
+const delayLoadSessionAfterReplay = process.env.BETTER_ACP_DELAY_LOAD_SESSION_AFTER_REPLAY === "1";
+const loadSessionDelayMs = Number(process.env.BETTER_ACP_LOAD_SESSION_DELAY_MS ?? "5000");
+const modeNotifiedBeforeDelayedLoadReply = process.env.BETTER_ACP_NOTIFY_MODE_BEFORE_LOAD_REPLY;
 const holdSetConfigOptionUntilLoadReply =
-  process.env.NOWO_ACP_HOLD_SET_CONFIG_OPTION_UNTIL_LOAD_REPLY === "1";
-const loadReplyDelayMs = Number(process.env.NOWO_ACP_LOAD_REPLY_DELAY_MS ?? "0");
-const loadNeverReplies = process.env.NOWO_ACP_LOAD_NEVER_REPLIES === "1";
-const rejectPromptUntilLoaded = process.env.NOWO_ACP_REJECT_PROMPT_UNTIL_LOADED === "1";
-const failPrompt = process.env.NOWO_ACP_FAIL_PROMPT === "1";
+  process.env.BETTER_ACP_HOLD_SET_CONFIG_OPTION_UNTIL_LOAD_REPLY === "1";
+const loadReplyDelayMs = Number(process.env.BETTER_ACP_LOAD_REPLY_DELAY_MS ?? "0");
+const loadNeverReplies = process.env.BETTER_ACP_LOAD_NEVER_REPLIES === "1";
+const rejectPromptUntilLoaded = process.env.BETTER_ACP_REJECT_PROMPT_UNTIL_LOADED === "1";
+const failPrompt = process.env.BETTER_ACP_FAIL_PROMPT === "1";
 // JSON for the `data` of an "Internal error" response to `session/new`, as
 // Antigravity sends when its runtime cannot reach its local harness.
 const newSessionErrorData =
-  process.env.NOWO_ACP_NEW_SESSION_ERROR_DATA === undefined
+  process.env.BETTER_ACP_NEW_SESSION_ERROR_DATA === undefined
     ? undefined
     : Schema.decodeSync(Schema.fromJsonString(Schema.Unknown))(
-        process.env.NOWO_ACP_NEW_SESSION_ERROR_DATA,
+        process.env.BETTER_ACP_NEW_SESSION_ERROR_DATA,
       );
-const failPromptOrdinal = Number(process.env.NOWO_ACP_FAIL_PROMPT_ORDINAL);
+const failPromptOrdinal = Number(process.env.BETTER_ACP_FAIL_PROMPT_ORDINAL);
 const compactionPromptOrdinals = new Set(
-  (process.env.NOWO_ACP_COMPACTION_PROMPT_ORDINALS ?? "").split(",").map(Number),
+  (process.env.BETTER_ACP_COMPACTION_PROMPT_ORDINALS ?? "").split(",").map(Number),
 );
 // These prompts end while their compaction is still in progress.
 const openCompactionPromptOrdinals = new Set(
-  (process.env.NOWO_ACP_OPEN_COMPACTION_PROMPT_ORDINALS ?? "").split(",").map(Number),
+  (process.env.BETTER_ACP_OPEN_COMPACTION_PROMPT_ORDINALS ?? "").split(",").map(Number),
 );
-const failSetModeConfigOption = process.env.NOWO_ACP_FAIL_SET_MODE_CONFIG_OPTION === "1";
-const emitEmptyDefaultAgentOption = process.env.NOWO_ACP_EMIT_EMPTY_DEFAULT_AGENT_OPTION === "1";
-const promptResponseText = process.env.NOWO_ACP_PROMPT_RESPONSE_TEXT;
-const promptDelayMs = Number(process.env.NOWO_ACP_PROMPT_DELAY_MS ?? "0");
-const terminalOutputBytes = Number(process.env.NOWO_ACP_EMIT_TERMINAL_OUTPUT_BYTES ?? "0");
-const supportsSessionLifecycle = process.env.NOWO_ACP_SESSION_LIFECYCLE === "1";
-const supportsAcpMcp = process.env.NOWO_ACP_MCP_ACP === "1";
-const supportsHttpMcp = process.env.NOWO_ACP_MCP_HTTP === "1";
-const supportsV2Management = process.env.NOWO_ACP_V2_MANAGEMENT === "1";
-const failDeleteSession = process.env.NOWO_ACP_FAIL_DELETE_SESSION === "1";
-const advertisedAuthMethodId = process.env.NOWO_ACP_AUTH_METHOD_ID?.trim();
+const failSetModeConfigOption = process.env.BETTER_ACP_FAIL_SET_MODE_CONFIG_OPTION === "1";
+const emitEmptyDefaultAgentOption = process.env.BETTER_ACP_EMIT_EMPTY_DEFAULT_AGENT_OPTION === "1";
+const promptResponseText = process.env.BETTER_ACP_PROMPT_RESPONSE_TEXT;
+const promptDelayMs = Number(process.env.BETTER_ACP_PROMPT_DELAY_MS ?? "0");
+const terminalOutputBytes = Number(process.env.BETTER_ACP_EMIT_TERMINAL_OUTPUT_BYTES ?? "0");
+const supportsSessionLifecycle = process.env.BETTER_ACP_SESSION_LIFECYCLE === "1";
+const supportsAcpMcp = process.env.BETTER_ACP_MCP_ACP === "1";
+const supportsHttpMcp = process.env.BETTER_ACP_MCP_HTTP === "1";
+const supportsV2Management = process.env.BETTER_ACP_V2_MANAGEMENT === "1";
+const failDeleteSession = process.env.BETTER_ACP_FAIL_DELETE_SESSION === "1";
+const advertisedAuthMethodId = process.env.BETTER_ACP_AUTH_METHOD_ID?.trim();
 const initializeAuthMethodId =
   advertisedAuthMethodId ?? (supportsSessionLifecycle ? "test" : undefined);
-const requiresAuthentication = process.env.NOWO_ACP_REQUIRE_AUTH === "1";
+const requiresAuthentication = process.env.BETTER_ACP_REQUIRE_AUTH === "1";
 const permissionOptionIds = {
   allowOnce: "allow-once",
   allowAlways: "allow-always",
@@ -131,7 +132,7 @@ const permissionOptionIds = {
 const sessionId = "mock-session-1";
 
 let currentModeId = antigravityProfile
-  ? (process.env.NOWO_ACP_INITIAL_MODE ?? "default")
+  ? (process.env.BETTER_ACP_INITIAL_MODE ?? "default")
   : copilotModesProfile
     ? copilotModeId("agent")
     : "ask";
@@ -161,7 +162,7 @@ process.once("SIGINT", () => {
 });
 
 function configOptions(): ReadonlyArray<AcpSchema.SessionConfigOption> {
-  if (process.env.NOWO_ACP_OMIT_MODEL_OPTIONS === "1") {
+  if (process.env.BETTER_ACP_OMIT_MODEL_OPTIONS === "1") {
     return [];
   }
   if (antigravityProfile) {
@@ -334,7 +335,7 @@ function configOptions(): ReadonlyArray<AcpSchema.SessionConfigOption> {
             options: [
               { value: "", name: "Copilot" },
               { value: "example", name: "example" },
-              { value: "_nowo/empty", name: "Literal" },
+              { value: "_better/empty", name: "Literal" },
             ],
           },
         ]
@@ -518,7 +519,7 @@ const program = Effect.gen(function* () {
       parameterizedModelPicker = request.capabilities?._meta?.parameterizedModelPicker === true;
       return {
         protocolVersion: 2,
-        info: { name: "nowo-acp-mock-agent", version: agentVersion },
+        info: { name: "better-acp-mock-agent", version: agentVersion },
         ...(omitInitializeModelState ? {} : { _meta: { modelState: modelState() } }),
         capabilities: {
           session: {
@@ -1360,11 +1361,11 @@ const program = Effect.gen(function* () {
             rawOutput: {
               action: {
                 type: "search",
-                query: "nowo code",
+                query: "better code",
                 sources: [
-                  { type: "url", url: "https://github.com/whoyoux/nowo-code-xd" },
-                  { type: "url", url: "https://github.com/whoyoux/nowo-code-xd" },
-                  { type: "url", url: "https://github.com/whoyoux/nowo-code-xd" },
+                  { type: "url", url: "https://github.com/whoyoux/better-code" },
+                  { type: "url", url: "https://github.com/whoyoux/better-code" },
+                  { type: "url", url: "https://github.com/whoyoux/better-code" },
                 ],
               },
               id: "grok-web-search",
@@ -1374,18 +1375,18 @@ const program = Effect.gen(function* () {
           {
             sessionUpdate: "tool_call_update",
             toolCallId: "grok-web-fetch",
-            title: "Fetch: https://github.com/whoyoux/nowo-code-xd",
+            title: "Fetch: https://github.com/whoyoux/better-code",
             kind: "fetch",
             status: "completed",
-            rawInput: { variant: "WebFetch", url: "https://github.com/whoyoux/nowo-code-xd" },
+            rawInput: { variant: "WebFetch", url: "https://github.com/whoyoux/better-code" },
             rawOutput: {
               type: "WebFetch",
               Content: {
-                url: "https://github.com/whoyoux/nowo-code-xd",
-                content: "Nowo Code page",
+                url: "https://github.com/whoyoux/better-code",
+                content: "Better Code page",
               },
             },
-            content: [{ type: "content", content: { type: "text", text: "Nowo Code page" } }],
+            content: [{ type: "content", content: { type: "text", text: "Better Code page" } }],
           },
           {
             sessionUpdate: "tool_call_update",
@@ -1822,7 +1823,7 @@ const program = Effect.gen(function* () {
             status: "completed",
             rawOutput: {
               exitCode: 0,
-              stdout: '{ "name": "nowo" }',
+              stdout: '{ "name": "better" }',
               stderr: "",
             },
           },
@@ -2025,8 +2026,8 @@ const program = Effect.gen(function* () {
   yield* agent.handleUnknownExtRequest((method, params) => {
     if (method === "_test/environment") {
       return Effect.succeed({
-        inherited: process.env.NOWO_ACP_RUNTIME_AMBIENT === "sentinel",
-        explicit: process.env.NOWO_ACP_RUNTIME_EXPLICIT === "kept",
+        inherited: process.env.BETTER_ACP_RUNTIME_AMBIENT === "sentinel",
+        explicit: process.env.BETTER_ACP_RUNTIME_EXPLICIT === "kept",
       });
     }
     if (method === "_test/finish-cancel") {

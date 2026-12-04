@@ -1,7 +1,7 @@
 import { PermissionChecklist, PermissionContinueButton } from "../permissions/PermissionChecklist";
 import { usePermissionStatus } from "../permissions/usePermissionStatus";
-import { browserImportFailureMessage } from "@nowo-code-xd/client-runtime/contract-labels";
-import type { BROWSER_IMPORT_FAILURE_COPY, BrowserImportSource } from "@nowo-code-xd/contracts";
+import { browserImportFailureMessage } from "@better-code/client-runtime/contract-labels";
+import type { BROWSER_IMPORT_FAILURE_COPY, BrowserImportSource } from "@better-code/contracts";
 import { ArrowDownIcon, ArrowRightIcon, CheckIcon, HardDriveIcon } from "lucide-react";
 import { useRef, useState } from "react";
 import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
@@ -285,14 +285,14 @@ function FullDiskAccessStep({
       <DialogHeader>
         <DialogTitle>
           <T>
-            Let Nowo Code read <Var>{source.name}</Var>&rsquo;s cookies
+            Let Better Code read <Var>{source.name}</Var>&rsquo;s cookies
           </T>
         </DialogTitle>
         <DialogDescription>
           <T>
-            To import cookies from <Var>{source.name}</Var>, Nowo Code needs Full Disk Access. Turn
-            it on in System Settings, then come back to finish the import. You can revoke it again
-            once the import is done.
+            To import cookies from <Var>{source.name}</Var>, Better Code needs Full Disk Access.
+            Turn it on in System Settings, then come back to finish the import. You can revoke it
+            again once the import is done.
           </T>
         </DialogDescription>
       </DialogHeader>
@@ -323,8 +323,8 @@ function FullDiskAccessStep({
         {!permission.isReady(["fullDiskAccess"]) ? (
           <p className="mt-3 text-xs text-muted-foreground">
             {stillRequired
-              ? gt`Access is still required. Quit and reopen Nowo Code if you just allowed it, then retry the import.`
-              : gt`If access doesn't update after you allow it, quit and reopen Nowo Code, then retry the import.`}
+              ? gt`Access is still required. Quit and reopen Better Code if you just allowed it, then retry the import.`
+              : gt`If access doesn't update after you allow it, quit and reopen Better Code, then retry the import.`}
           </p>
         ) : null}
       </DialogPanel>

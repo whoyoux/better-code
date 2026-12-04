@@ -13,10 +13,10 @@ import {
   type DesktopUpdateChannel,
   type DesktopUpdateStatusReport,
   type ResourceTelemetrySourceStatus,
-} from "@nowo-code-xd/contracts";
-import { resolveServerBackgroundActivitySettings } from "@nowo-code-xd/shared/backgroundActivitySettings";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { applyShellEnvironment } from "@nowo-code-xd/shared/shell";
+} from "@better-code/contracts";
+import { resolveServerBackgroundActivitySettings } from "@better-code/shared/backgroundActivitySettings";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { applyShellEnvironment } from "@better-code/shared/shell";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -210,7 +210,7 @@ export class DesktopTelemetryReceiver extends Context.Service<
       Scope.Scope
     >;
   }
->()("nowo/resourceTelemetry/DesktopTelemetryReceiver") {}
+>()("better-code/resourceTelemetry/DesktopTelemetryReceiver") {}
 
 class DesktopShellCertificatesUpdateFailed extends Schema.TaggedError<DesktopShellCertificatesUpdateFailed>()(
   "DesktopShellCertificatesUpdateFailed",
@@ -272,7 +272,7 @@ export function makeApplyDesktopShellEnvironmentSnapshot(
         ),
       );
     }
-    if (message.discovered) delete environment.NOWOCODEXD_DESKTOP_SHELL_DISCOVERY_PENDING;
+    if (message.discovered) delete environment.BETTERCODE_DESKTOP_SHELL_DISCOVERY_PENDING;
   });
 }
 

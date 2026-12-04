@@ -1,11 +1,11 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "A notebook with a Julia kernelspec shows Julia code cells",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
+  async ({ better, app, browser, screen }) => {
     const notebook = {
       nbformat: 4,
       nbformat_minor: 5,
@@ -21,8 +21,8 @@ test(
         },
       ],
     };
-    await nowo.project("demo", { "calculations.ipynb": JSON.stringify(notebook) });
-    await nowo.open();
+    await better.project("demo", { "calculations.ipynb": JSON.stringify(notebook) });
+    await better.open();
     await screen.getByRole("button", "New thread in demo", { exact: true }).tap();
     await screen.getByTestId("composer-editor").waitFor();
     await browser.keyboard.press("Control+p");

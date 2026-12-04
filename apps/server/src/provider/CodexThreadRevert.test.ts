@@ -147,7 +147,10 @@ it.effect("fails instead of reverting when the kept turn is not in the thread", 
 it.effect("rewinds from the oldest known turn across pages and keeps older turns on retry", () =>
   Effect.gen(function* () {
     const client = yield* CodexClient.CodexAppServerClient;
-    const rewind = revertCodexThreadFromKnownTurns(client, "thread", ["first-nowo", "second-nowo"]);
+    const rewind = revertCodexThreadFromKnownTurns(client, "thread", [
+      "first-better",
+      "second-better",
+    ]);
     assert.equal((yield* rewind.pipe(Effect.flip)).message, "reverted");
     assert.equal((yield* rewind.pipe(Effect.flip)).message, "read only");
   }).pipe(
@@ -158,14 +161,14 @@ it.effect("rewinds from the oldest known turn across pages and keeps older turns
         version: "test",
         scenario: "revert-known-turns-pages",
         entries: [
-          ...page(1, null, 100, ["second-nowo"], "first"),
-          ...page(2, "first", 100, ["first-nowo"], "prefix"),
+          ...page(1, null, 100, ["second-better"], "first"),
+          ...page(2, "first", 100, ["first-better"], "prefix"),
           {
             type: "expect_outbound",
             frame: {
               id: 3,
               method: "thread/revert",
-              params: { threadId: "thread", beforeTurnId: "first-nowo" },
+              params: { threadId: "thread", beforeTurnId: "first-better" },
             },
           },
           { type: "emit_inbound", frame: { id: 3, error: { code: -32603, message: "reverted" } } },

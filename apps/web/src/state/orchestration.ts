@@ -1,6 +1,6 @@
-import { ORCHESTRATION_V2_WS_METHODS } from "@nowo-code-xd/contracts";
-import { createOrchestrationEnvironmentAtoms } from "@nowo-code-xd/client-runtime/state/orchestration";
-import { createEnvironmentRpcCommand } from "@nowo-code-xd/client-runtime/state/runtime";
+import { ORCHESTRATION_V2_WS_METHODS } from "@better-code/contracts";
+import { createOrchestrationEnvironmentAtoms } from "@better-code/client-runtime/state/orchestration";
+import { createEnvironmentRpcCommand } from "@better-code/client-runtime/state/runtime";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { environmentShell } from "./shell";

@@ -1,5 +1,5 @@
 import { assert, it } from "@effect/vitest";
-import { ProviderInstanceId, TextGenerationError } from "@nowo-code-xd/contracts";
+import { ProviderInstanceId, TextGenerationError } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 
 import { decodeJsonReply, fromRunner } from "./textGenerationOperations.ts";

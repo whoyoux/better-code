@@ -6,8 +6,8 @@ import {
   IssueInvolvement,
   IssueListState,
   ProjectId,
-} from "@nowo-code-xd/contracts";
-import { splitsSurrogatePair } from "@nowo-code-xd/shared/assistantCitations";
+} from "@better-code/contracts";
+import { splitsSurrogatePair } from "@better-code/shared/assistantCitations";
 
 /**
  * What the issues page remembers between visits; the selection in the URL is not part of it.
@@ -33,7 +33,7 @@ const DEFAULT_ISSUE_LIST_PREFERENCES = {
   status: "open",
 } as const satisfies IssueListPreferences;
 
-const STORAGE_KEY = "nowo.issues.preferences";
+const STORAGE_KEY = "better.issues.preferences";
 
 const TEXT_MAX = 200;
 const LABELS_MAX = 20;

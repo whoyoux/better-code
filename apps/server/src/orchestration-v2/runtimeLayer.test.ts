@@ -7,11 +7,11 @@ import { WorkflowAgents } from "../workflows/WorkflowAgents.ts";
 import { WorkflowForge, unavailable as unavailableForge } from "../workflows/WorkflowForge.ts";
 import { settleTurn } from "../workflows/workflowAgent.ts";
 import * as ThreadIssueService from "./ThreadIssueService.ts";
-import { PullRequestProviderError } from "@nowo-code-xd/source-control-core/server/PullRequestProvider";
-import { PullRequestUnavailableError, SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { PullRequestProviderError } from "@better-code/source-control-core/server/PullRequestProvider";
+import { PullRequestUnavailableError, SourceControlProviderKind } from "@better-code/contracts";
 import { limitRecoveryCommand } from "./UsageLimitRecoveryWorker.ts";
-import { createOrchestrationV2TurnItemVisibility } from "@nowo-code-xd/shared/orchestrationV2Timeline";
-import * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
+import { createOrchestrationV2TurnItemVisibility } from "@better-code/shared/orchestrationV2Timeline";
+import * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -50,7 +50,7 @@ import {
   RunId,
   ScheduledTaskId,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -80,7 +80,7 @@ import * as ServerSettings from "../serverSettings.ts";
 import * as McpSessionRegistryTestkit from "../mcp/McpSessionRegistry.testkit.ts";
 import * as ModelManifest from "../provider/ModelManifest.ts";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
-import type { ProviderInstance } from "@nowo-code-xd/provider-core/server/driver";
+import type { ProviderInstance } from "@better-code/provider-core/server/driver";
 import * as VcsDriverRegistry from "../vcs/VcsDriverRegistry.ts";
 import * as VcsProcess from "../vcs/VcsProcess.ts";
 import * as WorkspacePaths from "../workspace/WorkspacePaths.ts";
@@ -119,7 +119,7 @@ import * as ResourceCleanupService from "./ResourceCleanupService.ts";
 import * as ThreadLaunchService from "./ThreadLaunchService.ts";
 import * as ThreadCommandExecutor from "./ThreadCommandExecutor.ts";
 import * as DelegatedTaskQuestionReactor from "./DelegatedTaskQuestionReactor.ts";
-import type * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
 
 const layerPlatformTest = Layer.mergeAll(
   Layer.mock(ProjectSetupScriptRunner.ProjectSetupScriptRunner)({
@@ -132,7 +132,7 @@ const layerPlatformTest = Layer.mergeAll(
 );
 
 const layerServerConfig = ServerConfig.layerTest(process.cwd(), {
-  prefix: "nowo-orchestration-v2-runtime-layer-",
+  prefix: "better-orchestration-v2-runtime-layer-",
 });
 
 const modelSelection = {
@@ -280,11 +280,11 @@ const watchedPullRequestDetail = (input: {
   projectId: input.projectId,
   projectTitle: "Watch wake",
   workspaceRoot: "/workspace/watch",
-  repository: "whoyoux/nowo-code-xd",
+  repository: "whoyoux/better-code",
   number: input.number,
   title: "Watched pull request",
   body: "",
-  url: `https://github.com/whoyoux/nowo-code-xd/pull/${input.number}`,
+  url: `https://github.com/whoyoux/better-code/pull/${input.number}`,
   author: { login: "agent-user", name: null, avatarUrl: null },
   state: "open",
   isDraft: false,
@@ -1428,7 +1428,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive", (it) => {
         runtimeMode: "full-access",
         interactionMode: "default",
         branch: null,
-        worktreePath: `/tmp/nowo-${name}`,
+        worktreePath: `/tmp/better-${name}`,
       });
       yield* orchestrator.dispatch({
         type: "message.dispatch",
@@ -1461,7 +1461,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive", (it) => {
               parentCheckpointId: null,
               ordinalWithinScope: 0,
               appRunOrdinal: null,
-              ref: CheckpointRef.make(`refs/nowo/${name}`),
+              ref: CheckpointRef.make(`refs/better/${name}`),
               status: "ready",
               files: [],
               capturedAt: now,
@@ -1524,7 +1524,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive", (it) => {
       const worker = yield* EffectWorker.OrchestrationEffectWorkerV2;
       const sessions = yield* ProviderSessionManager.ProviderSessionManagerV2;
       const fileSystem = yield* FileSystem.FileSystem;
-      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-non-git-rewind-" });
+      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "better-non-git-rewind-" });
       const threadId = ThreadId.make("runtime-non-git-rewind");
       const rollbackThread = vi.fn(
         ({ providerThread }: ProviderAdapter.ProviderAdapterV2RollbackThreadInput) =>
@@ -1793,7 +1793,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive", (it) => {
                 parentCheckpointId: null,
                 ordinalWithinScope: 0,
                 appRunOrdinal: null,
-                ref: CheckpointRef.make(`refs/nowo/runtime-rollback-${status}`),
+                ref: CheckpointRef.make(`refs/better/runtime-rollback-${status}`),
                 status,
                 files: [],
                 capturedAt: now,
@@ -3819,7 +3819,7 @@ const writeHtmlRenderRun = Effect.fn("test.writeHtmlRenderRun")(function* (input
           startedAt: now,
           completedAt: now,
           updatedAt: now,
-          toolName: "mcp__nowo-code__html_render",
+          toolName: "mcp__better-code__html_render",
           input: {},
           output: [
             {
@@ -3990,7 +3990,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         threadId,
         title: "Renamed lifecycle thread",
         branch: "feature/v2",
-        worktreePath: "/tmp/nowo-v2-worktree",
+        worktreePath: "/tmp/better-v2-worktree",
       });
       const staleWorkspaceUpdate = yield* orchestrator
         .dispatch({
@@ -4007,7 +4007,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
       assert.equal(projectionAfterStaleWorkspaceUpdate.thread.branch, "feature/v2");
       assert.equal(
         projectionAfterStaleWorkspaceUpdate.thread.worktreePath,
-        "/tmp/nowo-v2-worktree",
+        "/tmp/better-v2-worktree",
       );
       const pullRequestSnapshot = yield* orchestrator.getShellSnapshot();
       const pullRequest = {
@@ -4027,7 +4027,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           expected: {
             workspaceRoot: "/workspace/project",
             branch: "feature/v2",
-            worktreePath: "/tmp/nowo-v2-worktree",
+            worktreePath: "/tmp/better-v2-worktree",
             linkedPullRequest: null,
             branchPullRequest: null,
           },
@@ -4052,7 +4052,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         expected: {
           workspaceRoot: "/workspace/project",
           branch: "feature/v2",
-          worktreePath: "/tmp/nowo-v2-worktree",
+          worktreePath: "/tmp/better-v2-worktree",
           linkedPullRequest: null,
           branchPullRequest: null,
         },
@@ -4072,7 +4072,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           expected: {
             workspaceRoot: "/workspace/project",
             branch: "feature/v2",
-            worktreePath: "/tmp/nowo-v2-worktree",
+            worktreePath: "/tmp/better-v2-worktree",
             linkedPullRequest: null,
             branchPullRequest: null,
           },
@@ -4090,7 +4090,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           expected: {
             workspaceRoot: "/workspace/project",
             branch: "feature/v2",
-            worktreePath: "/tmp/nowo-v2-worktree",
+            worktreePath: "/tmp/better-v2-worktree",
             linkedPullRequest: null,
             branchPullRequest: pullRequest,
           },
@@ -4301,7 +4301,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
       const projection = yield* orchestrator.getThreadProjection(threadId);
       assert.equal(projection.thread.title, "Renamed lifecycle thread");
       assert.equal(projection.thread.branch, "feature/v2");
-      assert.equal(projection.thread.worktreePath, "/tmp/nowo-v2-worktree");
+      assert.equal(projection.thread.worktreePath, "/tmp/better-v2-worktree");
       assert.equal(projection.thread.runtimeMode, "approval-required");
       assert.equal(projection.thread.interactionMode, "plan");
       assert.equal(projection.thread.modelSelection.model, "gpt-5.5");
@@ -4353,9 +4353,9 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         },
         branchPullRequest: {
           projectId,
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
           number: 1,
-          url: "https://github.com/whoyoux/nowo-code-xd/pull/1",
+          url: "https://github.com/whoyoux/better-code/pull/1",
         },
       });
       for (const [index, number] of [2, 2, 1, 3].entries()) {
@@ -4364,9 +4364,9 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           commandId: CommandId.make(`branch-pr-link-${index}`),
           threadId,
           host: "GitHub.com",
-          repository: "Pingdotgg/Nowocode",
+          repository: "Pingdotgg/Bettercode",
           number,
-          url: `https://github.com/whoyoux/nowo-code-xd/pull/${number}`,
+          url: `https://github.com/whoyoux/better-code/pull/${number}`,
           source: "manual",
         });
         assert.deepEqual(
@@ -4379,7 +4379,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         commandId: CommandId.make("branch-pr-unlink"),
         threadId,
         host: "github.com",
-        repository: "whoyoux/nowo-code-xd",
+        repository: "whoyoux/better-code",
         number: 1,
       });
       yield* orchestrator.dispatch({
@@ -4387,9 +4387,9 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         commandId: CommandId.make("branch-pr-link-after-unlink"),
         threadId,
         host: "github.com",
-        repository: "whoyoux/nowo-code-xd",
+        repository: "whoyoux/better-code",
         number: 4,
-        url: "https://github.com/whoyoux/nowo-code-xd/pull/4",
+        url: "https://github.com/whoyoux/better-code/pull/4",
         source: "manual",
       });
       assert.isTrue((yield* maintenance.rebuild).valid);
@@ -4405,9 +4405,9 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         commandId: CommandId.make("branch-pr-relink"),
         threadId,
         host: "github.com",
-        repository: "whoyoux/nowo-code-xd",
+        repository: "whoyoux/better-code",
         number: 1,
-        url: "https://github.com/whoyoux/nowo-code-xd/pull/1",
+        url: "https://github.com/whoyoux/better-code/pull/1",
         source: "manual",
       });
       assert.deepEqual(yield* sources(), ["2:manual", "3:manual", "4:manual", "1:manual"]);
@@ -4417,9 +4417,9 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           commandId: CommandId.make(`gitcafe-pr-link-${index}`),
           threadId,
           host: "git.cafe",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
           number: 21353 + index,
-          url: `https://git.cafe/whoyoux/nowo-code-xd/${route}/${21353 + index}`,
+          url: `https://git.cafe/whoyoux/better-code/${route}/${21353 + index}`,
           source: "manual",
         });
       }
@@ -4428,7 +4428,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         (yield* orchestrator.getThreadShell(threadId))?.pullRequests
           ?.filter((link) => link.host === "git.cafe")
           .map((link) => link.url),
-        [21353, 21354].map((number) => `https://git.cafe/whoyoux/nowo-code-xd/pulls/${number}`),
+        [21353, 21354].map((number) => `https://git.cafe/whoyoux/better-code/pulls/${number}`),
       );
     }),
   );
@@ -4479,9 +4479,9 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           },
           branchPullRequest: {
             projectId,
-            repository: "whoyoux/nowo-code-xd",
+            repository: "whoyoux/better-code",
             number: 1,
-            url: "https://github.com/whoyoux/nowo-code-xd/pull/1",
+            url: "https://github.com/whoyoux/better-code/pull/1",
           },
         });
         yield* orchestrator.dispatch({
@@ -4500,15 +4500,15 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
 
       assert.deepEqual(
         yield* linkedNumbers("repository-pr-other", { repository: "whoyoux/api", number: 7 }),
-        ["whoyoux/nowo-code-xd#1", "whoyoux/api#7"],
+        ["whoyoux/better-code#1", "whoyoux/api#7"],
       );
       // A branch that moved on to a new pull request does not drag the old one along.
       assert.deepEqual(
         yield* linkedNumbers("repository-pr-same", {
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
           number: 2,
         }),
-        ["whoyoux/nowo-code-xd#2"],
+        ["whoyoux/better-code#2"],
       );
     }),
   );
@@ -4532,7 +4532,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "GitHub.com", repository: "Pingdotgg/Nowocode" };
+      const key = { host: "GitHub.com", repository: "Pingdotgg/Bettercode" };
       for (const number of [1, 2]) {
         yield* orchestrator.dispatch({
           type: "thread.pull-request.link",
@@ -4540,7 +4540,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           threadId,
           ...key,
           number,
-          url: `https://github.com/whoyoux/nowo-code-xd/pull/${number}`,
+          url: `https://github.com/whoyoux/better-code/pull/${number}`,
           source: number === 1 ? "manual" : "stack",
         });
       }
@@ -4549,7 +4549,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         linked?.pullRequests?.map(({ host, repository, number }) => ({ host, repository, number })),
         [1, 2].map((number) => ({
           host: "github.com",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
           number,
         })),
       );
@@ -4580,7 +4580,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         threadId,
         ...key,
         number: 2,
-        url: "https://github.com/whoyoux/nowo-code-xd/pull/2",
+        url: "https://github.com/whoyoux/better-code/pull/2",
         source: "stack",
       });
       assert.equal(
@@ -4598,7 +4598,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         threadId,
         ...key,
         number: 2,
-        url: "https://github.com/whoyoux/nowo-code-xd/pull/2",
+        url: "https://github.com/whoyoux/better-code/pull/2",
         source: "manual",
       });
       assert.equal(
@@ -4694,7 +4694,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
       const key = {
         tracker: IssueTrackerKind.make("github"),
         host: "GitHub.com",
-        scope: "Pingdotgg/Nowocode",
+        scope: "Pingdotgg/Bettercode",
         key: "42",
       };
       yield* orchestrator.dispatch({
@@ -4703,7 +4703,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         threadId,
         ...key,
         projectId,
-        url: "https://github.com/whoyoux/nowo-code-xd/issues/42",
+        url: "https://github.com/whoyoux/better-code/issues/42",
         displayKey: "#42",
         title: "Issue links",
         source: "manual",
@@ -4715,9 +4715,9 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         threadId,
         ...key,
         host: "github.com",
-        scope: "whoyoux/nowo-code-xd",
+        scope: "whoyoux/better-code",
         projectId,
-        url: "https://github.com/whoyoux/nowo-code-xd/issues/42",
+        url: "https://github.com/whoyoux/better-code/issues/42",
         displayKey: "#42",
         title: "Issue links, renamed",
         source: "agent",
@@ -4735,7 +4735,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         [
           {
             host: "github.com",
-            scope: "Pingdotgg/Nowocode",
+            scope: "Pingdotgg/Bettercode",
             key: "42",
             source: "manual",
             title: "Issue links",
@@ -4772,8 +4772,8 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "whoyoux/nowo-code-xd", number: 7 };
-      const url = "https://github.com/whoyoux/nowo-code-xd/pull/7";
+      const key = { host: "github.com", repository: "whoyoux/better-code", number: 7 };
+      const url = "https://github.com/whoyoux/better-code/pull/7";
       // The web, desktop and mobile clients dispatch watch changes directly. Theirs land after
       // every read the agent's start makes and ahead of its own registration.
       const clientStartAndStop = Effect.forEach([true, false], (watching) =>
@@ -4840,7 +4840,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const url = "https://github.com/whoyoux/nowo-code-xd/pull/7";
+      const url = "https://github.com/whoyoux/better-code/pull/7";
       const hold = Effect.all({ reached: Deferred.make<void>(), release: Deferred.make<void>() });
       const stopHold = yield* hold;
       const startHold = yield* hold;
@@ -4913,8 +4913,8 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "whoyoux/nowo-code-xd", number: 7 };
-      const url = "https://github.com/whoyoux/nowo-code-xd/pull/7";
+      const key = { host: "github.com", repository: "whoyoux/better-code", number: 7 };
+      const url = "https://github.com/whoyoux/better-code/pull/7";
       const watchOf = Effect.map(
         orchestrator.getThreadShell(threadId),
         (thread) => thread?.pullRequests?.[0]?.watch,
@@ -5032,7 +5032,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "whoyoux/nowo-code-xd", number: 7 };
+      const key = { host: "github.com", repository: "whoyoux/better-code", number: 7 };
       const watchOf = Effect.map(
         orchestrator.getThreadShell(threadId),
         (thread) => thread?.pullRequests?.[0]?.watch,
@@ -5044,7 +5044,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           threadId,
           ...key,
           watching: true,
-          link: { url: "https://github.com/whoyoux/nowo-code-xd/pull/7", source: "agent" },
+          link: { url: "https://github.com/whoyoux/better-code/pull/7", source: "agent" },
           ...(until !== undefined && { until }),
         });
 
@@ -5099,7 +5099,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "whoyoux/nowo-code-xd" };
+      const key = { host: "github.com", repository: "whoyoux/better-code" };
       for (const number of [7, 8]) {
         yield* orchestrator.dispatch({
           type: "thread.pull-request.watch",
@@ -5108,7 +5108,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           ...key,
           number,
           watching: true,
-          link: { url: `https://github.com/whoyoux/nowo-code-xd/pull/${number}`, source: "agent" },
+          link: { url: `https://github.com/whoyoux/better-code/pull/${number}`, source: "agent" },
         });
       }
       const before = yield* orchestrator.getThreadShell(threadId);
@@ -5204,14 +5204,14 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: process.cwd(),
       });
-      const key = { host: "github.com", repository: "whoyoux/nowo-code-xd", number: 7 };
+      const key = { host: "github.com", repository: "whoyoux/better-code", number: 7 };
       yield* orchestrator.dispatch({
         type: "thread.pull-request.watch",
         commandId: CommandId.make(`${prefix}-start`),
         threadId,
         ...key,
         watching: true,
-        link: { url: "https://github.com/whoyoux/nowo-code-xd/pull/7", source: "agent" },
+        link: { url: "https://github.com/whoyoux/better-code/pull/7", source: "agent" },
       });
       const started = (yield* orchestrator.getThreadShell(threadId))?.pullRequests?.[0]?.watch;
       assert.isDefined(started);
@@ -5320,10 +5320,10 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         type: "thread.pull-request.watch" as const,
         threadId,
         host: "github.com",
-        repository: "whoyoux/nowo-code-xd",
+        repository: "whoyoux/better-code",
         number: 7,
         watching: true,
-        link: { url: "https://github.com/whoyoux/nowo-code-xd/pull/7", source: "agent" as const },
+        link: { url: "https://github.com/whoyoux/better-code/pull/7", source: "agent" as const },
       };
       const watched = Effect.map(
         orchestrator.getThreadShell(threadId),
@@ -5397,10 +5397,10 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           commandId: CommandId.make(`pr-watch-unreadable-start-${reason}-${activityFails}`),
           threadId,
           host: "github.com",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
           number: 8,
           watching: true,
-          link: { url: "https://github.com/whoyoux/nowo-code-xd/pull/8", source: "agent" },
+          link: { url: "https://github.com/whoyoux/better-code/pull/8", source: "agent" },
         });
         let disconnected = false;
         let passed = false;
@@ -5520,7 +5520,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           commandId: CommandId.make(`pr-watch-unreadable-stop-${reason}-${activityFails}`),
           threadId,
           host: "github.com",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
           number: 8,
           watching: false,
         });
@@ -5560,10 +5560,10 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         commandId: CommandId.make("pr-watch-merged-start"),
         threadId,
         host: "github.com",
-        repository: "whoyoux/nowo-code-xd",
+        repository: "whoyoux/better-code",
         number: 15,
         watching: true,
-        link: { url: "https://github.com/whoyoux/nowo-code-xd/pull/15", source: "agent" },
+        link: { url: "https://github.com/whoyoux/better-code/pull/15", source: "agent" },
       });
       const reactor = yield* PullRequestWatchReactor.make.pipe(
         Effect.provide(
@@ -5642,10 +5642,10 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         commandId: CommandId.make("pr-watch-moved-start"),
         threadId,
         host: "github.com",
-        repository: "whoyoux/nowo-code-xd",
+        repository: "whoyoux/better-code",
         number: 15,
         watching: true,
-        link: { url: "https://github.com/whoyoux/nowo-code-xd/pull/15", source: "agent" },
+        link: { url: "https://github.com/whoyoux/better-code/pull/15", source: "agent" },
       });
       const move = { type: "thread.handoff.update" as const, threadId };
       const destination = {
@@ -5769,11 +5769,11 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
             commandId: CommandId.make(`pr-watch-own-merge-${key}-start-${number}`),
             threadId,
             host: "github.com",
-            repository: "whoyoux/nowo-code-xd",
+            repository: "whoyoux/better-code",
             number,
             watching: true,
             link: {
-              url: `https://github.com/whoyoux/nowo-code-xd/pull/${number}`,
+              url: `https://github.com/whoyoux/better-code/pull/${number}`,
               source: "agent",
             },
           });
@@ -5921,7 +5921,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "whoyoux/nowo-code-xd", number: 16 };
+      const key = { host: "github.com", repository: "whoyoux/better-code", number: 16 };
       const watch = (id: string) =>
         orchestrator.dispatch({
           type: "thread.pull-request.watch",
@@ -5929,7 +5929,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           threadId,
           ...key,
           watching: true,
-          link: { url: "https://github.com/whoyoux/nowo-code-xd/pull/16", source: "agent" },
+          link: { url: "https://github.com/whoyoux/better-code/pull/16", source: "agent" },
         });
       yield* watch("start");
 
@@ -6026,7 +6026,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           defaultModelSelection: null,
           createdAt: "2026-10-01T00:00:00.000Z",
         });
-        const key = { host: "github.com", repository: "whoyoux/nowo-code-xd", number: 8 };
+        const key = { host: "github.com", repository: "whoyoux/better-code", number: 8 };
         // Another thread watches the same pull request, before its own link syncs.
         const [merged, unsynced] = (["merged", "unsynced"] as const).map((which) =>
           ThreadId.make(`runtime-pull-request-watch-merged-unreadable-${name}-${which}`),
@@ -6052,7 +6052,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
             threadId,
             ...key,
             watching: true,
-            link: { url: "https://github.com/whoyoux/nowo-code-xd/pull/8", source: "agent" },
+            link: { url: "https://github.com/whoyoux/better-code/pull/8", source: "agent" },
           });
         }
         yield* orchestrator.dispatch({
@@ -6153,10 +6153,10 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         commandId: CommandId.make("pr-watch-closed-unreadable-start"),
         threadId,
         host: "github.com",
-        repository: "whoyoux/nowo-code-xd",
+        repository: "whoyoux/better-code",
         number: 8,
         watching: true,
-        link: { url: "https://github.com/whoyoux/nowo-code-xd/pull/8", source: "agent" },
+        link: { url: "https://github.com/whoyoux/better-code/pull/8", source: "agent" },
       });
       const reactor = yield* PullRequestWatchReactor.make.pipe(
         Effect.provide(
@@ -6250,13 +6250,13 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           branch: null,
           worktreePath: null,
         });
-        const key = { host: "github.com", repository: "whoyoux/nowo-code-xd", number: 13 };
+        const key = { host: "github.com", repository: "whoyoux/better-code", number: 13 };
         yield* orchestrator.dispatch({
           type: "thread.pull-request.link",
           commandId: CommandId.make(`pr-watch-start-link-${label}`),
           threadId,
           ...key,
-          url: "https://github.com/whoyoux/nowo-code-xd/pull/13",
+          url: "https://github.com/whoyoux/better-code/pull/13",
           source: "manual",
         });
         yield* orchestrator.dispatch({
@@ -6374,10 +6374,10 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           commandId: CommandId.make(`pr-watch-told-${id}`),
           threadId,
           host: "github.com",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
           number: 12,
           watching: on,
-          link: { url: "https://github.com/whoyoux/nowo-code-xd/pull/12", source: "agent" },
+          link: { url: "https://github.com/whoyoux/better-code/pull/12", source: "agent" },
         });
       yield* watch(true, "start");
 
@@ -6494,11 +6494,11 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
             commandId: CommandId.make(`pr-watch-pass-start-${busy}-${number}`),
             threadId,
             host: "github.com",
-            repository: "whoyoux/nowo-code-xd",
+            repository: "whoyoux/better-code",
             number,
             watching: true,
             link: {
-              url: `https://github.com/whoyoux/nowo-code-xd/pull/${number}`,
+              url: `https://github.com/whoyoux/better-code/pull/${number}`,
               source: "agent",
             },
           });
@@ -6566,7 +6566,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           commandId: CommandId.make("pr-watch-pass-stop-12"),
           threadId,
           host: "github.com",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
           number: 12,
           watching: false,
         });
@@ -6624,11 +6624,11 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
             commandId: CommandId.make(`pr-watch-quiet-start-${number}`),
             threadId,
             host: "github.com",
-            repository: "whoyoux/nowo-code-xd",
+            repository: "whoyoux/better-code",
             number,
             watching: true,
             link: {
-              url: `https://github.com/whoyoux/nowo-code-xd/pull/${number}`,
+              url: `https://github.com/whoyoux/better-code/pull/${number}`,
               source: "agent",
             },
           });
@@ -6772,16 +6772,16 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           commandId: CommandId.make(`pr-watch-owed-${initialStatus}-${id}`),
           threadId,
           host: "github.com",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
           number: 12,
           watching: on,
-          link: { url: "https://github.com/whoyoux/nowo-code-xd/pull/12", source: "agent" },
+          link: { url: "https://github.com/whoyoux/better-code/pull/12", source: "agent" },
         });
       yield* watch(true, "start");
 
       let remainingStatus: "pending" | "action-required" | "success" = initialStatus;
       const approval = initialStatus === "action-required";
-      const runUrl = "https://github.com/whoyoux/nowo-code-xd/actions/runs/123";
+      const runUrl = "https://github.com/whoyoux/better-code/actions/runs/123";
       const host = Layer.mergeAll(
         NodeServices.layer,
         NodeCrypto.layer,
@@ -6899,7 +6899,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "whoyoux/nowo-code-xd", number: 13 };
+      const key = { host: "github.com", repository: "whoyoux/better-code", number: 13 };
       const watch = (id: string) =>
         orchestrator.dispatch({
           type: "thread.pull-request.watch",
@@ -6907,7 +6907,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           threadId,
           ...key,
           watching: true,
-          link: { url: "https://github.com/whoyoux/nowo-code-xd/pull/13", source: "agent" },
+          link: { url: "https://github.com/whoyoux/better-code/pull/13", source: "agent" },
         });
       const watchOf = Effect.map(
         orchestrator.getThreadShell(threadId),
@@ -6954,7 +6954,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
                   author: { login: "reviewer", name: null, avatarUrl: null },
                   body: "One more thing.",
                   createdAt: commentAt,
-                  url: "https://github.com/whoyoux/nowo-code-xd/pull/13#comment",
+                  url: "https://github.com/whoyoux/better-code/pull/13#comment",
                   path: null,
                   reviewState: null,
                 },
@@ -7022,14 +7022,14 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "whoyoux/nowo-code-xd", number: 14 };
+      const key = { host: "github.com", repository: "whoyoux/better-code", number: 14 };
       yield* orchestrator.dispatch({
         type: "thread.pull-request.watch",
         commandId: CommandId.make("pr-watch-no-checks-start"),
         threadId,
         ...key,
         watching: true,
-        link: { url: "https://github.com/whoyoux/nowo-code-xd/pull/14", source: "agent" },
+        link: { url: "https://github.com/whoyoux/better-code/pull/14", source: "agent" },
       });
 
       // A docs-only push that path filters keep every workflow off.
@@ -7129,14 +7129,14 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           branch: null,
           worktreePath: null,
         });
-        const key = { host: "github.com", repository: "whoyoux/nowo-code-xd", number: 15 };
+        const key = { host: "github.com", repository: "whoyoux/better-code", number: 15 };
         yield* orchestrator.dispatch({
           type: "thread.pull-request.watch",
           commandId: CommandId.make("pr-watch-host-event-start"),
           threadId,
           ...key,
           watching: true,
-          link: { url: "https://github.com/whoyoux/nowo-code-xd/pull/15", source: "agent" },
+          link: { url: "https://github.com/whoyoux/better-code/pull/15", source: "agent" },
         });
 
         let checks: PullRequestDetail["checks"] = [
@@ -7313,14 +7313,14 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         // The first sweep listed watches before this one existed, so it cannot be the read below.
         yield* Queue.take(watchListings);
 
-        const key = { host: "github.com", repository: "whoyoux/nowo-code-xd", number: 16 };
+        const key = { host: "github.com", repository: "whoyoux/better-code", number: 16 };
         const started = yield* orchestrator.dispatch({
           type: "thread.pull-request.watch",
           commandId: CommandId.make("pr-watch-start-read-start"),
           threadId,
           ...key,
           watching: true,
-          link: { url: "https://github.com/whoyoux/nowo-code-xd/pull/16", source: "agent" },
+          link: { url: "https://github.com/whoyoux/better-code/pull/16", source: "agent" },
         });
         yield* PubSub.publishAll(
           domainEvents,
@@ -7376,14 +7376,14 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "whoyoux/nowo-code-xd", number: 14 };
+      const key = { host: "github.com", repository: "whoyoux/better-code", number: 14 };
       yield* orchestrator.dispatch({
         type: "thread.pull-request.watch",
         commandId: CommandId.make("pr-watch-late-checks-start"),
         threadId,
         ...key,
         watching: true,
-        link: { url: "https://github.com/whoyoux/nowo-code-xd/pull/14", source: "agent" },
+        link: { url: "https://github.com/whoyoux/better-code/pull/14", source: "agent" },
       });
 
       const headSha = "6074dd48ff";
@@ -7496,14 +7496,14 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           branch: null,
           worktreePath: null,
         });
-        const key = { host: "github.com", repository: "whoyoux/nowo-code-xd", number: 14 };
+        const key = { host: "github.com", repository: "whoyoux/better-code", number: 14 };
         yield* orchestrator.dispatch({
           type: "thread.pull-request.watch",
           commandId: CommandId.make(`pr-watch-due-start-${fingerprinted}`),
           threadId,
           ...key,
           watching: true,
-          link: { url: "https://github.com/whoyoux/nowo-code-xd/pull/14", source: "agent" },
+          link: { url: "https://github.com/whoyoux/better-code/pull/14", source: "agent" },
         });
 
         let reads = 0;
@@ -7698,8 +7698,8 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "whoyoux/nowo-code-xd", number: 14 };
-      const url = "https://github.com/whoyoux/nowo-code-xd/pull/14";
+      const key = { host: "github.com", repository: "whoyoux/better-code", number: 14 };
+      const url = "https://github.com/whoyoux/better-code/pull/14";
       const watchOf = Effect.map(
         orchestrator.getThreadShell(threadId),
         (thread) => thread?.pullRequests?.[0]?.watch,
@@ -7779,10 +7779,10 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         commandId: CommandId.make("queue-removal-start"),
         threadId,
         host: "github.com",
-        repository: "whoyoux/nowo-code-xd",
+        repository: "whoyoux/better-code",
         number: 7,
         watching: true,
-        link: { url: "https://github.com/whoyoux/nowo-code-xd/pull/7", source: "agent" },
+        link: { url: "https://github.com/whoyoux/better-code/pull/7", source: "agent" },
       });
       let removal: PullRequestDetail["mergeQueueRemoval"];
       const host = Layer.mergeAll(
@@ -7879,8 +7879,8 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "whoyoux/nowo-code-xd", number: 7 };
-      const url = "https://github.com/whoyoux/nowo-code-xd/pull/7";
+      const key = { host: "github.com", repository: "whoyoux/better-code", number: 7 };
+      const url = "https://github.com/whoyoux/better-code/pull/7";
       yield* orchestrator.dispatch({
         type: "thread.pull-request.link",
         commandId: CommandId.make(`pr-watch-wake-link-${mode}`),
@@ -8052,14 +8052,14 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
       branch: null,
       worktreePath: process.cwd(),
     });
-    const key = { host: "github.com", repository: "whoyoux/nowo-code-xd", number: 7 };
+    const key = { host: "github.com", repository: "whoyoux/better-code", number: 7 };
     yield* orchestrator.dispatch({
       type: "thread.pull-request.watch",
       commandId: CommandId.make(`${threadId}-watch`),
       threadId,
       ...key,
       watching: true,
-      link: { url: "https://github.com/whoyoux/nowo-code-xd/pull/7", source: "agent" },
+      link: { url: "https://github.com/whoyoux/better-code/pull/7", source: "agent" },
     });
     let watch = (yield* orchestrator.getThreadShell(threadId))?.pullRequests?.[0]?.watch;
     assert.isDefined(watch);
@@ -8218,7 +8218,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
             commandId: CommandId.make(`${threadId}-relink`),
             threadId,
             ...key,
-            url: "https://github.com/whoyoux/nowo-code-xd/pull/7",
+            url: "https://github.com/whoyoux/better-code/pull/7",
             source: "manual",
           });
         }
@@ -8418,10 +8418,10 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           commandId: CommandId.make(`pr-watch-pipeline-start-${number}`),
           threadId,
           host: "github.com",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
           number,
           watching: true,
-          link: { url: `https://github.com/whoyoux/nowo-code-xd/pull/${number}`, source: "agent" },
+          link: { url: `https://github.com/whoyoux/better-code/pull/${number}`, source: "agent" },
         });
       }
       const at = "2026-10-02T12:00:00.000Z";
@@ -8556,7 +8556,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           notification: {
             source: { kind: "system" as const },
             outcome: "updated" as const,
-            summary: "Nowo Code restarted and resumed this turn",
+            summary: "Better Code restarted and resumed this turn",
             detail: "Continue where you left off.",
           },
           attachments: [],
@@ -8577,7 +8577,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           continuationItems.flatMap((item) =>
             item.type === "notification" ? [[item.summary, item.detail]] : [],
           ),
-          ["Nowo Code restarted and resumed this turn", "Continue where you left off."],
+          ["Better Code restarted and resumed this turn", "Continue where you left off."],
         );
         yield* orchestrator.dispatch({
           ...command,
@@ -8678,7 +8678,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           commandId: CommandId.make(`restart-${status}-${kind}-continuation`),
           threadId,
           messageId: MessageId.make(`restart-${status}-${kind}-continuation`),
-          text: "Note: the Nowo server restarted.",
+          text: "Note: the Better server restarted.",
           attachments: [],
           modelSelection,
           dispatchMode: { type: "start_immediately" },
@@ -8934,10 +8934,10 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         commandId: CommandId.make("runtime-layer-settle-then-watch-watch"),
         threadId,
         host: "github.com",
-        repository: "whoyoux/nowo-code-xd",
+        repository: "whoyoux/better-code",
         number: 7,
         watching: true,
-        link: { url: "https://github.com/whoyoux/nowo-code-xd/pull/7", source: "agent" },
+        link: { url: "https://github.com/whoyoux/better-code/pull/7", source: "agent" },
       });
       assert.isDefined((yield* orchestrator.getThreadShell(threadId))?.pullRequests?.[0]?.watch);
 
@@ -11062,7 +11062,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           creationSource: "web",
         });
       }
-      // What nowo_thread_send dispatches: no model of its own.
+      // What better_thread_send dispatches: no model of its own.
       yield* orchestrator.dispatch({
         type: "message.dispatch",
         commandId: CommandId.make(`${threadId}:agent`),
@@ -14142,7 +14142,7 @@ it.layer(layerScratchPromotionTest)("turning a No project thread into a project"
       const tasks = yield* ScheduledTaskService.ScheduledTaskService;
       const fileSystem = yield* FileSystem.FileSystem;
       const destination = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-thread-move-",
+        prefix: "better-thread-move-",
       });
       const newProjectId = ProjectId.make("move-thread-destination");
       yield* projects.create({
@@ -14207,9 +14207,11 @@ it.layer(layerScratchPromotionTest)("turning a No project thread into a project"
       const eventSink = yield* EventSink.EventSinkV2;
       const outbox = yield* EffectOutbox.EffectOutboxV2;
       const fileSystem = yield* FileSystem.FileSystem;
-      const missing = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-repair-missing-" });
+      const missing = yield* fileSystem.makeTempDirectoryScoped({
+        prefix: "better-repair-missing-",
+      });
       const replacement = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-repair-replacement-",
+        prefix: "better-repair-replacement-",
       });
       const prefix = `repair-${status}`;
       const projectId = ProjectId.make(`${prefix}-project`);
@@ -14377,9 +14379,9 @@ it.layer(layerScratchPromotionTest)("turning a No project thread into a project"
       const projects = yield* ProjectService.ProjectService;
       const orchestrator = yield* Orchestrator.OrchestratorV2;
       const fileSystem = yield* FileSystem.FileSystem;
-      const missing = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-repair-busy-" });
+      const missing = yield* fileSystem.makeTempDirectoryScoped({ prefix: "better-repair-busy-" });
       const replacement = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-repair-busy-replacement-",
+        prefix: "better-repair-busy-replacement-",
       });
       const projectId = ProjectId.make("repair-busy-project");
       yield* projects.create({
@@ -15034,8 +15036,8 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("PR link events", (it
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "whoyoux/nowo-code-xd" };
-      const repositoryWebUrl = "https://github.com/whoyoux/nowo-code-xd/pull/2";
+      const key = { host: "github.com", repository: "whoyoux/better-code" };
+      const repositoryWebUrl = "https://github.com/whoyoux/better-code/pull/2";
       for (const number of [1, 2]) {
         yield* orchestrator.dispatch({
           type: "thread.pull-request.link",
@@ -15043,14 +15045,14 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("PR link events", (it
           threadId,
           ...key,
           number,
-          url: `https://github.com/whoyoux/nowo-code-xd/pull/${number}`,
+          url: `https://github.com/whoyoux/better-code/pull/${number}`,
           source: "manual",
           ...(number === 2 ? { repositoryWebUrl } : {}),
         });
       }
       const watchedLink = {
-        url: "https://github.com/whoyoux/nowo-code-xd/pull/3",
-        repositoryWebUrl: "https://github.com/whoyoux/nowo-code-xd/pull/3",
+        url: "https://github.com/whoyoux/better-code/pull/3",
+        repositoryWebUrl: "https://github.com/whoyoux/better-code/pull/3",
         source: "manual" as const,
       };
       yield* orchestrator.dispatch({
@@ -15090,7 +15092,7 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("PR link events", (it
           kind: "native",
           id: "updated",
           number: 2,
-          url: "https://github.com/whoyoux/nowo-code-xd/pull/2",
+          url: "https://github.com/whoyoux/better-code/pull/2",
           base: "main",
           layers: [],
         },

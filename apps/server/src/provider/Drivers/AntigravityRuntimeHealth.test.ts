@@ -6,12 +6,12 @@ import {
   ProviderInstanceId,
   ProviderSessionId,
   ThreadId,
-} from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import { ProviderAdapterV2RuntimePolicy } from "@nowo-code-xd/provider-core/server/ProviderAdapter";
-import * as ProviderEventLoggers from "@nowo-code-xd/provider-core/server/ProviderEventLoggers";
+} from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import { ProviderAdapterV2RuntimePolicy } from "@better-code/provider-core/server/ProviderAdapter";
+import * as ProviderEventLoggers from "@better-code/provider-core/server/ProviderEventLoggers";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import { FetchHttpClient } from "effect/http";
@@ -27,7 +27,7 @@ import * as ProviderHostLive from "../ProviderHostLive.ts";
 import { AntigravityDriver } from "./AntigravityDriver.ts";
 
 const dependencies = ServerConfig.layerTest(process.cwd(), {
-  prefix: "nowo-antigravity-runtime-health-",
+  prefix: "better-antigravity-runtime-health-",
 }).pipe(
   Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, FetchHttpClient.layer)),
   Layer.provideMerge(ServerSettings.layerTest()),
@@ -65,7 +65,7 @@ const makeHarness = Effect.fn("AntigravityRuntimeHealthTest.makeHarness")(functi
   const agent = yield* path.fromFileUrl(
     new URL("../../../scripts/acp-mock-agent.ts", import.meta.url),
   );
-  const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-antigravity-executable-" });
+  const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-antigravity-executable-" });
   const executable = path.join(root, "agy");
   const target = path.join(root, "runtime");
   const versionFile = path.join(root, "version");
@@ -77,10 +77,10 @@ const makeHarness = Effect.fn("AntigravityRuntimeHealthTest.makeHarness")(functi
           "#!/bin/sh",
           ...(threadLauncher
             ? [
-                `if [ -n "$NOWOCODEXD_THREAD_ID" ]; then export NOWO_ACP_AGENT_VERSION=1.5.12; exec ${shellQuote(node)} ${shellQuote(agent)} "$@"; fi`,
+                `if [ -n "$BETTERCODE_THREAD_ID" ]; then export BETTER_ACP_AGENT_VERSION=1.5.12; exec ${shellQuote(node)} ${shellQuote(agent)} "$@"; fi`,
               ]
             : []),
-          `export NOWO_ACP_AGENT_VERSION=${version === "variable" ? `$(cat ${shellQuote(versionFile)})` : shellQuote(version)}`,
+          `export BETTER_ACP_AGENT_VERSION=${version === "variable" ? `$(cat ${shellQuote(versionFile)})` : shellQuote(version)}`,
           `exec ${shellQuote(node)} ${shellQuote(agent)} "$@"`,
           "",
         ].join("\n"),
@@ -106,7 +106,7 @@ const makeHarness = Effect.fn("AntigravityRuntimeHealthTest.makeHarness")(functi
     },
     environment: [
       { name: "PATH", value: `${root}:${environment.PATH ?? ""}`, sensitive: false },
-      { name: "NOWO_ACP_ANTIGRAVITY", value: "1", sensitive: false },
+      { name: "BETTER_ACP_ANTIGRAVITY", value: "1", sensitive: false },
     ],
   }).pipe(Effect.provideService(AntigravityInstallation.AntigravityInstallation, installation));
   if (!instance.refreshModels) return yield* Effect.die("Antigravity model refresh is missing");

@@ -1,4 +1,4 @@
-import { quoteGitPatchPath } from "@nowo-code-xd/shared/gitPatchPath";
+import { quoteGitPatchPath } from "@better-code/shared/gitPatchPath";
 import { structuredPatch } from "diff";
 
 import type { AzureDevOpsChangeEntry } from "./azureDevOpsPullRequestJson.ts";

@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { runAtomCommand } from "@nowo-code-xd/client-runtime/state/runtime";
-import { sentMessageFromToolItem } from "@nowo-code-xd/shared/toolOutput";
+import { runAtomCommand } from "@better-code/client-runtime/state/runtime";
+import { sentMessageFromToolItem } from "@better-code/shared/toolOutput";
 import type * as Effect from "effect/Effect";
 import { Atom, type AtomRegistry } from "effect/reactivity";
 import { msg } from "gt-react";

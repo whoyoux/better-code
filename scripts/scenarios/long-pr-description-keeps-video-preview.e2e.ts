@@ -3,24 +3,24 @@ import {
   type PullRequestDetail,
   ProjectSnapshot,
   SourceControlProviderKind,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import { FetchHttpClient, HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { environmentId, makeState, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { environmentId, makeState, runPromise, test, WEB } from "./better.ts";
 
 test(
   "A long pull request description keeps the video after an indented example",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const workspace = await nowo.project("Release");
+  async ({ better, app, browser, screen }) => {
+    const workspace = await better.project("Release");
     const origin = app.baseUrl!;
     const environment = await runPromise(environmentId(origin));
     const project = await runPromise(
       Effect.gen(function* () {
-        const issued = yield* makeState(NOWO_HOME).cli([
+        const issued = yield* makeState(BETTER_HOME).cli([
           "auth",
           "session",
           "issue",
@@ -91,7 +91,7 @@ test(
     };
     // Open a previously viewed PR from the saved detail so the scenario needs no forge access.
     const host = new URL(detail.url).host;
-    await nowo.open();
+    await better.open();
     await browser.evaluate(
       async ({ environment, host, detailJson }) => {
         const { writePullRequestDetailSnapshot } = await import(
@@ -110,7 +110,7 @@ test(
       selectedEnvironmentId: environment,
       selectedHost: host,
     });
-    await nowo.open(`/pull-requests?${query}`);
+    await better.open(`/pull-requests?${query}`);
 
     const end = screen.getByText("End of description.", { exact: true });
     await end.scrollIntoView();

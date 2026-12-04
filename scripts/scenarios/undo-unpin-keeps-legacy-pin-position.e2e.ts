@@ -1,23 +1,23 @@
 /// <reference lib="dom" />
-import { CommandId, ThreadId } from "@nowo-code-xd/contracts";
+import { CommandId, ThreadId } from "@better-code/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./better.ts";
 
 test(
   "Undo returns an older pin to its place in the sidebar",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
     const startThread = (title: string) => {
       const input = { project, title, messages: ["Start"] };
-      return nowo.thread({ ...input, model: "default" }).catch((error: unknown) => {
+      return better.thread({ ...input, model: "default" }).catch((error: unknown) => {
         if (!String(error).includes("Model default is not advertised by provider devReplay.")) {
           throw error;
         }
-        return nowo.thread(input);
+        return better.thread(input);
       });
     };
     const older = await startThread("Older pin");
@@ -25,7 +25,7 @@ test(
 
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl ?? "");
         // Older versions saved pins without a manual order key.
         yield* client["orchestration.dispatchCommand"]({
           type: "thread.pin",
@@ -41,7 +41,7 @@ test(
       }).pipe(Effect.scoped),
     );
 
-    await nowo.open(arranged);
+    await better.open(arranged);
     const olderRow = browser.locator(`li[data-thread-item$=":${older.threadId}"]`);
     const unpin = olderRow.getByRole("button", "Unpin thread", { exact: true });
     await unpin.tap();
@@ -49,7 +49,7 @@ test(
     await screen.getByRole("button", /undo/i).tap();
     await unpin.waitFor();
     // Reload so the order comes from the server, not the optimistic restore.
-    await nowo.open(arranged);
+    await better.open(arranged);
     await unpin.waitFor();
 
     await app.screenshot("pinned-order-after-undo");

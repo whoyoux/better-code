@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@nowo-code-xd/contracts";
+import { OrchestratorMcpFailure } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 
 import * as HtmlRender from "../../../htmlRender/HtmlRender.ts";
@@ -48,7 +48,7 @@ const pageSource = Effect.fn("HtmlToolkit.pageSource")(function* (input: {
 });
 
 const handlers = {
-  // Local-file access limits this host browser to Nowo-launched agents.
+  // Local-file access limits this host browser to Better-launched agents.
   html_preview: McpToolAccess.readsAsCaller((input) =>
     Effect.gen(function* () {
       const scope = yield* McpInvocationContext.McpInvocationContext;

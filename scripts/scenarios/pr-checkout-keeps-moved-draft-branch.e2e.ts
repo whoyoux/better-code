@@ -1,9 +1,9 @@
 /// <reference lib="dom" />
-import type { GitPreparePullRequestThreadResult } from "@nowo-code-xd/contracts";
+import type { GitPreparePullRequestThreadResult } from "@better-code/contracts";
 import { expect } from "e2e";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./nowo.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 declare global {
   interface Window {
@@ -17,9 +17,9 @@ declare global {
 test(
   "A pull request checkout cannot change the branch after the draft moves to another project",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo", {
-      "nowocodexd.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo", {
+      "bettercode.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
     });
     await runPromise(
       run("git", ["remote", "add", "origin", "https://github.com/example/demo.git"], {
@@ -27,8 +27,8 @@ test(
       }),
     );
 
-    await nowo.project("other-project", {
-      "nowocodexd.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
+    await better.project("other-project", {
+      "bettercode.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
     });
     const worktree = `${project}-review`;
     await runPromise(
@@ -79,7 +79,7 @@ test(
       };
     }, prepared);
 
-    await nowo.open("/new?pr=example/demo/42");
+    await better.open("/new?pr=example/demo/42");
     await screen.getByRole("button", "Check out", { exact: true }).tap();
     const composer = screen.getByRole("textbox");
     const prompt = "Explain the pull request changes";

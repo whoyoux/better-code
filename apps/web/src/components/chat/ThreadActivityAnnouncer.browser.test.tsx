@@ -1,4 +1,4 @@
-import { MessageId, RunId } from "@nowo-code-xd/contracts";
+import { MessageId, RunId } from "@better-code/contracts";
 import { type ComponentProps } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 
@@ -129,9 +129,9 @@ describe("ThreadActivityAnnouncer", () => {
 
     expect(heard).toEqual([
       ["Working", ""],
-      ["Working", "Nowo Code: Checking the repo"],
-      ["Needs approval", "Nowo Code: Checking the repo"],
-      ["Needs approval", "Nowo Code: Checking the repo"],
+      ["Working", "Better Code: Checking the repo"],
+      ["Needs approval", "Better Code: Checking the repo"],
+      ["Needs approval", "Better Code: Checking the repo"],
       ["Needs approval", "Running rg"],
     ]);
   });
@@ -151,7 +151,9 @@ describe("ThreadActivityAnnouncer", () => {
       }),
     );
 
-    await expect.element(detail).toHaveTextContent("Nowo Code: Checking the repo. Needs approval");
+    await expect
+      .element(detail)
+      .toHaveTextContent("Better Code: Checking the repo. Needs approval");
     await expect.element(status).toHaveTextContent("Working");
   });
 });

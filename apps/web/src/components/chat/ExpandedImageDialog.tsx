@@ -36,8 +36,8 @@ import { Atom } from "effect/reactivity";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { expandedImageKey } from "./ExpandedImagePreview";
 import { registerThreadOverlay } from "./threadOverlayRetention";
-import { mediaReferenceFileName } from "@nowo-code-xd/client-runtime/media-reference";
-import { mediaMimeType, mediaMimeTypeFromExtension } from "@nowo-code-xd/shared/mediaPreview";
+import { mediaReferenceFileName } from "@better-code/client-runtime/media-reference";
+import { mediaMimeType, mediaMimeTypeFromExtension } from "@better-code/shared/mediaPreview";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
 interface ExpandedImageDialogProps {

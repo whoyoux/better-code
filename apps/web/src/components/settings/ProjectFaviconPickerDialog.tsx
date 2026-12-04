@@ -1,8 +1,8 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
-import { isWindowsAbsolutePath } from "@nowo-code-xd/shared/path";
+import type { EnvironmentId } from "@better-code/contracts";
+import { isWindowsAbsolutePath } from "@better-code/shared/path";
 import { msg, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 

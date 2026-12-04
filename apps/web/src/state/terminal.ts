@@ -1,4 +1,4 @@
-import { createTerminalEnvironmentAtoms } from "@nowo-code-xd/client-runtime/state/terminal";
+import { createTerminalEnvironmentAtoms } from "@better-code/client-runtime/state/terminal";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

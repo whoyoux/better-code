@@ -10,7 +10,7 @@ import {
   type OrchestrationV2DomainEvent,
   type OrchestrationV2Run,
   type OrchestrationV2StoredEvent,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -66,7 +66,7 @@ const runSnapshots = (provider: string) =>
     Effect.map((snapshots) =>
       snapshots.filter(
         (snapshot) =>
-          snapshot.id.startsWith("nowo_run") && snapshot.attributes?.["provider"] === provider,
+          snapshot.id.startsWith("better_run") && snapshot.attributes?.["provider"] === provider,
       ),
     ),
   );
@@ -93,7 +93,7 @@ describe("makeRunOutcomeRecorder", () => {
 
       const snapshots = yield* runSnapshots("p1");
       const byId = (id: string) => snapshots.find((snapshot) => snapshot.id === id);
-      const counter = byId("nowo_runs_total");
+      const counter = byId("better_runs_total");
       assert.strictEqual(counter?.type === "Counter" ? counter.state.count : undefined, 1);
       assert.deepStrictEqual(counter?.attributes, {
         provider: "p1",
@@ -105,8 +105,8 @@ describe("makeRunOutcomeRecorder", () => {
         const snapshot = byId(id);
         return snapshot?.type === "Histogram" ? snapshot.state.sum : undefined;
       };
-      assert.strictEqual(histogramSum("nowo_run_queue_wait"), 30_000);
-      assert.strictEqual(histogramSum("nowo_run_duration"), 600_000);
+      assert.strictEqual(histogramSum("better_run_queue_wait"), 30_000);
+      assert.strictEqual(histogramSum("better_run_duration"), 600_000);
     }),
   );
 
@@ -128,7 +128,7 @@ describe("makeRunOutcomeRecorder", () => {
       ]);
 
       const counter = (yield* runSnapshots("antigravity")).find(
-        (snapshot) => snapshot.id === "nowo_runs_total",
+        (snapshot) => snapshot.id === "better_runs_total",
       );
       assert.strictEqual(counter?.attributes?.["modelFamily"], "gemini");
     }),
@@ -300,7 +300,7 @@ describe("EventSink run outcomes", () => {
         assert.strictEqual(terminalEvents.length, 1);
         assert.strictEqual(unrelatedEvents.length, 1);
         const counter = (yield* runSnapshots("p-sink")).find(
-          (snapshot) => snapshot.id === "nowo_runs_total",
+          (snapshot) => snapshot.id === "better_runs_total",
         );
         assert.strictEqual(counter?.type === "Counter" ? counter.state.count : undefined, 1);
         assert.strictEqual(counter?.attributes?.["delegated"], "true");

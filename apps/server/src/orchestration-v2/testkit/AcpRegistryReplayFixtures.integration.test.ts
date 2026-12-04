@@ -4,7 +4,7 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ProviderReplayTranscript,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -12,8 +12,8 @@ import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 import { TestClock } from "effect/testing";
 
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import { checkpointWorkspace } from "@nowo-code-xd/provider-testing/replayWorkspace";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import { checkpointWorkspace } from "@better-code/provider-testing/replayWorkspace";
 import { AcpRegistryOrchestratorReplayHarness } from "../Adapters/AcpRegistryAdapterV2.testkit.ts";
 import * as EffectWorker from "../EffectWorker.ts";
 import * as Orchestrator from "../Orchestrator.ts";

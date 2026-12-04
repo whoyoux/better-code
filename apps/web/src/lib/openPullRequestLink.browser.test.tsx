@@ -1,5 +1,5 @@
-import { EnvironmentId, ThreadId, type ScopedThreadRef } from "@nowo-code-xd/contracts";
-import { scopeThreadRef, scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
+import { EnvironmentId, ThreadId, type ScopedThreadRef } from "@better-code/contracts";
+import { scopeThreadRef, scopedThreadKey } from "@better-code/client-runtime/environment";
 import { AsyncResult } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
@@ -36,7 +36,7 @@ vi.mock("../state/server", async (original) => {
   };
 });
 
-import { DEFAULT_CLIENT_SETTINGS } from "@nowo-code-xd/contracts/settings";
+import { DEFAULT_CLIENT_SETTINGS } from "@better-code/contracts/settings";
 import { __setClientSettingsForTests } from "../hooks/useSettings";
 import { ToastProvider } from "../components/ui/toast";
 import { AppAtomRegistryProvider } from "../rpc/atomRegistry";

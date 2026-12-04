@@ -1,5 +1,5 @@
-import { type DesktopWslState, EnvironmentId } from "@nowo-code-xd/contracts";
-import { createAdvertisedEndpoint } from "@nowo-code-xd/shared/advertisedEndpoint";
+import { type DesktopWslState, EnvironmentId } from "@better-code/contracts";
+import { createAdvertisedEndpoint } from "@better-code/shared/advertisedEndpoint";
 import { describe, expect, it, vi } from "vite-plus/test";
 import {
   applyWslEnableSelection,
@@ -89,7 +89,7 @@ describe("formatDesktopSshTarget", () => {
 
 describe("resolveCurrentOriginPairingUrl", () => {
   it.each([
-    ["nowocodexd://app/settings/connections", null],
+    ["bettercode://app/settings/connections", null],
     ["http://127.0.0.1:3774/settings", null],
     ["http://localhost:5173/", null],
     ["https://host.example.ts.net/settings", "https://host.example.ts.net/pair#token=abc"],

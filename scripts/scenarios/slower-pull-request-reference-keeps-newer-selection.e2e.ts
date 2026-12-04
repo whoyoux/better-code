@@ -5,20 +5,20 @@ import {
   type PullRequestPreview,
   ProjectSnapshot,
   SourceControlProviderKind,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import { FetchHttpClient, HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { environmentId, makeState, runPromise, test, WEB } from "./nowo.ts";
+import { environmentId, makeState, runPromise, test, WEB } from "./better.ts";
 
 test(
   "An earlier pull request lookup leaves the newer link selected",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const workspace = await nowo.project("Release");
+  async ({ better, app, browser, screen }) => {
+    const workspace = await better.project("Release");
     await runPromise(
       run("git", ["remote", "add", "origin", "https://github.com/scenario/release.git"], {
         cwd: workspace,
@@ -28,7 +28,7 @@ test(
     const environment = await runPromise(environmentId(origin));
     const project = await runPromise(
       Effect.gen(function* () {
-        const issued = yield* makeState(NOWO_HOME).cli([
+        const issued = yield* makeState(BETTER_HOME).cli([
           "auth",
           "session",
           "issue",
@@ -162,7 +162,7 @@ test(
       selectedEnvironmentId: environment,
       selectedHost: new URL(detail.url).host,
     });
-    await nowo.open(`/pull-requests?${query}`);
+    await better.open(`/pull-requests?${query}`);
     await screen.getByRole("link", "#41", { exact: true }).tap();
     await browser.locator('html[data-first-pull-request-lookup="pending"]').waitFor();
     await screen.getByRole("link", "#42", { exact: true }).tap();

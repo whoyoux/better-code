@@ -214,7 +214,7 @@ describe("headlessServeOutput", () => {
               address: NetAddress.inetAddressFromIpStringUnsafe("127.0.0.1", 3773),
             }),
             ServerConfig.layerTest(process.cwd(), {
-              prefix: "nowocodexd-startup-access-test-",
+              prefix: "bettercode-startup-access-test-",
             }).pipe(Layer.provide(NodeServices.layer)),
           ),
         ),
@@ -238,9 +238,9 @@ describe("headlessServeOutput", () => {
       expect(text).not.toContain("oken");
       expect(text).toBe(
         [
-          "Nowo Code server is ready.",
+          "Better Code server is ready.",
           "Connection string: http://127.0.0.1:3773",
-          "Run `nowo pair` on this machine to connect a device.",
+          "Run `better pair` on this machine to connect a device.",
           "",
         ].join("\n"),
       );

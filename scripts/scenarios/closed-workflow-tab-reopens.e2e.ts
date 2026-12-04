@@ -3,23 +3,23 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./better.ts";
 
 test(
   "Reopen Closed Tab restores a closed workflow run",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    await nowo.project("demo");
+  async ({ better, app, browser, screen }) => {
+    await better.project("demo");
     let previous: boolean | undefined;
     await using _cleanup = {
       [Symbol.asyncDispose]: () =>
         runPromise(
           Effect.gen(function* () {
             const fs = yield* FileSystem.FileSystem;
-            yield* fs.remove(`${NOWO_HOME}/workflows/closed-tab-report.ts`, { force: true });
+            yield* fs.remove(`${BETTER_HOME}/workflows/closed-tab-report.ts`, { force: true });
             if (previous === undefined) return;
-            const client = yield* rpcClient(NOWO_HOME, app.baseUrl ?? "");
+            const client = yield* rpcClient(BETTER_HOME, app.baseUrl ?? "");
             yield* client["server.updateSettings"]({ patch: { workflowsEnabled: previous } });
           }).pipe(Effect.scoped),
         ),
@@ -28,21 +28,27 @@ test(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const directory = path.join(NOWO_HOME, "workflows");
+        const directory = path.join(BETTER_HOME, "workflows");
         yield* fs.makeDirectory(directory, { recursive: true });
         yield* fs.writeFileString(
           path.join(directory, "closed-tab-report.ts"),
-          `export default Nowo.workflow("closed-tab-report", { version: 1, payload: Schema.Struct({}) },
-          Effect.fn(function* () { yield* Nowo.title("Quarterly report"); }));`,
+          `export default Better.workflow("closed-tab-report", { version: 1, payload: Schema.Struct({}) },
+          Effect.fn(function* () { yield* Better.title("Quarterly report"); }));`,
         );
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl ?? "");
         previous = (yield* client["server.getSettings"]({})).workflowsEnabled;
         yield* client["server.updateSettings"]({ patch: { workflowsEnabled: true } });
-        yield* makeState(NOWO_HOME).cli(["workflow", "start", "closed-tab-report", "--key", "one"]);
+        yield* makeState(BETTER_HOME).cli([
+          "workflow",
+          "start",
+          "closed-tab-report",
+          "--key",
+          "one",
+        ]);
       }).pipe(Effect.scoped),
     );
 
-    await nowo.open("/workflows");
+    await better.open("/workflows");
     const run = screen.getByRole("heading", "Quarterly report", { exact: true });
     await run.waitFor();
     await screen.getByRole("button", "Close Quarterly report").tap();

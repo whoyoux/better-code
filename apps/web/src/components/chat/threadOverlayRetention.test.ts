@@ -1,5 +1,5 @@
-import { scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
-import { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
+import { scopedThreadKey } from "@better-code/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@better-code/contracts";
 import { expect, it } from "vite-plus/test";
 
 import { appAtomRegistry } from "~/rpc/atomRegistry";

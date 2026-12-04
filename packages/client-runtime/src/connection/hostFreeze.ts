@@ -1,4 +1,4 @@
-import type { ServerEventLoopStall } from "@nowo-code-xd/contracts";
+import type { ServerEventLoopStall } from "@better-code/contracts";
 import { mFallback, msg, plural, part } from "gt-i18n";
 import type { M } from "gt-i18n";
 
@@ -33,6 +33,6 @@ export function hostFreezeNotice(
               },
             )}).`,
           )
-        : resolve(msg`Nowo Code on ${{ host: hostLabel }} was too busy to answer.`),
+        : resolve(msg`Better Code on ${{ host: hostLabel }} was too busy to answer.`),
   };
 }

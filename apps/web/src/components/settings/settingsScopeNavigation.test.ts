@@ -1,4 +1,4 @@
-import { EnvironmentId, ProviderInstanceId, ScheduledTaskId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ProviderInstanceId, ScheduledTaskId } from "@better-code/contracts";
 import {
   createMemoryHistory,
   createRootRoute,
@@ -15,9 +15,9 @@ import { Route as ProvidersRoute } from "../../routes/_chat.settings.providers";
 import { validateScheduledTasksSearch } from "./scheduledTasksSettings.logic";
 
 const checkoutSearch = {
-  project: "repository:nowocodexd",
+  project: "repository:bettercode",
   machine: "remote-server",
-  checkout: "remote-server:/home/user/Nowo Code",
+  checkout: "remote-server:/home/user/Better Code",
 };
 
 function createSettingsRouter(initialEntry = "/settings/general") {
@@ -106,7 +106,7 @@ describe("settings scope navigation", () => {
       const router = createSettingsRouter();
       await router.navigate({ to, search: checkoutSearch });
 
-      const regroupedCheckout = { ...checkoutSearch, project: "separate:nowocodexd" };
+      const regroupedCheckout = { ...checkoutSearch, project: "separate:bettercode" };
       await router.navigate({
         from: "/settings",
         to: router.state.location.pathname,
@@ -250,7 +250,7 @@ describe("settings scope navigation", () => {
       ["/settings/integrations?checkout=true", {}],
       ["/settings/integrations?project=123&machine=456&checkout=789", {}],
       ["/settings/integrations?project=%20&machine=%20&checkout=%20", {}],
-      ["/settings/integrations?project=nowocodexd&checkout=true", { project: "nowocodexd" }],
+      ["/settings/integrations?project=bettercode&checkout=true", { project: "bettercode" }],
       [
         "/settings/providers?environmentId=provider-server&machine=123",
         { machine: "provider-server" },

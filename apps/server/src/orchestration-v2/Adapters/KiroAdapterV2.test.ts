@@ -15,9 +15,9 @@ import {
   type RuntimeMode,
   type RuntimeRequestId,
   ThreadId,
-} from "@nowo-code-xd/contracts";
-import { resolveSelfInvocation } from "@nowo-code-xd/shared/nodeRuntime";
-import { htmlRenderFromToolItem } from "@nowo-code-xd/shared/toolOutput";
+} from "@better-code/contracts";
+import { resolveSelfInvocation } from "@better-code/shared/nodeRuntime";
+import { htmlRenderFromToolItem } from "@better-code/shared/toolOutput";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -34,10 +34,10 @@ import * as TestClock from "effect/testing/TestClock";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import * as TestProviderHost from "@nowo-code-xd/provider-testing/TestProviderHost";
-import type * as AcpSessionRuntime from "@nowo-code-xd/provider-acp/server/AcpSessionRuntime";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
+import * as TestProviderHost from "@better-code/provider-testing/TestProviderHost";
+import type * as AcpSessionRuntime from "@better-code/provider-acp/server/AcpSessionRuntime";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
 import {
   ProviderAdapterTurnStartError,
   type ProviderAdapterV2Error,
@@ -45,7 +45,7 @@ import {
   type ProviderAdapterV2TurnInput,
   ProviderCompactionUnsupportedError,
   ProviderAdapterV2RuntimePolicy,
-} from "@nowo-code-xd/provider-core/server/ProviderAdapter";
+} from "@better-code/provider-core/server/ProviderAdapter";
 import {
   decodeAcpReplayTranscript,
   makeAcpReplayCompletenessAssertion,
@@ -54,16 +54,16 @@ import {
 import {
   makeProviderReplayGate,
   type ProviderReplayGate,
-} from "@nowo-code-xd/provider-testing/replayGate";
-import { readProviderReplayTranscript } from "@nowo-code-xd/provider-testing/replayTranscript";
-import { KiroSettings } from "@nowo-code-xd/provider-kiro/settings";
+} from "@better-code/provider-testing/replayGate";
+import { readProviderReplayTranscript } from "@better-code/provider-testing/replayTranscript";
+import { KiroSettings } from "@better-code/provider-kiro/settings";
 import {
   KIRO_PROVIDER,
   kiroApprovalOptions,
   kiroAutopilotValue,
   kiroPermissionDisposition,
   makeKiroAdapterV2,
-} from "@nowo-code-xd/provider-kiro/testing";
+} from "@better-code/provider-kiro/testing";
 
 const testLayer = Layer.mergeAll(
   NodeServices.layer,
@@ -243,7 +243,7 @@ const configResult = (configOptions: ReadonlyArray<unknown>) =>
   answer("session/set_config_option", { configOptions });
 const reasoning = (value: string) => [{ id: "reasoningEffort", value }];
 
-/** Kiro's `session/new` result, recorded from 2.27.0 and trimmed to what Nowo reads. */
+/** Kiro's `session/new` result, recorded from 2.27.0 and trimmed to what Better reads. */
 const sessionSetup = (configOptions: ReadonlyArray<unknown>) => ({
   _meta: { schemaVersion: "1.0.0", id: SESSION_ID, agentMode: "vibe", source: "local" },
   sessionId: SESSION_ID,
@@ -258,13 +258,13 @@ const sessionSetup = (configOptions: ReadonlyArray<unknown>) => ({
   configOptions,
 });
 
-/** What Kiro sends right after `initialize` and around `session/new`, all unknown to Nowo. */
+/** What Kiro sends right after `initialize` and around `session/new`, all unknown to Better. */
 const kiroSessionNoise: ReadonlyArray<Frame> = [
   kiroNotification("_kiro/mcp/status", { sessionId: SESSION_ID, servers: [] }),
   kiroNotification("_kiro/sessions/changed", { upserted: [], deleted: [] }),
 ];
 
-// Kiro advertises `sessionCapabilities.close`, so Nowo closes the session on teardown.
+// Kiro advertises `sessionCapabilities.close`, so Better closes the session on teardown.
 const closeSession: ReadonlyArray<Frame> = [
   outbound("session/close", { sessionId: SESSION_ID }),
   answer("session/close", {}),
@@ -320,7 +320,7 @@ const runKiroScript = Effect.fn("runKiroScript")(function* (input: {
       model: string,
       options?: ModelSelection["options"],
     ) => Effect.Effect<void, ProviderAdapterV2Error>;
-    /** Runs Nowo's compact action as turn `ordinal`. */
+    /** Runs Better's compact action as turn `ordinal`. */
     readonly compact: (ordinal: number) => Effect.Effect<void, ProviderAdapterV2Error>;
     readonly interrupt: (
       providerTurnId: ProviderTurnId,
@@ -335,7 +335,7 @@ const runKiroScript = Effect.fn("runKiroScript")(function* (input: {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const replayDir = yield* fileSystem.makeTempDirectoryScoped({
-    prefix: `nowo-kiro-${input.scenario}-`,
+    prefix: `better-kiro-${input.scenario}-`,
   });
   const statusPath = path.join(replayDir, "status.json");
   const transcript = yield* decodeAcpReplayTranscript(
@@ -487,7 +487,7 @@ describe("KiroAdapterV2", () => {
         outbound("initialize"),
         answer("initialize", KIRO_V3_INITIALIZE_WITHOUT_EXTENSIONS),
         outbound("session/new", { cwd: "<workspace>", mcpServers: "<any>" }),
-        // No autopilot option advertised, so Nowo sends no config write.
+        // No autopilot option advertised, so Better sends no config write.
         answer("session/new", sessionSetup([modeOption])),
         turnPrompt,
         update({
@@ -500,7 +500,7 @@ describe("KiroAdapterV2", () => {
         Effect.gen(function* () {
           yield* startTurn;
           assert.equal(terminalStatus(yield* collectTurn(events)), "completed");
-          // `_kiro/session/compact` is not advertised, so Nowo must not send it.
+          // `_kiro/session/compact` is not advertised, so Better must not send it.
           const compacted = yield* Effect.exit(compact(2));
           const error = Exit.isFailure(compacted) ? Cause.squash(compacted.cause) : undefined;
           assert.instanceOf(error, ProviderAdapterTurnStartError);
@@ -1020,7 +1020,7 @@ describe("KiroAdapterV2 early Stop", () => {
 
   /**
    * Runs a Kiro turn and presses Stop as soon as it runs. Once Stop holds its
-   * cancel, `drive` gets the replay gate, a receipt for the cancel Nowo sends,
+   * cancel, `drive` gets the replay gate, a receipt for the cancel Better sends,
    * and Stop's exit.
    */
   const earlyStop = (input: {
@@ -1270,16 +1270,16 @@ describe("KiroAdapterV2 early Stop", () => {
 });
 
 describe("KiroAdapterV2 MCP tools", () => {
-  // Probed live on Kiro 2.33.1 against a stdio MCP server named nowo-code, without
-  // the permission round trip. Kiro titles the call "@nowo-code/html_render", names
+  // Probed live on Kiro 2.33.1 against a stdio MCP server named better-code, without
+  // the permission round trip. Kiro titles the call "@better-code/html_render", names
   // it in `tool_id`, and keeps only the result's text.
-  it.effect("shows Nowo's html_render as Nowo's tool with the page Nowo published", () =>
+  it.effect("shows Better's html_render as Better's tool with the page Better published", () =>
     Effect.gen(function* () {
       const mcpSessions = yield* McpProviderSessions.McpProviderSessions;
       const toolCallId = "tooluse_4N3LnlI9PRlphUtzdBQGDD";
       const args = { html: "<p>hi</p>", title: "Probe", height: 120 };
-      const rawInput = { tool_id: "nowo-code::html_render", arguments: args };
-      const kiroMeta = { kiro: { serverName: "nowo-code", toolOrigin: "default" } };
+      const rawInput = { tool_id: "better-code::html_render", arguments: args };
+      const kiroMeta = { kiro: { serverName: "better-code", toolOrigin: "default" } };
       const page = { attachmentId: "kiro-mcp-html-render-page", title: "Probe", height: 120 };
       yield* runKiroScript({
         scenario: "mcp-html-render",
@@ -1292,7 +1292,7 @@ describe("KiroAdapterV2 MCP tools", () => {
           update({
             sessionUpdate: "tool_call",
             toolCallId,
-            title: "@nowo-code/html_render",
+            title: "@better-code/html_render",
             kind: "other",
             status: "pending",
             rawInput,
@@ -1309,7 +1309,7 @@ describe("KiroAdapterV2 MCP tools", () => {
             sessionUpdate: "tool_call_update",
             toolCallId,
             status: "completed",
-            title: "@nowo-code/html_render",
+            title: "@better-code/html_render",
             rawInput,
             rawOutput: { response: "Rendered.", imageBase64Urls: [], message: "Rendered." },
             content: [{ type: "content", content: { type: "text", text: "Rendered." } }],
@@ -1320,7 +1320,7 @@ describe("KiroAdapterV2 MCP tools", () => {
         ],
         drive: ({ events, startTurn }) =>
           Effect.gen(function* () {
-            // Nowo's MCP server records the page when Kiro calls html_render.
+            // Better's MCP server records the page when Kiro calls html_render.
             yield* mcpSessions.recordHtmlRender(
               ThreadId.make("thread-kiro-mcp-html-render"),
               args,
@@ -1338,7 +1338,7 @@ describe("KiroAdapterV2 MCP tools", () => {
             const completed = items.at(-1);
             assert.deepEqual(
               items.map((item) => item.toolName),
-              items.map(() => "nowo-code.html_render"),
+              items.map(() => "better-code.html_render"),
             );
             assert.equal(completed?.status, "completed");
             assert.deepEqual(completed?.input, args);
@@ -1354,7 +1354,7 @@ describe("KiroAdapterV2 MCP tools", () => {
 
 describe("KiroAdapterV2 unknown model", () => {
   // Recorded live from Kiro 2.27.0 with the thread on a model id the account
-  // lacks. Kiro has not advertised `model` yet, so Nowo sends the id; Kiro
+  // lacks. Kiro has not advertised `model` yet, so Better sends the id; Kiro
   // accepts it and fails the prompt with its own explanation.
   it.effect("fails the turn with Kiro's own unavailable-model message", () =>
     Effect.gen(function* () {
@@ -1383,7 +1383,7 @@ describe("KiroAdapterV2 unknown model", () => {
       yield* runKiroScript({
         scenario: "unknown-model",
         model: "not-a-kiro-model",
-        // As recorded: Kiro already runs on Autopilot, so Nowo writes only the model.
+        // As recorded: Kiro already runs on Autopilot, so Better writes only the model.
         runtimeMode: "full-access",
         frames: [
           ...(frames as ReadonlyArray<Frame>),

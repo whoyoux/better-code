@@ -1,4 +1,4 @@
-import type { ProjectIconColor } from "@nowo-code-xd/contracts";
+import type { ProjectIconColor } from "@better-code/contracts";
 import { projectIconColorClassName } from "../projectIconColors";
 import { cn } from "~/lib/utils";
 

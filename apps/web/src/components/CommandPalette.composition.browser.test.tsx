@@ -1,16 +1,16 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@nowo-code-xd/shared/keybindings";
-import { DEFAULT_CLIENT_SETTINGS } from "@nowo-code-xd/contracts/settings";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@better-code/shared/keybindings";
+import { DEFAULT_CLIENT_SETTINGS } from "@better-code/contracts/settings";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
   EnvironmentId,
   ProjectId,
   ThreadId,
-} from "@nowo-code-xd/contracts";
-import { scopeProjectRef, scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
+} from "@better-code/contracts";
+import { scopeProjectRef, scopeThreadRef } from "@better-code/client-runtime/environment";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/shell";
 import { act, render, stubGlobal } from "../../test/render";
 import { CommandPalette } from "./CommandPalette";
 import { openCommandPalette } from "../commandPaletteBus";
@@ -89,7 +89,7 @@ vi.mock("@effect/atom-react", async (original) => ({
 }));
 vi.mock("../hooks/useTheme", () => ({
   useRenderedAppearance: () => "light",
-  useTheme: () => ({ theme: "nowo-chat", resolvedTheme: "light", appearanceMode: "light" }),
+  useTheme: () => ({ theme: "better-chat", resolvedTheme: "light", appearanceMode: "light" }),
 }));
 vi.mock("../hooks/useCustomThemes", () => ({ useCustomThemes: () => [] }));
 vi.mock("../hooks/useEnvironmentTheme", () => ({ useEnvironmentThemeDefinitions: () => [] }));
@@ -349,7 +349,7 @@ it("keeps the caret in place when an edit briefly makes the folder path not a pa
 it.each([
   {
     flow: "Git URL",
-    value: "https://github.com/whoyoux/nowo-code-xd.git",
+    value: "https://github.com/whoyoux/better-code.git",
     submit: "Continue (Enter)",
   },
   { flow: "New project", value: "demo-tab-order", submit: /^Create \(/ },

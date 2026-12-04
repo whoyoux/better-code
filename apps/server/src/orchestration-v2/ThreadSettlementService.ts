@@ -2,10 +2,10 @@ import {
   backgroundWorkHoldsCompletion,
   isPullRequestWatchTask,
   turnItemUpdateCanEndBackgroundWork,
-} from "@nowo-code-xd/shared/orchestrationV2PendingBackgroundWork";
-import { resolveProjectScripts, settleProjectScript } from "@nowo-code-xd/shared/projectScripts";
-import { resolveProjectSettings } from "@nowo-code-xd/shared/projectSettings";
-import { visibleThreadPullRequests } from "@nowo-code-xd/shared/threadPullRequests";
+} from "@better-code/shared/orchestrationV2PendingBackgroundWork";
+import { resolveProjectScripts, settleProjectScript } from "@better-code/shared/projectScripts";
+import { resolveProjectSettings } from "@better-code/shared/projectSettings";
+import { visibleThreadPullRequests } from "@better-code/shared/threadPullRequests";
 import {
   CommandId,
   isDelegatedAppThread,
@@ -13,8 +13,8 @@ import {
   type ThreadId,
   type OrchestrationV2DomainEvent,
   type OrchestrationV2ThreadShell,
-} from "@nowo-code-xd/contracts";
-import { makeDrainableWorker } from "@nowo-code-xd/shared/DrainableWorker";
+} from "@better-code/contracts";
+import { makeDrainableWorker } from "@better-code/shared/DrainableWorker";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -291,10 +291,10 @@ export class ThreadSettlementServiceV2 extends Context.Service<
     readonly start: () => Effect.Effect<void, never, Scope.Scope>;
     readonly drain: Effect.Effect<void>;
   }
->()("nowo/orchestration-v2/ThreadSettlementService/ThreadSettlementServiceV2") {}
+>()("better-code/orchestration-v2/ThreadSettlementService/ThreadSettlementServiceV2") {}
 
 function autoSettlementConfigured(
-  settings: import("@nowo-code-xd/contracts").ServerSettings,
+  settings: import("@better-code/contracts").ServerSettings,
 ): boolean {
   if (settings.sidebarAutoSettleOnMerge || settings.sidebarAutoSettleAfterDays !== null) {
     return true;
@@ -308,7 +308,7 @@ function autoSettlementConfigured(
 
 /** @internal Exported for tests. */
 export function autoSettlementSettingsKey(
-  settings: import("@nowo-code-xd/contracts").ServerSettings,
+  settings: import("@better-code/contracts").ServerSettings,
 ): string {
   return JSON.stringify([
     settings.sidebarAutoSettleOnMerge,

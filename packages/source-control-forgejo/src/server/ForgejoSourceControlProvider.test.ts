@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { SourceControlProviderKind } from "@better-code/contracts";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -18,13 +18,13 @@ import {
   VcsProcessExitError,
   VcsProcessSpawnError,
   VcsProcessTimeoutError,
-} from "@nowo-code-xd/contracts";
-import { firstNonEmptyLine } from "@nowo-code-xd/source-control-core/server/discovery";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { SpawnExecutableResolution } from "@nowo-code-xd/shared/shell";
-import * as TestSourceControlHost from "@nowo-code-xd/source-control-testing/TestSourceControlHost";
+} from "@better-code/contracts";
+import { firstNonEmptyLine } from "@better-code/source-control-core/server/discovery";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { SpawnExecutableResolution } from "@better-code/shared/shell";
+import * as TestSourceControlHost from "@better-code/source-control-testing/TestSourceControlHost";
 
-import { userFacingSourceControlDetail } from "@nowo-code-xd/source-control-core/server/SourceControlProvider";
+import { userFacingSourceControlDetail } from "@better-code/source-control-core/server/SourceControlProvider";
 
 import * as ForgejoCli from "./ForgejoCli.ts";
 import * as ForgejoPullRequestProvider from "./ForgejoPullRequestProvider.ts";

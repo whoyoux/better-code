@@ -1,9 +1,9 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
-import type { ChangeRequestProjectIdentity } from "@nowo-code-xd/source-control-core/shared/definition";
+import { SourceControlProviderKind } from "@better-code/contracts";
+import type { ChangeRequestProjectIdentity } from "@better-code/source-control-core/shared/definition";
 import {
   makeSourceControlDefinitionRegistry,
   recognizeRemoteWith,
-} from "@nowo-code-xd/source-control-core/shared/definition";
+} from "@better-code/source-control-core/shared/definition";
 import { describe, expect, it } from "vite-plus/test";
 
 import { definition } from "./definition.ts";
@@ -12,17 +12,17 @@ const parse = (url: string) => definition.parseChangeRequestUrl(new URL(url));
 
 describe("Azure DevOps change request URLs", () => {
   it("reads both hosted URL forms", () => {
-    expect(parse("https://dev.azure.com/acme/platform/_git/nowocodexd/pullrequest/17")).toEqual({
+    expect(parse("https://dev.azure.com/acme/platform/_git/bettercode/pullrequest/17")).toEqual({
       host: "dev.azure.com",
-      repository: "acme/platform/_git/nowocodexd",
+      repository: "acme/platform/_git/bettercode",
       number: 17,
-      repositoryUrl: "https://dev.azure.com/acme/platform/_git/nowocodexd",
+      repositoryUrl: "https://dev.azure.com/acme/platform/_git/bettercode",
     });
     expect(
-      parse("https://acme.visualstudio.com/platform/_git/nowocodexd/pullrequest/17"),
+      parse("https://acme.visualstudio.com/platform/_git/bettercode/pullrequest/17"),
     ).toMatchObject({
       host: "acme.visualstudio.com",
-      repository: "platform/_git/nowocodexd",
+      repository: "platform/_git/bettercode",
       number: 17,
     });
   });
@@ -140,12 +140,12 @@ describe("Azure DevOps repository keys", () => {
 
   it("gives a repository the same key over SSH as over HTTPS", () => {
     for (const remote of [
-      "git@ssh.dev.azure.com:v3/NowoCodeXd/Platform/NowoCode",
-      "ssh://git@ssh.dev.azure.com:22/v3/NowoCodeXd/Platform/NowoCode",
-      "https://NowoCodeXd@dev.azure.com/NowoCodeXd/Platform/_git/NowoCode",
+      "git@ssh.dev.azure.com:v3/BetterCode/Platform/BetterCode",
+      "ssh://git@ssh.dev.azure.com:22/v3/BetterCode/Platform/BetterCode",
+      "https://BetterCode@dev.azure.com/BetterCode/Platform/_git/BetterCode",
     ]) {
       expect(registry.repositoryKeyFromRemote(remote), remote).toBe(
-        "dev.azure.com/nowocodexd/platform/_git/nowocodexd",
+        "dev.azure.com/bettercode/platform/_git/bettercode",
       );
     }
   });
@@ -223,11 +223,11 @@ describe("Azure DevOps repository keys", () => {
 
   it("keeps the organization in the host for the legacy visualstudio.com remotes", () => {
     for (const remote of [
-      "NowoCodeXd@vs-ssh.visualstudio.com:v3/NowoCodeXd/Platform/NowoCode",
-      "https://NowoCodeXd.visualstudio.com/Platform/_git/NowoCode",
+      "BetterCode@vs-ssh.visualstudio.com:v3/BetterCode/Platform/BetterCode",
+      "https://BetterCode.visualstudio.com/Platform/_git/BetterCode",
     ]) {
       expect(registry.repositoryKeyFromRemote(remote), remote).toBe(
-        "nowocodexd.visualstudio.com/platform/_git/nowocodexd",
+        "bettercode.visualstudio.com/platform/_git/bettercode",
       );
     }
   });

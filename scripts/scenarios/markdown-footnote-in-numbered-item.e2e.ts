@@ -1,11 +1,11 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "A Markdown footnote resolves a definition in a later numbered list item",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
+  async ({ better, app, browser, screen }) => {
     const markdown = [
       "See the source[^source].",
       "",
@@ -18,13 +18,13 @@ test(
       "     [^source]: Numbered source note.",
       "",
     ].join("\n");
-    const project = await nowo.project("documentation", { "sources.md": markdown });
-    const thread = await nowo.thread({
+    const project = await better.project("documentation", { "sources.md": markdown });
+    const thread = await better.thread({
       project,
       title: "Source notes",
       messages: ['See :codex-file-citation{path="sources.md"}'],
     });
-    await nowo.open(thread);
+    await better.open(thread);
 
     await screen.getByRole("button", /^Agent See/).tap();
     await screen.getByRole("link", /^sources\.md/).tap();

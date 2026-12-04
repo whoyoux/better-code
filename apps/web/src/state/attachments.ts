@@ -1,4 +1,4 @@
-import { createAttachmentEnvironmentAtoms } from "@nowo-code-xd/client-runtime/state/attachments";
+import { createAttachmentEnvironmentAtoms } from "@better-code/client-runtime/state/attachments";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

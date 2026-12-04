@@ -1,5 +1,5 @@
-import type { ThreadId } from "@nowo-code-xd/contracts";
-import { boundedSnapshotProjection } from "@nowo-code-xd/shared/orchestrationV2BoundedSnapshot";
+import type { ThreadId } from "@better-code/contracts";
+import { boundedSnapshotProjection } from "@better-code/shared/orchestrationV2BoundedSnapshot";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

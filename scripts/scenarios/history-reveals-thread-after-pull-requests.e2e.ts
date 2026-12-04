@@ -1,19 +1,19 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Going back from Pull Requests reveals the reopened thread in the sidebar",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("first-project");
-    await nowo.project("other-project");
-    const thread = await nowo.thread({
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("first-project");
+    await better.project("other-project");
+    const thread = await better.thread({
       project,
       title: "First project conversation",
       messages: ["Resume earlier work"],
     });
-    await nowo.open(thread);
+    await better.open(thread);
 
     const threadRow = browser.locator(`[data-sidebar-row$=":${thread.threadId}"]`);
     await threadRow.waitFor({ timeout: 120_000 });

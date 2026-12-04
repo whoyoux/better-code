@@ -1,11 +1,11 @@
-import { scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@nowo-code-xd/client-runtime/state/shell";
+import { scopeProjectRef } from "@better-code/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@better-code/client-runtime/state/shell";
 import type {
   EnvironmentId,
   ModelSelection,
   ProjectId,
   ScopedProjectRef,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type { ComposerThreadDraftState, DraftThreadEnvMode } from "../composerDraftStore";
 
 type ComposerModelSelectionState = Pick<

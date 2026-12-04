@@ -1,4 +1,4 @@
-import type { EnvironmentId, ScopedThreadRef } from "@nowo-code-xd/contracts";
+import type { EnvironmentId, ScopedThreadRef } from "@better-code/contracts";
 import { mFallback, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

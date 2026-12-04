@@ -1,4 +1,4 @@
-import { ProjectId, ThreadId } from "@nowo-code-xd/contracts";
+import { ProjectId, ThreadId } from "@better-code/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

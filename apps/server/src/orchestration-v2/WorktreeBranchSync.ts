@@ -1,6 +1,6 @@
-import { CommandId } from "@nowo-code-xd/contracts";
-import { randomUuidV4 } from "@nowo-code-xd/provider-core/server/randomUuid";
-import * as KeyedLock from "@nowo-code-xd/shared/KeyedLock";
+import { CommandId } from "@better-code/contracts";
+import { randomUuidV4 } from "@better-code/provider-core/server/randomUuid";
+import * as KeyedLock from "@better-code/shared/KeyedLock";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";

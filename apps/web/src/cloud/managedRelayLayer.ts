@@ -1,5 +1,5 @@
-import { DpopProof, ManagedRelay } from "@nowo-code-xd/client-runtime/relay";
-import { RelayWebClientId } from "@nowo-code-xd/contracts/relay";
+import { DpopProof, ManagedRelay } from "@better-code/client-runtime/relay";
+import { RelayWebClientId } from "@better-code/contracts/relay";
 import * as Layer from "effect/Layer";
 
 import { loadOrCreateProofKey } from "./dpop";

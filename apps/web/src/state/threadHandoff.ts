@@ -1,7 +1,7 @@
-import { scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
-import { offersLinkedEnvironments } from "@nowo-code-xd/client-runtime/link-request";
-import { createThreadHandoffEnvironmentAtoms } from "@nowo-code-xd/client-runtime/state/peerLinks";
-import type { EnvironmentId, ScopedThreadRef } from "@nowo-code-xd/contracts";
+import { scopedThreadKey } from "@better-code/client-runtime/environment";
+import { offersLinkedEnvironments } from "@better-code/client-runtime/link-request";
+import { createThreadHandoffEnvironmentAtoms } from "@better-code/client-runtime/state/peerLinks";
+import type { EnvironmentId, ScopedThreadRef } from "@better-code/contracts";
 import { Atom } from "effect/reactivity";
 
 import { registerThreadOverlay } from "../components/chat/threadOverlayRetention";

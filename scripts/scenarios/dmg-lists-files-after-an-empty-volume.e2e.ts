@@ -1,7 +1,7 @@
 import * as NodeZlib from "node:zlib";
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 // A GPT disk with a fresh HFS+ volume and demo.dmg's HFS+ volume, both checked with fsck.hfsplus.
 const disk =
@@ -97,9 +97,9 @@ ${table.toString("base64")}
 test(
   "A disk image preview finds files after an empty HFS+ volume",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    await nowo.project("demo", { "installer.dmg": diskImage() });
-    await nowo.open();
+  async ({ better, app, browser, screen }) => {
+    await better.project("demo", { "installer.dmg": diskImage() });
+    await better.open();
     await screen.getByRole("button", "New thread in demo", { exact: true }).tap();
     await browser.keyboard.press("Control+p");
     await screen.getByPlaceholder("Search files…").fill("installer.dmg");

@@ -1,4 +1,4 @@
-import { SourceControlProviderKind, type VcsStatusResult } from "@nowo-code-xd/contracts";
+import { SourceControlProviderKind, type VcsStatusResult } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { sourceControlClients } from "../sourceControlClients.ts";

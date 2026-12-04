@@ -1,19 +1,19 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Quoted thread search finds an acronym before an accented title word",
   WEB,
-  async ({ nowo, app, screen }) => {
-    const project = await nowo.project("demo");
+  async ({ better, app, screen }) => {
+    const project = await better.project("demo");
     const composed = "Open APIÉditeur";
     const decomposed = "Open APIE\u0301diteur";
     const shouted = "Open APIE\u0301DITEUR";
-    await nowo.thread({ project, title: shouted, messages: ["Start"] });
-    await nowo.thread({ project, title: decomposed, messages: ["Start"] });
-    const thread = await nowo.thread({ project, title: composed, messages: ["Start"] });
-    await nowo.open(thread);
+    await better.thread({ project, title: shouted, messages: ["Start"] });
+    await better.thread({ project, title: decomposed, messages: ["Start"] });
+    const thread = await better.thread({ project, title: composed, messages: ["Start"] });
+    await better.open(thread);
 
     await screen.getByRole("combobox", "Search threads").fill('"open api"');
     const results = screen.getByRole("listbox", "Thread search results");

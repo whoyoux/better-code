@@ -1,6 +1,6 @@
-import { scopeThreadRef, scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@nowo-code-xd/client-runtime/state/shell";
-import { runAtomCommand } from "@nowo-code-xd/client-runtime/state/runtime";
+import { scopeThreadRef, scopedThreadKey } from "@better-code/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@better-code/client-runtime/state/shell";
+import { runAtomCommand } from "@better-code/client-runtime/state/runtime";
 import type { AtomRegistry } from "effect/reactivity";
 
 import { environmentThreadShells, threadEnvironment } from "../state/threads";

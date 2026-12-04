@@ -1,12 +1,12 @@
 import {
   findProjectByPath,
   normalizeProjectPathForComparison,
-} from "@nowo-code-xd/client-runtime/state/projects";
+} from "@better-code/client-runtime/state/projects";
 import type {
   AgentSessionProjectCandidate,
   EnvironmentId,
   ProjectId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 const RECENT_PROJECT_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 const DEFAULT_SELECTION_MIN_THREADS = 3;

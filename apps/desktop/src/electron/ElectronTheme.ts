@@ -1,5 +1,5 @@
-import { DesktopThemeSchema, type DesktopTheme } from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { DesktopThemeSchema, type DesktopTheme } from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -29,7 +29,7 @@ export class ElectronTheme extends Context.Service<
     readonly setSource: (theme: DesktopTheme) => Effect.Effect<void, ElectronThemeSetSourceError>;
     readonly onUpdated: (listener: () => void) => Effect.Effect<void, never, Scope.Scope>;
   }
->()("@nowo-code-xd/desktop/electron/ElectronTheme") {}
+>()("@better-code/desktop/electron/ElectronTheme") {}
 
 type WatchSystemColorScheme = (onChange: (scheme: LinuxColorScheme) => void) => {
   readonly stop: () => void;

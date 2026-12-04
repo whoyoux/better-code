@@ -1,4 +1,4 @@
-import { normalizeHost } from "@nowo-code-xd/source-control-core/server/pullRequestUtils";
+import { normalizeHost } from "@better-code/source-control-core/server/pullRequestUtils";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -7,12 +7,12 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { HttpClient, HttpClientRequest, type HttpClientResponse } from "effect/http";
 
-import { collectUint8StreamText } from "@nowo-code-xd/provider-core/server/collectStreamText";
+import { collectUint8StreamText } from "@better-code/provider-core/server/collectStreamText";
 import * as GitHubAppSignIn from "./GitHubAppSignIn.ts";
 import * as GitHubCredentials from "./GitHubCredentials.ts";
 import * as GitHubQuota from "./GitHubQuota.ts";
 import * as GitHubRequestPolicy from "./GitHubRequestPolicy.ts";
-import * as SourceControlRateLimit from "@nowo-code-xd/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlRateLimit from "@better-code/source-control-core/server/SourceControlRateLimit";
 
 const DEFAULT_MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
 const { gitHubApiUrls } = GitHubRequestPolicy;
@@ -54,7 +54,7 @@ export class GitHubRest extends Context.Service<
     readonly credential: GitHubRequestPolicy.GitHubRequestPolicy["Service"]["credential"];
     readonly appCredential: GitHubRequestPolicy.GitHubRequestPolicy["Service"]["appCredential"];
   }
->()("@nowo-code-xd/source-control-github/server/GitHubRest") {}
+>()("@better-code/source-control-github/server/GitHubRest") {}
 
 const decodeRestErrors = Schema.decodeUnknownOption(
   Schema.fromJsonString(

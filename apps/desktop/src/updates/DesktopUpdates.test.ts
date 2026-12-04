@@ -4,7 +4,7 @@ import { assert, describe, it } from "@effect/vitest";
 import {
   DESKTOP_UPDATE_RESTART_MARKER_FILE,
   DesktopUpdateStateSchema,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { computeReleaseNotes } from "electron-updater/out/providers/GitHubProvider.js";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
@@ -45,15 +45,15 @@ const semver = requireFromUpdater("semver") as { parse: (version: string) => Run
 
 const releaseTitle = (version: string) =>
   version.includes("-nightly.")
-    ? `Nowo Code Nightly ${version} (0123456789ab)`
-    : `Nowo Code v${version}`;
+    ? `Better Code Nightly ${version} (0123456789ab)`
+    : `Better Code v${version}`;
 
 const releaseFeed = (...versions: ReadonlyArray<string>) =>
   parseXml(
     `<feed xmlns="http://www.w3.org/2005/Atom">${versions
       .map(
         (version) =>
-          `<entry><link rel="alternate" type="text/html" href="https://github.com/whoyoux/nowo-code-xd/releases/tag/v${version}"/><title>${releaseTitle(version)}</title><content type="html">&lt;ul&gt;&lt;li&gt;${version} change&lt;/li&gt;&lt;/ul&gt;</content></entry>`,
+          `<entry><link rel="alternate" type="text/html" href="https://github.com/whoyoux/better-code/releases/tag/v${version}"/><title>${releaseTitle(version)}</title><content type="html">&lt;ul&gt;&lt;li&gt;${version} change&lt;/li&gt;&lt;/ul&gt;</content></entry>`,
       )
       .join("")}</feed>`,
   );
@@ -120,8 +120,8 @@ describe("DesktopUpdates", () => {
   );
 
   it.effect("keeps the disabled reason available after configuration and channel changes", () => {
-    const harness = makeHarness({ env: { NOWOCODEXD_DISABLE_AUTO_UPDATE: "true" } });
-    const reason = "Automatic updates are disabled by the NOWOCODEXD_DISABLE_AUTO_UPDATE setting.";
+    const harness = makeHarness({ env: { BETTERCODE_DISABLE_AUTO_UPDATE: "true" } });
+    const reason = "Automatic updates are disabled by the BETTERCODE_DISABLE_AUTO_UPDATE setting.";
 
     return Effect.scoped(
       Effect.gen(function* () {
@@ -703,7 +703,7 @@ describe("DesktopUpdates", () => {
     { name: "failed check", republished: "1.2.4", checkFails: true, recovers: false },
     { name: "no offer", republished: null, checkFails: false, recovers: false },
   ])("recovers a deleted update download only at its version ($name)", (row) => {
-    const preparedFile = "/cache/pending/Nowo-Code-1.2.5-arm64.zip";
+    const preparedFile = "/cache/pending/Better-Code-1.2.5-arm64.zip";
     let published: string | null = "1.2.5";
     let downloadedVersion: string | null = null;
     let installedVersion: string | null = null;
@@ -724,7 +724,7 @@ describe("DesktopUpdates", () => {
       ),
       // A failed check leaves electron-updater downloading whatever the feed now serves.
       downloadUpdate: Effect.sync(() => {
-        const file = `/cache/pending/Nowo-Code-${published}-arm64.zip`;
+        const file = `/cache/pending/Better-Code-${published}-arm64.zip`;
         harness.deletedFiles.delete(file);
         downloadedVersion = published;
         harness.emit("update-downloaded", { version: published, downloadedFile: file });
@@ -1492,7 +1492,7 @@ describe("describeUpdateErrorCause", () => {
 });
 
 describe("DesktopUpdates under a managed policy", () => {
-  const message = "Example Corp manages Nowo Code updates.";
+  const message = "Example Corp manages Better Code updates.";
   const managed = (
     policy: Partial<DesktopUpdatePolicy.UpdatePolicy>,
   ): DesktopUpdatePolicy.UpdatePolicy => ({
@@ -1524,8 +1524,8 @@ describe("DesktopUpdates under a managed policy", () => {
   it.effect("updates from the administrator's feed", () => {
     const harness = makeHarness({
       // Any user can set the mock flag; it must not redirect a managed feed.
-      env: { NOWOCODEXD_DESKTOP_MOCK_UPDATES: "true" },
-      policy: managed({ feedUrl: "https://updates.example.com/nowocodexd" }),
+      env: { BETTERCODE_DESKTOP_MOCK_UPDATES: "true" },
+      policy: managed({ feedUrl: "https://updates.example.com/bettercode" }),
     });
 
     return Effect.scoped(
@@ -1534,7 +1534,7 @@ describe("DesktopUpdates under a managed policy", () => {
         yield* updates.configure;
         assert.equal((yield* updates.getState).status, "idle");
         assert.deepEqual(harness.feedUrls(), [
-          { provider: "generic", url: "https://updates.example.com/nowocodexd" },
+          { provider: "generic", url: "https://updates.example.com/bettercode" },
         ]);
       }),
     ).pipe(Effect.provide(Layer.merge(TestClock.layer(), harness.layer)));
@@ -1542,7 +1542,7 @@ describe("DesktopUpdates under a managed policy", () => {
 
   it.effect("shows the mirror's notes for a release name without its version", () => {
     const harness = makeHarness({
-      policy: managed({ feedUrl: "https://updates.example.com/nowocodexd" }),
+      policy: managed({ feedUrl: "https://updates.example.com/bettercode" }),
     });
 
     return Effect.scoped(
@@ -1584,7 +1584,7 @@ describe("DesktopUpdates under a managed policy", () => {
     const harness = makeHarness({
       appVersion: "1.2.4-nightly.20261027.1",
       savedChannel: "latest",
-      policy: managed({ allowNightly: false, feedUrl: "https://updates.example.com/nowocodexd" }),
+      policy: managed({ allowNightly: false, feedUrl: "https://updates.example.com/bettercode" }),
     });
 
     return Effect.scoped(
@@ -1605,8 +1605,8 @@ describe("DesktopUpdates under a managed policy", () => {
   it.effect("does not report the channel as the only block when updates are off anyway", () => {
     const harness = makeHarness({
       appVersion: "1.2.3-nightly.20261028.1",
-      env: { NOWOCODEXD_DISABLE_AUTO_UPDATE: "true" },
-      policy: managed({ allowNightly: false, feedUrl: "https://updates.example.com/nowocodexd" }),
+      env: { BETTERCODE_DISABLE_AUTO_UPDATE: "true" },
+      policy: managed({ allowNightly: false, feedUrl: "https://updates.example.com/bettercode" }),
     });
 
     return Effect.scoped(
@@ -1624,7 +1624,7 @@ describe("DesktopUpdates under a managed policy", () => {
     const harness = makeHarness({
       appVersion: "1.2.3-nightly.20261028.1",
       // A managed app ignores the mock feed, so give it a real one.
-      policy: managed({ allowNightly: false, feedUrl: "https://updates.example.com/nowocodexd" }),
+      policy: managed({ allowNightly: false, feedUrl: "https://updates.example.com/bettercode" }),
     });
 
     return Effect.scoped(

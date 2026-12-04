@@ -4,9 +4,9 @@ import {
   type OrchestrationV2Run,
   type OrchestrationV2TurnItem,
   RUN_STOPPED_BY_PROVIDER_REASON,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type * as DateTime from "effect/DateTime";
-import type * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
+import type * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
 
 export function makeInterruptResultTurnItem(input: {
   readonly idAllocator: IdAllocator.IdAllocatorV2["Service"];

@@ -6,7 +6,7 @@ import {
   requiredScopesForServerSettingsPatch,
   ServerSettings,
   type McpServerConfig,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -172,9 +172,9 @@ describe("mcpServers patches", () => {
     ]);
   });
 
-  it("rejects Nowo's own server name", () => {
+  it("rejects Better's own server name", () => {
     const decode = Schema.decodeUnknownExit(ServerSettings);
-    expect(decode({ mcpServers: { "nowo-code": linear } })._tag).toBe("Failure");
+    expect(decode({ mcpServers: { "better-code": linear } })._tag).toBe("Failure");
     expect(decode({ mcpServers: { linear } })._tag).toBe("Success");
   });
 });

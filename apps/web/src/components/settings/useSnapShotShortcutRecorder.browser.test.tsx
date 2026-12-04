@@ -1,5 +1,5 @@
 import { act, render } from "../../../test/render";
-import { DEFAULT_CLIENT_SETTINGS } from "@nowo-code-xd/contracts";
+import { DEFAULT_CLIENT_SETTINGS } from "@better-code/contracts";
 import { userEvent } from "vite-plus/test/browser";
 import { expect, it, vi } from "vite-plus/test";
 

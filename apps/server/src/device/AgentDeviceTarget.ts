@@ -1,4 +1,4 @@
-import { DeviceOperationError } from "@nowo-code-xd/contracts";
+import { DeviceOperationError } from "@better-code/contracts";
 import * as Digest from "effect/crypto/Digest";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -43,7 +43,7 @@ export const agentDeviceConfigPath = (
   );
 
 export const agentDeviceSession = (threadId: string, hostId: string, deviceId: string) =>
-  key(JSON.stringify([threadId, hostId, deviceId])).pipe(Effect.map((hash) => `nowo-${hash}`));
+  key(JSON.stringify([threadId, hostId, deviceId])).pipe(Effect.map((hash) => `better-${hash}`));
 
 export const writeAgentDeviceConfig = Effect.fn("AgentDeviceTarget.writeConfig")(function* (
   file: string,

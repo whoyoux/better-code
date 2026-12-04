@@ -4,8 +4,8 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { makeState, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { makeState, runPromise, test, WEB } from "./better.ts";
 
 const SettingsJson = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown));
 const decodeSettings = Schema.decodeEffect(SettingsJson);
@@ -13,7 +13,7 @@ const encodeSettings = Schema.encodeEffect(SettingsJson);
 
 const threadRuntimeSettings = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
-  const settingsPath = (yield* Path.Path).join(NOWO_HOME, "userdata/settings.json");
+  const settingsPath = (yield* Path.Path).join(BETTER_HOME, "userdata/settings.json");
   const original = yield* fs.readFileString(settingsPath);
   const settings = yield* decodeSettings(original);
   return {
@@ -28,20 +28,20 @@ const threadRuntimeSettings = Effect.gen(function* () {
 test(
   "A queued message runs with the model chosen while editing it",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
+  async ({ better, app, screen, browser }) => {
     const settings = await runPromise(threadRuntimeSettings);
     try {
       await runPromise(settings.supervise);
-      const project = await nowo.project("demo");
-      const thread = await nowo.thread({
+      const project = await better.project("demo");
+      const thread = await better.thread({
         project,
         title: "Queued model",
         messages: ["Change the file"],
         model: "approval",
       });
-      const { cli } = makeState(NOWO_HOME);
+      const { cli } = makeState(BETTER_HOME);
       await runPromise(cli(["thread", "send", thread.threadId, "Queued message"]));
-      await nowo.open(thread);
+      await better.open(thread);
       await screen.getByRole("button", "Edit queued message").tap();
       await browser.locator("[data-chat-provider-model-picker-label]").first().tap();
       await browser.keyboard.type("Showcase");

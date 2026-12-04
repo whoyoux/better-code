@@ -1,5 +1,5 @@
-import type { ContextMenuItem } from "@nowo-code-xd/contracts";
-import type { SnoozePreset } from "@nowo-code-xd/client-runtime/state/thread-settled";
+import type { ContextMenuItem } from "@better-code/contracts";
+import type { SnoozePreset } from "@better-code/client-runtime/state/thread-settled";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../i18n/messages";

@@ -1,4 +1,4 @@
-import type { EnvironmentThreadStatus } from "@nowo-code-xd/client-runtime/state/threads";
+import type { EnvironmentThreadStatus } from "@better-code/client-runtime/state/threads";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "./i18n/messages";

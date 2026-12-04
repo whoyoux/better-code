@@ -1,18 +1,18 @@
 import { useAtomValue } from "@effect/atom-react";
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
 import {
   AuthPreviewOperateScope,
   AuthTerminalOperateScope,
   type DiscoveredLocalServer,
   type EnvironmentId,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import { isLoopbackHost } from "@nowo-code-xd/shared/preview";
+} from "@better-code/client-runtime/state/runtime";
+import { isLoopbackHost } from "@better-code/shared/preview";
 import { T, useGT, Var } from "gt-react";
 import { m } from "~/i18n/messages";
 import { CableIcon, GlobeIcon, SquareIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";

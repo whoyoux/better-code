@@ -20,11 +20,11 @@ import {
   type SourceControlProviderInfo,
   type SourceControlRepositoryCloneUrls,
   type SourceControlRepositoryVisibility,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
-import { sanitizeBranchFragment } from "@nowo-code-xd/shared/git";
-import { isSshRemoteUrl } from "@nowo-code-xd/shared/sourceControl";
-import { recognizeRemoteWith } from "@nowo-code-xd/source-control-core/shared/definition";
+import { sanitizeBranchFragment } from "@better-code/shared/git";
+import { isSshRemoteUrl } from "@better-code/shared/sourceControl";
+import { recognizeRemoteWith } from "@better-code/source-control-core/shared/definition";
 import { definition } from "../shared/definition.ts";
 
 import {
@@ -33,13 +33,13 @@ import {
   normalizeBitbucketPullRequestRecord,
   type NormalizedBitbucketPullRequestRecord,
 } from "./bitbucketPullRequests.ts";
-import { collectUint8StreamText } from "@nowo-code-xd/provider-core/server/collectStreamText";
-import * as SourceControlProvider from "@nowo-code-xd/source-control-core/server/SourceControlProvider";
-import * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
-import { readSourceControlHostSettings } from "@nowo-code-xd/source-control-core/shared/definition";
+import { collectUint8StreamText } from "@better-code/provider-core/server/collectStreamText";
+import * as SourceControlProvider from "@better-code/source-control-core/server/SourceControlProvider";
+import * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
+import { readSourceControlHostSettings } from "@better-code/source-control-core/shared/definition";
 
 import * as BitbucketClient from "../shared/definition.ts";
-import * as SourceControlRateLimit from "@nowo-code-xd/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlRateLimit from "@better-code/source-control-core/server/SourceControlRateLimit";
 
 const DEFAULT_API_BASE_URL = "https://api.bitbucket.org/2.0";
 const DEFAULT_MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
@@ -49,16 +49,16 @@ const BITBUCKET_API_REQUEST_TIMEOUT = "30 seconds";
 const CONCURRENCY = 4;
 
 const BitbucketApiEnvConfig = Config.all({
-  baseUrl: Config.String("NOWOCODEXD_BITBUCKET_API_BASE_URL").pipe(
+  baseUrl: Config.String("BETTERCODE_BITBUCKET_API_BASE_URL").pipe(
     Config.withDefault(DEFAULT_API_BASE_URL),
   ),
-  accessToken: Config.String("NOWOCODEXD_BITBUCKET_ACCESS_TOKEN").pipe(Config.option),
-  email: Config.String("NOWOCODEXD_BITBUCKET_EMAIL").pipe(Config.option),
-  apiToken: Config.String("NOWOCODEXD_BITBUCKET_API_TOKEN").pipe(Config.option),
+  accessToken: Config.String("BETTERCODE_BITBUCKET_ACCESS_TOKEN").pipe(Config.option),
+  email: Config.String("BETTERCODE_BITBUCKET_EMAIL").pipe(Config.option),
+  apiToken: Config.String("BETTERCODE_BITBUCKET_API_TOKEN").pipe(Config.option),
 });
 
 // Server and Data Center use a different API; a custom Cloud endpoint must be explicit.
-export const BitbucketServesHost = Config.String("NOWOCODEXD_BITBUCKET_API_BASE_URL").pipe(
+export const BitbucketServesHost = Config.String("BETTERCODE_BITBUCKET_API_BASE_URL").pipe(
   Config.option,
   Config.map(
     (baseUrl) => (host: string) =>
@@ -396,7 +396,7 @@ export class BitbucketApi extends Context.Service<
       readonly force?: boolean;
     }) => Effect.Effect<void, BitbucketApiError>;
   }
->()("@nowo-code-xd/source-control-bitbucket/server/BitbucketApi") {}
+>()("@better-code/source-control-bitbucket/server/BitbucketApi") {}
 
 function nonEmpty(value: string | undefined): Option.Option<string> {
   const trimmed = value?.trim();
@@ -534,7 +534,7 @@ function checkoutBranchName(input: {
     return input.headBranch;
   }
 
-  return `nowocodexd/pr-${input.pullRequestId}/${sanitizeBranchFragment(input.headBranch)}`;
+  return `bettercode/pr-${input.pullRequestId}/${sanitizeBranchFragment(input.headBranch)}`;
 }
 
 function repositoryNameWithOwner(
@@ -612,7 +612,7 @@ function authFromCredential(credential: BitbucketCredential | null): SourceContr
     account: Option.none(),
     host: Option.some("bitbucket.org"),
     detail: Option.some(
-      "Add a Bitbucket token in Settings → Source control & issues, or set the NOWOCODEXD_BITBUCKET_* environment variables on the server.",
+      "Add a Bitbucket token in Settings → Source control & issues, or set the BETTERCODE_BITBUCKET_* environment variables on the server.",
     ),
   };
 }

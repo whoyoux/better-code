@@ -2,8 +2,8 @@
 import * as NodeCrypto from "node:crypto";
 import * as NodeFSP from "node:fs/promises";
 
-import { GitCommandError } from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { GitCommandError } from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -317,7 +317,7 @@ export const makeWorktreeCheckoutCache = Effect.fn("WorktreeCheckoutCache.make")
     const stats = yield* statEntries(input.root, paths);
     const restated = restatIndex(parsed, stats, { verify: input.verify });
     if (restated === null) return null;
-    const temporary = `${input.target}.nowocodexd-${NodeCrypto.randomUUID()}`;
+    const temporary = `${input.target}.bettercode-${NodeCrypto.randomUUID()}`;
     yield* Effect.uninterruptible(
       fileSystem
         .writeFile(temporary, restated)

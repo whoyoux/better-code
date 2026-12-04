@@ -1,7 +1,7 @@
 import { assert, it } from "@effect/vitest";
 
-import { ProviderInstanceId } from "@nowo-code-xd/contracts";
-import { createModelSelection } from "@nowo-code-xd/shared/model";
+import { ProviderInstanceId } from "@better-code/contracts";
+import { createModelSelection } from "@better-code/shared/model";
 
 import { getCodexServiceTierOptionValue } from "./codexModelOptions.ts";
 

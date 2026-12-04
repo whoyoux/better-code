@@ -3,7 +3,7 @@ import {
   ThreadId,
   type OrchestrationV2ThreadShell,
   type OrchestrationV2ServerCommand,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Deferred from "effect/Deferred";
 import * as Stream from "effect/Stream";
 import * as Effect from "effect/Effect";
@@ -28,13 +28,13 @@ it.effect.each([false, true])(
       schemaVersion: 2,
       snapshotSequence: 0,
       threads: [
-        thread("generated", "nowo/unify-converter-branches", "/worktree"),
-        thread("shared", "nowo/bfc349ae", "/link/worktree"),
+        thread("generated", "better/unify-converter-branches", "/worktree"),
+        thread("shared", "better/bfc349ae", "/link/worktree"),
         thread("current", "union", "/worktree"),
         thread("root", "main", null),
         thread("other", "feature", "/other"),
       ],
-      archivedThreads: [thread("archived", "nowo/bfc349ae", "/worktree")],
+      archivedThreads: [thread("archived", "better/bfc349ae", "/worktree")],
     };
     return Effect.gen(function* () {
       yield* Layer.build(WorktreeBranchSync.layer);
@@ -51,9 +51,9 @@ it.effect.each([false, true])(
           ];
         }),
         [
-          ["generated", "union", "nowo/unify-converter-branches", "/worktree"],
-          ["shared", "union", "nowo/bfc349ae", "/link/worktree"],
-          ["archived", "union", "nowo/bfc349ae", "/worktree"],
+          ["generated", "union", "better/unify-converter-branches", "/worktree"],
+          ["shared", "union", "better/bfc349ae", "/link/worktree"],
+          ["archived", "union", "better/bfc349ae", "/worktree"],
         ],
       );
     }).pipe(
@@ -73,7 +73,7 @@ it.effect.each([false, true])(
               ),
           }),
           Layer.mock(VcsStatusBroadcaster.VcsStatusBroadcaster)({
-            streamBranchChanges: Stream.fromIterable([null, "nowo/bfc349ae", "union"]).pipe(
+            streamBranchChanges: Stream.fromIterable([null, "better/bfc349ae", "union"]).pipe(
               Stream.map((refName) => ({
                 cwd: "/worktree",
                 refName,

@@ -1,4 +1,4 @@
-import { ThreadId } from "@nowo-code-xd/contracts";
+import { ThreadId } from "@better-code/contracts";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -28,7 +28,7 @@ export class PendingSettleScripts extends Context.Service<
     /** Clears the queued script once it started or has nothing left to run. */
     readonly settle: (threadId: ThreadId, settledAt: DateTime.Utc) => Effect.Effect<void>;
   }
->()("nowo/orchestration-v2/PendingSettleScripts") {}
+>()("better-code/orchestration-v2/PendingSettleScripts") {}
 
 const make = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

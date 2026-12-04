@@ -9,7 +9,7 @@ import type {
   SourceControlProviderDiscoveryItem,
   VcsDriverKind,
   VcsDiscoveryItem,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { useSettingsScope } from "./SettingsScopeContext";
 import { ProjectDefaultsSettings } from "./ProjectDefaultsSettings";
 import { useLiveRefresh } from "../../hooks/useLiveRefresh";
@@ -50,9 +50,9 @@ import {
 } from "./settingsLayout";
 import { useSearchableSetting, sourceControlHostSettingsSearchId } from "./settingsSearch";
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
-import { sourceControlInstallHintText } from "@nowo-code-xd/client-runtime/contract-labels";
-import { isSourceControlProviderOffered } from "@nowo-code-xd/client-runtime/operations/projects";
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
+import { sourceControlInstallHintText } from "@better-code/client-runtime/contract-labels";
+import { isSourceControlProviderOffered } from "@better-code/client-runtime/operations/projects";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
 import { sourceControlIcon } from "~/sourceControlPresentation";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 

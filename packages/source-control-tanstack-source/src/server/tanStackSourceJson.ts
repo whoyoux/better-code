@@ -6,13 +6,13 @@ import {
   type PullRequestReviewCommentDraft,
   type PullRequestReviewThread,
   type PullRequestState,
-} from "@nowo-code-xd/contracts";
-import { sortChecks } from "@nowo-code-xd/source-control-core/server/pullRequestChecks";
+} from "@better-code/contracts";
+import { sortChecks } from "@better-code/source-control-core/server/pullRequestChecks";
 import type {
   ProviderChangeRequest,
   ProviderChangeRequestActivity,
   ProviderChangeRequestStack,
-} from "@nowo-code-xd/source-control-core/server/PullRequestProvider";
+} from "@better-code/source-control-core/server/PullRequestProvider";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
 

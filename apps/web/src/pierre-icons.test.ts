@@ -4,7 +4,7 @@ import {
   hasSpecificPierreIconForFileName,
   resolvePierreIconForEntry,
   syntheticFileNameForLanguageId,
-  NOWO_PIERRE_ICONS,
+  BETTER_PIERRE_ICONS,
 } from "./pierre-icons";
 
 describe("Pierre file icons", () => {
@@ -55,7 +55,7 @@ describe("Pierre file icons", () => {
     ["epub", "epub"],
   ])("uses the document family icon for %s", (extension, family) => {
     for (const path of [`report.${extension}`, `folder/REPORT.${extension.toUpperCase()}`]) {
-      assert.equal(resolvePierreIconForEntry(path, "file")?.name, `nowo-file-icon-${family}`);
+      assert.equal(resolvePierreIconForEntry(path, "file")?.name, `better-file-icon-${family}`);
       assert.isTrue(hasSpecificPierreIconForFileName(path));
     }
   });
@@ -63,20 +63,20 @@ describe("Pierre file icons", () => {
   it("ships every custom icon referenced by the extended resolver", () => {
     const customIconNames = new Set(
       [
-        ...Object.values(NOWO_PIERRE_ICONS.byFileName),
-        ...Object.values(NOWO_PIERRE_ICONS.byFileExtension),
-      ].filter((name) => name.startsWith("nowo-")),
+        ...Object.values(BETTER_PIERRE_ICONS.byFileName),
+        ...Object.values(BETTER_PIERRE_ICONS.byFileExtension),
+      ].filter((name) => name.startsWith("better-")),
     );
     for (const iconName of customIconNames) {
-      assert.include(NOWO_PIERRE_ICONS.spriteSheet, `id="${iconName}"`);
+      assert.include(BETTER_PIERRE_ICONS.spriteSheet, `id="${iconName}"`);
     }
   });
 
   it.each([
-    ["src/app.test.ts", "nowo-file-icon-typescript-test"],
-    ["src/App.spec.tsx", "nowo-file-icon-typescript-test"],
-    ["src/app.test.js", "nowo-file-icon-javascript-test"],
-    ["vitest.config.ts", "nowo-file-icon-vitest"],
+    ["src/app.test.ts", "better-file-icon-typescript-test"],
+    ["src/App.spec.tsx", "better-file-icon-typescript-test"],
+    ["src/app.test.js", "better-file-icon-javascript-test"],
+    ["vitest.config.ts", "better-file-icon-vitest"],
     [".oxfmtrc.json", "file-tree-builtin-oxc"],
   ])("uses the Pierre VS Code icon for %s", (path, iconName) => {
     assert.equal(resolvePierreIconForEntry(path, "file")?.name, iconName);
@@ -89,7 +89,7 @@ describe("Pierre file icons", () => {
     ["xslt", "xml"],
   ])("gives %s files and fences the %s icon", (dialect, base) => {
     const baseIcon = resolvePierreIconForEntry(`file.${base}`, "file")?.name;
-    assert.equal(baseIcon, `nowo-file-icon-${base}`);
+    assert.equal(baseIcon, `better-file-icon-${base}`);
     for (const path of [`src/init.${dialect}`, `src/INIT.${dialect.toUpperCase()}`]) {
       assert.equal(resolvePierreIconForEntry(path, "file")?.name, baseIcon);
       assert.isTrue(hasSpecificPierreIconForFileName(path));

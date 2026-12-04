@@ -1,5 +1,5 @@
-import { PROVIDER_DISPLAY_NAMES, type ServerProvider } from "@nowo-code-xd/contracts";
-import { compareSemverVersions, parseSemver } from "@nowo-code-xd/shared/semver";
+import { PROVIDER_DISPLAY_NAMES, type ServerProvider } from "@better-code/contracts";
+import { compareSemverVersions, parseSemver } from "@better-code/shared/semver";
 import { mFallback, msg, select, part } from "gt-i18n";
 import { formatConjunctionList } from "./listFormat.ts";
 import type { M } from "gt-i18n";

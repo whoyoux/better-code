@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@nowo-code-xd/contracts";
-import type { ServerUpdateState } from "@nowo-code-xd/client-runtime/state/server";
+import { EnvironmentId } from "@better-code/contracts";
+import type { ServerUpdateState } from "@better-code/client-runtime/state/server";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 const branding = vi.hoisted(() => ({ APP_VERSION: "0.0.34" }));
@@ -17,30 +17,30 @@ import {
 } from "./versionSkew";
 
 const MISMATCH_HINT =
-  "Version mismatch. Try syncing the client and server to the same Nowo Code version.";
+  "Version mismatch. Try syncing the client and server to the same Better Code version.";
 
 describe("versionSkew", () => {
   it("updates only the proven install and safely quotes its paths", () => {
     expect(manualServerUpdateCommand("0.0.45", { kind: "npm-global", prefix: "/opt/node" })).toBe(
-      "npm install --global --prefix '/opt/node' nowo@0.0.45",
+      "npm install --global --prefix '/opt/node' better@0.0.45",
     );
     expect(
       manualServerUpdateCommand("0.0.45", { kind: "npm-global", prefix: "/opt/maria's node" }),
-    ).toBe("npm install --global --prefix '/opt/maria'\\''s node' nowo@0.0.45");
+    ).toBe("npm install --global --prefix '/opt/maria'\\''s node' better@0.0.45");
     expect(
       manualServerUpdateCommand("0.0.45", {
-        kind: "nowo-launcher",
-        launcher: "nowo",
-        baseDir: "/home/u/.nowocodexd",
+        kind: "better-launcher",
+        launcher: "better",
+        baseDir: "/home/u/.bettercode",
       }),
-    ).toBe("'nowo' update --base-dir '/home/u/.nowocodexd' 0.0.45");
+    ).toBe("'better' update --base-dir '/home/u/.bettercode' 0.0.45");
     expect(
       manualServerUpdateCommand("0.0.45", {
-        kind: "nowo-launcher",
-        launcher: "/opt/maria's bin/nowo",
-        baseDir: "/data/nowo home",
+        kind: "better-launcher",
+        launcher: "/opt/maria's bin/better",
+        baseDir: "/data/better home",
       }),
-    ).toBe("'/opt/maria'\\''s bin/nowo' update --base-dir '/data/nowo home' 0.0.45");
+    ).toBe("'/opt/maria'\\''s bin/better' update --base-dir '/data/better home' 0.0.45");
   });
   beforeEach(() => {
     branding.APP_VERSION = "0.0.34";

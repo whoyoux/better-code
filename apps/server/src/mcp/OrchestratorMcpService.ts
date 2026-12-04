@@ -67,16 +67,16 @@ import {
   latestProviderTurnForAttempt,
   resolveProjectProviderInstanceEnabled,
   SECRET_REQUEST_UNSAVED_NOTE,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   getProviderOptionCurrentValue,
   withLegacyUltracodeEffort,
-} from "@nowo-code-xd/shared/model";
-import { backgroundWorkHoldsCompletion } from "@nowo-code-xd/shared/orchestrationV2PendingBackgroundWork";
-import { runRanAfter } from "@nowo-code-xd/shared/orchestrationV2ThreadError";
-import { resolveProjectSettings } from "@nowo-code-xd/shared/projectSettings";
-import { formatThreadLink } from "@nowo-code-xd/shared/threadLinks";
-import { threadPullRequestUpdatedAtMs } from "@nowo-code-xd/shared/threadPullRequests";
+} from "@better-code/shared/model";
+import { backgroundWorkHoldsCompletion } from "@better-code/shared/orchestrationV2PendingBackgroundWork";
+import { runRanAfter } from "@better-code/shared/orchestrationV2ThreadError";
+import { resolveProjectSettings } from "@better-code/shared/projectSettings";
+import { formatThreadLink } from "@better-code/shared/threadLinks";
+import { threadPullRequestUpdatedAtMs } from "@better-code/shared/threadPullRequests";
 import {
   normalizeThreadPullRequestKey,
   visibleThreadPullRequests,
@@ -102,7 +102,7 @@ import {
   delegatedTaskProgress,
   delegatedTaskReportRuns,
   monitorUpdateRunIds,
-} from "@nowo-code-xd/provider-core/server/subagentProjection";
+} from "@better-code/provider-core/server/subagentProjection";
 import {
   DispatchModeLimit,
   type DispatchModeRefusal,
@@ -271,7 +271,7 @@ export interface OrchestratorMcpServiceShape {
 export class OrchestratorMcpService extends Context.Service<
   OrchestratorMcpService,
   OrchestratorMcpServiceShape
->()("nowo/mcp/OrchestratorMcpService") {}
+>()("better-code/mcp/OrchestratorMcpService") {}
 
 export const isThreadManagementError = Schema.is(ThreadManagementService.ThreadManagementError);
 
@@ -1312,7 +1312,7 @@ function turnItemText(item: OrchestrationV2TurnItem): string | null {
     case "secret_request":
       return `Asked the user for ${item.label}: ${item.secretStatus}.`;
     case "feedback_request":
-      return `Asked the user to approve a ${item.preview.kind} report about ${item.preview.subject} for the Nowo team: ${item.feedbackStatus}.`;
+      return `Asked the user to approve a ${item.preview.kind} report about ${item.preview.subject} for the Better team: ${item.feedbackStatus}.`;
     case "handoff_request":
       return `Asked the user to move this thread${item.label === undefined ? "" : ` to ${item.label}`}: ${item.handoffStatus}.`;
     case "link_request":
@@ -1579,7 +1579,7 @@ const make = Effect.gen(function* () {
   const resolveProjectTarget = (
     parent: Pick<OrchestrationV2ThreadProjection, "thread"> | undefined,
     projectId: ProjectId | undefined,
-    missingMessage = "Pass projectId: this MCP client is not running inside a Nowo thread.",
+    missingMessage = "Pass projectId: this MCP client is not running inside a Better thread.",
   ) =>
     projectId !== undefined
       ? Effect.succeed(projectId)
@@ -2592,7 +2592,7 @@ const make = Effect.gen(function* () {
         return yield* failure(
           "invalid_request",
           parent === undefined
-            ? "bindToCurrentThread needs an agent running inside a Nowo thread."
+            ? "bindToCurrentThread needs an agent running inside a Better thread."
             : "bindToCurrentThread binds to this thread, which belongs to a different project.",
         );
       }
@@ -2688,7 +2688,7 @@ const make = Effect.gen(function* () {
           return yield* failure(
             "invalid_request",
             parent === undefined
-              ? "bindToCurrentThread needs an agent running inside a Nowo thread."
+              ? "bindToCurrentThread needs an agent running inside a Better thread."
               : "bindToCurrentThread binds to this thread, which belongs to a different project.",
           );
         }
@@ -3704,7 +3704,7 @@ const make = Effect.gen(function* () {
         : yield* resolveProjectTarget(
             parent,
             input.projectId,
-            "Pass projectId, or allProjects: true for every project. This MCP client is not running inside a Nowo thread.",
+            "Pass projectId, or allProjects: true for every project. This MCP client is not running inside a Better thread.",
           );
       if (!input.allProjects && input.projectId !== undefined) {
         yield* requireProject(input.projectId);

@@ -1,6 +1,6 @@
 // Occurrence indices are fetch-local; replace entire refetched ranges to prevent key collisions.
 import { cursorRateModel } from "./accountUsage.ts";
-import type { UsageRecord } from "@nowo-code-xd/provider-core/server/usage";
+import type { UsageRecord } from "@better-code/provider-core/server/usage";
 
 export type CursorCredentialSource = { readonly kind: "apiKey"; readonly apiKey: string };
 

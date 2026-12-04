@@ -1,7 +1,7 @@
 import { startPaletteThreadDrag } from "./CommandPalette.drag";
 import { useLegendListRef } from "~/hooks/useLegendListRef";
 import { useStableCallback } from "~/hooks/useStableCallback";
-import { type ResolvedKeybindingsConfig } from "@nowo-code-xd/contracts";
+import { type ResolvedKeybindingsConfig } from "@better-code/contracts";
 import { LegendList, type LegendListRef } from "@legendapp/list/react";
 import { ChevronRightIcon } from "lucide-react";
 import { type RefObject, useState } from "react";

@@ -8,12 +8,12 @@ import {
   type OrchestrationProjectShell,
   type ThreadIssueLink,
   SourceControlProviderKind,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import {
   IssueTrackerError,
   type StandaloneIssueTrackerApi,
-} from "@nowo-code-xd/source-control-core/server/IssueTracker";
+} from "@better-code/source-control-core/server/IssueTracker";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -61,16 +61,16 @@ const project: OrchestrationProjectShell = {
   defaultModelSelection: null,
   scripts: [],
   repositoryIdentity: {
-    canonicalKey: "github.com/nowocodexd/nowocodexd",
+    canonicalKey: "github.com/bettercode/bettercode",
     locator: {
       source: "git-remote",
       remoteName: "origin",
-      remoteUrl: "git@github.com:NowoCodeXd/NowoCode.git",
+      remoteUrl: "git@github.com:BetterCode/BetterCode.git",
     },
     provider: SourceControlProviderKind.make("github"),
-    displayName: "NowoCodeXd/NowoCode",
-    owner: "NowoCodeXd",
-    name: "NowoCode",
+    displayName: "BetterCode/BetterCode",
+    owner: "BetterCode",
+    name: "BetterCode",
   },
   createdAt: "2026-08-01T00:00:00.000Z",
   updatedAt: "2026-08-01T00:00:00.000Z",
@@ -102,11 +102,11 @@ function makeThread(issues: ReadonlyArray<ThreadIssueLink>) {
 const detail: IssueDetail = {
   tracker: GITHUB,
   host: "github.com",
-  scope: "nowocodexd/nowocodexd",
+  scope: "bettercode/bettercode",
   key: "7",
   displayKey: "#7",
   title: "Seven",
-  url: "https://github.com/NowoCodeXd/NowoCode/issues/7",
+  url: "https://github.com/BetterCode/BetterCode/issues/7",
   author: null,
   state: { category: "open", name: "open" },
   createdAt: "2026-08-01T00:00:00.000Z",
@@ -164,14 +164,14 @@ const makeHarness = Effect.fn("makeIssuesToolkitHarness")(function* (
             projectId,
             tracker: GITHUB,
             host: "github.com",
-            scope: "nowocodexd/nowocodexd",
+            scope: "bettercode/bettercode",
           }),
         resolveUrl: (url) =>
           Effect.succeed({
             projectId: PROJECT_ID,
             tracker: GITHUB,
             host: "github.com",
-            scope: "nowocodexd/nowocodexd",
+            scope: "bettercode/bettercode",
             key: url.split("/").at(-1)!,
             writable: true,
           }),
@@ -376,15 +376,15 @@ describe("issue toolkit handlers", () => {
     Effect.gen(function* () {
       const harness = yield* makeHarness();
       const result = yield* harness.call("link_issue", {
-        url: "https://github.com/NowoCodeXd/NowoCode/issues/7",
+        url: "https://github.com/BetterCode/BetterCode/issues/7",
       });
       expect(result).toEqual({
         projectId: PROJECT_ID,
         tracker: "github",
         host: "github.com",
-        scope: "nowocodexd/nowocodexd",
+        scope: "bettercode/bettercode",
         key: "7",
-        url: "https://github.com/NowoCodeXd/NowoCode/issues/7",
+        url: "https://github.com/BetterCode/BetterCode/issues/7",
         alreadyLinked: false,
       });
       expect(yield* Ref.get(harness.links)).toEqual([
@@ -394,10 +394,10 @@ describe("issue toolkit handlers", () => {
             projectId: PROJECT_ID,
             tracker: "github",
             host: "github.com",
-            scope: "nowocodexd/nowocodexd",
+            scope: "bettercode/bettercode",
             key: "7",
           },
-          url: "https://github.com/NowoCodeXd/NowoCode/issues/7",
+          url: "https://github.com/BetterCode/BetterCode/issues/7",
           displayKey: detail.displayKey,
           title: detail.title,
           source: "agent",
@@ -426,7 +426,7 @@ describe("issue toolkit handlers", () => {
         {
           tracker: GITHUB,
           host: "github.com",
-          scope: "nowocodexd/nowocodexd",
+          scope: "bettercode/bettercode",
           key: "7",
           projectId: PROJECT_ID,
           url: detail.url,

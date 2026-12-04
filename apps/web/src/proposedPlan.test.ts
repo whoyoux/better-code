@@ -1,4 +1,4 @@
-import { stripDisplayedPlanMarkdown } from "@nowo-code-xd/shared/proposedPlanText";
+import { stripDisplayedPlanMarkdown } from "@better-code/shared/proposedPlanText";
 import { describe, expect, it } from "vite-plus/test";
 
 import { buildCollapsedProposedPlanPreviewMarkdown } from "./proposedPlan";

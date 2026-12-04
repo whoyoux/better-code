@@ -1,16 +1,16 @@
-import type { OrchestrationV2TurnItem } from "@nowo-code-xd/contracts";
-import { splitsSurrogatePair } from "@nowo-code-xd/shared/assistantCitations";
-import { parseGrepOutput } from "@nowo-code-xd/shared/grepOutput";
-import { HTML_RENDER_TOOL_NAME } from "@nowo-code-xd/shared/htmlRender";
-import { resolveNowoMcpToolId } from "@nowo-code-xd/shared/nowoMcpToolPresentation";
-import { formatReadToolLabel, formatSearchToolLabel } from "@nowo-code-xd/shared/toolActivity";
+import type { OrchestrationV2TurnItem } from "@better-code/contracts";
+import { splitsSurrogatePair } from "@better-code/shared/assistantCitations";
+import { parseGrepOutput } from "@better-code/shared/grepOutput";
+import { HTML_RENDER_TOOL_NAME } from "@better-code/shared/htmlRender";
+import { resolveBetterMcpToolId } from "@better-code/shared/betterMcpToolPresentation";
+import { formatReadToolLabel, formatSearchToolLabel } from "@better-code/shared/toolActivity";
 import {
   MAX_TOOL_OUTPUT_IMAGES,
   readToolOutputImage,
   SEND_TO_USER_TOOL_NAME,
   sentMessageFromToolItem,
   type ToolOutputImage,
-} from "@nowo-code-xd/shared/toolOutput";
+} from "@better-code/shared/toolOutput";
 
 export function openCodeToolOutput(
   output: string | undefined,
@@ -49,7 +49,7 @@ type ToolItemBase = Omit<
 function openCodeToolProjectionKind(
   toolName: string,
 ): "command_execution" | "file_change" | "file_search" | "web_search" | "dynamic_tool" {
-  if (toolName.startsWith("mcp__") || resolveNowoMcpToolId(toolName) !== null)
+  if (toolName.startsWith("mcp__") || resolveBetterMcpToolId(toolName) !== null)
     return "dynamic_tool";
   const normalized = toolName.toLowerCase();
   if (normalized === "todowrite") {

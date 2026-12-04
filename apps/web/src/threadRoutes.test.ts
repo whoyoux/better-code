@@ -5,9 +5,9 @@ import {
   createRouter,
 } from "@tanstack/react-router";
 import { describe, expect, it } from "vite-plus/test";
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import { EMPTY_ENVIRONMENT_THREAD_STATE } from "@nowo-code-xd/client-runtime/state/threads";
-import { ThreadId } from "@nowo-code-xd/contracts";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
+import { EMPTY_ENVIRONMENT_THREAD_STATE } from "@better-code/client-runtime/state/threads";
+import { ThreadId } from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import { linkedThreadRouteParams } from "./linkedThreadSurface";

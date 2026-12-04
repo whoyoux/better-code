@@ -1,4 +1,0 @@
-interface:
-  display_name: "Nowo App Testing"
-  short_description: "Test web and desktop in Nowo's Browser panel"
-  default_prompt: "Use $test-nowo-app to verify the affected web or desktop flow through Nowo's Browser panel."

@@ -1,14 +1,14 @@
 import { msg } from "gt-react";
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
 import {
   makeQueuedRunEditStore,
   makeQueuedRunsAtom,
-} from "@nowo-code-xd/client-runtime/queued-run-edit";
-import type { ComposerDispatchMode } from "@nowo-code-xd/client-runtime/state/composer-dispatch";
-import type { ThreadStructure } from "@nowo-code-xd/client-runtime/state/shell";
-import { deriveThreadQueueWorkflowState } from "@nowo-code-xd/client-runtime/state/thread-workflows";
+} from "@better-code/client-runtime/queued-run-edit";
+import type { ComposerDispatchMode } from "@better-code/client-runtime/state/composer-dispatch";
+import type { ThreadStructure } from "@better-code/client-runtime/state/shell";
+import { deriveThreadQueueWorkflowState } from "@better-code/client-runtime/state/thread-workflows";
 import {
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   type ChatAttachment,
@@ -24,13 +24,13 @@ import {
   type ScopedThreadRef,
   type ThreadContextRecord,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
-import { scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
+} from "@better-code/contracts";
+import { scopedThreadKey } from "@better-code/client-runtime/environment";
 import {
   restoreAttachmentOnlyBootstrapPrompt,
   stripAttachmentOnlyBootstrapPrompt,
-} from "@nowo-code-xd/shared/composerContextReferences";
-import { restoreTrailingTokenSpace } from "@nowo-code-xd/shared/composerInlineTokens";
+} from "@better-code/shared/composerContextReferences";
+import { restoreTrailingTokenSpace } from "@better-code/shared/composerInlineTokens";
 import { Atom } from "effect/reactivity";
 import type { RefObject } from "react";
 import { useAssetUrls } from "../../assets/assetUrls";

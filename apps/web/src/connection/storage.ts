@@ -18,8 +18,8 @@ import {
   makeStoredShellSnapshotEncoder,
   makeStoredThreadSnapshotEncoder,
   makeThreadCacheWriteOrder,
-} from "@nowo-code-xd/client-runtime/platform";
-import { TokenStore } from "@nowo-code-xd/client-runtime/authorization";
+} from "@better-code/client-runtime/platform";
+import { TokenStore } from "@better-code/client-runtime/authorization";
 import { msg } from "gt-react";
 import {
   ConnectionTransientError,
@@ -30,9 +30,9 @@ import {
   StoredPullRequestRoutingPermission,
   pullRequestRoutingConnectionKey,
   pullRequestRoutingPermissionFor,
-} from "@nowo-code-xd/client-runtime/connection";
-import { EnvironmentQueryStore } from "@nowo-code-xd/client-runtime/state/query-persistence";
-import { EnvironmentId, ServerConfig, ThreadId, VcsListRefsResult } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/connection";
+import { EnvironmentQueryStore } from "@better-code/client-runtime/state/query-persistence";
+import { EnvironmentId, ServerConfig, ThreadId, VcsListRefsResult } from "@better-code/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -47,7 +47,7 @@ import { m } from "../i18n/messages";
 import { projectFaviconCache } from "../assets/projectFaviconCache";
 import { browserThreadTriageOutboxStore } from "./threadTriageOutboxStore";
 
-const DATABASE_NAME = "nowocodexd:connection-runtime";
+const DATABASE_NAME = "bettercode:connection-runtime";
 const DATABASE_VERSION = 5;
 const CATALOG_STORE_NAME = "catalog";
 const SHELL_STORE_NAME = "shell";
@@ -643,8 +643,8 @@ export const makeCatalogStore = Effect.fn("web.connectionStorage.makeCatalogStor
 
 // The stored names predate the rename and stay, so a tab still on an older version and an
 // updated one read and revoke the same grants.
-const PULL_REQUEST_ROUTING_KEY_PREFIX = "nowocodexd:github-routing:";
-const PULL_REQUEST_ROUTING_CHANGED = "nowocodexd:github-routing-changed";
+const PULL_REQUEST_ROUTING_KEY_PREFIX = "bettercode:github-routing:";
+const PULL_REQUEST_ROUTING_CHANGED = "bettercode:github-routing-changed";
 const isStoredPullRequestRoutingPermission = Schema.is(StoredPullRequestRoutingPermission);
 const encodeStoredPullRequestRoutingPermission = Schema.encodeSync(
   Schema.fromJsonString(StoredPullRequestRoutingPermission),

@@ -1,4 +1,4 @@
-import type { PreviewAnnotationPoint, PreviewAnnotationRect } from "@nowo-code-xd/contracts";
+import type { PreviewAnnotationPoint, PreviewAnnotationRect } from "@better-code/contracts";
 
 // Same geometry as apps/desktop/src/preview/AnnotationStroke.ts: the preview preload bundle
 // must stay self-contained, so the browser Draw tool keeps its own copy.

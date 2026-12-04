@@ -1,4 +1,4 @@
-import type { ClientSettings } from "@nowo-code-xd/contracts";
+import type { ClientSettings } from "@better-code/contracts";
 import { arrayMove } from "@dnd-kit/sortable";
 import { msg } from "gt-react";
 

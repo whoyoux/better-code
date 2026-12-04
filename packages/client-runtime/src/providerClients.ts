@@ -4,16 +4,16 @@ import {
   CodexSettings,
   isProviderDriverKind,
   ProviderDriverKind,
-} from "@nowo-code-xd/contracts";
-import { acpRegistryClient } from "@nowo-code-xd/provider-acp-registry/client";
-import { makeProviderClientRegistry, type ProviderIcon } from "@nowo-code-xd/provider-core/client";
-import { modelShortName } from "@nowo-code-xd/provider-core/modelShortName";
-import { cursorClient } from "@nowo-code-xd/provider-cursor/client";
-import { fxClient } from "@nowo-code-xd/provider-fx/client";
-import { kiroClient } from "@nowo-code-xd/provider-kiro/client";
-import { museClient } from "@nowo-code-xd/provider-muse/client";
-import { openCodeClient } from "@nowo-code-xd/provider-opencode/client";
-import { piClient } from "@nowo-code-xd/provider-pi/client";
+} from "@better-code/contracts";
+import { acpRegistryClient } from "@better-code/provider-acp-registry/client";
+import { makeProviderClientRegistry, type ProviderIcon } from "@better-code/provider-core/client";
+import { modelShortName } from "@better-code/provider-core/modelShortName";
+import { cursorClient } from "@better-code/provider-cursor/client";
+import { fxClient } from "@better-code/provider-fx/client";
+import { kiroClient } from "@better-code/provider-kiro/client";
+import { museClient } from "@better-code/provider-muse/client";
+import { openCodeClient } from "@better-code/provider-opencode/client";
+import { piClient } from "@better-code/provider-pi/client";
 
 // OpenRouter's Ink and Cloud glyphs from https://openrouter.ai/brand.
 export const openRouterIcon: ProviderIcon = {

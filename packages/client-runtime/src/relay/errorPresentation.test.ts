@@ -1,4 +1,4 @@
-import { RelayAuthInvalidError } from "@nowo-code-xd/contracts/relay";
+import { RelayAuthInvalidError } from "@better-code/contracts/relay";
 import { describe, expect, it } from "@effect/vitest";
 
 import {

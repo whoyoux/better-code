@@ -1,5 +1,5 @@
-import { isClearComposerCommand, parseSideChatCommand } from "@nowo-code-xd/shared/composerTrigger";
-import { isUsageLimitsCommand } from "@nowo-code-xd/shared/usageLimits";
+import { isClearComposerCommand, parseSideChatCommand } from "@better-code/shared/composerTrigger";
+import { isUsageLimitsCommand } from "@better-code/shared/usageLimits";
 
 import { parseCodexFeedbackCommand } from "./threadFeedback.ts";
 

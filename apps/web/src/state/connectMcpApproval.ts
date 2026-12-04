@@ -1,12 +1,12 @@
 import {
   type ConnectMcpApprovalCall,
   createConnectMcpApprovalCommand,
-} from "@nowo-code-xd/client-runtime/state/connectMcpApproval";
+} from "@better-code/client-runtime/state/connectMcpApproval";
 import {
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/state/runtime";
+import type { EnvironmentId } from "@better-code/contracts";
 import * as Result from "effect/Result";
 
 import { connectionAtomRuntime } from "../connection/runtime";
@@ -14,7 +14,7 @@ import { appAtomRegistry } from "../rpc/atomRegistry";
 
 const connectMcpApproval = createConnectMcpApprovalCommand(connectionAtomRuntime);
 
-/** One agent sign-in call to `environmentId`, sent with this account's Nowo Connect session. */
+/** One agent sign-in call to `environmentId`, sent with this account's Better Connect session. */
 export async function runConnectMcpApproval(
   environmentId: EnvironmentId,
   call: ConnectMcpApprovalCall,

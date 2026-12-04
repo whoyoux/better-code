@@ -1,10 +1,10 @@
-import { imageMimeTypeFromBytes } from "@nowo-code-xd/shared/image";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { imageMimeTypeFromBytes } from "@better-code/shared/image";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as NodeUtil from "node:util";
-import { AgentScope } from "@nowo-code-xd/shared/AgentScope";
-import { getModelSelectionStringOptionValue } from "@nowo-code-xd/shared/model";
-import { readToolOutputImage } from "@nowo-code-xd/shared/toolOutput";
-import { isWorkspaceImagePreviewPath } from "@nowo-code-xd/shared/filePreview";
+import { AgentScope } from "@better-code/shared/AgentScope";
+import { getModelSelectionStringOptionValue } from "@better-code/shared/model";
+import { readToolOutputImage } from "@better-code/shared/toolOutput";
+import { isWorkspaceImagePreviewPath } from "@better-code/shared/filePreview";
 import * as Predicate from "effect/Predicate";
 import {
   ProviderDriverKind,
@@ -26,7 +26,7 @@ import {
   type ProviderInstanceId,
   type MessageId,
   type OrchestrationV2ProviderTurnTokenUsage,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { PiSettings } from "../settings.ts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
@@ -45,25 +45,25 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderHost from "@nowo-code-xd/provider-core/server/ProviderHost";
-import { providerMessageTextWithAttachmentPaths } from "@nowo-code-xd/provider-core/server/attachmentPrompt";
-import { mcpToolPresentation } from "@nowo-code-xd/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
+import * as ProviderHost from "@better-code/provider-core/server/ProviderHost";
+import { providerMessageTextWithAttachmentPaths } from "@better-code/provider-core/server/attachmentPrompt";
+import { mcpToolPresentation } from "@better-code/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
 import { parsePiCompactCommand, type PiCompactCommand } from "./commands.ts";
-import { mergeProviderInstanceEnvironment } from "@nowo-code-xd/provider-core/server/instanceEnvironment";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
-import * as ProviderContinuationRequests from "@nowo-code-xd/provider-core/server/ProviderContinuationRequests";
+import { mergeProviderInstanceEnvironment } from "@better-code/provider-core/server/instanceEnvironment";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
+import * as ProviderContinuationRequests from "@better-code/provider-core/server/ProviderContinuationRequests";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@nowo-code-xd/provider-core/server/adapterDriver";
+} from "@better-code/provider-core/server/adapterDriver";
 import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
-} from "@nowo-code-xd/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@nowo-code-xd/provider-core/server/selectionTransition";
+} from "@better-code/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@better-code/provider-core/server/selectionTransition";
 import {
   findReportedPiModel,
   makePiRpcConnection,
@@ -77,10 +77,10 @@ import {
 } from "./rpc.ts";
 import {
   buildPiRpcLaunch,
-  materializePiNowoMcpExtension,
+  materializePiBetterMcpExtension,
   resolvePiLaunchArgs,
 } from "./mcpInjection.ts";
-import { PI_FILE_CHANGE_TOOLS, PI_NOWO_SERVICE_TIER_COMMAND } from "./mcpExtensionSource.ts";
+import { PI_FILE_CHANGE_TOOLS, PI_BETTER_SERVICE_TIER_COMMAND } from "./mcpExtensionSource.ts";
 import { PI_STANDARD_SERVICE_TIER } from "./modelCapabilities.ts";
 
 export const PI_PROVIDER = ProviderDriverKind.make("pi");
@@ -99,7 +99,7 @@ const MAX_EXTENSION_STATUSES = 32;
 const MAX_EXTENSION_STATUS_KEY_LENGTH = 256;
 const MAX_EXTENSION_STATUS_TEXT_LENGTH = 4096;
 const PI_UNSOLICITED_ACTIVITY_ERROR =
-  "Pi started agent work outside an active Nowo turn. The session was stopped to prevent invisible tool execution.";
+  "Pi started agent work outside an active Better turn. The session was stopped to prevent invisible tool execution.";
 const SETTLE_PROBE_MAX_ATTEMPTS = 3;
 const SETTLE_PROBE_RETRY_DELAY = Duration.millis(100);
 
@@ -513,7 +513,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
         );
       // Always inject the permission hook even without MCP credentials; otherwise Supervised becomes unrestricted.
       const extensionPath = yield* provideCacheFs(
-        materializePiNowoMcpExtension(host.paths.providerStatusCacheDir),
+        materializePiBetterMcpExtension(host.paths.providerStatusCacheDir),
       );
       const resolvedLaunchArgs = resolvePiLaunchArgs(options.settings.launchArgs);
       if (!resolvedLaunchArgs.ok) {
@@ -546,7 +546,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
           const launch = buildPiRpcLaunch({
             launchArgs: resolvedLaunchArgs.args,
             // PortScanner.AGENT_THREAD_ENV, as a literal because this package cannot reach apps/server.
-            environment: { ...options.environment, NOWOCODEXD_THREAD_ID: input.threadId },
+            environment: { ...options.environment, BETTERCODE_THREAD_ID: input.threadId },
             mcpSession,
             extensionPath,
             sessionPath,
@@ -572,7 +572,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
             cwd,
             env: launch.env,
           });
-          // Its tools carry NOWOCODEXD_THREAD_ID, so port discovery must scan while Pi runs.
+          // Its tools carry BETTERCODE_THREAD_ID, so port discovery must scan while Pi runs.
           const trackAgent = host.trackAgent;
           if (trackAgent !== undefined) {
             yield* Effect.acquireRelease(Effect.sync(trackAgent), (release) =>
@@ -725,7 +725,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
           heldPrompts.push(prompt);
           return;
         }
-        const id = `nowo-prompt-${nextPromptId++}`;
+        const id = `better-prompt-${nextPromptId++}`;
         yield* connection.send({ ...prompt.record, id });
         pendingPromptResponsesDrained ??= yield* Deferred.make<
           void,
@@ -977,7 +977,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
             // RPC responses bypass the pump. Reset after all earlier native notifications.
             if (
               !(yield* Queue.offer(connection.events, {
-                type: "nowo.extension_status_reset",
+                type: "better.extension_status_reset",
                 reset,
               }))
             )
@@ -2004,7 +2004,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
           ).pipe(
             Effect.andThen(
               Queue.offer(connection.events, {
-                type: "nowo.ui_request_expired",
+                type: "better.ui_request_expired",
                 requestId: String(requestId),
                 pending,
               }),
@@ -2246,7 +2246,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
           Effect.matchEffect({
             onSuccess: (data) =>
               Queue.offer(connection.events, {
-                type: "nowo.settle_probe",
+                type: "better.settle_probe",
                 providerTurnId,
                 settleAfterAgentActivity,
                 settleProbeGeneration,
@@ -2256,7 +2256,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
             // Failed probes must reach the pump; command-only turns emit no agent events to settle them.
             onFailure: () =>
               Queue.offer(connection.events, {
-                type: "nowo.settle_probe",
+                type: "better.settle_probe",
                 providerTurnId,
                 settleAfterAgentActivity,
                 settleProbeGeneration,
@@ -2278,7 +2278,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
       });
 
       const handleSessionEvent = Effect.fnUntraced(function* (event: PiRpcRecord) {
-        if (event["type"] === "nowo.extension_status_reset") {
+        if (event["type"] === "better.extension_status_reset") {
           const reset = extensionStatusReset;
           if (reset !== null && event["reset"] === reset) {
             reset.previous = sessionEntity.extensionStatuses ?? [];
@@ -2301,7 +2301,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
           threadState?.activeTurn === null &&
           pendingWake !== null &&
           !interactiveUiRequest &&
-          !String(event["type"]).startsWith("nowo.") &&
+          !String(event["type"]).startsWith("better.") &&
           event["type"] !== "response"
         ) {
           pendingWake.events.push(event);
@@ -2768,7 +2768,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
             }
             return;
           }
-          case "nowo.ui_request_expired": {
+          case "better.ui_request_expired": {
             const requestId = recordString(event, "requestId");
             if (requestId === undefined) return;
             const pending = pendingPrompts.get(requestId);
@@ -2777,18 +2777,18 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
             yield* cancelPrompt(pending, yield* DateTime.now);
             return;
           }
-          case "nowo.flush_extension_errors": {
+          case "better.flush_extension_errors": {
             for (const extensionError of outOfTurnExtensionErrors.splice(0)) {
               yield* emitExtensionError(extensionError);
             }
             return;
           }
-          case "nowo.rollback_barrier": {
+          case "better.rollback_barrier": {
             if (rollbackBarrier !== null && event["barrier"] === rollbackBarrier)
               yield* Deferred.succeed(rollbackBarrier, undefined);
             return;
           }
-          case "nowo.settle_probe": {
+          case "better.settle_probe": {
             const data = event["data"];
             const probeFailed = event["probeFailed"] === true;
             const settleAfterAgentActivity = event["settleAfterAgentActivity"] === true;
@@ -3399,12 +3399,14 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
           serviceTierMayBeSet = true;
           const result = yield* request({
             type: "prompt",
-            message: `/${PI_NOWO_SERVICE_TIER_COMMAND} ${serviceTier ?? ""}`.trimEnd(),
+            message: `/${PI_BETTER_SERVICE_TIER_COMMAND} ${serviceTier ?? ""}`.trimEnd(),
           });
           // Pi before 0.99 acknowledges a handled extension command without a disposition.
           const disposition = recordString(result, "disposition");
           if (disposition !== undefined && disposition !== "handled") {
-            return yield* protocolError("Nowo Code's Pi extension did not apply the service tier");
+            return yield* protocolError(
+              "Better Code's Pi extension did not apply the service tier",
+            );
           }
           serviceTierMayBeSet = serviceTier !== null;
         }
@@ -3669,7 +3671,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
                   yield* finalizeTurn(state);
                 }
                 if (outOfTurnExtensionErrors.length > 0) {
-                  yield* Queue.offer(connection.events, { type: "nowo.flush_extension_errors" });
+                  yield* Queue.offer(connection.events, { type: "better.flush_extension_errors" });
                 }
                 return null;
               }).pipe(
@@ -4317,7 +4319,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
                   }
                   // RPC responses bypass the pump; drain prior native events before replacing their binding.
                   const queued = yield* Queue.offer(connection.events, {
-                    type: "nowo.rollback_barrier",
+                    type: "better.rollback_barrier",
                     barrier,
                   });
                   if (!queued) return yield* protocolError("Pi transport closed during rollback");
@@ -4700,7 +4702,7 @@ function piForkEntry<E>(
 }
 
 /**
- * Pi shares the server clock. An adopted wake can precede its Nowo turn, so search from the target
+ * Pi shares the server clock. An adopted wake can precede its Better turn, so search from the target
  * turn's end through the boundary turn's end. A boundary turn still running has no end yet, so
  * the window stays open through the tree read. At thread start, use the earlier of thread
  * creation and turn start to include adopted wakes while preserving inherited session history.
@@ -4834,7 +4836,7 @@ const rpivField = (input: unknown, key: string) =>
   recordString(input, key)?.replace(/\r\n/g, "\n").replace(/\r/g, "");
 
 const rpivOptionLine = (option: unknown, index: number) =>
-  // oxlint-disable-next-line nowocodexd/no-em-dash-copy -- Matches the extension's option line format.
+  // oxlint-disable-next-line bettercode/no-em-dash-copy -- Matches the extension's option line format.
   `${index + 1}. ${rpivField(option, "label")} — ${rpivField(option, "description")}`;
 
 /** The extension folds option previews into the select title, the only place clients show them. */

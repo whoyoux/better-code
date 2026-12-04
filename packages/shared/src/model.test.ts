@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { ProviderInstanceId, type ModelCapabilities } from "@nowo-code-xd/contracts";
+import { ProviderInstanceId, type ModelCapabilities } from "@better-code/contracts";
 
 import {
   applyClaudePromptEffortPrefix,

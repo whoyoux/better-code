@@ -3,17 +3,17 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { mergeProviderInstanceEnvironment } from "@nowo-code-xd/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@nowo-code-xd/provider-core/server/pathExpansion";
-import { providerProbeEnvironment } from "@nowo-code-xd/provider-core/server/snapshotProbe";
+import { mergeProviderInstanceEnvironment } from "@better-code/provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@better-code/provider-core/server/pathExpansion";
+import { providerProbeEnvironment } from "@better-code/provider-core/server/snapshotProbe";
 import {
   tokenCount,
   totalTokens,
   type ProviderUsageReader,
   type TranscriptUsageFormat,
   type UsageRecord,
-} from "@nowo-code-xd/provider-core/server/usage";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+} from "@better-code/provider-core/server/usage";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import type { MuseSettings } from "../settings.ts";
 import { makeMuseEnvironment } from "./sdk.ts";
 import * as MuseUsageHome from "./MuseUsageHome.ts";

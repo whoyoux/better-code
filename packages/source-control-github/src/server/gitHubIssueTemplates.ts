@@ -6,8 +6,8 @@ import {
   IssueTrackerKind,
   TrimmedNonEmptyString,
   type IssueTemplate,
-} from "@nowo-code-xd/contracts";
-import { IssueTrackerError } from "@nowo-code-xd/source-control-core/server/IssueTracker";
+} from "@better-code/contracts";
+import { IssueTrackerError } from "@better-code/source-control-core/server/IssueTracker";
 
 import type * as Issues from "./issues.graphql.ts";
 import { toIssueTemplates } from "./gitHubIssueJson.ts";

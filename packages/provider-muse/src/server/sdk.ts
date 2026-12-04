@@ -9,10 +9,10 @@ import {
   type ProcessExit,
   type SpawnedMspConnection,
 } from "@muse-code/sdk";
-import type { RuntimeMode } from "@nowo-code-xd/contracts";
-import { envTrampoline, supportsEnvChdir } from "@nowo-code-xd/shared/envTrampoline";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { SpawnExecutableResolution } from "@nowo-code-xd/shared/shell";
+import type { RuntimeMode } from "@better-code/contracts";
+import { envTrampoline, supportsEnvChdir } from "@better-code/shared/envTrampoline";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { SpawnExecutableResolution } from "@better-code/shared/shell";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
@@ -159,7 +159,7 @@ export function museServeArgs(
 
 export function museInitializeParams(readOnly = false) {
   return {
-    clientInfo: { name: "nowo_code", title: "Nowo Code", version: "1" },
+    clientInfo: { name: "better_code", title: "Better Code", version: "1" },
     capabilities: { requestedCapabilities: readOnly ? [] : ["sessionMcp"] },
   };
 }

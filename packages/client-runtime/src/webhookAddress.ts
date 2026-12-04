@@ -1,5 +1,5 @@
-import type { ScheduledTaskWebhookEndpoint } from "@nowo-code-xd/contracts";
-import { isLocalLoopbackHost } from "@nowo-code-xd/shared/hostClassification";
+import type { ScheduledTaskWebhookEndpoint } from "@better-code/contracts";
+import { isLocalLoopbackHost } from "@better-code/shared/hostClassification";
 import { mFallback, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
@@ -21,7 +21,7 @@ export function webhookAddress(
     return {
       address: endpoint.path,
       copyable: false,
-      note: resolve(msg("Link this environment to Nowo Connect for a public URL.")),
+      note: resolve(msg("Link this environment to Better Connect for a public URL.")),
     };
   }
   const url = new URL(endpoint.path, httpBaseUrl);
@@ -30,11 +30,11 @@ export function webhookAddress(
     copyable: true,
     note: isLocalLoopbackHost(url.hostname)
       ? resolve(
-          msg("Only this computer can call this address. Link Nowo Connect for a public URL."),
+          msg("Only this computer can call this address. Link Better Connect for a public URL."),
         )
       : resolve(
           msg(
-            "Works wherever this environment's address is reachable, for example over Tailscale or your own proxy. Link Nowo Connect for a public URL.",
+            "Works wherever this environment's address is reachable, for example over Tailscale or your own proxy. Link Better Connect for a public URL.",
           ),
         ),
   };

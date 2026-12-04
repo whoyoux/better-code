@@ -1,9 +1,9 @@
-import { ConnectionOnboarding } from "@nowo-code-xd/client-runtime/connection";
+import { ConnectionOnboarding } from "@better-code/client-runtime/connection";
 import {
   createAtomCommandScheduler,
   createRuntimeCommand,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import type { DesktopSshEnvironmentTarget, EnvironmentId } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/state/runtime";
+import type { DesktopSshEnvironmentTarget, EnvironmentId } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 
 import { connectionAtomRuntime } from "./runtime";

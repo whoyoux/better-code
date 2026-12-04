@@ -7,7 +7,7 @@ import {
   type PullRequestLinkedThreadsResult,
   type RepositoryIdentity,
   type ThreadPullRequestLink,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -29,27 +29,27 @@ describe("findPromptLinkProjects", () => {
     const projects = [
       {
         id: "fork",
-        repositoryIdentity: identity("github.com/whoyoux/nowo-code-xd", "github.com/me/nowocodexd"),
+        repositoryIdentity: identity("github.com/whoyoux/better-code", "github.com/me/bettercode"),
       },
       { id: "none", repositoryIdentity: null },
-      { id: "recent", repositoryIdentity: identity("github.com/PingDotGG/NowoCode") },
-      { id: "older", repositoryIdentity: identity("github.com/whoyoux/nowo-code-xd") },
+      { id: "recent", repositoryIdentity: identity("github.com/PingDotGG/BetterCode") },
+      { id: "older", repositoryIdentity: identity("github.com/whoyoux/better-code") },
     ];
     const ids = (owner: string, name: string) =>
       findPromptLinkProjects(projects, { owner, name }).map((project) => project.id);
-    expect(ids("whoyoux", "nowocodexd")).toEqual(["recent", "older"]);
-    expect(ids("me", "nowocodexd")).toEqual(["fork"]);
+    expect(ids("whoyoux", "bettercode")).toEqual(["recent", "older"]);
+    expect(ids("me", "bettercode")).toEqual(["fork"]);
     expect(ids("gitlab", "x")).toEqual([]);
   });
 
   it("matches a checkout of the repository's GitCafe mirror", () => {
     const projects = [
-      { id: "gitcafe", repositoryIdentity: identity("git.cafe/whoyoux/nowo-code-xd") },
-      { id: "staging", repositoryIdentity: identity("staging.git.cafe/whoyoux/nowo-code-xd") },
-      { id: "gitlab", repositoryIdentity: identity("gitlab.com/whoyoux/nowo-code-xd") },
+      { id: "gitcafe", repositoryIdentity: identity("git.cafe/whoyoux/better-code") },
+      { id: "staging", repositoryIdentity: identity("staging.git.cafe/whoyoux/better-code") },
+      { id: "gitlab", repositoryIdentity: identity("gitlab.com/whoyoux/better-code") },
     ];
     expect(
-      findPromptLinkProjects(projects, { owner: "whoyoux", name: "nowocodexd" }).map(
+      findPromptLinkProjects(projects, { owner: "whoyoux", name: "bettercode" }).map(
         (project) => project.id,
       ),
     ).toEqual(["gitcafe", "staging"]);

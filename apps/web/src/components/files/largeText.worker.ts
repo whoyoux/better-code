@@ -1,7 +1,7 @@
 import {
   createCsvPreviewDetector,
   parseDelimitedPreview,
-} from "@nowo-code-xd/shared/delimitedPreview";
+} from "@better-code/shared/delimitedPreview";
 import {
   LARGE_TEXT_MAX_BYTES,
   LARGE_TEXT_MAX_ROWS,

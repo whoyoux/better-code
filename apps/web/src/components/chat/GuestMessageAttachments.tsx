@@ -1,6 +1,6 @@
-import type { ChatAttachment } from "@nowo-code-xd/contracts";
+import type { ChatAttachment } from "@better-code/contracts";
 import { useGT, useMessages } from "gt-react";
-import { formatAttachmentSize } from "@nowo-code-xd/client-runtime/state/attachments";
+import { formatAttachmentSize } from "@better-code/client-runtime/state/attachments";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 
 import { useTheme } from "~/hooks/useTheme";

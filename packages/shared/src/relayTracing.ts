@@ -27,17 +27,17 @@ export interface RelayClientTracingResource {
 }
 
 export class RelayClientTracer extends Context.Reference(
-  "@nowo-code-xd/shared/relayTracing/RelayClientTracer",
+  "@better-code/shared/relayTracing/RelayClientTracer",
   {
     defaultValue: () => Option.none<Tracer.Tracer>(),
   },
 ) {}
 
-class LocalTracer extends Context.Reference("@nowo-code-xd/shared/relayTracing/LocalTracer", {
+class LocalTracer extends Context.Reference("@better-code/shared/relayTracing/LocalTracer", {
   defaultValue: () => Option.none<Tracer.Tracer>(),
 }) {}
 
-/** Export only Nowo Connect spans; wrap local work with {@link withLocalTracing}. */
+/** Export only Better Connect spans; wrap local work with {@link withLocalTracing}. */
 export const withRelayClientTracing = <A, E, R>(
   effect: Effect.Effect<A, E, R>,
 ): Effect.Effect<A, E, R> =>
@@ -182,11 +182,11 @@ export function layer(
       serviceName: resource.serviceName,
       serviceVersion: resource.serviceVersion,
       attributes: {
-        "service.namespace": "nowocodexd",
+        "service.namespace": "bettercode",
         "service.instance.id": resource.serviceInstanceId,
         "service.runtime": resource.runtime,
-        "nowocodexd.component": resource.component ?? "relay-client",
-        "nowocodexd.client.surface": resource.client,
+        "bettercode.component": resource.component ?? "relay-client",
+        "bettercode.client.surface": resource.client,
         ...resource.attributes,
       },
     },

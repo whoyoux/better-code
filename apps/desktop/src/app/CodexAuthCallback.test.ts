@@ -1,8 +1,8 @@
 // @effect-diagnostics nodeBuiltinImport:off globalFetch:off - Tests exercise the real native loopback listener without an OpenAI account.
 import * as NodeHttp from "node:http";
 import { describe, expect, it } from "vite-plus/test";
-import { codexAuthDeliveryUrl, readCodexAuthDelivery } from "@nowo-code-xd/shared/codexAuthHandoff";
-import { EnvironmentId, ProviderInstanceId } from "@nowo-code-xd/contracts";
+import { codexAuthDeliveryUrl, readCodexAuthDelivery } from "@better-code/shared/codexAuthHandoff";
+import { EnvironmentId, ProviderInstanceId } from "@better-code/contracts";
 import { receiveCodexAuthCallback, cancelCodexAuthCallback } from "./CodexAuthCallback.ts";
 
 // Holds every probe socket until all ports are read, so one call never returns the same port twice.
@@ -78,7 +78,7 @@ describe("desktop Codex callback helper", () => {
     const input = {
       authorizationUrl,
       returnUrl:
-        "https://app.nowocodexd.invalid/settings/providers?environmentId=remote-one&instanceId=work",
+        "https://app.bettercode.invalid/settings/providers?environmentId=remote-one&instanceId=work",
       environmentId: EnvironmentId.make("remote-one"),
       instanceId: ProviderInstanceId.make("work"),
       flowId: "flow-one",

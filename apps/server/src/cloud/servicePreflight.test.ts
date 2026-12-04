@@ -28,11 +28,11 @@ it.each([1])("blocks legacy launcher protocol %i with exact recovery steps", (la
   expect(reason).toMatch(new RegExp(`\\b${launcherProtocol}\\b`));
   expect(reason).toMatch(new RegExp(`\\b${SERVICE_LAUNCHER_PROTOCOL}\\b`));
   expect(reason).toContain(
-    "curl -fsSL https://raw.githubusercontent.com/whoyoux/nowo-code-xd/main/scripts/install.sh | NOWOCODEXD_VERSION=9.8.7 sh",
+    "curl -fsSL https://raw.githubusercontent.com/whoyoux/better-code/main/scripts/install.sh | BETTERCODE_VERSION=9.8.7 sh",
   );
-  expect(reason).toContain("~/.local/bin/nowo service install");
-  expect(reason).toContain("nowo --version");
-  expect(reason).toContain("which -a nowo");
+  expect(reason).toContain("~/.local/bin/better service install");
+  expect(reason).toContain("better --version");
+  expect(reason).toContain("which -a better");
 });
 
 // regression: #34502 every installed launcher was protocol 3, so protocol 4 blocked every remote update
@@ -56,7 +56,7 @@ it.layer(NodeServices.layer)("service preflight database", (it) => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const databasePath = path.join(
-        yield* fs.makeTempDirectoryScoped({ prefix: "nowo-preflight-" }),
+        yield* fs.makeTempDirectoryScoped({ prefix: "better-preflight-" }),
         "state.sqlite",
       );
       const db = new NodeSqlite.DatabaseSync(databasePath);

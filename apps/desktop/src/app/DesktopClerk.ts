@@ -9,14 +9,14 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 
-import { codexAuthDeliveryUrl, readCodexAuthHandoff } from "@nowo-code-xd/shared/codexAuthHandoff";
+import { codexAuthDeliveryUrl, readCodexAuthHandoff } from "@better-code/shared/codexAuthHandoff";
 import { receiveCodexAuthCallback, CodexAuthCallbackError } from "./CodexAuthCallback.ts";
 import * as ElectronShell from "../electron/ElectronShell.ts";
-import { providerAuthReturnUrl } from "@nowo-code-xd/shared/providerAuthReturnUrl";
-import { promptLinkAppPath } from "@nowo-code-xd/shared/promptLinks";
-import { readPairingAppLink } from "@nowo-code-xd/shared/remote";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { clerkFrontendApiHostnameFromPublishableKey } from "@nowo-code-xd/shared/relayAuth";
+import { providerAuthReturnUrl } from "@better-code/shared/providerAuthReturnUrl";
+import { promptLinkAppPath } from "@better-code/shared/promptLinks";
+import { readPairingAppLink } from "@better-code/shared/remote";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { clerkFrontendApiHostnameFromPublishableKey } from "@better-code/shared/relayAuth";
 import * as ElectronApp from "../electron/ElectronApp.ts";
 import * as ElectronProtocol from "../electron/ElectronProtocol.ts";
 import * as ElectronWindow from "../electron/ElectronWindow.ts";
@@ -24,7 +24,7 @@ import * as DesktopUserData from "./DesktopUserData.ts";
 import * as DesktopEnvironment from "./DesktopEnvironment.ts";
 import * as DesktopWebLinks from "./DesktopWebLinks.ts";
 
-declare const __NOWOCODEXD_BUILD_CLERK_PUBLISHABLE_KEY__: string | undefined;
+declare const __BETTERCODE_BUILD_CLERK_PUBLISHABLE_KEY__: string | undefined;
 
 export class DesktopClerkBridgeInitializationError extends Schema.TaggedError<DesktopClerkBridgeInitializationError>()(
   "DesktopClerkBridgeInitializationError",
@@ -64,7 +64,7 @@ export class DesktopClerk extends Context.Service<
       | Scope.Scope
     >;
   }
->()("@nowo-code-xd/desktop/app/DesktopClerk") {}
+>()("@better-code/desktop/app/DesktopClerk") {}
 
 function resolveDesktopClerkFrontendApiHostname(
   publishableKey: string | undefined,
@@ -80,9 +80,9 @@ function resolveDesktopClerkFrontendApiHostname(
 }
 
 export const desktopClerkFrontendApiHostname = resolveDesktopClerkFrontendApiHostname(
-  typeof __NOWOCODEXD_BUILD_CLERK_PUBLISHABLE_KEY__ === "undefined"
+  typeof __BETTERCODE_BUILD_CLERK_PUBLISHABLE_KEY__ === "undefined"
     ? undefined
-    : __NOWOCODEXD_BUILD_CLERK_PUBLISHABLE_KEY__,
+    : __BETTERCODE_BUILD_CLERK_PUBLISHABLE_KEY__,
 );
 
 function createDesktopClerkBridge(tokenDirectory: string, isDevelopment: boolean) {

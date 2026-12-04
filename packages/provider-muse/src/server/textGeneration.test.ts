@@ -1,9 +1,9 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
 import type { NotificationHandler } from "@muse-code/sdk";
-import { ProviderInstanceId, type ServerProviderModel } from "@nowo-code-xd/contracts";
+import { ProviderInstanceId, type ServerProviderModel } from "@better-code/contracts";
 import { MuseSettings } from "../settings.ts";
-import { createModelSelection } from "@nowo-code-xd/shared/model";
+import { createModelSelection } from "@better-code/shared/model";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Schema from "effect/Schema";
@@ -241,7 +241,7 @@ it.layer(NodeServices.layer)("Muse text generation", (it) => {
         },
         {
           error: { kind: "authRequired" },
-          detail: "Muse Code is not signed in. Run `muse login` on this Nowo server host.",
+          detail: "Muse Code is not signed in. Run `muse login` on this Better server host.",
         },
         {
           error: { kind: "modelError" },
@@ -250,7 +250,7 @@ it.layer(NodeServices.layer)("Muse text generation", (it) => {
         {
           error: { kind: "stepLimit" },
           detail:
-            "Muse Code text generation failed. Check Muse login and availability on this Nowo server host.",
+            "Muse Code text generation failed. Check Muse login and availability on this Better server host.",
         },
         {
           reason: "upstream 429: quota exceeded for this key",
@@ -259,7 +259,7 @@ it.layer(NodeServices.layer)("Muse text generation", (it) => {
         {
           reason: "raw provider refusal",
           detail:
-            "Muse Code text generation failed. Check Muse login and availability on this Nowo server host.",
+            "Muse Code text generation failed. Check Muse login and availability on this Better server host.",
         },
       ];
       for (const { error, reason, detail } of cases) {

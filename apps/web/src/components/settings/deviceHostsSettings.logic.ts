@@ -1,4 +1,4 @@
-import type { EnvironmentId, SshDeviceHostConfig } from "@nowo-code-xd/contracts";
+import type { EnvironmentId, SshDeviceHostConfig } from "@better-code/contracts";
 import { msg } from "gt-react";
 
 import { m } from "../../i18n/messages";

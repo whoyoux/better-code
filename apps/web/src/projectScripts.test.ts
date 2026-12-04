@@ -1,8 +1,8 @@
 import { shortcutLabelForCommand } from "./keybindings";
 import { describe, expect, it } from "vite-plus/test";
-import { ProjectId } from "@nowo-code-xd/contracts";
-import { DEFAULT_UNIFIED_SETTINGS } from "@nowo-code-xd/contracts/settings";
-import { settleProjectScript, setupProjectScript } from "@nowo-code-xd/shared/projectScripts";
+import { ProjectId } from "@better-code/contracts";
+import { DEFAULT_UNIFIED_SETTINGS } from "@better-code/contracts/settings";
+import { settleProjectScript, setupProjectScript } from "@better-code/shared/projectScripts";
 
 import {
   commandForProjectScript,

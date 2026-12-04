@@ -2,7 +2,7 @@ import { describe, expect, it } from "@effect/vitest";
 
 import { resolveModelAliases, UsageAggregator, usageTimestampFilter } from "./usageAggregation.ts";
 import type { RateTable } from "./usagePricing.ts";
-import type { UsageRecord } from "@nowo-code-xd/provider-core/server/usage";
+import type { UsageRecord } from "@better-code/provider-core/server/usage";
 
 const rates: RateTable = new Map([
   [

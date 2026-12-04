@@ -1,4 +1,4 @@
-import { ProviderInstanceId, type ModelSelection } from "@nowo-code-xd/contracts";
+import { ProviderInstanceId, type ModelSelection } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import { resolveNewThreadModelSelectionOverride } from "./chatThreadActions";
 

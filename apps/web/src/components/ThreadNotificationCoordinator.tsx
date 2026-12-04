@@ -4,13 +4,13 @@ import {
   type EnvironmentThreadShell,
   type PendingSubagentRequest,
   presentThreadShell,
-} from "@nowo-code-xd/client-runtime/state/models";
-import { isShownUnderParent } from "@nowo-code-xd/client-runtime/state/threads";
+} from "@better-code/client-runtime/state/models";
+import { isShownUnderParent } from "@better-code/client-runtime/state/threads";
 import type { AnyRouter } from "@tanstack/react-router";
-import { parseThreadKey, threadKey } from "@nowo-code-xd/client-runtime/state/entities";
-import type { EnvironmentId, OrchestrationV2ThreadShell, ThreadId } from "@nowo-code-xd/contracts";
-import { monitorHoldsWakeCompletion } from "@nowo-code-xd/shared/orchestrationV2PendingBackgroundWork";
-import type { ClientSettings } from "@nowo-code-xd/contracts/settings";
+import { parseThreadKey, threadKey } from "@better-code/client-runtime/state/entities";
+import type { EnvironmentId, OrchestrationV2ThreadShell, ThreadId } from "@better-code/contracts";
+import { monitorHoldsWakeCompletion } from "@better-code/shared/orchestrationV2PendingBackgroundWork";
+import type { ClientSettings } from "@better-code/contracts/settings";
 import * as Option from "effect/Option";
 import type { AtomRegistry } from "effect/reactivity";
 import {

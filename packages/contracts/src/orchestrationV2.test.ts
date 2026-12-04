@@ -719,15 +719,15 @@ describe("withMessageSenderNote", () => {
     [
       thread,
       "Hi",
-      '[Nowo Code: the agent in Nowo thread "t" sent this message, not the user.]\n\nHi',
+      '[Better Code: the agent in Better thread "t" sent this message, not the user.]\n\nHi',
     ],
-    [thread, "", '[Nowo Code: the agent in Nowo thread "t" sent this message, not the user.]'],
+    [thread, "", '[Better Code: the agent in Better thread "t" sent this message, not the user.]'],
     [thread, " /git/review staged", " /git/review staged"],
     [thread, "$deploy ship it", "$deploy ship it"],
     [
       thread,
       "$25 left",
-      '[Nowo Code: the agent in Nowo thread "t" sent this message, not the user.]\n\n$25 left',
+      '[Better Code: the agent in Better thread "t" sent this message, not the user.]\n\n$25 left',
     ],
     [
       {
@@ -740,17 +740,17 @@ describe("withMessageSenderNote", () => {
         },
       },
       "Hi",
-      '[Nowo Code: the agent in Nowo thread "r" on linked environment "e" sent this message, not the user.]\n\nHi',
+      '[Better Code: the agent in Better thread "r" on linked environment "e" sent this message, not the user.]\n\nHi',
     ],
     [
       { createdBy: "user", creationSource: "web", scheduledTaskId: ScheduledTaskId.make("s") },
       "Hi",
-      '[Nowo Code: scheduled task "s" sent this prompt, not the user typing in this chat.]\n\nHi',
+      '[Better Code: scheduled task "s" sent this prompt, not the user typing in this chat.]\n\nHi',
     ],
     [
       { createdBy: "agent", creationSource: "mcp" },
       "Hi",
-      "[Nowo Code: this message came through Nowo Code's tools, not from the user typing in this chat.]\n\nHi",
+      "[Better Code: this message came through Better Code's tools, not from the user typing in this chat.]\n\nHi",
     ],
     [{ createdBy: "user", creationSource: "web" }, "Hi", "Hi"],
     [{ createdBy: "agent", creationSource: "server" }, "Hi", "Hi"],

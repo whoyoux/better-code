@@ -1,6 +1,6 @@
 {
-  "d13740005a66dbb8": "Échec du démarrage de Nowo Code",
-  "9cd76ce86bc1b5f8": "Ce home Nowo n’est pas disponible",
+  "fbca2430dbf22b16": "Échec du démarrage de Better Code",
+  "83ce5ba81504bf1c": "Ce home Better n’est pas disponible",
   "0d4569fb5cff90e0": "Recherche d’une version plus récente…",
   "be924a534cb8ecc5": [
     "La version ",
@@ -8,17 +8,17 @@
     " est disponible. Elle peut contenir un correctif."
   ],
   "72dea87608e4858d": ["Mettre à jour vers ", ["version"]],
-  "81953f517989ffb2": [
+  "58190548a964eecf": [
     "Téléchargement de ",
     ["version"],
-    ". Nowo Code redémarrera une fois le téléchargement terminé."
+    ". Better Code redémarrera une fois le téléchargement terminé."
   ],
-  "c7296602623765b1": [
+  "60fb63ba03129ad1": [
     "Téléchargement de ",
     ["version"],
     " (",
     ["percent"],
-    " %). Nowo Code redémarrera une fois le téléchargement terminé."
+    " %). Better Code redémarrera une fois le téléchargement terminé."
   ],
   "bf2b26aeee1552f1": [
     "La version ",
@@ -28,69 +28,69 @@
   "518893f91e445430": ["Télécharger ", ["version"]],
   "60372d4553a730fd": "Obtenez une autre version depuis la page des versions.",
   "c53bda742e62e95f": "Ouvrir les versions",
-  "64cd6cb3a3074b4e": "La politique gérée de votre organisation a empêché Nowo Code de démarrer. Envoyez les détails ci-dessous à votre administrateur informatique.",
-  "935fc4bf04d7ce57": "Nowo Code n’a pas pu démarrer",
+  "9b3e347b42e4ec0c": "La politique gérée de votre organisation a empêché Better Code de démarrer. Envoyez les détails ci-dessous à votre administrateur informatique.",
+  "315a0ac770c499b9": "Better Code n’a pas pu démarrer",
   "2a1bb6d6e945a5e9": "Copier les détails",
   "36376190a4b2e0fa": "Quitter",
   "8ac85f6f6b935f15": "Le serveur n’a écrit aucune sortie.",
-  "f85932bc7b64f1b1": [
+  "577f2b4e0b8c06c5": [
     "Version ",
     ["version"],
-    ". Nowo Code réessaie en arrière-plan. Journaux : ",
+    ". Better Code réessaie en arrière-plan. Journaux : ",
     ["logDir"]
   ],
   "4f12f349194f1c68": "Le backend WSL est toujours indisponible",
-  "12f9f491ba994286": "Nowo Code utilisera le backend Windows pour ce lancement et réessaiera WSL au prochain démarrage de l’app.",
+  "89c94368b7e1344b": "Better Code utilisera le backend Windows pour ce lancement et réessaiera WSL au prochain démarrage de l’app.",
   "1d2cdba7f33a334f": "Le backend WSL n’a pas pu démarrer",
-  "3730092823a052b8": "Retour au backend Windows pour que Nowo Code puisse s’ouvrir. Réactivez le backend WSL depuis Paramètres > Partage et accès une fois la distribution WSL réparée.",
-  "e4edb44a807c422e": "Un autre serveur Nowo Code, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `nowo update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `nowo service uninstall` puis, si besoin, réinstallez avec `nowo service install` depuis une CLI à jour. Utilisez `npx nowo@latest` si `nowo` est absent ou obsolète, et passez `--base-dir` avec le home Nowo du service à chaque commande. Rouvrez ensuite Nowo Code. Vous pouvez aussi définir un NOWOCODEXD_HOME distinct et vous appairer avec le serveur en cours d’exécution.",
-  "c45e21dae0a1463e": [
-    "Le service en arrière-plan de Nowo Code utilise ce home Nowo (PID ",
+  "c94f370b46be9d00": "Retour au backend Windows pour que Better Code puisse s’ouvrir. Réactivez le backend WSL depuis Paramètres > Partage et accès une fois la distribution WSL réparée.",
+  "f078d2e8708a034a": "Un autre serveur Better Code, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `better update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `better service uninstall` puis, si besoin, réinstallez avec `better service install` depuis une CLI à jour. Utilisez `npx better@latest` si `better` est absent ou obsolète, et passez `--base-dir` avec le home Better du service à chaque commande. Rouvrez ensuite Better Code. Vous pouvez aussi définir un BETTERCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution.",
+  "37cc50e6d7218a24": [
+    "Le service en arrière-plan de Better Code utilise ce home Better (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Arrêtez-le avec `nowo service uninstall` en passant `--base-dir` avec ce home Nowo, puis rouvrez Nowo Code. Vous pouvez aussi définir un NOWOCODEXD_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+    "). Arrêtez-le avec `better service uninstall` en passant `--base-dir` avec ce home Better, puis rouvrez Better Code. Vous pouvez aussi définir un BETTERCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
-  "578ce9a1e1cccf51": [
-    "Le service en arrière-plan de Nowo Code utilise ce home Nowo (PID ",
+  "0c68f217739daa85": [
+    "Le service en arrière-plan de Better Code utilise ce home Better (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Arrêtez-le avec `nowo service uninstall` en passant `--base-dir` avec ce home Nowo, puis rouvrez Nowo Code. Vous pouvez aussi définir un NOWOCODEXD_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+    "). Arrêtez-le avec `better service uninstall` en passant `--base-dir` avec ce home Better, puis rouvrez Better Code. Vous pouvez aussi définir un BETTERCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
-  "45604d6a04166f16": [
-    "Un autre serveur Nowo Code (par exemple `nowo serve`, ou un serveur démarré via SSH) utilise ce home Nowo (PID ",
+  "3f2fd0db9f1be442": [
+    "Un autre serveur Better Code (par exemple `better serve`, ou un serveur démarré via SSH) utilise ce home Better (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Si une app Nowo Code sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez Nowo Code. Vous pouvez aussi définir un NOWOCODEXD_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+    "). Si une app Better Code sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez Better Code. Vous pouvez aussi définir un BETTERCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
-  "2af507ef7f296285": [
-    "Un autre serveur Nowo Code (par exemple `nowo serve`, ou un serveur démarré via SSH) utilise ce home Nowo (PID ",
+  "30c0750dd005b3bf": [
+    "Un autre serveur Better Code (par exemple `better serve`, ou un serveur démarré via SSH) utilise ce home Better (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Si une app Nowo Code sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez Nowo Code. Vous pouvez aussi définir un NOWOCODEXD_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+    "). Si une app Better Code sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez Better Code. Vous pouvez aussi définir un BETTERCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
   "90ccaf218f2b1927": "Configurer l’enregistrement de l’écran",
   "bec9cd92b8557fb9": "Configurer l’accessibilité",
   "b4083a48aa3b4572": "Configurer l’accès complet au disque",
   "399c67c8d01fcfa7": "Fermer l’assistant d’autorisations",
-  "6c3c7bbbe8e6ddf4": "↑ Faites glisser Nowo Code dans la liste ci-dessus",
-  "0a50a467af560a19": "Faites glisser Nowo Code vers Réglages Système, ou cliquez pour l’afficher dans le Finder",
+  "c3eb630f7ac1561a": "↑ Faites glisser Better Code dans la liste ci-dessus",
+  "f2a8dbff0ed3e1f9": "Faites glisser Better Code vers Réglages Système, ou cliquez pour l’afficher dans le Finder",
   "8930286b4c6e67d8": "Aucune autorité de confiance n’a émis ce certificat.",
   "fafa28a9a0c86ad8": "Ce certificat ne correspond pas à cette adresse.",
   "534feb3050ddeb82": "Ce certificat a expiré ou n’est pas encore valide.",
   "b5c3a0e2519a5be0": [["origin"], " veut utiliser votre caméra et votre micro"],
   "b1ae3d5ae4066f18": [["origin"], " veut utiliser votre micro"],
   "fae6dfa023d0a4a4": [["origin"], " veut utiliser votre caméra"],
-  "d889464194dec160": "macOS a empêché Nowo Code d’utiliser votre caméra et votre micro",
-  "75984428cc58b7a4": "macOS a empêché Nowo Code d’utiliser votre micro",
-  "4462d4b07c63fc09": "macOS a empêché Nowo Code d’utiliser votre caméra",
+  "b29a08451ef3fbc7": "macOS a empêché Better Code d’utiliser votre caméra et votre micro",
+  "905a49cb29db7229": "macOS a empêché Better Code d’utiliser votre micro",
+  "6e65aba1f824bec4": "macOS a empêché Better Code d’utiliser votre caméra",
   "c345d00924a92be1": "Ouvrir",
   "744985ab3a0d1e4e": "Annuler",
   "7fbe6d61df6b59b8": ["Ouvrir ce lien ", ["protocol"], " ?"],
@@ -103,7 +103,7 @@
   "b6885e2f5a4dda1a": ["Empreinte : ", ["fingerprint"]],
   "adb80c5e0028772a": "Faites-lui confiance uniquement si vous savez que ce certificat appartient au site. Effacer les cookies de ce profil de navigateur l’oublie.",
   "08b5d738539b7463": ["Impossible de faire confiance au certificat de ", ["host"]],
-  "2a3a094b4b274316": "Nowo Code n’a pas pu enregistrer cette approbation, la page reste donc bloquée. Vérifiez que le disque n’est pas plein et que son dossier de données est accessible en écriture, puis réessayez.",
+  "cf56da50c0653930": "Better Code n’a pas pu enregistrer cette approbation, la page reste donc bloquée. Vérifiez que le disque n’est pas plein et que son dossier de données est accessible en écriture, puis réessayez.",
   "68efd8afc5acda41": "Autoriser",
   "b99b41c2bbd45a69": "Bloquer",
   "50f30c68d9047924": [["origin"], " souhaite connaître votre position"],
@@ -112,7 +112,7 @@
     " veut voir le texte et les images copiés dans le presse-papiers"
   ],
   "e65bbe9fcd576a10": "OK",
-  "6c6f7105440b092e": "Autorisez Nowo Code dans Réglages Système › Confidentialité et sécurité, puis redémarrez Nowo Code.",
+  "256f128538cd8501": "Autorisez Better Code dans Réglages Système › Confidentialité et sécurité, puis redémarrez Better Code.",
   "2605288cfd106cc8": ["Aperçu · ", ["title"]],
   "5fc83e63e028cfed": "Aperçu du navigateur",
   "9a977b37cce7d9ea": "Clé d’accès sans nom",
@@ -120,20 +120,24 @@
   "936b24e87270b744": "Nightly",
   "e0b83984bb26f730": "Stable",
   "401d077e95c45668": "Vous êtes à jour !",
-  "edea0e078f129174": ["Nowo Code ", ["version"], " est actuellement la version la plus récente."],
+  "7eafdd296bfec5ca": [
+    "Better Code ",
+    ["version"],
+    " est actuellement la version la plus récente."
+  ],
   "bc180ba81f137d59": "Mise à jour disponible",
-  "9d6474295567721e": "Une nouvelle version de Nowo Code est disponible.",
-  "d6389d0b59703b06": ["Nowo Code ", ["version"], " est disponible."],
-  "8c1fc5fca2e06db0": ["Vous utilisez Nowo Code ", ["version"], "."],
+  "474b95f09f972779": "Une nouvelle version de Better Code est disponible.",
+  "57dae30bd8c522ce": ["Better Code ", ["version"], " est disponible."],
+  "3f0a2a9f2fc5d26b": ["Vous utilisez Better Code ", ["version"], "."],
   "716c7a6c7bba40ad": "Télécharger",
   "e821adbeb7085e2f": "Plus tard",
   "6b1b0f96f8c91702": "Téléchargement de la mise à jour",
-  "2cb302e0a75ca6b5": "Une nouvelle version de Nowo Code est déjà en cours de téléchargement.",
-  "0a2b299e6d24ca03": ["Nowo Code ", ["version"], " est déjà en cours de téléchargement."],
+  "69e59bc669c63c05": "Une nouvelle version de Better Code est déjà en cours de téléchargement.",
+  "45f9923c95c3f329": ["Better Code ", ["version"], " est déjà en cours de téléchargement."],
   "e53efea34895f488": "Mise à jour prête",
-  "4fc3c77071a8e017": "Une nouvelle version de Nowo Code est prête à être installée.",
-  "aae8c3b878b606f9": ["Nowo Code ", ["version"], " est prêt à être installé."],
-  "44e653f2b1ac109f": "Nowo Code va redémarrer pour l’installer. Les tâches en cours seront interrompues.",
+  "582eade2c20dafec": "Une nouvelle version de Better Code est prête à être installée.",
+  "c424be85ebc3e818": ["Better Code ", ["version"], " est prêt à être installé."],
+  "b1fbd11c69fe75cd": "Better Code va redémarrer pour l’installer. Les tâches en cours seront interrompues.",
   "2a756fa33474e953": "Redémarrer",
   "ff98238d55935e08": "Échec de la recherche de mises à jour",
   "fd5639b545281ae6": "Impossible de rechercher des mises à jour.",

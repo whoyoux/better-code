@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
-import { formatAttachmentSize } from "@nowo-code-xd/client-runtime/state/attachments";
+import type { EnvironmentId } from "@better-code/contracts";
+import { formatAttachmentSize } from "@better-code/client-runtime/state/attachments";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { useMessages } from "gt-react";
 

@@ -20,10 +20,10 @@ import {
   EnvironmentAuthenticatedAuth,
   EnvironmentAuthenticatedPrincipal,
   mcpClientScopes,
-} from "@nowo-code-xd/contracts";
-import type { AuthEnvironmentScope, DpopFailureReason } from "@nowo-code-xd/contracts";
-import { parseOAuthScope } from "@nowo-code-xd/shared/oauthScope";
-import { causeErrorTag } from "@nowo-code-xd/shared/observability";
+} from "@better-code/contracts";
+import type { AuthEnvironmentScope, DpopFailureReason } from "@better-code/contracts";
+import { parseOAuthScope } from "@better-code/shared/oauthScope";
+import { causeErrorTag } from "@better-code/shared/observability";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

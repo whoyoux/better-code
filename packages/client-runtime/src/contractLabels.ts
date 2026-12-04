@@ -1,5 +1,5 @@
 /**
- * Translatable copies of the English labels in `@nowo-code-xd/contracts` helpers. Same ids, same
+ * Translatable copies of the English labels in `@better-code/contracts` helpers. Same ids, same
  * English; apps call these instead of the contracts helpers so the text follows the UI language.
  */
 import {
@@ -16,8 +16,8 @@ import {
   type RuntimeMode,
   type WorktreeSetupStageId,
   worktreeSetupStageLabel as contractsWorktreeSetupStageLabel,
-} from "@nowo-code-xd/contracts";
-import type { IdleCompactionMode } from "@nowo-code-xd/contracts/settings";
+} from "@better-code/contracts";
+import type { IdleCompactionMode } from "@better-code/contracts/settings";
 import { mFallback, msg, type Msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
@@ -75,13 +75,13 @@ export function projectCloneProgressSummary(
 
 /** @public */
 export function managedUpdatesMessage(organization: string, resolve: M = mFallback): string {
-  return resolve(msg`${{ organization }} manages Nowo Code updates.`);
+  return resolve(msg`${{ organization }} manages Better Code updates.`);
 }
 
 /** @public */
 export function managedNightlyDeniedMessage(organization: string, resolve: M = mFallback): string {
   return resolve(
-    msg`${{ organization }} manages Nowo Code updates. Only stable releases can be installed.`,
+    msg`${{ organization }} manages Better Code updates. Only stable releases can be installed.`,
   );
 }
 
@@ -165,7 +165,7 @@ function managedCapabilityDeniedMessage(
         msg`${{ organization }}'s policy does not allow connecting from other devices.`,
       );
     case "connect":
-      return resolve(msg`${{ organization }}'s policy does not allow Nowo Connect.`);
+      return resolve(msg`${{ organization }}'s policy does not allow Better Connect.`);
     case "webhookTasks":
       return resolve(msg`${{ organization }}'s policy does not allow webhook tasks.`);
     case "browserCookieImport":
@@ -215,7 +215,7 @@ const BROWSER_IMPORT_FAILURE_MESSAGES: Record<BrowserImportFailureReason, string
     "No encryption key in your Keychain. Sign in to that browser once, then retry.",
   ),
   needsFullDiskAccess: msg(
-    "Give Nowo Code Full Disk Access in System Settings → Privacy & Security, then retry.",
+    "Give Better Code Full Disk Access in System Settings → Privacy & Security, then retry.",
   ),
   browserRunning: msg("Quit the browser first so its cookie database can be read."),
   unsupportedPlatform: msg("Importing from this browser isn't possible on this platform."),

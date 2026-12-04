@@ -9,14 +9,14 @@ import {
   type RuntimeMode,
   type ServerProvider,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
 
-import type { ProviderInstance } from "@nowo-code-xd/provider-core/server/driver";
-import { acpPermissionDisposition } from "@nowo-code-xd/provider-acp/server/clientPolicy";
+import type { ProviderInstance } from "@better-code/provider-core/server/driver";
+import { acpPermissionDisposition } from "@better-code/provider-acp/server/clientPolicy";
 import * as ServerSettings from "../serverSettings.ts";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
 import * as ProjectStore from "./ProjectStore.ts";

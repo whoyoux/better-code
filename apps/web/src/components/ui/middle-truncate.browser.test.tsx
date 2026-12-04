@@ -13,7 +13,7 @@ const narrow = (value: string) => (
 
 describe("MiddleTruncate", () => {
   it("does not clip a short value that replaces a truncated one", async () => {
-    await using screen = await render(narrow("nowo/investigate-release-build-times"));
+    await using screen = await render(narrow("better/investigate-release-build-times"));
     const label = () => screen.container.querySelector("[title] > span");
     await expect.poll(() => label()?.hasAttribute("data-overflow")).toBe(true);
 
@@ -25,7 +25,10 @@ describe("MiddleTruncate", () => {
   });
 
   it("fits every head mounted in the same commit", async () => {
-    const values = ["nowo/investigate-release-build-times", "nowo/remove-stale-worktree-branches"];
+    const values = [
+      "better/investigate-release-build-times",
+      "better/remove-stale-worktree-branches",
+    ];
     await using screen = await render(
       <>
         {values.map((value) => (

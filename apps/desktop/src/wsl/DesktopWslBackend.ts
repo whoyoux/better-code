@@ -6,7 +6,7 @@ import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Semaphore from "effect/Semaphore";
 
-import * as NetService from "@nowo-code-xd/shared/Net";
+import * as NetService from "@better-code/shared/Net";
 
 import * as DesktopObservability from "../app/DesktopObservability.ts";
 import * as DesktopBackendConfiguration from "../backend/DesktopBackendConfiguration.ts";
@@ -25,7 +25,7 @@ export class DesktopWslBackend extends Context.Service<
     readonly reconcile: Effect.Effect<void>;
     readonly lastPreflightError: Effect.Effect<Option.Option<string>>;
   }
->()("@nowo-code-xd/desktop/wsl/DesktopWslBackend") {}
+>()("@better-code/desktop/wsl/DesktopWslBackend") {}
 
 const { logInfo: logWslBackendInfo, logWarning: logWslBackendWarning } =
   DesktopObservability.makeComponentLogger("desktop-wsl-backend");
@@ -128,7 +128,7 @@ export const layer = Layer.effect(
                 Ref.set(
                   preflightErrorRef,
                   Option.some(
-                    "Another Nowo Code server is using this distro's Nowo home, or an older background service is set up for it. Stop that server or pair with it, or try `nowo update` in the distro. If the older launcher cannot update, run `nowo service uninstall` and optionally reinstall with `nowo service install` from a current CLI in the distro. Use `npx nowo@latest` if `nowo` is missing or outdated, and pass `--base-dir` with the service's Nowo home to each command.",
+                    "Another Better Code server is using this distro's Better home, or an older background service is set up for it. Stop that server or pair with it, or try `better update` in the distro. If the older launcher cannot update, run `better service uninstall` and optionally reinstall with `better service install` from a current CLI in the distro. Use `npx better@latest` if `better` is missing or outdated, and pass `--base-dir` with the service's Better home to each command.",
                   ),
                 ),
               ),

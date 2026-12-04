@@ -14,10 +14,10 @@ import {
   type GuestShareView,
   type OrchestrationV2Run,
   type OrchestrationV2TurnItem,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
-import { MAX_AUTO_CONTINUE_HISTORY_PAGES } from "@nowo-code-xd/client-runtime/state/thread-history-merge";
+import { MAX_AUTO_CONTINUE_HISTORY_PAGES } from "@better-code/client-runtime/state/thread-history-merge";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 
@@ -105,7 +105,7 @@ const items: ReadonlyArray<OrchestrationV2TurnItem> = [
   {
     ...itemBase("visual", 2),
     type: "dynamic_tool",
-    toolName: "mcp__nowo-code__html_render",
+    toolName: "mcp__better-code__html_render",
     input: null,
     output: { htmlRender: { attachmentId: "thread-a-1", title: "Chart", height: 200 } },
   },

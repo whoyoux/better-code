@@ -1,11 +1,11 @@
-import { changeRequestReferenceAutolinker } from "@nowo-code-xd/client-runtime/pull-request-references";
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
+import { changeRequestReferenceAutolinker } from "@better-code/client-runtime/pull-request-references";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
 import type { Nodes } from "hast";
 
 import {
   splitPullRequestBody as splitBody,
   type PullRequestBodySegment as BodySegment,
-} from "@nowo-code-xd/client-runtime/pull-request-markdown";
+} from "@better-code/client-runtime/pull-request-markdown";
 import {
   markdownFootnoteCitations,
   markdownFootnoteLabels,

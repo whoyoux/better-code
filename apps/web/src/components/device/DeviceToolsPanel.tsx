@@ -1,5 +1,5 @@
-import type { DeviceHubAccess } from "@nowo-code-xd/client-runtime/state/deviceHubAccess";
-import type { DevicePermission, DeviceSummary, DeviceTextSize } from "@nowo-code-xd/contracts";
+import type { DeviceHubAccess } from "@better-code/client-runtime/state/deviceHubAccess";
+import type { DevicePermission, DeviceSummary, DeviceTextSize } from "@better-code/contracts";
 import { ChevronDown, X } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
 import { msg, T, useGT, useMessages } from "gt-react";

@@ -1,11 +1,11 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
-import { AuthOrchestrationOperateScope, type ProjectIconOverride } from "@nowo-code-xd/contracts";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
+import { AuthOrchestrationOperateScope, type ProjectIconOverride } from "@better-code/contracts";
 import {
   isAtomCommandInterrupted,
   mapAtomCommandResult,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
 import * as Cause from "effect/Cause";
 import { msg } from "gt-react";

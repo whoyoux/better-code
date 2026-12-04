@@ -1,13 +1,13 @@
-import { scopedThreadKey, scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import { sideThreadKindOf } from "@nowo-code-xd/client-runtime/side-thread";
-import { formatSubagentDisplayTitle } from "@nowo-code-xd/client-runtime/state/subagent-display";
+import { scopedThreadKey, scopeThreadRef } from "@better-code/client-runtime/environment";
+import { sideThreadKindOf } from "@better-code/client-runtime/side-thread";
+import { formatSubagentDisplayTitle } from "@better-code/client-runtime/state/subagent-display";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import { AuthOrchestrationOperateScope, type ScopedThreadRef } from "@nowo-code-xd/contracts";
-import { threadContextRecord } from "@nowo-code-xd/shared/composerContextReferences";
+} from "@better-code/client-runtime/state/runtime";
+import { AuthOrchestrationOperateScope, type ScopedThreadRef } from "@better-code/contracts";
+import { threadContextRecord } from "@better-code/shared/composerContextReferences";
 import { T, useGT } from "gt-react";
 import { Trash2Icon, XIcon } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -58,7 +58,7 @@ export default function SideThreadPane(props: {
   const { threadId } = surface;
   const gt = useGT();
   const threadRef = scopeThreadRef(parentRef.environmentId, threadId);
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- registers the parent panel as host in the panel store, and closes this side chat's find with its pane
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- registers the parent panel as host in the panel store, and closes this side chat's find with its pane
   useEffect(() => {
     const ref = scopeThreadRef(parentRef.environmentId, threadId);
     const unhost = hostRightPanel(ref, parentRef);

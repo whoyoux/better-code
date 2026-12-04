@@ -1,7 +1,7 @@
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
 import { msg } from "gt-react";
 
-import { resolvePullRequestAuthorFilter } from "@nowo-code-xd/contracts";
+import { resolvePullRequestAuthorFilter } from "@better-code/contracts";
 import type {
   EnvironmentId,
   PullRequestListEntry,
@@ -20,11 +20,11 @@ import type {
   PullRequestState,
   PullRequestSummary,
   ThreadPullRequestSnapshot,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
-import { isStalePullRequestReply } from "@nowo-code-xd/client-runtime/pull-request-reply";
-import { toSortableTimestamp } from "@nowo-code-xd/client-runtime/state/thread-sort";
-import { foldPullRequestCompletionSearch } from "@nowo-code-xd/shared/pullRequestComposerTrigger";
+import { isStalePullRequestReply } from "@better-code/client-runtime/pull-request-reply";
+import { toSortableTimestamp } from "@better-code/client-runtime/state/thread-sort";
+import { foldPullRequestCompletionSearch } from "@better-code/shared/pullRequestComposerTrigger";
 import type { PullRequestListSort } from "./pullRequestListPreferences";
 
 export interface EnvironmentPullRequestEntry extends PullRequestListEntry {

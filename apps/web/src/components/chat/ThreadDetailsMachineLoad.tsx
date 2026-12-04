@@ -3,7 +3,7 @@ import {
   type EnvironmentId,
   type HostPressureLevel,
   worstHostPressureLevel,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { useGT, plural, part } from "gt-react";
 import { useState } from "react";
 
@@ -104,7 +104,7 @@ export function ThreadDetailsMachineLoad({
             value={gt`${{ free: formatBytes(diskFree) }} free`}
             tooltip={
               <span className="text-foreground">
-                {gt`Where Nowo Code keeps its data and worktrees`}
+                {gt`Where Better Code keeps its data and worktrees`}
               </span>
             }
           />

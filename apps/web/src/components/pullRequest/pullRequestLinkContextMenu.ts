@@ -1,8 +1,8 @@
-import type { ContextMenuItem, ContextMenuSource } from "@nowo-code-xd/contracts";
+import type { ContextMenuItem, ContextMenuSource } from "@better-code/contracts";
 import {
   type SourceControlDefinition,
   UNKNOWN_SOURCE_CONTROL_CLIENT,
-} from "@nowo-code-xd/client-runtime/source-control-clients";
+} from "@better-code/client-runtime/source-control-clients";
 
 import { msg } from "gt-react";
 

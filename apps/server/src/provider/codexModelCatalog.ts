@@ -1,11 +1,11 @@
-import type { ServerProviderUpdateRequiredModel } from "@nowo-code-xd/contracts";
-import * as ModelCatalog from "@nowo-code-xd/provider-core/server/ModelCatalog";
-import type { ServerProviderDraft } from "@nowo-code-xd/provider-core/server/snapshotProbe";
-import { codexModelFamily } from "@nowo-code-xd/shared/model";
-import { compareSemverVersions, parseSemver } from "@nowo-code-xd/shared/semver";
+import type { ServerProviderUpdateRequiredModel } from "@better-code/contracts";
+import * as ModelCatalog from "@better-code/provider-core/server/ModelCatalog";
+import type { ServerProviderDraft } from "@better-code/provider-core/server/snapshotProbe";
+import { codexModelFamily } from "@better-code/shared/model";
+import { compareSemverVersions, parseSemver } from "@better-code/shared/semver";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { TrimmedNonEmptyString } from "@nowo-code-xd/contracts";
+import { TrimmedNonEmptyString } from "@better-code/contracts";
 
 const CODEX_MATCHING: ModelCatalog.CatalogMatching = { family: codexModelFamily };
 

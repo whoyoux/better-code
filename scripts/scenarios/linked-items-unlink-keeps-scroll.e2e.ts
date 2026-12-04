@@ -1,18 +1,18 @@
 /// <reference lib="dom" />
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import { CommandId, IssueTrackerKind, ProjectId, ThreadId } from "@nowo-code-xd/contracts";
+import { CommandId, IssueTrackerKind, ProjectId, ThreadId } from "@better-code/contracts";
 import { expect } from "e2e";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./better.ts";
 
 const uuid = Effect.flatMap(SecureRandom.SecureRandom, (random) => random.uuidV4());
 
 const linkItems = Effect.fn("scenario.linkItems")(
   function* (origin: string, threadId: ThreadId) {
-    const client = yield* rpcClient(NOWO_HOME, origin);
+    const client = yield* rpcClient(BETTER_HOME, origin);
     const { thread } = yield* client["orchestration.getThreadProjection"]({ threadId });
     for (let index = 1; index <= 30; index++) {
       yield* client["orchestration.dispatchCommand"]({
@@ -63,13 +63,13 @@ const linkItems = Effect.fn("scenario.linkItems")(
 test(
   "Unlinking a pull request keeps the Linked items list where it was",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
-    const thread = await nowo.thread({ project, title: "Linked work", messages: ["first"] });
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
+    const thread = await better.thread({ project, title: "Linked work", messages: ["first"] });
     await runPromise(linkItems(app.baseUrl ?? "", ThreadId.make(thread.threadId)));
     // Tall enough that the panel's first issue is far above the pull requests.
     await browser.setViewport({ width: 1440, height: 1180 });
-    await nowo.open(thread);
+    await better.open(thread);
     await screen.getByRole("button", "Toggle right panel", { exact: true }).tap();
     await screen.getByRole("button", "Linked items L", { exact: true }).tap();
     await screen.getByText("Pull requests", { exact: true }).waitFor();

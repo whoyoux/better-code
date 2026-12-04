@@ -1,9 +1,9 @@
 import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { BookmarkIcon, FileIcon, FileTextIcon } from "lucide-react";
 import { memo, useEffect, useEffectEvent, useRef, useState, type RefObject } from "react";
-import { assistantCitationsToPlainText } from "@nowo-code-xd/shared/assistantCitations";
-import { replaceComposerContextReferences } from "@nowo-code-xd/shared/composerContextReferences";
-import { composerFileLinksToPlainText } from "@nowo-code-xd/shared/composerInlineTokens";
+import { assistantCitationsToPlainText } from "@better-code/shared/assistantCitations";
+import { replaceComposerContextReferences } from "@better-code/shared/composerContextReferences";
+import { composerFileLinksToPlainText } from "@better-code/shared/composerInlineTokens";
 
 import { RelativeTime } from "../RelativeTime";
 import { m, type MessageResolver } from "~/i18n/messages";
@@ -221,7 +221,7 @@ export const ComposerStashMenu = memo(function ComposerStashMenu(props: {
     if (!textbox?.contains(document.activeElement)) drawer.focus({ preventScroll: true });
   });
 
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- moves initial focus when opened from outside the composer and subscribes capture-phase listeners
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- moves initial focus when opened from outside the composer and subscribes capture-phase listeners
   useEffect(() => {
     focusOnOpen();
     const onPointerDown = (event: PointerEvent) => closeOnOutsidePointer(event);

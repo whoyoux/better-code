@@ -1,4 +1,4 @@
-import type { UsageProviderKind, UsageSummary } from "@nowo-code-xd/contracts";
+import type { UsageProviderKind, UsageSummary } from "@better-code/contracts";
 import { mFallback, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

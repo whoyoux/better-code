@@ -1,11 +1,11 @@
 /// <reference lib="dom" />
-import { DEFAULT_TERMINAL_ID, TERMINAL_WRITE_MAX_LENGTH, ThreadId } from "@nowo-code-xd/contracts";
+import { DEFAULT_TERMINAL_ID, TERMINAL_WRITE_MAX_LENGTH, ThreadId } from "@better-code/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./better.ts";
 
 const PROBE = String.raw`import { writeFileSync } from "node:fs";
 process.stdin.on("data", (chunk) => {
@@ -26,9 +26,9 @@ process.stdout.write("Continue startup? [y/n] ", () => {
 test(
   "Ctrl+C interrupts a terminal startup prompt with a long paste pending",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const cwd = await nowo.project("demo", { "startup.mjs": PROBE });
-    const thread = await nowo.thread({
+  async ({ better, app, browser, screen }) => {
+    const cwd = await better.project("demo", { "startup.mjs": PROBE });
+    const thread = await better.thread({
       project: cwd,
       title: "Startup prompt",
       messages: ["hello"],
@@ -47,13 +47,13 @@ test(
         .pipe(Effect.andThen(fs.chmod(shell, 0o755))),
     );
     await runPromise(
-      rpcClient(NOWO_HOME, app.baseUrl ?? "").pipe(
+      rpcClient(BETTER_HOME, app.baseUrl ?? "").pipe(
         Effect.flatMap((client) =>
           client["terminal.open"]({
             threadId: ThreadId.make(thread.threadId),
             terminalId: DEFAULT_TERMINAL_ID,
             cwd,
-            env: { NOWOCODEXD_TERMINAL_SHELL: shell },
+            env: { BETTERCODE_TERMINAL_SHELL: shell },
           }),
         ),
         Effect.scoped,
@@ -72,7 +72,7 @@ test(
         }
       };
     });
-    await nowo.open(thread);
+    await better.open(thread);
     await screen.getByRole("button", "Toggle terminal drawer").tap();
     const terminal = screen.getByLabel("Terminal input");
     await terminal.focus();

@@ -658,7 +658,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "nowo-kde-snap-shot"
+name = "better-kde-snap-shot"
 version = "0.1.0"
 dependencies = [
  "async-channel",

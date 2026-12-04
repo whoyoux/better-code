@@ -1,5 +1,5 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
-import { canonicalRepositoryPath } from "@nowo-code-xd/shared/git";
+import { SourceControlProviderKind } from "@better-code/contracts";
+import { canonicalRepositoryPath } from "@better-code/shared/git";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -9,7 +9,7 @@ import {
   parseIssuePath,
   parseCommitPath,
   remoteWebOrigin,
-} from "@nowo-code-xd/source-control-core/shared/definition";
+} from "@better-code/source-control-core/shared/definition";
 import { icon } from "./icon.ts";
 
 // Azure DevOps Server runs on any hostname; its `_git` route identifies it.

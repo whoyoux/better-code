@@ -2,10 +2,10 @@ import {
   type ServerProviderAuth,
   type ServerProviderModel,
   type ServerProviderSubProvider,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type { FxSettings } from "../settings.ts";
-import { createModelCapabilities } from "@nowo-code-xd/shared/model";
-import { resolveSpawnCommand } from "@nowo-code-xd/shared/shell";
+import { createModelCapabilities } from "@better-code/shared/model";
+import { resolveSpawnCommand } from "@better-code/shared/shell";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -37,7 +37,7 @@ import {
   providerProbeEnvironment,
   resolveProviderProbeTimeoutMs,
   spawnAndCollect,
-} from "@nowo-code-xd/provider-core/server/snapshotProbe";
+} from "@better-code/provider-core/server/snapshotProbe";
 
 const fxPresentation = (fullAccess: boolean) => ({
   displayName: "fx",
@@ -145,7 +145,7 @@ export const buildInitialFxProviderSnapshot = (
       auth: { status: "unknown" },
       message: settings.enabled
         ? "Checking fx CLI availability..."
-        : "fx is disabled in Nowo Code settings.",
+        : "fx is disabled in Better Code settings.",
     }),
   );
 
@@ -298,7 +298,7 @@ export const checkFxProviderStatus = Effect.fn("checkFxProviderStatus")(function
       version: null,
       status: "warning",
       auth: { status: "unknown" },
-      message: "fx is disabled in Nowo Code settings.",
+      message: "fx is disabled in Better Code settings.",
     });
   }
 

@@ -1,4 +1,4 @@
-import { ServerSettings } from "@nowo-code-xd/contracts";
+import { ServerSettings } from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 import { expect, it } from "vite-plus/test";
 

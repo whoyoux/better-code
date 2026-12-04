@@ -1,6 +1,6 @@
-import type { BrowserImportSourceId, BrowserImportSourceProfile } from "@nowo-code-xd/contracts";
-import * as NodeSqliteClient from "@nowo-code-xd/shared/nodeSqliteClient";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import type { BrowserImportSourceId, BrowserImportSourceProfile } from "@better-code/contracts";
+import * as NodeSqliteClient from "@better-code/shared/nodeSqliteClient";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";

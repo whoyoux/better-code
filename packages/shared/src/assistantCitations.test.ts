@@ -8,7 +8,7 @@ import {
   MessageId,
   ThreadId,
   type AssistantCitation,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   assistantCitationLabel,
   assistantCitationsToPlainText,
@@ -34,7 +34,7 @@ const citation: AssistantCitation = {
 };
 
 const legacyHref =
-  "nowo-citation://v1/a/b/c?text=A+quote+%26+a+newline.%0A&start=0&end=21&prefix=&suffix=+Next.";
+  "better-citation://v1/a/b/c?text=A+quote+%26+a+newline.%0A&start=0&end=21&prefix=&suffix=+Next.";
 const legacyCitation: AssistantCitation = {
   version: 1,
   environmentId: EnvironmentId.make("a"),
@@ -65,7 +65,7 @@ describe("assistant citation references", () => {
     const href = formatAssistantCitationHref(citation);
     expect(parseAssistantCitationHref(href)).toEqual(citation);
     expect(href).toMatch(
-      /^nowo-citation:\/\/v1\/environment%2Fremote\/thread%3Aone\/assistant%3Fone\?/,
+      /^better-citation:\/\/v1\/environment%2Fremote\/thread%3Aone\/assistant%3Fone\?/,
     );
     expect(href).not.toContain("localhost");
     const marker = serializeAssistantCitation(citation);
@@ -96,11 +96,11 @@ describe("assistant citation references", () => {
   });
 
   it.each([
-    "nowo-citation://v2/a/b/c?text=quote&start=0&end=5&prefix=&suffix=",
-    "nowo-citation://v1/a/b/c?text=quote&start=5&end=0&prefix=&suffix=",
-    "nowo-citation://v1/a/b/c?text=quote&start=0&end=5&prefix=&suffix=&text=other",
-    "nowo-citation://v1/a/b/c?text=quote&start=0&end=5&prefix=&suffix=&unknown=value",
-    "nowo-citation://v1/a/b/c?text=quote&start=0&end=5&prefix=&suffix=&comment=one&comment=two",
+    "better-citation://v2/a/b/c?text=quote&start=0&end=5&prefix=&suffix=",
+    "better-citation://v1/a/b/c?text=quote&start=5&end=0&prefix=&suffix=",
+    "better-citation://v1/a/b/c?text=quote&start=0&end=5&prefix=&suffix=&text=other",
+    "better-citation://v1/a/b/c?text=quote&start=0&end=5&prefix=&suffix=&unknown=value",
+    "better-citation://v1/a/b/c?text=quote&start=0&end=5&prefix=&suffix=&comment=one&comment=two",
   ])("leaves invalid or unsupported references unchanged: %s", (href) => {
     expect(parseAssistantCitationHref(href)).toBeNull();
     const prompt = `[Assistant quote](${href})`;
@@ -223,7 +223,7 @@ describe("assistant citation references", () => {
     expect(expanded).toContain("citation.comment is a user-authored request or comment");
     expect(expanded.match(/<\/assistant_citations>/g)).toHaveLength(1);
     expect(expanded).not.toContain("<other>");
-    expect(expanded).not.toContain("nowo-citation://");
+    expect(expanded).not.toContain("better-citation://");
   });
 
   it("includes bound comments in plain-text titles and stash previews without escaping", () => {

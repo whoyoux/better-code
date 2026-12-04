@@ -2,7 +2,7 @@
 import { expect } from "e2e";
 
 import { pasteWideScreenshot } from "./image-compression-hold.ts";
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 declare global {
   interface Window {
@@ -17,10 +17,10 @@ declare global {
 test(
   "A pasted screenshot finishes attaching after switching away from its draft",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
-    const source = await nowo.thread({ project, title: "Screenshot work", messages: ["first"] });
-    await nowo.thread({ project, title: "Other work", messages: ["Other thread prompt"] });
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
+    const source = await better.thread({ project, title: "Screenshot work", messages: ["first"] });
+    await better.thread({ project, title: "Other work", messages: ["Other thread prompt"] });
 
     await browser.addInitScript(() => {
       const copied = Promise.withResolvers<ClipboardItem>();
@@ -60,7 +60,7 @@ test(
       };
     });
 
-    await nowo.open(source);
+    await better.open(source);
     await screen.getByText("first fixture turn complete").waitFor();
     const editor = screen.getByRole("textbox");
     await editor.tap();

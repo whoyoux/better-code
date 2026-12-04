@@ -17,9 +17,9 @@ describe("scrubFeedback", () => {
     ],
     [
       "known values only as whole words",
-      "nowo_feedback failed for nowo and Bob, not bobcat",
-      ["nowo", "Bob", "x"],
-      "nowo_feedback failed for nowo and [redacted], not bobcat",
+      "better_feedback failed for better and Bob, not bobcat",
+      ["better", "Bob", "x"],
+      "better_feedback failed for better and [redacted], not bobcat",
     ],
     [
       "URLs with credentials before emails inside them",
@@ -35,9 +35,9 @@ describe("scrubFeedback", () => {
     ],
     [
       "long random runs, not long identifiers or paths",
-      "aB3dE5fG7hI9jK1lM3nO5pQ7rS9tU1vW nowo_environment_preferences_update apps/server/src/persistence/Migrations/088",
+      "aB3dE5fG7hI9jK1lM3nO5pQ7rS9tU1vW better_environment_preferences_update apps/server/src/persistence/Migrations/088",
       [],
-      "[redacted] nowo_environment_preferences_update apps/server/src/persistence/Migrations/088",
+      "[redacted] better_environment_preferences_update apps/server/src/persistence/Migrations/088",
     ],
     [
       "whole absolute paths",
@@ -59,9 +59,9 @@ describe("scrubFeedback", () => {
     ],
     [
       "nothing that only looks like a path",
-      "See https://github.com/org/repo for nowo thread send and nowo_thread_read: 3/10 and/or a / b /mcp /compact /secret.env",
+      "See https://github.com/org/repo for better thread send and better_thread_read: 3/10 and/or a / b /mcp /compact /secret.env",
       [],
-      "See https://github.com/org/repo for nowo thread send and nowo_thread_read: 3/10 and/or a / b /mcp /compact /secret.env",
+      "See https://github.com/org/repo for better thread send and better_thread_read: 3/10 and/or a / b /mcp /compact /secret.env",
     ],
     [
       "quoted paths with spaces",
@@ -142,10 +142,10 @@ describe("scrubFeedback", () => {
       'Opened [redacted]\nand "[redacted]" then',
     ],
     [
-      "a two-letter username such as nowo",
-      "nowo thread send failed for nowo",
-      ["nowo"],
-      "nowo thread send failed for nowo",
+      "a two-letter username such as better",
+      "better thread send failed for better",
+      ["better"],
+      "better thread send failed for better",
     ],
     ["a 1,200-character adversarial path", `/a/b${" x/".repeat(398)}`, [], "[redacted]"],
   ])("scrubs %s", (_, text, sensitive, expected) => {

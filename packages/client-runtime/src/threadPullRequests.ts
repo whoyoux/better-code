@@ -1,18 +1,18 @@
-import { makeThreadPullRequests } from "@nowo-code-xd/source-control-core/shared/threadPullRequests";
+import { makeThreadPullRequests } from "@better-code/source-control-core/shared/threadPullRequests";
 
 import { sourceControlClients } from "./sourceControlClients.ts";
 
 export {
   threadPullRequestSearchTerms,
   visibleThreadPullRequests,
-} from "@nowo-code-xd/shared/threadPullRequests";
+} from "@better-code/shared/threadPullRequests";
 export {
   pullRequestListLines,
   type PullRequestListLine,
   type ThreadCurrentPullRequest,
   type ThreadPullRequestBadge,
   type ThreadPullRequestChain,
-} from "@nowo-code-xd/source-control-core/shared/threadPullRequests";
+} from "@better-code/source-control-core/shared/threadPullRequests";
 
 export const {
   normalizeThreadPullRequestKey,

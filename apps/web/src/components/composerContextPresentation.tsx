@@ -1,5 +1,5 @@
 import ChatMarkdown from "./ChatMarkdown";
-import { isSvgAttachment } from "@nowo-code-xd/shared/image";
+import { isSvgAttachment } from "@better-code/shared/image";
 import { ReadOnlySourcePreview } from "./files/AttachmentFilePreview";
 import type {
   ChatAttachment,
@@ -8,10 +8,10 @@ import type {
   EnvironmentId,
   PreviewAnnotationPayload,
   ThreadContextRecord,
-} from "@nowo-code-xd/contracts";
-import { formatAttachmentSize } from "@nowo-code-xd/client-runtime/state/attachments";
+} from "@better-code/contracts";
+import { formatAttachmentSize } from "@better-code/client-runtime/state/attachments";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
-import { videoMimeType } from "@nowo-code-xd/shared/video";
+import { videoMimeType } from "@better-code/shared/video";
 import { MessageCircleIcon, MousePointerClickIcon } from "lucide-react";
 import { createContext, type ReactElement, type ReactNode, use } from "react";
 import { msg, T, useGT, useMessages, plural, part } from "gt-react";

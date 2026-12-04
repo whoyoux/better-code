@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { msg, T, useMessages } from "gt-react";
 import { useState } from "react";
 
@@ -15,12 +15,12 @@ import { SettingsRow } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
 
 const FAILURE_TITLES = {
-  install: msg("Could not install nowo"),
-  uninstall: msg("Could not remove nowo"),
-  addToPath: msg("Could not add nowo to PATH"),
+  install: msg("Could not install better"),
+  uninstall: msg("Could not remove better"),
+  addToPath: msg("Could not add better to PATH"),
 } as const;
 
-/** The desktop `nowo` command's state, and its actions with a toast on failure. */
+/** The desktop `better` command's state, and its actions with a toast on failure. */
 export function useDesktopCliCommand() {
   const bridge = getDesktopCliCommandBridge();
   const query = useEnvironmentQuery(bridge ? desktopCliCommandStateAtom : null);
@@ -62,10 +62,10 @@ export function CliCommandSettingsRow() {
   const installed = state.installedPath !== null;
   const description = state.shadowedBy
     ? resolve(
-        msg`Another nowo at ${{ path: state.shadowedBy }} runs first in a new terminal. Remove it to use Nowo Code's.`,
+        msg`Another better at ${{ path: state.shadowedBy }} runs first in a new terminal. Remove it to use Better Code's.`,
       )
     : !installed
-      ? resolve(msg("Run Nowo Code's CLI as `nowo` from any terminal."))
+      ? resolve(msg("Run Better Code's CLI as `better` from any terminal."))
       : state.onPath
         ? resolve(
             msg`Installed at ${{ path: state.installedPath }}. Open a new terminal to use it.`,
@@ -79,7 +79,7 @@ export function CliCommandSettingsRow() {
                 msg`Installed at ${{ path: state.installedPath }}, which is not on your PATH yet.`,
               )
             : resolve(
-                msg`Installed at ${{ path: state.installedPath }}, which is not on your PATH yet. Add its folder to your PATH to run \`nowo\`.`,
+                msg`Installed at ${{ path: state.installedPath }}, which is not on your PATH yet. Add its folder to your PATH to run \`better\`.`,
               );
 
   return (
@@ -100,8 +100,8 @@ export function CliCommandSettingsRow() {
             onClick={() => run(installed ? "uninstall" : "install")}
           >
             {installed
-              ? resolve(msg({ context: "verb, uninstalls the nowo command" })`Remove`)
-              : resolve(msg({ context: "verb, installs the nowo command" })`Install`)}
+              ? resolve(msg({ context: "verb, uninstalls the better command" })`Remove`)
+              : resolve(msg({ context: "verb, installs the better command" })`Install`)}
           </Button>
         </div>
       }

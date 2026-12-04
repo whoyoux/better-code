@@ -1,9 +1,9 @@
-import { AVAILABLE_CONNECTION_STATE } from "@nowo-code-xd/client-runtime/connection";
+import { AVAILABLE_CONNECTION_STATE } from "@better-code/client-runtime/connection";
 import {
   EnvironmentId,
   type ServerConfig,
   type ServerSelfUpdateOutcome,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
@@ -26,7 +26,7 @@ function relaunchWhileRestarting(environmentId: EnvironmentId, updateId?: string
   vi.useFakeTimers({ now });
   const store = new Map([
     [
-      "nowocodexd:update-everything-result:v1",
+      "bettercode:update-everything-result:v1",
       JSON.stringify({
         savedAt: now,
         localVersion: null,

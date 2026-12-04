@@ -18,7 +18,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("GitWorkflowServi
   it.effect("names core.worktree when a redirected work tree blocks a command", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-git-redirect-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-git-redirect-" });
       const cwd = `${root}/project`;
       const other = `${root}/other`;
       yield* fs.makeDirectory(cwd);
@@ -48,7 +48,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("GitWorkflowServi
           Layer.provideMerge(GitVcsDriver.layer),
           Layer.provideMerge(VcsProcess.layer),
           Layer.provideMerge(
-            ServerConfig.layerTest(process.cwd(), { prefix: "nowo-git-redirect-" }),
+            ServerConfig.layerTest(process.cwd(), { prefix: "better-git-redirect-" }),
           ),
           Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
         ),
@@ -59,7 +59,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("GitWorkflowServi
   it.effect("finds a name among the refs of every namespace", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
-      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-ref-named-" });
+      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "better-ref-named-" });
       const workflow = yield* GitWorkflowService.GitWorkflowService;
       const driver = yield* GitVcsDriver.GitVcsDriver;
       for (const args of [
@@ -72,7 +72,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("GitWorkflowServi
         yield* driver.execute({ operation: "test.setupRepo", cwd, args });
       }
       const found = yield* Effect.forEach(
-        ["main", "feature/topic", "alias", "mirrored", "nowo/renamed", "feature/*"],
+        ["main", "feature/topic", "alias", "mirrored", "better/renamed", "feature/*"],
         (refName) => workflow.hasRefNamed({ cwd, refName }),
       );
       assert.deepEqual(found, [true, true, true, true, false, false]);
@@ -89,7 +89,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("GitWorkflowServi
           Layer.provideMerge(GitVcsDriver.layer),
           Layer.provideMerge(VcsProcess.layer),
           Layer.provideMerge(
-            ServerConfig.layerTest(process.cwd(), { prefix: "nowo-ref-named-" }).pipe(
+            ServerConfig.layerTest(process.cwd(), { prefix: "better-ref-named-" }).pipe(
               Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
             ),
           ),
@@ -125,7 +125,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("GitWorkflowServi
   it.effect("reads no HEAD path from a removed worktree without spawning Git", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
-      const parent = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-removed-wt-" });
+      const parent = yield* fileSystem.makeTempDirectoryScoped({ prefix: "better-removed-wt-" });
       const removed = `${parent}/removed`;
       const workflow = yield* GitWorkflowService.GitWorkflowService;
       assert.strictEqual(yield* workflow.headPath(removed), null);

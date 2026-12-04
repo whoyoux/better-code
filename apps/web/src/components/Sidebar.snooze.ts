@@ -1,12 +1,12 @@
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
-import type { TimestampFormat } from "@nowo-code-xd/contracts/settings";
+import type { EnvironmentId } from "@better-code/contracts";
+import type { TimestampFormat } from "@better-code/contracts/settings";
 import { msg } from "gt-react";
 import {
   pickSnoozePreset as pickSharedSnoozePreset,
   resolveSnoozePresets as resolveSharedSnoozePresets,
   snoozeWakeLabel,
   type SnoozePreset,
-} from "@nowo-code-xd/client-runtime/state/thread-settled";
+} from "@better-code/client-runtime/state/thread-settled";
 
 import { m, type MessageResolver } from "../i18n/messages";
 import { getFormattingLocale } from "../i18n/runtime";

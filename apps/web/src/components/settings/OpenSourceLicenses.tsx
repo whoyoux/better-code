@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { ChevronRightIcon, ExternalLinkIcon, SearchIcon } from "lucide-react";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import * as Cause from "effect/Cause";
@@ -16,7 +16,7 @@ import {
   formatLicenseBundles,
   thirdPartyLicenseEntryKey,
   type ThirdPartyLicenseEntry,
-} from "@nowo-code-xd/shared/thirdPartyLicenses";
+} from "@better-code/shared/thirdPartyLicenses";
 
 import { m } from "../../i18n/messages";
 import { Button } from "../ui/button";

@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProviderInstanceId, RuntimeMode } from "@nowo-code-xd/contracts";
+import type { EnvironmentId, ProviderInstanceId, RuntimeMode } from "@better-code/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { use } from "react";
 import { T, useGT, useMessages } from "gt-react";

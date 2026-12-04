@@ -1,7 +1,7 @@
 import { useAtomMount } from "@effect/atom-react";
-import { scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
-import { createThreadVisitTracker } from "@nowo-code-xd/client-runtime/state/thread-visits";
-import { type ScopedThreadRef } from "@nowo-code-xd/contracts";
+import { scopedThreadKey } from "@better-code/client-runtime/environment";
+import { createThreadVisitTracker } from "@better-code/client-runtime/state/thread-visits";
+import { type ScopedThreadRef } from "@better-code/contracts";
 import { Atom } from "effect/reactivity";
 
 import { environmentCatalog } from "../../connection/catalog";

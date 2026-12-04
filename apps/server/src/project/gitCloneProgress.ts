@@ -1,4 +1,4 @@
-import type { ProjectCloneStage } from "@nowo-code-xd/contracts";
+import type { ProjectCloneStage } from "@better-code/contracts";
 
 export interface GitCloneProgressLine {
   readonly stage: ProjectCloneStage;

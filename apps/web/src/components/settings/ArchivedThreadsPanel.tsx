@@ -1,18 +1,18 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
-import type { ContextMenuSource } from "@nowo-code-xd/contracts";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
+import type { ContextMenuSource } from "@better-code/contracts";
 import { contextMenuSourceOf } from "../../contextMenuSource";
 import { m as resolveMessage } from "~/i18n/messages";
 import { settingsScopeEnvironmentLabels } from "./settingsScopeAxis";
 import { Spinner } from "~/components/ui/spinner";
 import { ArchiveIcon, ArchiveX, Trash2Icon } from "lucide-react";
-import { scopeThreadRef, scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
-import { presentThreadShell } from "@nowo-code-xd/client-runtime/state/shell";
+import { scopeThreadRef, scopedThreadKey } from "@better-code/client-runtime/environment";
+import { presentThreadShell } from "@better-code/client-runtime/state/shell";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import { useSettingsScope } from "./SettingsScopeContext";
 import { useThreadActions } from "../../hooks/useThreadActions";
 import { readLocalApi } from "../../localApi";

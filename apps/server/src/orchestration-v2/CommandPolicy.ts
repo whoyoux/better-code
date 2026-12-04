@@ -9,9 +9,9 @@ import {
   OrchestrationV2ThreadProjection,
   ProviderInstanceId,
   ThreadId,
-} from "@nowo-code-xd/contracts";
-import { isSlashCommand } from "@nowo-code-xd/shared/composerTrigger";
-import { latestExecutedRun } from "@nowo-code-xd/shared/orchestrationV2ThreadError";
+} from "@better-code/contracts";
+import { isSlashCommand } from "@better-code/shared/composerTrigger";
+import { latestExecutedRun } from "@better-code/shared/orchestrationV2ThreadError";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -74,7 +74,7 @@ export function isProviderSignOutPrompt(message: {
 export function isNativeMaintenanceCommand(message: {
   readonly text: string;
   readonly attachments: ReadonlyArray<ChatAttachment>;
-  readonly context?: import("@nowo-code-xd/contracts").OrchestrationMessageContext | undefined;
+  readonly context?: import("@better-code/contracts").OrchestrationMessageContext | undefined;
 }): boolean {
   return (
     message.attachments.length === 0 &&
@@ -289,7 +289,7 @@ export interface CommandPolicyV2Shape {
 }
 
 export class CommandPolicyV2 extends Context.Service<CommandPolicyV2, CommandPolicyV2Shape>()(
-  "nowo/orchestration-v2/CommandPolicy/CommandPolicyV2",
+  "better-code/orchestration-v2/CommandPolicy/CommandPolicyV2",
 ) {}
 
 function unsupported(

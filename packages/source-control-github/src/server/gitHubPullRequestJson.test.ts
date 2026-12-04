@@ -55,7 +55,7 @@ const user = (login: string, fields: Record<string, unknown> = {}) => ({
 const row = (fields: Record<string, unknown>) => ({
   number: 1,
   title: "Add the pull requests page",
-  url: "https://github.com/whoyoux/nowo-code-xd/pull/1",
+  url: "https://github.com/whoyoux/better-code/pull/1",
   author: null,
   headRefName: "feat/page",
   baseRefName: "main",
@@ -67,7 +67,7 @@ const row = (fields: Record<string, unknown>) => ({
   createdAt: "2026-07-01T00:00:00Z",
   updatedAt: "2026-07-02T00:00:00Z",
   mergedAt: null,
-  repository: { nameWithOwner: "whoyoux/nowo-code-xd" },
+  repository: { nameWithOwner: "whoyoux/better-code" },
   reviewRequests: { nodes: [] },
   labels: { nodes: [] },
   commits: { nodes: [] },
@@ -388,7 +388,7 @@ describe("pull request detail decoding", () => {
           pullRequest: {
             number: 7,
             title: "Detail",
-            url: "https://github.com/whoyoux/nowo-code-xd/pull/7",
+            url: "https://github.com/whoyoux/better-code/pull/7",
             body: "Body",
             state: "OPEN",
             isDraft: false,
@@ -459,7 +459,7 @@ describe("pull request detail decoding", () => {
         isCrossRepository: true,
         viewerDidAuthor: true,
         headRepositoryOwner: { __typename: "User", login: "octocat" },
-        headRepository: { nameWithOwner: "octocat/nowocodexd", viewerPermission: "ADMIN" },
+        headRepository: { nameWithOwner: "octocat/bettercode", viewerPermission: "ADMIN" },
         headRef: { id: "REF_7" },
         ...overrides,
       });
@@ -1114,7 +1114,7 @@ describe("review thread decoding", () => {
             id: "PRRT_all_hidden",
             path: "apps/web/src/main.tsx",
             comments: {
-              nodes: [{ id: "nowo", createdAt: "2026-07-01T00:00:00Z", isMinimized: true }],
+              nodes: [{ id: "better", createdAt: "2026-07-01T00:00:00Z", isMinimized: true }],
             },
           },
         ]),

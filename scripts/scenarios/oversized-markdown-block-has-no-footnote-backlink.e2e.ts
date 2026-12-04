@@ -1,21 +1,21 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "A footnote only links back to references rendered in the Markdown preview",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
+  async ({ better, app, screen, browser }) => {
     const markdown =
       "Background. ".repeat(11_000) +
       "[^note]\n\nVisible reference[^note].\n\n[^note]: Shared explanation.\n";
-    const project = await nowo.project("documentation", { "release.md": markdown });
-    const thread = await nowo.thread({
+    const project = await better.project("documentation", { "release.md": markdown });
+    const thread = await better.thread({
       project,
       title: "Release notes",
       messages: ['See :codex-file-citation{path="release.md"}'],
     });
-    await nowo.open(thread);
+    await better.open(thread);
 
     await screen.getByRole("button", /^Agent See/).tap();
     await screen.getByRole("link", /^release\.md/).tap();

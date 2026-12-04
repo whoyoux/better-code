@@ -18,11 +18,11 @@ import * as TestClock from "effect/testing/TestClock";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import { beforeEach } from "vite-plus/test";
-import { buildProviderOptionSelectionsFromDescriptors } from "@nowo-code-xd/shared/model";
-import { settingsSecretLiteral } from "@nowo-code-xd/contracts";
+import { buildProviderOptionSelectionsFromDescriptors } from "@better-code/shared/model";
+import { settingsSecretLiteral } from "@better-code/contracts";
 
 import { OpenCodeSettings } from "../settings.ts";
-import type { ProviderCompatibilityLookup } from "@nowo-code-xd/provider-core/server/compatibility";
+import type { ProviderCompatibilityLookup } from "@better-code/provider-core/server/compatibility";
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
 import * as OpenCodeServerOwner from "./OpenCodeServerOwner.ts";
 import {
@@ -40,7 +40,7 @@ import {
   OPENCODE_2_RESPONSES,
   replayOpenCodeServer,
 } from "./probeResponses.fixture.ts";
-import { DEFAULT_VARIANT_CHOICE_ID } from "@nowo-code-xd/shared/model";
+import { DEFAULT_VARIANT_CHOICE_ID } from "@better-code/shared/model";
 const decodeOpenCodeSettings = Schema.decodeSync(OpenCodeSettings);
 
 const DEFAULT_VERSION_STDOUT = "opencode 1.14.19\n";
@@ -765,7 +765,7 @@ it.layer(layerTest)("checkOpenCodeProviderStatus", (it) => {
   );
 
   it.effect.each(["1.x", "2.x"] as const)(
-    "keeps a Default reasoning choice for a %s model whose default Nowo can infer",
+    "keeps a Default reasoning choice for a %s model whose default Better can infer",
     (generation) =>
       Effect.gen(function* () {
         const variants = ["low", "high", "max"];
@@ -1030,7 +1030,7 @@ it.layer(layerTest)("checkOpenCodeProviderStatus", (it) => {
           ? goVariant.options.find((option) => option.isDefault)?.id
           : undefined,
         "high",
-        "an OpenCode Go model badges the default reasoning variant Nowo infers",
+        "an OpenCode Go model badges the default reasoning variant Better infers",
       );
       NodeAssert.equal(runtimeMock.state.sdkClientInputs.length, 0);
     }),
@@ -1310,7 +1310,7 @@ const scanned: OpenCode2Workspace = {
 };
 
 it.effect(
-  "waits for the scan of an OpenCode 2 directory that lists built-ins before Nowo saw its scan end",
+  "waits for the scan of an OpenCode 2 directory that lists built-ins before Better saw its scan end",
   () =>
     Effect.gen(function* () {
       const reads: Array<OpenCode2Workspace> = [
@@ -1330,7 +1330,7 @@ it.effect(
     }),
 );
 
-it.effect("reads an OpenCode 2 directory whose scan Nowo saw end once without waiting", () =>
+it.effect("reads an OpenCode 2 directory whose scan Better saw end once without waiting", () =>
   Effect.gen(function* () {
     const calls: Array<string> = [];
     const workspace = yield* loadOpenCode2Workspace(

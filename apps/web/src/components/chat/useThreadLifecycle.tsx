@@ -1,8 +1,8 @@
 import { msg, useGT, useMessages } from "gt-react";
-import { errorDisplayMessage, thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { errorDisplayMessage, thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { m } from "~/i18n/messages";
-import type { EnvironmentServerConfig } from "@nowo-code-xd/client-runtime/connection";
-import type { EnvironmentThreadShell } from "@nowo-code-xd/client-runtime/state/shell";
+import type { EnvironmentServerConfig } from "@better-code/client-runtime/connection";
+import type { EnvironmentThreadShell } from "@better-code/client-runtime/state/shell";
 import type { Dispatch } from "react";
 import type { ComposerThreadTarget } from "../../composerDraftStore";
 import type { ComposerHandleRef } from "../../composerHandleContext";
@@ -25,31 +25,31 @@ import {
   type ThreadId,
   ProviderInteractionMode,
   RuntimeMode,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   effectiveSnoozed,
   isIndefiniteSnooze,
   snoozeWakeLabel,
   threadWokeAt,
-} from "@nowo-code-xd/client-runtime/state/thread-settled";
+} from "@better-code/client-runtime/state/thread-settled";
 import {
   BACKGROUND_WORK_STOP_RETRY_AFTER_MS,
   type BackgroundWorkStopRequest,
   isBackgroundWorkStopPending,
-} from "@nowo-code-xd/client-runtime/state/thread-execution";
+} from "@better-code/client-runtime/state/thread-execution";
 import { useAcknowledgeThreadWoke, useThreadActions } from "../../hooks/useThreadActions";
 import { settleAndAdvance } from "../../settleAndAdvance";
 import type { ChatShortcutCommands } from "./useChatShortcuts";
 import { TYPE_TO_FOCUS_FLOATING_LAYER_SELECTOR } from "./composerFocusRedirect";
 import { resolveThreadLastVisitedAt } from "../Sidebar.logic";
-import { scopedThreadKey, scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@better-code/client-runtime/environment";
 import { type SetStateAction, useRef, useState } from "react";
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import { useUiStateStore } from "../../uiStateStore";
 import { type ChatMessage, DEFAULT_INTERACTION_MODE } from "../../types";
 import { AlarmClockIcon, CheckCircle2Icon } from "lucide-react";
@@ -81,13 +81,13 @@ import {
 } from "./ThreadActivityBanners";
 import { useForceStopThread } from "./useForceStopThread";
 import { useAtomValue } from "@effect/atom-react";
-import type { RunStopPresentation } from "@nowo-code-xd/client-runtime/state/thread-execution";
+import type { RunStopPresentation } from "@better-code/client-runtime/state/thread-execution";
 import { Atom } from "effect/reactivity";
 import { environmentThreadDetails } from "../../state/threads";
 import {
   type SideThreadOpenIntent,
   sideThreadKindOf,
-} from "@nowo-code-xd/client-runtime/side-thread";
+} from "@better-code/client-runtime/side-thread";
 import { openSideThread, resolveThreadOpenRoute } from "../../lib/sideChatPane";
 import type { useLocalDispatchState } from "./useLocalDispatchState";
 const RELATED_THREAD_SHELL_WAIT_MS = 1_000;

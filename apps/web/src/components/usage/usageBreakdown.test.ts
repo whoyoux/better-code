@@ -1,5 +1,5 @@
-import { enumerateHourStarts, formatHourShort, makeWindow } from "@nowo-code-xd/shared/usageFormat";
-import type { ModelTotals } from "@nowo-code-xd/shared/usageMerge";
+import { enumerateHourStarts, formatHourShort, makeWindow } from "@better-code/shared/usageFormat";
+import type { ModelTotals } from "@better-code/shared/usageMerge";
 import { describe, expect, it } from "vite-plus/test";
 
 import { breakdownHourLabel, cacheHitRate, costPerMillionTokens } from "./usageBreakdown";

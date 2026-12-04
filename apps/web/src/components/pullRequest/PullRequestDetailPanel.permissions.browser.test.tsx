@@ -1,4 +1,4 @@
-import { scopedProjectKey } from "@nowo-code-xd/client-runtime/environment";
+import { scopedProjectKey } from "@better-code/client-runtime/environment";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
@@ -7,7 +7,7 @@ import {
   SourceControlProviderKind,
   ThreadId,
   type PullRequestDetailView,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 import appCss from "~/index.css?inline";

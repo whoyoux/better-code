@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/models";
-import { EnvironmentId, ProjectId } from "@nowo-code-xd/contracts";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/models";
+import { EnvironmentId, ProjectId } from "@better-code/contracts";
 
 import { issueFilterProjects, issueListTargets, issuesSearchFromUrl } from "./issuesSearch.logic";
 
@@ -70,9 +70,9 @@ describe("issueFilterProjects", () => {
       ({
         id: ProjectId.make(id),
         environmentId,
-        title: "nowocodexd",
+        title: "bettercode",
         workspaceRoot: `/work/${id}`,
-        repositoryIdentity: { canonicalKey: "github.com/whoyoux/nowo-code-xd" },
+        repositoryIdentity: { canonicalKey: "github.com/whoyoux/better-code" },
         isScratch,
       }) as unknown as EnvironmentProject;
     const choices = issueFilterProjects(
@@ -80,9 +80,9 @@ describe("issueFilterProjects", () => {
       new Map([[environmentId, "laptop"]]),
     );
     expect(choices.map((choice) => [choice.id, choice.title])).toEqual([
-      ["main", "nowocodexd · laptop · /work/main"],
-      ["scratch", "nowocodexd · laptop · /work/scratch"],
-      ["worktree", "nowocodexd · laptop · /work/worktree"],
+      ["main", "bettercode · laptop · /work/main"],
+      ["scratch", "bettercode · laptop · /work/scratch"],
+      ["worktree", "bettercode · laptop · /work/worktree"],
     ]);
   });
 });

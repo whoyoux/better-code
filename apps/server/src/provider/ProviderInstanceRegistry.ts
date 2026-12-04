@@ -12,7 +12,7 @@ import {
   type ServerProvider,
   type SettingsSecretSlot,
   withSettingsSecrets,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -27,14 +27,11 @@ import * as Scope from "effect/Scope";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
-import * as SecretResolver from "@nowo-code-xd/secret-provider-core/server/SecretResolver";
+import * as SecretResolver from "@better-code/secret-provider-core/server/SecretResolver";
 
 import { buildUnavailableProviderSnapshot } from "./unavailableProviderSnapshot.ts";
 import * as ProviderInstanceRegistryMutator from "./ProviderInstanceRegistryMutator.ts";
-import type {
-  AnyProviderDriver,
-  ProviderInstance,
-} from "@nowo-code-xd/provider-core/server/driver";
+import type { AnyProviderDriver, ProviderInstance } from "@better-code/provider-core/server/driver";
 
 export class ProviderInstanceRegistry extends Context.Service<
   ProviderInstanceRegistry,
@@ -48,7 +45,7 @@ export class ProviderInstanceRegistry extends Context.Service<
     readonly streamChanges: Stream.Stream<void>;
     readonly subscribeChanges: Effect.Effect<PubSub.Subscription<void>, never, Scope.Scope>;
   }
->()("nowo/provider/ProviderInstanceRegistry") {}
+>()("better-code/provider/ProviderInstanceRegistry") {}
 
 interface InstanceSecrets {
   readonly environment: ResolvedProviderInstanceEnvironment;

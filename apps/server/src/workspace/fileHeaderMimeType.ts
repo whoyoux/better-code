@@ -1,4 +1,4 @@
-import { imageMimeTypeFromBytes } from "@nowo-code-xd/shared/image";
+import { imageMimeTypeFromBytes } from "@better-code/shared/image";
 
 export function fileHeaderMimeType(bytes: Uint8Array): string | undefined {
   const imageMimeType = imageMimeTypeFromBytes(bytes);

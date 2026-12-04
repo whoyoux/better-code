@@ -1,9 +1,9 @@
 import { m } from "../i18n/messages";
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { msg, T, useGT, useMessages } from "gt-react";
-import { resolvePathLinkTarget } from "@nowo-code-xd/shared/fileLinks";
+import { resolvePathLinkTarget } from "@better-code/shared/fileLinks";
 import { clientHostEnvironmentAtom } from "../state/clientHostEnvironment";
-import { buildFileLinkParentSuffixByPath, fileLinkLabel } from "@nowo-code-xd/shared/fileLinks";
+import { buildFileLinkParentSuffixByPath, fileLinkLabel } from "@better-code/shared/fileLinks";
 import {
   isMarkdownFileLinkLabel,
   isWindowsDrivePathHref,
@@ -14,22 +14,22 @@ import {
   extractMarkdownLinkHrefs,
   inlineCodeFilePathCandidate,
   parseMarkdownSandboxFileLink,
-} from "@nowo-code-xd/shared/markdownLinks";
-import { maskMarkdownFrontmatter } from "@nowo-code-xd/shared/markdownFrontmatter";
-import { taskListMarkerOffset } from "@nowo-code-xd/shared/markdownTaskEdits";
-import { isHostPath, resolveWorkspaceFilePath } from "@nowo-code-xd/shared/path";
+} from "@better-code/shared/markdownLinks";
+import { maskMarkdownFrontmatter } from "@better-code/shared/markdownFrontmatter";
+import { taskListMarkerOffset } from "@better-code/shared/markdownTaskEdits";
+import { isHostPath, resolveWorkspaceFilePath } from "@better-code/shared/path";
 import { usePullRequestLinking } from "~/hooks/usePullRequestLinking";
 import {
   AuthFilesystemReadScope,
   AuthOrchestrationOperateScope,
   SOURCE_CONTROL_MEDIA_ASSET,
-} from "@nowo-code-xd/contracts";
-import { chatMarkdownImageSource } from "@nowo-code-xd/shared/markdownHast";
+} from "@better-code/contracts";
+import { chatMarkdownImageSource } from "@better-code/shared/markdownHast";
 import { useAtomValue } from "@effect/atom-react";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextClipboardHtml,
-} from "@nowo-code-xd/shared/composerContextClipboard";
+} from "@better-code/shared/composerContextClipboard";
 import {
   Code2Icon,
   EyeIcon,
@@ -57,23 +57,23 @@ import {
   type ScopedThreadRef,
   type ServerProviderSkill,
   type ThreadPullRequestKey,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import { scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
+} from "@better-code/client-runtime/state/runtime";
+import { scopedThreadKey } from "@better-code/client-runtime/environment";
 import type {
   CodexArtifactTemplate,
   CodexArtifactTemplateKind,
-} from "@nowo-code-xd/shared/codexArtifactTemplates";
-import { codexArtifactTemplatePresentationLabel } from "@nowo-code-xd/shared/codexArtifactTemplatesCopy";
+} from "@better-code/shared/codexArtifactTemplates";
+import { codexArtifactTemplatePresentationLabel } from "@better-code/shared/codexArtifactTemplatesCopy";
 import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
-} from "@nowo-code-xd/client-runtime/markdown-images";
-import { mediaUrlReference } from "@nowo-code-xd/client-runtime/media-reference";
-import { mediaKindFromPath, mediaMimeTypeFromExtension } from "@nowo-code-xd/shared/mediaPreview";
+} from "@better-code/client-runtime/markdown-images";
+import { mediaUrlReference } from "@better-code/client-runtime/media-reference";
+import { mediaKindFromPath, mediaMimeTypeFromExtension } from "@better-code/shared/mediaPreview";
 import { InlineAudioPreview } from "./files/InlineAudioPreview";
 import { HostImageUrlContext } from "./chat/hostImageUrl";
 import * as Cause from "effect/Cause";
@@ -92,12 +92,12 @@ import React, {
   useState,
   type ReactNode,
 } from "react";
-import { parseAssistantCitationHref } from "@nowo-code-xd/shared/assistantCitations";
-import { parseComposerContextHref } from "@nowo-code-xd/shared/composerContextReferences";
-import { parseThreadLinkHref } from "@nowo-code-xd/shared/threadLinks";
+import { parseAssistantCitationHref } from "@better-code/shared/assistantCitations";
+import { parseComposerContextHref } from "@better-code/shared/composerContextReferences";
+import { parseThreadLinkHref } from "@better-code/shared/threadLinks";
 import { AssistantCitationEmbed } from "./chat/AssistantCitationChip";
 import { MarkdownThreadLink } from "./chat/MarkdownThreadLink";
-import { artifactTemplateFromHastProperties } from "@nowo-code-xd/shared/codexArtifactTemplates";
+import { artifactTemplateFromHastProperties } from "@better-code/shared/codexArtifactTemplates";
 import {
   decodeMarkdownLinkEscapes,
   renderCodexInlineDirectivesAsMarkdown,
@@ -179,13 +179,13 @@ import {
   pickWorkspaceLinkMatch,
   WORKSPACE_BASENAME_LOOKUP_LIMIT,
   workspaceLinkLookupQuery,
-} from "@nowo-code-xd/client-runtime/workspace-basename-lookup";
-import { resolvePullRequestPreviewTarget } from "@nowo-code-xd/client-runtime/change-request-links";
+} from "@better-code/client-runtime/workspace-basename-lookup";
+import { resolvePullRequestPreviewTarget } from "@better-code/client-runtime/change-request-links";
 import {
   mayContainStandaloneIssueLink,
   resolveIssueLinkTarget,
-} from "@nowo-code-xd/client-runtime/issue-links";
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
+} from "@better-code/client-runtime/issue-links";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
 import {
   startDeferredChangeRequestLinkOpen,
   useOpenChangeRequestLink,
@@ -215,8 +215,8 @@ import {
   withProperties,
 } from "./chat/markdownIslands";
 import type { Element as HastElement } from "hast";
-import { matchInlineSkills } from "@nowo-code-xd/shared/inlineSkills";
-import { collectComposerModelMentions } from "@nowo-code-xd/client-runtime/composer-model-mentions";
+import { matchInlineSkills } from "@better-code/shared/inlineSkills";
+import { collectComposerModelMentions } from "@better-code/client-runtime/composer-model-mentions";
 import { splitMarkdownBlocks } from "./chat/markdownStreamBlocks";
 import { MarkdownMermaidCodeBlock } from "./chat/MarkdownMermaidCodeBlock";
 import { MarkdownTable } from "./chat/MarkdownTable";
@@ -647,7 +647,7 @@ function useChatMarkdownState(
     setLocalMedia(null);
   }
   // Layout cleanup blocks stale requests from reaching onImageExpand before paint.
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- layout cleanup invalidates media requests still loading for the old scope before paint
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- layout cleanup invalidates media requests still loading for the old scope before paint
   useLayoutEffect(
     () => () => {
       mediaRequestId.current += 1;
@@ -2201,7 +2201,7 @@ const MarkdownSource = memo(function MarkdownSource({
 }) {
   const render = markdownRenderer(markdown);
   const entry = render.parse(text);
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- Caching during render would make React Compiler rebuild the element when `cache` flips.
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- Caching during render would make React Compiler rebuild the element when `cache` flips.
   useEffect(() => {
     if (cache) render.remember(text, entry);
   }, [render, text, entry, cache]);
@@ -2230,7 +2230,7 @@ function ChatMarkdown({
   const [remounted] = useState(
     () => streamingId !== undefined && shownStreamingIds.has(streamingId),
   );
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- Records the reply outside React so the next mount after a thread switch or virtualized scroll knows it was shown.
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- Records the reply outside React so the next mount after a thread switch or virtualized scroll knows it was shown.
   useEffect(() => {
     if (isStreaming && streamingId !== undefined) shownStreamingIds.add(streamingId);
   }, [isStreaming, streamingId]);

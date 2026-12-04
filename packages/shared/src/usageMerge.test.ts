@@ -6,7 +6,7 @@ import {
   type UsageDay,
   type UsageProviderKind,
   UsageSummary,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import * as Schema from "effect/Schema";
 

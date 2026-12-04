@@ -1,4 +1,4 @@
-import { EnvironmentId, type ThreadPullRequestLink } from "@nowo-code-xd/contracts";
+import { EnvironmentId, type ThreadPullRequestLink } from "@better-code/contracts";
 import { expect, it, vi } from "vite-plus/test";
 
 import { render } from "../../test/render";

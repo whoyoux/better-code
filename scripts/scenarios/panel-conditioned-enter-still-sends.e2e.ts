@@ -3,13 +3,13 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 // A saved rule that binds Enter to the command palette only while the right panel is closed.
 const panelConditionedEnter = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
-  const keybindingsPath = (yield* Path.Path).join(NOWO_HOME, "userdata/keybindings.json");
+  const keybindingsPath = (yield* Path.Path).join(BETTER_HOME, "userdata/keybindings.json");
   const original = (yield* fs.exists(keybindingsPath))
     ? yield* fs.readFileString(keybindingsPath)
     : null;
@@ -28,20 +28,20 @@ const panelConditionedEnter = Effect.gen(function* () {
 test(
   "Enter sends from the composer while the right panel is open and a rule binds it when closed",
   WEB,
-  async ({ nowo, app, screen }) => {
+  async ({ better, app, screen }) => {
     const keybindings = await runPromise(panelConditionedEnter);
     try {
       await runPromise(keybindings.save);
-      const project = await nowo.project("demo");
-      const thread = await nowo.thread({ project, title: "Panel work", messages: ["Start"] });
+      const project = await better.project("demo");
+      const thread = await better.thread({ project, title: "Panel work", messages: ["Start"] });
 
       // The settings list shows the rule once the server has loaded the saved file.
-      await nowo.open("/settings/keybindings");
+      await better.open("/settings/keybindings");
       await screen
         .getByRole("button", "Edit shortcut for Command Palette: Toggle: Enter")
         .waitFor();
 
-      await nowo.open(thread);
+      await better.open(thread);
       await screen.getByRole("button", "Toggle right panel").tap();
       await screen.getByRole("button", { name: "Toggle right panel", pressed: true }).waitFor();
 

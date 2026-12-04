@@ -5,13 +5,13 @@ import {
   type ServerSettings,
   type SourceControlWritingStyleMode,
   textGeneratorForSelection,
-} from "@nowo-code-xd/contracts";
-import { DEFAULT_UNIFIED_SETTINGS } from "@nowo-code-xd/contracts/settings";
-import { createModelSelection, pickModelSelection } from "@nowo-code-xd/shared/model";
+} from "@better-code/contracts";
+import { DEFAULT_UNIFIED_SETTINGS } from "@better-code/contracts/settings";
+import { createModelSelection, pickModelSelection } from "@better-code/shared/model";
 import {
   resolveReviewGuideModelSelection,
   resolveSourceControlWriterModelSelection,
-} from "@nowo-code-xd/shared/serverSettings";
+} from "@better-code/shared/serverSettings";
 import { msg, T, useGT, useMessages } from "gt-react";
 
 import {

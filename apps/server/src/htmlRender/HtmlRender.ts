@@ -1,8 +1,8 @@
-import type { ThreadId } from "@nowo-code-xd/contracts";
-import * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { safeDecodeURIComponent } from "@nowo-code-xd/shared/markdownLinks";
-import { isNetworkPath } from "@nowo-code-xd/shared/path";
+import type { ThreadId } from "@better-code/contracts";
+import * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { safeDecodeURIComponent } from "@better-code/shared/markdownLinks";
+import { isNetworkPath } from "@better-code/shared/path";
 import {
   clampHtmlRenderHeight,
   HTML_RENDER_COLUMN_WIDTH,
@@ -13,12 +13,12 @@ import {
   htmlRenderThemeFragment,
   injectHtmlRenderBootstrap,
   type HtmlRenderReference,
-} from "@nowo-code-xd/shared/htmlRender";
+} from "@better-code/shared/htmlRender";
 import {
-  NOWO_CODE_DARK_THEME_COLORS,
-  NOWO_CODE_LIGHT_THEME_COLORS,
+  BETTER_CODE_DARK_THEME_COLORS,
+  BETTER_CODE_LIGHT_THEME_COLORS,
   type ThemeAppearance,
-} from "@nowo-code-xd/shared/themePalettes";
+} from "@better-code/shared/themePalettes";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -222,7 +222,7 @@ export class HtmlRender extends Context.Service<
       | HeadlessChrome.HtmlRenderBrowserError
     >;
   }
->()("nowo/htmlRender/HtmlRender") {}
+>()("better-code/htmlRender/HtmlRender") {}
 
 const IMAGE_MIME_TYPES: Record<string, string> = {
   png: "image/png",
@@ -449,7 +449,7 @@ const MAX_CONCURRENT_BROWSERS = 2;
 const MEASURE_TIMEOUT = "6 seconds";
 
 const MEASURE_FRAGMENT = htmlRenderThemeFragment(
-  htmlRenderTheme(NOWO_CODE_DARK_THEME_COLORS, "dark", HTML_RENDER_MEASURE_FONTS),
+  htmlRenderTheme(BETTER_CODE_DARK_THEME_COLORS, "dark", HTML_RENDER_MEASURE_FONTS),
 );
 
 const make = Effect.gen(function* () {
@@ -666,7 +666,7 @@ const make = Effect.gen(function* () {
     const inlined = yield* inline(source);
     const executable = yield* previewBrowser.executable;
     const baseTheme = htmlRenderTheme(
-      appearance === "light" ? NOWO_CODE_LIGHT_THEME_COLORS : NOWO_CODE_DARK_THEME_COLORS,
+      appearance === "light" ? BETTER_CODE_LIGHT_THEME_COLORS : BETTER_CODE_DARK_THEME_COLORS,
       appearance,
       HTML_RENDER_MEASURE_FONTS,
     );

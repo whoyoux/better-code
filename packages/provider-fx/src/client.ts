@@ -4,8 +4,8 @@
  *
  * @module provider-fx/client
  */
-import { ProviderDriverKind } from "@nowo-code-xd/contracts";
-import { defineProviderClient } from "@nowo-code-xd/provider-core/client";
+import { ProviderDriverKind } from "@better-code/contracts";
+import { defineProviderClient } from "@better-code/provider-core/client";
 
 import { FxSettings } from "./settings.ts";
 

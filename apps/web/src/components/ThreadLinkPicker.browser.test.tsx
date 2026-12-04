@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId, ThreadId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ProjectId, ThreadId } from "@better-code/contracts";
 import { expect, it, vi } from "vite-plus/test";
 
 import * as entities from "~/state/entities";

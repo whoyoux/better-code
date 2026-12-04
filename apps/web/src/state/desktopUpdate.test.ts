@@ -1,4 +1,4 @@
-import type { DesktopUpdateState } from "@nowo-code-xd/contracts";
+import type { DesktopUpdateState } from "@better-code/contracts";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { AtomRegistry } from "effect/reactivity";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";

@@ -55,7 +55,7 @@ const traceSummaryFixture = Effect.gen(function* () {
     Effect.provide(
       ConfigProvider.layer(
         ConfigProvider.fromEnv({
-          env: { NOWOCODEXD_TRACE_FILE: traceFilePath, NOWOCODEXD_TRACE_MAX_FILES: "2" },
+          env: { BETTERCODE_TRACE_FILE: traceFilePath, BETTERCODE_TRACE_MAX_FILES: "2" },
         }),
       ),
     ),

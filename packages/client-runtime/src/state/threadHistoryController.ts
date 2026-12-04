@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
+import type { EnvironmentId, ThreadId } from "@better-code/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -56,7 +56,7 @@ export class ThreadHistoryController extends Context.Service<
       threadId: ThreadId,
     ) => Effect.Effect<void>;
   }
->()("@nowo-code-xd/client-runtime/state/threadHistoryController") {}
+>()("@better-code/client-runtime/state/threadHistoryController") {}
 
 export const layer: Layer.Layer<ThreadHistoryController> = Layer.effect(
   ThreadHistoryController,

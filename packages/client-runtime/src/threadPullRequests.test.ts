@@ -2,11 +2,11 @@ import {
   ProjectId,
   type ThreadPullRequestLink,
   type ThreadPullRequestSnapshot,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
-import { foldSearchQuery, scoreThreadSearch } from "@nowo-code-xd/shared/paletteSearch";
-import { threadSearchPullRequests } from "@nowo-code-xd/shared/threadPullRequests";
+import { foldSearchQuery, scoreThreadSearch } from "@better-code/shared/paletteSearch";
+import { threadSearchPullRequests } from "@better-code/shared/threadPullRequests";
 
 import {
   legacyThreadPullRequestKey,
@@ -53,9 +53,9 @@ function link(
 ): ThreadPullRequestLink {
   return {
     host: "github.com",
-    repository: "whoyoux/nowo-code-xd",
+    repository: "whoyoux/better-code",
     number,
-    url: `https://github.com/whoyoux/nowo-code-xd/pull/${number}`,
+    url: `https://github.com/whoyoux/better-code/pull/${number}`,
     source: "manual",
     linkedAt: `2026-01-01T00:00:${String(number).padStart(2, "0")}.000Z`,
     snapshot: null,
@@ -172,7 +172,7 @@ describe("resolveThreadCurrentPullRequest", () => {
       kind: "native" as const,
       id: "s1",
       number: 1,
-      url: "https://github.com/whoyoux/nowo-code-xd/stacks/1",
+      url: "https://github.com/whoyoux/better-code/stacks/1",
       base: "main",
       layers: [
         { number: 10, headBranch: "a", state: "open" as const },
@@ -261,7 +261,7 @@ describe("resolveThreadPullRequestChains", () => {
           kind: "native",
           id: "80",
           number: 80,
-          url: "https://github.com/whoyoux/nowo-code-xd/stacks/80",
+          url: "https://github.com/whoyoux/better-code/stacks/80",
           base: "main",
           layers: (number < 83
             ? [79, 37, 38, 39, 76, 18, 20]
@@ -296,7 +296,7 @@ describe("resolveThreadPullRequestChains", () => {
           kind: "native",
           id: "s1",
           number: 1,
-          url: "https://github.com/whoyoux/nowo-code-xd/stacks/1",
+          url: "https://github.com/whoyoux/better-code/stacks/1",
           base: "main",
           layers: numbers.map((number) => ({ number, headBranch: `pr-${number}`, state: "open" })),
         },
@@ -314,7 +314,7 @@ describe("resolveThreadPullRequestChains", () => {
       kind: "native" as const,
       id: "s1",
       number: 1,
-      url: "https://github.com/whoyoux/nowo-code-xd/stacks/1",
+      url: "https://github.com/whoyoux/better-code/stacks/1",
       base: "main",
       layers: [
         { number: 5, headBranch: "a", state: "merged" as const },
@@ -413,7 +413,7 @@ describe("chain selection and badge state", () => {
       kind: "native" as const,
       id: "native-1",
       number: 1,
-      url: "https://github.com/whoyoux/nowo-code-xd/stacks/1",
+      url: "https://github.com/whoyoux/better-code/stacks/1",
       base: "main",
       layers: [
         { number: 2, headBranch: "base", state: "merged" as const },
@@ -454,7 +454,7 @@ describe("chain selection and badge state", () => {
 
   it("keeps branch matching case-sensitive while ignoring repository case", () => {
     const bottom = link(1, {
-      repository: "PingDotGG/Nowocode",
+      repository: "PingDotGG/Bettercode",
       snapshot: snapshot({ headBranch: "Base" }),
     });
     const top = link(2, { snapshot: snapshot({ headBranch: "top", baseBranch: "base" }) });
@@ -512,9 +512,9 @@ describe("chain selection and badge state", () => {
 describe("threadSearchPullRequests", () => {
   const branchPullRequest = {
     projectId: ProjectId.make("project"),
-    repository: "PingDotGG/NowoCode",
+    repository: "PingDotGG/BetterCode",
     number: 42,
-    url: "https://github.com/whoyoux/nowo-code-xd/pull/42",
+    url: "https://github.com/whoyoux/better-code/pull/42",
   };
 
   it("drops a branch PR that duplicates a titled link", () => {
@@ -532,7 +532,7 @@ describe("threadSearchPullRequests", () => {
       {
         number: 42,
         title: "Fix login crash",
-        references: ["whoyoux/nowo-code-xd#42", "https://github.com/whoyoux/nowo-code-xd/pull/42"],
+        references: ["whoyoux/better-code#42", "https://github.com/whoyoux/better-code/pull/42"],
       },
     ]);
   });
@@ -546,7 +546,7 @@ describe("threadSearchPullRequests", () => {
             link(42, {
               host: "gitlab.com",
               source,
-              url: "https://gitlab.com/whoyoux/nowo-code-xd/-/merge_requests/42",
+              url: "https://gitlab.com/whoyoux/better-code/-/merge_requests/42",
             }),
           ],
         }).flatMap((entry) => entry.references),
@@ -577,8 +577,8 @@ describe("threadSearchPullRequests", () => {
 
   it("drops a branch PR the user unlinked through a comment or files-tab link", () => {
     for (const url of [
-      "https://github.com/whoyoux/nowo-code-xd/pull/42#issuecomment-42",
-      "https://github.com/whoyoux/nowo-code-xd/pull/42/files#r123",
+      "https://github.com/whoyoux/better-code/pull/42#issuecomment-42",
+      "https://github.com/whoyoux/better-code/pull/42/files#r123",
     ]) {
       expect(
         threadSearchPullRequests({
@@ -605,7 +605,7 @@ describe("threadSearchPullRequests", () => {
         {
           number: 42,
           title: "Fix auth",
-          references: ["whoyoux/nowo-code-xd#42", url, branchPullRequest.url],
+          references: ["whoyoux/better-code#42", url, branchPullRequest.url],
         },
       ]);
       expect(
@@ -629,8 +629,8 @@ describe("threadPullRequestSearchTerms", () => {
       ],
     });
     expect(terms).toContain("#12");
-    expect(terms).toContain("whoyoux/nowo-code-xd#12");
-    expect(terms).toContain("https://github.com/whoyoux/nowo-code-xd/pull/12");
+    expect(terms).toContain("whoyoux/better-code#12");
+    expect(terms).toContain("https://github.com/whoyoux/better-code/pull/12");
     expect(terms).toContain("Fix login");
     expect(terms).toContain("#34");
     expect(terms.join(" ")).not.toContain("56");
@@ -640,9 +640,9 @@ describe("threadPullRequestSearchTerms", () => {
 it("searches the legacy projection when old environments decode to an empty links list", () => {
   const linkedPullRequest = {
     projectId: ProjectId.make("project"),
-    repository: "whoyoux/nowo-code-xd",
+    repository: "whoyoux/better-code",
     number: 12,
-    url: "https://github.com/whoyoux/nowo-code-xd/pull/12",
+    url: "https://github.com/whoyoux/better-code/pull/12",
   };
   expect(threadPullRequestSearchTerms({ pullRequests: [], linkedPullRequest })).toContain("#12");
   expect(

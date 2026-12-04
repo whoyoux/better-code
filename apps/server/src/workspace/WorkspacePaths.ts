@@ -5,8 +5,8 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { expandHomePath } from "@nowo-code-xd/provider-core/server/pathExpansion";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { expandHomePath } from "@better-code/provider-core/server/pathExpansion";
+import * as HostProcess from "@better-code/shared/HostProcess";
 
 export class WorkspaceRootNotExistsError extends Schema.TaggedError<WorkspaceRootNotExistsError>()(
   "WorkspaceRootNotExistsError",
@@ -101,7 +101,7 @@ export class WorkspacePaths extends Context.Service<
       WorkspacePathOutsideRootError
     >;
   }
->()("nowo/workspace/WorkspacePaths") {}
+>()("better-code/workspace/WorkspacePaths") {}
 
 const make = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;

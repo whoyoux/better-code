@@ -1,7 +1,7 @@
-import { createChildThreadApprovalsAtom } from "@nowo-code-xd/client-runtime/state/thread-requests";
+import { createChildThreadApprovalsAtom } from "@better-code/client-runtime/state/thread-requests";
 import { useAtomValue } from "@effect/atom-react";
-import { enabledEnvironmentIds } from "@nowo-code-xd/client-runtime/state/connections";
-import { arrayElementsEqual } from "@nowo-code-xd/client-runtime/state/entities";
+import { enabledEnvironmentIds } from "@better-code/client-runtime/state/connections";
+import { arrayElementsEqual } from "@better-code/client-runtime/state/entities";
 import {
   createEnvironmentThreadDetailAtoms,
   createEnvironmentThreadShellAtoms,
@@ -11,8 +11,8 @@ import {
   createOlderSettledThreadAtoms,
   createThreadEnvironmentAtoms,
   createThreadFamilyAtoms,
-} from "@nowo-code-xd/client-runtime/state/threads";
-import type { EnvironmentId, OrchestrationV2ThreadShell, ThreadId } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/state/threads";
+import type { EnvironmentId, OrchestrationV2ThreadShell, ThreadId } from "@better-code/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 

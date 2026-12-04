@@ -1,14 +1,14 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { RegistryContext } from "@effect/atom-react";
-import { scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
-import { availableScratchWorkspaceRoot } from "@nowo-code-xd/client-runtime/operations/projects";
+import { scopeProjectRef } from "@better-code/client-runtime/environment";
+import { availableScratchWorkspaceRoot } from "@better-code/client-runtime/operations/projects";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/shell";
+import type { EnvironmentId } from "@better-code/contracts";
 import type { AtomRegistry } from "effect/reactivity";
 import { msg } from "gt-react";
 import { useContext } from "react";

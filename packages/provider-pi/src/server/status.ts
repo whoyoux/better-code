@@ -1,18 +1,18 @@
-import { resolveProviderProbeTimeoutMs } from "@nowo-code-xd/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@better-code/provider-core/server/snapshotProbe";
 import {
   ProviderDriverKind,
   type CustomModelSetting,
   type ServerProvider,
   type ServerProviderModel,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type { PiSettings } from "../settings.ts";
-import { causeErrorTag } from "@nowo-code-xd/shared/observability";
-import { resolveSpawnCommand } from "@nowo-code-xd/shared/shell";
+import { causeErrorTag } from "@better-code/shared/observability";
+import { resolveSpawnCommand } from "@better-code/shared/shell";
 import {
   brokenVersionDetail,
   noCompatibilityPolicy,
   type ProviderCompatibilityLookup,
-} from "@nowo-code-xd/provider-core/server/compatibility";
+} from "@better-code/provider-core/server/compatibility";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -34,7 +34,7 @@ import {
   piRecordField as recordField,
   piRecordString as recordString,
 } from "./rpc.ts";
-import * as ProviderLatestVersions from "@nowo-code-xd/provider-core/server/ProviderLatestVersions";
+import * as ProviderLatestVersions from "@better-code/provider-core/server/ProviderLatestVersions";
 import {
   buildServerProvider,
   DEFAULT_TIMEOUT_MS,
@@ -44,11 +44,11 @@ import {
   providerProbeEnvironment,
   spawnAndCollect,
   type ServerProviderDraft,
-} from "@nowo-code-xd/provider-core/server/snapshotProbe";
+} from "@better-code/provider-core/server/snapshotProbe";
 import {
   enrichProviderSnapshotWithVersionAdvisory,
   type ProviderMaintenanceCapabilities,
-} from "@nowo-code-xd/provider-core/server/maintenanceResolver";
+} from "@better-code/provider-core/server/maintenanceResolver";
 import { EMPTY_PI_MODEL_CAPABILITIES, piModelCapabilities } from "./modelCapabilities.ts";
 import {
   parsePiDiscoveredCommands,
@@ -413,7 +413,7 @@ export const buildInitialPiProviderSnapshot = Effect.fn(
         version: null,
         status: "warning",
         auth: { status: "unknown" },
-        message: "Pi is disabled in Nowo Code settings.",
+        message: "Pi is disabled in Better Code settings.",
       },
     });
   }
@@ -452,7 +452,7 @@ export const checkPiProviderStatus = Effect.fn("checkPiProviderStatus")(function
         version: null,
         status: "warning",
         auth: { status: "unknown" },
-        message: "Pi is disabled in Nowo Code settings.",
+        message: "Pi is disabled in Better Code settings.",
       },
     });
   }
@@ -531,7 +531,7 @@ export const checkPiProviderStatus = Effect.fn("checkPiProviderStatus")(function
         status: "error",
         auth: { status: "unknown" },
         message:
-          "Nowo Code could not determine the Pi version. Update Pi, then refresh its status.",
+          "Better Code could not determine the Pi version. Update Pi, then refresh its status.",
       },
     });
   }
@@ -606,7 +606,7 @@ export const checkPiProviderStatus = Effect.fn("checkPiProviderStatus")(function
         status: "ready",
         auth: { status: "unknown" },
         message:
-          "Pi is available, but Nowo Code could not refresh its models and commands. The live session will retry startup.",
+          "Pi is available, but Better Code could not refresh its models and commands. The live session will retry startup.",
       },
     });
   }

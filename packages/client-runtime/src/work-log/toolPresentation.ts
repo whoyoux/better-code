@@ -1,11 +1,11 @@
-import { isWorkspaceImagePreviewPath } from "@nowo-code-xd/shared/mediaPreview";
-import { COMPUTER_USE_TOOL_SOURCE, dynamicToolSurface } from "@nowo-code-xd/shared/toolActivity";
+import { isWorkspaceImagePreviewPath } from "@better-code/shared/mediaPreview";
+import { COMPUTER_USE_TOOL_SOURCE, dynamicToolSurface } from "@better-code/shared/toolActivity";
 import type {
   ToolActivityIcon,
   ToolActivityNativeAppReference,
   ToolActivitySource,
   ToolActivitySurface,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 export interface ExtractedToolActivityPresentation {
   readonly viewedImagePath?: string;

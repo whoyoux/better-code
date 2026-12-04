@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { ComposerContextId, GuestMessageId, ScheduledTaskId } from "@nowo-code-xd/contracts";
-import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@nowo-code-xd/shared/composerContextReferences";
+import { ComposerContextId, GuestMessageId, ScheduledTaskId } from "@better-code/contracts";
+import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@better-code/shared/composerContextReferences";
 
 import {
   resolveUserMessageFileCards,
@@ -85,7 +85,7 @@ describe("resolveUserMessageFileCards", () => {
     attachmentId: file.id,
   };
   const context = { version: 1 as const, records: [record] };
-  const reference = "[report.pdf](nowo-context://v1/file/report)";
+  const reference = "[report.pdf](better-context://v1/file/report)";
 
   it("shows file cards for bare attachments and bound file references", () => {
     for (const text of ["", " \n", reference]) {
@@ -103,8 +103,8 @@ describe("resolveUserMessageFileCards", () => {
   it("keeps words and unavailable or non-file references in the bubble", () => {
     for (const text of [
       `read ${reference}`,
-      "[missing.pdf](nowo-context://v1/file/missing)",
-      "[report.pdf](nowo-context://v1/mention/report)",
+      "[missing.pdf](better-context://v1/file/missing)",
+      "[report.pdf](better-context://v1/mention/report)",
     ]) {
       expect(resolveUserMessageFileCards({ text, attachments: [file], context })).toBeNull();
     }
@@ -200,8 +200,8 @@ describe("resolveUserMessagePresentation", () => {
     ).toEqual({ text: "Why?", attribution: "guest", scheduledTaskId: undefined, guestName: "Sam" });
   });
 
-  it("attributes older server-sent restart continuations to Nowo Code, not another agent", () => {
-    const text = "Note: the Nowo server restarted.";
+  it("attributes older server-sent restart continuations to Better Code, not another agent", () => {
+    const text = "Note: the Better server restarted.";
     expect(
       resolveUserMessagePresentation({
         role: "user",
@@ -209,7 +209,7 @@ describe("resolveUserMessagePresentation", () => {
         creationSource: "server",
         text,
       }),
-    ).toMatchObject({ attribution: "nowocodexd" });
+    ).toMatchObject({ attribution: "bettercode" });
     for (const creationSource of ["mcp", "provider"] as const) {
       expect(
         resolveUserMessagePresentation({ role: "user", createdBy: "agent", creationSource, text }),

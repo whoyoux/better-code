@@ -3,7 +3,7 @@ import {
   type OrchestrationV2ArchivedShellSnapshot,
   type ScopedThreadRef,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 import { describe, expect, it } from "vite-plus/test";

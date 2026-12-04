@@ -31,14 +31,14 @@ import type {
   ProjectSearchContentsInput,
   ProjectSearchContentsResult,
   ProjectSearchEntriesResult,
-} from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { splitsSurrogatePair } from "@nowo-code-xd/shared/assistantCitations";
+} from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { splitsSurrogatePair } from "@better-code/shared/assistantCitations";
 import {
   PROJECT_FAVICON_EXTENSIONS,
   isProjectFaviconPath,
-} from "@nowo-code-xd/shared/projectFavicon";
-import { scoreSubsequenceMatch } from "@nowo-code-xd/shared/searchRanking";
+} from "@better-code/shared/projectFavicon";
+import { scoreSubsequenceMatch } from "@better-code/shared/searchRanking";
 
 import * as VcsProcess from "../vcs/VcsProcess.ts";
 import { type IgnoreDecision, type IgnoreFile, parseIgnoreFile } from "./IgnorePatterns.ts";
@@ -158,7 +158,7 @@ export class WorkspaceSearchIndex extends Context.Service<
     >;
     readonly refresh: (mode?: "passive") => Effect.Effect<void, WorkspaceSearchIndexRefreshFailed>;
   }
->()("nowo/workspace/WorkspaceSearchIndex") {}
+>()("better-code/workspace/WorkspaceSearchIndex") {}
 
 // Only the host separator becomes `/`: on POSIX `\` is a file name character.
 function toPosixPath(input: string, hostIsWindows: boolean): string {
@@ -1608,7 +1608,7 @@ export const layer = (key: string) => {
 };
 
 export class WorkspaceSearchIndexMap extends LayerMap.Service<WorkspaceSearchIndexMap>()(
-  "nowo/workspace/WorkspaceSearchIndexMap",
+  "better/workspace/WorkspaceSearchIndexMap",
   {
     lookup: layer,
     idleTimeToLive: WORKSPACE_INDEX_IDLE_TTL,

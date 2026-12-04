@@ -1,7 +1,7 @@
-import type { RelayManagedEndpointRuntimeConfig } from "@nowo-code-xd/contracts/relay";
-import { RotatingFileSink, RotatingFileSinkError } from "@nowo-code-xd/shared/logging";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as RelayClient from "@nowo-code-xd/shared/relayClient";
+import type { RelayManagedEndpointRuntimeConfig } from "@better-code/contracts/relay";
+import { RotatingFileSink, RotatingFileSinkError } from "@better-code/shared/logging";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as RelayClient from "@better-code/shared/relayClient";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
@@ -88,7 +88,7 @@ export class CloudManagedEndpointRuntime extends Context.Service<
     readonly tunnelConnected: Stream.Stream<void>;
     readonly withLinkStateLock: <A, E, R>(effect: Effect.Effect<A, E, R>) => Effect.Effect<A, E, R>;
   }
->()("nowo/cloud/ManagedEndpointRuntime/CloudManagedEndpointRuntime") {}
+>()("better-code/cloud/ManagedEndpointRuntime/CloudManagedEndpointRuntime") {}
 
 interface ActiveConnector {
   readonly child: ChildProcessSpawner.ChildProcessHandle;
@@ -242,7 +242,7 @@ export const make = Effect.gen(function* () {
   const relayClientLedger = yield* RelayClientLedger.RelayClientLedger;
   const secrets = yield* ServerSecretStore.ServerSecretStore;
   const httpClient = HttpClient.withScope(yield* HttpClient.HttpClient);
-  // Without Nowo Connect no connector ever runs, whoever asks for one.
+  // Without Better Connect no connector ever runs, whoever asks for one.
   const connectAllowed = ManagedLimits.allowsConnect(yield* ManagedPolicy.ManagedPolicy);
   const activeRef = yield* Ref.make<ActiveConnector | null>(null);
   const desiredConfigRef = yield* Ref.make<RelayManagedEndpointRuntimeConfig | null>(null);

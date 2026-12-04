@@ -1,26 +1,26 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 const FILE = "handoff.txt";
 
 test(
   "A bare citation leaves the file unresolved when other projects contain several matches",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("planning");
-    await nowo.project("reports", { "notes/HANDOFF.txt": "Report handoff" });
-    await nowo.project("support", {
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("planning");
+    await better.project("reports", { "notes/HANDOFF.txt": "Report handoff" });
+    await better.project("support", {
       "current/Handoff.txt": "Current support handoff",
       "archive/HANDOFF.txt": "Archived support handoff",
     });
-    const thread = await nowo.thread({
+    const thread = await better.thread({
       project,
       title: "Find the handoff",
       messages: [`See :codex-file-citation{path="${FILE}" line_range_start="1"}`],
     });
 
-    await nowo.open(thread);
+    await better.open(thread);
     await screen.getByRole("button", /^Agent See/).tap();
     await screen.getByRole("link", /^handoff\.txt/).tap();
 

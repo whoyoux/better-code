@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ProjectId } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import type {
@@ -18,7 +18,7 @@ function member(id: string, environmentId: EnvironmentId): SidebarProjectGroupMe
   return {
     id: ProjectId.make(id),
     environmentId,
-    title: "Nowo Code",
+    title: "Better Code",
     workspaceRoot: `/repos/${id}`,
     physicalProjectKey: `${environmentId}:/repos/${id}`,
     environmentLabel:
@@ -59,7 +59,7 @@ function group(
   };
 }
 
-const groups = [group("nowocodexd", [first, second, third]), group("other", [other])];
+const groups = [group("bettercode", [first, second, third]), group("other", [other])];
 
 describe("settings scope search", () => {
   it("retains an orphan checkout so it cannot turn into all environments", () => {
@@ -76,7 +76,7 @@ describe("settings scope search", () => {
 
 describe("settings scope resolution", () => {
   it("keeps all physical members in a project aggregate, including several on one environment", () => {
-    expect(resolveSettingsScope({ project: "nowocodexd" }, groups, environments)).toMatchObject({
+    expect(resolveSettingsScope({ project: "bettercode" }, groups, environments)).toMatchObject({
       kind: "project",
       environmentId: null,
       members: [first, second, third],
@@ -87,7 +87,7 @@ describe("settings scope resolution", () => {
   it("narrows a checkout target to exactly one member, deriving its environment when omitted", () => {
     expect(
       resolveSettingsScope(
-        { project: "nowocodexd", checkout: second.physicalProjectKey },
+        { project: "bettercode", checkout: second.physicalProjectKey },
         groups,
         environments,
       ),
@@ -95,7 +95,7 @@ describe("settings scope resolution", () => {
       kind: "checkout",
       checkout: second,
       environmentId: laptopId,
-      label: "nowocodexd / Laptop · /repos/second",
+      label: "bettercode / Laptop · /repos/second",
       members: [second],
       environmentIds: [laptopId],
     });
@@ -104,11 +104,11 @@ describe("settings scope resolution", () => {
   it.each([
     { project: "missing" },
     { machine: "removed" },
-    { project: "nowocodexd", machine: "removed" },
-    { project: "nowocodexd", checkout: "deleted" },
+    { project: "bettercode", machine: "removed" },
+    { project: "bettercode", checkout: "deleted" },
     { project: "other", machine: laptopId },
     { project: "other", checkout: first.physicalProjectKey },
-    { project: "nowocodexd", machine: serverId, checkout: first.physicalProjectKey },
+    { project: "bettercode", machine: serverId, checkout: first.physicalProjectKey },
   ])("never widens an invalid or stale target: %j", (search) => {
     expect(resolveSettingsScope(search, groups, environments)).toMatchObject({
       kind: "unavailable",
@@ -119,7 +119,7 @@ describe("settings scope resolution", () => {
 
   it("leaves a removed checkout unavailable while sibling checkouts remain", () => {
     const search = {
-      project: "nowocodexd",
+      project: "bettercode",
       machine: laptopId,
       checkout: first.physicalProjectKey,
     };
@@ -128,18 +128,18 @@ describe("settings scope resolution", () => {
       members: [first],
     });
     expect(
-      resolveSettingsScope(search, [group("nowocodexd", [second, third])], environments),
+      resolveSettingsScope(search, [group("bettercode", [second, third])], environments),
     ).toMatchObject({ kind: "unavailable", members: [], environmentIds: [] });
   });
 
   it("does not select another environment after removing a project's last local checkout", () => {
-    const search = { project: "nowocodexd", machine: laptopId };
+    const search = { project: "bettercode", machine: laptopId };
     expect(resolveSettingsScope(search, groups, environments)).toMatchObject({
       kind: "project",
       members: [first, second],
     });
     expect(
-      resolveSettingsScope(search, [group("nowocodexd", [third])], environments),
+      resolveSettingsScope(search, [group("bettercode", [third])], environments),
     ).toMatchObject({
       kind: "unavailable",
       members: [],
@@ -150,7 +150,7 @@ describe("settings scope resolution", () => {
   it("rejects a cached checkout whose environment was removed", () => {
     expect(
       resolveSettingsScope(
-        { project: "nowocodexd", checkout: third.physicalProjectKey },
+        { project: "bettercode", checkout: third.physicalProjectKey },
         groups,
         environments.slice(0, 1),
       ),

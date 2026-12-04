@@ -1,9 +1,9 @@
-import type { UsageProviderKind } from "@nowo-code-xd/contracts";
+import type { UsageProviderKind } from "@better-code/contracts";
 import type {
   TranscriptUsageFormat,
   UsageRecord,
   UsageSpeed,
-} from "@nowo-code-xd/provider-core/server/usage";
+} from "@better-code/provider-core/server/usage";
 import * as Schema from "effect/Schema";
 
 import { CLAUDE_SYNTHETIC_MODEL } from "../provider/Drivers/claudeUsage.ts";

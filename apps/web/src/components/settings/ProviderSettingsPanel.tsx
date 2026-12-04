@@ -4,23 +4,20 @@ import {
   AuthSettingsWriteScope,
   AuthProvidersManageScope,
   AuthOrchestrationReadScope,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { useEnvironmentScope, readEnvironmentScope } from "../../state/session";
 import { useAtomValue } from "@effect/atom-react";
-import {
-  connectionErrorText,
-  connectionStatusTitle,
-} from "@nowo-code-xd/client-runtime/connection";
+import { connectionErrorText, connectionStatusTitle } from "@better-code/client-runtime/connection";
 import {
   errorDisplayMessage,
   safeErrorLogAttributes,
   thrownErrorMessage,
-} from "@nowo-code-xd/client-runtime/errors";
+} from "@better-code/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import {
   defaultInstanceIdForDriver,
   type EnvironmentId,
@@ -34,12 +31,12 @@ import {
   resolveEnvironmentMachineKind,
   resolveProjectProviderInstanceEnabled,
   resolveProviderInstanceEnabled,
-} from "@nowo-code-xd/contracts";
-import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@nowo-code-xd/contracts/settings";
+} from "@better-code/contracts";
+import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@better-code/contracts/settings";
 import {
   getBackgroundActivityPresetSettings,
   resolveServerBackgroundActivitySettings,
-} from "@nowo-code-xd/shared/backgroundActivitySettings";
+} from "@better-code/shared/backgroundActivitySettings";
 import * as Arr from "effect/Array";
 import * as Duration from "effect/Duration";
 import * as Result from "effect/Result";
@@ -227,7 +224,7 @@ function ProviderLastChecked({ environmentId }: { environmentId: EnvironmentId }
   );
 }
 
-const NOWO_CONNECT_NAME = "Nowo Connect";
+const BETTER_CONNECT_NAME = "Better Connect";
 
 function providerEnvironmentDetail(
   environment: EnvironmentPresentation,
@@ -235,7 +232,7 @@ function providerEnvironmentDetail(
 ): string {
   if (environment.entry.target._tag === "PrimaryConnectionTarget")
     return resolve(msg("Primary device"));
-  if (environment.relayManaged) return NOWO_CONNECT_NAME;
+  if (environment.relayManaged) return BETTER_CONNECT_NAME;
   if (environment.entry.target._tag === "SshConnectionTarget") return "SSH";
   if (isDesktopLocalConnectionTarget(environment.entry.target)) return resolve(msg("Local device"));
   return environment.displayUrl ?? resolve(msg("Remote device"));
@@ -855,7 +852,7 @@ export function EnvironmentProviderSettings({
       toastManager.add({
         type: "error",
         title: gt`Could not update provider instance`,
-        description: gt`This environment does not support this setting. Update Nowo Code on it.`,
+        description: gt`This environment does not support this setting. Update Better Code on it.`,
       });
       return false;
     }

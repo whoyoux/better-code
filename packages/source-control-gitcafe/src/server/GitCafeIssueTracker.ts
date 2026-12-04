@@ -9,13 +9,13 @@ import {
   TrimmedNonEmptyString,
   type IssueComment,
   type IssueState,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   IssueTrackerError,
   type IssueScopeTarget,
   type IssueTrackerApi,
   type TrackerIssueSummary,
-} from "@nowo-code-xd/source-control-core/server/IssueTracker";
+} from "@better-code/source-control-core/server/IssueTracker";
 
 import * as GitCafeApi from "./GitCafeApi.ts";
 import * as GitCafeHosts from "./gitCafeHosts.ts";

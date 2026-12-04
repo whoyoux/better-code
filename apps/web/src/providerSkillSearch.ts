@@ -1,14 +1,14 @@
-import { formatProviderSkillDisplayName } from "@nowo-code-xd/shared/inlineSkills";
-import type { ServerProviderSkill } from "@nowo-code-xd/contracts";
+import { formatProviderSkillDisplayName } from "@better-code/shared/inlineSkills";
+import type { ServerProviderSkill } from "@better-code/contracts";
 import {
   dedupeProviderSkillsByName,
   isProviderSkillUserInvocable,
-} from "@nowo-code-xd/client-runtime/providerSkills";
+} from "@better-code/client-runtime/providerSkills";
 import {
   insertRankedSearchResult,
   normalizeSearchQuery,
   scoreQueryMatch,
-} from "@nowo-code-xd/shared/searchRanking";
+} from "@better-code/shared/searchRanking";
 
 export function scoreProviderSkill(skill: ServerProviderSkill, query: string): number | null {
   const normalizedName = skill.name.toLowerCase();

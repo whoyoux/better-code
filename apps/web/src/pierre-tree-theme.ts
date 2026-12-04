@@ -12,11 +12,11 @@ export const PIERRE_TREE_UNSAFE_CSS = `
   [data-truncate-content='visible'] { overflow: hidden; text-overflow: ellipsis; }
   [data-truncate-marker] { display: none; }
   button[data-type='item'], button[data-type='item']::before { border-radius: var(--radius-md); }
-  svg[data-icon-name='nowo-tree-icon-loading'] { opacity: 0.6; }
+  svg[data-icon-name='better-tree-icon-loading'] { opacity: 0.6; }
   @media (prefers-reduced-motion: no-preference) {
-    svg[data-icon-name='nowo-tree-icon-loading'] { animation: nowo-tree-spin 1s linear infinite; }
+    svg[data-icon-name='better-tree-icon-loading'] { animation: better-tree-spin 1s linear infinite; }
   }
-  @keyframes nowo-tree-spin { to { transform: rotate(360deg); } }
+  @keyframes better-tree-spin { to { transform: rotate(360deg); } }
 `;
 
 export function pierreTreeStyle(colorScheme: "light" | "dark"): CSSProperties {

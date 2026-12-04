@@ -11,9 +11,9 @@ import {
   DESKTOP_APP_ACTIVATION_PROTOCOL_VERSION,
   DesktopAppActivationRequest,
   type DesktopAppActivationResponse,
-} from "@nowo-code-xd/contracts";
-import { resolveDesktopAppControlAddress } from "@nowo-code-xd/shared/desktopAppControl";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+} from "@better-code/contracts";
+import { resolveDesktopAppControlAddress } from "@better-code/shared/desktopAppControl";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -162,7 +162,10 @@ export async function startDesktopAppControlServer(input: {
       activeRequestId = parsed.requestId;
       void input.handle(parsed).then(finish, () => {
         finish(
-          invalidResponse(parsed.requestId, "Nowo Code could not process the desktop app request."),
+          invalidResponse(
+            parsed.requestId,
+            "Better Code could not process the desktop app request.",
+          ),
         );
       });
     });
@@ -290,7 +293,7 @@ export class DesktopAppActivation extends Context.Service<
     readonly setRendererReady: (ready: boolean) => Effect.Effect<void>;
     readonly complete: (response: DesktopAppActivationResponse) => Effect.Effect<void>;
   }
->()("@nowo-code-xd/desktop/app/DesktopAppActivation") {}
+>()("@better-code/desktop/app/DesktopAppActivation") {}
 
 const { logWarning } = makeComponentLogger("desktop-app-activation");
 

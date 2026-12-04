@@ -1,13 +1,13 @@
-import type { EnvironmentSpeechModel, EnvironmentSpeechStatus } from "@nowo-code-xd/contracts";
+import type { EnvironmentSpeechModel, EnvironmentSpeechStatus } from "@better-code/contracts";
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Voice language filter search takes typing after a keyboard open",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    await nowo.project("demo");
+  async ({ better, app, browser, screen }) => {
+    await better.project("demo");
     const model = {
       id: "scenario-speech",
       name: "Scenario speech model",
@@ -41,7 +41,7 @@ test(
       route.fulfill({ json: { models: [model] } }),
     );
 
-    await nowo.open("/settings/voice");
+    await better.open("/settings/voice");
     await screen.getByRole("combobox", "Transcribe with").tap();
     await screen.getByRole("option").nth(1).tap();
     await screen.getByRole("button", /^Filter by language/).focus();

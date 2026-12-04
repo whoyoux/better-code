@@ -1,11 +1,11 @@
 import { m } from "../i18n/messages";
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import {
   AuthOrchestrationOperateScope,
   type EditorId,
   type EnvironmentId,
-} from "@nowo-code-xd/contracts";
-import { squashAtomCommandFailure } from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/contracts";
+import { squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
 import { T, useGT, Var } from "gt-react";
 
 import { useOpenInPreferredEditor } from "../editorPreferences";

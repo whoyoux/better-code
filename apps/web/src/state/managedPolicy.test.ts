@@ -1,4 +1,4 @@
-import { ProviderDriverKind, type ManagedPolicySummary } from "@nowo-code-xd/contracts";
+import { ProviderDriverKind, type ManagedPolicySummary } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { managedInstanceLocks } from "./managedPolicy";

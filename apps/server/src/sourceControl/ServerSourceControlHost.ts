@@ -1,5 +1,5 @@
-import * as SecretResolver from "@nowo-code-xd/secret-provider-core/server/SecretResolver";
-import * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
+import * as SecretResolver from "@better-code/secret-provider-core/server/SecretResolver";
+import * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 

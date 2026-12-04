@@ -6,15 +6,15 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ServerProvider,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   DEFAULT_CLIENT_SETTINGS,
   DEFAULT_UNIFIED_SETTINGS,
   type UnifiedSettings,
-} from "@nowo-code-xd/contracts/settings";
+} from "@better-code/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
-import { createModelSelection } from "@nowo-code-xd/shared/model";
-import { resolveProjectSettings } from "@nowo-code-xd/shared/projectSettings";
+import { createModelSelection } from "@better-code/shared/model";
+import { resolveProjectSettings } from "@better-code/shared/projectSettings";
 import { deriveEffectiveComposerModelState } from "./composerDraftStore";
 import { getComposerProviderState } from "./components/chat/composerProviderState";
 import { resolveComposerProviderSelection } from "./components/ChatView.logic";

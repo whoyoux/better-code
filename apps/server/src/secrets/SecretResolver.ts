@@ -1,5 +1,5 @@
-import * as SecretResolverCore from "@nowo-code-xd/secret-provider-core/server/SecretResolver";
-import type { ServerSettings } from "@nowo-code-xd/contracts";
+import * as SecretResolverCore from "@better-code/secret-provider-core/server/SecretResolver";
+import type { ServerSettings } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 

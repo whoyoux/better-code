@@ -8,10 +8,10 @@ import {
   isPrivateNetworkHost,
   isSharedAddressSpaceHost,
   isWildcardHost,
-} from "@nowo-code-xd/shared/hostClassification";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { QrCode } from "@nowo-code-xd/shared/qrCode";
-import { buildPairingAppLink } from "@nowo-code-xd/shared/remote";
+} from "@better-code/shared/hostClassification";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { QrCode } from "@better-code/shared/qrCode";
+import { buildPairingAppLink } from "@better-code/shared/remote";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import { HttpServer } from "effect/http";
@@ -251,7 +251,7 @@ export const renderTerminalQrCode = (value: string, margin = 2): string => {
 
 const formatHeadlessServeOutput = (accessInfo: HeadlessServeAccessInfo): string =>
   [
-    "Nowo Code server is ready.",
+    "Better Code server is ready.",
     `Connection string: ${accessInfo.connectionString}`,
     `Token: ${accessInfo.token}`,
     `Pairing URL: ${accessInfo.pairingUrl}`,
@@ -292,7 +292,7 @@ const issueHeadlessServeAccessInfo = Effect.fn("issueHeadlessServeAccessInfo")(f
 });
 
 /**
- * What `nowo serve` prints once it is ready. A terminal gets pairing details. The background
+ * What `better serve` prints once it is ready. A terminal gets pairing details. The background
  * service's output is its log file, so it gets the address and the command that pairs a device.
  */
 export const headlessServeOutput = Effect.fn("headlessServeOutput")(function* (options: {
@@ -302,9 +302,9 @@ export const headlessServeOutput = Effect.fn("headlessServeOutput")(function* (o
     return formatHeadlessServeOutput(yield* issueHeadlessServeAccessInfo());
   }
   return [
-    "Nowo Code server is ready.",
+    "Better Code server is ready.",
     `Connection string: ${yield* resolveServeConnectionString}`,
-    "Run `nowo pair` on this machine to connect a device.",
+    "Run `better pair` on this machine to connect a device.",
     "",
   ].join("\n");
 });

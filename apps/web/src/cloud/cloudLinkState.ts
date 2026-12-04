@@ -3,8 +3,8 @@ import {
   AuthRelayReadScope,
   type EnvironmentCloudLinkStateResult,
   type EnvironmentId,
-} from "@nowo-code-xd/contracts";
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+} from "@better-code/contracts";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import * as Cause from "effect/Cause";
 import { useGT, useMessages } from "gt-react";
 import { AsyncResult, Atom } from "effect/reactivity";
@@ -60,7 +60,7 @@ export function useCloudLinkState(environmentId: EnvironmentId | null) {
     const cause = Cause.squash(result.cause);
     error =
       (cause instanceof Error ? thrownErrorMessage(cause, resolve) : null) ??
-      gt`Could not read Nowo Connect link state.`;
+      gt`Could not read Better Connect link state.`;
   }
 
   return {

@@ -4,30 +4,30 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./nowo.ts";
+import { makeState, runPromise, test, WEB } from "./better.ts";
 
 test(
   "The worktree draft can include a tracked repository after its first commit",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
+  async ({ better, app, browser, screen }) => {
     const repository = await runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const folder = yield* fs.makeTempDirectory({ directory: NOWO_HOME, prefix: "services-" });
+        const folder = yield* fs.makeTempDirectory({ directory: BETTER_HOME, prefix: "services-" });
         const repository = path.join(folder, "api");
         yield* fs.makeDirectory(repository);
         yield* fs.writeFileString(
-          path.join(folder, "nowocodexd.json"),
+          path.join(folder, "bettercode.json"),
           '{"defaultThreadEnvMode":"local"}',
         );
         yield* run("git", ["init", "--initial-branch=main"], { cwd: repository });
-        const { stdout } = yield* makeState(NOWO_HOME).cli(["project", "add", folder]);
+        const { stdout } = yield* makeState(BETTER_HOME).cli(["project", "add", folder]);
         const projectId = /Added project (\S+) /.exec(stdout)?.[1];
         if (!projectId) throw new Error("The fixture project was not added");
-        nowo.trackProject(projectId);
+        better.trackProject(projectId);
         return repository;
       }),
     );
@@ -59,7 +59,7 @@ test(
       };
     });
 
-    await nowo.open();
+    await better.open();
     await browser.locator('html[data-worktree-folders-read="true"]').waitFor();
     const workspace = screen.getByRole("combobox", "Workspace", { exact: true });
     await workspace.waitFor();

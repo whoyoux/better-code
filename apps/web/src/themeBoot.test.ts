@@ -10,7 +10,7 @@ import {
   isKnownThemePreference,
   publishedThemeDefinitions,
   resolveThemeAppearance,
-  NOWO_CHAT_THEME,
+  BETTER_CHAT_THEME,
   EMBER_THEME,
   GROVE_THEME,
   IRIS_THEME,
@@ -20,7 +20,7 @@ import {
   toCanonicalThemeColor,
 } from "./themePalette";
 
-const THEME_STORAGE_KEY = "nowocodexd:theme";
+const THEME_STORAGE_KEY = "bettercode:theme";
 const DEFAULT_DARK_CHROME = getDefaultThemeColors("dark").chrome;
 
 const bootScript = (() => {
@@ -155,14 +155,14 @@ describe("index.html boot script", () => {
   }> = [
     { name: "no stored preference on a dark OS", storage: {}, prefersDark: true },
     {
-      name: "Nowo Chat follows a dark OS",
-      storage: { [THEME_STORAGE_KEY]: "nowo-chat", [THEME_FOLLOW_SYSTEM_STORAGE_KEY]: "true" },
+      name: "Better Chat follows a dark OS",
+      storage: { [THEME_STORAGE_KEY]: "better-chat", [THEME_FOLLOW_SYSTEM_STORAGE_KEY]: "true" },
       prefersDark: true,
     },
     {
-      name: "an explicit global dark mode applies to Nowo Chat",
+      name: "an explicit global dark mode applies to Better Chat",
       storage: {
-        [THEME_STORAGE_KEY]: "nowo-chat",
+        [THEME_STORAGE_KEY]: "better-chat",
         [THEME_APPEARANCE_MODE_STORAGE_KEY]: "dark",
         [THEME_FOLLOW_SYSTEM_STORAGE_KEY]: "false",
       },
@@ -189,13 +189,13 @@ describe("index.html boot script", () => {
       prefersDark: true,
     },
     {
-      name: "a legacy nowo-grove preference resolves through the alias",
-      storage: { [THEME_STORAGE_KEY]: "nowo-grove", [THEME_FOLLOW_SYSTEM_STORAGE_KEY]: "true" },
+      name: "a legacy better-grove preference resolves through the alias",
+      storage: { [THEME_STORAGE_KEY]: "better-grove", [THEME_FOLLOW_SYSTEM_STORAGE_KEY]: "true" },
       prefersDark: true,
     },
     {
-      name: "legacy nowo-chat-dark resolves to dark Nowo Chat",
-      storage: { [THEME_STORAGE_KEY]: "nowo-chat-dark" },
+      name: "legacy better-chat-dark resolves to dark Better Chat",
+      storage: { [THEME_STORAGE_KEY]: "better-chat-dark" },
       prefersDark: true,
     },
     {
@@ -310,7 +310,7 @@ describe("index.html boot script", () => {
   });
 
   it("keeps every built-in boot splash in sync with the real palettes", () => {
-    for (const theme of [NOWO_CHAT_THEME, GROVE_THEME, OCEAN_THEME, EMBER_THEME, IRIS_THEME]) {
+    for (const theme of [BETTER_CHAT_THEME, GROVE_THEME, OCEAN_THEME, EMBER_THEME, IRIS_THEME]) {
       expect(theme.appearance).toBe("light");
       for (const mode of ["light", "dark"] as const) {
         const colors = getThemeColorsForMode(theme, mode);
@@ -335,9 +335,9 @@ describe("index.html boot script", () => {
 
   it("applies the matching half of an automatic mix to the splash", () => {
     const storage = {
-      [THEME_STORAGE_KEY]: "nowo-chat",
+      [THEME_STORAGE_KEY]: "better-chat",
       [THEME_APPEARANCE_MODE_STORAGE_KEY]: "system",
-      "nowocodexd:theme-halves:v1": JSON.stringify({ dark: GROVE_THEME.id }),
+      "bettercode:theme-halves:v1": JSON.stringify({ dark: GROVE_THEME.id }),
     };
 
     const dark = runBootScript({ storage, prefersDark: true });
@@ -349,9 +349,9 @@ describe("index.html boot script", () => {
 
     const light = runBootScript({ storage, prefersDark: false });
     expect(light.isDark).toBe(false);
-    expect(light.themeId).toBe("nowo-chat");
+    expect(light.themeId).toBe("better-chat");
     expect(light.bootVariables["--boot-background"]).toBe(
-      getThemeColorsForMode(NOWO_CHAT_THEME, "light")!.canvas,
+      getThemeColorsForMode(BETTER_CHAT_THEME, "light")!.canvas,
     );
   });
 
@@ -360,7 +360,7 @@ describe("index.html boot script", () => {
       storage: {
         [THEME_STORAGE_KEY]: "gone-theme",
         [THEME_APPEARANCE_MODE_STORAGE_KEY]: "system",
-        "nowocodexd:theme-halves:v1": JSON.stringify({ dark: GROVE_THEME.id }),
+        "bettercode:theme-halves:v1": JSON.stringify({ dark: GROVE_THEME.id }),
       },
       prefersDark: true,
     });

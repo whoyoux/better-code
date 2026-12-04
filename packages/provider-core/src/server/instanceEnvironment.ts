@@ -1,6 +1,6 @@
-import type { ProviderInstanceEnvironment } from "@nowo-code-xd/contracts";
-import { stripAppImageRuntimeEnv } from "@nowo-code-xd/shared/appImageRuntimeEnv";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import type { ProviderInstanceEnvironment } from "@better-code/contracts";
+import { stripAppImageRuntimeEnv } from "@better-code/shared/appImageRuntimeEnv";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Effect from "effect/Effect";
 
 import { expandHomeVariable } from "./pathExpansion.ts";

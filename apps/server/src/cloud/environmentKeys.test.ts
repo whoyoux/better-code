@@ -16,7 +16,9 @@ import {
 
 const layerServerSecretStore = () =>
   ServerSecretStore.layer.pipe(
-    Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "nowo-environment-keys-test-" })),
+    Layer.provide(
+      ServerConfig.layerTest(process.cwd(), { prefix: "better-environment-keys-test-" }),
+    ),
   );
 
 const unusedSecretStoreOperation = () => Effect.die("unused secret-store operation");

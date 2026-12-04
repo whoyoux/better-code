@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ThreadId } from "@better-code/contracts";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
 

@@ -5,7 +5,7 @@ import {
   ProviderDriverKind,
   type ServerProviderModel,
   type ServerProviderUpdateRequiredModel,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type { ModelInfo as ClaudeModelInfo } from "@anthropic-ai/claude-agent-sdk";
 import * as Option from "effect/Option";
 import {
@@ -13,8 +13,8 @@ import {
   getProviderOptionCurrentValue,
   getProviderOptionDescriptors,
   readCustomModelEntries,
-} from "@nowo-code-xd/shared/model";
-import { compareSemverVersions } from "@nowo-code-xd/shared/semver";
+} from "@better-code/shared/model";
+import { compareSemverVersions } from "@better-code/shared/semver";
 
 import {
   type ClaudeCodeCompatibility,
@@ -22,7 +22,7 @@ import {
   decodeClaudeModelAdapter,
   decodeClaudeProfileAdapter,
 } from "./ClaudeModelManifest.ts";
-import * as ModelCatalog from "@nowo-code-xd/provider-core/server/ModelCatalog";
+import * as ModelCatalog from "@better-code/provider-core/server/ModelCatalog";
 import { BUNDLED_MODEL_MANIFEST, resolveProviderCatalog } from "./ModelManifest.ts";
 
 const CLAUDE = ProviderDriverKind.make("claudeAgent");

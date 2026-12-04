@@ -1,7 +1,4 @@
-import {
-  MIN_SCHEDULED_TASK_INTERVAL_MS,
-  type ScheduledTaskSchedule,
-} from "@nowo-code-xd/contracts";
+import { MIN_SCHEDULED_TASK_INTERVAL_MS, type ScheduledTaskSchedule } from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 

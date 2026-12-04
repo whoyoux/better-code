@@ -2,11 +2,11 @@ import { useAtomValue } from "@effect/atom-react";
 import { normalizeLineBreaks, type FileContents } from "@pierre/diffs";
 import { Editor, type EditorFactory, type EditorOptions, type Marker } from "@pierre/diffs/edit";
 import { EditProvider, File, Virtualizer } from "@pierre/diffs/react";
-import { type EnvironmentId, type WorkflowDefinitionProblem } from "@nowo-code-xd/contracts";
+import { type EnvironmentId, type WorkflowDefinitionProblem } from "@better-code/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import { useBlocker } from "@tanstack/react-router";
 import { T, useGT, Var } from "gt-react";
 import { FileCode2Icon, PlusIcon } from "lucide-react";
@@ -145,7 +145,7 @@ function Surface({
   const released = useRef(false);
   // A delete answered after the user moved on (this editor is keyed by file) must not close what is open now.
   const mounted = useRef(true);
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- a pending delete reply has to know whether this editor is still the one on screen
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- a pending delete reply has to know whether this editor is still the one on screen
   useEffect(() => {
     mounted.current = true;
     return () => {
@@ -227,7 +227,7 @@ function Surface({
     enableBeforeUnload: () => dirty && !released.current,
   });
 
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- the editor draws markers itself and takes them only through its own method
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- the editor draws markers itself and takes them only through its own method
   useEffect(() => {
     editorRef.current?.setMarkers(markersOf(problems));
   }, [problems]);
@@ -343,7 +343,7 @@ function Surface({
   );
 }
 
-const NEW_FILE = `const { workflow, step, agent, ask, stop } = Nowo;
+const NEW_FILE = `const { workflow, step, agent, ask, stop } = Better;
 
 workflow(
   "my-workflow",

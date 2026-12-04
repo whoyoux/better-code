@@ -11,13 +11,13 @@ import { HttpClient, HttpClientResponse } from "effect/http";
 import { ChildProcessSpawner } from "effect/process";
 import * as TestClock from "effect/testing/TestClock";
 
-import { DEFAULT_SERVER_SETTINGS, ServerSettingsError } from "@nowo-code-xd/contracts";
-import * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
-import * as SourceControlRateLimit from "@nowo-code-xd/source-control-core/server/SourceControlRateLimit";
-import { readSourceControlHostSettings } from "@nowo-code-xd/source-control-core/shared/definition";
-import * as FeatureFlags from "@nowo-code-xd/shared/FeatureFlags";
-import { applyServerSettingsPatch } from "@nowo-code-xd/shared/serverSettings";
-import * as TestSourceControlHost from "@nowo-code-xd/source-control-testing/TestSourceControlHost";
+import { DEFAULT_SERVER_SETTINGS, ServerSettingsError } from "@better-code/contracts";
+import * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
+import * as SourceControlRateLimit from "@better-code/source-control-core/server/SourceControlRateLimit";
+import { readSourceControlHostSettings } from "@better-code/source-control-core/shared/definition";
+import * as FeatureFlags from "@better-code/shared/FeatureFlags";
+import { applyServerSettingsPatch } from "@better-code/shared/serverSettings";
+import * as TestSourceControlHost from "@better-code/source-control-testing/TestSourceControlHost";
 
 import * as GitHubClient from "../shared/definition.ts";
 import * as GitHubAppAccess from "./GitHubAppAccess.ts";
@@ -537,7 +537,7 @@ describe("GitHubAppAccess", () => {
     });
     return Effect.gen(function* () {
       const access = yield* GitHubAppAccess.GitHubAppAccess;
-      expect(yield* access.reach("github.com", "whoyoux/nowo-code-xd")).toBe("covered");
+      expect(yield* access.reach("github.com", "whoyoux/better-code")).toBe("covered");
       expect(yield* access.reach("github.com", "acme/one")).toBe("covered");
       expect(yield* access.reach("github.com", "acme/two")).toBe("not-covered");
       expect(yield* access.reach("github.com", "https://github.com/Acme/One.git")).toBe("covered");
@@ -580,7 +580,7 @@ describe("GitHubAppAccess", () => {
         access
           .credentialFor("github.com", repository)
           .pipe(Effect.map((held) => Redacted.value(held.token)));
-      expect(yield* tokenFor("whoyoux/nowo-code-xd")).toBe("ghu_current");
+      expect(yield* tokenFor("whoyoux/better-code")).toBe("ghu_current");
       expect(yield* tokenFor("someone/else")).toBe("gh-token");
     }).pipe(Effect.provide(layer));
   });
@@ -596,7 +596,7 @@ describe("GitHubAppAccess", () => {
     });
     const tokenFor = Effect.flatMap(Effect.service(GitHubAppAccess.GitHubAppAccess), (access) =>
       access
-        .credentialFor("github.com", "whoyoux/nowo-code-xd")
+        .credentialFor("github.com", "whoyoux/better-code")
         .pipe(Effect.map((held) => Redacted.value(held.token))),
     );
     return Effect.gen(function* () {

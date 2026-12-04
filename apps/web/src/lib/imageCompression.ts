@@ -2,7 +2,7 @@ import {
   downscalableImageMimeType,
   fitImageAttachmentSize,
   IMAGE_ATTACHMENT_MAX_EDGE,
-} from "@nowo-code-xd/client-runtime/image-attachment-size";
+} from "@better-code/client-runtime/image-attachment-size";
 import { msg } from "gt-react";
 
 import { m } from "../i18n/messages";

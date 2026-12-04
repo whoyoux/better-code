@@ -1,5 +1,5 @@
-import { resolveEnvironmentMachineKind } from "@nowo-code-xd/contracts";
-import { fileDisplayName } from "@nowo-code-xd/shared/path";
+import { resolveEnvironmentMachineKind } from "@better-code/contracts";
+import { fileDisplayName } from "@better-code/shared/path";
 import { CheckIcon, ChevronDownIcon, FolderIcon, LayersIcon } from "lucide-react";
 import { Fragment, useState, type ReactNode } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";

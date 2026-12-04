@@ -1,5 +1,5 @@
 {
-  "name": "@nowo-code-xd/client-runtime",
+  "name": "@better-code/client-runtime",
   "private": true,
   "type": "module",
   "exports": {
@@ -231,9 +231,9 @@
       "types": "./src/voice-input/index.ts",
       "default": "./src/voice-input/index.ts"
     },
-    "./nowoToolSummary": {
-      "types": "./src/nowoToolSummary.ts",
-      "default": "./src/nowoToolSummary.ts"
+    "./betterToolSummary": {
+      "types": "./src/betterToolSummary.ts",
+      "default": "./src/betterToolSummary.ts"
     },
     "./relay": {
       "types": "./src/relay/index.ts",
@@ -705,20 +705,20 @@
     "test": "vp test run"
   },
   "dependencies": {
-    "@nowo-code-xd/contracts": "workspace:*",
-    "@nowo-code-xd/issue-tracker-linear": "workspace:*",
-    "@nowo-code-xd/provider-acp-registry": "workspace:*",
-    "@nowo-code-xd/provider-core": "workspace:*",
-    "@nowo-code-xd/provider-cursor": "workspace:*",
-    "@nowo-code-xd/provider-fx": "workspace:*",
-    "@nowo-code-xd/provider-kiro": "workspace:*",
-    "@nowo-code-xd/provider-muse": "workspace:*",
-    "@nowo-code-xd/provider-opencode": "workspace:*",
-    "@nowo-code-xd/provider-pi": "workspace:*",
-    "@nowo-code-xd/secret-provider-definitions": "workspace:*",
-    "@nowo-code-xd/shared": "workspace:*",
-    "@nowo-code-xd/source-control-core": "workspace:*",
-    "@nowo-code-xd/source-control-definitions": "workspace:*",
+    "@better-code/contracts": "workspace:*",
+    "@better-code/issue-tracker-linear": "workspace:*",
+    "@better-code/provider-acp-registry": "workspace:*",
+    "@better-code/provider-core": "workspace:*",
+    "@better-code/provider-cursor": "workspace:*",
+    "@better-code/provider-fx": "workspace:*",
+    "@better-code/provider-kiro": "workspace:*",
+    "@better-code/provider-muse": "workspace:*",
+    "@better-code/provider-opencode": "workspace:*",
+    "@better-code/provider-pi": "workspace:*",
+    "@better-code/secret-provider-definitions": "workspace:*",
+    "@better-code/shared": "workspace:*",
+    "@better-code/source-control-core": "workspace:*",
+    "@better-code/source-control-definitions": "workspace:*",
     "@pierre/diffs": "catalog:",
     "@zip.js/zip.js": "2.25.0",
     "effect": "catalog:",

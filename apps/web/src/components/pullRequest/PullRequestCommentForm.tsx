@@ -1,6 +1,6 @@
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
 import { useAtomCommand } from "~/state/use-atom-command";
-import type { EnvironmentId, PullRequestDetailView, PullRequestRef } from "@nowo-code-xd/contracts";
+import type { EnvironmentId, PullRequestDetailView, PullRequestRef } from "@better-code/contracts";
 import { SendIcon } from "lucide-react";
 import { msg, T, useGT, select } from "gt-react";
 import { useEffect, useState, type RefObject } from "react";
@@ -61,7 +61,7 @@ export function PullRequestCommentForm({
     disabled: !active || locked,
   });
   const { cancel } = speech;
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- discards a recording when the hidden form can no longer be submitted
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- discards a recording when the hidden form can no longer be submitted
   useEffect(() => {
     if (!active) cancel();
   }, [active, cancel]);

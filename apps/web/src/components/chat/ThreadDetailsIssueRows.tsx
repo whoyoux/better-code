@@ -2,8 +2,8 @@ import {
   threadIssueKeyOf,
   type ScopedThreadRef,
   type ThreadIssueLink,
-} from "@nowo-code-xd/contracts";
-import { scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
+} from "@better-code/contracts";
+import { scopedThreadKey } from "@better-code/client-runtime/environment";
 import { useGT, useLocale, plural, part } from "gt-react";
 import { MessageSquareIcon } from "lucide-react";
 import { useState, type MouseEvent } from "react";

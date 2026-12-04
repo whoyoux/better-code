@@ -1,10 +1,10 @@
-import { EnvironmentId } from "@nowo-code-xd/contracts";
-import { mediaMimeType } from "@nowo-code-xd/shared/mediaPreview";
+import { EnvironmentId } from "@better-code/contracts";
+import { mediaMimeType } from "@better-code/shared/mediaPreview";
 import {
   getProjectFaviconCacheKey,
   getProjectFaviconResourceKey,
   isProjectFaviconFallbackUrl,
-} from "@nowo-code-xd/shared/projectFavicon";
+} from "@better-code/shared/projectFavicon";
 import * as Base64 from "effect/encoding/Base64";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

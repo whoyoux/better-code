@@ -1,7 +1,7 @@
 import { assert, it } from "@effect/vitest";
-import { MessageId, ProviderDriverKind, ProviderTurnId, ThreadId } from "@nowo-code-xd/contracts";
-import * as KeyedLock from "@nowo-code-xd/shared/KeyedLock";
-import * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
+import { MessageId, ProviderDriverKind, ProviderTurnId, ThreadId } from "@better-code/contracts";
+import * as KeyedLock from "@better-code/shared/KeyedLock";
+import * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

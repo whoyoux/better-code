@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { contextMenuSourceOf } from "../contextMenuSource";
 import {
   ClipboardApiUnavailableError,
@@ -6,12 +6,12 @@ import {
   writeTextToClipboard,
 } from "../hooks/useCopyToClipboard";
 import * as Schema from "effect/Schema";
-import { formatFilePathForClipboard } from "@nowo-code-xd/client-runtime/media-actions";
+import { formatFilePathForClipboard } from "@better-code/client-runtime/media-actions";
 import { readLocalApi } from "../localApi";
 import { stackedThreadToast, toastManager } from "./ui/toast";
 import { ComposerContextLabel } from "./ComposerContextLabel";
-import { scopeProjectRef, scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import type { EnvironmentId, ProjectId, ThreadId } from "@nowo-code-xd/contracts";
+import { scopeProjectRef, scopeThreadRef } from "@better-code/client-runtime/environment";
+import type { EnvironmentId, ProjectId, ThreadId } from "@better-code/contracts";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { m as resolveMessage } from "../i18n/messages";
 import { FolderGit2Icon, FolderGitIcon, FolderIcon, PlusIcon, ScaleIcon } from "lucide-react";

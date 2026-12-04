@@ -4,8 +4,8 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ServerProvider,
-} from "@nowo-code-xd/contracts";
-import { createModelCapabilities } from "@nowo-code-xd/shared/model";
+} from "@better-code/contracts";
+import { createModelCapabilities } from "@better-code/shared/model";
 import { assert, it } from "@effect/vitest";
 
 import { hydrateCachedProvider, isCachedProviderCorrelated } from "./providerStatusCache.ts";
@@ -133,7 +133,7 @@ it.layer(NodeServices.layer)("providerStatusCache", (it) => {
       version: null,
       status: "disabled",
       auth: { status: "unknown" },
-      message: "Codex is disabled in Nowo Code settings.",
+      message: "Codex is disabled in Better Code settings.",
     });
 
     assert.deepStrictEqual(

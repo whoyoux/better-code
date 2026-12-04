@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { enabledEnvironmentIds } from "@nowo-code-xd/client-runtime/state/connections";
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
+import { enabledEnvironmentIds } from "@better-code/client-runtime/state/connections";
+import type { EnvironmentId } from "@better-code/contracts";
 import { Atom } from "effect/reactivity";
 
 import { environmentCatalog } from "../../connection/catalog";

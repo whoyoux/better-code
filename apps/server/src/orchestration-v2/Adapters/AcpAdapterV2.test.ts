@@ -5,9 +5,9 @@ import {
   normalizeDevinToolCall,
   extractDevinSubagentUpdate,
   makeAcpRegistryAdapterV2,
-} from "@nowo-code-xd/provider-acp-registry/testing";
-import { AcpRegistrySettings } from "@nowo-code-xd/provider-acp-registry/settings";
-import { AcpRegistryCatalog } from "@nowo-code-xd/provider-acp-registry/server/AcpRegistrySupport";
+} from "@better-code/provider-acp-registry/testing";
+import { AcpRegistrySettings } from "@better-code/provider-acp-registry/settings";
+import { AcpRegistryCatalog } from "@better-code/provider-acp-registry/server/AcpRegistrySupport";
 import {
   decodeAcpReplayTranscript,
   makeAcpReplayCompletenessAssertion,
@@ -37,10 +37,10 @@ import {
   type OrchestrationV2UserInputQuestion,
   type ProviderOptionDescriptor,
   type ProviderUserInputAnswers,
-} from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { deriveBlockedOnThreadWait } from "@nowo-code-xd/shared/orchestrationV2PendingBackgroundWork";
-import { resolveSelfInvocation } from "@nowo-code-xd/shared/nodeRuntime";
+} from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { deriveBlockedOnThreadWait } from "@better-code/shared/orchestrationV2PendingBackgroundWork";
+import { resolveSelfInvocation } from "@better-code/shared/nodeRuntime";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -65,20 +65,20 @@ import * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpProtocol from "effect-acp/protocol";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import * as TestProviderHost from "@nowo-code-xd/provider-testing/TestProviderHost";
-import * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
-import * as ProviderHost from "@nowo-code-xd/provider-core/server/ProviderHost";
-import * as AcpSessionRuntime from "@nowo-code-xd/provider-acp/server/AcpSessionRuntime";
+import * as TestProviderHost from "@better-code/provider-testing/TestProviderHost";
+import * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
+import * as ProviderHost from "@better-code/provider-core/server/ProviderHost";
+import * as AcpSessionRuntime from "@better-code/provider-acp/server/AcpSessionRuntime";
 import {
   ACP_EMPTY_OPTION_VALUE,
   ACP_LITERAL_EMPTY_OPTION_VALUE,
   ACP_SESSION_MODE_OPTION_ID,
   acpProviderOptionDescriptors,
-} from "@nowo-code-xd/provider-acp/server/sessionConfig";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
+} from "@better-code/provider-acp/server/sessionConfig";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
 import { makeTurnInput } from "./AcpAdapterV2.testkit.ts";
-import type * as ProviderContinuationRequests from "@nowo-code-xd/provider-core/server/ProviderContinuationRequests";
+import type * as ProviderContinuationRequests from "@better-code/provider-core/server/ProviderContinuationRequests";
 import {
   AcpProviderCapabilitiesV2,
   acpPerTurnPromptUsage,
@@ -92,14 +92,14 @@ import {
   type AcpAdapterV2Flavor,
   type AcpAdapterV2RuntimeInput,
   type AcpAdapterV2SubagentUpdate,
-} from "@nowo-code-xd/provider-acp/server/adapter";
+} from "@better-code/provider-acp/server/adapter";
 
 import { appendUserInputAttachmentPaths } from "../../provider/userInputAttachments.ts";
 
 import {
   acpRegistryPromptFailure,
   registerMistralVibeAcpExtensions,
-} from "@nowo-code-xd/provider-acp-registry/testing";
+} from "@better-code/provider-acp-registry/testing";
 
 const DROID_SETTINGS = Schema.decodeSync(AcpRegistrySettings)({ agentId: "factory-droid" });
 const DEVIN_SETTINGS = Schema.decodeSync(AcpRegistrySettings)({ agentId: "devin" });
@@ -146,7 +146,7 @@ const bundledReplayAgentPath = Deferred.await(bundledAgents).pipe(
 const bundleAgents = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const outDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-acp-agents-" });
+  const outDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "better-acp-agents-" });
   const input = {
     mock: yield* path.fromFileUrl(new URL("../../../scripts/acp-mock-agent.ts", import.meta.url)),
     replay: yield* path.fromFileUrl(
@@ -553,7 +553,7 @@ function makeMockRuntime(input: {
             args: [input.mockAgentPath],
             cwd: runtimeInput.cwd,
             env: {
-              NOWO_ACP_SESSION_LIFECYCLE: "1",
+              BETTER_ACP_SESSION_LIFECYCLE: "1",
               NODE_COMPILE_CACHE: (yield* Deferred.await(bundledAgents)).compileCache,
               ...(typeof input.environment === "function"
                 ? input.environment(runtimeOrdinal)
@@ -940,9 +940,9 @@ function assertReinjectedInstructions(
   request: string,
 ) {
   const text = blocks[0]?.text ?? "";
-  assert.include(text, "Nowo Code interaction mode: Default");
-  assert.include(text, "## Nowo Code browser");
-  assert.include(text, "Nowo Code orchestration");
+  assert.include(text, "Better Code interaction mode: Default");
+  assert.include(text, "## Better Code browser");
+  assert.include(text, "Better Code orchestration");
   assert.include(text, `<user_request>\n${request}\n</user_request>`);
   assert.include(blocks[1]?.text ?? "", "<runtime_info>");
 }
@@ -1048,7 +1048,7 @@ const runFormElicitation = (input: {
     const path = yield* Path.Path;
     const mockAgentPath = yield* bundledMockAgentPath;
     const directory = yield* fileSystem.makeTempDirectoryScoped({
-      prefix: "nowo-acp-form-elicitation-",
+      prefix: "better-acp-form-elicitation-",
     });
     const responseLog = path.join(directory, "responses.jsonl");
     const instanceId = ProviderInstanceId.make(`acp-test-form-${input.name}`);
@@ -1061,9 +1061,9 @@ const runFormElicitation = (input: {
           childProcessSpawner,
           mockAgentPath,
           environment: {
-            NOWO_ACP_EMIT_ELICITATION: "1",
-            NOWO_ACP_ELICITATION_SCHEMA: JSON.stringify(input.requestedSchema),
-            NOWO_ACP_ELICITATION_RESPONSE_LOG_PATH: responseLog,
+            BETTER_ACP_EMIT_ELICITATION: "1",
+            BETTER_ACP_ELICITATION_SCHEMA: JSON.stringify(input.requestedSchema),
+            BETTER_ACP_ELICITATION_RESPONSE_LOG_PATH: responseLog,
           },
         }),
       },
@@ -1466,9 +1466,9 @@ describe("AcpAdapterV2", () => {
       const completed = (yield* runTurn(2)).at(-1);
       assert.equal(completed?.type === "turn.terminal" ? completed.status : null, "completed");
       assert.deepEqual(promptRuntimes, [1, 2], "the next turn runs on a fresh runtime");
-      // The fresh runtime has no record of what reached the agent, so it sends Nowo's notes again.
+      // The fresh runtime has no record of what reached the agent, so it sends Better's notes again.
       assert.include(promptTexts[1] ?? "", "<runtime_info>");
-      assert.include(promptTexts[1] ?? "", "Nowo Code interaction mode: Default");
+      assert.include(promptTexts[1] ?? "", "Better Code interaction mode: Default");
       assert.equal(watchedSessions.length, 2);
       assert.equal(watchedSessions[0], watchedSessions[1]);
 
@@ -1651,7 +1651,7 @@ describe("AcpAdapterV2", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const directory = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-acp-fifo-" });
+      const directory = yield* fileSystem.makeTempDirectoryScoped({ prefix: "better-acp-fifo-" });
       const statusPath = path.join(directory, "status.json");
       const instanceId = ProviderInstanceId.make("acp-test-concurrent-prompts");
       const threadId = ThreadId.make("thread-acp-concurrent-prompts");
@@ -2151,7 +2151,7 @@ describe("AcpAdapterV2", () => {
             makeRuntime: makeMockRuntime({
               childProcessSpawner: yield* ChildProcessSpawner.ChildProcessSpawner,
               mockAgentPath: yield* bundledMockAgentPath,
-              environment: { NOWO_ACP_IDLE_ERROR: details },
+              environment: { BETTER_ACP_IDLE_ERROR: details },
             }),
           },
         });
@@ -2515,7 +2515,7 @@ describe("AcpAdapterV2", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const directory = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-registry-form-",
+        prefix: "better-registry-form-",
       });
       const expectedResult = typeof result === "function" ? result(directory) : result;
       let preparedAnswers: ProviderUserInputAnswers | undefined = answers;
@@ -2720,7 +2720,7 @@ describe("AcpAdapterV2", () => {
             makeRuntime: makeMockRuntime({
               childProcessSpawner: yield* ChildProcessSpawner.ChildProcessSpawner,
               mockAgentPath: yield* bundledMockAgentPath,
-              environment: { NOWO_ACP_VIBE_RETRY_OUTCOME: outcome },
+              environment: { BETTER_ACP_VIBE_RETRY_OUTCOME: outcome },
             }),
           },
         });
@@ -2791,16 +2791,16 @@ describe("AcpAdapterV2", () => {
     { modeIds: "plain", environment: {}, planModeId: "architect", buildModeId: "ask" },
     {
       modeIds: "Copilot URL",
-      environment: { NOWO_ACP_COPILOT_MODES: "1" },
+      environment: { BETTER_ACP_COPILOT_MODES: "1" },
       planModeId: "https://agentclientprotocol.com/protocol/session-modes#plan",
       buildModeId: "https://agentclientprotocol.com/protocol/session-modes#agent",
     },
     {
-      // Without a `mode` category, Nowo derives no mode state and only the config option switches.
+      // Without a `mode` category, Better derives no mode state and only the config option switches.
       modeIds: "Copilot URL collaboration_mode",
       environment: {
-        NOWO_ACP_COPILOT_MODES: "1",
-        NOWO_ACP_MODE_OPTION_CATEGORY: "collaboration_mode",
+        BETTER_ACP_COPILOT_MODES: "1",
+        BETTER_ACP_MODE_OPTION_CATEGORY: "collaboration_mode",
       },
       planModeId: "https://agentclientprotocol.com/protocol/session-modes#plan",
       buildModeId: "https://agentclientprotocol.com/protocol/session-modes#agent",
@@ -2908,17 +2908,17 @@ describe("AcpAdapterV2", () => {
 
         const command = yield* runTurn(0, defaultPolicy, "/compact");
         assert.isTrue(command.prompt.startsWith("/compact"));
-        assert.notInclude(command.prompt, "<nowo_code_instructions>");
+        assert.notInclude(command.prompt, "<better_code_instructions>");
         assert.equal(command.textBlockCount, 1);
         const whitespaceCommand = yield* runTurn(1, defaultPolicy, "  /repro-skill");
         assert.equal(whitespaceCommand.prompt, "  /repro-skill");
         assert.equal(whitespaceCommand.textBlockCount, 1);
-        assert.notInclude(whitespaceCommand.prompt, "<nowo_code_instructions>");
+        assert.notInclude(whitespaceCommand.prompt, "<better_code_instructions>");
         const firstDefault = yield* runTurn(2, defaultPolicy, "First default request.");
         assert.equal(firstDefault.textBlockCount, 2);
-        assert.include(firstDefault.prompt, "Nowo Code interaction mode: Default");
-        assert.include(firstDefault.prompt, "## Nowo Code browser");
-        assert.include(firstDefault.prompt, "Nowo Code orchestration");
+        assert.include(firstDefault.prompt, "Better Code interaction mode: Default");
+        assert.include(firstDefault.prompt, "## Better Code browser");
+        assert.include(firstDefault.prompt, "Better Code orchestration");
         assert.include(firstDefault.prompt, "<runtime_info>");
         assert.notInclude(
           firstDefault.methods,
@@ -2931,18 +2931,18 @@ describe("AcpAdapterV2", () => {
 
         const planPolicy = policy("plan");
         const firstPlan = yield* runTurn(4, planPolicy, "Plan this change.");
-        assert.include(firstPlan.prompt, "Nowo Code interaction mode: Plan");
+        assert.include(firstPlan.prompt, "Better Code interaction mode: Plan");
         assert.deepEqual(firstPlan.modeSets, [planModeId]);
         assert.include(
           (yield* runTurn(5, planPolicy, "Continue planning.")).prompt,
           "Continue planning.",
         );
         const restoredBuild = yield* runTurn(6, defaultPolicy, "Implement the change.");
-        assert.include(restoredBuild.prompt, "Nowo Code interaction mode: Default");
+        assert.include(restoredBuild.prompt, "Better Code interaction mode: Default");
         assert.deepEqual(
           restoredBuild.modeSets,
           [buildModeId],
-          "Build should restore the native mode that Nowo temporarily replaced for Plan",
+          "Build should restore the native mode that Better temporarily replaced for Plan",
         );
         const switchedModel = yield* runTurn(7, defaultPolicy, "Switch models.", {
           instanceId,
@@ -2965,8 +2965,8 @@ describe("AcpAdapterV2", () => {
           reportNextPromptStopped,
         } = yield* makeInstructionCompactionHarness(
           {
-            NOWO_ACP_COMPACTION_PROMPT_ORDINALS: "2,4",
-            NOWO_ACP_OPEN_COMPACTION_PROMPT_ORDINALS: "13",
+            BETTER_ACP_COMPACTION_PROMPT_ORDINALS: "2,4",
+            BETTER_ACP_OPEN_COMPACTION_PROMPT_ORDINALS: "13",
           },
           stopReason === "error",
         );
@@ -3089,7 +3089,7 @@ describe("AcpAdapterV2", () => {
     () =>
       Effect.gen(function* () {
         const { runTurn } = yield* makeInstructionCompactionHarness({
-          NOWO_ACP_FAIL_PROMPT_ORDINAL: "2",
+          BETTER_ACP_FAIL_PROMPT_ORDINAL: "2",
         });
         yield* runTurn("Start work.");
         assert.deepEqual(yield* runTurn("/compact", "failed"), [
@@ -3118,8 +3118,8 @@ describe("AcpAdapterV2", () => {
     (structured) =>
       Effect.gen(function* () {
         const harness = yield* makeAdvertisedCompactionHarness({
-          NOWO_ACP_AVAILABLE_COMMANDS: "compact,plan",
-          NOWO_ACP_COMPACTION_PROMPT_ORDINALS: structured ? "1" : "",
+          BETTER_ACP_AVAILABLE_COMMANDS: "compact,plan",
+          BETTER_ACP_COMPACTION_PROMPT_ORDINALS: structured ? "1" : "",
         });
         const compacted = yield* harness.compact();
         assert.isTrue(Exit.isSuccess(compacted));
@@ -3167,11 +3167,11 @@ describe("AcpAdapterV2", () => {
     ({ active, target, allowed, loadedCommandsDelayMs }) =>
       Effect.gen(function* () {
         const harness = yield* makeAdvertisedCompactionHarness({
-          NOWO_ACP_AVAILABLE_COMMANDS: active,
-          ...(target === undefined ? {} : { NOWO_ACP_LOADED_COMMANDS: target }),
+          BETTER_ACP_AVAILABLE_COMMANDS: active,
+          ...(target === undefined ? {} : { BETTER_ACP_LOADED_COMMANDS: target }),
           ...(loadedCommandsDelayMs === undefined
             ? {}
-            : { NOWO_ACP_LOADED_COMMANDS_DELAY_MS: String(loadedCommandsDelayMs) }),
+            : { BETTER_ACP_LOADED_COMMANDS_DELAY_MS: String(loadedCommandsDelayMs) }),
         });
         const result = yield* harness.compact(true);
         assert.equal(Exit.isSuccess(result), allowed);
@@ -3213,7 +3213,7 @@ describe("AcpAdapterV2", () => {
             childProcessSpawner,
             mockAgentPath,
             protocolEvents,
-            environment: () => ({ NOWO_ACP_FAIL_LOAD_SESSION: "1" }),
+            environment: () => ({ BETTER_ACP_FAIL_LOAD_SESSION: "1" }),
           }),
         },
         selfInvocation,
@@ -3278,7 +3278,7 @@ describe("AcpAdapterV2", () => {
             childProcessSpawner,
             mockAgentPath,
             protocolEvents,
-            environment: { NOWO_ACP_FAIL_SET_MODE_CONFIG_OPTION: "1" },
+            environment: { BETTER_ACP_FAIL_SET_MODE_CONFIG_OPTION: "1" },
           }),
         },
         selfInvocation: yield* resolveSelfInvocation(),
@@ -3359,7 +3359,7 @@ describe("AcpAdapterV2", () => {
             childProcessSpawner,
             mockAgentPath,
             protocolEvents,
-            environment: { NOWO_ACP_FAIL_SET_MODE_CONFIG_OPTION: "1" },
+            environment: { BETTER_ACP_FAIL_SET_MODE_CONFIG_OPTION: "1" },
           }),
         },
         selfInvocation: yield* resolveSelfInvocation(),
@@ -3435,7 +3435,7 @@ describe("AcpAdapterV2", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const directory = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "nowo-acp-mode-only-",
+        prefix: "better-acp-mode-only-",
       });
       const statusPath = path.join(directory, "status.json");
       const sessionId = "mode-only-session";
@@ -3643,7 +3643,7 @@ describe("AcpAdapterV2", () => {
     }).pipe(Effect.provide(layerTest), Effect.scoped),
   );
 
-  // regression: #21499 turns blocked only on Nowo thread waits must show as waiting
+  // regression: #21499 turns blocked only on Better thread waits must show as waiting
   it.effect.each(["agent_message_chunk"] as const)(
     "keeps named ACP %s open while deriving thread wait execution state",
     (sessionUpdate) =>
@@ -3681,8 +3681,8 @@ describe("AcpAdapterV2", () => {
                         title: "Wait for the child",
                         status: "in_progress",
                         rawInput: {
-                          server: "nowo-code",
-                          tool: "nowo_thread_wait",
+                          server: "better-code",
+                          tool: "better_thread_wait",
                           arguments: { threadId: "child" },
                         },
                         _meta: { is_mcp_tool_call: true },
@@ -4981,7 +4981,7 @@ describe("AcpAdapterV2", () => {
           (item) =>
             item.threadId === task?.childThreadId &&
             item.type === "dynamic_tool" &&
-            item.toolName === "nowo-code.task_status",
+            item.toolName === "better-code.task_status",
         ),
       );
       const childMcp = items.find(
@@ -5499,7 +5499,7 @@ describe("AcpAdapterV2", () => {
             childProcessSpawner,
             mockAgentPath,
             protocolEvents,
-            environment: { NOWO_ACP_EMIT_NOTICE: "1" },
+            environment: { BETTER_ACP_EMIT_NOTICE: "1" },
           }),
         },
         selfInvocation,
@@ -5594,7 +5594,7 @@ describe("AcpAdapterV2", () => {
           makeRuntime: makeMockRuntime({
             childProcessSpawner,
             mockAgentPath,
-            environment: { NOWO_ACP_EMIT_V2_FIDELITY: "1" },
+            environment: { BETTER_ACP_EMIT_V2_FIDELITY: "1" },
             wrapRuntime: (runtime) => ({
               ...runtime,
               handleSessionUpdate: (handler) =>
@@ -5788,11 +5788,11 @@ describe("AcpAdapterV2", () => {
         results: undefined,
       });
       assert.deepEqual(webItem("grok-web-search", "completed"), {
-        title: "Web search: nowo code",
-        patterns: ["nowo code"],
+        title: "Web search: better code",
+        patterns: ["better code"],
         results: [
-          { url: "https://github.com/whoyoux/nowo-code-xd" },
-          { url: "https://github.com/whoyoux/nowo-code-xd" },
+          { url: "https://github.com/whoyoux/better-code" },
+          { url: "https://github.com/whoyoux/better-code" },
         ],
       });
       assert.deepEqual(webItem("antigravity-web-search", "completed"), {
@@ -5815,7 +5815,7 @@ describe("AcpAdapterV2", () => {
         results: [{ url: "https://example.com/streamed_(detail)" }],
       });
       assert.deepEqual(webItem("grok-web-fetch", "completed")?.results, [
-        { url: "https://github.com/whoyoux/nowo-code-xd", snippet: "Nowo Code page" },
+        { url: "https://github.com/whoyoux/better-code", snippet: "Better Code page" },
       ]);
       const completedCompaction = items.find(
         (item) =>
@@ -5863,7 +5863,7 @@ describe("AcpAdapterV2", () => {
           makeRuntime: makeMockRuntime({
             childProcessSpawner,
             mockAgentPath,
-            environment: { NOWO_ACP_EMIT_TERMINAL_OUTPUT_BYTES: String(1024 * 1024) },
+            environment: { BETTER_ACP_EMIT_TERMINAL_OUTPUT_BYTES: String(1024 * 1024) },
           }),
         },
         selfInvocation: yield* resolveSelfInvocation(),
@@ -6019,8 +6019,8 @@ describe("AcpAdapterV2", () => {
             childProcessSpawner,
             mockAgentPath,
             environment: {
-              NOWO_ACP_DELAY_LOAD_SESSION_AFTER_REPLAY: "1",
-              NOWO_ACP_LOAD_SESSION_DELAY_MS: "500",
+              BETTER_ACP_DELAY_LOAD_SESSION_AFTER_REPLAY: "1",
+              BETTER_ACP_LOAD_SESSION_DELAY_MS: "500",
             },
             sessionLoadReplayIdleGap: "100 millis",
             wrapRuntime: (runtime) => {
@@ -6114,8 +6114,8 @@ describe("AcpAdapterV2", () => {
             mockAgentPath,
             protocolEvents,
             environment: {
-              NOWO_ACP_DELAY_LOAD_SESSION_AFTER_REPLAY: "1",
-              NOWO_ACP_LOAD_SESSION_DELAY_MS: "500",
+              BETTER_ACP_DELAY_LOAD_SESSION_AFTER_REPLAY: "1",
+              BETTER_ACP_LOAD_SESSION_DELAY_MS: "500",
             },
             sessionLoadReplayIdleGap: "100 millis",
             wrapRuntime: (runtime) => {
@@ -6211,8 +6211,8 @@ describe("AcpAdapterV2", () => {
               mockAgentPath,
               protocolEvents,
               environment: {
-                NOWO_ACP_DELAY_LOAD_SESSION_AFTER_REPLAY: "1",
-                NOWO_ACP_LOAD_SESSION_DELAY_MS: "500",
+                BETTER_ACP_DELAY_LOAD_SESSION_AFTER_REPLAY: "1",
+                BETTER_ACP_LOAD_SESSION_DELAY_MS: "500",
               },
               sessionLoadReplayIdleGap: "100 millis",
               wrapRuntime: (runtime) => {
@@ -6410,7 +6410,7 @@ describe("AcpAdapterV2", () => {
             mockAgentPath,
             protocolEvents,
             environment: (runtimeOrdinal) =>
-              runtimeOrdinal === 1 ? { NOWO_ACP_FAIL_LOAD_SESSION: "1" } : {},
+              runtimeOrdinal === 1 ? { BETTER_ACP_FAIL_LOAD_SESSION: "1" } : {},
           }),
         },
         selfInvocation,
@@ -6643,7 +6643,7 @@ describe("AcpAdapterV2", () => {
     Effect.gen(function* () {
       const harness = yield* makePromptInactivityHarness({
         environment: (runtimeOrdinal) =>
-          runtimeOrdinal === 1 ? { NOWO_ACP_HANG_PROMPT_FOREVER: "1" } : {},
+          runtimeOrdinal === 1 ? { BETTER_ACP_HANG_PROMPT_FOREVER: "1" } : {},
       });
       const thought = (sessionId: string) => ({
         sessionId,
@@ -6685,7 +6685,7 @@ describe("AcpAdapterV2", () => {
       } as const;
       // The agent logs the upstream error and leaves session/prompt open.
       const harness = yield* makePromptInactivityHarness({
-        environment: () => ({ NOWO_ACP_HANG_PROMPT_FOREVER: "1" }),
+        environment: () => ({ BETTER_ACP_HANG_PROMPT_FOREVER: "1" }),
         watchPromptOutcome: () =>
           Effect.succeed((_result, options) =>
             Effect.succeed(
@@ -6706,7 +6706,7 @@ describe("AcpAdapterV2", () => {
   it.effect("retires a silent prompt whose outcome check dies", () =>
     Effect.gen(function* () {
       const harness = yield* makePromptInactivityHarness({
-        environment: () => ({ NOWO_ACP_HANG_PROMPT_FOREVER: "1" }),
+        environment: () => ({ BETTER_ACP_HANG_PROMPT_FOREVER: "1" }),
         watchPromptOutcome: () => Effect.succeed(() => Effect.die("session log unreadable")),
       });
       yield* harness.startTurn(1);
@@ -6746,7 +6746,7 @@ describe("AcpAdapterV2", () => {
         yield* Effect.gen(function* () {
           const harness = yield* makePromptInactivityHarness({
             environment: (runtimeOrdinal) =>
-              runtimeOrdinal === 1 ? { NOWO_ACP_HANG_PROMPT_FOREVER: "1" } : {},
+              runtimeOrdinal === 1 ? { BETTER_ACP_HANG_PROMPT_FOREVER: "1" } : {},
           });
           yield* harness.startTurn(1);
           yield* TestClock.adjust("5 minutes");
@@ -6783,7 +6783,7 @@ describe("AcpAdapterV2", () => {
         const harness = yield* makePromptInactivityHarness({
           environment: (runtimeOrdinal) =>
             runtimeOrdinal === 1
-              ? { NOWO_ACP_EMIT_TRACKED_TOOL_CALL_KIND_THEN_HANG: "execute" }
+              ? { BETTER_ACP_EMIT_TRACKED_TOOL_CALL_KIND_THEN_HANG: "execute" }
               : {},
         });
         yield* harness.startTurn(1);
@@ -6903,7 +6903,7 @@ describe("AcpAdapterV2", () => {
   it.effect("holds the inactivity timeout while the agent waits on an approval", () =>
     Effect.gen(function* () {
       const harness = yield* makePromptInactivityHarness({
-        environment: () => ({ NOWO_ACP_EMIT_TOOL_CALLS: "1" }),
+        environment: () => ({ BETTER_ACP_EMIT_TOOL_CALLS: "1" }),
         runtimeMode: "approval-required",
       });
       yield* harness.startTurn(1);
@@ -6946,9 +6946,9 @@ describe("AcpAdapterV2", () => {
       const harness = yield* makePromptInactivityHarness({
         environment: (runtimeOrdinal) =>
           runtimeOrdinal === 1
-            ? { NOWO_ACP_EMIT_TOOL_CALLS: "1" }
+            ? { BETTER_ACP_EMIT_TOOL_CALLS: "1" }
             : runtimeOrdinal === 2
-              ? { NOWO_ACP_HANG_PROMPT_FOREVER: "1" }
+              ? { BETTER_ACP_HANG_PROMPT_FOREVER: "1" }
               : {},
         runtimeMode: "approval-required",
       });
@@ -6992,8 +6992,8 @@ describe("AcpAdapterV2", () => {
           environment: (runtimeOrdinal) =>
             runtimeOrdinal === 1
               ? {
-                  NOWO_ACP_EMIT_TRACKED_TOOL_CALL_KIND_THEN_HANG: "execute",
-                  ...(agentExits ? {} : { NOWO_ACP_FAIL_PROMPT: "1" }),
+                  BETTER_ACP_EMIT_TRACKED_TOOL_CALL_KIND_THEN_HANG: "execute",
+                  ...(agentExits ? {} : { BETTER_ACP_FAIL_PROMPT: "1" }),
                 }
               : {},
         });
@@ -7027,12 +7027,12 @@ describe("AcpAdapterV2", () => {
       }).pipe(Effect.provide(layerTest)),
   );
 
-  it.effect("ends a running Nowo MCP tool call when its session closes mid-prompt", () =>
+  it.effect("ends a running Better MCP tool call when its session closes mid-prompt", () =>
     Effect.gen(function* () {
       const sessionScope = yield* Scope.make();
       const harness = yield* makePromptInactivityHarness({
         sessionScope,
-        environment: () => ({ NOWO_ACP_EMIT_TRACKED_TOOL_CALL_KIND_THEN_HANG: "other" }),
+        environment: () => ({ BETTER_ACP_EMIT_TRACKED_TOOL_CALL_KIND_THEN_HANG: "other" }),
       });
       const trackedToolStatus = (event: ProviderAdapter.ProviderAdapterV2Event) =>
         event.type === "turn_item.updated" &&
@@ -7044,7 +7044,7 @@ describe("AcpAdapterV2", () => {
         Stream.filter((event) => trackedToolStatus(event) !== undefined),
         Stream.runHead,
       );
-      // nowo_worktree_handoff releases the live session while its own tool call is open.
+      // better_worktree_handoff releases the live session while its own tool call is open.
       yield* Scope.close(sessionScope, Exit.void);
       // The event queue outlives the session; only events emitted by the close remain.
       const after = yield* harness.runtime.events.pipe(
@@ -7276,16 +7276,16 @@ describe("AcpAdapterV2", () => {
         mcpServers: [
           {
             type: "stdio",
-            name: "nowo-code",
+            name: "better-code",
             command: process.execPath,
             args: [
-              process.argv[1] === undefined ? "nowo" : NodePath.resolve(process.argv[1]),
+              process.argv[1] === undefined ? "better" : NodePath.resolve(process.argv[1]),
               "acp-mcp-bridge",
             ],
             env: [
               { name: "ELECTRON_RUN_AS_NODE", value: "1" },
-              { name: "NOWO_ACP_MCP_ENDPOINT", value: "http://127.0.0.1:43123/mcp" },
-              { name: "NOWO_ACP_MCP_AUTHORIZATION", value: "Bearer target-thread-token" },
+              { name: "BETTER_ACP_MCP_ENDPOINT", value: "http://127.0.0.1:43123/mcp" },
+              { name: "BETTER_ACP_MCP_AUTHORIZATION", value: "Bearer target-thread-token" },
             ],
           },
         ],
@@ -7306,7 +7306,7 @@ describe("AcpAdapterV2", () => {
         {
           sessionId: "mock-child-session-without-credential-scope",
           command: process.execPath,
-          args: ["-e", "process.stdout.write(process.env.NOWO_ACP_MCP_AUTHORIZATION ?? '')"],
+          args: ["-e", "process.stdout.write(process.env.BETTER_ACP_MCP_AUTHORIZATION ?? '')"],
         },
         { requestId: "test-unknown-terminal-create", method: "terminal/create" },
       );
@@ -7332,7 +7332,7 @@ describe("AcpAdapterV2", () => {
           command: process.execPath,
           args: [
             "-e",
-            "process.stdout.write(`${process.env.NOWOCODEXD_THREAD_ID ?? ''}\n${process.env.NOWO_ACP_MCP_AUTHORIZATION ?? ''}`)",
+            "process.stdout.write(`${process.env.BETTERCODE_THREAD_ID ?? ''}\n${process.env.BETTER_ACP_MCP_AUTHORIZATION ?? ''}`)",
           ],
         },
         { requestId: "test-terminal-create", method: "terminal/create" },
@@ -7368,7 +7368,7 @@ describe("AcpAdapterV2", () => {
         const selfInvocation = yield* resolveSelfInvocation();
         const mockAgentPath = yield* bundledMockAgentPath;
         const workspace = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "nowo-acp-no-client-fs-",
+          prefix: "better-acp-no-client-fs-",
         });
         const probePath = path.join(workspace, "planted.txt");
         const probeLogPath = path.join(workspace, "fs-probe.jsonl");
@@ -7384,8 +7384,8 @@ describe("AcpAdapterV2", () => {
               mockAgentPath,
               protocolEvents,
               environment: {
-                NOWO_ACP_CLIENT_FS_PROBE_PATH: probePath,
-                NOWO_ACP_CLIENT_FS_PROBE_LOG_PATH: probeLogPath,
+                BETTER_ACP_CLIENT_FS_PROBE_PATH: probePath,
+                BETTER_ACP_CLIENT_FS_PROBE_LOG_PATH: probeLogPath,
               },
             }),
           },
@@ -7461,7 +7461,7 @@ describe("AcpAdapterV2", () => {
       const makeRuntime = makeMockRuntime({
         childProcessSpawner,
         mockAgentPath,
-        environment: { NOWO_ACP_HANG_PROMPT_FOREVER: "1" },
+        environment: { BETTER_ACP_HANG_PROMPT_FOREVER: "1" },
         wrapRuntime: (runtime) => ({
           ...runtime,
           handleRequestPermission: (handler) =>
@@ -7627,7 +7627,7 @@ describe("AcpAdapterV2", () => {
           makeRuntime: makeMockRuntime({
             childProcessSpawner: yield* ChildProcessSpawner.ChildProcessSpawner,
             mockAgentPath: yield* bundledMockAgentPath,
-            environment: { NOWO_ACP_HANG_PROMPT_FOREVER: "1" },
+            environment: { BETTER_ACP_HANG_PROMPT_FOREVER: "1" },
             wrapRuntime: (runtime) => ({
               ...runtime,
               handleMcpConnect: (handler) =>
@@ -7676,7 +7676,7 @@ describe("AcpAdapterV2", () => {
         return yield* Effect.die("ACP runtime must register MCP-over-ACP handlers");
       }
       const { connectionId } = yield* mcpConnect(
-        { serverId: "nowo-code" },
+        { serverId: "better-code" },
         { requestId: "stop-mcp-connect", method: "mcp/connect" },
       );
       const call = yield* mcpMessage(
@@ -7739,7 +7739,7 @@ describe("AcpAdapterV2", () => {
       const makeRuntime = makeMockRuntime({
         childProcessSpawner,
         mockAgentPath,
-        environment: { NOWO_ACP_EMIT_TRACKED_TOOL_CALL_KIND_THEN_HANG: kind },
+        environment: { BETTER_ACP_EMIT_TRACKED_TOOL_CALL_KIND_THEN_HANG: kind },
         wrapRuntime: (runtime) => ({
           ...runtime,
           handleRequestPermission: (handler) =>
@@ -7914,7 +7914,7 @@ describe("AcpAdapterV2", () => {
       const makeRuntime = makeMockRuntime({
         childProcessSpawner,
         mockAgentPath,
-        environment: { NOWO_ACP_HANG_PROMPT_FOREVER: "1" },
+        environment: { BETTER_ACP_HANG_PROMPT_FOREVER: "1" },
         wrapRuntime: (runtime) => ({
           ...runtime,
           handleRequestPermission: (handler) =>
@@ -8025,8 +8025,8 @@ describe("AcpAdapterV2", () => {
   ) {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const workspace = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-acp-edit-cwd-" });
-    const elsewhere = yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-acp-edit-out-" });
+    const workspace = yield* fileSystem.makeTempDirectoryScoped({ prefix: "better-acp-edit-cwd-" });
+    const elsewhere = yield* fileSystem.makeTempDirectoryScoped({ prefix: "better-acp-edit-out-" });
     type RuntimeService = AcpSessionRuntime.AcpSessionRuntime["Service"];
     let requestPermission: Parameters<RuntimeService["handleRequestPermission"]>[0] | undefined;
     let sessionUpdate: Parameters<RuntimeService["handleSessionUpdate"]>[0] | undefined;
@@ -8035,7 +8035,7 @@ describe("AcpAdapterV2", () => {
       childProcessSpawner: yield* ChildProcessSpawner.ChildProcessSpawner,
       mockAgentPath: yield* bundledMockAgentPath,
       environment: {
-        NOWO_ACP_HANG_PROMPT_FOREVER: "1",
+        BETTER_ACP_HANG_PROMPT_FOREVER: "1",
         ...agentEnvironment?.({ workspace, elsewhere }),
       },
       wrapRuntime: (runtime) => ({
@@ -8293,7 +8293,7 @@ describe("AcpAdapterV2", () => {
   it.effect("auto-accepts an edit named by id whose updates from the agent were all read", () =>
     Effect.gen(function* () {
       const turn = yield* startAutoAcceptEditsTurn("edit-read-updates", ({ workspace }) => ({
-        NOWO_ACP_EMIT_EDIT_UPDATES_THEN_REQUEST: JSON.stringify([
+        BETTER_ACP_EMIT_EDIT_UPDATES_THEN_REQUEST: JSON.stringify([
           {
             sessionUpdate: "tool_call_update",
             toolCallId: "edit-tracked",
@@ -8369,7 +8369,7 @@ describe("AcpAdapterV2", () => {
         const turn = yield* startAutoAcceptEditsTurn("edit-unread-update", ({ workspace }) => {
           const inside = `${workspace}/src/a.ts`;
           return {
-            NOWO_ACP_EMIT_EDIT_UPDATES_THEN_REQUEST: JSON.stringify([
+            BETTER_ACP_EMIT_EDIT_UPDATES_THEN_REQUEST: JSON.stringify([
               {
                 sessionUpdate: "tool_call_update",
                 toolCallId: "edit-tracked",
@@ -8437,7 +8437,7 @@ describe("AcpAdapterV2", () => {
         childProcessSpawner,
         mockAgentPath,
         protocolEvents,
-        environment: { NOWO_ACP_PROMPT_DELAY_MS: "100" },
+        environment: { BETTER_ACP_PROMPT_DELAY_MS: "100" },
         wrapRuntime: (nativeRuntime) => {
           nativeRuntimes.push(nativeRuntime);
           return nativeRuntime;
@@ -8527,11 +8527,11 @@ describe("AcpAdapterV2", () => {
       });
       assert.isString(rolledBack.providerThread.nativeThreadRef?.nativeId);
       assert.equal(
-        runtimeInputs[1]?.processEnvironment?.NOWO_ACP_MCP_AUTHORIZATION,
+        runtimeInputs[1]?.processEnvironment?.BETTER_ACP_MCP_AUTHORIZATION,
         "Bearer rollback-target-token",
       );
       assert.equal(
-        runtimeInputs[1]?.processEnvironment?.NOWOCODEXD_THREAD_ID,
+        runtimeInputs[1]?.processEnvironment?.BETTERCODE_THREAD_ID,
         "thread-acp-rollback-session-target",
       );
       const replacementMcpServer = runtimeInputs[1]?.mcpServers[0];
@@ -8543,7 +8543,7 @@ describe("AcpAdapterV2", () => {
           : undefined;
       assert.equal(
         replacementMcpEnvironment?.find(
-          (variable) => variable.name === "NOWO_ACP_MCP_AUTHORIZATION",
+          (variable) => variable.name === "BETTER_ACP_MCP_AUTHORIZATION",
         )?.value,
         "Bearer rollback-target-token",
       );
@@ -8593,7 +8593,7 @@ describe("AcpAdapterV2", () => {
   );
 
   it.effect(
-    "resends Nowo notes after rollback when the replaced runtime's prompt settles late",
+    "resends Better notes after rollback when the replaced runtime's prompt settles late",
     () =>
       Effect.gen(function* () {
         const childProcessSpawner = yield* ChildProcessSpawner.ChildProcessSpawner;
@@ -8717,7 +8717,7 @@ describe("AcpAdapterV2", () => {
           }),
         );
         const replacementPrompt = yield* Deferred.await(replacementPromptText);
-        assert.include(replacementPrompt, "Nowo Code interaction mode: Default");
+        assert.include(replacementPrompt, "Better Code interaction mode: Default");
         assert.include(replacementPrompt, "<runtime_info>");
       }).pipe(Effect.provide(layerTest)),
   );
@@ -8881,7 +8881,7 @@ describe("AcpAdapterV2", () => {
         childProcessSpawner,
         mockAgentPath,
         protocolEvents,
-        environment: { NOWO_ACP_HANG_CLOSE_SESSION: "1" },
+        environment: { BETTER_ACP_HANG_CLOSE_SESSION: "1" },
       });
       let runtimeClosed = false;
       const instanceId = ProviderInstanceId.make("acp-test");
@@ -8945,7 +8945,7 @@ describe("AcpAdapterV2", () => {
           makeRuntime: makeMockRuntime({
             childProcessSpawner,
             mockAgentPath,
-            environment: { NOWO_ACP_EMIT_EMPTY_DEFAULT_AGENT_OPTION: "1" },
+            environment: { BETTER_ACP_EMIT_EMPTY_DEFAULT_AGENT_OPTION: "1" },
             protocolEvents,
           }),
           onSessionConfigurationUpdate: (configOptions, modeState) =>
@@ -9023,7 +9023,7 @@ describe("AcpAdapterV2", () => {
             rawProtocolRequestParam(event, "configId") === "agent",
         )
         .map((event) => rawProtocolRequestParam(event, "value"));
-      assert.deepEqual(sentAgentValues, ["example", "_nowo/empty", ""]);
+      assert.deepEqual(sentAgentValues, ["example", "_better/empty", ""]);
     }).pipe(Effect.provide(layerTest)),
   );
 
@@ -9044,7 +9044,7 @@ describe("AcpAdapterV2", () => {
             childProcessSpawner,
             mockAgentPath,
             environment: (runtimeOrdinal) =>
-              runtimeOrdinal === 1 ? { NOWO_ACP_EMIT_EMPTY_SUCCESSFUL_BASH_THEN_HANG: "1" } : {},
+              runtimeOrdinal === 1 ? { BETTER_ACP_EMIT_EMPTY_SUCCESSFUL_BASH_THEN_HANG: "1" } : {},
             ownDetachedProcessGroup: true,
             processGroupTerminationGrace: 0,
             protocolEvents,
@@ -9200,7 +9200,7 @@ describe("AcpAdapterV2", () => {
           makeRuntime: makeMockRuntime({
             childProcessSpawner,
             mockAgentPath: yield* bundledMockAgentPath,
-            environment: { NOWO_ACP_COMPLETE_FIRST_PROMPT_ON_CANCEL: "1" },
+            environment: { BETTER_ACP_COMPLETE_FIRST_PROMPT_ON_CANCEL: "1" },
             protocolEvents,
             cancelBehavior: "wait-for-prompt",
             wrapRuntime: (runtime) => {
@@ -9346,7 +9346,7 @@ describe("AcpAdapterV2", () => {
           makeRuntime: makeMockRuntime({
             childProcessSpawner,
             mockAgentPath,
-            environment: { NOWO_ACP_EMIT_TOOL_CALLS: "1" },
+            environment: { BETTER_ACP_EMIT_TOOL_CALLS: "1" },
             wrapCancel: (cancel) => Deferred.await(releaseCancel).pipe(Effect.andThen(cancel)),
           }),
         },
@@ -9438,7 +9438,7 @@ describe("AcpAdapterV2", () => {
           makeRuntime: makeMockRuntime({
             childProcessSpawner,
             mockAgentPath,
-            environment: { NOWO_ACP_EMIT_TOOL_CALLS: "1" },
+            environment: { BETTER_ACP_EMIT_TOOL_CALLS: "1" },
             wrapOutgoingResponse: (onOutgoingResponse) => (requestId) =>
               Deferred.succeed(responseEnqueued, undefined).pipe(
                 Effect.andThen(Deferred.await(releaseResponseAcknowledgement)),
@@ -9781,7 +9781,7 @@ describe("AcpAdapterV2", () => {
           makeRuntime: makeMockRuntime({
             childProcessSpawner,
             mockAgentPath,
-            environment: { NOWO_ACP_EMIT_MCP_TOOL_APPROVAL_ELICITATION: "1" },
+            environment: { BETTER_ACP_EMIT_MCP_TOOL_APPROVAL_ELICITATION: "1" },
           }),
         },
         selfInvocation,
@@ -9843,7 +9843,7 @@ describe("AcpAdapterV2", () => {
           makeRuntime: makeMockRuntime({
             childProcessSpawner,
             mockAgentPath,
-            environment: { NOWO_ACP_EMIT_TOOL_CALLS: "1" },
+            environment: { BETTER_ACP_EMIT_TOOL_CALLS: "1" },
             wrapOutgoingResponse: (onOutgoingResponse) => (requestId) =>
               Deferred.succeed(responseWritten, undefined).pipe(
                 Effect.andThen(Deferred.await(releaseResponseAcknowledgement)),
@@ -9944,7 +9944,7 @@ describe("AcpAdapterV2", () => {
             mockAgentPath,
             ownDetachedProcessGroup: true,
             processGroupTerminationGrace: 0,
-            environment: { NOWO_ACP_HANG_PROMPT_FOREVER: "1" },
+            environment: { BETTER_ACP_HANG_PROMPT_FOREVER: "1" },
             protocolEvents,
           }),
         },
@@ -10058,7 +10058,7 @@ describe("AcpAdapterV2", () => {
             makeRuntime: makeMockRuntime({
               childProcessSpawner,
               mockAgentPath,
-              environment: { NOWO_ACP_EMIT_GENERIC_TOOL_PLACEHOLDERS: "1" },
+              environment: { BETTER_ACP_EMIT_GENERIC_TOOL_PLACEHOLDERS: "1" },
             }),
           },
           selfInvocation,
@@ -10223,7 +10223,7 @@ describe("AcpAdapterV2", () => {
               makeRuntime: makeMockRuntime({
                 childProcessSpawner,
                 mockAgentPath,
-                environment: { NOWO_ACP_EMIT_GENERIC_TOOL_PLACEHOLDERS: "1" },
+                environment: { BETTER_ACP_EMIT_GENERIC_TOOL_PLACEHOLDERS: "1" },
                 wrapRuntime: (runtime) => ({
                   ...runtime,
                   handleSessionUpdate: (handler) =>
@@ -10491,7 +10491,7 @@ describe("AcpAdapterV2", () => {
           makeRuntime: makeMockRuntime({
             childProcessSpawner,
             mockAgentPath,
-            environment: { NOWO_ACP_EMIT_GENERIC_TOOL_PLACEHOLDERS: "1" },
+            environment: { BETTER_ACP_EMIT_GENERIC_TOOL_PLACEHOLDERS: "1" },
             protocolEvents,
             wrapRuntime: (runtime) => ({
               ...runtime,
@@ -10734,7 +10734,7 @@ describe("AcpAdapterV2", () => {
             makeRuntime: makeMockRuntime({
               childProcessSpawner,
               mockAgentPath,
-              environment: { NOWO_ACP_EMIT_GENERIC_TOOL_PLACEHOLDERS: "1" },
+              environment: { BETTER_ACP_EMIT_GENERIC_TOOL_PLACEHOLDERS: "1" },
               wrapRuntime: (runtime) => ({
                 ...runtime,
                 handleSessionUpdate: (handler) =>
@@ -11027,7 +11027,7 @@ describe("AcpAdapterV2", () => {
               mockAgentPath,
               environment: (runtimeOrdinal) => {
                 runtimeOrdinalSeen = Math.max(runtimeOrdinalSeen, runtimeOrdinal);
-                return { NOWO_ACP_EMIT_GENERIC_TOOL_PLACEHOLDERS: "1" };
+                return { BETTER_ACP_EMIT_GENERIC_TOOL_PLACEHOLDERS: "1" };
               },
               wrapCancel: (cancel) =>
                 Effect.sync(() => {
@@ -11151,7 +11151,7 @@ describe("AcpAdapterV2", () => {
           makeRuntime: makeMockRuntime({
             childProcessSpawner,
             mockAgentPath,
-            environment: { NOWO_ACP_HANG_PROMPT_FOREVER: "1" },
+            environment: { BETTER_ACP_HANG_PROMPT_FOREVER: "1" },
             protocolEvents,
           }),
         },
@@ -11237,7 +11237,7 @@ describe("AcpAdapterV2", () => {
           makeRuntime: makeMockRuntime({
             childProcessSpawner,
             mockAgentPath,
-            environment: { NOWO_ACP_HANG_PROMPT_FOREVER: "1" },
+            environment: { BETTER_ACP_HANG_PROMPT_FOREVER: "1" },
             ownDetachedProcessGroup: true,
             processGroupTerminationGrace: 0,
             protocolEvents,
@@ -11372,7 +11372,7 @@ describe("AcpAdapterV2", () => {
               childProcessSpawner,
               mockAgentPath,
               environment: {
-                NOWO_ACP_EMIT_IN_TURN_TASKOUTPUT_THEN_LATE_DUPLICATE: "1",
+                BETTER_ACP_EMIT_IN_TURN_TASKOUTPUT_THEN_LATE_DUPLICATE: "1",
               },
               protocolEvents,
               wrapRuntime: (runtime) => {
@@ -11726,7 +11726,7 @@ describe("AcpAdapterV2", () => {
             makeRuntime: makeMockRuntime({
               childProcessSpawner,
               mockAgentPath,
-              environment: { NOWO_ACP_HANG_PROMPT_FOREVER: "1" },
+              environment: { BETTER_ACP_HANG_PROMPT_FOREVER: "1" },
               protocolEvents,
               wrapRuntime: (runtime) => ({
                 ...runtime,
@@ -11971,7 +11971,7 @@ describe("AcpAdapterV2", () => {
             makeRuntime: makeMockRuntime({
               childProcessSpawner,
               mockAgentPath,
-              environment: { NOWO_ACP_HANG_PROMPT_FOREVER: "1" },
+              environment: { BETTER_ACP_HANG_PROMPT_FOREVER: "1" },
               protocolEvents,
               wrapRuntime: (runtime) => ({
                 ...runtime,
@@ -12286,7 +12286,7 @@ describe("AcpAdapterV2", () => {
           makeRuntime: makeMockRuntime({
             childProcessSpawner,
             mockAgentPath,
-            environment: { NOWO_ACP_HANG_PROMPT_FOREVER: "1" },
+            environment: { BETTER_ACP_HANG_PROMPT_FOREVER: "1" },
             wrapRuntime: (runtime) => ({
               ...runtime,
               handleSessionUpdate: (handler) =>
@@ -12514,7 +12514,7 @@ describe("AcpAdapterV2", () => {
           makeRuntime: makeMockRuntime({
             childProcessSpawner,
             mockAgentPath,
-            environment: { NOWO_ACP_HANG_PROMPT_FOREVER: "1" },
+            environment: { BETTER_ACP_HANG_PROMPT_FOREVER: "1" },
             protocolEvents,
           }),
         },
@@ -12606,7 +12606,7 @@ describe("AcpAdapterV2", () => {
               ),
             environment: (runtimeOrdinal) => {
               runtimeOrdinalSeen = runtimeOrdinal;
-              return runtimeOrdinal === 1 ? { NOWO_ACP_HANG_PROMPT_FOREVER: "1" } : {};
+              return runtimeOrdinal === 1 ? { BETTER_ACP_HANG_PROMPT_FOREVER: "1" } : {};
             },
             protocolEvents,
           }),
@@ -12710,7 +12710,7 @@ describe("AcpAdapterV2", () => {
               ),
             environment: (runtimeOrdinal) => {
               runtimeOrdinalSeen = runtimeOrdinal;
-              return runtimeOrdinal === 1 ? { NOWO_ACP_HANG_PROMPT_FOREVER: "1" } : {};
+              return runtimeOrdinal === 1 ? { BETTER_ACP_HANG_PROMPT_FOREVER: "1" } : {};
             },
             protocolEvents,
           }),
@@ -12814,7 +12814,7 @@ describe("AcpAdapterV2", () => {
             makeRuntime: makeMockRuntime({
               childProcessSpawner,
               mockAgentPath,
-              environment: { NOWO_ACP_EMIT_GENERIC_TOOL_PLACEHOLDERS: "1" },
+              environment: { BETTER_ACP_EMIT_GENERIC_TOOL_PLACEHOLDERS: "1" },
             }),
           },
           selfInvocation,

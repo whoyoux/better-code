@@ -6,7 +6,7 @@ import {
   ProviderSessionId,
   ThreadId,
   type ProviderReplayTranscript,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -17,21 +17,21 @@ import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as UrlParams from "effect/http/UrlParams";
 
-import * as OpenCode2Client from "@nowo-code-xd/provider-opencode/server/v2/OpenCode2Client";
-import * as OpenCode2Server from "@nowo-code-xd/provider-opencode/server/v2/OpenCode2Server";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import * as ProviderHost from "@nowo-code-xd/provider-core/server/ProviderHost";
+import * as OpenCode2Client from "@better-code/provider-opencode/server/v2/OpenCode2Client";
+import * as OpenCode2Server from "@better-code/provider-opencode/server/v2/OpenCode2Server";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import * as ProviderHost from "@better-code/provider-core/server/ProviderHost";
 import { resolveAttachmentPath } from "../../attachmentStore.ts";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
-import type { ProviderReplayGate } from "@nowo-code-xd/provider-testing/replayGate";
+import type { ProviderReplayGate } from "@better-code/provider-testing/replayGate";
 import type { OrchestratorV2ProviderReplayHarness } from "../testkit/ProviderReplayHarness.ts";
-import * as TestProviderHost from "@nowo-code-xd/provider-testing/TestProviderHost";
-import { OPENCODE_PROVIDER } from "@nowo-code-xd/provider-opencode/testing";
+import * as TestProviderHost from "@better-code/provider-testing/TestProviderHost";
+import { OPENCODE_PROVIDER } from "@better-code/provider-opencode/testing";
 import {
   OpenCodeReplayController,
   OpenCodeReplayTranscriptDecodeError,
 } from "./OpenCodeAdapterV2.testkit.ts";
-import * as OpenCode2Adapter from "@nowo-code-xd/provider-opencode/server/v2/adapter";
+import * as OpenCode2Adapter from "@better-code/provider-opencode/server/v2/adapter";
 
 export const OPENCODE2_HTTP_PROTOCOL = "opencode2-http.sse" as const;
 const BASE_URL = "http://opencode2.replay";

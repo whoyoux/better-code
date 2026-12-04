@@ -1,6 +1,6 @@
 import { T } from "gt-react";
-import type { EnvironmentId, ScopedThreadRef } from "@nowo-code-xd/contracts";
-import { parseUrl } from "@nowo-code-xd/shared/url";
+import type { EnvironmentId, ScopedThreadRef } from "@better-code/contracts";
+import { parseUrl } from "@better-code/shared/url";
 import { Globe, History, RadioTower } from "lucide-react";
 
 import type { BrowserHistoryEntry } from "~/browserHistoryStore";

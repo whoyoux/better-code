@@ -1,6 +1,6 @@
-import { scopeThreadRef, scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
-import { effectiveSnoozed } from "@nowo-code-xd/client-runtime/state/thread-settled";
-import { isListedThreadLineage } from "@nowo-code-xd/contracts";
+import { scopeThreadRef, scopedThreadKey } from "@better-code/client-runtime/environment";
+import { effectiveSnoozed } from "@better-code/client-runtime/state/thread-settled";
+import { isListedThreadLineage } from "@better-code/contracts";
 import type { AnyRouter } from "@tanstack/react-router";
 import type { AtomRegistry } from "effect/reactivity";
 

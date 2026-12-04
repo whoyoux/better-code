@@ -1,10 +1,10 @@
-import type { ProjectTrackedFolder } from "@nowo-code-xd/contracts";
+import type { ProjectTrackedFolder } from "@better-code/contracts";
 import {
   hasTrailingPathSeparator,
   resolveProjectPathForDispatch,
-} from "@nowo-code-xd/client-runtime/state/projects";
-import { splitsSurrogatePair } from "@nowo-code-xd/shared/assistantCitations";
-import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@nowo-code-xd/shared/path";
+} from "@better-code/client-runtime/state/projects";
+import { splitsSurrogatePair } from "@better-code/shared/assistantCitations";
+import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@better-code/shared/path";
 
 /** Relative to the project folder when inside it, absolute otherwise. */
 export function trackedFolderDisplayPath(path: string, workspaceRoot: string): string {

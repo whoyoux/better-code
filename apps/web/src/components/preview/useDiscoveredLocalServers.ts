@@ -1,7 +1,7 @@
-import type { DiscoveredLocalServer } from "@nowo-code-xd/contracts";
-import { isLoopbackHost } from "@nowo-code-xd/shared/preview";
+import type { DiscoveredLocalServer } from "@better-code/contracts";
+import { isLoopbackHost } from "@better-code/shared/preview";
 
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
+import type { EnvironmentId } from "@better-code/contracts";
 import { resolveDiscoveredServerUrl } from "~/browser/browserTargetResolver";
 import { useDiscoveredPortsState } from "~/portDiscoveryState";
 

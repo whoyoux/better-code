@@ -4,9 +4,9 @@ import type {
   OrchestrationV2ThreadShell,
   OrchestrationProjectShell,
   ServerProvider,
-} from "@nowo-code-xd/contracts";
-import { formatModelSlugName, resolveSelectableModel } from "@nowo-code-xd/shared/model";
-import { fileDisplayName } from "@nowo-code-xd/shared/path";
+} from "@better-code/contracts";
+import { formatModelSlugName, resolveSelectableModel } from "@better-code/shared/model";
+import { fileDisplayName } from "@better-code/shared/path";
 import { resolveModelShortName } from "../providerClients.ts";
 import { isTerminalSubagentStatus } from "./subagentRuntime.ts";
 import { mFallback, msg, plural, part } from "gt-i18n";

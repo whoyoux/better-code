@@ -2,7 +2,7 @@ import type {
   PullRequestRef,
   PullRequestStack,
   ThreadPullRequestLink,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "~/i18n/messages";

@@ -6,7 +6,7 @@ import {
   type RuntimeMode,
   ServerSettings,
   withIdleCompaction,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Exit from "effect/Exit";
 import * as Schema from "effect/Schema";
 import * as SchemaAST from "effect/SchemaAST";

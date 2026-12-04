@@ -4,7 +4,7 @@ import {
   type ServerConfig,
   type ServerConfigStreamEvent,
   CALM_HOST_PRESSURE,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vite-plus/test";

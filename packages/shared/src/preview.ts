@@ -1,4 +1,4 @@
-import type { BrowserSearchEngine } from "@nowo-code-xd/contracts";
+import type { BrowserSearchEngine } from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 
 import { isLocalLoopbackHost, isWildcardHost, normalizeHostname } from "./hostClassification.ts";

@@ -13,13 +13,13 @@ import * as HttpRouter from "effect/http/HttpRouter";
 import * as HttpApi from "effect/http-api/HttpApi";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 
-import { RELAY_HOOK_DELIVERY_TYP, signRelayJwt } from "@nowo-code-xd/shared/relayJwt";
+import { RELAY_HOOK_DELIVERY_TYP, signRelayJwt } from "@better-code/shared/relayJwt";
 import {
   EnvironmentHttpApi,
   EnvironmentId,
   ScheduledTaskWebhookDeliveryId,
   ScheduledTaskError,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   ScheduledTaskService,
   type WebhookTriggerRequest,
@@ -59,7 +59,7 @@ const relayProof = Effect.fn("relayProof")(function* (claims: {
     typ: RELAY_HOOK_DELIVERY_TYP,
     payload: {
       iss: relayIssuer,
-      aud: `nowo-env:${environmentId}`,
+      aud: `better-env:${environmentId}`,
       sub: environmentId,
       jti: `proof:${claims.deliveryId}`,
       iat: now,
@@ -173,8 +173,8 @@ describe("webhook route", () => {
         Effect.promise(() => handler(post(path, "{}", headers)));
       const receivedAt = "2026-10-04T10:00:00.000Z";
       const relayHeaders = {
-        "x-nowo-relay-delivery-id": "relay-1",
-        "x-nowo-relay-received-at": receivedAt,
+        "x-better-relay-delivery-id": "relay-1",
+        "x-better-relay-received-at": receivedAt,
       };
       const forged = NodeCrypto.generateKeyPairSync("ed25519", {
         privateKeyEncoding: { format: "pem", type: "pkcs8" },
@@ -187,15 +187,15 @@ describe("webhook route", () => {
         hookId: "id",
         privateKey: forged.privateKey,
       });
-      yield* send("/api/hooks/id/tok", { ...relayHeaders, "x-nowo-relay-delivery": proof });
+      yield* send("/api/hooks/id/tok", { ...relayHeaders, "x-better-relay-delivery": proof });
       yield* send("/api/hooks/id/tok", relayHeaders);
-      yield* send("/api/hooks/id/tok", { ...relayHeaders, "x-nowo-relay-delivery": forgedProof });
+      yield* send("/api/hooks/id/tok", { ...relayHeaders, "x-better-relay-delivery": forgedProof });
       yield* send("/api/hooks/id/tok", {
         ...relayHeaders,
-        "x-nowo-relay-delivery-id": "relay-2",
-        "x-nowo-relay-delivery": proof,
+        "x-better-relay-delivery-id": "relay-2",
+        "x-better-relay-delivery": proof,
       });
-      yield* send("/api/hooks/other/tok", { ...relayHeaders, "x-nowo-relay-delivery": proof });
+      yield* send("/api/hooks/other/tok", { ...relayHeaders, "x-better-relay-delivery": proof });
       yield* Effect.promise(() => dispose());
       expect(received.map((request) => request.relayDeliveryId)).toEqual([
         "relay-1",
@@ -209,7 +209,7 @@ describe("webhook route", () => {
     }),
   );
 
-  it.live("trusts no relay headers on an environment not linked to Nowo Connect", () =>
+  it.live("trusts no relay headers on an environment not linked to Better Connect", () =>
     Effect.gen(function* () {
       const received: Array<WebhookTriggerRequest> = [];
       const { handler, dispose } = handlerFor((request) => {
@@ -221,9 +221,9 @@ describe("webhook route", () => {
       yield* Effect.promise(() =>
         handler(
           post("/api/hooks/id/tok", "{}", {
-            "x-nowo-relay-delivery-id": "relay-1",
-            "x-nowo-relay-received-at": receivedAt,
-            "x-nowo-relay-delivery": proof,
+            "x-better-relay-delivery-id": "relay-1",
+            "x-better-relay-received-at": receivedAt,
+            "x-better-relay-delivery": proof,
           }),
         ),
       );
@@ -245,7 +245,7 @@ describe("webhook route", () => {
     try {
       const response = await handler(
         new Request("http://env.local/api/hooks/id/tok", {
-          headers: { Cookie: "nowo_session=session-secret", "x-github-event": "push" },
+          headers: { Cookie: "better_session=session-secret", "x-github-event": "push" },
         }),
       );
       expect(response.status).toBe(202);
@@ -276,7 +276,7 @@ describe("webhook route", () => {
       try {
         const response = await handler(post("/api/hooks/id/tok", "{}"));
         expect(response.status).toBe(status);
-        expect(response.headers.get("x-nowo-hook-outcome")).toBe(outcome);
+        expect(response.headers.get("x-better-hook-outcome")).toBe(outcome);
         if (status === 429) expect(await response.json()).toEqual({ error: outcome });
       } finally {
         await dispose();
@@ -335,7 +335,7 @@ describe("webhook route", () => {
       );
       expect(response.status).toBe(405);
       expect(response.headers.get("allow")).toBe("GET, POST, PUT, PATCH");
-      expect(response.headers.get("x-nowo-hook-outcome")).toBe("method_not_allowed");
+      expect(response.headers.get("x-better-hook-outcome")).toBe("method_not_allowed");
       expect(calls).toBe(0);
       const get = await handler(new Request("http://env.local/api/hooks/id/tok"));
       expect(get.status).toBe(202);

@@ -2,12 +2,12 @@ import {
   workflowReferenceIssue,
   workflowReferenceLabel,
   workflowReferencePullRequest,
-} from "@nowo-code-xd/client-runtime/workflows";
+} from "@better-code/client-runtime/workflows";
 import type {
   EnvironmentId,
   WorkflowRunReference,
   WorkflowRunSubject,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { T } from "gt-react";
 import { CircleCheckIcon, CircleDotIcon, ExternalLinkIcon, LinkIcon } from "lucide-react";

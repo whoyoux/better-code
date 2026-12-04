@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "An automatic thread title keeps a Devanagari conjunct intact",
   WEB,
-  async ({ nowo, app, screen }) => {
-    await nowo.project("demo");
-    await nowo.open();
+  async ({ better, app, screen }) => {
+    await better.project("demo");
+    await better.open();
 
     const prefix = "Please review the changes we made in the module";
     const composer = screen.getByRole("textbox");

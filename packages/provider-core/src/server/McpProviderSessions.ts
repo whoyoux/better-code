@@ -4,10 +4,10 @@ import type {
   ProviderApprovalPushHooks,
   ProviderInstanceId,
   ThreadId,
-} from "@nowo-code-xd/contracts";
-import type { HtmlRenderReference } from "@nowo-code-xd/shared/htmlRender";
-import { stableStringify } from "@nowo-code-xd/shared/relaySigning";
-import { resolveNowoMcpToolId } from "@nowo-code-xd/shared/nowoMcpToolPresentation";
+} from "@better-code/contracts";
+import type { HtmlRenderReference } from "@better-code/shared/htmlRender";
+import { stableStringify } from "@better-code/shared/relaySigning";
+import { resolveBetterMcpToolId } from "@better-code/shared/betterMcpToolPresentation";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -46,8 +46,8 @@ interface KeptToolResult {
   readonly output: Record<string, unknown>;
 }
 
-/** What one of Nowo's own MCP tools is asking the person behind a thread to approve. */
-export interface NowoApprovalRequest {
+/** What one of Better's own MCP tools is asking the person behind a thread to approve. */
+export interface BetterApprovalRequest {
   /** The whole question, as the provider's client hands it on. */
   readonly message: string;
   readonly pushHooks?: ProviderApprovalPushHooks | undefined;
@@ -55,8 +55,8 @@ export interface NowoApprovalRequest {
   readonly state?: string | undefined;
 }
 
-/** A request Nowo is waiting on, and what the person answered once an adapter has shown it. */
-export interface KeptApprovalRequest extends NowoApprovalRequest {
+/** A request Better is waiting on, and what the person answered once an adapter has shown it. */
+export interface KeptApprovalRequest extends BetterApprovalRequest {
   readonly id: string;
   readonly approved?: boolean | undefined;
 }
@@ -117,24 +117,24 @@ export class McpProviderSessions extends Context.Service<
     ) => Effect.Effect<Record<string, unknown> | undefined>;
     readonly clearToolResults: (threadId: ThreadId) => Effect.Effect<void>;
     // The provider's client hands an adapter a server name and the message. This is how the
-    // adapter learns a request is Nowo's own, and what it names, from Nowo itself: kept from when
-    // Nowo asks until it has the answer. Recording returns the request's own id, and only that id
+    // adapter learns a request is Better's own, and what it names, from Better itself: kept from when
+    // Better asks until it has the answer. Recording returns the request's own id, and only that id
     // forgets it: two calls may ask the same thing at once, and one may outlive its session.
     readonly recordApprovalRequest: (
       threadId: ThreadId,
-      request: NowoApprovalRequest,
+      request: BetterApprovalRequest,
     ) => Effect.Effect<string>;
     readonly findApprovalRequest: (
       threadId: ThreadId,
       message: string,
     ) => Effect.Effect<KeptApprovalRequest | undefined>;
     readonly forgetApprovalRequest: (threadId: ThreadId, id: string) => Effect.Effect<void>;
-    // An adapter that shows Nowo's own requests says so for its provider instance and passes on
+    // An adapter that shows Better's own requests says so for its provider instance and passes on
     // each answer the person gave in the app. It is handed the message and no id, so the answer
     // counts for every request of the thread asking `message` that has none yet. For those
-    // instances that answer, not the client's reply, is what Nowo goes by.
+    // instances that answer, not the client's reply, is what Better goes by.
     readonly showsApprovalRequests: (providerInstanceId: ProviderInstanceId) => Effect.Effect<void>;
-    // An adapter that recovers Nowo tool results says so for its provider instance, so screenshot
+    // An adapter that recovers Better tool results says so for its provider instance, so screenshot
     // results are kept only where something will take them back out.
     readonly recoversToolResultImages: (
       providerInstanceId: ProviderInstanceId,
@@ -156,7 +156,7 @@ export class McpProviderSessions extends Context.Service<
       id: string,
     ) => Effect.Effect<KeptApprovalRequest | undefined>;
   }
->()("@nowo-code-xd/provider-core/server/McpProviderSessions") {}
+>()("@better-code/provider-core/server/McpProviderSessions") {}
 
 interface PageInput {
   readonly html?: unknown;
@@ -386,7 +386,7 @@ const make = Effect.gen(function* () {
             return;
           }
         }
-        const canonicalTool = resolveNowoMcpToolId(toolName) ?? toolName;
+        const canonicalTool = resolveBetterMcpToolId(toolName) ?? toolName;
         const entry: KeptToolResult = {
           toolName: canonicalTool,
           inputHash: hashToolInput(input),
@@ -412,7 +412,7 @@ const make = Effect.gen(function* () {
     ),
     takeToolResult: Effect.fn("McpProviderSessions.takeToolResult")(
       function (threadId, toolName, input, reported) {
-        const canonicalTool = resolveNowoMcpToolId(toolName) ?? toolName;
+        const canonicalTool = resolveBetterMcpToolId(toolName) ?? toolName;
         return Ref.modify(toolResultState, (state) => {
           const kept = state.entries.get(threadId) ?? [];
           const index = matchingToolResultIndex(kept, canonicalTool, input, reported);

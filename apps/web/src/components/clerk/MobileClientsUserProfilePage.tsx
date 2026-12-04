@@ -1,4 +1,4 @@
-import type { RelayClientDeviceRecord } from "@nowo-code-xd/contracts/relay";
+import type { RelayClientDeviceRecord } from "@better-code/contracts/relay";
 import { T, useGT, useMessages } from "gt-react";
 import { SmartphoneIcon } from "lucide-react";
 
@@ -111,8 +111,8 @@ function EmptyMobileClients() {
         </EmptyTitle>
         <EmptyDescription>
           <T>
-            Install Nowo Code on your phone and sign in to Nowo Connect to get push notifications
-            and Live Activities.
+            Install Better Code on your phone and sign in to Better Connect to get push
+            notifications and Live Activities.
           </T>
         </EmptyDescription>
       </EmptyHeader>

@@ -1,18 +1,18 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "A seeded thread opens by its link and shows its history",
   WEB,
-  async ({ nowo, app, screen }) => {
-    const project = await nowo.project("demo");
-    const thread = await nowo.thread({
+  async ({ better, app, screen }) => {
+    const project = await better.project("demo");
+    const thread = await better.thread({
       project,
       title: "Earlier work",
       messages: ["first", "second"],
     });
-    await nowo.open(thread);
+    await better.open(thread);
 
     await expect(screen.getByText("second fixture turn complete", { exact: false })).toBeVisible();
     await app.screenshot("thread");

@@ -2,27 +2,27 @@ import { expect } from "e2e";
 
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./nowo.ts";
+import { makeState, runPromise, test, WEB } from "./better.ts";
 
 test(
   "The first switch to another machine uses that checkout's project file workspace default",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
+  async ({ better, app, screen, browser }) => {
     const repository = {
       ".git/config": '[remote "origin"]\n\turl = https://github.com/scenario/demo.git\n',
     };
-    await nowo.project("demo", repository);
+    await better.project("demo", repository);
     const second = makeState(SECOND_HOME);
     const server = startSecondServer(app.baseUrl ?? "");
     try {
       const { host, token } = await server.ready;
       const remoteProject = await second.state.project("demo", {
         ...repository,
-        "nowocodexd.json": JSON.stringify({ defaultThreadEnvMode: "worktree" }),
+        "bettercode.json": JSON.stringify({ defaultThreadEnvMode: "worktree" }),
       });
       await runPromise(run("git", ["branch", "-m", "remote-base"], { cwd: remoteProject }));
 
-      await nowo.open();
+      await better.open();
       const workspace = screen.getByRole("combobox", "Workspace", { exact: true });
       await workspace.getByText("Current checkout").waitFor();
       await screen.getByRole("combobox", "Branch: main", { exact: true }).first().waitFor();

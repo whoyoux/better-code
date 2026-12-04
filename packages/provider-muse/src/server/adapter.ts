@@ -23,12 +23,12 @@ import {
   type RuntimeRequestId,
   type ServerProviderModel,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type { MuseSettings } from "../settings.ts";
-import { imageMimeTypeFromBytes } from "@nowo-code-xd/shared/image";
-import { AgentScope } from "@nowo-code-xd/shared/AgentScope";
-import { getModelSelectionStringOptionValue } from "@nowo-code-xd/shared/model";
-import { formatDuration } from "@nowo-code-xd/shared/orchestrationTiming";
+import { imageMimeTypeFromBytes } from "@better-code/shared/image";
+import { AgentScope } from "@better-code/shared/AgentScope";
+import { getModelSelectionStringOptionValue } from "@better-code/shared/model";
+import { formatDuration } from "@better-code/shared/orchestrationTiming";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -40,10 +40,10 @@ import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
-import * as ProviderHost from "@nowo-code-xd/provider-core/server/ProviderHost";
-import * as McpProviderSession from "@nowo-code-xd/provider-core/server/mcpSession";
-import * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
-import { buildRuntimeInstructions } from "@nowo-code-xd/provider-core/server/runtimeInstructions";
+import * as ProviderHost from "@better-code/provider-core/server/ProviderHost";
+import * as McpProviderSession from "@better-code/provider-core/server/mcpSession";
+import * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
+import { buildRuntimeInstructions } from "@better-code/provider-core/server/runtimeInstructions";
 import { museModelCapabilities, resolveMuseReasoningEffort } from "./modelCatalog.ts";
 import {
   MuseApproval,
@@ -79,29 +79,29 @@ import {
   type createMuseSdkHost,
   type MuseSdkHost,
 } from "./sdk.ts";
-import type * as ProviderEventLoggers from "@nowo-code-xd/provider-core/server/ProviderEventLoggers";
-import type { ManagedServerProvider } from "@nowo-code-xd/provider-core/server/snapshot";
+import type * as ProviderEventLoggers from "@better-code/provider-core/server/ProviderEventLoggers";
+import type { ManagedServerProvider } from "@better-code/provider-core/server/snapshot";
 import {
   providerMessageTextWithAttachmentPaths,
   isProviderNativeImageAttachment,
-} from "@nowo-code-xd/provider-core/server/attachmentPrompt";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
+} from "@better-code/provider-core/server/attachmentPrompt";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
 import {
   backgroundWorkNotification,
   type BackgroundWorkReport,
-} from "@nowo-code-xd/provider-core/server/notification";
-import type * as ProviderContinuationRequests from "@nowo-code-xd/provider-core/server/ProviderContinuationRequests";
+} from "@better-code/provider-core/server/notification";
+import type * as ProviderContinuationRequests from "@better-code/provider-core/server/ProviderContinuationRequests";
 import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
-} from "@nowo-code-xd/provider-core/server/failure";
+} from "@better-code/provider-core/server/failure";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@nowo-code-xd/provider-core/server/subagentProjection";
-import { turnScopedSelectionTransition } from "@nowo-code-xd/provider-core/server/selectionTransition";
+} from "@better-code/provider-core/server/subagentProjection";
+import { turnScopedSelectionTransition } from "@better-code/provider-core/server/selectionTransition";
 import { museItemStatus, museToolPresentation } from "./itemPresentation.ts";
 
 const MUSE_PROVIDER = ProviderDriverKind.make("muse");
@@ -357,7 +357,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
       let relaunchable = false;
       let nativeSessionId: string | undefined;
       let thread: OrchestrationV2ProviderThread | undefined;
-      let hasNowoMcp = false;
+      let hasBetterMcp = false;
       let active: ActiveTurn | undefined;
       let lastProviderTurn: OrchestrationV2ProviderTurn | undefined;
       let latestSubscriptionUsage: MuseSubscriptionUsage | undefined;
@@ -1199,7 +1199,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
       });
       /**
        * A workflow child's approval is runless: the turn that started the workflow
-       * may end long before the child asks, and Nowo keeps a runless request on the
+       * may end long before the child asks, and Better keeps a runless request on the
        * thread until Muse settles it.
        */
       const publishRequest = Effect.fnUntraced(function* (native: PendingRequest["native"]) {
@@ -1327,7 +1327,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
                   required: true,
                 })),
               };
-        // Muse does not propagate allowAll to workflow children; Nowo answers for them.
+        // Muse does not propagate allowAll to workflow children; Better answers for them.
         const autoApprove = child && input.runtimePolicy.runtimeMode === "full-access";
         const entry: PendingRequest = {
           native,
@@ -1739,7 +1739,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
             const row: MuseRetryRow = {
               method,
               nativeId: turn.retries[index]?.nativeId ?? `retry:${retry.sourceRange.first.id}`,
-              // Muse counts the first request as attempt 1; Nowo counts retries.
+              // Muse counts the first request as attempt 1; Better counts retries.
               retry: {
                 attempt: retry.attempt,
                 maxAttempts: Math.max(1, retry.maxAttempts - 1),
@@ -1957,8 +1957,8 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
           const config = mcpSession
             ? {
                 mcpServers: {
-                  // Muse's required default fails runs if Nowo tools are unreachable; make them optional.
-                  "nowo-code": {
+                  // Muse's required default fails runs if Better tools are unreachable; make them optional.
+                  "better-code": {
                     transport: "streamableHttp",
                     mode: "optional",
                     url: mcpSession.endpoint,
@@ -2033,7 +2033,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
                 createdAt,
                 updatedAt: createdAt,
               };
-          hasNowoMcp = mcpSession !== undefined;
+          hasBetterMcp = mcpSession !== undefined;
           session = {
             ...session,
             model: result.session.modelId ?? args.modelSelection.model,
@@ -2212,7 +2212,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
                   {
                     type: "text",
                     text: buildRuntimeInstructions({
-                      agentFeedback: hasNowoMcp ? (turnInput.agentFeedback ?? "off") : "off",
+                      agentFeedback: hasBetterMcp ? (turnInput.agentFeedback ?? "off") : "off",
                       harness: "Muse Code",
                       model: session.model ?? undefined,
                       reasoningEffort: effort,
@@ -2519,7 +2519,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
               driver: MUSE_PROVIDER,
               providerThreadId: args.providerThread.id,
               checkpointId: args.target.checkpointId,
-              cause: "Muse Code does not support conversation rollback in Nowo Code.",
+              cause: "Muse Code does not support conversation rollback in Better Code.",
             }),
           ),
         forkThread: (args) =>
@@ -2527,7 +2527,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
             new ProviderAdapter.ProviderAdapterForkThreadError({
               driver: MUSE_PROVIDER,
               providerThreadId: args.sourceProviderThread.id,
-              cause: "Muse Code does not support native forks in Nowo Code.",
+              cause: "Muse Code does not support native forks in Better Code.",
             }),
           ),
       };

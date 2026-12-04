@@ -41,7 +41,7 @@ const writeFirefoxCookieDatabase = Effect.fnUntraced(function* (
 ) {
   const fileSystem = yield* FileSystem.FileSystem;
   const directory = yield* fileSystem.makeTempDirectoryScoped({
-    prefix: "nowocodexd-firefox-test-",
+    prefix: "bettercode-firefox-test-",
   });
   const file = `${directory}/cookies.sqlite`;
   const database = new NodeSqlite.DatabaseSync(file);

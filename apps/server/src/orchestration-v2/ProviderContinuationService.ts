@@ -3,16 +3,16 @@ import {
   type MessageId,
   type OrchestrationV2ThreadProjection,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@nowo-code-xd/provider-core/server/ProviderContinuationRequests";
-import * as KeyedLock from "@nowo-code-xd/shared/KeyedLock";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@better-code/provider-core/server/ProviderContinuationRequests";
+import * as KeyedLock from "@better-code/shared/KeyedLock";
 import type * as Orchestrator from "./Orchestrator.ts";
 import * as ThreadManagementService from "./ThreadManagementService.ts";
 import { isUndeliveredMailboxSteer } from "./NotificationMailbox.ts";

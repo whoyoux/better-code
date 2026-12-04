@@ -1,4 +1,4 @@
-import type { ThreadId } from "@nowo-code-xd/contracts";
+import type { ThreadId } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 

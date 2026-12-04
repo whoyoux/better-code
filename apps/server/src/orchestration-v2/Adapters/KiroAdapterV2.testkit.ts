@@ -1,8 +1,8 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ProviderInstanceId } from "@nowo-code-xd/contracts";
-import { KiroSettings } from "@nowo-code-xd/provider-kiro/settings";
-import { resolveSelfInvocation } from "@nowo-code-xd/shared/nodeRuntime";
+import { ProviderInstanceId } from "@better-code/contracts";
+import { KiroSettings } from "@better-code/provider-kiro/settings";
+import { resolveSelfInvocation } from "@better-code/shared/nodeRuntime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -10,10 +10,10 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as TestProviderHost from "@nowo-code-xd/provider-testing/TestProviderHost";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
+import * as TestProviderHost from "@better-code/provider-testing/TestProviderHost";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
-import type { ProviderReplayGate } from "@nowo-code-xd/provider-testing/replayGate";
+import type { ProviderReplayGate } from "@better-code/provider-testing/replayGate";
 import type { OrchestratorV2ProviderReplayHarness } from "../testkit/ProviderReplayHarness.ts";
 import {
   type AcpReplayTranscript,
@@ -22,7 +22,7 @@ import {
   makeAcpReplayCompletenessAssertion,
   makeAcpReplayRuntime,
 } from "./AcpAdapterV2.testkit.ts";
-import { KIRO_PROVIDER, makeKiroAdapterV2 } from "@nowo-code-xd/provider-kiro/testing";
+import { KIRO_PROVIDER, makeKiroAdapterV2 } from "@better-code/provider-kiro/testing";
 
 const KIRO_REPLAY_SETTINGS = Schema.decodeSync(KiroSettings)({ enabled: true });
 
@@ -40,7 +40,9 @@ function layerKiroProviderAdapterRegistryReplay(
       const path = yield* Path.Path;
       const childProcessSpawner = yield* ChildProcessSpawner.ChildProcessSpawner;
       const replayDir = yield* fileSystem
-        .makeTempDirectory({ prefix: `nowo-orchestration-v2-kiro-replay-${transcript.scenario}-` })
+        .makeTempDirectory({
+          prefix: `better-orchestration-v2-kiro-replay-${transcript.scenario}-`,
+        })
         .pipe(Effect.orDie);
       const statusPath = path.join(replayDir, "status.json");
       const scriptPath = yield* path

@@ -1,4 +1,4 @@
-import type { DesktopUpdateRemoteOutcome, DesktopUpdateState } from "@nowo-code-xd/contracts";
+import type { DesktopUpdateRemoteOutcome, DesktopUpdateState } from "@better-code/contracts";
 
 export type RemoteDesktopUpdateStep =
   | { readonly action: "check" }

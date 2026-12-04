@@ -1,4 +1,4 @@
-import type { ProjectIconColor } from "@nowo-code-xd/contracts";
+import type { ProjectIconColor } from "@better-code/contracts";
 import { msg, type Msg } from "gt-react";
 
 export const PROJECT_ICON_COLORS: ReadonlyArray<{

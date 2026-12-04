@@ -1,10 +1,10 @@
-import { PullRequestContextMetadata } from "@nowo-code-xd/contracts";
-import { serializeComposerFileLink } from "@nowo-code-xd/shared/composerTrigger";
+import { PullRequestContextMetadata } from "@better-code/contracts";
+import { serializeComposerFileLink } from "@better-code/shared/composerTrigger";
 import { Option, Schema } from "effect";
 
-export const COMPOSER_MENTION_DRAG_TYPE = "application/x-nowocodexd-composer-mention";
+export const COMPOSER_MENTION_DRAG_TYPE = "application/x-bettercode-composer-mention";
 
-export const COMPOSER_PULL_REQUEST_DRAG_TYPE = "application/x-nowocodexd-pull-request";
+export const COMPOSER_PULL_REQUEST_DRAG_TYPE = "application/x-bettercode-pull-request";
 
 const PullRequestDragPayload = Schema.fromJsonString(PullRequestContextMetadata);
 const decodePullRequestPayload = Schema.decodeUnknownOption(PullRequestDragPayload);

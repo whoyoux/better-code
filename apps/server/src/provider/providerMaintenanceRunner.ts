@@ -6,8 +6,8 @@ import {
   type ServerProvider,
   type ServerProviderUpdatedPayload,
   type ServerProviderUpdateState,
-} from "@nowo-code-xd/contracts";
-import { resolveSpawnCommand } from "@nowo-code-xd/shared/shell";
+} from "@better-code/contracts";
+import { resolveSpawnCommand } from "@better-code/shared/shell";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -34,10 +34,10 @@ import {
   resolveLatestProviderUpdateAction,
   resolveLatestProviderVersion,
   type ProviderMaintenanceCommandAction,
-} from "@nowo-code-xd/provider-core/server/maintenanceResolver";
-import * as ProviderLatestVersions from "@nowo-code-xd/provider-core/server/ProviderLatestVersions";
-import type { ProviderMaintenanceCapabilities } from "@nowo-code-xd/provider-core/server/maintenanceResolver";
-import { collectUint8StreamText } from "@nowo-code-xd/provider-core/server/collectStreamText";
+} from "@better-code/provider-core/server/maintenanceResolver";
+import * as ProviderLatestVersions from "@better-code/provider-core/server/ProviderLatestVersions";
+import type { ProviderMaintenanceCapabilities } from "@better-code/provider-core/server/maintenanceResolver";
+import { collectUint8StreamText } from "@better-code/provider-core/server/collectStreamText";
 const isServerProviderUpdateError = Schema.is(ServerProviderUpdateError);
 
 const UPDATE_OUTPUT_MAX_BYTES = 10_000;
@@ -70,7 +70,7 @@ export interface ProviderMaintenanceRunnerShape {
 export class ProviderMaintenanceRunner extends Context.Service<
   ProviderMaintenanceRunner,
   ProviderMaintenanceRunnerShape
->()("nowo/provider/providerMaintenanceRunner") {}
+>()("better-code/provider/providerMaintenanceRunner") {}
 
 class ProviderMaintenanceCommandError extends Schema.TaggedError<ProviderMaintenanceCommandError>()(
   "ProviderMaintenanceCommandError",
@@ -587,7 +587,7 @@ export const make = Effect.fn("ProviderMaintenanceRunner.make")(function* () {
                   message:
                     targetVersion !== undefined
                       ? "This version is no longer recommended or this installer cannot install a specific version. Refresh provider settings."
-                      : "The latest provider version is incompatible with this Nowo Code release. Review provider settings.",
+                      : "The latest provider version is incompatible with this Better Code release. Review provider settings.",
                 }),
               );
             }
@@ -712,9 +712,9 @@ export const make = Effect.fn("ProviderMaintenanceRunner.make")(function* () {
                 message: couldNotVerify
                   ? startupFailure
                     ? `Update command completed, but the provider cannot start: ${startupFailure.trim()}`
-                    : "Update command completed, but Nowo Code could not verify the provider version."
+                    : "Update command completed, but Better Code could not verify the provider version."
                   : stillOutdated
-                    ? "Update command completed, but Nowo Code still detects an outdated provider version."
+                    ? "Update command completed, but Better Code still detects an outdated provider version."
                     : needsOpenCodeServerRestart(verifiedProviders)
                       ? OPENCODE_SERVER_RESTART_MESSAGE
                       : "Provider updated.",

@@ -1,4 +1,4 @@
-import type { DesktopCliCommandState } from "@nowo-code-xd/contracts";
+import type { DesktopCliCommandState } from "@better-code/contracts";
 import { AtomRegistry } from "effect/reactivity";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { afterAll, describe, expect, it, vi } from "vite-plus/test";

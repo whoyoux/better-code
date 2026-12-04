@@ -1,4 +1,4 @@
-import type { ProjectScript } from "@nowo-code-xd/contracts";
+import type { ProjectScript } from "@better-code/contracts";
 
 export function getConfiguredPreviewUrls(
   scripts: ReadonlyArray<ProjectScript> | undefined,

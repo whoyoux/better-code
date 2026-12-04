@@ -1,5 +1,5 @@
-import type { PullRequestContextMetadata } from "@nowo-code-xd/contracts";
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
+import type { PullRequestContextMetadata } from "@better-code/contracts";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
 import { useGT, useMessages, select } from "gt-react";
 import { ArrowRightIcon } from "lucide-react";
 

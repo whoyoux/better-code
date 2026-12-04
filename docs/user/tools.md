@@ -1,13 +1,13 @@
 # MCP servers and skills
 
-Nowo Code can add MCP servers to the agent sessions on an environment and hide skills from its
+Better Code can add MCP servers to the agent sessions on an environment and hide skills from its
 agents. There's no settings page for this yet. Ask an agent to add a server: it asks you for any key
-in a private card, and Nowo Code keeps the key in its secret store, never in settings.json. You can also edit
-the environment's `<nowo-home>/userdata/settings.json` (`~/.nowocodexd/userdata/settings.json` by default)
-yourself. Nowo Code reads the file as soon as it's saved. Agent sessions get the change when they
+in a private card, and Better Code keeps the key in its secret store, never in settings.json. You can also edit
+the environment's `<better-home>/userdata/settings.json` (`~/.bettercode/userdata/settings.json` by default)
+yourself. Better Code reads the file as soon as it's saved. Agent sessions get the change when they
 next start.
 
-If the file isn't valid JSON or holds a value Nowo Code can't read, Nowo Code runs on default settings
+If the file isn't valid JSON or holds a value Better Code can't read, Better Code runs on default settings
 until the file is fixed. The server log says what it couldn't read.
 
 ## MCP servers
@@ -29,14 +29,14 @@ works as written. Never put a key or token in this file. Name an environment var
 }
 ```
 
-Nowo Code fills in variables when an agent session starts, from the environment Nowo Code runs in. On
+Better Code fills in variables when an agent session starts, from the environment Better Code runs in. On
 macOS and Linux it also reads them from your login shell, so an `export` in your shell profile works
 for the desktop app too. A server that names a variable that isn't set is left out of the session,
 and the server log says which variable.
 
 A key an agent saved shows in the file as an empty value with `"valueRedacted": true`. Leave that
 line as it is to keep the key. Keys are stored under the server's name, so after renaming a server,
-ask an agent to set its keys again. Nowo Code never changes a value you write: a key typed into the
+ask an agent to set its keys again. Better Code never changes a value you write: a key typed into the
 file stays there in plain text and reaches the server as written.
 
 Most servers that sign in with OAuth need nothing more: the first agent session that uses one shows
@@ -60,13 +60,13 @@ saved by an agent like any other key:
 
 Only Claude and Codex use `oauth`; other agents connect to the server without it.
 
-Set `"enabled": false` on a server to switch it off without removing it. The names `nowo-code` and
-`nowo-code-direct` are taken by Nowo Code's own servers.
+Set `"enabled": false` on a server to switch it off without removing it. The names `better-code` and
+`better-code-direct` are taken by Better Code's own servers.
 
-These servers come on top of the ones each agent loads from its own config, which Nowo Code never
+These servers come on top of the ones each agent loads from its own config, which Better Code never
 edits. Claude, Codex, Grok Build, OpenCode and the ACP agents (such as Kiro and Antigravity) get
 them; an ACP agent that doesn't support URL servers gets only the command ones. OpenCode 1.x gets
-them only when Nowo Code starts the OpenCode server, not on one set by URL. Muse Code and Pi aren't
+them only when Better Code starts the OpenCode server, not on one set by URL. Muse Code and Pi aren't
 supported yet.
 
 ## Skills

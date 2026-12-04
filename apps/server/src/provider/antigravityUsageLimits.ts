@@ -2,9 +2,9 @@ import type {
   AntigravitySettings,
   ServerProviderUsageLimits,
   ServerProviderUsageWindow,
-} from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { compareSemverVersions } from "@nowo-code-xd/shared/semver";
+} from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { compareSemverVersions } from "@better-code/shared/semver";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -15,12 +15,12 @@ import type * as Scope from "effect/Scope";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { collectUint8StreamText } from "@nowo-code-xd/provider-core/server/collectStreamText";
+import { collectUint8StreamText } from "@better-code/provider-core/server/collectStreamText";
 import {
   clampPercent,
   makeUnavailableUsageLimits,
   makeUsageLimits,
-} from "@nowo-code-xd/provider-core/server/usageLimits";
+} from "@better-code/provider-core/server/usageLimits";
 
 import {
   antigravityUsageEnvironment,

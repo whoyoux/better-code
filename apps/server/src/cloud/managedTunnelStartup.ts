@@ -1,4 +1,4 @@
-import type { RelayManagedEndpointRuntimeConfig } from "@nowo-code-xd/contracts/relay";
+import type { RelayManagedEndpointRuntimeConfig } from "@better-code/contracts/relay";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
@@ -251,14 +251,14 @@ export const watchManagedTunnelOrigin = Effect.fn("ManagedTunnelOrigin.watch")(f
       continue;
     }
     yield* Effect.logWarning(
-      "Nowo Connect routes this server's tunnel to another origin; registering this server again",
+      "Better Connect routes this server's tunnel to another origin; registering this server again",
       { ingressOrigin: ingressOrigin ?? "unparseable", localOrigin },
     );
     yield* options.register.pipe(
       Effect.catchCause((cause) =>
         Cause.hasInterrupts(cause)
           ? Effect.interrupt
-          : Effect.logWarning("Failed to register this server's Nowo Connect origin again", {
+          : Effect.logWarning("Failed to register this server's Better Connect origin again", {
               cause,
             }),
       ),

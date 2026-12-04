@@ -1,7 +1,7 @@
-import type { ProviderInstanceId } from "@nowo-code-xd/contracts";
-import * as ProviderHost from "@nowo-code-xd/provider-core/server/ProviderHost";
-import type { ProviderUsageScan } from "@nowo-code-xd/provider-core/server/usage";
-import { writeFileStringAtomically } from "@nowo-code-xd/shared/atomicWrite";
+import type { ProviderInstanceId } from "@better-code/contracts";
+import * as ProviderHost from "@better-code/provider-core/server/ProviderHost";
+import type { ProviderUsageScan } from "@better-code/provider-core/server/usage";
+import { writeFileStringAtomically } from "@better-code/shared/atomicWrite";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -50,7 +50,7 @@ export class CursorUsageAccounts extends Context.Service<
     }) => Effect.Effect<ReadonlyArray<ProviderUsageScan>>;
     readonly awaitPersisted: Effect.Effect<void>;
   }
->()("@nowo-code-xd/provider-cursor/server/CursorUsageAccounts") {}
+>()("@better-code/provider-cursor/server/CursorUsageAccounts") {}
 
 const make = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;

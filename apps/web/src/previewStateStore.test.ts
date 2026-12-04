@@ -1,10 +1,10 @@
-import { scopedThreadKey, scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@better-code/client-runtime/environment";
 import {
   type EnvironmentId,
   type PreviewEvent,
   type PreviewSessionSnapshot,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import {

@@ -1,12 +1,12 @@
-import type { ThreadStructure } from "@nowo-code-xd/client-runtime/state/shell";
+import type { ThreadStructure } from "@better-code/client-runtime/state/shell";
 import type {
   EnvironmentId,
   RunId,
   ScopedThreadRef,
   ThreadId,
   WorktreeSetupSnapshot,
-} from "@nowo-code-xd/contracts";
-import { workspacePreparationRetryRunIds } from "@nowo-code-xd/client-runtime/state/turn-item-presentation";
+} from "@better-code/contracts";
+import { workspacePreparationRetryRunIds } from "@better-code/client-runtime/state/turn-item-presentation";
 import { useState } from "react";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { useEnvironmentQuery } from "../../state/query";
@@ -22,7 +22,7 @@ import {
   resolveWorktreeSetupProgress,
   type HeldWorktreeSetup,
 } from "../ChatView.logic";
-import { worktreeSetupAgentStarted } from "@nowo-code-xd/client-runtime/worktree-setup";
+import { worktreeSetupAgentStarted } from "@better-code/client-runtime/worktree-setup";
 
 // Share in-flight preparation retries across ChatView instances.
 const retryingWorkspacePreparationRunIds = new Set<RunId>();

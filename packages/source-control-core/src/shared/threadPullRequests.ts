@@ -3,9 +3,9 @@ import type {
   ThreadLinkedPullRequest,
   ThreadPullRequestKey,
   ThreadPullRequestLink,
-} from "@nowo-code-xd/contracts";
-import { canonicalRepositoryPath } from "@nowo-code-xd/shared/git";
-import { visibleThreadPullRequests } from "@nowo-code-xd/shared/threadPullRequests";
+} from "@better-code/contracts";
+import { canonicalRepositoryPath } from "@better-code/shared/git";
+import { visibleThreadPullRequests } from "@better-code/shared/threadPullRequests";
 
 import type { SourceControlDefinitionRegistry } from "./definition.ts";
 

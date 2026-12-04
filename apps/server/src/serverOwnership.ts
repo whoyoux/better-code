@@ -3,8 +3,8 @@ import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 import * as NodeSqlite from "node:sqlite";
 
-import { SERVER_EXIT_CODE_STATE_DIR_OWNED } from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { SERVER_EXIT_CODE_STATE_DIR_OWNED } from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -48,7 +48,7 @@ export class ServerAlreadyRunningError extends Schema.TaggedError<ServerAlreadyR
   override readonly [Runtime.errorExitCode] = SERVER_EXIT_CODE_STATE_DIR_OWNED;
 
   override get message(): string {
-    return `A Nowo Code server already owns ${this.stateDir}. Stop that server, or use a separate Nowo home and pair with it, then retry. No server was stopped. server-owner.sqlite is the ownership lock; do not delete it while a server is running.`;
+    return `A Better Code server already owns ${this.stateDir}. Stop that server, or use a separate Better home and pair with it, then retry. No server was stopped. server-owner.sqlite is the ownership lock; do not delete it while a server is running.`;
   }
 }
 
@@ -59,7 +59,7 @@ export class OlderBootServiceError extends Schema.TaggedError<OlderBootServiceEr
   override readonly [Runtime.errorExitCode] = SERVER_EXIT_CODE_STATE_DIR_OWNED;
 
   override get message(): string {
-    return `A Nowo Code background service set up for ${this.baseDir} may still run a release without the ownership lock. On that machine, try \`nowo update\` and let it restart (or run \`nowo service restart\` if the update is already installed). If the older launcher cannot update, run \`nowo service uninstall\`, then reinstall with \`nowo service install\` from a current CLI. You can also leave the service uninstalled. Pass \`--base-dir ${this.baseDir}\` to each command, and use \`npx nowo@latest\` if \`nowo\` is not installed or is outdated. Then retry. No server was stopped.`;
+    return `A Better Code background service set up for ${this.baseDir} may still run a release without the ownership lock. On that machine, try \`better update\` and let it restart (or run \`better service restart\` if the update is already installed). If the older launcher cannot update, run \`better service uninstall\`, then reinstall with \`better service install\` from a current CLI. You can also leave the service uninstalled. Pass \`--base-dir ${this.baseDir}\` to each command, and use \`npx better@latest\` if \`better\` is not installed or is outdated. Then retry. No server was stopped.`;
   }
 }
 
@@ -299,7 +299,7 @@ export const acquireServerOwnership = Effect.fn("acquireServerOwnership")(functi
         current.ino !== lock.identity.ino;
     }
     yield* Effect.logError(
-      `Server ownership lock at ${lockPath} was deleted or replaced. Another server may now share this Nowo home. Stop any other server using this home, then restart this server. Do not delete server-owner.sqlite while a server is running.`,
+      `Server ownership lock at ${lockPath} was deleted or replaced. Another server may now share this Better home. Stop any other server using this home, then restart this server. Do not delete server-owner.sqlite while a server is running.`,
     );
   }).pipe(Effect.forkScoped);
 

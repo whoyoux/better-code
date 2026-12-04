@@ -2,7 +2,7 @@ import { RegistryContext } from "@effect/atom-react";
 import type {
   DeleteProjectInput,
   UpdateProjectInput,
-} from "@nowo-code-xd/client-runtime/state/projects";
+} from "@better-code/client-runtime/state/projects";
 import {
   AuthFilesystemReadScope,
   AuthOrchestrationOperateScope,
@@ -13,9 +13,9 @@ import {
   ProviderInstanceId,
   type AuthEnvironmentScope,
   type AuthSessionState,
-} from "@nowo-code-xd/contracts";
-import { DEFAULT_CLIENT_SETTINGS } from "@nowo-code-xd/contracts/settings";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@nowo-code-xd/shared/keybindings";
+} from "@better-code/contracts";
+import { DEFAULT_CLIENT_SETTINGS } from "@better-code/contracts/settings";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@better-code/shared/keybindings";
 import {
   createMemoryHistory,
   createRootRoute,
@@ -57,7 +57,7 @@ const state = vi.hoisted(() => ({
 }));
 
 // Session grants come from the server; each test drives them through these atoms.
-vi.mock(import("@nowo-code-xd/client-runtime/state/session"), async (original) => {
+vi.mock(import("@better-code/client-runtime/state/session"), async (original) => {
   const actual = await original();
   return {
     ...actual,
@@ -134,7 +134,7 @@ vi.mock(import("../files/projectFilesQueryState"), async (original) => ({
   getProjectFileQueryAtom: () => missingProjectFile,
 }));
 
-import { scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
+import { scopeProjectRef } from "@better-code/client-runtime/environment";
 import { DraftId, useComposerDraftStore } from "../../composerDraftStore";
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { assetEnvironment } from "../../state/assets";
@@ -167,7 +167,7 @@ const session = (scopes: ReadonlyArray<AuthEnvironmentScope>): AuthSessionState 
     policy: "remote-reachable",
     bootstrapMethods: ["one-time-token"],
     sessionMethods: ["bearer-access-token"],
-    sessionCookieName: "nowo_session",
+    sessionCookieName: "better_session",
   },
 });
 const writable = () => AsyncResult.success(session([AuthOrchestrationOperateScope]));
@@ -523,7 +523,7 @@ describe("project identity reset", () => {
     ...project,
     isScratch: true,
     title: "Notes",
-    workspaceRoot: "/nowo/scratch",
+    workspaceRoot: "/better/scratch",
     projectIcon: { kind: "emoji", emoji: "📝" },
   });
 

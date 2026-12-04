@@ -1,4 +1,4 @@
-import { VcsStatusResult } from "@nowo-code-xd/contracts";
+import { VcsStatusResult } from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 import { Atom, AtomRegistry } from "effect/reactivity";
 import { expect, it } from "vite-plus/test";

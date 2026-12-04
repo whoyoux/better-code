@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { SourceControlProviderKind } from "@better-code/contracts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as KeyValueStore from "effect/persistence/KeyValueStore";
@@ -17,27 +17,27 @@ import type {
   ProjectId,
   PullRequestReviewCapabilities,
   PullRequestReviewerCapabilities,
-} from "@nowo-code-xd/contracts";
-import { DEFAULT_SERVER_SETTINGS } from "@nowo-code-xd/contracts/settings";
-import type { ServerSettings } from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
+import { DEFAULT_SERVER_SETTINGS } from "@better-code/contracts/settings";
+import type { ServerSettings } from "@better-code/contracts";
 import * as ServerSettingsService from "../serverSettings.ts";
-import { PullRequestOperationError } from "@nowo-code-xd/contracts";
+import { PullRequestOperationError } from "@better-code/contracts";
 
 import * as ProjectService from "../project/ProjectService.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as PullRequestFilesViewed from "../persistence/PullRequestFilesViewed.ts";
 import * as RepositoryIdentityResolver from "../project/RepositoryIdentityResolver.ts";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
-import type { SourceControlProvider } from "@nowo-code-xd/source-control-core/server/SourceControlProvider";
-import { isSshRemoteUrl } from "@nowo-code-xd/shared/sourceControl";
-import * as SourceControlRateLimit from "@nowo-code-xd/source-control-core/server/SourceControlRateLimit";
-import { fakePullRequestProvider } from "@nowo-code-xd/source-control-testing/fakeSourceControlDriver";
+import type { SourceControlProvider } from "@better-code/source-control-core/server/SourceControlProvider";
+import { isSshRemoteUrl } from "@better-code/shared/sourceControl";
+import * as SourceControlRateLimit from "@better-code/source-control-core/server/SourceControlRateLimit";
+import { fakePullRequestProvider } from "@better-code/source-control-testing/fakeSourceControlDriver";
 import {
   PullRequestProviderError,
   type ProviderChangeRequest,
   type ProviderCheckReference,
   type PullRequestProviderApi,
-} from "@nowo-code-xd/source-control-core/server/PullRequestProvider";
+} from "@better-code/source-control-core/server/PullRequestProvider";
 import * as PullRequestProviderRegistry from "./PullRequestProviderRegistry.ts";
 import * as PullRequestService from "./PullRequestService.ts";
 import * as PullRequestReadCache from "./PullRequestReadCache.ts";
@@ -564,7 +564,7 @@ it.effect("lists GitHub Enterprise PRs for a stored unknown repository after hos
       result.entries.map(({ host, number }) => [host, number]),
       [["code.example.test", 42]],
     );
-    // Agents get the forge tools only where the host is one Nowo reads.
+    // Agents get the forge tools only where the host is one Better reads.
     assert.isTrue(yield* service.servesProject("p1" as ProjectId));
     assert.isFalse(yield* service.servesProject("p2" as ProjectId));
     // ...and those tools build PR URLs through the same refined forge.
@@ -661,9 +661,9 @@ it.effect("reads nothing from a host with no implementation, but reports it", ()
       projects: [
         project({
           id: "p1",
-          title: "nowocodexd",
+          title: "bettercode",
           workspaceRoot: "/a",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
         }),
         project({ id: "p2", title: "notes", workspaceRoot: "/b" }),
         project({
@@ -690,7 +690,7 @@ it.effect("reads nothing from a host with no implementation, but reports it", ()
 
     const result = yield* service.list({ state: "open" });
 
-    assert.deepStrictEqual(listed, ["whoyoux/nowo-code-xd"]);
+    assert.deepStrictEqual(listed, ["whoyoux/better-code"]);
     assert.strictEqual(result.entries[0]?.provider, "github");
     assert.deepStrictEqual(
       result.providers.map((summary) => ({
@@ -758,9 +758,9 @@ it.effect("says where each repository carries on, and from nothing it has run ou
       projects: [
         project({
           id: "p1",
-          title: "nowocodexd",
+          title: "bettercode",
           workspaceRoot: "/a",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
         }),
         project({ id: "p2", title: "web", workspaceRoot: "/b", repository: "acme/web" }),
       ],
@@ -769,7 +769,7 @@ it.effect("says where each repository carries on, and from nothing it has run ou
           listChangeRequests: ({ repository }) =>
             Effect.succeed({
               items: [changeRequest(1, "2026-07-02T00:00:00Z")],
-              truncated: repository === "whoyoux/nowo-code-xd",
+              truncated: repository === "whoyoux/better-code",
               continues: true,
             }),
         }),
@@ -779,7 +779,7 @@ it.effect("says where each repository carries on, and from nothing it has run ou
     const result = yield* service.list({ state: "open" });
 
     assert.deepStrictEqual(result.nextCursors, {
-      "github.com whoyoux/nowo-code-xd": "2026-07-02T00:00:00Z|1|1",
+      "github.com whoyoux/better-code": "2026-07-02T00:00:00Z|1|1",
     });
   }),
 );
@@ -884,9 +884,9 @@ it.effect("keeps a row already sent at the boundary instant from arriving twice"
       projects: [
         project({
           id: "p1",
-          title: "nowocodexd",
+          title: "bettercode",
           workspaceRoot: "/a",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
         }),
       ],
       providers: [
@@ -907,7 +907,7 @@ it.effect("keeps a row already sent at the boundary instant from arriving twice"
 
     const result = yield* service.list({
       state: "open",
-      cursors: { "github.com whoyoux/nowo-code-xd": "2026-07-02T00:00:00Z|1|7" },
+      cursors: { "github.com whoyoux/better-code": "2026-07-02T00:00:00Z|1|7" },
     });
 
     assert.deepStrictEqual(
@@ -915,7 +915,7 @@ it.effect("keeps a row already sent at the boundary instant from arriving twice"
       [8, 9],
     );
     assert.deepStrictEqual(result.nextCursors, {
-      "github.com whoyoux/nowo-code-xd": "2026-07-01T00:00:00Z|3|9",
+      "github.com whoyoux/better-code": "2026-07-01T00:00:00Z|3|9",
     });
   }),
 );
@@ -926,9 +926,9 @@ it.effect("keeps the earlier exclusions when a slice ends on the instant it bega
       projects: [
         project({
           id: "p1",
-          title: "nowocodexd",
+          title: "bettercode",
           workspaceRoot: "/a",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
         }),
       ],
       providers: [
@@ -948,7 +948,7 @@ it.effect("keeps the earlier exclusions when a slice ends on the instant it bega
 
     const result = yield* service.list({
       state: "open",
-      cursors: { "github.com whoyoux/nowo-code-xd": "2026-07-02T00:00:00Z|1|6" },
+      cursors: { "github.com whoyoux/better-code": "2026-07-02T00:00:00Z|1|6" },
     });
 
     assert.deepStrictEqual(
@@ -956,7 +956,7 @@ it.effect("keeps the earlier exclusions when a slice ends on the instant it bega
       [7, 8],
     );
     assert.deepStrictEqual(result.nextCursors, {
-      "github.com whoyoux/nowo-code-xd": "2026-07-02T00:00:00Z|3|6,7,8",
+      "github.com whoyoux/better-code": "2026-07-02T00:00:00Z|3|6,7,8",
     });
   }),
 );
@@ -1070,9 +1070,9 @@ it.effect("calls a transient viewer failure a failed operation, not a signed-out
       projects: [
         project({
           id: "p1",
-          title: "nowocodexd",
+          title: "bettercode",
           workspaceRoot: "/a",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
         }),
       ],
       providers: [
@@ -1102,9 +1102,9 @@ it.effect("reports an unusable host over a merely failing one", () =>
       projects: [
         project({
           id: "p1",
-          title: "nowocodexd",
+          title: "bettercode",
           workspaceRoot: "/a",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
         }),
         project({
           id: "p2",
@@ -1196,9 +1196,9 @@ it.effect("retains an unavailable host's summary when it is the only queried hos
         projects: [
           project({
             id: "p1",
-            title: "nowocodexd",
+            title: "bettercode",
             workspaceRoot: "/a",
-            repository: "whoyoux/nowo-code-xd",
+            repository: "whoyoux/better-code",
           }),
         ],
         providers: [
@@ -1363,15 +1363,15 @@ it.effect("reads a repository once when several worktrees share it", () =>
       projects: [
         project({
           id: "p1",
-          title: "nowocodexd",
+          title: "bettercode",
           workspaceRoot: "/a",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
         }),
         project({
           id: "p2",
-          title: "nowocodexd worktree",
+          title: "bettercode worktree",
           workspaceRoot: "/b",
-          repository: "PingDotGG/NowoCode",
+          repository: "PingDotGG/BetterCode",
         }),
       ],
       providers: [
@@ -1403,9 +1403,9 @@ it.effect("asks the host with one Unicode form of the query", () =>
       projects: [
         project({
           id: "p1",
-          title: "nowocodexd",
+          title: "bettercode",
           workspaceRoot: "/a",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
         }),
       ],
       providers: [
@@ -1430,9 +1430,9 @@ it.effect("keeps healthy repositories when one of them cannot be read", () =>
       projects: [
         project({
           id: "p1",
-          title: "nowocodexd",
+          title: "bettercode",
           workspaceRoot: "/a",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
         }),
         project({ id: "p2", title: "broken", workspaceRoot: "/b", repository: "whoyoux/broken" }),
       ],
@@ -1467,15 +1467,15 @@ it.effect("offers each label once across repositories, despite one that cannot b
       projects: [
         project({
           id: "p1",
-          title: "nowocodexd",
+          title: "bettercode",
           workspaceRoot: "/a",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
         }),
         project({
           id: "p5",
-          title: "nowocodexd worktree",
+          title: "bettercode worktree",
           workspaceRoot: "/e",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
         }),
         project({
           id: "p2",
@@ -1500,7 +1500,7 @@ it.effect("offers each label once across repositories, despite one that cannot b
               ? Effect.fail(requestFailed)
               : Effect.succeed({
                   items:
-                    input.repository === "whoyoux/nowo-code-xd"
+                    input.repository === "whoyoux/better-code"
                       ? [
                           { name: "size:XL", color: "d93f0b" },
                           { name: "bug", color: "d73a4a" },
@@ -1522,7 +1522,7 @@ it.effect("offers each label once across repositories, despite one that cannot b
       ["bug", "size:XL"],
     );
     assert.strictEqual(
-      reads.filter((repository) => repository === "whoyoux/nowo-code-xd").length,
+      reads.filter((repository) => repository === "whoyoux/better-code").length,
       1,
     );
     assert.strictEqual(result.truncated, false);
@@ -1536,9 +1536,9 @@ it.effect("puts the author a query names exactly ahead of those it only begins",
       projects: [
         project({
           id: "p1",
-          title: "nowocodexd",
+          title: "bettercode",
           workspaceRoot: "/a",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
         }),
       ],
       providers: [
@@ -1550,7 +1550,7 @@ it.effect("puts the author a query names exactly ahead of those it only begins",
                 { login: "theo-browne", name: null, avatarUrl: null },
                 { login: "octocat", name: "Theo", avatarUrl: null },
                 { login: "julius", name: "Julius", avatarUrl: null },
-                { login: "nowodotgg", name: "theo", avatarUrl: null },
+                { login: "betterdotgg", name: "theo", avatarUrl: null },
               ],
               truncated: true,
             });
@@ -1564,7 +1564,7 @@ it.effect("puts the author a query names exactly ahead of those it only begins",
     assert.deepStrictEqual(queries, ["theo"]);
     assert.deepStrictEqual(
       result.authors.map((author) => author.login),
-      ["octocat", "nowodotgg", "theo-browne"],
+      ["octocat", "betterdotgg", "theo-browne"],
     );
     assert.strictEqual(result.truncated, true);
   }),
@@ -1576,9 +1576,9 @@ it.effect("matches a typed capital sigma against a final sigma", () =>
       projects: [
         project({
           id: "p1",
-          title: "nowocodexd",
+          title: "bettercode",
           workspaceRoot: "/a",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
         }),
       ],
       providers: [
@@ -1607,15 +1607,15 @@ it.effect("ranks references by number, keeping the host's recent-first order", (
       projects: [
         project({
           id: "p1",
-          title: "nowocodexd",
+          title: "bettercode",
           workspaceRoot: "/a",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
         }),
         project({
           id: "p2",
           title: "tree",
           workspaceRoot: "/b",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
         }),
       ],
       providers: [
@@ -2553,9 +2553,9 @@ it.effect("refuses a repository that does not belong to the requested project", 
       projects: [
         project({
           id: "p1",
-          title: "nowocodexd",
+          title: "bettercode",
           workspaceRoot: "/a",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
         }),
       ],
       providers: [fakePullRequestProvider(SourceControlProviderKind.make("github"))],
@@ -3023,7 +3023,7 @@ it.effect.each([
       expect(error).toMatchObject({
         _tag: "PullRequestUnavailableError",
         reason: "repository-without-project",
-        message: `${repository} is not a project in Nowo Code. Add it as a project to read its change requests.`,
+        message: `${repository} is not a project in Better Code. Add it as a project to read its change requests.`,
       });
     }
   }),
@@ -3683,9 +3683,9 @@ it.effect("reads a host's repositories in one search, and files the rows back un
       projects: [
         project({
           id: "p1",
-          title: "nowocodexd",
+          title: "bettercode",
           workspaceRoot: "/a",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
         }),
         project({ id: "p2", title: "web", workspaceRoot: "/b", repository: "acme/web" }),
         project({
@@ -3707,7 +3707,7 @@ it.effect("reads a host's repositories in one search, and files the rows back un
             return Effect.succeed({
               items: [
                 batchedChangeRequest(1, "acme/web", "2026-07-03T00:00:00Z"),
-                batchedChangeRequest(2, "whoyoux/nowo-code-xd", "2026-07-02T00:00:00Z"),
+                batchedChangeRequest(2, "whoyoux/better-code", "2026-07-02T00:00:00Z"),
               ],
               truncated: false,
             });
@@ -3728,7 +3728,7 @@ it.effect("reads a host's repositories in one search, and files the rows back un
 
     const result = yield* service.list({ state: "open" });
 
-    assert.deepStrictEqual(asked, [["whoyoux/nowo-code-xd", "acme/web"]]);
+    assert.deepStrictEqual(asked, [["whoyoux/better-code", "acme/web"]]);
     assert.deepStrictEqual(separately, ["group/project"]);
     assert.deepStrictEqual(
       result.entries.map((entry) => [entry.projectId, entry.number]),
@@ -3746,9 +3746,9 @@ it.effect("carries every repository of a slice on from the oldest row in it", ()
       projects: [
         project({
           id: "p1",
-          title: "nowocodexd",
+          title: "bettercode",
           workspaceRoot: "/a",
-          repository: "whoyoux/nowo-code-xd",
+          repository: "whoyoux/better-code",
         }),
         project({ id: "p2", title: "web", workspaceRoot: "/b", repository: "acme/web" }),
         project({ id: "p3", title: "docs", workspaceRoot: "/c", repository: "acme/docs" }),
@@ -3759,7 +3759,7 @@ it.effect("carries every repository of a slice on from the oldest row in it", ()
             Effect.succeed({
               items: [
                 batchedChangeRequest(1, "acme/web", "2026-07-03T00:00:00Z"),
-                batchedChangeRequest(2, "whoyoux/nowo-code-xd", "2026-07-02T00:00:00Z"),
+                batchedChangeRequest(2, "whoyoux/better-code", "2026-07-02T00:00:00Z"),
                 batchedChangeRequest(3, "acme/web", "2026-07-02T00:00:00Z"),
               ],
               truncated: true,
@@ -3773,7 +3773,7 @@ it.effect("carries every repository of a slice on from the oldest row in it", ()
 
     assert.isTrue(result.truncated);
     assert.deepStrictEqual(result.nextCursors, {
-      "github.com whoyoux/nowo-code-xd": "2026-07-02T00:00:00Z|1|2",
+      "github.com whoyoux/better-code": "2026-07-02T00:00:00Z|1|2",
       "github.com acme/web": "2026-07-02T00:00:00Z|2|3",
     });
   }),
@@ -5881,9 +5881,9 @@ it.effect(
         projects: [
           project({
             id: "p1",
-            title: "nowocodexd",
+            title: "bettercode",
             workspaceRoot: "/a",
-            repository: "whoyoux/nowo-code-xd",
+            repository: "whoyoux/better-code",
           }),
         ],
         providers: [
@@ -5926,7 +5926,7 @@ it.effect(
           }),
         ],
       });
-      const ref = { projectId: "p1" as ProjectId, repository: "whoyoux/nowo-code-xd", number: 1 };
+      const ref = { projectId: "p1" as ProjectId, repository: "whoyoux/better-code", number: 1 };
 
       yield* service.diff(ref);
       yield* service.diff({ ...ref, cursor: "2" });

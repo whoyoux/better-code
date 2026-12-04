@@ -4,17 +4,17 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Stream from "effect/Stream";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./better.ts";
 
 test(
   "Custom thread and history shortcuts keep working from the composer",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("shortcut-work");
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("shortcut-work");
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl);
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl);
         yield* client.subscribeServerConfig({}).pipe(
           Stream.filter((event) => {
             const providers =
@@ -33,17 +33,17 @@ test(
         );
       }).pipe(Effect.scoped, Effect.timeout("30 seconds")),
     );
-    await nowo.thread({ project, title: "Third work", messages: ["Third task"] });
-    await nowo.thread({ project, title: "Second work", messages: ["Second task"] });
-    const first = await nowo.thread({ project, title: "First work", messages: ["First task"] });
+    await better.thread({ project, title: "Third work", messages: ["Third task"] });
+    await better.thread({ project, title: "Second work", messages: ["Second task"] });
+    const first = await better.thread({ project, title: "First work", messages: ["First task"] });
     const restore = await runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const keybindingsPath = (yield* Path.Path).join(NOWO_HOME, "userdata/keybindings.json");
+        const keybindingsPath = (yield* Path.Path).join(BETTER_HOME, "userdata/keybindings.json");
         const original = (yield* fs.exists(keybindingsPath))
           ? yield* fs.readFileString(keybindingsPath)
           : null;
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl);
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl);
         yield* client["server.upsertKeybinding"]({ key: "ctrl+e", command: "thread.next" });
         yield* client["server.upsertKeybinding"]({ key: "ctrl+q", command: "thread.previous" });
         yield* client["server.upsertKeybinding"]({
@@ -64,7 +64,7 @@ test(
 
     try {
       await browser.setViewport({ width: 1440, height: 900 });
-      await nowo.open(first);
+      await better.open(first);
       const composer = screen.getByTestId("composer-editor");
       await composer.tap();
       await composer.press("Control+e");

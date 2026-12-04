@@ -1,9 +1,9 @@
-import { writeFakeCli } from "@nowo-code-xd/provider-testing/fakeCli";
+import { writeFakeCli } from "@better-code/provider-testing/fakeCli";
 import { expect } from "e2e";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./nowo.ts";
+import { makeState, runPromise, test, WEB } from "./better.ts";
 
 const HOST = "forgejo.scenario.invalid";
 
@@ -61,12 +61,12 @@ switch (url.pathname) {
 test(
   "A partially successful label removal shows the labels still on the pull request",
   WEB,
-  async ({ nowo, app, screen }) => {
-    const seed = await nowo.project("Label fixture");
+  async ({ better, app, screen }) => {
+    const seed = await better.project("Label fixture");
     // The server and its home outlive one attempt, so this attempt's files sit by its seed.
     const repository = `${seed}/../labels`;
     writeFakeCli({
-      directory: `${NOWO_HOME}/bin`,
+      directory: `${BETTER_HOME}/bin`,
       name: "gt",
       source: forgejoCli,
       env: { FIRST_LABEL_REMOVED: `${seed}/../first-label-removed` },
@@ -77,11 +77,11 @@ test(
         cwd: repository,
       }),
     );
-    const added = await runPromise(makeState(NOWO_HOME).cli(["project", "add", repository]));
+    const added = await runPromise(makeState(BETTER_HOME).cli(["project", "add", repository]));
     const id = /Added project (\S+) /.exec(added.stdout)?.[1];
     if (!id) throw new Error("The fixture project was not added.");
-    nowo.trackProject(id);
-    await nowo.open("/pull-requests");
+    better.trackProject(id);
+    await better.open("/pull-requests");
     await screen.getByText("Document the release", { exact: true }).tap();
     const picker = screen.getByRole("combobox", "Change labels");
     await picker.tap();

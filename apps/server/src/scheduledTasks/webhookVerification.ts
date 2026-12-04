@@ -1,4 +1,4 @@
-import type { ScheduledTaskWebhookSignature } from "@nowo-code-xd/contracts";
+import type { ScheduledTaskWebhookSignature } from "@better-code/contracts";
 import * as Digest from "effect/crypto/Digest";
 import * as Mac from "effect/crypto/Mac";
 import * as Effect from "effect/Effect";

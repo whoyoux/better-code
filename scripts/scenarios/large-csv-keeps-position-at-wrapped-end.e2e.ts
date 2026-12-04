@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 const csv = [
   "Event,Details",
@@ -16,10 +16,13 @@ const lastRow = '[data-preview-row="6500"]';
 test(
   "A large CSV preview stays at the end of its wrapped rows when switching file tabs",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo", { "events.csv": csv, "notes.txt": "Review notes" });
-    const thread = await nowo.thread({ project, title: "Review events", messages: ["Start"] });
-    await nowo.open(thread);
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo", {
+      "events.csv": csv,
+      "notes.txt": "Review notes",
+    });
+    const thread = await better.thread({ project, title: "Review events", messages: ["Start"] });
+    await better.open(thread);
     await screen.getByRole("textbox", "Message Review events").waitFor();
 
     const openFile = async (name: string) => {

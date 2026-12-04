@@ -1,5 +1,5 @@
-import { SecretProviderKind } from "@nowo-code-xd/contracts";
-import { defineSecretProvider } from "@nowo-code-xd/secret-provider-core/shared/definition";
+import { SecretProviderKind } from "@better-code/contracts";
+import { defineSecretProvider } from "@better-code/secret-provider-core/shared/definition";
 import * as Schema from "effect/Schema";
 
 const ACCOUNT_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;

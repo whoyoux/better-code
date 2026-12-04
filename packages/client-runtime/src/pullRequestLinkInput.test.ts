@@ -158,15 +158,15 @@ describe("parsePullRequestReference", () => {
   it("accepts legacy Azure DevOps pull request URLs", () => {
     expect(
       parsePullRequestReference(
-        "https://acme.visualstudio.com/project/_git/nowocodexd/pullrequest/42",
+        "https://acme.visualstudio.com/project/_git/bettercode/pullrequest/42",
       ),
-    ).toBe("https://acme.visualstudio.com/project/_git/nowocodexd/pullrequest/42");
+    ).toBe("https://acme.visualstudio.com/project/_git/bettercode/pullrequest/42");
     expect(
       parsePullRequestReference(
-        "https://acme.visualstudio.com/DefaultCollection/project/_git/nowocodexd/pullrequest/42",
+        "https://acme.visualstudio.com/DefaultCollection/project/_git/bettercode/pullrequest/42",
       ),
     ).toBe(
-      "https://acme.visualstudio.com/DefaultCollection/project/_git/nowocodexd/pullrequest/42",
+      "https://acme.visualstudio.com/DefaultCollection/project/_git/bettercode/pullrequest/42",
     );
   });
 

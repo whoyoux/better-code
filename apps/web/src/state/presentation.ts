@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentPresentation } from "@nowo-code-xd/client-runtime/connection";
+import type { EnvironmentPresentation } from "@better-code/client-runtime/connection";
 import {
   createEnvironmentPresentationAtoms,
   createEnvironmentSummaryAtoms,
-} from "@nowo-code-xd/client-runtime/state/presentation";
-import type { EnvironmentId, HostPressure, ServerConfig } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/state/presentation";
+import type { EnvironmentId, HostPressure, ServerConfig } from "@better-code/contracts";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
 import { shallow } from "zustand/shallow";

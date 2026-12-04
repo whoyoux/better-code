@@ -1,4 +1,4 @@
-import { presentThreadShell } from "@nowo-code-xd/client-runtime/state/shell";
+import { presentThreadShell } from "@better-code/client-runtime/state/shell";
 import {
   EnvironmentId,
   MessageId,
@@ -11,7 +11,7 @@ import {
   ProviderInstanceId,
   ThreadId,
   type OrchestrationV2ThreadProjection,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 
 import type { ChatMessage, Thread } from "./types";

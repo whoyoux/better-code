@@ -1,6 +1,6 @@
-import { SourceControlProviderKind, type VcsStatusResult } from "@nowo-code-xd/contracts";
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
-import { resolveAutoFeatureBranchName } from "@nowo-code-xd/shared/git";
+import { SourceControlProviderKind, type VcsStatusResult } from "@better-code/contracts";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
+import { resolveAutoFeatureBranchName } from "@better-code/shared/git";
 import { assert, describe, it } from "vite-plus/test";
 import {
   buildMenuItems,
@@ -290,8 +290,8 @@ describe("resolveLiveThreadBranchUpdate", () => {
 
   it("does not regress a semantic thread ref back to a temporary worktree ref", () => {
     const update = resolveLiveThreadBranchUpdate({
-      threadBranch: "nowocodexd/github-query-rate-limit",
-      gitStatus: status({ refName: "nowocodexd/bda76797" }),
+      threadBranch: "bettercode/github-query-rate-limit",
+      gitStatus: status({ refName: "bettercode/bda76797" }),
     });
 
     assert.equal(update, null);

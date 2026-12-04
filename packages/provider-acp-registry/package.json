@@ -1,5 +1,5 @@
 {
-  "name": "@nowo-code-xd/provider-acp-registry",
+  "name": "@better-code/provider-acp-registry",
   "private": true,
   "type": "module",
   "exports": {
@@ -33,17 +33,17 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
+    "@better-code/contracts": "workspace:*",
+    "@better-code/provider-acp": "workspace:*",
+    "@better-code/provider-core": "workspace:*",
+    "@better-code/shared": "workspace:*",
     "@noble/hashes": "catalog:",
-    "@nowo-code-xd/contracts": "workspace:*",
-    "@nowo-code-xd/provider-acp": "workspace:*",
-    "@nowo-code-xd/provider-core": "workspace:*",
-    "@nowo-code-xd/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {
+    "@better-code/provider-testing": "workspace:*",
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
-    "@nowo-code-xd/provider-testing": "workspace:*",
     "@types/node": "catalog:",
     "effect-acp": "workspace:*",
     "vite-plus": "catalog:"

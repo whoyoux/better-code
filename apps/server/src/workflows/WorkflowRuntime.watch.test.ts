@@ -1,5 +1,5 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { symlinksSupported } from "@nowo-code-xd/shared/testing/symlinks";
+import { symlinksSupported } from "@better-code/shared/testing/symlinks";
 import { assert, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -40,7 +40,7 @@ it.live.each([
       yield* fs.symlink(target, directory);
     }
     const source = (version: number) =>
-      `Nowo.workflow("greet", { version: ${version}, payload: Schema.Struct({}) }, () => Effect.void);`;
+      `Better.workflow("greet", { version: ${version}, payload: Schema.Struct({}) }, () => Effect.void);`;
     const first = restore ? target : replacement;
     yield* fs.makeDirectory(first);
     yield* fs.writeFileString(path.join(first, "greet.ts"), source(1));

@@ -1,4 +1,4 @@
-import type { TimestampFormat } from "@nowo-code-xd/contracts/settings";
+import type { TimestampFormat } from "@better-code/contracts/settings";
 import { msg, T, Var, plural, part } from "gt-react";
 
 import { useClientSettings } from "../hooks/useSettings";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import { EnvironmentId, ORCHESTRATION_V2_WS_METHODS } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ORCHESTRATION_V2_WS_METHODS } from "@better-code/contracts";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

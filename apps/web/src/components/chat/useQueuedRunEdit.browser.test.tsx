@@ -1,5 +1,5 @@
-import type { ThreadStructure } from "@nowo-code-xd/client-runtime/state/shell";
-import { scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
+import type { ThreadStructure } from "@better-code/client-runtime/state/shell";
+import { scopedThreadKey } from "@better-code/client-runtime/environment";
 import {
   EnvironmentId,
   ChatAttachmentId,
@@ -10,13 +10,13 @@ import {
   ThreadId,
   TurnItemId,
   type ScopedThreadRef,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { useImperativeHandle, useLayoutEffect, useRef, type RefObject } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   threadContextRecord,
-} from "@nowo-code-xd/shared/composerContextReferences";
+} from "@better-code/shared/composerContextReferences";
 import { toastManager } from "../ui/toast";
 
 import { act, render } from "../../../test/render";

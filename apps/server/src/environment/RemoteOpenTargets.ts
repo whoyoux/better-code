@@ -1,7 +1,7 @@
-import { type RemoteOpenTarget } from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as NetService from "@nowo-code-xd/shared/Net";
-import { readTailscaleSshEnabled, readTailscaleStatus } from "@nowo-code-xd/tailscale";
+import { type RemoteOpenTarget } from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as NetService from "@better-code/shared/Net";
+import { readTailscaleSshEnabled, readTailscaleStatus } from "@better-code/tailscale";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -17,7 +17,7 @@ export class RemoteOpenTargets extends Context.Service<
   {
     readonly resolveTargets: () => Effect.Effect<ReadonlyArray<RemoteOpenTarget>>;
   }
->()("nowo/environment/RemoteOpenTargets") {}
+>()("better-code/environment/RemoteOpenTargets") {}
 
 /** @public */
 export const make = Effect.gen(function* () {

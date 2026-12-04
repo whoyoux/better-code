@@ -1,7 +1,7 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
-import { normalizeGitRemoteUrl } from "@nowo-code-xd/shared/git";
-import { refineUnknownRemoteProvider } from "@nowo-code-xd/source-control-core/server/discovery";
-import { processOutput } from "@nowo-code-xd/source-control-testing/TestSourceControlHost";
+import { SourceControlProviderKind } from "@better-code/contracts";
+import { normalizeGitRemoteUrl } from "@better-code/shared/git";
+import { refineUnknownRemoteProvider } from "@better-code/source-control-core/server/discovery";
+import { processOutput } from "@better-code/source-control-testing/TestSourceControlHost";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -9,7 +9,7 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import { ChildProcessSpawner } from "effect/process";
 
-import * as TestSourceControlHost from "@nowo-code-xd/source-control-testing/TestSourceControlHost";
+import * as TestSourceControlHost from "@better-code/source-control-testing/TestSourceControlHost";
 import * as GitLabCli from "./GitLabCli.ts";
 import { parseGitLabAuthStatusHosts } from "./gitLabAuthStatus.ts";
 import * as GitLabSourceControlProvider from "./GitLabSourceControlProvider.ts";
@@ -306,11 +306,11 @@ it.effect.each(["read", "decode"] as const)(
 );
 
 it.effect.each([
-  { headSelector: "octocat:feature/fix", source: undefined, sourceProject: "octocat/nowocodexd" },
+  { headSelector: "octocat:feature/fix", source: undefined, sourceProject: "octocat/bettercode" },
   {
     headSelector: "feature/fix",
     source: { owner: "team/subgroup", refName: "feature/fix" },
-    sourceProject: "team/subgroup/nowocodexd",
+    sourceProject: "team/subgroup/bettercode",
   },
   {
     headSelector: "feature/fix",
@@ -325,7 +325,7 @@ it.effect.each([
         run: (input) => {
           requests.push(input.args);
           if (input.args[1] === "projects/:fullpath") {
-            return Effect.succeed(processOutput(JSON.stringify({ id: 100, path: "nowocodexd" })));
+            return Effect.succeed(processOutput(JSON.stringify({ id: 100, path: "bettercode" })));
           }
           assert.deepStrictEqual(input.args, [
             "api",

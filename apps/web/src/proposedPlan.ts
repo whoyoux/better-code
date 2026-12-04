@@ -1,4 +1,4 @@
-import { displayedPlanMarkdown, proposedPlanTitle } from "@nowo-code-xd/shared/proposedPlanText";
+import { displayedPlanMarkdown, proposedPlanTitle } from "@better-code/shared/proposedPlanText";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "./i18n/messages";

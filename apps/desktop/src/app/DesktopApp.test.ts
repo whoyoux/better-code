@@ -9,7 +9,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as HttpClient from "effect/http/HttpClient";
 import { ChildProcessSpawner } from "effect/process";
-import * as NetService from "@nowo-code-xd/shared/Net";
+import * as NetService from "@better-code/shared/Net";
 import * as Fiber from "effect/Fiber";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
@@ -331,26 +331,26 @@ it.effect.each([false, true])(
 );
 
 it.effect(
-  "points a stale nowo launcher at the updated AppImage and accepts nowo <dir> with Local environment off",
+  "points a stale better launcher at the updated AppImage and accepts better <dir> with Local environment off",
   () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-desktop-app-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "better-desktop-app-" });
       const launcher = DesktopCliShim.launcherPath({
         path,
         baseDir,
         platform: "linux",
       } as DesktopEnvironment.DesktopEnvironment["Service"]);
-      const removedAppImage = path.join(baseDir, "Nowo-Code-0.1.6-x86_64.AppImage");
-      const updatedAppImage = path.join(baseDir, "Nowo-Code-0.1.7-x86_64.AppImage");
+      const removedAppImage = path.join(baseDir, "Better-Code-0.1.6-x86_64.AppImage");
+      const updatedAppImage = path.join(baseDir, "Better-Code-0.1.7-x86_64.AppImage");
       yield* fs.makeDirectory(path.dirname(launcher), { recursive: true });
       yield* fs.writeFileString(
         launcher,
         DesktopCliShim.renderCliShim({
-          target: { kind: "appimage", appImage: removedAppImage, executableName: "nowocodexd" },
+          target: { kind: "appimage", appImage: removedAppImage, executableName: "bettercode" },
           shimPath: launcher,
-          nowoHome: baseDir,
+          betterHome: baseDir,
         }),
       );
       yield* fs.writeFileString(updatedAppImage, "", { mode: 0o755 });
@@ -379,11 +379,11 @@ it.effect(
       assert.include(
         content,
         `app='${updatedAppImage}'`,
-        "startup left the nowo launcher pointing at the removed AppImage",
+        "startup left the better launcher pointing at the removed AppImage",
       );
       assert.isTrue(
         yield* Deferred.isDone(activationStarted),
-        "startup left the nowo <dir> control socket closed",
+        "startup left the better <dir> control socket closed",
       );
     }).pipe(Effect.provide(Layer.mergeAll(DesktopShutdown.layer, NodeServices.layer))),
 );

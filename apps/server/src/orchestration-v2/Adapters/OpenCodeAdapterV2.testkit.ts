@@ -1,24 +1,24 @@
 import type { OpencodeClient } from "@opencode-ai/sdk/v2";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ProviderReplayEntry, type ProviderReplayTranscript } from "@nowo-code-xd/contracts";
+import { ProviderReplayEntry, type ProviderReplayTranscript } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as Duration from "effect/Duration";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 
-import { OpenCodeAdapterV2Driver } from "@nowo-code-xd/provider-opencode/server";
-import * as OpenCodeRuntime from "@nowo-code-xd/provider-opencode/server/OpenCodeRuntime";
-import * as TestProviderHost from "@nowo-code-xd/provider-testing/TestProviderHost";
-import * as ProviderEventLoggers from "@nowo-code-xd/provider-core/server/ProviderEventLoggers";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import { ProviderAdapterDriverCreateError } from "@nowo-code-xd/provider-core/server/adapterDriver";
+import { OpenCodeAdapterV2Driver } from "@better-code/provider-opencode/server";
+import * as OpenCodeRuntime from "@better-code/provider-opencode/server/OpenCodeRuntime";
+import * as TestProviderHost from "@better-code/provider-testing/TestProviderHost";
+import * as ProviderEventLoggers from "@better-code/provider-core/server/ProviderEventLoggers";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import { ProviderAdapterDriverCreateError } from "@better-code/provider-core/server/adapterDriver";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
 import { type OrchestratorV2ProviderReplayHarness } from "../testkit/ProviderReplayHarness.ts";
 import {
   OPENCODE_DEFAULT_INSTANCE_ID,
   OPENCODE_PROVIDER,
   OPENCODE_SDK_PROTOCOL,
-} from "@nowo-code-xd/provider-opencode/testing";
+} from "@better-code/provider-opencode/testing";
 
 const OPENCODE_SDK_REPLAY_PROTOCOL = OPENCODE_SDK_PROTOCOL;
 

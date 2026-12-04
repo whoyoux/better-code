@@ -4,13 +4,13 @@ import * as NodePath from "node:path";
 
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Workspace import finds a valid workspace file after a broken one",
   WEB,
-  async ({ nowo, app, screen }) => {
-    const project = await nowo.project("Workspace imports", {
+  async ({ better, app, screen }) => {
+    const project = await better.project("Workspace imports", {
       "a-old.code-workspace": "{ this file is incomplete",
       "b-team.code-workspace": JSON.stringify({
         folders: [{ path: "../shared", name: "Shared docs" }],
@@ -18,7 +18,7 @@ test(
     });
     await NodeFSP.mkdir(NodePath.join(project, "..", "shared"));
 
-    await nowo.open("/settings/projects");
+    await better.open("/settings/projects");
     await screen.getByRole("button", "Project scope: All projects").tap();
     await screen.getByRole("menuitemradio", /^Workspace imports/).tap();
     await screen.getByRole("button", "Add folder", { exact: true }).waitFor();

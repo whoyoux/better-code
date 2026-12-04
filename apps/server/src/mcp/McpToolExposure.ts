@@ -1,4 +1,4 @@
-import type { McpToolExposureMode } from "@nowo-code-xd/provider-core/server/mcpSession";
+import type { McpToolExposureMode } from "@better-code/provider-core/server/mcpSession";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 
@@ -49,7 +49,7 @@ export class McpToolExposure extends Context.Service<
       mode?: McpToolExposureMode,
     ) => boolean;
   }
->()("nowo/mcp/McpToolExposure") {}
+>()("better-code/mcp/McpToolExposure") {}
 
 const score = (
   tool: Pick<SearchableTool, "name" | "description">,

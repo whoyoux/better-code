@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import type { ScopedThreadRef } from "@nowo-code-xd/contracts";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
+import type { ScopedThreadRef } from "@better-code/contracts";
 import { useNavigate } from "@tanstack/react-router";
 
 import { type LinkedThreadSurface, linkedThreadRouteParams } from "../linkedThreadSurface";

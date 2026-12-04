@@ -1,7 +1,7 @@
 import { expect } from "e2e";
 import JSZip from "jszip";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 // A 2 by 2 table stored the compact way ODF allows: one row repeated twice, one cell repeated twice.
 async function repeatedTableOdt() {
@@ -19,10 +19,10 @@ async function repeatedTableOdt() {
 test(
   "An ODT preview shows every cell of a table stored with repeated rows and cells",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
-    const project = await nowo.project("demo", { "decisions.odt": await repeatedTableOdt() });
-    const thread = await nowo.thread({ project, title: "Review decisions", messages: ["Start"] });
-    await nowo.open(thread);
+  async ({ better, app, screen, browser }) => {
+    const project = await better.project("demo", { "decisions.odt": await repeatedTableOdt() });
+    const thread = await better.thread({ project, title: "Review decisions", messages: ["Start"] });
+    await better.open(thread);
     await expect(screen.getByText("fixture turn complete", { exact: false })).toBeVisible();
 
     await browser.keyboard.press("Control+p");

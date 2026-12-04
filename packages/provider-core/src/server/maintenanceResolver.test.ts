@@ -9,8 +9,8 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ServerProvider,
-} from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+} from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -43,7 +43,7 @@ import {
   type PackageManagedProviderMaintenanceDefinition,
   type ProviderMaintenanceCapabilities,
 } from "./maintenanceResolver.ts";
-import { symlinksSupported } from "@nowo-code-xd/shared/testing/symlinks";
+import { symlinksSupported } from "@better-code/shared/testing/symlinks";
 
 const driver = (value: string) => ProviderDriverKind.make(value);
 // Shell stubs use POSIX paths; Windows temp paths cannot split on colon.
@@ -379,7 +379,7 @@ it.layer(
     "uses npm's registry for $install installs (exit $exitCode, output $stdout)",
     (fixture) =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-registry-version");
+        const tempDir = yield* makeTempDir("better-registry-version");
         const npmBinDir = NodePath.join(tempDir, "npm-bin");
         writeExecutable(NodePath.join(npmBinDir, "npm"));
         const binaryPath = NodePath.join(tempDir, ".local/bin/native-package-tool");
@@ -452,7 +452,7 @@ it.layer(
     "neither a refresh nor the probe timeout kills a slow npm version check or starts another download",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-interrupted-npm-view");
+        const tempDir = yield* makeTempDir("better-interrupted-npm-view");
         const npmBinDir = NodePath.join(tempDir, "npm-bin");
         writeExecutable(NodePath.join(npmBinDir, "npm"));
         const binaryPath = NodePath.join(tempDir, ".local/bin/native-package-tool");
@@ -531,7 +531,7 @@ it.layer(
     "does not offer a Vite+ update npm's release-age policy will not install",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-release-age");
+        const tempDir = yield* makeTempDir("better-release-age");
         const npmBinDir = NodePath.join(tempDir, "npm-bin");
         const npmPath = NodePath.join(npmBinDir, "npm");
         writeExecutable(npmPath);
@@ -596,10 +596,10 @@ it.layer(
   );
 
   it.effect.skipIf(windowsHost)(
-    "gives npm view Nowo's own lasting npm cache and drops its partial download on interrupt",
+    "gives npm view Better's own lasting npm cache and drops its partial download on interrupt",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-npm-view-cache");
+        const tempDir = yield* makeTempDir("better-npm-view-cache");
         yield* Effect.addFinalizer(() =>
           Effect.sync(() => NodeFS.rmSync(tempDir, { recursive: true, force: true })),
         );
@@ -607,7 +607,7 @@ it.layer(
         writeExecutable(NodePath.join(npmBinDir, "npm"));
         const binaryPath = NodePath.join(tempDir, ".local/bin/native-package-tool");
         writeExecutable(binaryPath);
-        const npmCacheDir = NodePath.join(tempDir, "nowo-caches", "npm");
+        const npmCacheDir = NodePath.join(tempDir, "better-caches", "npm");
         const cacheDirs: Array<unknown> = [];
         const viewStarted = yield* Deferred.make<void>();
         const spawner = ChildProcessSpawner.make((command) => {
@@ -665,7 +665,7 @@ it.layer(
     "keeps configured npm registries' latest versions apart for one install",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-npm-registry-isolation");
+        const tempDir = yield* makeTempDir("better-npm-registry-isolation");
         yield* Effect.addFinalizer(() =>
           Effect.sync(() => NodeFS.rmSync(tempDir, { recursive: true, force: true })),
         );
@@ -775,7 +775,7 @@ it.layer(
       updateCommand: null,
       canUpdate: false,
       message:
-        "Version 2.1.117 is out. Nowo Code runs /Applications/Tool.app/Contents/Resources/bin/package-tool; update it with the app or tool that installed it.",
+        "Version 2.1.117 is out. Better Code runs /Applications/Tool.app/Contents/Resources/bin/package-tool; update it with the app or tool that installed it.",
     });
   });
 
@@ -836,7 +836,7 @@ it.layer(
     "pins npm updates to the global prefix that owns the package and the provider's PATH",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-npm-capabilities");
+        const tempDir = yield* makeTempDir("better-npm-capabilities");
         const link = linkIntoPackage(tempDir, "package-tool", [
           "lib",
           "node_modules",
@@ -994,7 +994,7 @@ it.layer(
   ]) {
     it.effect.skipIf(windowsHost)(`checks MacPorts ownership for ${fixture.name}`, () =>
       Effect.gen(function* () {
-        const prefix = yield* makeTempDir("nowo-macports-owner");
+        const prefix = yield* makeTempDir("better-macports-owner");
         const port = NodePath.join(prefix, "bin", "port");
         writeExecutable(port);
         const real = fixture.npm
@@ -1401,7 +1401,7 @@ it.layer(
 
   it.effect.skipIf(windowsHost)("upgrades a mise tool through a shim of a Nix-installed mise", () =>
     Effect.gen(function* () {
-      const tempDir = yield* makeTempDir("nowo-nix-mise-shim");
+      const tempDir = yield* makeTempDir("better-nix-mise-shim");
       const mise = miseFixture(tempDir, { misePresent: false });
       const nixMise = "/nix/store/0c2kbzqz3m0m4hcx2g7hq1n5wfs9a6xd-mise-2026.1.0/bin/mise";
       const spawned: Array<ReadonlyArray<string>> = [];
@@ -1437,7 +1437,7 @@ it.layer(
 
   it.effect("proves Windows npm ownership from the package manifest beside the shim", () =>
     Effect.gen(function* () {
-      const tempDir = yield* makeTempDir("nowo-npm-windows-capabilities");
+      const tempDir = yield* makeTempDir("better-npm-windows-capabilities");
       const shim = NodePath.join(tempDir, "package-tool.cmd");
       NodeFS.mkdirSync(tempDir, { recursive: true });
       NodeFS.writeFileSync(shim, "@echo off\r\n");
@@ -1477,7 +1477,7 @@ it.layer(
 
   it.effect("offers npm updates for a Windows native binary inside npm's platform package", () =>
     Effect.gen(function* () {
-      const prefix = yield* makeTempDir("nowo-npm-windows-native");
+      const prefix = yield* makeTempDir("better-npm-windows-native");
       const packageDir = NodePath.join(prefix, "node_modules", "@example", "package-tool");
       NodeFS.mkdirSync(packageDir, { recursive: true });
       NodeFS.writeFileSync(NodePath.join(packageDir, "package.json"), "{}");
@@ -1521,7 +1521,7 @@ it.layer(
     "switches to pnpm updates when the real path lives in pnpm's global store",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-pnpm-capabilities");
+        const tempDir = yield* makeTempDir("better-pnpm-capabilities");
         const link = linkIntoPackage(tempDir, "package-tool", [
           ".local",
           "share",
@@ -1601,7 +1601,7 @@ it.layer(
     "advertises $case for pnpm-global installs",
     (fixture) =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-pnpm-latest");
+        const tempDir = yield* makeTempDir("better-pnpm-latest");
         const pnpmBinDir = NodePath.join(tempDir, "pnpm-bin");
         writeExecutable(NodePath.join(pnpmBinDir, "pnpm"));
         if (fixture.npmOutput !== undefined) writeExecutable(NodePath.join(pnpmBinDir, "npm"));
@@ -1705,7 +1705,7 @@ it.layer(
     "advertises $case for npm-global installs",
     (fixture) =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-npm-latest");
+        const tempDir = yield* makeTempDir("better-npm-latest");
         const npmBinDir = NodePath.join(tempDir, "npm-bin");
         const npmPath = NodePath.join(npmBinDir, "npm");
         writeExecutable(npmPath);
@@ -1768,7 +1768,7 @@ it.layer(
     "asks npm about every provider package installed into the same global prefix",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-npm-latest-shared");
+        const tempDir = yield* makeTempDir("better-npm-latest-shared");
         const npmBinDir = NodePath.join(tempDir, "npm-bin");
         writeExecutable(NodePath.join(npmBinDir, "npm"));
         const binaryPath = linkIntoPackage(tempDir, "package-tool", [
@@ -1861,7 +1861,7 @@ it.layer(
     "advertises $case for bun-global installs",
     (fixture) =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-bun-latest");
+        const tempDir = yield* makeTempDir("better-bun-latest");
         const bunBinDir = NodePath.join(tempDir, ".bun", "bin");
         writeExecutable(NodePath.join(bunBinDir, "bun"));
         writeExecutable(NodePath.join(bunBinDir, "package-tool"));
@@ -1913,7 +1913,7 @@ it.layer(
     "switches to bun updates when the resolved binary lives in bun's global bin",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-bun-capabilities");
+        const tempDir = yield* makeTempDir("better-bun-capabilities");
         const bunBinDir = NodePath.join(tempDir, ".bun", "bin");
         writeExecutable(NodePath.join(bunBinDir, "package-tool"));
 
@@ -1937,7 +1937,7 @@ it.layer(
 
   it.effect.skipIf(windowsHost)("switches to native updates and runs the resolved executable", () =>
     Effect.gen(function* () {
-      const tempDir = yield* makeTempDir("nowo-native-capabilities");
+      const tempDir = yield* makeTempDir("better-native-capabilities");
       const nativeBinDir = NodePath.join(tempDir, ".local", "bin");
       const nativePath = NodePath.join(nativeBinDir, "native-package-tool");
       writeExecutable(nativePath);
@@ -1975,7 +1975,7 @@ it.layer(
     (launcher, { skip }) => {
       if (windowsHost || (launcher !== "wrapper" && !symlinksSupported)) skip();
       return Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-native-mise");
+        const tempDir = yield* makeTempDir("better-native-mise");
         const nativePath = NodePath.join(tempDir, ".local", "bin", "native-package-tool");
         if (launcher === "wrapper") {
           writeExecutable(nativePath);
@@ -2019,7 +2019,7 @@ it.layer(
     "updates an npm-owned launcher in a native install location with npm",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-native-npm");
+        const tempDir = yield* makeTempDir("better-native-npm");
         const prefix = NodePath.join(tempDir, ".local");
         const packageBin = NodePath.join("node_modules", "@example", "native-package-tool", "bin");
         writeExecutable(NodePath.join(prefix, "lib", packageBin, "native-package-tool.exe"));
@@ -2047,7 +2047,7 @@ it.layer(
     "prefers npm ownership over the Node keg the package lives under",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-homebrew-node-capabilities");
+        const tempDir = yield* makeTempDir("better-homebrew-node-capabilities");
         const keg = NodePath.join(tempDir, "Cellar", "node", "22.1.0");
         const target = NodePath.join(
           keg,
@@ -2095,7 +2095,7 @@ it.layer(
       `leaves ${fixture.name} owned by MacPorts to MacPorts`,
       () =>
         Effect.gen(function* () {
-          const prefix = yield* makeTempDir("nowo-macports");
+          const prefix = yield* makeTempDir("better-macports");
           writeExecutable(NodePath.join(prefix, "bin", "port"));
           const target = NodePath.join(prefix, ...fixture.target);
           writeExecutable(target);
@@ -2159,7 +2159,7 @@ it.layer(
 
   it.effect.skipIf(windowsHost)("carries the native updater's environment into the action", () =>
     Effect.gen(function* () {
-      const tempDir = yield* makeTempDir("nowo-native-env");
+      const tempDir = yield* makeTempDir("better-native-env");
       const nativePath = NodePath.join(tempDir, ".local", "bin", "native-package-tool");
       writeExecutable(nativePath);
       const resolver = makePackageManagedProviderMaintenanceResolver({
@@ -2295,7 +2295,7 @@ it.layer(
     "stays manual-only when the keg is not under the resolved brew's prefix",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-homebrew-foreign-prefix");
+        const tempDir = yield* makeTempDir("better-homebrew-foreign-prefix");
         const brewBinDir = NodePath.join(tempDir, "brew-bin");
         writeExecutable(NodePath.join(brewBinDir, "brew"));
         const kegBinary = NodePath.join(
@@ -2347,7 +2347,7 @@ it.layer(
     "disables one-click updates for explicit custom binary paths it cannot safely map",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-custom-capabilities");
+        const tempDir = yield* makeTempDir("better-custom-capabilities");
         const customPath = NodePath.join(tempDir, "tools", "package-tool");
         writeExecutable(customPath);
 
@@ -2370,7 +2370,7 @@ it.layer(
     "falls back to the provider's own updater when no installer is proven",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-self-update-fallback");
+        const tempDir = yield* makeTempDir("better-self-update-fallback");
         const customPath = NodePath.join(tempDir, "tools", "package-tool");
         writeExecutable(customPath);
         const selfUpdating = makePackageManagedProviderMaintenanceResolver({
@@ -2429,7 +2429,7 @@ it.layer(
     "upgrades the mapped mise tool through $name requested as latest",
     (fixture) =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-mise-upgrade");
+        const tempDir = yield* makeTempDir("better-mise-upgrade");
         const mise = miseFixture(tempDir, {
           ...(fixture.dataDir ? { dataDir: NodePath.join(tempDir, fixture.dataDir) } : {}),
           ...(fixture.backend ? { backend: fixture.backend } : {}),
@@ -2477,7 +2477,7 @@ it.layer(
     "leaves $name manual-only",
     (fixture) =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-mise-manual");
+        const tempDir = yield* makeTempDir("better-mise-manual");
         const mise = miseFixture(tempDir, {
           misePresent: !("misePresent" in fixture),
           tool: "tool" in fixture ? fixture.tool : "package-tool",
@@ -2529,7 +2529,7 @@ it.layer(
     "keeps the provider's own updater for an install mise does not own",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-mise-native");
+        const tempDir = yield* makeTempDir("better-mise-native");
         const nativePath = NodePath.join(tempDir, ".local", "bin", "native-package-tool");
         writeExecutable(nativePath);
         const miseMappedNative = makePackageManagedProviderMaintenanceResolver({
@@ -2576,7 +2576,7 @@ it.layer(
     "keeps $name in a custom data dir manual-only instead of running its own updater",
     (fixture) =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-mise-custom-manual");
+        const tempDir = yield* makeTempDir("better-mise-custom-manual");
         const mise = miseFixture(tempDir, { dataDir: NodePath.join(tempDir, "data") });
         let binaryPath = mise.latestBinaryPath;
         let installed = mise.installed("pinned" in fixture ? { requested_version: "1.0.0" } : {});
@@ -2611,7 +2611,7 @@ it.layer(
     "updates an npm global under mise's Node with npm even when mise runs it",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-mise-node-npm");
+        const tempDir = yield* makeTempDir("better-mise-node-npm");
         const mise = miseFixture(tempDir);
         const nodePrefix = NodePath.join(tempDir, "mise", "installs", "node", "22.0.0");
         const binaryPath = NodePath.join(nodePrefix, "bin", "package-tool");
@@ -2654,7 +2654,7 @@ it.layer(
     "asks mise for its latest release only while update checks are enabled",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-mise-latest");
+        const tempDir = yield* makeTempDir("better-mise-latest");
         const mise = miseFixture(tempDir);
         const spawned: Array<ReadonlyArray<string>> = [];
         const capabilities = yield* resolveProviderMaintenanceCapabilitiesEffect(miseToolUpdate, {
@@ -2702,7 +2702,7 @@ it.layer(
     "keeps each mise environment's latest release apart",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-mise-latest-env");
+        const tempDir = yield* makeTempDir("better-mise-latest-env");
         const mise = miseFixture(tempDir);
         const advise = (env: NodeJS.ProcessEnv, latest: string) =>
           resolveProviderMaintenanceCapabilitiesEffect(miseToolUpdate, {
@@ -2745,7 +2745,7 @@ it.layer(
     "reports an unknown latest version when mise latest $name",
     (fixture) =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("nowo-mise-latest-unknown");
+        const tempDir = yield* makeTempDir("better-mise-latest-unknown");
         const mise = miseFixture(tempDir);
         const capabilities = yield* resolveProviderMaintenanceCapabilitiesEffect(miseToolUpdate, {
           binaryPath: mise.latestBinaryPath,
@@ -2926,7 +2926,7 @@ it.layer(
 
   it.effect.skipIf(!symlinksSupported)("updates Yarn global installs with yarn", () =>
     Effect.gen(function* () {
-      const tempDir = yield* makeTempDir("nowo-yarn-capabilities");
+      const tempDir = yield* makeTempDir("better-yarn-capabilities");
       const link = linkIntoPackage(tempDir, "package-tool", [
         ".config",
         "yarn",
@@ -2957,7 +2957,7 @@ it.layer(
     "updates Volta installs only when Volta has the package",
     () =>
       Effect.gen(function* () {
-        const voltaHome = NodePath.join(yield* makeTempDir("nowo-volta-capabilities"), ".volta");
+        const voltaHome = NodePath.join(yield* makeTempDir("better-volta-capabilities"), ".volta");
         const shim = NodePath.join(voltaHome, "bin", "volta-shim");
         writeExecutable(shim);
         const link = NodePath.join(voltaHome, "bin", "package-tool");
@@ -3000,7 +3000,7 @@ it.layer(
     "updates Windows Volta installs from $name only when Volta has the package",
     ({ script, owned }) =>
       Effect.gen(function* () {
-        const voltaHome = NodePath.join(yield* makeTempDir("nowo-volta-windows"), "Volta");
+        const voltaHome = NodePath.join(yield* makeTempDir("better-volta-windows"), "Volta");
         const shim = NodePath.join(voltaHome, "bin", "package-tool.CMD");
         NodeFS.mkdirSync(NodePath.dirname(shim), { recursive: true });
         NodeFS.writeFileSync(shim, script);
@@ -3030,7 +3030,7 @@ it.layer(
 
   it.effect.skipIf(windowsHost)("upgrades with the keg's own brew when brew is not on PATH", () =>
     Effect.gen(function* () {
-      const tempDir = yield* makeTempDir("nowo-homebrew-keg-brew");
+      const tempDir = yield* makeTempDir("better-homebrew-keg-brew");
       const brewPath = NodePath.join(tempDir, "bin", "brew");
       writeExecutable(brewPath);
       const kegBinary = NodePath.join(tempDir, "Cellar", "package-tool", "1.0.0", "bin", "tool");

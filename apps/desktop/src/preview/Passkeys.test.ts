@@ -64,7 +64,7 @@ const makeGuest = (origin = "https://accounts.example.com") => {
   return { guest: guest as unknown as Electron.WebContents, mainFrame, handlers, state, call };
 };
 
-const bridgeLayer = layerFor({ nowocodexdWebAuthn: { browserPasskeys: true } });
+const bridgeLayer = layerFor({ bettercodeWebAuthn: { browserPasskeys: true } });
 
 const attestationObject = (authData: ReadonlyArray<number>) => {
   const text = (value: string) => [0x60 + value.length, ...Buffer.from(value)];
@@ -274,8 +274,8 @@ describe("PreviewPasskeys", () => {
       const entitled = yield* PreviewPasskeys.PreviewPasskeys.pipe(
         Effect.provide(
           layerFor({
-            nowocodexdWebAuthn: {
-              touchIdKeychainAccessGroup: "ABC1234567.dev.whxx.nowocodexd.webauthn",
+            bettercodeWebAuthn: {
+              touchIdKeychainAccessGroup: "ABC1234567.dev.whxx.bettercode.webauthn",
               browserPasskeys: false,
             },
           }),
@@ -283,7 +283,7 @@ describe("PreviewPasskeys", () => {
       );
       yield* entitled.configure;
       assert.deepStrictEqual(electron.configureWebAuthn.mock.calls, [
-        [{ touchID: { keychainAccessGroup: "ABC1234567.dev.whxx.nowocodexd.webauthn" } }],
+        [{ touchID: { keychainAccessGroup: "ABC1234567.dev.whxx.bettercode.webauthn" } }],
       ]);
       assert.isFalse(entitled.bridgeEnabled);
       const { guest, handlers } = makeGuest();
@@ -293,7 +293,7 @@ describe("PreviewPasskeys", () => {
       const unpackaged = yield* PreviewPasskeys.PreviewPasskeys.pipe(
         Effect.provide(
           layerFor(
-            { nowocodexdWebAuthn: { touchIdKeychainAccessGroup: "X", browserPasskeys: true } },
+            { bettercodeWebAuthn: { touchIdKeychainAccessGroup: "X", browserPasskeys: true } },
             false,
           ),
         ),

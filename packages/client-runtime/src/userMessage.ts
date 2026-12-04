@@ -8,17 +8,17 @@ import {
   type OrchestrationV2IdleCompaction,
   type OrchestrationV2UserMessageInputIntent,
   ScheduledTaskId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@nowo-code-xd/shared/composerContextReferences";
-import { filePreviewKind } from "@nowo-code-xd/shared/filePreview";
-import { imageMimeType } from "@nowo-code-xd/shared/image";
-import { videoMimeType } from "@nowo-code-xd/shared/video";
+} from "@better-code/shared/composerContextReferences";
+import { filePreviewKind } from "@better-code/shared/filePreview";
+import { imageMimeType } from "@better-code/shared/image";
+import { videoMimeType } from "@better-code/shared/video";
 import { msg } from "gt-i18n";
 
-/** The working row while Nowo Code's own compaction runs. */
+/** The working row while Better Code's own compaction runs. */
 export const IDLE_COMPACTING_LABELS = {
   beforeCacheExpires: msg("Compacting before the cache expires…"),
   onReturn: msg("Compacting…"),
@@ -69,7 +69,7 @@ export function resolveUserMessagePresentation(message: {
   readonly context?: { readonly guest?: GuestMessageAttribution | undefined } | undefined;
 }): {
   readonly text: string;
-  readonly attribution: "automation" | "agent" | "nowocodexd" | "guest" | null;
+  readonly attribution: "automation" | "agent" | "bettercode" | "guest" | null;
   readonly scheduledTaskId: ScheduledTaskId | undefined;
   /** Set when `attribution` is "guest". */
   readonly guestName?: string;
@@ -112,7 +112,7 @@ export function resolveUserMessagePresentation(message: {
       message.createdBy !== "agent"
         ? null
         : message.creationSource === "server"
-          ? "nowocodexd"
+          ? "bettercode"
           : "agent",
     scheduledTaskId: undefined,
   };

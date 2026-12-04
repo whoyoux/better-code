@@ -1,4 +1,4 @@
-import type { ServerSettings } from "@nowo-code-xd/contracts";
+import type { ServerSettings } from "@better-code/contracts";
 import type { ComponentProps } from "react";
 
 import { Switch } from "../ui/switch";

@@ -5,21 +5,21 @@ import {
   PROVIDER_SEND_TURN_SUPPORTED_IMAGE_MIME_TYPES,
   type ChatAttachment,
   type EnvironmentId,
-} from "@nowo-code-xd/contracts";
-import { parseScopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
-import { errorDisplayMessage } from "@nowo-code-xd/client-runtime/errors";
-import { resolveAssetUrl } from "@nowo-code-xd/client-runtime/state/assets";
+} from "@better-code/contracts";
+import { parseScopedThreadKey } from "@better-code/client-runtime/environment";
+import { errorDisplayMessage } from "@better-code/client-runtime/errors";
+import { resolveAssetUrl } from "@better-code/client-runtime/state/assets";
 import {
   attachmentUploadError,
   createAttachmentUploadRegistry,
-} from "@nowo-code-xd/client-runtime/state/attachment-uploads";
+} from "@better-code/client-runtime/state/attachment-uploads";
 import {
   deletePendingAttachmentUpload,
   runAttachmentUploadCycle,
   verifyPersistedAttachmentUpload,
   type PersistedAttachmentVerification,
-} from "@nowo-code-xd/client-runtime/state/attachments";
-import { runAtomCommand } from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/attachments";
+import { runAtomCommand } from "@better-code/client-runtime/state/runtime";
 import { create } from "zustand";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";

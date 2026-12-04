@@ -1,4 +1,4 @@
-import { resolvePathLinkTarget } from "@nowo-code-xd/shared/fileLinks";
+import { resolvePathLinkTarget } from "@better-code/shared/fileLinks";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

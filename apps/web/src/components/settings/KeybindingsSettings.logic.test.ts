@@ -1,13 +1,10 @@
 import { assert, describe, expect, it } from "vite-plus/test";
-import {
-  STATIC_KEYBINDING_COMMANDS,
-  type ResolvedKeybindingsConfig,
-} from "@nowo-code-xd/contracts";
+import { STATIC_KEYBINDING_COMMANDS, type ResolvedKeybindingsConfig } from "@better-code/contracts";
 import {
   compileResolvedKeybindingsConfig,
   mergeWithDefaultKeybindings,
   parseKeybindingShortcut,
-} from "@nowo-code-xd/shared/keybindings";
+} from "@better-code/shared/keybindings";
 
 import { mFallback, type Msg } from "gt-react";
 

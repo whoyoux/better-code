@@ -3,11 +3,11 @@ import {
   ProviderDriverKind,
   type ProviderInstallState,
   type ServerProviderCompatibilityAdvisory,
-} from "@nowo-code-xd/contracts";
-import { cliArchiveTarCommand, parseChecksums } from "@nowo-code-xd/shared/cliRelease";
-import { compareSemverVersions } from "@nowo-code-xd/shared/semver";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { resolveCommandPath, resolveSpawnCommand } from "@nowo-code-xd/shared/shell";
+} from "@better-code/contracts";
+import { cliArchiveTarCommand, parseChecksums } from "@better-code/shared/cliRelease";
+import { compareSemverVersions } from "@better-code/shared/semver";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { resolveCommandPath, resolveSpawnCommand } from "@better-code/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -169,7 +169,7 @@ interface CodexInstallationService {
 export class CodexInstallation extends Context.Service<
   CodexInstallation,
   CodexInstallationService
->()("nowo/provider/CodexInstallation") {
+>()("better-code/provider/CodexInstallation") {
   static readonly layer = Layer.effect(
     CodexInstallation,
     Effect.gen(function* () {
@@ -388,7 +388,7 @@ export const makeCodexInstallation = Effect.fn("makeCodexInstallation")(function
       return executable;
     },
     Effect.mapError(
-      wrapFailure("resolve", "Codex is not installed in Nowo Code. Install it to continue."),
+      wrapFailure("resolve", "Codex is not installed in Better Code. Install it to continue."),
     ),
   );
   const acquire = Effect.fn("CodexInstallation.acquire")(function* () {

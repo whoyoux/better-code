@@ -1,7 +1,7 @@
 import { assert, it } from "@effect/vitest";
-import { EnvironmentId, MessageId, ThreadId } from "@nowo-code-xd/contracts";
-import { serializeAssistantCitation } from "@nowo-code-xd/shared/assistantCitations";
-import * as NodeSqliteClient from "@nowo-code-xd/shared/nodeSqliteClient";
+import { EnvironmentId, MessageId, ThreadId } from "@better-code/contracts";
+import { serializeAssistantCitation } from "@better-code/shared/assistantCitations";
+import * as NodeSqliteClient from "@better-code/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
 
@@ -48,7 +48,7 @@ it.layer(NodeSqliteClient.layer({ filename: ":memory:" }))(
         `;
         yield* insertMessage("quoted", `${quote} quiet silver lantern`);
         yield* insertMessage("plain", "quiet silver lantern");
-        yield* insertMessage("invalid", "[Assistant quote](nowo-citation://v1/not-a-citation)");
+        yield* insertMessage("invalid", "[Assistant quote](better-citation://v1/not-a-citation)");
         yield* insertMessage("unreadable", 20261001);
         yield* insertMessage(
           "accented",

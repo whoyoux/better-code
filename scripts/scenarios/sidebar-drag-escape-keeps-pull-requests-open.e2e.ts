@@ -1,19 +1,23 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Escape cancels a sidebar thread drag without leaving Pull Requests",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
-    await nowo.open();
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
+    await better.open();
     await browser.locator("[data-chat-provider-model-picker-label]").first().tap();
     await screen.getByRole("option", /Multi turn/).waitFor();
     await browser.keyboard.press("Escape");
-    const thread = await nowo.thread({ project, title: "Release checklist", messages: ["Start"] });
-    await nowo.open("/pull-requests");
+    const thread = await better.thread({
+      project,
+      title: "Release checklist",
+      messages: ["Start"],
+    });
+    await better.open("/pull-requests");
     const row = `[data-sidebar-row$=":${thread.threadId}"]`;
     await browser.locator(row).waitFor();
     const start = await browser.evaluate((selector) => {

@@ -1,4 +1,4 @@
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
@@ -12,21 +12,21 @@ export const NO_SANDBOX_SIGNATURE = "No usable sandbox";
 const ROOT_SANDBOX_SIGNATURE = "Running as root without --no-sandbox";
 
 export const sandboxDisabled = (env: Readonly<Record<string, string | undefined>>) =>
-  env.NOWOCODEXD_SERVER_BROWSER_SANDBOX === "0";
+  env.BETTERCODE_SERVER_BROWSER_SANDBOX === "0";
 
 /** Set on Ubuntu 23.10+: unprivileged user namespaces need an AppArmor profile. */
 const USERNS_RESTRICTION = "/proc/sys/kernel/apparmor_restrict_unprivileged_userns";
-export const APPARMOR_PROFILE_PATH = "/etc/apparmor.d/nowo-chrome-headless-shell";
+export const APPARMOR_PROFILE_PATH = "/etc/apparmor.d/better-chrome-headless-shell";
 
 /** Match Ubuntu's Chrome profile; unconfined adds nothing beyond userns. */
-export const APPARMOR_PROFILE = `# Written by \`nowo browser setup\`: lets Nowo Code's headless browser use Chrome's sandbox.
+export const APPARMOR_PROFILE = `# Written by \`better browser setup\`: lets Better Code's headless browser use Chrome's sandbox.
 abi <abi/4.0>,
 include <tunables/global>
 
-profile nowo-chrome-headless-shell /**/tools/chrome-headless-shell/*/*/chrome-headless-shell flags=(unconfined) {
+profile better-chrome-headless-shell /**/tools/chrome-headless-shell/*/*/chrome-headless-shell flags=(unconfined) {
   userns,
 
-  include if exists <local/nowo-chrome-headless-shell>
+  include if exists <local/better-chrome-headless-shell>
 }
 `;
 
@@ -56,7 +56,7 @@ export class PreviewBrowserSandboxError extends Schema.TaggedError<PreviewBrowse
   { setupCommand: Schema.String },
 ) {
   override get message(): string {
-    return `This host blocks the sandbox Nowo's browser runs in (AppArmor on Ubuntu 23.10+). Run \`${this.setupCommand}\` on the host once to allow it, then try again.`;
+    return `This host blocks the sandbox Better's browser runs in (AppArmor on Ubuntu 23.10+). Run \`${this.setupCommand}\` on the host once to allow it, then try again.`;
   }
 }
 
@@ -65,7 +65,7 @@ export class PreviewBrowserLibrariesError extends Schema.TaggedError<PreviewBrow
   { setupCommand: Schema.String, libraries: Schema.Array(Schema.String) },
 ) {
   override get message(): string {
-    return `This host is missing libraries Nowo's browser needs (${this.libraries.join(", ")}). Run \`${this.setupCommand}\` on the host to install them, then try again.`;
+    return `This host is missing libraries Better's browser needs (${this.libraries.join(", ")}). Run \`${this.setupCommand}\` on the host to install them, then try again.`;
   }
 }
 
@@ -75,7 +75,7 @@ export class PreviewBrowserRootError extends Schema.TaggedError<PreviewBrowserRo
   {},
 ) {
   override get message(): string {
-    return "Nowo server is running as root; Chrome's sandbox cannot start. Run Nowo as a nonroot user. Otherwise set `NOWOCODEXD_SERVER_BROWSER_SANDBOX=0` in the Nowo server's environment and restart the server; this disables Chrome's sandbox. Manual: `NOWOCODEXD_SERVER_BROWSER_SANDBOX=0 nowo serve`. Systemd: add `Environment=NOWOCODEXD_SERVER_BROWSER_SANDBOX=0` under `[Service]`, reload systemd, then restart the service. `nowo browser setup` cannot fix root sandboxing.";
+    return "Better server is running as root; Chrome's sandbox cannot start. Run Better as a nonroot user. Otherwise set `BETTERCODE_SERVER_BROWSER_SANDBOX=0` in the Better server's environment and restart the server; this disables Chrome's sandbox. Manual: `BETTERCODE_SERVER_BROWSER_SANDBOX=0 better serve`. Systemd: add `Environment=BETTERCODE_SERVER_BROWSER_SANDBOX=0` under `[Service]`, reload systemd, then restart the service. `better browser setup` cannot fix root sandboxing.";
   }
 }
 

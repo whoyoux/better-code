@@ -1,6 +1,6 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 // A valid ODS whose only cell is typed time with no optional <text:p> display paragraph.
 const TIME_ONLY_ODS =
@@ -9,12 +9,12 @@ const TIME_ONLY_ODS =
 test(
   "An ODS time cell without a display paragraph shows its value",
   WEB,
-  async ({ nowo, app, screen }) => {
-    const project = await nowo.project("demo", {
+  async ({ better, app, screen }) => {
+    const project = await better.project("demo", {
       "shifts.ods": Buffer.from(TIME_ONLY_ODS, "base64"),
     });
-    const thread = await nowo.thread({ project, title: "Shifts", messages: ["Start"] });
-    await nowo.open(thread);
+    const thread = await better.thread({ project, title: "Shifts", messages: ["Start"] });
+    await better.open(thread);
 
     await screen.getByRole("button", "Toggle right panel").tap();
     await screen.getByRole("button", "Files F").tap();

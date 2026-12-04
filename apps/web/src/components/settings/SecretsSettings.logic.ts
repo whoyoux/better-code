@@ -8,9 +8,9 @@ import {
   SimlockDeviceHostConfig,
   TextGeneratorConfig,
   UsageLimitSourceConfig,
-} from "@nowo-code-xd/contracts";
-import { getProviderClient } from "@nowo-code-xd/client-runtime/provider-clients";
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
+} from "@better-code/contracts";
+import { getProviderClient } from "@better-code/client-runtime/provider-clients";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";

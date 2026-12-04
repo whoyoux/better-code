@@ -1,4 +1,4 @@
-import type { DatabaseMigrationProgress as Progress } from "@nowo-code-xd/contracts";
+import type { DatabaseMigrationProgress as Progress } from "@better-code/contracts";
 import * as Context from "effect/Context";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
@@ -7,7 +7,7 @@ import * as Effect from "effect/Effect";
 export class DatabaseMigrationProgress extends Context.Service<
   DatabaseMigrationProgress,
   { readonly current: Ref.Ref<Progress | null> }
->()("nowo/persistence/DatabaseMigrationProgress") {}
+>()("better-code/persistence/DatabaseMigrationProgress") {}
 
 export const layer = Layer.effect(
   DatabaseMigrationProgress,

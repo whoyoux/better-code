@@ -15,12 +15,12 @@ import {
   type IssueState,
   type IssueViewerPermissions,
   type StandaloneIssueTrackerDescriptor,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type {
   IssueTrackerError,
   StandaloneIssueTrackerApi,
   TrackerIssueSummary,
-} from "@nowo-code-xd/source-control-core/server/IssueTracker";
+} from "@better-code/source-control-core/server/IssueTracker";
 
 import { adfToMarkdown, hasUnwritableContent, markdownToAdf } from "./adf.ts";
 import * as JiraApi from "./JiraApi.ts";

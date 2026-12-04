@@ -1,5 +1,5 @@
-import { MISSING_FILE_ACCESS_MESSAGE } from "@nowo-code-xd/client-runtime/state/assets";
-import { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
+import { MISSING_FILE_ACCESS_MESSAGE } from "@better-code/client-runtime/state/assets";
+import { EnvironmentId, ThreadId } from "@better-code/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { type ReactElement } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
@@ -15,7 +15,7 @@ import {
   useRightPanelStore,
 } from "../rightPanelStore";
 import type { MarkdownExtensions } from "../markdown/wordsHast";
-import { setMarkdownTaskChecked } from "@nowo-code-xd/shared/markdownTaskEdits";
+import { setMarkdownTaskChecked } from "@better-code/shared/markdownTaskEdits";
 import { HostImageUrlContext } from "./chat/hostImageUrl";
 import { getSyntaxHighlighterPromise } from "~/lib/syntaxHighlighting";
 
@@ -79,7 +79,7 @@ vi.mock(import("../state/server"), async (original) => {
   };
 });
 vi.mock(import("../state/session"), async (original) => {
-  const { AuthStandardClientScopes } = await import("@nowo-code-xd/contracts");
+  const { AuthStandardClientScopes } = await import("@better-code/contracts");
   const granted = new Set<string>(AuthStandardClientScopes);
   const hasScope = (environmentId: unknown, scope: string) =>
     environmentId !== null && granted.has(scope);
@@ -448,7 +448,7 @@ describe("ChatMarkdown favicon privacy", () => {
     }
     await rerender(markdown("https://example.com"));
     expect(container.querySelectorAll("img")).toHaveLength(1);
-    await rerender(markdown("https://github.com/whoyoux/nowo-code-xd/pull/1"));
+    await rerender(markdown("https://github.com/whoyoux/better-code/pull/1"));
     expect(container.querySelectorAll("img")).toHaveLength(0);
     expect(container.querySelector("a svg")).not.toBeNull();
   });

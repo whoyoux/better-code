@@ -1,17 +1,17 @@
-import { writeFakeCli } from "@nowo-code-xd/provider-testing/fakeCli";
+import { writeFakeCli } from "@better-code/provider-testing/fakeCli";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./nowo.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 test(
   "A confirmed push checks for commits on the branch it names",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
-    const project = await nowo.project("demo");
+  async ({ better, app, screen, browser }) => {
+    const project = await better.project("demo");
     const remote = `${project}/../remote.git`;
     const realGit = (await runPromise(run("sh", ["-c", "command -v git"]))).stdout.trim();
     const git = async (...args: string[]) =>
@@ -35,12 +35,12 @@ test(
     );
 
     const input = { project, title: "Push work", messages: ["Start"] };
-    const thread = await nowo.thread({ ...input, model: "default" }).catch((error: unknown) => {
+    const thread = await better.thread({ ...input, model: "default" }).catch((error: unknown) => {
       if (!String(error).includes("Model default is not advertised by provider devReplay."))
         throw error;
-      return nowo.thread(input);
+      return better.thread(input);
     });
-    await nowo.open(thread);
+    await better.open(thread);
     await screen.getByRole("button", "Git action options").tap();
     await screen.getByRole("menuitem", "Push", { exact: true }).tap();
     const confirm = screen.getByRole("button", "Push to main", { exact: true });
@@ -48,7 +48,7 @@ test(
 
     // Keep the checkout as main until the push has read its name and is about to count commits.
     const wrapper = writeFakeCli({
-      directory: `${NOWO_HOME}/bin`,
+      directory: `${BETTER_HOME}/bin`,
       name: "git",
       source: `
       import { spawnSync } from "node:child_process";
@@ -56,7 +56,7 @@ test(
       const git = ${JSON.stringify(realGit)};
       const args = process.argv.slice(2);
       if (process.cwd() === ${JSON.stringify(project)} && args.slice(0, 3).join(" ") === "rev-list --left-right --count") {
-        unlinkSync(${JSON.stringify(`${NOWO_HOME}/bin/git`)});
+        unlinkSync(${JSON.stringify(`${BETTER_HOME}/bin/git`)});
         const moved = spawnSync(git, ["switch", "--quiet", "feature"], { stdio: "inherit" });
         if (moved.status !== 0) process.exit(1);
       }

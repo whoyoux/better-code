@@ -1,24 +1,24 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@nowo-code-xd/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@better-code/contracts";
 import { expect } from "e2e";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./better.ts";
 
 test(
   "Usage counts Pi history in a session directory ending in an escaped space",
   WEB,
-  async ({ nowo, app, screen }) => {
-    const project = await nowo.project("demo");
+  async ({ better, app, screen }) => {
+    const project = await better.project("demo");
     await runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const sessionDir = path.join(NOWO_HOME, "pi-history ");
-        const controlDir = path.join(NOWO_HOME, "pi-terminal-history");
+        const sessionDir = path.join(BETTER_HOME, "pi-history ");
+        const controlDir = path.join(BETTER_HOME, "pi-terminal-history");
         const timestamp = DateTime.formatIso(yield* DateTime.now);
         for (const [dir, model] of [
           [sessionDir, "claude-sonnet-4-5"],
@@ -46,7 +46,7 @@ test(
               .join("\n") + "\n",
           );
         }
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl ?? "");
         yield* client["server.updateSettings"]({
           patch: {},
           providerInstanceMutation: {
@@ -57,7 +57,7 @@ test(
               enabled: true,
               usageAccess: "allowed",
               config: {
-                binaryPath: path.join(NOWO_HOME, "bin", "no-model"),
+                binaryPath: path.join(BETTER_HOME, "bin", "no-model"),
                 launchArgs: "--session-dir " + sessionDir.replaceAll(" ", "\\ "),
               },
               environment: [
@@ -69,7 +69,7 @@ test(
       }).pipe(Effect.scoped),
     );
 
-    await nowo.open("/");
+    await better.open("/");
     await screen.getByRole("button", "Usage", { exact: true }).tap();
     const usage = screen.getByRole("dialog", "Usage");
     await usage.getByRole("button", "Tokens", { exact: true }).tap();

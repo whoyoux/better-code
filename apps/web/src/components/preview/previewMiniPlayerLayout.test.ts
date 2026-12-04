@@ -1,4 +1,4 @@
-import { FILL_PREVIEW_VIEWPORT } from "@nowo-code-xd/contracts";
+import { FILL_PREVIEW_VIEWPORT } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

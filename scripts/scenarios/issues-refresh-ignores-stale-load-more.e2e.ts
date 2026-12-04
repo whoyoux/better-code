@@ -4,16 +4,16 @@ import type {
   IssueListResult,
   IssueTrackerKind,
   ProjectId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "A late Load more response does not restore rows removed by Refresh",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    await nowo.project("demo");
+  async ({ better, app, browser, screen }) => {
+    await better.project("demo");
     await browser.addInitScript(() => {
       const cursorKey = "github.com example/demo";
       let refreshed = false;
@@ -98,7 +98,7 @@ test(
       };
     });
 
-    await nowo.open("/issues");
+    await better.open("/issues");
     const loadMore = screen.getByRole("button", "Load more", { exact: true });
     await loadMore.tap();
     await screen.getByText("Older issue", { exact: true }).waitFor();

@@ -1,4 +1,4 @@
-import type { ProviderOptionDescriptor } from "@nowo-code-xd/contracts";
+import type { ProviderOptionDescriptor } from "@better-code/contracts";
 import { ZapIcon } from "lucide-react";
 
 import type { ComposerControlSize } from "./ComposerControl";

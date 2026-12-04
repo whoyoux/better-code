@@ -1,4 +1,4 @@
-import { normalizeSearchQuery, scoreQueryMatch } from "@nowo-code-xd/shared/searchRanking";
+import { normalizeSearchQuery, scoreQueryMatch } from "@better-code/shared/searchRanking";
 
 export type ModelPickerSearchableModel = {
   driverKind: string;

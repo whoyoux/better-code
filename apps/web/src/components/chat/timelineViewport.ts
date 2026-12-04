@@ -1,4 +1,4 @@
-import { readHtmlRenderContentHeight } from "@nowo-code-xd/shared/htmlRender";
+import { readHtmlRenderContentHeight } from "@better-code/shared/htmlRender";
 
 import { isInSideChatPane } from "../../lib/sideChatPane";
 import { registerCommands } from "../../shortcuts/dispatcher";

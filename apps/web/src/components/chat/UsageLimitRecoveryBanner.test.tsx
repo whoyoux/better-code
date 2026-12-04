@@ -1,5 +1,5 @@
-import { RunId } from "@nowo-code-xd/contracts";
-import type { TimestampFormat } from "@nowo-code-xd/contracts/settings";
+import { RunId } from "@better-code/contracts";
+import type { TimestampFormat } from "@better-code/contracts/settings";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { usageLimitRecoveryBannerItem } from "./UsageLimitRecoveryBanner";

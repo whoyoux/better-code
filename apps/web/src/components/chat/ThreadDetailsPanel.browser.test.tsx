@@ -1,4 +1,4 @@
-import { scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
+import { scopeProjectRef } from "@better-code/client-runtime/environment";
 import {
   AuthSourceControlWriteScope,
   EnvironmentId,
@@ -8,13 +8,13 @@ import {
   type ScopedThreadRef,
   type ThreadPullRequestLink,
   type VcsRef,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 
-const SCRATCH_ROOT = "/home/user/.nowocodexd/scratch";
+const SCRATCH_ROOT = "/home/user/.bettercode/scratch";
 
 const state = vi.hoisted(() => ({
   workspaceRoot: "",
@@ -26,8 +26,8 @@ const state = vi.hoisted(() => ({
   refsAtom: null as unknown,
 }));
 
-// The read of nowocodexd.json is a cache: a re-read is the only way to see what is on disk now.
-const nowoFile = vi.hoisted(() => ({
+// The read of bettercode.json is a cache: a re-read is the only way to see what is on disk now.
+const betterFile = vi.hoisted(() => ({
   disk: "",
   cached: "",
   listeners: new Set<() => void>(),
@@ -41,17 +41,17 @@ vi.mock(import("~/components/files/projectFilesQueryState"), async (importOrigin
     useProjectFileQuery: ((_environmentId: unknown, _cwd: string, relativePath: string | null) => {
       const contents = useSyncExternalStore(
         (listener) => {
-          nowoFile.listeners.add(listener);
-          return () => nowoFile.listeners.delete(listener);
+          betterFile.listeners.add(listener);
+          return () => betterFile.listeners.delete(listener);
         },
-        () => nowoFile.cached,
+        () => betterFile.cached,
       );
       const refresh = () => {
-        nowoFile.cached = nowoFile.disk;
-        for (const listener of nowoFile.listeners) listener();
+        betterFile.cached = betterFile.disk;
+        for (const listener of betterFile.listeners) listener();
       };
       const data =
-        relativePath === "nowocodexd.json" && contents !== ""
+        relativePath === "bettercode.json" && contents !== ""
           ? { relativePath, contents, byteLength: contents.length, truncated: false }
           : null;
       return {
@@ -121,7 +121,7 @@ vi.mock(import("~/state/session"), async (importOriginal) => {
         policy: "remote-reachable",
         bootstrapMethods: ["one-time-token"],
         sessionMethods: ["bearer-access-token"],
-        sessionCookieName: "nowo_session",
+        sessionCookieName: "better_session",
       },
     } as const satisfies AuthSessionState),
   );
@@ -186,9 +186,9 @@ const container = { width: 1200, height: 800 };
 const placement = { x: 908, y: 0, right: 12, width: 280, height: 400 } as const;
 const linkedPullRequest: ThreadPullRequestLink = {
   host: "github.com",
-  repository: "whoyoux/nowo-code-xd",
+  repository: "whoyoux/better-code",
   number: 27513,
-  url: "https://github.com/whoyoux/nowo-code-xd/pull/27513",
+  url: "https://github.com/whoyoux/better-code/pull/27513",
   source: "manual",
   linkedAt: "2026-10-30T00:00:00.000Z",
   snapshot: null,
@@ -397,12 +397,12 @@ it("offers no Initialize Git before the server config says where No project live
     .not.toBeInTheDocument();
 });
 
-it("lists the nowocodexd.json actions on disk when the actions menu opens again after the file changed", async () => {
+it("lists the bettercode.json actions on disk when the actions menu opens again after the file changed", async () => {
   using fixture = setup({ workspaceRoot: "/work/plain", folder: "/work/plain" });
-  const nowoJson = (name: string) =>
+  const betterJson = (name: string) =>
     JSON.stringify({ scripts: [{ name, command: `npm run dev -- --port ${name.slice(-4)}` }] });
-  nowoFile.disk = nowoJson("Dev 4100");
-  nowoFile.cached = nowoFile.disk;
+  betterFile.disk = betterJson("Dev 4100");
+  betterFile.cached = betterFile.disk;
   await using _screen = await render(<Panel fixture={fixture} withScripts />);
 
   const chooser = page.getByRole("button", { name: "Choose project action" });
@@ -411,24 +411,24 @@ it("lists the nowocodexd.json actions on disk when the actions menu opens again 
   await chooser.click();
   await expect.element(page.getByRole("menu")).not.toBeInTheDocument();
 
-  // A setup hook rewrites this checkout's nowocodexd.json outside Nowo Code.
-  nowoFile.disk = nowoJson("Dev 4200");
+  // A setup hook rewrites this checkout's bettercode.json outside Better Code.
+  betterFile.disk = betterJson("Dev 4200");
 
   await chooser.click();
   await expect.element(page.getByRole("menuitem", { name: /Dev 4200/ })).toBeVisible();
 });
 
 it("updates the draft base branch instead of checking out a previous worktree when forceNewWorktree is set", async () => {
-  const worktreePath = "/work/repo/.nowocodexd/worktrees/prev";
+  const worktreePath = "/work/repo/.bettercode/worktrees/prev";
   const draftId = DraftId.make("multi-model-draft");
   using fixture = setup({
     workspaceRoot: "/work/repo",
     folder: worktreePath,
     hasServerThread: false,
     repo: {
-      currentBranch: "nowo/previous",
+      currentBranch: "better/previous",
       refs: [
-        { name: "nowo/previous", current: true, isDefault: false, worktreePath },
+        { name: "better/previous", current: true, isDefault: false, worktreePath },
         { name: "feature", current: false, isDefault: false, worktreePath: null },
         { name: "main", current: false, isDefault: true, worktreePath: "/work/repo" },
       ],
@@ -441,7 +441,7 @@ it("updates the draft base branch instead of checking out a previous worktree wh
     draftId,
   );
   store.setDraftThreadContext(draftId, {
-    branch: "nowo/previous",
+    branch: "better/previous",
     worktreePath,
     envMode: "worktree",
   });
@@ -459,7 +459,7 @@ it("updates the draft base branch instead of checking out a previous worktree wh
   );
 
   const branchTrigger = page.getByRole("combobox", { name: /^Branch:/ });
-  await expect.element(branchTrigger).toHaveAccessibleName("Branch: From nowo/previous");
+  await expect.element(branchTrigger).toHaveAccessibleName("Branch: From better/previous");
   await branchTrigger.click();
   await page.getByRole("option", { name: "feature", exact: true }).click();
 

@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@nowo-code-xd/contracts";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
+import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@better-code/contracts";
 import { useState } from "react";
 
 function toThreadRef(

@@ -1,9 +1,9 @@
 import { m } from "../i18n/messages";
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import { squashAtomCommandFailure } from "@nowo-code-xd/client-runtime/state/runtime";
-import { ProviderInstanceId, type ThreadId } from "@nowo-code-xd/contracts";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
+import { squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
+import { ProviderInstanceId, type ThreadId } from "@better-code/contracts";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { useEffect, useEffectEvent, useState } from "react";
 import { T, useGT, Var } from "gt-react";
@@ -24,7 +24,7 @@ const DEV_REPLAY_INSTANCE_ID = ProviderInstanceId.make("devReplay");
 
 /**
  * Starts free replay threads on the primary environment in dev builds. Ctrl+Alt+Shift+R
- * opens a picker, and `window.nowodev.replay(scenario)` does the same from the console.
+ * opens a picker, and `window.betterdev.replay(scenario)` does the same from the console.
  */
 export function DevReplayHost() {
   const gt = useGT();
@@ -92,9 +92,9 @@ export function DevReplayHost() {
   const replayFromConsole = useEffectEvent(replay);
   const listScenarios = useEffectEvent(() => scenarios.map((scenario) => scenario.slug));
 
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- exposes the console API on window and listens for the hidden window hotkey
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- exposes the console API on window and listens for the hidden window hotkey
   useEffect(() => {
-    window.nowodev = {
+    window.betterdev = {
       replayScenarios: () => listScenarios(),
       replay: (scenario) => replayFromConsole(scenario),
     };
@@ -107,7 +107,7 @@ export function DevReplayHost() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      delete window.nowodev;
+      delete window.betterdev;
       window.removeEventListener("keydown", onKeyDown);
     };
   }, []);

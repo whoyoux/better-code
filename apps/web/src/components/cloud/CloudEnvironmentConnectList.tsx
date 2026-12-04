@@ -2,7 +2,7 @@ import {
   errorDisplayMessage,
   findErrorTraceId,
   thrownErrorMessage,
-} from "@nowo-code-xd/client-runtime/errors";
+} from "@better-code/client-runtime/errors";
 import {
   connectionErrorText,
   type ConnectionTarget,
@@ -10,22 +10,22 @@ import {
   RelayConnectionRegistration,
   RelayConnectionTarget,
   orchestrationProtocolCompatibilityError,
-} from "@nowo-code-xd/client-runtime/connection";
-import { relayOfflineReasonMessage } from "@nowo-code-xd/client-runtime/relay";
+} from "@better-code/client-runtime/connection";
+import { relayOfflineReasonMessage } from "@better-code/client-runtime/relay";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import {
   type EnvironmentId,
   resolveEnvironmentMachineKind,
   type ServerConfig,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type {
   RelayClientEnvironmentRecord,
   RelayEnvironmentStatusResponse,
-} from "@nowo-code-xd/contracts/relay";
+} from "@better-code/contracts/relay";
 import * as Option from "effect/Option";
 import { T, useGT, useMessages } from "gt-react";
 import { type ReactNode, useEffect, useEffectEvent, useState } from "react";
@@ -146,7 +146,7 @@ export function CloudEnvironmentConnectRows({
       .map((environment) => environment.environmentId),
   );
 
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- fetches relay discovery when its inputs change, unless hidden polling covers it, and reports readiness
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- fetches relay discovery when its inputs change, unless hidden polling covers it, and reports readiness
   useEffect(() => {
     let active = true;
     // A single row belongs to a view that already listed the machines; listing again empties it.
@@ -179,11 +179,11 @@ export function CloudEnvironmentConnectRows({
       toastManager.add({
         type: "success",
         title: savedWithoutRelay.has(environment.environmentId)
-          ? gt`Nowo Connect route added`
+          ? gt`Better Connect route added`
           : gt`Environment added`,
         description: savedWithoutRelay.has(environment.environmentId)
-          ? gt`${{ environment: environment.label }} falls back to Nowo Connect when its other routes are unreachable.`
-          : gt`Connecting to ${{ environment: environment.label }} through Nowo Connect.`,
+          ? gt`${{ environment: environment.label }} falls back to Better Connect when its other routes are unreachable.`
+          : gt`Connecting to ${{ environment: environment.label }} through Better Connect.`,
       });
       return true;
     }
@@ -192,9 +192,9 @@ export function CloudEnvironmentConnectRows({
     }
     const cause = squashAtomCommandFailure(result);
     const message =
-      thrownErrorMessage(cause, m) ?? gt`Could not connect the Nowo Connect environment.`;
+      thrownErrorMessage(cause, m) ?? gt`Could not connect the Better Connect environment.`;
     const traceId = findErrorTraceId(cause);
-    console.error("[nowo-connect] Could not connect environment", { message, traceId, cause });
+    console.error("[better-connect] Could not connect environment", { message, traceId, cause });
     toastManager.add({
       type: "error",
       title: gt`Could not connect environment`,
@@ -211,7 +211,7 @@ export function CloudEnvironmentConnectRows({
     return false;
   };
 
-  // Omit machines saved over other routes; onboarding selection must not add a Nowo Connect route.
+  // Omit machines saved over other routes; onboarding selection must not add a Better Connect route.
   const isVisibleEnvironment = (environmentId: EnvironmentId) =>
     (only === undefined || environmentId === only) &&
     environmentId !== primaryEnvironmentId &&
@@ -248,7 +248,7 @@ export function CloudEnvironmentConnectRows({
       }
     },
   );
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- auto-selects newly discovered machines from the discovery store and starts their relay connections
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- auto-selects newly discovered machines from the discovery store and starts their relay connections
   useEffect(() => {
     // oxlint-disable-next-line react/set-state-in-effect -- Discovery results arrive from an external store and auto-selection starts relay connections, which mark themselves connecting.
     selectNewComputers(environmentsState.environments);
@@ -258,7 +258,7 @@ export function CloudEnvironmentConnectRows({
   const shouldRefreshWhileEmpty =
     refreshWhileEmpty && visibleEnvironments.length === 0 && !environmentsState.offline;
 
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- polls relay discovery on a timer, focus and visibility change while no machine is found
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- polls relay discovery on a timer, focus and visibility change while no machine is found
   useEffect(() => {
     if (!shouldRefreshWhileEmpty) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -316,7 +316,7 @@ export function CloudEnvironmentConnectRows({
       return (
         <div className={ITEM_ROW_CLASSNAME}>
           <p className="text-sm font-medium text-destructive">
-            <T>Could not load Nowo Connect environments</T>
+            <T>Could not load Better Connect environments</T>
           </p>
           <p className="mt-1 text-xs text-muted-foreground">{discoveryProblem}</p>
           <Button
@@ -379,23 +379,23 @@ export function CloudEnvironmentConnectRows({
             ? "bg-warning"
             : "bg-muted-foreground/35";
     const notAdded = savedWithoutRelay.has(environment.environmentId)
-      ? gt`Saved without Nowo Connect`
+      ? gt`Saved without Better Connect`
       : gt`Not added`;
     const statusText =
       unsupported && !savedEnvironment
-        ? `Nowo Connect · ${notAdded} · ${gt`Client not supported`}`
+        ? `Better Connect · ${notAdded} · ${gt`Client not supported`}`
         : offlineReason !== null
           ? offlineReason
           : savedConnection
             ? savedConnection.statusText
             : availability === "online"
-              ? `Nowo Connect · ${notAdded} · ${gt`Relay online`}`
+              ? `Better Connect · ${notAdded} · ${gt`Relay online`}`
               : availability === "offline"
-                ? `Nowo Connect · ${notAdded} · ${gt`Relay offline`}`
+                ? `Better Connect · ${notAdded} · ${gt`Relay offline`}`
                 : availability === "checking"
-                  ? `Nowo Connect · ${notAdded} · ${gt`Checking relay status…`}`
+                  ? `Better Connect · ${notAdded} · ${gt`Checking relay status…`}`
                   : (errorDisplayMessage(Option.getOrNull(error), m) ??
-                    `Nowo Connect · ${notAdded} · ${gt`Relay status unavailable`}`);
+                    `Better Connect · ${notAdded} · ${gt`Relay status unavailable`}`);
     if (selection) {
       return (
         <label

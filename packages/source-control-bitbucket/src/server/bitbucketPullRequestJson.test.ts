@@ -1,4 +1,4 @@
-import { PullRequestReviewThread } from "@nowo-code-xd/contracts";
+import { PullRequestReviewThread } from "@better-code/contracts";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vite-plus/test";

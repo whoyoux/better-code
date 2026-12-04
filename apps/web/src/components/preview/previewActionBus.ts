@@ -9,7 +9,7 @@ export type PreviewAction =
   | "reset-zoom"
   | "find";
 
-const EVENT_NAME = "nowocodexd:preview-action";
+const EVENT_NAME = "bettercode:preview-action";
 
 export function dispatchPreviewAction(action: PreviewAction): void {
   if (typeof window === "undefined") return;

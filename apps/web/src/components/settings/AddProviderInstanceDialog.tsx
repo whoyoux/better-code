@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 
@@ -10,9 +10,9 @@ import type { MessageResolver } from "../../i18n/messages";
 import {
   deriveAvailableInstanceId,
   deriveInstanceId,
-} from "@nowo-code-xd/client-runtime/provider-instance-ids";
-import { squashAtomCommandFailure } from "@nowo-code-xd/client-runtime/state/runtime";
-import type { ProviderClientDefinition } from "@nowo-code-xd/provider-core/client";
+} from "@better-code/client-runtime/provider-instance-ids";
+import { squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
+import type { ProviderClientDefinition } from "@better-code/provider-core/client";
 import {
   type AcpRegistrySearchAgent,
   AuthProvidersManageScope,
@@ -22,7 +22,7 @@ import {
   type ProviderInstanceConfig,
   type ProviderInstanceEnvironmentVariable,
   isManagedDriverAllowed,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import {
   useEnvironmentSettings,

@@ -2,7 +2,7 @@
 // The DOM lib types the functions this scenario runs in the page.
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 const sections = (name: string) =>
   Array.from(
@@ -14,15 +14,15 @@ const sections = (name: string) =>
 test(
   "Rendered Markdown returns to where each file was being read",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("reading", {
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("reading", {
       "long.md": sections("Long"),
       "other.md": sections("Other"),
     });
     const message =
       'See :codex-file-citation{path="long.md"} and :codex-file-citation{path="other.md"}';
-    const first = await nowo.thread({ project, title: "First reading", messages: [message] });
-    await nowo.thread({ project, title: "Second reading", messages: [message] });
+    const first = await better.thread({ project, title: "First reading", messages: [message] });
+    await better.thread({ project, title: "Second reading", messages: [message] });
 
     /** The first heading at or below the top of the rendered Markdown scroller. */
     const reading = () =>
@@ -49,7 +49,7 @@ test(
     };
     const expandMessage = () => screen.getByRole("button", /^Agent See/).tap();
 
-    await nowo.open(first);
+    await better.open(first);
     await expandMessage();
     await openFile("long.md");
     await screen.getByRole("button", "Show rendered markdown").tap();

@@ -3,8 +3,8 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./better.ts";
 
 declare global {
   interface Window {
@@ -17,15 +17,15 @@ declare global {
 
 const definition = (
   name: string,
-) => `export default Nowo.workflow("${name}", { version: 1, payload: Schema.Struct({}) },
+) => `export default Better.workflow("${name}", { version: 1, payload: Schema.Struct({}) },
   Effect.fn(function* () { return "${name}"; }));
 `;
 
 test(
   "Deleting one workflow file leaves the next file open",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    await nowo.project("demo");
+  async ({ better, app, browser, screen }) => {
+    await better.project("demo");
     let previous: boolean | undefined;
     await using _cleanup = {
       [Symbol.asyncDispose]: () =>
@@ -33,10 +33,10 @@ test(
           Effect.gen(function* () {
             const fs = yield* FileSystem.FileSystem;
             for (const name of ["archive", "release"]) {
-              yield* fs.remove(`${NOWO_HOME}/workflows/${name}.ts`, { force: true });
+              yield* fs.remove(`${BETTER_HOME}/workflows/${name}.ts`, { force: true });
             }
             if (previous === undefined) return;
-            const client = yield* rpcClient(NOWO_HOME, app.baseUrl ?? "");
+            const client = yield* rpcClient(BETTER_HOME, app.baseUrl ?? "");
             yield* client["server.updateSettings"]({ patch: { workflowsEnabled: previous } });
           }).pipe(Effect.scoped),
         ),
@@ -44,11 +44,11 @@ test(
     await runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        yield* fs.makeDirectory(`${NOWO_HOME}/workflows`, { recursive: true });
+        yield* fs.makeDirectory(`${BETTER_HOME}/workflows`, { recursive: true });
         for (const name of ["archive", "release"]) {
-          yield* fs.writeFileString(`${NOWO_HOME}/workflows/${name}.ts`, definition(name));
+          yield* fs.writeFileString(`${BETTER_HOME}/workflows/${name}.ts`, definition(name));
         }
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl ?? "");
         previous = (yield* client["server.getSettings"]({})).workflowsEnabled;
         yield* client["server.updateSettings"]({ patch: { workflowsEnabled: true } });
       }).pipe(Effect.scoped),
@@ -82,7 +82,7 @@ test(
       };
     });
 
-    await nowo.open("/workflows?definitions=true&file=archive.ts");
+    await better.open("/workflows?definitions=true&file=archive.ts");
     await screen.getByRole("button", "Delete", { exact: true }).tap();
     await screen.getByRole("alertdialog").getByRole("button", "Confirm", { exact: true }).tap();
     await browser.evaluate(() => window.pendingWorkflowDelete.requested.then(() => null));
@@ -93,7 +93,7 @@ test(
     const result = await browser.evaluate(() => window.pendingWorkflowDelete.release());
     if (result !== "Success") throw new Error(`The delete returned ${result}`);
     const archiveExists = FileSystem.FileSystem.use((fs) =>
-      fs.exists(`${NOWO_HOME}/workflows/archive.ts`),
+      fs.exists(`${BETTER_HOME}/workflows/archive.ts`),
     );
     if (await runPromise(archiveExists)) throw new Error("archive.ts was not deleted");
     // A change on disk after the delete reached the client: once the open editor shows it, the
@@ -102,7 +102,7 @@ test(
     await runPromise(
       FileSystem.FileSystem.use((fs) =>
         fs.writeFileString(
-          `${NOWO_HOME}/workflows/release.ts`,
+          `${BETTER_HOME}/workflows/release.ts`,
           `${definition("release")}${marker}\n`,
         ),
       ),

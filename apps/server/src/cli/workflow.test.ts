@@ -1,9 +1,9 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { AuthSessionId, type WorkflowRun } from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as NetService from "@nowo-code-xd/shared/Net";
+import { AuthSessionId, type WorkflowRun } from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as NetService from "@better-code/shared/Net";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -64,7 +64,7 @@ const makeRun = (status: WorkflowRun["status"]): WorkflowRun => ({
   endedAt: ["running", "waiting", "paused"].includes(status) ? null : "2026-11-20T00:00:00.000Z",
 });
 
-/** Runs `nowo workflow <args>` against a live-looking server whose nowo_workflow is `call`. */
+/** Runs `better workflow <args>` against a live-looking server whose better_workflow is `call`. */
 const runCli = (
   args: ReadonlyArray<string>,
   call: McpBridge.McpToolSession["call"] = () => Effect.die("no tool call expected"),
@@ -73,7 +73,7 @@ const runCli = (
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-workflow-cli-" });
+    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "better-workflow-cli-" });
     yield* persistServerRuntimeState({
       path: path.join(baseDir, "userdata", "server-runtime.json"),
       state: yield* makePersistedServerRuntimeState({
@@ -108,7 +108,7 @@ const runCli = (
         NodeServices.layer,
         NodeCrypto.layer,
         NetService.layer,
-        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { NOWOCODEXD_PORT: "3773" } })),
+        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { BETTERCODE_PORT: "3773" } })),
       ),
     ),
   );
@@ -158,7 +158,7 @@ it.effect("reports what the server refused instead of calling it unreachable", (
     const refused = yield* runCli(["start", "review", "--key", "r1"], () =>
       Effect.fail(
         new McpBridge.AcpMcpBridgeError({
-          message: "Nowo Code MCP tools/call failed.",
+          message: "Better Code MCP tools/call failed.",
           rpcError: {
             code: -32602,
             message: 'Expected a non-blank string\n  at ["idempotencyKey"]',
@@ -207,12 +207,12 @@ it.effect("signal from an agent's shell answers in the name of the agent's threa
     const answer = ["signal", '{"choice":"Ship"}', "--run", "run-1", "--wait", "approve"];
     const delivered = Effect.succeed({ structuredContent: { delivery: "delivered" } });
     const read = (tool: string) =>
-      tool === "nowo_thread_read"
+      tool === "better_thread_read"
         ? Effect.succeed({ structuredContent: { thread: { title: "Release reviewer agent" } } })
         : delivered;
 
     sessionLabels.length = 0;
-    const fromThread = yield* runCli(answer, read, { NOWOCODEXD_THREAD_ID: "thread-7" });
+    const fromThread = yield* runCli(answer, read, { BETTERCODE_THREAD_ID: "thread-7" });
     assert.isUndefined(fromThread.error);
     assert.deepStrictEqual(fromThread.calls.at(0), { threadId: "thread-7", limit: 1, runLimit: 1 });
     assert.strictEqual(sessionLabels.at(-1), "Release reviewer agent");
@@ -220,9 +220,9 @@ it.effect("signal from an agent's shell answers in the name of the agent's threa
     // A thread it cannot read, or no thread at all, answers as the command.
     for (const [env, call] of [
       [
-        { NOWOCODEXD_THREAD_ID: "gone" },
+        { BETTERCODE_THREAD_ID: "gone" },
         (tool: string) =>
-          tool === "nowo_thread_read"
+          tool === "better_thread_read"
             ? Effect.fail(new McpBridge.AcpMcpBridgeError({ message: "Thread not found." }))
             : delivered,
       ],
@@ -231,7 +231,7 @@ it.effect("signal from an agent's shell answers in the name of the agent's threa
       sessionLabels.length = 0;
       const { error } = yield* runCli(answer, call, env);
       assert.isUndefined(error);
-      assert.strictEqual(sessionLabels.at(-1), "nowo workflow signal");
+      assert.strictEqual(sessionLabels.at(-1), "better workflow signal");
     }
   }),
 );

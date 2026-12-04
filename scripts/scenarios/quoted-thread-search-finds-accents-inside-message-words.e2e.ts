@@ -1,20 +1,20 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Quoted search finds messages with a decomposed accent inside a word",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
-    await nowo.open("/");
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
+    await better.open("/");
     await screen.getByRole("button", "New thread in demo", { exact: true }).first().waitFor();
     for (const [title, message] of [
       ["First notes", "résumé draft"],
       ["Second notes", "re\u0301sume\u0301 draft"],
     ] as const) {
-      const thread = await nowo.thread({ project, title, messages: ["Start"] });
-      await nowo.open(thread);
+      const thread = await better.thread({ project, title, messages: ["Start"] });
+      await better.open(thread);
       await screen.getByText("first fixture turn complete").waitFor();
       const composer = screen.getByRole("textbox");
       await composer.fill(message);

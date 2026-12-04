@@ -1,11 +1,11 @@
 import type { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card";
-import { isAtomCommandInterrupted } from "@nowo-code-xd/client-runtime/state/runtime";
+import { isAtomCommandInterrupted } from "@better-code/client-runtime/state/runtime";
 import { T, useMessages, Var } from "gt-react";
 import {
   parsePullRequestAnchor,
   pullRequestLinkCommit,
-} from "@nowo-code-xd/shared/pullRequestAnchor";
-import type { EnvironmentId, PullRequestRef } from "@nowo-code-xd/contracts";
+} from "@better-code/shared/pullRequestAnchor";
+import type { EnvironmentId, PullRequestRef } from "@better-code/contracts";
 import {
   cloneElement,
   useRef,

@@ -1,4 +1,4 @@
-import { EnvironmentId, type ProjectEntry } from "@nowo-code-xd/contracts";
+import { EnvironmentId, type ProjectEntry } from "@better-code/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { commands, page, userEvent } from "vite-plus/test/browser";
 

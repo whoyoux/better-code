@@ -1,4 +1,4 @@
-import type { VcsRef } from "@nowo-code-xd/contracts";
+import type { VcsRef } from "@better-code/contracts";
 
 export interface BaseRefChoice {
   readonly id: string;

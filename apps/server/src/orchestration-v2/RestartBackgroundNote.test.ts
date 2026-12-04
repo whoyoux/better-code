@@ -7,7 +7,7 @@ import {
   RunId,
   type OrchestrationV2Run,
   type OrchestrationV2Subagent,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 
 import {

@@ -1,5 +1,5 @@
-import { scopeProjectRef, scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import { EnvironmentId, MessageId, ProjectId, ThreadId } from "@nowo-code-xd/contracts";
+import { scopeProjectRef, scopeThreadRef } from "@better-code/client-runtime/environment";
+import { EnvironmentId, MessageId, ProjectId, ThreadId } from "@better-code/contracts";
 import { Profiler } from "react";
 import { expect, it, vi } from "vite-plus/test";
 

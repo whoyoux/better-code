@@ -10,11 +10,11 @@ const load = (env: Record<string, string>) =>
   OtelEnvironment.load.pipe(Effect.provide(ConfigProvider.layer(ConfigProvider.fromEnv({ env }))));
 
 const SPEC_OFF =
-  "OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it; set NOWOCODEXD_OTEL_SDK_DISABLED=false to export anyway";
-const NOWO_OFF =
-  "NOWOCODEXD_OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it";
+  "OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it; set BETTERCODE_OTEL_SDK_DISABLED=false to export anyway";
+const BETTER_OFF =
+  "BETTERCODE_OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it";
 const specIgnored = (value: string) =>
-  `OTEL_SDK_DISABLED=${value} was read as false; the OpenTelemetry specification recognizes only the string true, so use OTEL_SDK_DISABLED=true or NOWOCODEXD_OTEL_SDK_DISABLED to say it any other way`;
+  `OTEL_SDK_DISABLED=${value} was read as false; the OpenTelemetry specification recognizes only the string true, so use OTEL_SDK_DISABLED=true or BETTERCODE_OTEL_SDK_DISABLED to say it any other way`;
 
 describe("OtelEnvironment", () => {
   it.effect.each([
@@ -27,23 +27,23 @@ describe("OtelEnvironment", () => {
       warnings: [specIgnored("1")],
     },
     {
-      name: "nowo 1",
-      env: { NOWOCODEXD_OTEL_SDK_DISABLED: "1" },
+      name: "better 1",
+      env: { BETTERCODE_OTEL_SDK_DISABLED: "1" },
       disabled: true,
-      warnings: [NOWO_OFF],
+      warnings: [BETTER_OFF],
     },
     {
-      name: "nowo false overrides spec true",
-      env: { NOWOCODEXD_OTEL_SDK_DISABLED: "false", OTEL_SDK_DISABLED: "true" },
+      name: "better false overrides spec true",
+      env: { BETTERCODE_OTEL_SDK_DISABLED: "false", OTEL_SDK_DISABLED: "true" },
       disabled: false,
       warnings: [],
     },
     {
-      name: "unreadable nowo warns and falls through",
-      env: { NOWOCODEXD_OTEL_SDK_DISABLED: "maybe", OTEL_SDK_DISABLED: "true" },
+      name: "unreadable better warns and falls through",
+      env: { BETTERCODE_OTEL_SDK_DISABLED: "maybe", OTEL_SDK_DISABLED: "true" },
       disabled: true,
       warnings: [
-        "NOWOCODEXD_OTEL_SDK_DISABLED=maybe is not a yes or a no and was ignored",
+        "BETTERCODE_OTEL_SDK_DISABLED=maybe is not a yes or a no and was ignored",
         SPEC_OFF,
       ],
     },
@@ -150,13 +150,13 @@ describe("OtelEnvironment", () => {
       {
         name: "the kill switch wins outright over a valid endpoint",
         env: {
-          NOWOCODEXD_OTEL_SDK_DISABLED: "true",
+          BETTERCODE_OTEL_SDK_DISABLED: "true",
           OTEL_EXPORTER_OTLP_ENDPOINT: "https://collector:4318/base",
         },
         traces: "Unset",
         metrics: "Unset",
         logs: "Unset",
-        warnings: [NOWO_OFF],
+        warnings: [BETTER_OFF],
       },
       {
         name: "an exporter of none turns off only its signal",
@@ -247,9 +247,9 @@ describe("OtelEnvironment", () => {
   );
 
   describe("resolveSignalEndpoint", () => {
-    const nowoExport = {
+    const betterExport = {
       protocol: "http/json",
-      headers: { "x-key": "nowo" },
+      headers: { "x-key": "better" },
       exportIntervalMs: 5_000,
     } as const;
     const withLogs = (logs: OtelEnvironment.OtelSignal, disabled = false) => ({
@@ -265,20 +265,20 @@ describe("OtelEnvironment", () => {
     });
     it.each([
       {
-        name: "NOWOCODEXD_OTLP_*_URL wins over a signal the OTEL variables turned off",
+        name: "BETTERCODE_OTLP_*_URL wins over a signal the OTEL variables turned off",
         otel: withLogs(OtelEnvironment.OtelSignal.Off()),
-        nowoUrl: "http://nowo:4318/v1/logs",
+        betterUrl: "http://better:4318/v1/logs",
         expected: {
-          url: "http://nowo:4318/v1/logs",
-          export: nowoExport,
+          url: "http://better:4318/v1/logs",
+          export: betterExport,
           source: "environment" as const,
-          variable: "NOWOCODEXD_OTLP_LOGS_URL",
+          variable: "BETTERCODE_OTLP_LOGS_URL",
         },
       },
       {
         name: "an OTEL endpoint brings its headers and protocol over the fallback",
         otel: withLogs(otelExport),
-        nowoUrl: " ",
+        betterUrl: " ",
         expected: {
           url: "http://otel:4318/v1/logs",
           export: {
@@ -293,47 +293,47 @@ describe("OtelEnvironment", () => {
       {
         name: "a signal the OTEL variables turned off does not fall through",
         otel: withLogs(OtelEnvironment.OtelSignal.Off()),
-        nowoUrl: undefined,
+        betterUrl: undefined,
         expected: undefined,
       },
       {
         name: "an unset signal takes the first non-blank fallback",
         otel: withLogs(OtelEnvironment.OtelSignal.Unset()),
-        nowoUrl: undefined,
+        betterUrl: undefined,
         expected: {
           url: "http://settings:4318/v1/logs",
-          export: nowoExport,
+          export: betterExport,
           source: "settings" as const,
         },
       },
       {
         name: "a desktop bootstrap URL that differs from the setting wins as the desktop's own",
         otel: withLogs(OtelEnvironment.OtelSignal.Unset()),
-        nowoUrl: undefined,
+        betterUrl: undefined,
         bootstrapUrl: "http://desktop:4318/v1/logs",
         expected: {
           url: "http://desktop:4318/v1/logs",
-          export: nowoExport,
+          export: betterExport,
           source: "bootstrap" as const,
         },
       },
       {
         name: "a desktop bootstrap URL that forwards the setting counts as the setting",
         otel: withLogs(OtelEnvironment.OtelSignal.Unset()),
-        nowoUrl: undefined,
+        betterUrl: undefined,
         bootstrapUrl: " http://settings:4318/v1/logs ",
         expected: {
           url: "http://settings:4318/v1/logs",
-          export: nowoExport,
+          export: betterExport,
           source: "settings" as const,
         },
       },
-    ])("$name", ({ otel, nowoUrl, bootstrapUrl = "", expected }) => {
+    ])("$name", ({ otel, betterUrl, bootstrapUrl = "", expected }) => {
       assert.deepStrictEqual(
         OtelEnvironment.resolveSignalEndpoint(
           otel,
           "logs",
-          { url: nowoUrl, export: nowoExport },
+          { url: betterUrl, export: betterExport },
           { bootstrapUrl, settingsUrl: "http://settings:4318/v1/logs" },
         ),
         expected,
@@ -344,19 +344,19 @@ describe("OtelEnvironment", () => {
   it.effect("an exporter of none keeps the Settings endpoint from re-enabling its signal", () =>
     Effect.gen(function* () {
       const otel = yield* load({ OTEL_LOGS_EXPORTER: "none" });
-      const nowo = {
+      const better = {
         url: undefined,
         export: { protocol: "http/json", headers: undefined, exportIntervalMs: 10_000 },
       } as const;
       assert.strictEqual(
-        OtelEnvironment.resolveSignalEndpoint(otel, "logs", nowo, {
+        OtelEnvironment.resolveSignalEndpoint(otel, "logs", better, {
           bootstrapUrl: undefined,
           settingsUrl: "http://settings:4318/v1/logs",
         }),
         undefined,
       );
       assert.strictEqual(
-        OtelEnvironment.resolveSignalEndpoint(otel, "traces", nowo, {
+        OtelEnvironment.resolveSignalEndpoint(otel, "traces", better, {
           bootstrapUrl: undefined,
           settingsUrl: "http://settings:4318/v1/traces",
         })?.url,
@@ -375,7 +375,7 @@ describe("OtelEnvironment", () => {
           ConfigProvider.fromEnv({ env: { OTEL_RESOURCE_ATTRIBUTES: raw } }),
         );
         const otel = yield* OtelEnvironment.load.pipe(Effect.provide(layerEnv));
-        const resource = yield* OtlpResource.fromConfig({ serviceName: "nowo" }).pipe(
+        const resource = yield* OtlpResource.fromConfig({ serviceName: "better" }).pipe(
           Effect.provide(
             Layer.provide(
               OtelEnvironment.layerResourceAttributes(otel.resourceAttributes),
@@ -408,51 +408,51 @@ describe("isCiEnvironment", () => {
 });
 
 describe("isRelayTracingEnabled", () => {
-  it("turns off for DO_NOT_TRACK, even when Nowo telemetry is on", () => {
+  it("turns off for DO_NOT_TRACK, even when Better telemetry is on", () => {
     assert.isFalse(OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "1" }));
     assert.isFalse(
       OtelEnvironment.isRelayTracingEnabled({
         DO_NOT_TRACK: "true",
-        NOWOCODEXD_TELEMETRY_ENABLED: "1",
+        BETTERCODE_TELEMETRY_ENABLED: "1",
       }),
     );
     assert.isTrue(OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "0" }));
     assert.isTrue(OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "" }));
   });
 
-  it("defaults on and respects the NOWOCODEXD SDK override of the standard kill switch", () => {
+  it("defaults on and respects the BETTERCODE SDK override of the standard kill switch", () => {
     assert.isTrue(OtelEnvironment.isRelayTracingEnabled({}));
     assert.isFalse(OtelEnvironment.isRelayTracingEnabled({ OTEL_SDK_DISABLED: "true" }));
     assert.isTrue(
       OtelEnvironment.isRelayTracingEnabled({
         OTEL_SDK_DISABLED: "true",
-        NOWOCODEXD_OTEL_SDK_DISABLED: "false",
+        BETTERCODE_OTEL_SDK_DISABLED: "false",
       }),
     );
     assert.isFalse(
       OtelEnvironment.isRelayTracingEnabled({
         OTEL_SDK_DISABLED: "false",
-        NOWOCODEXD_OTEL_SDK_DISABLED: "true",
+        BETTERCODE_OTEL_SDK_DISABLED: "true",
       }),
     );
   });
 
-  it("is off on a CI runner unless NOWOCODEXD_TELEMETRY_ENABLED turns it on", () => {
+  it("is off on a CI runner unless BETTERCODE_TELEMETRY_ENABLED turns it on", () => {
     assert.isFalse(OtelEnvironment.isRelayTracingEnabled({ CI: "true" }));
     assert.isFalse(OtelEnvironment.isRelayTracingEnabled({ JENKINS_URL: "https://ci.example" }));
     assert.isTrue(
-      OtelEnvironment.isRelayTracingEnabled({ CI: "true", NOWOCODEXD_TELEMETRY_ENABLED: "true" }),
+      OtelEnvironment.isRelayTracingEnabled({ CI: "true", BETTERCODE_TELEMETRY_ENABLED: "true" }),
     );
     assert.isFalse(
-      OtelEnvironment.isRelayTracingEnabled({ CI: "true", NOWOCODEXD_TELEMETRY_ENABLED: "false" }),
+      OtelEnvironment.isRelayTracingEnabled({ CI: "true", BETTERCODE_TELEMETRY_ENABLED: "false" }),
     );
   });
 
   it.effect("product opt-out beats SDK enable without disabling user-configured tracing", () =>
     Effect.gen(function* () {
       const env = {
-        NOWOCODEXD_TELEMETRY_ENABLED: "false",
-        NOWOCODEXD_OTEL_SDK_DISABLED: "false",
+        BETTERCODE_TELEMETRY_ENABLED: "false",
+        BETTERCODE_OTEL_SDK_DISABLED: "false",
         OTEL_SDK_DISABLED: "true",
         OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: "https://user.example.test/v1/traces",
       };

@@ -1,4 +1,4 @@
-import type { ThreadLinkedPullRequest, ThreadPullRequestLink } from "@nowo-code-xd/contracts";
+import type { ThreadLinkedPullRequest, ThreadPullRequestLink } from "@better-code/contracts";
 
 import { parseUrl } from "./url.ts";
 

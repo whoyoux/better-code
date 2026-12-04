@@ -1,9 +1,9 @@
 import { matchers, routes, type Transform, type VercelConfig } from "@vercel/config/v1";
 
-const ROUTER_HOST = "app.nowocodexd.invalid";
-const HOSTED_WEB_CHANNEL_COOKIE = "nowocodexd_web_channel";
-const LATEST_ORIGIN = "https://latest.app.nowocodexd.invalid";
-const NIGHTLY_ORIGIN = "https://nightly.app.nowocodexd.invalid";
+const ROUTER_HOST = "app.bettercode.invalid";
+const HOSTED_WEB_CHANNEL_COOKIE = "bettercode_web_channel";
+const LATEST_ORIGIN = "https://latest.app.bettercode.invalid";
+const NIGHTLY_ORIGIN = "https://nightly.app.bettercode.invalid";
 const CLEAN_CHANNEL_QUERY_TRANSFORMS = [
   {
     type: "request.query",
@@ -25,15 +25,15 @@ function channelCookie(channel: "latest" | "nightly"): string {
 
 export const config: VercelConfig = {
   buildCommand:
-    'vp run --filter @nowo-code-xd/web build && node ../../scripts/apply-web-brand-assets.ts --channel "${VITE_HOSTED_APP_CHANNEL:-latest}"',
+    'vp run --filter @better-code/web build && node ../../scripts/apply-web-brand-assets.ts --channel "${VITE_HOSTED_APP_CHANNEL:-latest}"',
   git: {
     deploymentEnabled: false,
   },
   installCommand:
-    "npm install -g vite-plus && vp install --ignore-scripts --filter '@nowo-code-xd/scripts...' --filter '@nowo-code-xd/web...'",
+    "npm install -g vite-plus && vp install --ignore-scripts --filter '@better-code/scripts...' --filter '@better-code/web...'",
   routes: [
     {
-      src: "/__nowocodexd/channel",
+      src: "/__bettercode/channel",
       has: [matchers.query("channel", "nightly")],
       transforms: CLEAN_CHANNEL_QUERY_TRANSFORMS,
       headers: {
@@ -43,7 +43,7 @@ export const config: VercelConfig = {
       status: 302,
     },
     {
-      src: "/__nowocodexd/channel",
+      src: "/__bettercode/channel",
       transforms: CLEAN_CHANNEL_QUERY_TRANSFORMS,
       headers: {
         Location: "/",

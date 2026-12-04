@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "A clone suggests the repository folder when an SSH parent contains a question mark",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
-    await nowo.project("demo");
-    await nowo.open();
+  async ({ better, app, screen, browser }) => {
+    await better.project("demo");
+    await better.open();
     await screen.getByTestId("composer-editor").waitFor();
     const palette = screen.getByRole("dialog", "Command palette");
     await browser.keyboard.press("Control+k");

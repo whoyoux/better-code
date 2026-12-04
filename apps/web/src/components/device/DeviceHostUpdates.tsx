@@ -1,4 +1,4 @@
-import type { DeviceServiceState, EnvironmentId } from "@nowo-code-xd/contracts";
+import type { DeviceServiceState, EnvironmentId } from "@better-code/contracts";
 import { T, useGT } from "gt-react";
 import { useState } from "react";
 import { Button } from "~/components/ui/button";

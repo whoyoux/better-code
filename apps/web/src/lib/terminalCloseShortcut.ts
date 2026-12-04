@@ -1,4 +1,4 @@
-import type { ResolvedKeybindingsConfig } from "@nowo-code-xd/contracts";
+import type { ResolvedKeybindingsConfig } from "@better-code/contracts";
 
 import { isTerminalCloseShortcut, type ShortcutEventLike } from "../keybindings";
 

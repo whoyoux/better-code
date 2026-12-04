@@ -1,6 +1,6 @@
-import { ClientSettingsSchema, type ClientSettings } from "@nowo-code-xd/contracts";
-import { fromLenientJson } from "@nowo-code-xd/shared/schemaJson";
-import { resolveSymlinkTarget } from "@nowo-code-xd/shared/symlink";
+import { ClientSettingsSchema, type ClientSettings } from "@better-code/contracts";
+import { fromLenientJson } from "@better-code/shared/schemaJson";
+import { resolveSymlinkTarget } from "@better-code/shared/symlink";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -70,7 +70,7 @@ export class DesktopClientSettings extends Context.Service<
       settings: ClientSettings,
     ) => Effect.Effect<void, DesktopClientSettingsWriteError>;
   }
->()("@nowo-code-xd/desktop/settings/DesktopClientSettings") {}
+>()("@better-code/desktop/settings/DesktopClientSettings") {}
 
 const readClientSettings = (
   fileSystem: FileSystem.FileSystem,

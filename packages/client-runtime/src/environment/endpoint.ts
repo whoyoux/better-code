@@ -1,4 +1,4 @@
-export * from "@nowo-code-xd/shared/advertisedEndpoint";
+export * from "@better-code/shared/advertisedEndpoint";
 
 export const environmentEndpointUrl = (httpBaseUrl: string, pathname: string): string => {
   const url = new URL(httpBaseUrl);

@@ -1,9 +1,9 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import {
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import type { PreviewViewportSetting, ScopedThreadRef } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/state/runtime";
+import type { PreviewViewportSetting, ScopedThreadRef } from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 

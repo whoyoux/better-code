@@ -1,4 +1,4 @@
-import type { ManagedPolicySummary } from "@nowo-code-xd/contracts";
+import type { ManagedPolicySummary } from "@better-code/contracts";
 import { T, Var } from "gt-react";
 import { BuildingIcon } from "lucide-react";
 import type { ReactNode } from "react";

@@ -3,26 +3,26 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./better.ts";
 
-const DEFINITION = `export default Nowo.workflow("review-links", { version: 1, payload: Schema.Struct({}) },
+const DEFINITION = `export default Better.workflow("review-links", { version: 1, payload: Schema.Struct({}) },
   Effect.fn(function* () {
-    yield* Nowo.step("Check draft", { returns: Schema.String },
+    yield* Better.step("Check draft", { returns: Schema.String },
       Effect.fail("See [Review [draft]](https://example.com/a_(b))."));
   }));
 `;
 
-test("Workflow timeline keeps nested link labels", WEB, async ({ nowo, app, screen }) => {
+test("Workflow timeline keeps nested link labels", WEB, async ({ better, app, screen }) => {
   const definition = await runPromise(
     Effect.gen(function* () {
-      return (yield* Path.Path).join(NOWO_HOME, "workflows", "review-links.ts");
+      return (yield* Path.Path).join(BETTER_HOME, "workflows", "review-links.ts");
     }),
   );
   const workflowsOn = (on: boolean) =>
     runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl ?? "");
         yield* client["server.updateSettings"]({ patch: { workflowsEnabled: on } });
       }).pipe(Effect.scoped),
     );
@@ -36,13 +36,13 @@ test("Workflow timeline keeps nested link labels", WEB, async ({ nowo, app, scre
         yield* fs.writeFileString(definition, DEFINITION);
       }),
     );
-    await nowo.project("demo");
+    await better.project("demo");
     await workflowsOn(true);
     const started = await runPromise(
-      makeState(NOWO_HOME).cli(["workflow", "start", "review-links", "--key", "one", "--json"]),
+      makeState(BETTER_HOME).cli(["workflow", "start", "review-links", "--key", "one", "--json"]),
     );
     const { run } = JSON.parse(started.stdout);
-    await nowo.open(`/workflows?run=${run.runId}`);
+    await better.open(`/workflows?run=${run.runId}`);
 
     const step = screen.getByRole("button", /^Check draft See/);
     const summary = step.getByText(/^See /);

@@ -1,5 +1,5 @@
-import { parseScopedThreadKey, scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
-import { type ScopedThreadRef } from "@nowo-code-xd/contracts";
+import { parseScopedThreadKey, scopedThreadKey } from "@better-code/client-runtime/environment";
+import { type ScopedThreadRef } from "@better-code/contracts";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { resolveStorage } from "./lib/storage";
@@ -19,7 +19,7 @@ interface ThreadTerminalUiState {
   activeTerminalGroupId: string;
 }
 
-const TERMINAL_UI_STATE_STORAGE_KEY = "nowocodexd:terminal-state:v1";
+const TERMINAL_UI_STATE_STORAGE_KEY = "bettercode:terminal-state:v1";
 
 interface PersistedTerminalUiStateStoreState {
   terminalUiStateByThreadKey?: Record<string, ThreadTerminalUiState>;

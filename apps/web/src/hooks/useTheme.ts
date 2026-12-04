@@ -1,6 +1,6 @@
 import { pipe } from "effect/Function";
-import type { DesktopBridge } from "@nowo-code-xd/contracts";
-import { safeErrorLogAttributes } from "@nowo-code-xd/client-runtime/errors";
+import type { DesktopBridge } from "@better-code/contracts";
+import { safeErrorLogAttributes } from "@better-code/client-runtime/errors";
 import * as Schema from "effect/Schema";
 import { useSyncExternalStore } from "react";
 import {
@@ -38,7 +38,7 @@ type ThemeSnapshot = {
 
 type DesktopThemeBridge = Pick<DesktopBridge, "setTheme">;
 
-const STORAGE_KEY = "nowocodexd:theme";
+const STORAGE_KEY = "bettercode:theme";
 const MEDIA_QUERY = "(prefers-color-scheme: dark)";
 const DEFAULT_THEME_SNAPSHOT: ThemeSnapshot = {
   theme: "system",

@@ -1,6 +1,6 @@
 /** Shared ranking keeps command palettes and MCP thread search consistent across surfaces. */
 
-import type { OrchestrationV2ThreadOpens } from "@nowo-code-xd/contracts";
+import type { OrchestrationV2ThreadOpens } from "@better-code/contracts";
 
 import { WORKTREE_BRANCH_PREFIX } from "./git.ts";
 
@@ -308,8 +308,8 @@ function matchToken(
       field.wordStarts[index] ||
       (ownBoundary ??= !ALPHANUMERIC.test(token[0]!) && !SYMBOL.test(token[0]!))
     ) {
-      // Whole when the match ends where a word ends: "nowoc" is a prefix of
-      // "nowocodexd", ".ts" whole in "index.ts" but a prefix in "parser.tsx".
+      // Whole when the match ends where a word ends: "betterc" is a prefix of
+      // "bettercode", ".ts" whole in "index.ts" but a prefix in "parser.tsx".
       const end = index + token.length;
       const whole =
         end >= field.text.length ||
@@ -333,7 +333,7 @@ function matchToken(
     if (joined) return joined;
   }
   if ((best !== null && best.score > MID_WORD) || !typos || token.length < 3) return best;
-  // Numbers skip typos to keep pull requests distinct. Words with digits ("nowocodexd") do not.
+  // Numbers skip typos to keep pull requests distinct. Words with digits ("bettercode") do not.
   if (LETTER.test(token)) {
     for (let index = 0; index < field.text.length; index++) {
       if (!field.wordStarts[index]) continue;
@@ -370,7 +370,7 @@ function matchToken(
 
 /**
  * Short words followed by a short prefix are noise inside a title ("inth" in "in thread").
- * Allow them at its start ("nowoco"), before three letters ("gomod"), or a whole word ("vscode").
+ * Allow them at its start ("betterco"), before three letters ("gomod"), or a whole word ("vscode").
  */
 function matchJoinedWords(field: SearchField, token: string): TokenMatch | null {
   for (
@@ -1301,16 +1301,16 @@ export interface SearchMatchHint {
   readonly ranges: ReadonlyArray<SearchRange>;
 }
 
-// Most threads' branches start with the app's own worktree prefix ("nowo/", and
-// "nowocodexd/" before it, "nowo-<hex>" when a "nowo" branch blocks nested refs), so
-// "nowo connect" would match nearly every thread.
-// Only before more text, so typing "nowo/" does not empty the list for a keystroke.
+// Most threads' branches start with the app's own worktree prefix ("better/", and
+// "bettercode/" before it, "better-<hex>" when a "better" branch blocks nested refs), so
+// "better connect" would match nearly every thread.
+// Only before more text, so typing "better/" does not empty the list for a keystroke.
 const WORKTREE_BRANCH_PREFIX_PATTERN = new RegExp(
-  `^(?:(?:${WORKTREE_BRANCH_PREFIX}|nowocodexd)/(?=\\S)|${WORKTREE_BRANCH_PREFIX}-(?=[0-9a-f]{8}$))`,
+  `^(?:(?:${WORKTREE_BRANCH_PREFIX}|bettercode)/(?=\\S)|${WORKTREE_BRANCH_PREFIX}-(?=[0-9a-f]{8}$))`,
 );
 
 // The flat prefix anywhere in a query, while its hex is still being typed, so
-// "nowo-abcd" and "connect nowo-abcd1234" still reach the stripped branch field.
+// "better-abcd" and "connect better-abcd1234" still reach the stripped branch field.
 const FLAT_BRANCH_QUERY_PREFIX_PATTERN = new RegExp(
   `(^| )${WORKTREE_BRANCH_PREFIX}-(?=[0-9a-f]{1,8}(?: |$))`,
   "g",

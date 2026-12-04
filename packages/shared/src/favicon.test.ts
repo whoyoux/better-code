@@ -5,7 +5,7 @@ import { faviconUrlForOrigin, toolActivityFaviconUrl } from "./favicon.ts";
 describe("faviconUrlForOrigin", () => {
   it("sends only the public hostname and requested size, never the port", () => {
     expect(
-      faviconUrlForOrigin("https://github.com:8443/whoyoux/nowo-code-xd?private=query", 64),
+      faviconUrlForOrigin("https://github.com:8443/whoyoux/better-code?private=query", 64),
     ).toBe("https://www.google.com/s2/favicons?domain=github.com&sz=64");
   });
 

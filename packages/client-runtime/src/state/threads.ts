@@ -10,9 +10,9 @@ import {
   type OrchestrationV2ThreadStreamItem,
   type OrchestrationV2TurnItem,
   type ThreadId as ThreadIdType,
-} from "@nowo-code-xd/contracts";
-import { boundedSnapshotProjection } from "@nowo-code-xd/shared/orchestrationV2BoundedSnapshot";
-import { pendingBackgroundTurnItems } from "@nowo-code-xd/shared/orchestrationV2PendingBackgroundWork";
+} from "@better-code/contracts";
+import { boundedSnapshotProjection } from "@better-code/shared/orchestrationV2BoundedSnapshot";
+import { pendingBackgroundTurnItems } from "@better-code/shared/orchestrationV2PendingBackgroundWork";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";

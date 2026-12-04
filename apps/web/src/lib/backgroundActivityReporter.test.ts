@@ -1,5 +1,5 @@
-import { EnvironmentRegistry } from "@nowo-code-xd/client-runtime/connection";
-import { EnvironmentId, WS_METHODS } from "@nowo-code-xd/contracts";
+import { EnvironmentRegistry } from "@better-code/client-runtime/connection";
+import { EnvironmentId, WS_METHODS } from "@better-code/contracts";
 import { afterEach, beforeEach, describe, expect, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";

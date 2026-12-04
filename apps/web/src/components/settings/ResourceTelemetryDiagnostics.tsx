@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { ProcessSignalActions } from "./ProcessSignalActions";
-import { AuthEnvironmentMaintainScope } from "@nowo-code-xd/contracts";
+import { AuthEnvironmentMaintainScope } from "@better-code/contracts";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import {
   ActivityIcon,
@@ -27,7 +27,7 @@ import type {
   ResourceTelemetrySourceHealth,
   ResourceTelemetrySourceStatus,
   ServerProcessSignal,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import { RegistryContext } from "@effect/atom-react";
@@ -35,7 +35,7 @@ import { useContext, useRef, useState, type ReactNode } from "react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -114,8 +114,8 @@ function categoryLabel(
       return resolve(msg("Electron utility"));
     case "resource-monitor":
       return resolve(msg("Monitor"));
-    case "unknown-nowo":
-      return resolve(msg("Nowo process"));
+    case "unknown-better":
+      return resolve(msg("Better process"));
   }
 }
 
@@ -918,7 +918,7 @@ function ResourceTelemetryDiagnosticsBody({
   const signalingKeysRef = useRef<ReadonlySet<string>>(new Set());
   const [isRetrying, setIsRetrying] = useState(false);
   const snapshot = telemetry.data;
-  const allNowo = snapshot?.groups.allNowo;
+  const allBetter = snapshot?.groups.allBetter;
 
   const signalProcess = async (process: ResourceTelemetryProcess, signal: ServerProcessSignal) => {
     const targetEnvironmentId = environmentId;
@@ -1089,7 +1089,7 @@ function ResourceTelemetryDiagnosticsBody({
           <div className="flex flex-col gap-3 border-b border-border/60 bg-linear-to-r from-muted/45 via-muted/20 to-transparent px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
             <div>
               <div className="text-3xs font-semibold uppercase tracking-widest text-muted-foreground/70">
-                <T>Nowo system footprint</T>
+                <T>Better system footprint</T>
               </div>
               <p className="mt-1 max-w-xl text-xs leading-relaxed text-muted-foreground">
                 <T>
@@ -1116,40 +1116,40 @@ function ResourceTelemetryDiagnosticsBody({
             <IconStat
               icon={<CpuIcon className="size-3.5" />}
               label={gt`Current CPU`}
-              value={allNowo ? `${allNowo.currentCpuPercent.toFixed(1)}%` : "..."}
+              value={allBetter ? `${allBetter.currentCpuPercent.toFixed(1)}%` : "..."}
               detail={
-                allNowo
-                  ? gt`${{ time: formatCpuTime(allNowo.cpuTimeMs / 1_000, messages) }} observed CPU time`
+                allBetter
+                  ? gt`${{ time: formatCpuTime(allBetter.cpuTimeMs / 1_000, messages) }} observed CPU time`
                   : undefined
               }
             />
             <IconStat
               icon={<MemoryStickIcon className="size-3.5" />}
               label={gt`Resident memory`}
-              value={allNowo ? formatBytes(allNowo.currentRssBytes) : "..."}
+              value={allBetter ? formatBytes(allBetter.currentRssBytes) : "..."}
               detail={
-                allNowo
-                  ? gt`${{ bytes: formatBytes(allNowo.peakRssBytes) }} combined process peaks`
+                allBetter
+                  ? gt`${{ bytes: formatBytes(allBetter.peakRssBytes) }} combined process peaks`
                   : undefined
               }
             />
             <IconStat
               icon={<ActivityIcon className="size-3.5" />}
               label={gt`Process count`}
-              value={allNowo ? String(allNowo.processCount) : "..."}
+              value={allBetter ? String(allBetter.processCount) : "..."}
               detail={
-                allNowo
+                allBetter
                   ? gt`${plural(
-                      { processStarts: allNowo.processStarts },
+                      { processStarts: allBetter.processStarts },
                       {
-                        one: part`${{ processStarts: allNowo.processStarts }} start`,
-                        other: part`${{ processStarts: allNowo.processStarts }} starts`,
+                        one: part`${{ processStarts: allBetter.processStarts }} start`,
+                        other: part`${{ processStarts: allBetter.processStarts }} starts`,
                       },
                     )} · ${plural(
-                      { processExits: allNowo.processExits },
+                      { processExits: allBetter.processExits },
                       {
-                        one: part`${{ processExits: allNowo.processExits }} exit`,
-                        other: part`${{ processExits: allNowo.processExits }} exits`,
+                        one: part`${{ processExits: allBetter.processExits }} exit`,
+                        other: part`${{ processExits: allBetter.processExits }} exits`,
                       },
                     )}`
                   : undefined
@@ -1158,22 +1158,26 @@ function ResourceTelemetryDiagnosticsBody({
             <IconStat
               icon={<HardDriveIcon className="size-3.5" />}
               label={gt`Read throughput`}
-              value={allNowo ? formatRate(allNowo.ioReadBytesPerSecond) : "..."}
+              value={allBetter ? formatRate(allBetter.ioReadBytesPerSecond) : "..."}
               detail={
-                allNowo ? gt`${{ bytes: formatBytes(allNowo.ioReadBytes) }} observed` : undefined
+                allBetter
+                  ? gt`${{ bytes: formatBytes(allBetter.ioReadBytes) }} observed`
+                  : undefined
               }
             />
             <IconStat
               icon={<DatabaseIcon className="size-3.5" />}
               label={gt`Write throughput`}
-              value={allNowo ? formatRate(allNowo.ioWriteBytesPerSecond) : "..."}
+              value={allBetter ? formatRate(allBetter.ioWriteBytesPerSecond) : "..."}
               detail={
-                allNowo ? gt`${{ bytes: formatBytes(allNowo.ioWriteBytes) }} observed` : undefined
+                allBetter
+                  ? gt`${{ bytes: formatBytes(allBetter.ioWriteBytes) }} observed`
+                  : undefined
               }
               tone={
-                allNowo && allNowo.ioWriteBytesPerSecond >= 10 * 1_024 * 1_024
+                allBetter && allBetter.ioWriteBytesPerSecond >= 10 * 1_024 * 1_024
                   ? "danger"
-                  : allNowo && allNowo.ioWriteBytesPerSecond >= 1_024 * 1_024
+                  : allBetter && allBetter.ioWriteBytesPerSecond >= 1_024 * 1_024
                     ? "warning"
                     : "default"
               }
@@ -1426,7 +1430,7 @@ function ResourceTelemetryDiagnosticsBody({
           <div className="bg-muted/15 px-4 py-3 text-2xs leading-relaxed text-muted-foreground sm:px-5">
             <T>
               Native counters identify which process is reading or writing. These application-level
-              counters identify known Nowo operations so process spikes can be correlated with
+              counters identify known Better operations so process spikes can be correlated with
               specific persistence and logging paths.
             </T>
           </div>

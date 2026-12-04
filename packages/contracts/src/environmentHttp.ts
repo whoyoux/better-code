@@ -215,7 +215,7 @@ export class EnvironmentScopeRequiredError extends Schema.TaggedError<Environmen
   }
 }
 
-/** The host requires approval for this Nowo Connect device and nobody has given it yet. */
+/** The host requires approval for this Better Connect device and nobody has given it yet. */
 export class EnvironmentConnectApprovalPendingError extends Schema.TaggedError<EnvironmentConnectApprovalPendingError>()(
   "EnvironmentConnectApprovalPendingError",
   {
@@ -440,7 +440,7 @@ export interface EnvironmentSessionPrincipalShape {
 export class EnvironmentAuthenticatedPrincipal extends Context.Service<
   EnvironmentAuthenticatedPrincipal,
   EnvironmentSessionPrincipalShape
->()("@nowo-code-xd/contracts/environmentHttp/EnvironmentAuthenticatedPrincipal") {}
+>()("@better-code/contracts/environmentHttp/EnvironmentAuthenticatedPrincipal") {}
 
 export class EnvironmentAuthenticatedAuth extends HttpApiMiddleware.Service<
   EnvironmentAuthenticatedAuth,
@@ -477,7 +477,7 @@ export const EnvironmentConnectReachabilityCause = Schema.Literals([
 ]);
 export type EnvironmentConnectReachabilityCause = typeof EnvironmentConnectReachabilityCause.Type;
 
-/** Whether other devices can reach this environment through its Nowo Connect tunnel. */
+/** Whether other devices can reach this environment through its Better Connect tunnel. */
 export const EnvironmentConnectReachability = Schema.Union([
   Schema.Struct({
     status: Schema.Literal("reachable"),
@@ -510,26 +510,28 @@ export function formatConnectReachable(
 }
 
 /**
- * Sections of docs/user/nowo-connect-troubleshooting.md. Each is the GitHub anchor of a
+ * Sections of docs/user/better-connect-troubleshooting.md. Each is the GitHub anchor of a
  * heading there; the test fails when a heading is renamed without updating this list.
  */
-export const NOWO_CONNECT_TROUBLESHOOTING_SECTIONS = [
+export const BETTER_CONNECT_TROUBLESHOOTING_SECTIONS = [
   "the-hosts-tunnel-is-offline",
   "port-7844-is-blocked-on-the-host",
-  "the-tunnel-works-but-nowo-code-does-not-answer",
-  "the-nowo-connect-address-does-not-resolve-or-answer",
-  "this-device-cant-reach-nowo-connect",
+  "the-tunnel-works-but-better-code-does-not-answer",
+  "the-better-connect-address-does-not-resolve-or-answer",
+  "this-device-cant-reach-better-connect",
   "sign-in-account-or-link-problems",
   "the-clock-is-off",
-  "the-host-runs-an-older-nowo-code",
-  "nowo-connect-returned-an-error",
+  "the-host-runs-an-older-better-code",
+  "better-connect-returned-an-error",
 ] as const;
-export type NowoConnectTroubleshootingSection =
-  (typeof NOWO_CONNECT_TROUBLESHOOTING_SECTIONS)[number];
+export type BetterConnectTroubleshootingSection =
+  (typeof BETTER_CONNECT_TROUBLESHOOTING_SECTIONS)[number];
 
 /** Clients, the CLI, and server logs link here as "More info". */
-export function nowoConnectTroubleshootingUrl(section: NowoConnectTroubleshootingSection): string {
-  return `https://github.com/whoyoux/nowo-code-xd/blob/main/docs/user/nowo-connect-troubleshooting.md#${section}`;
+export function betterConnectTroubleshootingUrl(
+  section: BetterConnectTroubleshootingSection,
+): string {
+  return `https://github.com/whoyoux/better-code/blob/main/docs/user/better-connect-troubleshooting.md#${section}`;
 }
 
 const REACHABILITY_SECTION = {
@@ -538,14 +540,14 @@ const REACHABILITY_SECTION = {
   connector_not_ready: "the-hosts-tunnel-is-offline",
   no_connector: "the-hosts-tunnel-is-offline",
   edge_unreachable: "port-7844-is-blocked-on-the-host",
-  origin_unreachable: "the-tunnel-works-but-nowo-code-does-not-answer",
-  unexpected_response: "the-tunnel-works-but-nowo-code-does-not-answer",
-  dns_failed: "the-nowo-connect-address-does-not-resolve-or-answer",
-  timeout: "the-nowo-connect-address-does-not-resolve-or-answer",
-} satisfies Record<EnvironmentConnectReachabilityCause, NowoConnectTroubleshootingSection>;
+  origin_unreachable: "the-tunnel-works-but-better-code-does-not-answer",
+  unexpected_response: "the-tunnel-works-but-better-code-does-not-answer",
+  dns_failed: "the-better-connect-address-does-not-resolve-or-answer",
+  timeout: "the-better-connect-address-does-not-resolve-or-answer",
+} satisfies Record<EnvironmentConnectReachabilityCause, BetterConnectTroubleshootingSection>;
 
 export function connectReachabilityHelpUrl(cause: EnvironmentConnectReachabilityCause): string {
-  return nowoConnectTroubleshootingUrl(REACHABILITY_SECTION[cause]);
+  return betterConnectTroubleshootingUrl(REACHABILITY_SECTION[cause]);
 }
 
 export const EnvironmentCloudLinkStateResult = Schema.Struct({
@@ -588,7 +590,7 @@ export const AuthOtherClientSessionsRevokeResult = Schema.Struct({
 export type AuthOtherClientSessionsRevokeResult = typeof AuthOtherClientSessionsRevokeResult.Type;
 
 class EnvironmentMetadataHttpApi extends HttpApiGroup.make("metadata").add(
-  HttpApiEndpoint.get("descriptor", "/.well-known/nowo/environment", {
+  HttpApiEndpoint.get("descriptor", "/.well-known/better/environment", {
     success: ExecutionEnvironmentDescriptor,
   }),
 ) {}
@@ -705,7 +707,7 @@ class EnvironmentMcpOAuthHttpApi extends HttpApiGroup.make("mcpOAuth")
   .add(HttpApiEndpoint.get("authorize", "/oauth/mcp/authorize"))
   .add(
     HttpApiEndpoint.post("approval", "/oauth/mcp/approval", {
-      // The hosted app sends the owner's Nowo Connect credential; the environment's own page uses its cookie.
+      // The hosted app sends the owner's Better Connect credential; the environment's own page uses its cookie.
       headers: OptionalBearerHeaders,
       payload: AuthMcpAuthorizationRequest,
       success: [AuthMcpApprovalDetails, AuthMcpApprovalRedirect],
@@ -714,7 +716,7 @@ class EnvironmentMcpOAuthHttpApi extends HttpApiGroup.make("mcpOAuth")
   )
   .add(
     HttpApiEndpoint.post("decision", "/oauth/mcp/decision", {
-      // The hosted app sends the owner's Nowo Connect credential; the environment's own page uses its cookie.
+      // The hosted app sends the owner's Better Connect credential; the environment's own page uses its cookie.
       headers: OptionalBearerHeaders,
       payload: AuthMcpApprovalDecisionRequest,
       success: AuthMcpApprovalRedirect,
@@ -1061,14 +1063,14 @@ class EnvironmentConnectHttpApi extends HttpApiGroup.make("connect")
     }).middleware(EnvironmentAuthenticatedAuth),
   )
   .add(
-    HttpApiEndpoint.post("health", "/api/nowo-connect/health", {
+    HttpApiEndpoint.post("health", "/api/better-connect/health", {
       payload: RelayCloudEnvironmentHealthRequest,
       success: RelayEnvironmentHealthResponse,
       error: EnvironmentHttpCloudErrors,
     }),
   )
   .add(
-    HttpApiEndpoint.post("nowoMintCredential", "/api/nowo-connect/mint-credential", {
+    HttpApiEndpoint.post("betterMintCredential", "/api/better-connect/mint-credential", {
       payload: RelayCloudMintCredentialRequest,
       success: RelayEnvironmentMintResponse,
       error: EnvironmentHttpCloudErrors,

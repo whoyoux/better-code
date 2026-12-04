@@ -1,4 +1,4 @@
-import { OrchestrationV2ThreadShellJson } from "@nowo-code-xd/contracts";
+import { OrchestrationV2ThreadShellJson } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

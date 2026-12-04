@@ -4,13 +4,13 @@ import {
   type ProviderInstanceId,
   type ProviderUsageAccess,
   withProviderUsageAccess,
-} from "@nowo-code-xd/contracts";
-import { resolveProviderInstanceDisplayName } from "@nowo-code-xd/client-runtime/state/provider-instance-display";
-import { usageAccessReadsLabel } from "@nowo-code-xd/client-runtime/state/usage-access";
+} from "@better-code/contracts";
+import { resolveProviderInstanceDisplayName } from "@better-code/client-runtime/state/provider-instance-display";
+import { usageAccessReadsLabel } from "@better-code/client-runtime/state/usage-access";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import { useAtomValue } from "@effect/atom-react";
 import { T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
@@ -197,7 +197,7 @@ function UsageAccessTitle() {
 }
 
 function UsageAccessIntro() {
-  return <T>Nowo Code reads these from each agent, system-wide. Pick which agents to allow.</T>;
+  return <T>Better Code reads these from each agent, system-wide. Pick which agents to allow.</T>;
 }
 
 function UsageAccessActions({ choices }: { readonly choices: UsageAccessChoices }) {

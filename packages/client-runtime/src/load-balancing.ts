@@ -1,4 +1,4 @@
-import type { HostResourcesSnapshot } from "@nowo-code-xd/contracts";
+import type { HostResourcesSnapshot } from "@better-code/contracts";
 
 /** Callers supply only connected machines hosting the project and selected provider. */
 export function chooseLoadBalancedEnvironment(

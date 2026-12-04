@@ -1,4 +1,4 @@
-import { ProviderInstanceId, ThreadId, type ServerProvider } from "@nowo-code-xd/contracts";
+import { ProviderInstanceId, ThreadId, type ServerProvider } from "@better-code/contracts";
 import { expect, it } from "@effect/vitest";
 
 import {
@@ -46,7 +46,7 @@ const thread = (
 it("reports custom models as custom:<driver> and never instance names", () => {
   expect(
     agentToolProperties({
-      tool: "nowo_thread_send",
+      tool: "better_thread_send",
       providers,
       caller: thread("claudeAgent", "my-private-finetune"),
       targets: [thread("opencode", "ollama/acme-internal"), thread("removed-instance", "gpt-5.5")],
@@ -79,7 +79,7 @@ it("drops input strings outside the schema's literals, since rejected calls are 
     mode: "async",
   });
   expect(
-    handoffSettings("nowo_thread_launch", { workspaceStrategy: { type: "/home/me/secret" } }, {}),
+    handoffSettings("better_thread_launch", { workspaceStrategy: { type: "/home/me/secret" } }, {}),
   ).toEqual({ targetChosen: false, workspace: "root" });
 });
 
@@ -124,8 +124,8 @@ it("reports only identifier-shaped failure codes and known delivery values", () 
     outcome: "error",
     errorCode: "exception",
   });
-  expect(handoffSettings("nowo_thread_send", {}, { delivery: "queued" })).toEqual({
+  expect(handoffSettings("better_thread_send", {}, { delivery: "queued" })).toEqual({
     delivery: "queued",
   });
-  expect(handoffSettings("nowo_thread_send", {}, { delivery: "/Users/julius" })).toEqual({});
+  expect(handoffSettings("better_thread_send", {}, { delivery: "/Users/julius" })).toEqual({});
 });

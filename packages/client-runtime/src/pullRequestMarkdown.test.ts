@@ -848,7 +848,7 @@ describe("change request media urls", () => {
     ["docs/a.png", "docs/a.png"],
   ])("resolves %s against the forge", (url, expected) => {
     expect(
-      resolveChangeRequestMediaUrl(url, "https://git.cafe/whoyoux/nowo-code-xd/pulls/31251"),
+      resolveChangeRequestMediaUrl(url, "https://git.cafe/whoyoux/better-code/pulls/31251"),
     ).toBe(expected);
   });
 });

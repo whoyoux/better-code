@@ -2,7 +2,7 @@ import {
   EnvironmentId,
   ProviderDriverKind,
   type AcpRegistrySearchAgent,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
@@ -139,7 +139,7 @@ it("bounds pasted registry searches before debounce and submission", async () =>
   await expect.element(searchbox).toHaveValue("agent".repeat(24));
 });
 
-it("leaves out Registry agents that Nowo Code supports as their own providers", async () => {
+it("leaves out Registry agents that Better Code supports as their own providers", async () => {
   setup();
   state.result = {
     agents: [

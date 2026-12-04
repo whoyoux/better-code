@@ -1,9 +1,9 @@
-import { ComposerContextId, EnvironmentId } from "@nowo-code-xd/contracts";
+import { ComposerContextId, EnvironmentId } from "@better-code/contracts";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   decodeComposerContextClipboardHtml,
   encodeComposerContextFragment,
-} from "@nowo-code-xd/shared/composerContextClipboard";
+} from "@better-code/shared/composerContextClipboard";
 import { expect, it } from "vite-plus/test";
 
 import { copySnapshot } from "./copySnapshot";

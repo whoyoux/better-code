@@ -3,9 +3,9 @@ import {
   canEditPullRequestMaintainerEdits,
   maintainerEditsChoiceInForce,
   type MaintainerEditsChoice,
-} from "@nowo-code-xd/client-runtime/pull-request-editing";
-import type { ChangeRequestTerminology } from "@nowo-code-xd/client-runtime/source-control-clients";
-import { squashAtomCommandFailure } from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/pull-request-editing";
+import type { ChangeRequestTerminology } from "@better-code/client-runtime/source-control-clients";
+import { squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
 import type {
   EnvironmentId,
   PullRequestAction,
@@ -13,7 +13,7 @@ import type {
   PullRequestMergeMethod,
   PullRequestRef,
   ScopedThreadRef,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   ArrowUpRightIcon,
   BookOpenIcon,

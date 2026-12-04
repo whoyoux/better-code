@@ -1,5 +1,5 @@
-import { listensOnLoopback } from "@nowo-code-xd/shared/hostClassification";
-import * as NetService from "@nowo-code-xd/shared/Net";
+import { listensOnLoopback } from "@better-code/shared/hostClassification";
+import * as NetService from "@better-code/shared/Net";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -65,7 +65,7 @@ export const make = Effect.gen(function* () {
     }
     return yield* new CliError.UserError({
       cause:
-        "Windows is already using every port Nowo Code tried. Pass --port or set NOWOCODEXD_PORT to a port Windows is not using.",
+        "Windows is already using every port Better Code tried. Pass --port or set BETTERCODE_PORT to a port Windows is not using.",
     });
   });
 });

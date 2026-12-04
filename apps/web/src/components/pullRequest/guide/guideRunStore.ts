@@ -1,4 +1,4 @@
-import type { EnvironmentId, PullRequestRef } from "@nowo-code-xd/contracts";
+import type { EnvironmentId, PullRequestRef } from "@better-code/contracts";
 import { create } from "zustand";
 
 import type { PullRequestDetailTab } from "~/rightPanelStore";

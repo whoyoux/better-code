@@ -6,7 +6,7 @@ import {
   type PreviewAppearancePreference,
   type PreviewViewportSetting,
   type PreviewZoomFactor,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import {
   ensureClientSettingsHydrated,

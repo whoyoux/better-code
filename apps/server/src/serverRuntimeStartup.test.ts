@@ -8,9 +8,9 @@ import {
   CommandId,
   EnvironmentId,
   type ServerLifecycleStreamEvent,
-} from "@nowo-code-xd/contracts";
-import { DEFAULT_SIGNAL_EXPORT } from "@nowo-code-xd/shared/observability";
-import * as OtelEnvironment from "@nowo-code-xd/shared/otelEnvironment";
+} from "@better-code/contracts";
+import { DEFAULT_SIGNAL_EXPORT } from "@better-code/shared/observability";
+import * as OtelEnvironment from "@better-code/shared/otelEnvironment";
 import { HttpServer } from "effect/http";
 import * as NetAddress from "effect/net/NetAddress";
 import * as Deferred from "effect/Deferred";

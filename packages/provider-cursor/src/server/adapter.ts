@@ -9,10 +9,10 @@ import type {
   SettingSource,
   ToolCall,
 } from "@cursor/sdk";
-import { splitsSurrogatePair } from "@nowo-code-xd/shared/assistantCitations";
-import { imageMimeTypeFromBytes } from "@nowo-code-xd/shared/image";
-import { formatReadToolLabel, formatSearchToolLabel } from "@nowo-code-xd/shared/toolActivity";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { splitsSurrogatePair } from "@better-code/shared/assistantCitations";
+import { imageMimeTypeFromBytes } from "@better-code/shared/image";
+import { formatReadToolLabel, formatSearchToolLabel } from "@better-code/shared/toolActivity";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import {
   isOrchestrationV2WorkActive,
   defaultInstanceIdForDriver,
@@ -34,7 +34,7 @@ import {
   type ServerProviderModel,
   type ServerProviderSkill,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -47,12 +47,12 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import * as ProviderContinuationRequests from "@nowo-code-xd/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@nowo-code-xd/provider-core/server/ProviderHost";
-import { backgroundWorkNotification } from "@nowo-code-xd/provider-core/server/notification";
-import { mcpToolPresentation } from "@nowo-code-xd/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
-import * as McpProviderSession from "@nowo-code-xd/provider-core/server/mcpSession";
+import * as ProviderContinuationRequests from "@better-code/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@better-code/provider-core/server/ProviderHost";
+import { backgroundWorkNotification } from "@better-code/provider-core/server/notification";
+import { mcpToolPresentation } from "@better-code/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
+import * as McpProviderSession from "@better-code/provider-core/server/mcpSession";
 import { CursorTransportFailure } from "./transportFailure.ts";
 import { cursorContextWindowTokens, cursorSdkModelSelection } from "./sdkModel.ts";
 import {
@@ -63,21 +63,21 @@ import {
   rewriteCursorSkillMentions,
 } from "./skills.ts";
 import { cursorWorkspaceMcpServers } from "./workspaceMcpServers.ts";
-import { nowoOrchestrationPrompt } from "@nowo-code-xd/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@nowo-code-xd/provider-core/server/runtimeInstructions";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import { makeProviderFailure } from "@nowo-code-xd/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@nowo-code-xd/provider-core/server/selectionTransition";
+import { betterOrchestrationPrompt } from "@better-code/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@better-code/provider-core/server/runtimeInstructions";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import { makeProviderFailure } from "@better-code/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@better-code/provider-core/server/selectionTransition";
 import {
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@nowo-code-xd/provider-core/server/attachmentPrompt";
-import * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
+} from "@better-code/provider-core/server/attachmentPrompt";
+import * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@nowo-code-xd/provider-core/server/subagentProjection";
+} from "@better-code/provider-core/server/subagentProjection";
 import * as CursorAgentSdk from "./CursorAgentSdk.ts";
 import { isCursorSdkError } from "./sdk.ts";
 export { cursorSdkModelSelection } from "./sdkModel.ts";
@@ -216,7 +216,7 @@ export function cursorRuntimeAgentPolicy(
   };
 }
 
-const NOWO_MCP_SERVER = "nowo-code";
+const BETTER_MCP_SERVER = "better-code";
 
 export function cursorMcpServers(
   session: McpProviderSession.McpProviderSessionConfig | undefined,
@@ -243,7 +243,7 @@ export function cursorMcpServers(
             },
       ]),
     ),
-    [NOWO_MCP_SERVER]: {
+    [BETTER_MCP_SERVER]: {
       type: "http",
       url: session.endpoint,
       headers: {
@@ -355,7 +355,7 @@ export function makeCursorAgentOptions(input: {
   const policy = cursorRuntimeAgentPolicy(input.runtimePolicy, input.platform);
   return {
     model: cursorSdkModelSelection(input.modelSelection, input.models, input.sdkModels),
-    name: `Nowo Code ${input.threadId}`,
+    name: `Better Code ${input.threadId}`,
     mode: input.runtimePolicy.interactionMode === "plan" ? "plan" : "agent",
     ...(input.apiKey === undefined ? {} : { apiKey: input.apiKey }),
     local: {
@@ -388,11 +388,11 @@ class CursorModelUnavailableError extends Schema.TaggedError<CursorModelUnavaila
 }
 
 function cursorBlockedMcpServersNotice(servers: ReadonlyArray<string>): string {
-  const others = servers.filter((server) => server !== NOWO_MCP_SERVER);
+  const others = servers.filter((server) => server !== BETTER_MCP_SERVER);
   return [
-    ...(servers.includes(NOWO_MCP_SERVER)
+    ...(servers.includes(BETTER_MCP_SERVER)
       ? [
-          "Your Grok Build team's MCP policy blocks Nowo Code's MCP server, so Grok Build runs in this thread without Nowo Code tools such as delegation, thread tools, and device control. A Grok Build team admin can allow the nowo-code server.",
+          "Your Grok Build team's MCP policy blocks Better Code's MCP server, so Grok Build runs in this thread without Better Code tools such as delegation, thread tools, and device control. A Grok Build team admin can allow the better-code server.",
         ]
       : []),
     ...(others.length === 0
@@ -1051,7 +1051,7 @@ interface ActiveCursorTurn {
 type CursorTurnUsage = NonNullable<Extract<InteractionUpdate, { type: "turn-ended" }>["usage"]>;
 
 const CURSOR_BACKGROUND_WAIT_INSTRUCTIONS =
-  'To wait for a background shell you started (tests, a build), call `nowo_background_wait` with `taskIds: ["<shellId or pid>"]` (as strings) before you end your turn. It returns at once, and Nowo wakes you when the shell exits. Do not mark work you leave running, or PRs.';
+  'To wait for a background shell you started (tests, a build), call `better_background_wait` with `taskIds: ["<shellId or pid>"]` (as strings) before you end your turn. It returns at once, and Better wakes you when the shell exits. Do not mark work you leave running, or PRs.';
 
 const BACKGROUND_SHELL_DETAIL_COMMAND_MAX_LENGTH = 200;
 
@@ -2984,7 +2984,7 @@ export const makeCursorAdapterV2 = Effect.fn("makeCursorAdapterV2")(function* (
           if (rawText.trim() === "/compress" && turnInput.message.attachments.length === 0) {
             return { message: "/compress", prompt: undefined, runtimeInstructions: undefined };
           }
-          const newText = nowoOrchestrationPrompt({
+          const newText = betterOrchestrationPrompt({
             prompt: yield* providerMessageTextWithAttachmentPaths({
               text: yield* resolveCursorSkillText(
                 rawText,
@@ -2994,7 +2994,7 @@ export const makeCursorAdapterV2 = Effect.fn("makeCursorAdapterV2")(function* (
               resolveAttachmentPath: host.resolveAttachmentPath,
               resolveExtractedTextPath: host.resolveExtractedTextPath,
             }),
-            hasNowoMcp: mcpServers !== undefined,
+            hasBetterMcp: mcpServers !== undefined,
             hasDeviceTools,
             orchestrationDelivered: delivered.orchestration,
             deviceInstructionsDelivered: delivered.device,
@@ -3123,12 +3123,12 @@ export const makeCursorAdapterV2 = Effect.fn("makeCursorAdapterV2")(function* (
             let starting = true;
             // The message depends on which servers run, so a retry without blocked servers rebuilds it.
             const sendWithout = Effect.fnUntraced(function* (blocked: ReadonlySet<string>) {
-              const mcpServers = blocked.has(NOWO_MCP_SERVER)
+              const mcpServers = blocked.has(BETTER_MCP_SERVER)
                 ? undefined
                 : cursorMcpServers(mcpSession);
               const hasDeviceTools =
                 mcpServers !== undefined && mcpSession?.capabilities?.has("device") === true;
-              // A replay resends the stopped request as written, Nowo instructions included.
+              // A replay resends the stopped request as written, Better instructions included.
               const { message, prompt, runtimeInstructions } =
                 resume === "native"
                   ? {

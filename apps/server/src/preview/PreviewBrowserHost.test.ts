@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Sink from "effect/Sink";
 import * as Stream from "effect/Stream";
@@ -62,9 +62,9 @@ const diagnose = (input: {
   });
   return PreviewBrowserHost.diagnoseLaunchFailure({
     executable:
-      "/home/me/.nowocodexd/tools/chrome-headless-shell/linux64/154/chrome-headless-shell",
+      "/home/me/.bettercode/tools/chrome-headless-shell/linux64/154/chrome-headless-shell",
     output: input.output,
-    setupCommand: "sudo nowo browser setup",
+    setupCommand: "sudo better browser setup",
   }).pipe(
     Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
     Effect.provideService(HostProcess.Platform, input.platform),
@@ -83,10 +83,10 @@ describe("diagnoseLaunchFailure", () => {
         ldd: "",
       });
       expect(error).toBeInstanceOf(PreviewBrowserHost.PreviewBrowserRootError);
-      expect(error?.message).toContain("Nowo server is running as root");
-      expect(error?.message).toContain("Nowo server's environment and restart the server");
-      expect(error?.message).toContain("NOWOCODEXD_SERVER_BROWSER_SANDBOX=0 nowo serve");
-      expect(error?.message).toContain("Environment=NOWOCODEXD_SERVER_BROWSER_SANDBOX=0");
+      expect(error?.message).toContain("Better server is running as root");
+      expect(error?.message).toContain("Better server's environment and restart the server");
+      expect(error?.message).toContain("BETTERCODE_SERVER_BROWSER_SANDBOX=0 better serve");
+      expect(error?.message).toContain("Environment=BETTERCODE_SERVER_BROWSER_SANDBOX=0");
       expect(error?.message).toContain("this disables Chrome's sandbox");
       expect(commands).toEqual([]);
     }),
@@ -100,7 +100,7 @@ describe("diagnoseLaunchFailure", () => {
         ldd: "",
       });
       expect(error).toBeInstanceOf(PreviewBrowserHost.PreviewBrowserSandboxError);
-      expect(error?.message).toContain("Run `sudo nowo browser setup` on the host");
+      expect(error?.message).toContain("Run `sudo better browser setup` on the host");
     }),
   );
 
@@ -115,7 +115,7 @@ describe("diagnoseLaunchFailure", () => {
         _tag: "PreviewBrowserLibrariesError",
         libraries: ["libglib-2.0.so.0", "libnss3.so", "libX11.so.6"],
       });
-      expect(error?.message).toContain("Run `sudo nowo browser setup` on the host");
+      expect(error?.message).toContain("Run `sudo better browser setup` on the host");
     }),
   );
 

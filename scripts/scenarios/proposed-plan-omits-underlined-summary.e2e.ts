@@ -5,8 +5,8 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./better.ts";
 
 const PLAN = "Release plan\n============\n\nSummary\n-------\n\nRun a smoke check.";
 const SettingsJson = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown));
@@ -35,77 +35,81 @@ for await (const line of createInterface({ input: process.stdin })) {
 }
 `;
 
-test("A proposed plan omits its underlined Summary heading", WEB, async ({ nowo, app, screen }) => {
-  const project = await nowo.project("demo", { "plan-agent.mjs": ACP });
-  const restoreSettings = await runPromise(
-    Effect.gen(function* () {
-      const fs = yield* FileSystem.FileSystem;
-      const path = yield* Path.Path;
-      const settingsPath = path.join(NOWO_HOME, "userdata/settings.json");
-      const original = yield* fs.readFileString(settingsPath);
-      const settings = yield* decodeSettings(original);
-      const planAgent = {
-        driver: "acpRegistry",
-        displayName: "Plan Agent",
-        enabled: true,
-        config: {
-          source: "local",
-          commandPath: process.execPath,
-          commandArgs: [path.join(project, "plan-agent.mjs")],
-        },
-      };
-      const providerInstances = {
-        ...(settings.providerInstances as object),
-        "plan-agent": planAgent,
-      };
-      yield* fs.writeFileString(
-        settingsPath,
-        yield* encodeSettings({ ...settings, providerInstances }),
-      );
-      return fs.writeFileString(settingsPath, original);
-    }),
-  );
-
-  try {
-    await runPromise(
+test(
+  "A proposed plan omits its underlined Summary heading",
+  WEB,
+  async ({ better, app, screen }) => {
+    const project = await better.project("demo", { "plan-agent.mjs": ACP });
+    const restoreSettings = await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl ?? "");
-        yield* client.subscribeServerConfig({}).pipe(
-          Stream.filter((event) =>
-            (event.type === "snapshot"
-              ? event.config.providers
-              : event.type === "providerStatuses"
-                ? event.payload.providers
-                : []
-            ).some((provider) => provider.instanceId === "plan-agent"),
-          ),
-          Stream.runHead,
+        const fs = yield* FileSystem.FileSystem;
+        const path = yield* Path.Path;
+        const settingsPath = path.join(BETTER_HOME, "userdata/settings.json");
+        const original = yield* fs.readFileString(settingsPath);
+        const settings = yield* decodeSettings(original);
+        const planAgent = {
+          driver: "acpRegistry",
+          displayName: "Plan Agent",
+          enabled: true,
+          config: {
+            source: "local",
+            commandPath: process.execPath,
+            commandArgs: [path.join(project, "plan-agent.mjs")],
+          },
+        };
+        const providerInstances = {
+          ...(settings.providerInstances as object),
+          "plan-agent": planAgent,
+        };
+        yield* fs.writeFileString(
+          settingsPath,
+          yield* encodeSettings({ ...settings, providerInstances }),
         );
-      }).pipe(Effect.scoped),
+        return fs.writeFileString(settingsPath, original);
+      }),
     );
-    const { cli } = makeState(NOWO_HOME);
-    const started = await runPromise(
-      cli([
-        "thread",
-        "start",
-        project,
-        "Propose the release plan.",
-        "--title",
-        "Release",
-        "--provider",
-        "plan-agent",
-        "--model",
-        "default",
-        "--wait",
-        "--json",
-      ]),
-    );
-    const { threadId } = JSON.parse(started.stdout) as { threadId: string };
-    await nowo.open({ threadId });
-    await screen.getByText("Run a smoke check.", { exact: true }).waitFor();
-    await app.screenshot("underlined-plan-summary");
-    await expect(screen.getByRole("heading", "Summary", { exact: true })).toHaveCount(0);
-  } finally {
-    await runPromise(restoreSettings);
-  }
-});
+
+    try {
+      await runPromise(
+        Effect.gen(function* () {
+          const client = yield* rpcClient(BETTER_HOME, app.baseUrl ?? "");
+          yield* client.subscribeServerConfig({}).pipe(
+            Stream.filter((event) =>
+              (event.type === "snapshot"
+                ? event.config.providers
+                : event.type === "providerStatuses"
+                  ? event.payload.providers
+                  : []
+              ).some((provider) => provider.instanceId === "plan-agent"),
+            ),
+            Stream.runHead,
+          );
+        }).pipe(Effect.scoped),
+      );
+      const { cli } = makeState(BETTER_HOME);
+      const started = await runPromise(
+        cli([
+          "thread",
+          "start",
+          project,
+          "Propose the release plan.",
+          "--title",
+          "Release",
+          "--provider",
+          "plan-agent",
+          "--model",
+          "default",
+          "--wait",
+          "--json",
+        ]),
+      );
+      const { threadId } = JSON.parse(started.stdout) as { threadId: string };
+      await better.open({ threadId });
+      await screen.getByText("Run a smoke check.", { exact: true }).waitFor();
+      await app.screenshot("underlined-plan-summary");
+      await expect(screen.getByRole("heading", "Summary", { exact: true })).toHaveCount(0);
+    } finally {
+      await runPromise(restoreSettings);
+    }
+  },
+);

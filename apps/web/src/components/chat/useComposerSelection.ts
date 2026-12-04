@@ -1,5 +1,5 @@
-import type { EnvironmentThreadShell } from "@nowo-code-xd/client-runtime/state/shell";
-import type { UnifiedSettings } from "@nowo-code-xd/contracts";
+import type { EnvironmentThreadShell } from "@better-code/client-runtime/state/shell";
+import type { UnifiedSettings } from "@better-code/contracts";
 import { useMessages } from "gt-react";
 import type { Dispatch } from "react";
 import type { ComposerThreadTarget, DraftSessionState } from "../../composerDraftStore";
@@ -12,8 +12,8 @@ import {
   type ServerProvider,
   type ThreadId,
   RuntimeMode,
-} from "@nowo-code-xd/contracts";
-import type { deriveThreadStructureRuntime } from "@nowo-code-xd/client-runtime/state/thread-execution";
+} from "@better-code/contracts";
+import type { deriveThreadStructureRuntime } from "@better-code/client-runtime/state/thread-execution";
 import { type SetStateAction } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { toastManager } from "../ui/toast";

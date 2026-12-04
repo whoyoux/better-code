@@ -3,16 +3,16 @@ import * as Effect from "effect/Effect";
 
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
 import { run } from "./shell.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./better.ts";
 
 test(
   "Automatic machine selection uses the chosen project's workspace default",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
+  async ({ better, app, screen, browser }) => {
     const repository = {
       ".git/config": '[remote "origin"]\n\turl = https://github.com/scenario/demo.git\n',
     };
-    await nowo.project("demo", repository);
+    await better.project("demo", repository);
     const second = makeState(SECOND_HOME);
     const server = startSecondServer(app.baseUrl ?? "");
     try {
@@ -28,7 +28,7 @@ test(
         ),
       );
 
-      await nowo.open();
+      await better.open();
       const workspace = screen.getByRole("combobox", "Workspace", { exact: true });
       await workspace.getByText("Current checkout").waitFor({ timeout: 60_000 });
       await screen.getByRole("textbox").fill("Plan the next change");

@@ -1,8 +1,8 @@
 import { msg, useMessages } from "gt-react";
 import { useAtomValue } from "@effect/atom-react";
-import { connectionErrorText } from "@nowo-code-xd/client-runtime/connection";
-import { PROVIDER_DISPLAY_NAMES } from "@nowo-code-xd/contracts";
-import { cliReleaseChannelOf, desktopUpdateChannelOf } from "@nowo-code-xd/shared/cliRelease";
+import { connectionErrorText } from "@better-code/client-runtime/connection";
+import { PROVIDER_DISPLAY_NAMES } from "@better-code/contracts";
+import { cliReleaseChannelOf, desktopUpdateChannelOf } from "@better-code/shared/cliRelease";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { Atom } from "effect/reactivity";
 

@@ -1,7 +1,7 @@
-import type { EnvironmentServerConfig } from "@nowo-code-xd/client-runtime/connection";
-import { runAtomCommand } from "@nowo-code-xd/client-runtime/state/runtime";
-import { AuthPreviewOperateScope, type EnvironmentId } from "@nowo-code-xd/contracts";
-import type { ClientSettings } from "@nowo-code-xd/contracts/settings";
+import type { EnvironmentServerConfig } from "@better-code/client-runtime/connection";
+import { runAtomCommand } from "@better-code/client-runtime/state/runtime";
+import { AuthPreviewOperateScope, type EnvironmentId } from "@better-code/contracts";
+import type { ClientSettings } from "@better-code/contracts/settings";
 import { Atom } from "effect/reactivity";
 
 import {

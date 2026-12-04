@@ -2,15 +2,15 @@
 import { expect } from "e2e";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./nowo.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 test(
   "A late branch checkout leaves the draft in the workspace chosen while it was pending",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const settings = { "nowocodexd.json": JSON.stringify({ defaultThreadEnvMode: "local" }) };
-    const project = await nowo.project("demo", settings);
-    await nowo.project("other-project", settings);
+  async ({ better, app, browser, screen }) => {
+    const settings = { "bettercode.json": JSON.stringify({ defaultThreadEnvMode: "local" }) };
+    const project = await better.project("demo", settings);
+    await better.project("other-project", settings);
     const cases = [
       { branch: "return", roundTrip: true },
       { branch: "workspace", roundTrip: false },
@@ -73,7 +73,7 @@ test(
       } as typeof WebSocket.prototype.addEventListener;
     });
 
-    await nowo.open("/");
+    await better.open("/");
     const projectPicker = browser.locator("[data-draft-project-trigger]");
     await projectPicker.waitFor();
     const branchPicker = browser

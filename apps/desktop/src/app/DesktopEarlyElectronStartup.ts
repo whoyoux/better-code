@@ -1,4 +1,4 @@
-import { fromLenientJson } from "@nowo-code-xd/shared/schemaJson";
+import { fromLenientJson } from "@better-code/shared/schemaJson";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
@@ -31,7 +31,7 @@ export interface EarlyLinuxElectronOptions {
 }
 
 export const resolveLinuxDesktopEntryName = (isDevelopment: boolean): string =>
-  isDevelopment ? "dev.whxx.NowoCode.Development.desktop" : "dev.whxx.NowoCode.desktop";
+  isDevelopment ? "dev.whxx.BetterCode.Development.desktop" : "dev.whxx.BetterCode.desktop";
 
 const trimNonEmpty = (value: string | undefined): string | null => {
   const trimmed = value?.trim();
@@ -53,17 +53,17 @@ function resolveEarlyDesktopSettingsPath(input: {
   readonly homeDirectory: string;
   readonly joinPath: JoinPath;
 }): string {
-  const nowoHome = Option.fromUndefinedOr(input.env.NOWOCODEXD_HOME);
+  const betterHome = Option.fromUndefinedOr(input.env.BETTERCODE_HOME);
   const baseDir = resolveDesktopBaseDir({
     homeDirectory: input.homeDirectory,
     joinPath: input.joinPath,
-    nowoHome,
+    betterHome,
   });
   const stateDir = resolveDesktopStateDir({
     baseDir,
     isDevelopment: isDevelopmentEnvironment(input.env),
     joinPath: input.joinPath,
-    nowoHome,
+    betterHome,
   });
   return input.joinPath(stateDir, "desktop-settings.json");
 }

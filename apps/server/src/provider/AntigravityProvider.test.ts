@@ -10,7 +10,7 @@ import {
   ProviderSetupError,
   type RuntimeMode,
   type ServerProviderUsageLimits,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -27,8 +27,8 @@ import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as ProviderHostLive from "./ProviderHostLive.ts";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
-import type * as AcpSessionRuntime from "@nowo-code-xd/provider-acp/server/AcpSessionRuntime";
-import type { ServerProvider } from "@nowo-code-xd/contracts";
+import type * as AcpSessionRuntime from "@better-code/provider-acp/server/AcpSessionRuntime";
+import type { ServerProvider } from "@better-code/contracts";
 import {
   buildAntigravityModelsFromSession,
   makeAntigravityProvider,
@@ -126,7 +126,7 @@ const makeLayerTest = (runBackgroundWork: boolean) =>
     Layer.provideMerge(ServerSettings.layerTest()),
     Layer.provideMerge(ServerSecretStore.layer),
     Layer.provide(
-      ServerConfig.layerTest(process.cwd(), { prefix: "nowo-antigravity-provider-test-" }).pipe(
+      ServerConfig.layerTest(process.cwd(), { prefix: "better-antigravity-provider-test-" }).pipe(
         Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
       ),
     ),

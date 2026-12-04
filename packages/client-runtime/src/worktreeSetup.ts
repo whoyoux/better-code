@@ -1,4 +1,4 @@
-import type { OrchestrationV2Run, WorktreeSetupSnapshot } from "@nowo-code-xd/contracts";
+import type { OrchestrationV2Run, WorktreeSetupSnapshot } from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 
 type SetupRun = Pick<OrchestrationV2Run, "startedAt" | "status" | "userMessageId" | "requestedAt">;

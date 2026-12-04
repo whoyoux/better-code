@@ -7,8 +7,8 @@ import type {
   PreviewViewportSetting,
   PreviewZoomFactor,
   ScopedThreadRef,
-} from "@nowo-code-xd/contracts";
-import type { AtomCommandResult } from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/contracts";
+import type { AtomCommandResult } from "@better-code/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 

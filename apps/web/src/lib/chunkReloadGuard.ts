@@ -1,6 +1,6 @@
 // Deploys and desktop server swaps can invalidate lazy chunks; one reload fetches the fresh index.
 // Keyed by build and kept across boots: a chunk loaded after boot can fail on every visit.
-const CHUNK_RELOAD_GUARD_KEY = "nowocodexd:chunk-load-reloaded";
+const CHUNK_RELOAD_GUARD_KEY = "bettercode:chunk-load-reloaded";
 
 export function reloadOnceForChunkLoadError(
   getStorage: () => Storage = () => window.sessionStorage,

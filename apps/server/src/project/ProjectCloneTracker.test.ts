@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { SourceControlProviderKind } from "@better-code/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import {
   OrchestrationDispatchCommandError,
@@ -6,7 +6,7 @@ import {
   projectCloneProgressSummary,
   type SourceControlCloneProtocol,
   SourceControlRepositoryError,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -22,10 +22,10 @@ import { parseGitCloneProgressLine } from "./gitCloneProgress.ts";
 const projectId = ProjectId.make("project-1");
 const startInput = {
   projectId,
-  title: "nowocodexd",
+  title: "bettercode",
   createdAt: "2026-01-01T00:00:00.000Z",
-  remoteUrl: "git@github.com:octocat/nowocodexd.git",
-  destinationPath: "/workspace/nowocodexd",
+  remoteUrl: "git@github.com:octocat/bettercode.git",
+  destinationPath: "/workspace/bettercode",
 };
 
 function makeHarness(options?: {
@@ -90,8 +90,8 @@ describe("ProjectCloneTracker", () => {
       yield* Effect.yieldNow;
 
       const result = yield* tracker.start(startInput, harness.hooks);
-      expect(result.cwd).toBe("/workspace/nowocodexd");
-      expect(harness.created).toEqual([{ projectId, workspaceRoot: "/workspace/nowocodexd" }]);
+      expect(result.cwd).toBe("/workspace/bettercode");
+      expect(harness.created).toEqual([{ projectId, workspaceRoot: "/workspace/bettercode" }]);
 
       yield* Effect.yieldNow;
       const running = yield* tracker.get(projectId);
@@ -176,7 +176,7 @@ describe("ProjectCloneTracker", () => {
       expect(failed).toMatchObject({ phase: "failed", error: "fatal: repository not found" });
 
       expect(yield* tracker.retry(projectId)).toBe(true);
-      expect(harness.discarded).toEqual(["/workspace/nowocodexd"]);
+      expect(harness.discarded).toEqual(["/workspace/bettercode"]);
       yield* Effect.yieldNow;
       expect((yield* tracker.get(projectId))?.phase).toBe("done");
       expect(protocols).toEqual(["ssh", "ssh"]);
@@ -211,7 +211,7 @@ describe("ProjectCloneTracker", () => {
 
       expect(yield* tracker.cancel(projectId)).toBe(true);
       expect((yield* tracker.get(projectId))?.phase).toBe("cancelled");
-      expect(harness.discarded).toEqual(["/workspace/nowocodexd"]);
+      expect(harness.discarded).toEqual(["/workspace/bettercode"]);
       expect(yield* tracker.cancel(projectId)).toBe(false);
       expect(yield* tracker.retry(projectId)).toBe(true);
     }).pipe(Effect.provide(harness.layer));
@@ -250,8 +250,8 @@ describe("ProjectCloneTracker", () => {
           prepareClone: (input) =>
             Effect.succeed({
               destinationPath: input.destinationPath,
-              remoteUrl: "https://github.com/octocat/nowocodexd.git",
-              cloneUrl: "https://user:s3cret@github.com/octocat/nowocodexd.git",
+              remoteUrl: "https://github.com/octocat/bettercode.git",
+              cloneUrl: "https://user:s3cret@github.com/octocat/bettercode.git",
               repository: null,
             }),
           cloneRepository: (input) =>
@@ -267,8 +267,8 @@ describe("ProjectCloneTracker", () => {
       const tracker = yield* ProjectCloneTracker.ProjectCloneTracker;
       const result = yield* tracker.start(startInput, harness.hooks);
       yield* Effect.yieldNow;
-      expect(result.remoteUrl).toBe("https://github.com/octocat/nowocodexd.git");
-      expect(cloneUrls).toEqual(["https://user:s3cret@github.com/octocat/nowocodexd.git"]);
+      expect(result.remoteUrl).toBe("https://github.com/octocat/bettercode.git");
+      expect(cloneUrls).toEqual(["https://user:s3cret@github.com/octocat/bettercode.git"]);
     }).pipe(Effect.provide(layer));
   });
 
@@ -280,7 +280,7 @@ describe("ProjectCloneTracker", () => {
       yield* Effect.yieldNow;
       yield* tracker.discard(projectId);
       expect(yield* tracker.get(projectId)).toBeNull();
-      expect(harness.discarded).toEqual(["/workspace/nowocodexd"]);
+      expect(harness.discarded).toEqual(["/workspace/bettercode"]);
     }).pipe(Effect.provide(harness.layer));
   });
 
@@ -323,7 +323,7 @@ describe("ProjectCloneTracker", () => {
       yield* Effect.yieldNow;
       expect(yield* tracker.get(owner)).toMatchObject({
         projectId: owner,
-        destinationPath: "/workspace/nowocodexd",
+        destinationPath: "/workspace/bettercode",
         phase: "done",
       });
       expect(harness.cloned).toEqual([owner]);
@@ -450,7 +450,7 @@ describe("parseGitCloneProgressLine", () => {
       percent: null,
       detail: null,
     });
-    expect(parseGitCloneProgressLine("Cloning into 'nowocodexd'...")).toBeNull();
+    expect(parseGitCloneProgressLine("Cloning into 'bettercode'...")).toBeNull();
     expect(parseGitCloneProgressLine("fatal: repository not found")).toBeNull();
   });
 });

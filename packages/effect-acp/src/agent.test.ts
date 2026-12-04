@@ -194,7 +194,7 @@ it.effect("effect-acp agent handles core agent requests and outbound client requ
         result: { ok: true },
       });
       assert.deepEqual(yield* Ref.get(requestContexts), [
-        { requestId: "$nowo:jsonrpc:number:2", method: "initialize" },
+        { requestId: "$better:jsonrpc:number:2", method: "initialize" },
         { requestId: "extension-3", method: "x/test" },
       ]);
 
@@ -374,7 +374,7 @@ it.effect.each([0, 2 ** 30, 2 ** 32])(
         },
       });
       assert.deepEqual(yield* Ref.get(contexts), [
-        { requestId: `$nowo:jsonrpc:number:${requestId}`, method: "initialize" },
+        { requestId: `$better:jsonrpc:number:${requestId}`, method: "initialize" },
       ]);
 
       yield* Queue.offer(

@@ -5,9 +5,9 @@ import {
   type ChatAttachment,
   type ModelSelection,
   TextGenerationError,
-} from "@nowo-code-xd/contracts";
-import { formatGeneratedBranchName, sanitizeFeatureBranchName } from "@nowo-code-xd/shared/git";
-import { extractJsonObject } from "@nowo-code-xd/shared/schemaJson";
+} from "@better-code/contracts";
+import { formatGeneratedBranchName, sanitizeFeatureBranchName } from "@better-code/shared/git";
+import { extractJsonObject } from "@better-code/shared/schemaJson";
 
 import type { ProviderTextGeneration } from "./textGeneration.ts";
 import {

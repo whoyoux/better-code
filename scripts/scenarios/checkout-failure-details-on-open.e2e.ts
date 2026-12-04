@@ -1,21 +1,21 @@
-import { ThreadId } from "@nowo-code-xd/contracts";
+import { ThreadId } from "@better-code/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./better.ts";
 
 test(
   "Opening a failed worktree thread shows checkout details",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("failed-checkout", {
-      "nowocodexd.json": JSON.stringify({ worktreeSparsePatternsPath: "missing-patterns.txt" }),
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("failed-checkout", {
+      "bettercode.json": JSON.stringify({ worktreeSparsePatternsPath: "missing-patterns.txt" }),
     });
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl);
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl);
         yield* client.subscribeServerConfig({}).pipe(
           Stream.filter((event) => {
             const providers =
@@ -35,7 +35,7 @@ test(
       }).pipe(Effect.scoped, Effect.timeout("30 seconds")),
     );
     const { stdout } = await runPromise(
-      makeState(NOWO_HOME).cli(
+      makeState(BETTER_HOME).cli(
         [
           "thread",
           "start",
@@ -56,7 +56,7 @@ test(
     const thread = JSON.parse(stdout) as { threadId: string };
     const snapshot = await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl);
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl);
         return yield* client
           .subscribeWorktreeSetup({ threadId: ThreadId.make(thread.threadId) })
           .pipe(Stream.runHead);
@@ -67,9 +67,9 @@ test(
       snapshot.value?.phase !== "failed" ||
       snapshot.value.worktreePath !== null
     ) {
-      throw new Error("The checkout did not fail before Nowo recorded a worktree");
+      throw new Error("The checkout did not fail before Better recorded a worktree");
     }
-    await nowo.open(thread);
+    await better.open(thread);
     await screen.getByRole("button", "Retry", { exact: true }).waitFor();
     await app.screenshot("checkout-failure-on-open");
     await expect(

@@ -2,8 +2,8 @@ import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import {
   issueEventSentence,
   issueWriteAccess,
-} from "@nowo-code-xd/client-runtime/issue-presentation";
-import { createIssueCommentPager } from "@nowo-code-xd/client-runtime/state/issues";
+} from "@better-code/client-runtime/issue-presentation";
+import { createIssueCommentPager } from "@better-code/client-runtime/state/issues";
 import {
   issueAssigneeHeld,
   issueAssigneeSearchView,
@@ -13,12 +13,12 @@ import {
   issuePicksFor,
   issueWriteAfterPicks,
   noIssuePicks,
-} from "@nowo-code-xd/client-runtime/issue-selection";
-import { isSelected, toggleSelection } from "@nowo-code-xd/client-runtime/pull-request-selection";
+} from "@better-code/client-runtime/issue-selection";
+import { isSelected, toggleSelection } from "@better-code/client-runtime/pull-request-selection";
 import {
   executeAtomQuery,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import type {
   EnvironmentId,
   IssueAssigneeCandidate,
@@ -33,7 +33,7 @@ import type {
   IssueRef,
   PullRequestRef,
   ScopedThreadRef,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   CheckIcon,
   ChevronDownIcon,
@@ -492,7 +492,7 @@ export function IssueDetailPanel({
   const restoringScroll = useRef(false);
   const editTitleButtonRef = useRef<HTMLButtonElement>(null);
   const editDescriptionButtonRef = useRef<HTMLButtonElement>(null);
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- restores the issue scroller before paint, including when detail loads after a remount
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- restores the issue scroller before paint, including when detail loads after a remount
   useLayoutEffect(() => {
     const scroller = scrollRef.current;
     if (scrollKey === null || scroller === null) return;

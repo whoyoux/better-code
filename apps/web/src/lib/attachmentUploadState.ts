@@ -1,5 +1,5 @@
-import { wholeUploadPercent } from "@nowo-code-xd/client-runtime/upload-progress";
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
+import { wholeUploadPercent } from "@better-code/client-runtime/upload-progress";
+import type { EnvironmentId } from "@better-code/contracts";
 import { msg, type Msg } from "gt-react";
 
 import { m, type MessageResolver } from "../i18n/messages";

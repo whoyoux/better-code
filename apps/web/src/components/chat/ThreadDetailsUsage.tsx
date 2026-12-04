@@ -6,15 +6,15 @@ import {
   type ServerProviderUsageLimits,
   type ServerProviderUsageWindow,
   type UsageLimitSourceSnapshots,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   type LimitPace,
   type LimitPoolWindow,
   paceOf,
   paceRemainingPercent,
   remainingPercent,
-} from "@nowo-code-xd/shared/usageLimits";
-import { formatDuration, limitsNotice } from "@nowo-code-xd/shared/usageLimitsCopy";
+} from "@better-code/shared/usageLimits";
+import { formatDuration, limitsNotice } from "@better-code/shared/usageLimitsCopy";
 import { Link } from "@tanstack/react-router";
 import { msg, useGT, useLocale, useMessages } from "gt-react";
 import { useId, useState, type ReactNode } from "react";
@@ -22,7 +22,7 @@ import { useId, useState, type ReactNode } from "react";
 import { usePrimarySettings } from "../../hooks/useSettings";
 import { useNowMinute } from "../../hooks/useNowMinute";
 import { useEnvironmentScope } from "../../state/session";
-import type { ContextWindowSnapshot } from "@nowo-code-xd/client-runtime/state/context-window";
+import type { ContextWindowSnapshot } from "@better-code/client-runtime/state/context-window";
 import { formatContextWindowTokens } from "../../lib/contextWindow";
 import { cn } from "../../lib/utils";
 import { formatUpcomingTimestamp } from "../../timestampFormat";
@@ -130,7 +130,7 @@ function InstanceRows({
   return limits.windows.map((window) => <LimitRow key={window.id} window={window} now={now} />);
 }
 
-/** Limits that need Nowo to read the agent's sign-in, which the user has not allowed yet. */
+/** Limits that need Better to read the agent's sign-in, which the user has not allowed yet. */
 function UsageAccessRow({
   environmentId,
   instanceId,

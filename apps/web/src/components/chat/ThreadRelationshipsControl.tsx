@@ -1,19 +1,19 @@
 import { useAtomValue } from "@effect/atom-react";
-import { threadKey } from "@nowo-code-xd/client-runtime/state/entities";
+import { threadKey } from "@better-code/client-runtime/state/entities";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
 import { ThreadHoverCardPopup } from "../ThreadHoverCard";
 import { ThreadDetailsSection } from "./ThreadDetailsSection";
 import { SectionHeaderStatus } from "../ui/collapsible-section-header";
 import { SubagentTooltipContent } from "./SubagentTooltipContent";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
-import { scopedThreadKey, scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@better-code/client-runtime/environment";
 import {
   deriveWorkflowGroups,
   projectedSubagentsToRuntime,
   type RuntimeSubagent,
-} from "@nowo-code-xd/client-runtime/state/subagentRuntime";
-import { formatSubagentDisplayTitle } from "@nowo-code-xd/client-runtime/state/subagent-display";
-import { deriveProviderSubagentStatus } from "@nowo-code-xd/client-runtime/state/thread-execution";
+} from "@better-code/client-runtime/state/subagentRuntime";
+import { formatSubagentDisplayTitle } from "@better-code/client-runtime/state/subagent-display";
+import { deriveProviderSubagentStatus } from "@better-code/client-runtime/state/thread-execution";
 import {
   deriveThreadRelationshipGraph,
   immediateThreadRelationships,
@@ -24,11 +24,11 @@ import {
   selectLatestSubagentsByChildThread,
   type ThreadRelationshipEdge,
   type ThreadRelationshipWalkRow,
-} from "@nowo-code-xd/client-runtime/state/thread-relationships";
+} from "@better-code/client-runtime/state/thread-relationships";
 import {
   canDetachThreadProviderSession,
   resolveLatestMergeBackRun,
-} from "@nowo-code-xd/client-runtime/state/thread-workflows";
+} from "@better-code/client-runtime/state/thread-workflows";
 import {
   isOrchestrationV2WorkActive,
   isProviderNativeSubagentThread,
@@ -41,8 +41,8 @@ import {
   type ScopedThreadRef,
   type ServerProvider,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
-import { deriveSubagentElapsedMs } from "@nowo-code-xd/shared/orchestrationTiming";
+} from "@better-code/contracts";
+import { deriveSubagentElapsedMs } from "@better-code/shared/orchestrationTiming";
 import { groupBy } from "effect/Array";
 import * as DateTime from "effect/DateTime";
 import { useNavigate, useRouter } from "@tanstack/react-router";
@@ -64,7 +64,7 @@ import type { MessageResolver } from "~/i18n/messages";
 
 import { useArchivedThreadSnapshots } from "../../lib/archivedThreadsState";
 import { buildThreadRouteParams } from "../../threadRoutes";
-import type { SideThreadOpenIntent } from "@nowo-code-xd/client-runtime/side-thread";
+import type { SideThreadOpenIntent } from "@better-code/client-runtime/side-thread";
 import { useLinkedThreadOpener } from "../../state/linkedThreadView";
 import {
   useProjects,

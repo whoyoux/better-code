@@ -77,18 +77,18 @@ it.each(plugins)("%s finds each escape's word after earlier escapes in the text"
 });
 
 it.each([
-  [String.raw`C:\R&D folder\.nowocodexd\shot.png`, String.raw`C:\R&D folder\.nowocodexd\shot.png`],
+  [String.raw`C:\R&D folder\.bettercode\shot.png`, String.raw`C:\R&D folder\.bettercode\shot.png`],
   [
-    String.raw`C:\R&amp;D folder\.nowocodexd\shot.png`,
-    String.raw`C:\R&D folder\.nowocodexd\shot.png`,
+    String.raw`C:\R&amp;D folder\.bettercode\shot.png`,
+    String.raw`C:\R&D folder\.bettercode\shot.png`,
   ],
   [
-    String.raw`C:\work\&stuff\.nowocodexd\shot.png`,
-    String.raw`C:\work\&stuff\.nowocodexd\shot.png`,
+    String.raw`C:\work\&stuff\.bettercode\shot.png`,
+    String.raw`C:\work\&stuff\.bettercode\shot.png`,
   ],
   [
-    String.raw`C:\work\&amp;lt;\.nowocodexd\shot.png`,
-    String.raw`C:\work\&lt;\.nowocodexd\shot.png`,
+    String.raw`C:\work\&amp;lt;\.bettercode\shot.png`,
+    String.raw`C:\work\&lt;\.bettercode\shot.png`,
   ],
 ])("preserves separators and decodes references once in %s", (authored, expected) => {
   const parser = unified().use(remarkParse).use(remarkKeepWindowsPaths);

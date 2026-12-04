@@ -7,13 +7,13 @@ import {
   ProviderDriverKind,
   settingsSecretLiteral,
   TextGenerationError,
-} from "@nowo-code-xd/contracts";
-import { brokenVersionDetail } from "@nowo-code-xd/provider-core/server/compatibility";
+} from "@better-code/contracts";
+import { brokenVersionDetail } from "@better-code/provider-core/server/compatibility";
 import type { OpenCodeSettings } from "../settings.ts";
-import { getModelSelectionStringOptionValue } from "@nowo-code-xd/shared/model";
+import { getModelSelectionStringOptionValue } from "@better-code/shared/model";
 
-import * as ProviderHost from "@nowo-code-xd/provider-core/server/ProviderHost";
-import * as TextGenerationOperations from "@nowo-code-xd/provider-core/server/textGenerationOperations";
+import * as ProviderHost from "@better-code/provider-core/server/ProviderHost";
+import * as TextGenerationOperations from "@better-code/provider-core/server/textGenerationOperations";
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
 import * as OpenCodeServerOwner from "./OpenCodeServerOwner.ts";
 
@@ -230,7 +230,7 @@ export const makeOpenCodeTextGeneration = Effect.fn("makeOpenCodeTextGeneration"
           try: (signal) =>
             client.session.create(
               {
-                title: `Nowo Code ${input.operation}`,
+                title: `Better Code ${input.operation}`,
                 // OpenCode Zen refuses free-model requests that carry no tools, so keep read.
                 permission: [
                   { permission: "*", pattern: "*", action: "deny" },

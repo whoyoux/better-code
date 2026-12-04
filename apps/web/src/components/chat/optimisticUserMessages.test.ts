@@ -1,4 +1,4 @@
-import { MessageId, ThreadId } from "@nowo-code-xd/contracts";
+import { MessageId, ThreadId } from "@better-code/contracts";
 import { AtomRegistry } from "effect/reactivity";
 import { describe, expect, it, vi } from "vite-plus/test";
 

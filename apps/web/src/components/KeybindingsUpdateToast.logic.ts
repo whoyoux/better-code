@@ -1,4 +1,4 @@
-import type { ServerConfigStreamEvent } from "@nowo-code-xd/contracts";
+import type { ServerConfigStreamEvent } from "@better-code/contracts";
 
 const KEYBINDINGS_TOAST_COOLDOWN_MS = 2_000;
 

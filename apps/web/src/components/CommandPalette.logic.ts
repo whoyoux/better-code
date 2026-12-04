@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@nowo-code-xd/client-runtime/errors";
+import { errorDisplayMessage } from "@better-code/client-runtime/errors";
 import {
   foldSearchQuery,
   PALETTE_SECONDARY_LIMIT,
@@ -9,8 +9,8 @@ import {
   type SearchMatchHint,
   type SearchRange,
   type ThreadSearchSubject,
-} from "@nowo-code-xd/shared/paletteSearch";
-import { threadSearchSubject } from "@nowo-code-xd/client-runtime/state/thread-search";
+} from "@better-code/shared/paletteSearch";
+import { threadSearchSubject } from "@better-code/client-runtime/state/thread-search";
 import type { CommandPaletteLinkedThreads } from "../commandPaletteBus";
 import type { DraftId } from "../composerDraftStore";
 import {
@@ -19,7 +19,7 @@ import {
   buildAddProjectRemoteSourceReadiness,
   type AddProjectRemoteSource,
   type AddProjectRemoteSourceReadiness,
-} from "@nowo-code-xd/client-runtime/operations/projects";
+} from "@better-code/client-runtime/operations/projects";
 import {
   type ScopedThreadRef,
   type EnvironmentId,
@@ -30,9 +30,9 @@ import {
   type SourceControlDiscoveryResult,
   type SourceControlRepositoryInfo,
   THREAD_JUMP_KEYBINDING_COMMANDS,
-} from "@nowo-code-xd/contracts";
-import { filterFilesystemBrowseEntries } from "@nowo-code-xd/client-runtime/state/filesystem";
-import { isShownUnderParent } from "@nowo-code-xd/client-runtime/state/threads";
+} from "@better-code/contracts";
+import { filterFilesystemBrowseEntries } from "@better-code/client-runtime/state/filesystem";
+import { isShownUnderParent } from "@better-code/client-runtime/state/threads";
 import { type ReactNode } from "react";
 import { msg } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
@@ -723,7 +723,7 @@ export function filterCommandPaletteGroups(
       ];
 }
 
-/** Every option inside a submenu as one row, e.g. "New thread in nowocodexd" or "Change theme: Dracula". */
+/** Every option inside a submenu as one row, e.g. "New thread in bettercode" or "Change theme: Dracula". */
 export function buildNestedSearchItems(
   items: ReadonlyArray<CommandPaletteActionItem | CommandPaletteSubmenuItem>,
   query: string,

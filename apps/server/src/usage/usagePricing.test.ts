@@ -1,7 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
 
-import { cursorRateModel } from "@nowo-code-xd/provider-cursor/server/accountUsage";
-import type { UsageSpeed } from "@nowo-code-xd/provider-core/server/usage";
+import { cursorRateModel } from "@better-code/provider-cursor/server/accountUsage";
+import type { UsageSpeed } from "@better-code/provider-core/server/usage";
 import {
   cacheSavingsUsd,
   createOverrideRateTable,

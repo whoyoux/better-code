@@ -3,22 +3,22 @@ import {
   linkBackBlockLabel,
   linkBatchFailureLabel,
   linkWithMintedCode,
-} from "@nowo-code-xd/client-runtime/link-batch";
+} from "@better-code/client-runtime/link-batch";
 import {
   ANOTHER_ADDRESS,
   linkRequestFailureMessage,
-} from "@nowo-code-xd/client-runtime/link-request";
+} from "@better-code/client-runtime/link-request";
 import {
   AuthAccessWriteScope,
   type AuthMcpClientAccess,
   type EnvironmentId,
   type PeerLinkSummary,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import { peerLinkHealth, type PeerLinkHealth } from "@nowo-code-xd/client-runtime/state/peerLinks";
+} from "@better-code/client-runtime/state/runtime";
+import { peerLinkHealth, type PeerLinkHealth } from "@better-code/client-runtime/state/peerLinks";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
@@ -127,7 +127,7 @@ export function LinkedEnvironmentsSettings({
       ) : links.data.links.length === 0 ? (
         <SettingsRow
           title={gt`No linked environments`}
-          description={gt`Link another machine running Nowo Code, such as a VPS, so agents here can launch and drive threads there.`}
+          description={gt`Link another machine running Better Code, such as a VPS, so agents here can launch and drive threads there.`}
         />
       ) : (
         links.data.links.map((link) => (
@@ -577,7 +577,7 @@ export function LinkEnvironmentDialog({
                   onChange={(event) => setPairingCode(event.target.value)}
                   placeholder={
                     machine === null
-                      ? gt`From Sharing & access there, or nowo pair`
+                      ? gt`From Sharing & access there, or better pair`
                       : gt`Paste the code`
                   }
                   disabled={busy}
@@ -674,7 +674,7 @@ export function useForgetPeerLink(environmentId: EnvironmentId, link: PeerLinkSu
         toastManager.add({
           type: "warning",
           title: gt`${{ label: link.label }} did not answer`,
-          description: gt`Revoke "Nowo Code · …" in ${{ label: link.label }}'s Sharing & access to end the session there too.`,
+          description: gt`Revoke "Better Code · …" in ${{ label: link.label }}'s Sharing & access to end the session there too.`,
         });
       }
     } else if (!isAtomCommandInterrupted(result)) {

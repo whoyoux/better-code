@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@nowo-code-xd/contracts";
+import type { ProviderDriverKind } from "@better-code/contracts";
 import type * as Schema from "effect/Schema";
 
 export type ProviderSettingsSchema = {

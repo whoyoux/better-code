@@ -14,7 +14,7 @@ import {
   type SnapShotKeyChord,
   type SnapShotModifier,
   type SnapShotShortcut,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 interface AccessibilityTreeNode {
   readonly name?: string;

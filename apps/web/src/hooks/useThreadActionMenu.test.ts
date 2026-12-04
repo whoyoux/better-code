@@ -3,7 +3,7 @@ import {
   EnvironmentId,
   ThreadId,
   type ContextMenuItem,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
@@ -91,7 +91,7 @@ vi.mock("../localApi", () => ({
     },
   }),
 }));
-vi.mock("@nowo-code-xd/client-runtime/state/project-grouping", () => ({
+vi.mock("@better-code/client-runtime/state/project-grouping", () => ({
   deriveLogicalProjectKeyFromSettings: () => "project",
   derivePhysicalProjectKey: () => "project",
   selectProjectGroupingSettings: () => ({}),

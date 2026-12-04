@@ -1,10 +1,10 @@
-import { EnvironmentId } from "@nowo-code-xd/contracts";
-import { BUILT_IN_THEMES } from "@nowo-code-xd/shared/themePalettes";
+import { EnvironmentId } from "@better-code/contracts";
+import { BUILT_IN_THEMES } from "@better-code/shared/themePalettes";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 const query = vi.hoisted(() => vi.fn());
 vi.mock(
-  import("@nowo-code-xd/client-runtime/state/runtime"),
+  import("@better-code/client-runtime/state/runtime"),
   () =>
     ({
       executeAtomQuery: query,

@@ -1,5 +1,5 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
-import type { DesktopSnapShotState } from "@nowo-code-xd/contracts";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
+import type { DesktopSnapShotState } from "@better-code/contracts";
 import * as Option from "effect/Option";
 import { Atom, type AtomRegistry } from "effect/reactivity";
 import { msg } from "gt-react";

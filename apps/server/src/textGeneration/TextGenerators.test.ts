@@ -4,8 +4,8 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   TextGeneratorConfig,
-} from "@nowo-code-xd/contracts";
-import * as SecretResolver from "@nowo-code-xd/secret-provider-core/server/SecretResolver";
+} from "@better-code/contracts";
+import * as SecretResolver from "@better-code/secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";

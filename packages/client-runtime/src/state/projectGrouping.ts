@@ -5,8 +5,8 @@ import {
   type EnvironmentId,
   type ScopedProjectRef,
   type SidebarProjectGroupingMode,
-} from "@nowo-code-xd/contracts";
-import type { ClientSettings } from "@nowo-code-xd/contracts/settings";
+} from "@better-code/contracts";
+import type { ClientSettings } from "@better-code/contracts/settings";
 
 import type { EnvironmentProject } from "./models.ts";
 import { normalizeProjectPathForComparison, preferredPathSeparator } from "./projects.ts";

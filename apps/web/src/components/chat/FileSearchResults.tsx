@@ -1,6 +1,6 @@
-import type { OrchestrationV2FileSearchResult } from "@nowo-code-xd/contracts";
-import { groupFileSearchResults } from "@nowo-code-xd/client-runtime/work-log/item-detail";
-import { splitSearchText, type SearchRange } from "@nowo-code-xd/shared/paletteSearch";
+import type { OrchestrationV2FileSearchResult } from "@better-code/contracts";
+import { groupFileSearchResults } from "@better-code/client-runtime/work-log/item-detail";
+import { splitSearchText, type SearchRange } from "@better-code/shared/paletteSearch";
 import { useGT, plural, part as gtPart } from "gt-react";
 
 import { formatWorkspaceRelativePath } from "../../filePathDisplay";

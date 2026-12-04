@@ -7,14 +7,14 @@ import {
   openThreadWithManyFiles,
   wheelSuggestions,
 } from "./composer-menu.ts";
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "In a short window, file suggestions wheel down to a last file the pointer can pick",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
+  async ({ better, app, browser, screen }) => {
     await browser.setViewport({ width: 375, height: 500 });
-    await openThreadWithManyFiles(nowo);
+    await openThreadWithManyFiles(better);
     await openFileSuggestionsUnderTallDraft(browser, screen);
 
     await wheelSuggestions(browser, "down");

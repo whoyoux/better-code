@@ -8,8 +8,8 @@ import * as NodePath from "node:path";
 import * as NodeZlib from "node:zlib";
 
 import { afterEach, assert, beforeEach, describe, it } from "@effect/vitest";
-import { totalTokens, type TranscriptUsageFormat } from "@nowo-code-xd/provider-core/server/usage";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { totalTokens, type TranscriptUsageFormat } from "@better-code/provider-core/server/usage";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Schema from "effect/Schema";
 
 import { TEST_FORMATS } from "./usageTestFormats.ts";

@@ -1,4 +1,4 @@
-import type { ScopedProjectRef } from "@nowo-code-xd/contracts";
+import type { ScopedProjectRef } from "@better-code/contracts";
 import { flushSync } from "react-dom";
 
 import { type DraftId, type DraftSessionState, useComposerDraftStore } from "../composerDraftStore";

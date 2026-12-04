@@ -7,7 +7,7 @@ import {
   ORCHESTRATION_PROTOCOL_VERSION,
   SETTINGS_SECRET_REFERENCES_CAPABILITY,
   type ExecutionEnvironmentDescriptor,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import { ConnectionBlockedError } from "./model.ts";
 
@@ -29,7 +29,7 @@ export function orchestrationProtocolCompatibilityError(
     : new ConnectionBlockedError({
         reason: "unsupported",
         ...translatableDetail(
-          msg`This client requires a newer server. Update Nowo Code on ${{ host: descriptor.label }} to connect.`,
+          msg`This client requires a newer server. Update Better Code on ${{ host: descriptor.label }} to connect.`,
         ),
         ...(canSelfUpdate(descriptor) ? { serverUpdateRequired: true } : {}),
       });

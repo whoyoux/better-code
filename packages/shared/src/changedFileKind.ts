@@ -1,4 +1,4 @@
-import type { PullRequestChangeBreakdown } from "@nowo-code-xd/contracts";
+import type { PullRequestChangeBreakdown } from "@better-code/contracts";
 
 export type ChangedFileKind = keyof NonNullable<PullRequestChangeBreakdown>;
 

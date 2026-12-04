@@ -1,8 +1,4 @@
-import type {
-  EnvironmentId,
-  SecretProviderConfig,
-  SecretProviderId,
-} from "@nowo-code-xd/contracts";
+import type { EnvironmentId, SecretProviderConfig, SecretProviderId } from "@better-code/contracts";
 import * as Result from "effect/Result";
 import { useState } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";

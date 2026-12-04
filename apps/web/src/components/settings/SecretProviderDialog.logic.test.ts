@@ -1,4 +1,4 @@
-import { SecretProviderId } from "@nowo-code-xd/contracts";
+import { SecretProviderId } from "@better-code/contracts";
 import * as Result from "effect/Result";
 import { describe, expect, it } from "vite-plus/test";
 

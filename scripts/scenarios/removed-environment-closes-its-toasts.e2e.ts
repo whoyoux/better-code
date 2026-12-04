@@ -1,20 +1,20 @@
 import { expect } from "e2e";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
-import { makeState, runPromise, test, WEB } from "./nowo.ts";
+import { makeState, runPromise, test, WEB } from "./better.ts";
 
 test(
   "Removing an environment closes the in-app notifications it raised",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
-    const project = await nowo.project("demo");
-    const primaryThread = await nowo.thread({
+  async ({ better, app, screen, browser }) => {
+    const project = await better.project("demo");
+    const primaryThread = await better.thread({
       project,
       title: "Finished here",
       messages: ["first"],
     });
-    const primary = makeState(NOWO_HOME);
+    const primary = makeState(BETTER_HOME);
     const second = makeState(SECOND_HOME);
     const server = startSecondServer(app.baseUrl ?? "");
     try {
@@ -26,7 +26,7 @@ test(
         messages: ["first"],
       });
 
-      await nowo.open("/settings/general");
+      await better.open("/settings/general");
       await screen.getByRole("switch", "In-app notifications").check();
       await app.open("/settings/connections");
       await screen.getByRole("button", "List", { exact: true }).tap();

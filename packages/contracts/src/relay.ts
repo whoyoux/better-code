@@ -155,7 +155,7 @@ export type RelayAgentActivityAggregateState = typeof RelayAgentActivityAggregat
 export const RelayManagedEndpointProviderKind = Schema.Literals([
   "manual",
   "cloudflare_tunnel",
-  "nowo_relay",
+  "better_relay",
 ]);
 export type RelayManagedEndpointProviderKind = typeof RelayManagedEndpointProviderKind.Type;
 
@@ -330,7 +330,7 @@ export const RelayEnvironmentLinkRequest = Schema.Struct({
   notificationsEnabled: Schema.Boolean,
   liveActivitiesEnabled: Schema.Boolean,
   managedTunnelsEnabled: Schema.Boolean,
-}).annotate({ description: "Links an authenticated cloud user to a Nowo environment." });
+}).annotate({ description: "Links an authenticated cloud user to a Better environment." });
 export type RelayEnvironmentLinkRequest = typeof RelayEnvironmentLinkRequest.Type;
 
 export const RelayEnvironmentLinkResponse = Schema.Struct({
@@ -382,7 +382,7 @@ export type RelayEnvironmentEndpointUnavailableReason =
 /**
  * Which part of the path from the relay to the environment failed. `tunnel_down`
  * means Cloudflare has no live connector for the tunnel; `origin_unreachable`
- * means the tunnel answered but Nowo Code behind it did not. Optional on the wire
+ * means the tunnel answered but Better Code behind it did not. Optional on the wire
  * so old relays and old clients keep working.
  */
 export const RelayEnvironmentEndpointFailure = Schema.Literals([
@@ -658,7 +658,7 @@ export class RelayClientPrincipal extends Context.Service<
     readonly proofKeyThumbprint?: string;
     readonly dpopScopes?: ReadonlyArray<RelayDpopAccessTokenScope>;
   }
->()("@nowo-code-xd/contracts/relay/RelayClientPrincipal") {}
+>()("@better-code/contracts/relay/RelayClientPrincipal") {}
 
 export class RelayEnvironmentPrincipal extends Context.Service<
   RelayEnvironmentPrincipal,
@@ -666,12 +666,12 @@ export class RelayEnvironmentPrincipal extends Context.Service<
     readonly environmentId: string;
     readonly environmentPublicKey: string;
   }
->()("@nowo-code-xd/contracts/relay/RelayEnvironmentPrincipal") {}
+>()("@better-code/contracts/relay/RelayEnvironmentPrincipal") {}
 
 const RelayClientBearerAuthorization = HttpApiSecurity.http({ scheme: "bearer" }).pipe(
   HttpApiSecurity.annotate(
     OpenApi.Description,
-    "Clerk session or OAuth bearer token for the signed-in Nowo Connect user.",
+    "Clerk session or OAuth bearer token for the signed-in Better Connect user.",
   ),
 );
 
@@ -759,10 +759,10 @@ export const RelayDpopTokenExchangeGrantType =
   "urn:ietf:params:oauth:grant-type:token-exchange" as const;
 export const RelayJwtSubjectTokenType = "urn:ietf:params:oauth:token-type:jwt" as const;
 export const RelayAccessTokenType = "urn:ietf:params:oauth:token-type:access_token" as const;
-export const RelayPublicClientId = Schema.Literals(["nowo-mobile", "nowo-web"]);
+export const RelayPublicClientId = Schema.Literals(["better-mobile", "better-web"]);
 export type RelayPublicClientId = typeof RelayPublicClientId.Type;
-export const RelayMobileClientId = "nowo-mobile" as const;
-export const RelayWebClientId = "nowo-web" as const;
+export const RelayMobileClientId = "better-mobile" as const;
+export const RelayWebClientId = "better-web" as const;
 
 export const RelayDpopAccessTokenRequest = Schema.Struct({
   grant_type: Schema.Literal(RelayDpopTokenExchangeGrantType),
@@ -885,7 +885,7 @@ export const RelayCloudEnvironmentHealthProofPayload = Schema.Struct({
 export type RelayCloudEnvironmentHealthProofPayload =
   typeof RelayCloudEnvironmentHealthProofPayload.Type;
 
-/** Verify x-nowo-relay-delivery with the relay mint key before trusting delivery id, time, or trace context. */
+/** Verify x-better-relay-delivery with the relay mint key before trusting delivery id, time, or trace context. */
 export const RelayHookDeliveryProofPayload = Schema.Struct({
   ...RelaySignedJwtRegisteredClaims,
   environmentId: EnvironmentId,
@@ -964,33 +964,33 @@ export const RelayOkResponse = Schema.Struct({
 });
 export type RelayOkResponse = typeof RelayOkResponse.Type;
 
-export const RelayNowoChatPlan = Schema.Literals(["free", "pro", "premier"]);
-export type RelayNowoChatPlan = typeof RelayNowoChatPlan.Type;
+export const RelayBetterChatPlan = Schema.Literals(["free", "pro", "premier"]);
+export type RelayBetterChatPlan = typeof RelayBetterChatPlan.Type;
 
 export const DEFAULT_MANAGED_TUNNEL_LIMIT = 3;
 
-// A linked paid Nowo Chat plan raises the default managed tunnel cap.
-export const NOWOCHAT_PLAN_TUNNEL_LIMITS = { pro: 10, premier: 100 } as const;
+// A linked paid Better Chat plan raises the default managed tunnel cap.
+export const BETTERCHAT_PLAN_TUNNEL_LIMITS = { pro: 10, premier: 100 } as const;
 
-export const RelayNowoChatLink = Schema.Struct({
+export const RelayBetterChatLink = Schema.Struct({
   email: Schema.String,
-  plan: RelayNowoChatPlan,
+  plan: RelayBetterChatPlan,
 });
-export type RelayNowoChatLink = typeof RelayNowoChatLink.Type;
+export type RelayBetterChatLink = typeof RelayBetterChatLink.Type;
 
-export const RelayNowoChatLinkResponse = Schema.Struct({
-  // False when this relay has no Nowo Chat secret, so clients hide the feature.
+export const RelayBetterChatLinkResponse = Schema.Struct({
+  // False when this relay has no Better Chat secret, so clients hide the feature.
   available: Schema.Boolean,
-  link: Schema.NullOr(RelayNowoChatLink),
-  // A manual cap that replaces the plan's; Nowo Chat upgrades do not raise it.
+  link: Schema.NullOr(RelayBetterChatLink),
+  // A manual cap that replaces the plan's; Better Chat upgrades do not raise it.
   maxTunnelsOverride: Schema.optionalKey(Schema.Number),
 });
-export type RelayNowoChatLinkResponse = typeof RelayNowoChatLinkResponse.Type;
+export type RelayBetterChatLinkResponse = typeof RelayBetterChatLinkResponse.Type;
 
-export const RelayNowoChatLinkRequestResponse = Schema.Struct({
+export const RelayBetterChatLinkRequestResponse = Schema.Struct({
   url: TrimmedNonEmptyString,
 });
-export type RelayNowoChatLinkRequestResponse = typeof RelayNowoChatLinkRequestResponse.Type;
+export type RelayBetterChatLinkRequestResponse = typeof RelayBetterChatLinkRequestResponse.Type;
 
 export const RelayPublishResponse = Schema.Struct({
   ok: Schema.Boolean,
@@ -1136,21 +1136,21 @@ const RelayClientGroup = HttpApiGroup.make("client")
         OpenApi.Description,
         "Deletes the provisioned Cloudflare tunnel while keeping the environment link and its hostname reservation, so a later link re-provisions the tunnel under the same URL. Environments call this when they shut down; Cloudflare bills per provisioned tunnel, so idle tunnels should not outlive their environment.",
       ),
-    HttpApiEndpoint.get("getNowoChatLink", "/v1/client/nowochat-link", {
+    HttpApiEndpoint.get("getBetterChatLink", "/v1/client/betterchat-link", {
       headers: RelayBearerRequestHeaders,
-      success: RelayNowoChatLinkResponse,
+      success: RelayBetterChatLinkResponse,
       error: RelayAuthAndInternalErrors,
-    }).annotate(OpenApi.Summary, "Get the linked Nowo Chat account"),
-    HttpApiEndpoint.post("createNowoChatLinkRequest", "/v1/client/nowochat-link-requests", {
+    }).annotate(OpenApi.Summary, "Get the linked Better Chat account"),
+    HttpApiEndpoint.post("createBetterChatLinkRequest", "/v1/client/betterchat-link-requests", {
       headers: RelayBearerRequestHeaders,
-      success: RelayNowoChatLinkRequestResponse,
+      success: RelayBetterChatLinkRequestResponse,
       error: RelayAuthAndInternalErrors,
-    }).annotate(OpenApi.Summary, "Start linking a Nowo Chat account"),
-    HttpApiEndpoint.delete("unlinkNowoChat", "/v1/client/nowochat-link", {
+    }).annotate(OpenApi.Summary, "Start linking a Better Chat account"),
+    HttpApiEndpoint.delete("unlinkBetterChat", "/v1/client/betterchat-link", {
       headers: RelayBearerRequestHeaders,
       success: RelayOkResponse,
       error: RelayAuthAndInternalErrors,
-    }).annotate(OpenApi.Summary, "Unlink the Nowo Chat account"),
+    }).annotate(OpenApi.Summary, "Unlink the Better Chat account"),
   )
   .annotate(OpenApi.Description, "Cloud-user environment links and registered devices.")
   .middleware(RelayClientAuth);
@@ -1340,10 +1340,10 @@ export const RelayApi = HttpApi.make("RelayApi")
     RelayMobileTelemetryGroup,
     RelayAccountWebhooksGroup,
   )
-  .annotate(OpenApi.Title, "Nowo Code Relay API")
+  .annotate(OpenApi.Title, "Better Code Relay API")
   .annotate(OpenApi.Version, "1.0.0")
   .annotate(
     OpenApi.Description,
-    "Control-plane API for linking Nowo environments, connecting authorized clients, and publishing agent activity.",
+    "Control-plane API for linking Better environments, connecting authorized clients, and publishing agent activity.",
   );
 export type RelayApi = typeof RelayApi;

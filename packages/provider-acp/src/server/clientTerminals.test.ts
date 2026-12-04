@@ -8,7 +8,7 @@ import * as TestClock from "effect/testing/TestClock";
 import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 
 import {
   makeAcpClientTerminals,
@@ -107,32 +107,32 @@ describe("AcpClientTerminals", () => {
           sessionId === "unknown"
             ? undefined
             : {
-                NOWO_ACP_MCP_AUTHORIZATION: sessionId === "session-a" ? "token-a" : "token-b",
-                NOWOCODEXD_THREAD_ID: sessionId,
+                BETTER_ACP_MCP_AUTHORIZATION: sessionId === "session-a" ? "token-a" : "token-b",
+                BETTERCODE_THREAD_ID: sessionId,
               },
       });
       yield* Effect.addFinalizer(() => terminals.disposeAll);
-      inheritedEnvironment.NOWO_TEST_INHERITED = "refreshed";
+      inheritedEnvironment.BETTER_TEST_INHERITED = "refreshed";
 
       for (const [sessionId, expected] of [
-        ["session-a", "token-a||session-a|refreshed|NOWO_TEST_OVERRIDE=request"],
-        ["session-b", "token-b||session-b|refreshed|NOWO_TEST_OVERRIDE=request"],
-        ["unknown", "|||refreshed|NOWO_TEST_OVERRIDE=inherited"],
+        ["session-a", "token-a||session-a|refreshed|BETTER_TEST_OVERRIDE=request"],
+        ["session-b", "token-b||session-b|refreshed|BETTER_TEST_OVERRIDE=request"],
+        ["unknown", "|||refreshed|BETTER_TEST_OVERRIDE=inherited"],
       ] as const) {
         const created = yield* terminals.create({
           sessionId,
           command: process.execPath,
           args: [
             "-e",
-            "const env = process.env; process.stdout.write([env.NOWO_ACP_MCP_AUTHORIZATION ?? '', env.nowo_Acp_Mcp_Endpoint ?? '', env.NOWOCODEXD_THREAD_ID ?? '', env.NOWO_TEST_INHERITED, ...Object.keys(env).filter((name) => name.toUpperCase() === 'NOWO_TEST_OVERRIDE').map((name) => name + '=' + env[name])].join('|'))",
+            "const env = process.env; process.stdout.write([env.BETTER_ACP_MCP_AUTHORIZATION ?? '', env.better_Acp_Mcp_Endpoint ?? '', env.BETTERCODE_THREAD_ID ?? '', env.BETTER_TEST_INHERITED, ...Object.keys(env).filter((name) => name.toUpperCase() === 'BETTER_TEST_OVERRIDE').map((name) => name + '=' + env[name])].join('|'))",
           ],
           ...(sessionId === "unknown"
             ? {}
             : {
                 env: [
-                  { name: "NOWO_TEST_OVERRIDE", value: "first" },
-                  { name: "nowo_Test_Override", value: "second" },
-                  { name: "NOWO_TEST_OVERRIDE", value: "request" },
+                  { name: "BETTER_TEST_OVERRIDE", value: "first" },
+                  { name: "better_Test_Override", value: "second" },
+                  { name: "BETTER_TEST_OVERRIDE", value: "request" },
                 ],
               }),
         });
@@ -143,11 +143,11 @@ describe("AcpClientTerminals", () => {
     }).pipe(
       Effect.provideService(HostProcess.Environment, {
         ...process.env,
-        NOWO_ACP_MCP_AUTHORIZATION: "launching-thread-token",
-        nowo_Acp_Mcp_Endpoint: "launching-thread-endpoint",
-        NOWOCODEXD_THREAD_ID: "launching-thread",
-        NOWO_TEST_INHERITED: "kept",
-        NOWO_TEST_OVERRIDE: "inherited",
+        BETTER_ACP_MCP_AUTHORIZATION: "launching-thread-token",
+        better_Acp_Mcp_Endpoint: "launching-thread-endpoint",
+        BETTERCODE_THREAD_ID: "launching-thread",
+        BETTER_TEST_INHERITED: "kept",
+        BETTER_TEST_OVERRIDE: "inherited",
       }),
       // Exercise Windows' case-insensitive variable names on every OS.
       Effect.provideService(HostProcess.Platform, "win32"),
@@ -160,12 +160,12 @@ describe("AcpClientTerminals", () => {
       const terminals = yield* makeAcpClientTerminals({
         defaultCwd: process.cwd(),
         shellCommands: true,
-        environmentForSession: () => ({ NOWO_ACP_MCP_NODE: "mailbox-probe" }),
+        environmentForSession: () => ({ BETTER_ACP_MCP_NODE: "mailbox-probe" }),
       });
       yield* Effect.addFinalizer(() => terminals.disposeAll);
       const terminal = yield* terminals.create({
         sessionId: "devin",
-        command: 'printf "%s\\n" "$NOWO_ACP_MCP_NODE" | tr a-z A-Z',
+        command: 'printf "%s\\n" "$BETTER_ACP_MCP_NODE" | tr a-z A-Z',
       });
       const exit = yield* terminals.waitForExit({ sessionId: "devin", ...terminal });
       const output = yield* terminals.output({ sessionId: "devin", ...terminal });
@@ -516,14 +516,14 @@ describe("resolveEmbeddedTerminalContent", () => {
         toolCallId: "call-1",
         content: [
           { type: "content" as const, content: { type: "text" as const, text: "before" } },
-          { type: "terminal" as const, terminalId: "nowo-term-1" },
-          { type: "terminal" as const, terminalId: "nowo-term-unknown" },
+          { type: "terminal" as const, terminalId: "better-term-1" },
+          { type: "terminal" as const, terminalId: "better-term-unknown" },
         ],
       },
     };
 
     const resolved = resolveEmbeddedTerminalContent(notification, (sessionId, terminalId) =>
-      sessionId === "session" && terminalId === "nowo-term-1"
+      sessionId === "session" && terminalId === "better-term-1"
         ? { output: "compiled 3 files", truncated: false, exitStatus: undefined }
         : undefined,
     );
@@ -532,7 +532,7 @@ describe("resolveEmbeddedTerminalContent", () => {
       content: [
         { type: "content", content: { type: "text", text: "before" } },
         { type: "content", content: { type: "text", text: "compiled 3 files" } },
-        { type: "content", content: { type: "text", text: "[terminal nowo-term-unknown]" } },
+        { type: "content", content: { type: "text", text: "[terminal better-term-unknown]" } },
       ],
     });
   });

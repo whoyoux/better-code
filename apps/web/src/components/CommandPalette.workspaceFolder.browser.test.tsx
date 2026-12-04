@@ -1,5 +1,5 @@
-import { scopedThreadKey, scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
+import { scopedThreadKey, scopeThreadRef } from "@better-code/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";

@@ -1,4 +1,4 @@
-import { PreviewCaptureFailure, type PreviewCaptureFailureEncoded } from "@nowo-code-xd/contracts";
+import { PreviewCaptureFailure, type PreviewCaptureFailureEncoded } from "@better-code/contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

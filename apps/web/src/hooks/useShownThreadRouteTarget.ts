@@ -1,4 +1,4 @@
-import { scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
+import { scopedThreadKey } from "@better-code/client-runtime/environment";
 import { useMatches } from "@tanstack/react-router";
 import { useState } from "react";
 

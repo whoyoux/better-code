@@ -1,7 +1,7 @@
 import type {
   ResourceTelemetryProcess,
   ResourceTelemetrySourceStatus,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { msg, plural, part } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";

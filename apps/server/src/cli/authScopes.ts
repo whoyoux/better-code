@@ -1,4 +1,4 @@
-import { AuthGrantScope } from "@nowo-code-xd/contracts";
+import { AuthGrantScope } from "@better-code/contracts";
 import { Flag } from "effect/cli";
 
 export const authScopesFlag = (defaults: ReadonlyArray<AuthGrantScope>) =>

@@ -2,9 +2,9 @@ import {
   FILE_PREVIEW_SCROLL_SCRIPT,
   injectHtmlRenderBootstrap,
   readFilePreviewScroll,
-} from "@nowo-code-xd/shared/htmlRender";
-import { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+} from "@better-code/shared/htmlRender";
+import { EnvironmentId, ThreadId } from "@better-code/contracts";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 
@@ -76,7 +76,7 @@ describe("HtmlRenderDocument", () => {
   });
 
   it("opens a clicked issue link beside the thread, as chat Markdown does", async () => {
-    const issueUrl = "https://github.com/whoyoux/nowo-code-xd/issues/41939";
+    const issueUrl = "https://github.com/whoyoux/better-code/issues/41939";
     const html = injectHtmlRenderBootstrap(
       `<!doctype html><html><body><a href="${issueUrl}">Issue #41939</a></body></html>`,
     );

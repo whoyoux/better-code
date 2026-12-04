@@ -3,7 +3,7 @@ import {
   EnvironmentId,
   type ResourceTelemetryHistory,
   type ResourceTelemetrySnapshot,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
@@ -97,7 +97,7 @@ function setup({ retryFails = false, holdRetry = false } = {}) {
     readAt,
     sampleIntervalMs: 1000,
     processes: [],
-    groups: { backend: aggregate, electron: aggregate, monitor: aggregate, allNowo: aggregate },
+    groups: { backend: aggregate, electron: aggregate, monitor: aggregate, allBetter: aggregate },
     power: {
       source: "unknown",
       idle: "unknown",
@@ -326,7 +326,7 @@ it.each([
     >(
       AsyncResult.success({
         ...fixture.snapshot,
-        groups: { ...groups, allNowo: { ...groups.allNowo, processStarts, processExits } },
+        groups: { ...groups, allBetter: { ...groups.allBetter, processStarts, processExits } },
       }),
     ).pipe(Atom.keepAlive);
     monitor.telemetry.mockImplementation(() => liveTelemetry);
@@ -352,7 +352,7 @@ it("shows process counts, I/O totals and the process scan in German", async () =
         ...groups,
         backend: { ...groups.backend, processCount: 3 },
         electron: { ...groups.electron, processCount: 1 },
-        allNowo: { ...groups.allNowo, ioReadBytes: 512, ioWriteBytes: 300 },
+        allBetter: { ...groups.allBetter, ioReadBytes: 512, ioWriteBytes: 300 },
       },
       health: { ...health, scannedProcessCount: 40, retainedProcessCount: 12 },
     }),

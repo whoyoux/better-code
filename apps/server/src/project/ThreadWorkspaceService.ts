@@ -4,10 +4,10 @@ import {
   ProjectId,
   type ThreadId,
   type ThreadWorkspaceDestination,
-} from "@nowo-code-xd/contracts";
-import { expandHomePath } from "@nowo-code-xd/provider-core/server/pathExpansion";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as KeyedLock from "@nowo-code-xd/shared/KeyedLock";
+} from "@better-code/contracts";
+import { expandHomePath } from "@better-code/provider-core/server/pathExpansion";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as KeyedLock from "@better-code/shared/KeyedLock";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -71,7 +71,7 @@ export class ThreadWorkspaceService extends Context.Service<
       readonly threadId: ThreadId;
     }) => Effect.Effect<{ readonly projectId: ProjectId }, ThreadWorkspaceError>;
   }
->()("nowo/project/ThreadWorkspaceService") {}
+>()("better-code/project/ThreadWorkspaceService") {}
 
 const make = Effect.gen(function* () {
   const managedFolders = yield* ManagedProjectFolders.ManagedProjectFolders;

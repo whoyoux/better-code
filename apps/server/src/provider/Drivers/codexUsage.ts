@@ -1,4 +1,4 @@
-import type { CodexSettings } from "@nowo-code-xd/contracts";
+import type { CodexSettings } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
@@ -9,8 +9,8 @@ import {
   type TranscriptUsageFormat,
   type UsageRecord,
   type UsageSpeed,
-} from "@nowo-code-xd/provider-core/server/usage";
-import type { UsageTokenTotals } from "@nowo-code-xd/contracts";
+} from "@better-code/provider-core/server/usage";
+import type { UsageTokenTotals } from "@better-code/contracts";
 
 import * as CodexUsageHistory from "../../usage/CodexUsageHistory.ts";
 import { resolveCodexHomeLayout } from "./CodexHomeLayout.ts";

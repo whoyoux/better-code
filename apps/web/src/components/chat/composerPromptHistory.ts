@@ -1,15 +1,15 @@
-import { resolveUserMessagePresentation } from "@nowo-code-xd/client-runtime/user-message";
+import { resolveUserMessagePresentation } from "@better-code/client-runtime/user-message";
 import {
   EnvironmentContextRecord,
   type OrchestrationMessageContext,
   ThreadContextRecord,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   collectComposerContextReferences,
   replaceComposerContextReferences,
-} from "@nowo-code-xd/shared/composerContextReferences";
-import { restoreTrailingTokenSpace } from "@nowo-code-xd/shared/composerInlineTokens";
+} from "@better-code/shared/composerContextReferences";
+import { restoreTrailingTokenSpace } from "@better-code/shared/composerInlineTokens";
 import { Schema } from "effect";
 import { collectComposerPromptInlineTokens } from "../../composer-editor-mentions";
 import { PLAN_IMPLEMENTATION_PROMPT_PREFIX } from "../../proposedPlan";

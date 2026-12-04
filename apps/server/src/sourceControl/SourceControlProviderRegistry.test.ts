@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { SourceControlProviderKind } from "@better-code/contracts";
 import { assert, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as DateTime from "effect/DateTime";
@@ -16,16 +16,16 @@ import {
   DEFAULT_SERVER_SETTINGS,
   VcsProcessSpawnError,
   VcsProcessTimeoutError,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type {
   SourceControlCliDiscoverySpec,
   SourceControlManagedCliDiscoverySpec,
   SourceControlProviderDiscoverySpec,
-} from "@nowo-code-xd/source-control-core/server/discovery";
-import type * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
-import { fakeSourceControlProvider } from "@nowo-code-xd/source-control-testing/fakeSourceControlDriver";
-import * as TestSourceControlHost from "@nowo-code-xd/source-control-testing/TestSourceControlHost";
-import { SpawnExecutableResolution } from "@nowo-code-xd/shared/shell";
+} from "@better-code/source-control-core/server/discovery";
+import type * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
+import { fakeSourceControlProvider } from "@better-code/source-control-testing/fakeSourceControlDriver";
+import * as TestSourceControlHost from "@better-code/source-control-testing/TestSourceControlHost";
+import { SpawnExecutableResolution } from "@better-code/shared/shell";
 
 import * as ServerSettings from "../serverSettings.ts";
 import * as ServerConfig from "../config.ts";
@@ -158,7 +158,7 @@ function makeRegistry(input: {
           ? Layer.mock(ServerSettings.ServerSettingsService)(input.settings)
           : ServerSettings.ServerSettingsService.layerTest(),
         ServerConfig.layerTest(process.cwd(), {
-          prefix: "nowo-source-control-registry-test-",
+          prefix: "better-source-control-registry-test-",
         }).pipe(Layer.provide(NodeServices.layer)),
       ),
     ),

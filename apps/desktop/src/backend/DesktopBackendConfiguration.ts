@@ -1,13 +1,13 @@
 import * as NodeOS from "node:os";
 
-import { parsePersistedServerObservabilitySettings } from "@nowo-code-xd/shared/serverSettings";
-import { currentDesktopBootstrapToken } from "@nowo-code-xd/shared/desktopBootstrapToken";
+import { parsePersistedServerObservabilitySettings } from "@better-code/shared/serverSettings";
+import { currentDesktopBootstrapToken } from "@better-code/shared/desktopBootstrapToken";
 import {
   DESKTOP_READINESS_CHALLENGE_PARAM,
   DESKTOP_READINESS_PROOF_PATH,
   isValidDesktopReadinessProof,
-} from "@nowo-code-xd/shared/desktopReadinessProof";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+} from "@better-code/shared/desktopReadinessProof";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -63,7 +63,7 @@ export class DesktopBackendConfiguration extends Context.Service<
     readonly resolvePrimaryLabel: Effect.Effect<string>;
     readonly currentBootstrapToken: Effect.Effect<string, PlatformError.PlatformError>;
   }
->()("@nowo-code-xd/desktop/backend/DesktopBackendConfiguration") {}
+>()("@better-code/desktop/backend/DesktopBackendConfiguration") {}
 
 interface BackendObservabilitySettings {
   readonly otlpTracesUrl: Option.Option<string>;
@@ -78,33 +78,33 @@ const emptyBackendObservabilitySettings: BackendObservabilitySettings = {
 };
 
 const DESKTOP_BACKEND_ENV_NAMES = [
-  "NOWOCODEXD_PORT",
-  "NOWOCODEXD_MODE",
-  "NOWOCODEXD_NO_BROWSER",
-  "NOWOCODEXD_HOST",
-  "NOWOCODEXD_DESKTOP_WS_URL",
-  "NOWOCODEXD_DESKTOP_LAN_HOST",
-  "NOWOCODEXD_DESKTOP_HTTPS_ENDPOINTS",
-  "NOWOCODEXD_TAILSCALE_SERVE",
-  "NOWOCODEXD_TAILSCALE_SERVE_PORT",
+  "BETTERCODE_PORT",
+  "BETTERCODE_MODE",
+  "BETTERCODE_NO_BROWSER",
+  "BETTERCODE_HOST",
+  "BETTERCODE_DESKTOP_WS_URL",
+  "BETTERCODE_DESKTOP_LAN_HOST",
+  "BETTERCODE_DESKTOP_HTTPS_ENDPOINTS",
+  "BETTERCODE_TAILSCALE_SERVE",
+  "BETTERCODE_TAILSCALE_SERVE_PORT",
 ] as const;
 
 // Windows forwards these variables into WSL only through WSLENV.
 const WSL_FORWARDED_ENV_NAMES = [
   "OPENAI_API_KEY",
   "ANTHROPIC_API_KEY",
-  "NOWOCODEXD_TELEMETRY_ENABLED",
+  "BETTERCODE_TELEMETRY_ENABLED",
   "DO_NOT_TRACK",
-  "NOWOCODEXD_FEATURE_FLAGS",
+  "BETTERCODE_FEATURE_FLAGS",
   // Otherwise the WSL server keeps exporting to endpoints from the bootstrap.
-  "NOWOCODEXD_OTEL_SDK_DISABLED",
+  "BETTERCODE_OTEL_SDK_DISABLED",
   "OTEL_SDK_DISABLED",
-  "NOWOCODEXD_OTLP_HEADERS",
-  "NOWOCODEXD_OTLP_PROTOCOL",
-  // Untranslated Nowo URLs must override bootstrap endpoints inside WSL, as they do on Windows.
-  "NOWOCODEXD_OTLP_TRACES_URL",
-  "NOWOCODEXD_OTLP_METRICS_URL",
-  "NOWOCODEXD_OTLP_LOGS_URL",
+  "BETTERCODE_OTLP_HEADERS",
+  "BETTERCODE_OTLP_PROTOCOL",
+  // Untranslated Better URLs must override bootstrap endpoints inside WSL, as they do on Windows.
+  "BETTERCODE_OTLP_TRACES_URL",
+  "BETTERCODE_OTLP_METRICS_URL",
+  "BETTERCODE_OTLP_LOGS_URL",
   "OTEL_EXPORTER_OTLP_ENDPOINT",
   "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
   "OTEL_EXPORTER_OTLP_METRICS_ENDPOINT",
@@ -172,7 +172,7 @@ const logBackendObservabilitySettingsReadFailure = (
 };
 
 function resourceMonitorBinaryName(platform: NodeJS.Platform): string {
-  return platform === "win32" ? "nowo-resource-monitor.exe" : "nowo-resource-monitor";
+  return platform === "win32" ? "better-resource-monitor.exe" : "better-resource-monitor";
 }
 
 const resolveResourceMonitorPath = Effect.fn(
@@ -253,7 +253,7 @@ interface SharedBootstrapInput {
 }
 
 // Matches the server's DESKTOP_HOST_SCOPE_ENV.
-const DESKTOP_HOST_SCOPE_ENV = "NOWOCODEXD_DESKTOP_HOST_SCOPE";
+const DESKTOP_HOST_SCOPE_ENV = "BETTERCODE_DESKTOP_HOST_SCOPE";
 const HOST_SCOPE_FILE_NAME = "desktop-host-scope";
 const HOST_SCOPE_PATTERN = /^[0-9a-f]{32}$/;
 
@@ -299,7 +299,7 @@ interface WslPreflightSuccess {
   readonly windowsEntryPath: string;
   readonly runtime: WslPreflightRuntime;
   readonly resolvedPath: string;
-  readonly nowoHome: string | null;
+  readonly betterHome: string | null;
   readonly runtimeId?: string;
 }
 
@@ -429,13 +429,13 @@ const runWslPreflight = Effect.fn("desktop.backendConfiguration.wslPreflight")(f
 
   if (input.runtimeArchive !== null) {
     // Staged runtimes bundle Node and node-pty; provider PATH discovery must not require them.
-    // Probe first: the runtime cache lives under the login shell's NOWOCODEXD_HOME.
+    // Probe first: the runtime cache lives under the login shell's BETTERCODE_HOME.
     const stagedProbe = yield* wslEnv.probeRuntime(runningDistro);
     if (stagedProbe.ok) {
       const runtime = yield* wslEnv.prepareRuntime(
         runningDistro,
         input.runtimeArchive,
-        stagedProbe.nowoHome,
+        stagedProbe.betterHome,
       );
       if (runtime.ok) {
         yield* wslServerTree.cleanupLegacy;
@@ -443,9 +443,9 @@ const runWslPreflight = Effect.fn("desktop.backendConfiguration.wslPreflight")(f
           _tag: "Ready",
           runningDistro,
           windowsEntryPath: environment.backendEntryPath,
-          runtime: { kind: "executable", entryPath: `${runtime.linuxAppRoot}/nowo` },
+          runtime: { kind: "executable", entryPath: `${runtime.linuxAppRoot}/better` },
           resolvedPath: stagedProbe.resolvedPath,
-          nowoHome: stagedProbe.nowoHome,
+          betterHome: stagedProbe.betterHome,
           runtimeId: input.runtimeArchive.runtimeId,
         } as const;
       }
@@ -492,7 +492,7 @@ const runWslPreflight = Effect.fn("desktop.backendConfiguration.wslPreflight")(f
       linuxEntryPath: `${mounted.linuxAppRoot}/apps/server/dist/bin.mjs`,
     },
     resolvedPath: nodePtyResult.resolvedPath,
-    nowoHome: nodePtyResult.nowoHome,
+    betterHome: nodePtyResult.betterHome,
   } as const;
 });
 
@@ -545,7 +545,7 @@ const resolvePrimaryStartConfig = Effect.fn("desktop.backendConfiguration.resolv
       mode: "desktop" as const,
       noBrowser: true,
       port: backendExposure.port,
-      nowoHome: environment.baseDir,
+      betterHome: environment.baseDir,
       host: backendExposure.bindHost,
       desktopBootstrapToken: input.bootstrapToken,
       desktopBootstrapSecret: input.bootstrapSecret,
@@ -578,8 +578,8 @@ const resolvePrimaryStartConfig = Effect.fn("desktop.backendConfiguration.resolv
       env: {
         ...backendChildEnvPatch(),
         ELECTRON_RUN_AS_NODE: "1",
-        NOWOCODEXD_DESKTOP_SHELL_DISCOVERY_PENDING: "1",
-        NOWOCODEXD_CLI_PATH: Option.getOrUndefined(input.cliPath),
+        BETTERCODE_DESKTOP_SHELL_DISCOVERY_PENDING: "1",
+        BETTERCODE_CLI_PATH: Option.getOrUndefined(input.cliPath),
         [DESKTOP_HOST_SCOPE_ENV]: input.hostScope,
       },
       extendEnv: true,
@@ -623,7 +623,7 @@ const resolveWslStartConfig = Effect.fn("desktop.backendConfiguration.resolveWsl
     mode: "desktop" as const,
     noBrowser: true,
     port: input.port,
-    // Omit nowoHome to keep the Linux backend from sharing the primary's Windows SQLite file.
+    // Omit betterHome to keep the Linux backend from sharing the primary's Windows SQLite file.
     host: wslBindHost,
     desktopBootstrapToken: input.bootstrapToken,
     desktopBootstrapSecret: input.bootstrapSecret,
@@ -694,12 +694,12 @@ const resolveWslStartConfig = Effect.fn("desktop.backendConfiguration.resolveWsl
     }
   }
 
-  const parentEnvWithoutNowoHome: Record<string, string | undefined> = {};
+  const parentEnvWithoutBetterHome: Record<string, string | undefined> = {};
   for (const [key, value] of Object.entries(env)) {
-    if (key === "NOWOCODEXD_HOME") continue;
-    parentEnvWithoutNowoHome[key] = value;
+    if (key === "BETTERCODE_HOME") continue;
+    parentEnvWithoutBetterHome[key] = value;
   }
-  const wslEnv = mergeWslEnv(parentEnvWithoutNowoHome.WSLENV, forwardedEnvNames);
+  const wslEnv = mergeWslEnv(parentEnvWithoutBetterHome.WSLENV, forwardedEnvNames);
 
   const baseConfig = {
     executablePath: "wsl.exe",
@@ -707,12 +707,12 @@ const resolveWslStartConfig = Effect.fn("desktop.backendConfiguration.resolveWsl
       preflight._tag === "Ready" ? preflight.windowsEntryPath : environment.backendEntryPath,
     cwd: environment.backendCwd,
     env: {
-      ...parentEnvWithoutNowoHome,
+      ...parentEnvWithoutBetterHome,
       ...backendChildEnvPatch(),
       ...forwardedEnv,
       ...(wslEnv !== undefined ? { WSLENV: wslEnv } : {}),
     },
-    // env already excludes NOWOCODEXD_HOME; merging the host env would restore it.
+    // env already excludes BETTERCODE_HOME; merging the host env would restore it.
     extendEnv: false,
     bootstrap,
     bootstrapDelivery: "stdin" as const,
@@ -764,7 +764,7 @@ const resolveWslStartConfig = Effect.fn("desktop.backendConfiguration.resolveWsl
       "--exec",
       "env",
       `PATH=${launchPath}`,
-      ...(preflight.nowoHome === null ? [] : [`NOWOCODEXD_HOME=${preflight.nowoHome}`]),
+      ...(preflight.betterHome === null ? [] : [`BETTERCODE_HOME=${preflight.betterHome}`]),
       ...command,
       "--bootstrap-fd",
       "0",
@@ -773,7 +773,7 @@ const resolveWslStartConfig = Effect.fn("desktop.backendConfiguration.resolveWsl
     preflightFailure: Option.none(),
     ...(preflight.runtimeId === undefined
       ? {}
-      : { wslRuntimeId: preflight.runtimeId, wslNowoHome: preflight.nowoHome }),
+      : { wslRuntimeId: preflight.runtimeId, wslBetterHome: preflight.betterHome }),
   } satisfies DesktopBackendManager.DesktopBackendStartConfig;
 });
 

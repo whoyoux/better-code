@@ -16,7 +16,7 @@ import {
   ProviderInstanceId,
   ProviderThreadId,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
@@ -30,8 +30,8 @@ import {
   endOrphanedNativeSubagent,
   endRunlessRootTurns,
   PROVIDER_STOP_REASON_SIGNAL,
-} from "@nowo-code-xd/provider-core/server/subagentProjection";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
+} from "@better-code/provider-core/server/subagentProjection";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
 
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";

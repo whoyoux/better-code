@@ -4,9 +4,9 @@ import {
   ProviderInstanceId,
   RunId,
   type VcsRef,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
-import { dedupeRemoteBranchesWithLocalMatches } from "@nowo-code-xd/shared/git";
+import { dedupeRemoteBranchesWithLocalMatches } from "@better-code/shared/git";
 import {
   deriveLocalBranchNameFromRemoteRef,
   isWorktreeChangeBlocked,
@@ -47,7 +47,7 @@ describe("resolveDraftEnvModeAfterBranchChange", () => {
     expect(
       resolveDraftEnvModeAfterBranchChange({
         nextWorktreePath: null,
-        currentWorktreePath: "/repo/.nowocodexd/worktrees/feature-a",
+        currentWorktreePath: "/repo/.bettercode/worktrees/feature-a",
         effectiveEnvMode: "worktree",
       }),
     ).toBe("local");
@@ -56,7 +56,7 @@ describe("resolveDraftEnvModeAfterBranchChange", () => {
   it("uses worktree mode when selecting a ref already attached to a worktree", () => {
     expect(
       resolveDraftEnvModeAfterBranchChange({
-        nextWorktreePath: "/repo/.nowocodexd/worktrees/feature-a",
+        nextWorktreePath: "/repo/.bettercode/worktrees/feature-a",
         currentWorktreePath: null,
         effectiveEnvMode: "local",
       }),
@@ -131,7 +131,7 @@ describe("resolveLocalCheckoutBranchMismatch", () => {
     expect(
       resolveLocalCheckoutBranchMismatch({
         effectiveEnvMode: "worktree",
-        activeWorktreePath: "/repo/.nowocodexd/worktrees/feature-thread",
+        activeWorktreePath: "/repo/.bettercode/worktrees/feature-thread",
         activeThreadBranch: "feature/thread",
         currentGitBranch: "feature/current",
       }),
@@ -174,8 +174,8 @@ describe("offersWorkspaceModes", () => {
 
 describe("resolveLockedWorkspaceLabel", () => {
   it.each([
-    ["/home/me/.nowocodexd/worktrees/app/nowo-ff466c42", "nowo-ff466c42"],
-    ["/home/me/.nowocodexd/worktrees/app/nowo-ff466c42/", "nowo-ff466c42"],
+    ["/home/me/.bettercode/worktrees/app/better-ff466c42", "better-ff466c42"],
+    ["/home/me/.bettercode/worktrees/app/better-ff466c42/", "better-ff466c42"],
     ["C:\\Users\\me\\worktrees\\feature-x", "feature-x"],
   ])("names the worktree at %s", (path, label) => {
     expect(resolveLockedWorkspaceLabel(path, "worktree")).toBe(label);
@@ -281,15 +281,15 @@ describe("resolveBranchSelectionTarget", () => {
     expect(
       resolveBranchSelectionTarget({
         activeProjectCwd: "/repo",
-        activeWorktreePath: "/repo/.nowocodexd/worktrees/feature-a",
+        activeWorktreePath: "/repo/.bettercode/worktrees/feature-a",
         refName: {
           isDefault: false,
-          worktreePath: "/repo/.nowocodexd/worktrees/feature-b",
+          worktreePath: "/repo/.bettercode/worktrees/feature-b",
         },
       }),
     ).toEqual({
-      checkoutCwd: "/repo/.nowocodexd/worktrees/feature-b",
-      nextWorktreePath: "/repo/.nowocodexd/worktrees/feature-b",
+      checkoutCwd: "/repo/.bettercode/worktrees/feature-b",
+      nextWorktreePath: "/repo/.bettercode/worktrees/feature-b",
       reuseExistingWorktree: true,
       staysInActiveCheckout: false,
     });
@@ -299,10 +299,10 @@ describe("resolveBranchSelectionTarget", () => {
     // A subdirectory project's own checkout is reported at the repository root.
     // The checkout root is undefined until the project's status loads.
     for (const [activeProjectCwd, activeWorktreePath, activeProjectCheckoutRoot] of [
-      ["/repo", "/repo/.nowocodexd/worktrees/feature-a", "/repo"],
-      ["/repo/packages/app", "/repo/.nowocodexd/worktrees/feature-a", "/repo"],
+      ["/repo", "/repo/.bettercode/worktrees/feature-a", "/repo"],
+      ["/repo/packages/app", "/repo/.bettercode/worktrees/feature-a", "/repo"],
       ["/repo/packages/app", null, "/repo"],
-      ["/repo/packages/app", "/repo/.nowocodexd/worktrees/feature-a", undefined],
+      ["/repo/packages/app", "/repo/.bettercode/worktrees/feature-a", undefined],
       ["/repo/packages/app", null, undefined],
     ] as const) {
       expect(
@@ -329,15 +329,15 @@ describe("resolveBranchSelectionTarget", () => {
     expect(
       resolveBranchSelectionTarget({
         activeProjectCwd: "/repo",
-        activeWorktreePath: "/repo/.nowocodexd/worktrees/feature-a",
+        activeWorktreePath: "/repo/.bettercode/worktrees/feature-a",
         refName: {
           isDefault: false,
           worktreePath: null,
         },
       }),
     ).toEqual({
-      checkoutCwd: "/repo/.nowocodexd/worktrees/feature-a",
-      nextWorktreePath: "/repo/.nowocodexd/worktrees/feature-a",
+      checkoutCwd: "/repo/.bettercode/worktrees/feature-a",
+      nextWorktreePath: "/repo/.bettercode/worktrees/feature-a",
       reuseExistingWorktree: false,
       staysInActiveCheckout: true,
     });

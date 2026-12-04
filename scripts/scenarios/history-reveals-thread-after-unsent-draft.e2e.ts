@@ -2,18 +2,18 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./better.ts";
 
 test(
   "Going back from an unsent draft reveals the reopened thread in the sidebar",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("first-project");
-    await nowo.project("other-project");
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("first-project");
+    await better.project("other-project");
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl);
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl);
         yield* client.subscribeServerConfig({}).pipe(
           Stream.filter((event) => {
             const providers =
@@ -32,16 +32,16 @@ test(
         );
       }).pipe(Effect.scoped, Effect.timeout("30 seconds")),
     );
-    const thread = await nowo.thread({
+    const thread = await better.thread({
       project,
       title: "First project conversation",
       messages: ["Resume earlier work"],
     });
-    await nowo.open(thread);
+    await better.open(thread);
 
     const threadRow = browser.locator(`[data-sidebar-row$=":${thread.threadId}"]`);
     await threadRow.waitFor({ timeout: 120_000 });
-    await screen.getByRole("link", "Nowo Code home").click();
+    await screen.getByRole("link", "Better Code home").click();
     await browser.locator("[data-draft-project-trigger]").waitFor();
 
     await screen.getByRole("combobox", "Projects", { exact: true }).click();

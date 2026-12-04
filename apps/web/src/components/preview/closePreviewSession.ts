@@ -1,10 +1,10 @@
-import type { AtomCommandResult } from "@nowo-code-xd/client-runtime/state/runtime";
+import type { AtomCommandResult } from "@better-code/client-runtime/state/runtime";
 import type {
   EnvironmentId,
   PreviewCloseInput,
   PreviewSessionSnapshot,
   ScopedThreadRef,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import { rendersServerTabNatively } from "~/browser/previewRuntime";
 import { useClosedViewStore } from "~/closedViewStore";

@@ -1,9 +1,9 @@
-import { scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
+import { scopeProjectRef } from "@better-code/client-runtime/environment";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@nowo-code-xd/client-runtime/state/project-grouping";
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
+} from "@better-code/client-runtime/state/project-grouping";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/shell";
 
 import {
   composerDraftHasUserContent,

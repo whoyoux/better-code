@@ -1,7 +1,7 @@
 import "~/index.css";
 
-import { EnvironmentId } from "@nowo-code-xd/contracts";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@nowo-code-xd/shared/keybindings";
+import { EnvironmentId } from "@better-code/contracts";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@better-code/shared/keybindings";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { commands, page, userEvent } from "vite-plus/test/browser";
 

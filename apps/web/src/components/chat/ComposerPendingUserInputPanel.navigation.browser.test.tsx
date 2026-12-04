@@ -5,8 +5,8 @@ import {
   ThreadId,
   TurnItemId,
   type OrchestrationV2ThreadProjection,
-} from "@nowo-code-xd/contracts";
-import { makeThreadRequestsResolvedAnnouncer } from "@nowo-code-xd/client-runtime/state/thread-requests";
+} from "@better-code/contracts";
+import { makeThreadRequestsResolvedAnnouncer } from "@better-code/client-runtime/state/thread-requests";
 import { useLayoutEffect, useRef, type ComponentProps } from "react";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

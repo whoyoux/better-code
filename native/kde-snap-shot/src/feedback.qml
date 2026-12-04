@@ -38,7 +38,7 @@ Item {
         next.call();
     }
 
-    // A cached, bounded PNG is shared by each output. Nothing repaints while waiting for Nowo.
+    // A cached, bounded PNG is shared by each output. Nothing repaints while waiting for Better.
     Image {
         id: snapshot
         visible: false
@@ -134,7 +134,7 @@ Item {
     DBusCall {
         id: next
         service: root.bus
-        path: "/com/nowocodexd/KdeCapture/Feedback"
+        path: "/com/bettercode/KdeCapture/Feedback"
         dbusInterface: "dev.whxx.KdeCapture.Feedback"
         method: "Next"
         onFailed: root.finish()
@@ -161,7 +161,7 @@ Item {
     DBusCall {
         id: ready
         service: root.bus
-        path: "/com/nowocodexd/KdeCapture/Feedback"
+        path: "/com/bettercode/KdeCapture/Feedback"
         dbusInterface: "dev.whxx.KdeCapture.Feedback"
         method: "Event"
         arguments: [JSON.stringify({event: "ready", animate: root.options.animate})]
@@ -170,7 +170,7 @@ Item {
     DBusCall {
         id: landed
         service: root.bus
-        path: "/com/nowocodexd/KdeCapture/Feedback"
+        path: "/com/bettercode/KdeCapture/Feedback"
         dbusInterface: "dev.whxx.KdeCapture.Feedback"
         method: "Event"
         arguments: ['{"event":"landed"}']
@@ -179,7 +179,7 @@ Item {
     DBusCall {
         id: done
         service: root.bus
-        path: "/com/nowocodexd/KdeCapture/Feedback"
+        path: "/com/bettercode/KdeCapture/Feedback"
         dbusInterface: "dev.whxx.KdeCapture.Feedback"
         method: "Event"
         arguments: ['{"event":"done"}']

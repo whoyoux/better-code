@@ -1,12 +1,12 @@
-import { scopedProjectKey, scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
+import { scopedProjectKey, scopeProjectRef } from "@better-code/client-runtime/environment";
 import {
   EnvironmentId,
   ProjectId,
   SourceControlProviderKind,
   ThreadId,
   type PullRequestRef,
-} from "@nowo-code-xd/contracts";
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
+} from "@better-code/contracts";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
 import { Cause } from "effect";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";

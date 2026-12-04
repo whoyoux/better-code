@@ -1,7 +1,7 @@
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { runPromise, test, WEB } from "./nowo.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 interface Fault {
   readonly failConfigStreamWhileInterrupted: () => boolean;
@@ -10,9 +10,9 @@ interface Fault {
 test(
   "The app reconnects after its config stream fails while interrupted",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
-    const project = await nowo.project("demo");
-    const thread = await nowo.thread({
+  async ({ better, app, screen, browser }) => {
+    const project = await better.project("demo");
+    const thread = await better.thread({
       project,
       title: "Earlier work",
       messages: ["Print the JSON"],
@@ -62,7 +62,7 @@ test(
       };
     });
     await browser.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
-    await nowo.open(thread);
+    await better.open(thread);
 
     const reply = screen.getByText("The command printed one JSON line.");
     await expect(reply.first()).toBeVisible();

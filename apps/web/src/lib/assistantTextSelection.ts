@@ -1,18 +1,18 @@
-import { type AssistantCitation } from "@nowo-code-xd/contracts";
+import { type AssistantCitation } from "@better-code/contracts";
 
 import { mathWrapperOf } from "../markdown-clipboard";
 
 export {
   createAssistantTextSelector,
   findAssistantCitationText,
-} from "@nowo-code-xd/shared/assistantCitations";
+} from "@better-code/shared/assistantCitations";
 import {
   createAssistantTextSelector,
   findAssistantCitationText,
   splitsSurrogatePair,
   type AssistantTextSelector,
-} from "@nowo-code-xd/shared/assistantCitations";
-export type { AssistantTextSelector } from "@nowo-code-xd/shared/assistantCitations";
+} from "@better-code/shared/assistantCitations";
+export type { AssistantTextSelector } from "@better-code/shared/assistantCitations";
 
 export type AssistantCitationSourceAnchor = {
   source: HTMLElement;

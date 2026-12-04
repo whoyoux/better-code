@@ -1,26 +1,26 @@
-import type { ProjectThreadAwarenessV2Input } from "@nowo-code-xd/shared/agentAwareness";
-import { applyOrchestrationV2ThreadVisit, pendingGuestMessageCount } from "@nowo-code-xd/contracts";
+import type { ProjectThreadAwarenessV2Input } from "@better-code/shared/agentAwareness";
+import { applyOrchestrationV2ThreadVisit, pendingGuestMessageCount } from "@better-code/contracts";
 import { applyThreadPullRequestLinkUpdate } from "../sourceControl/threadPullRequests.ts";
 import { projectTurnItemForWire } from "./WireProjection.ts";
 import * as Digest from "effect/crypto/Digest";
 import * as Stream from "effect/Stream";
-import * as NodeSqliteClient from "@nowo-code-xd/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@better-code/shared/nodeSqliteClient";
 import { makeThreadFind } from "./ThreadFind.ts";
-import { unsentManualContinuationSource } from "@nowo-code-xd/shared/orchestrationV2ManualContinuation";
-import { truncatedCommandNotificationPrefix } from "@nowo-code-xd/shared/toolActivity";
+import { unsentManualContinuationSource } from "@better-code/shared/orchestrationV2ManualContinuation";
+import { truncatedCommandNotificationPrefix } from "@better-code/shared/toolActivity";
 import type {
   OrchestrationV2ThreadLinkMetadata,
   OrchestrationV2SearchThreadInput,
   OrchestrationV2SearchThreadResult,
   OrchestrationV2ThreadHistoryPage,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   latestRootProviderFailure,
   latestUnheldRun,
   runRanAfter,
   threadErrorSummary,
   usageLimitRunPresentedAsLatest,
-} from "@nowo-code-xd/shared/orchestrationV2ThreadError";
+} from "@better-code/shared/orchestrationV2ThreadError";
 import { threadPullRequestsOf } from "../sourceControl/threadPullRequests.ts";
 import {
   anchorsModelSwitch,
@@ -55,7 +55,7 @@ import type {
   ProviderThreadId,
   ProviderTurnId,
   RunAttemptId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   IDLE_COMPACTION_TEXT,
   idleCompactionOf,
@@ -88,12 +88,12 @@ import {
   NodeId,
   ProjectId,
   ProviderInstanceId,
-} from "@nowo-code-xd/contracts";
-import { createOrchestrationV2TurnItemVisibility } from "@nowo-code-xd/shared/orchestrationV2Timeline";
+} from "@better-code/contracts";
+import { createOrchestrationV2TurnItemVisibility } from "@better-code/shared/orchestrationV2Timeline";
 import {
   deriveBlockedOnThreadWait,
   derivePendingBackgroundWork,
-} from "@nowo-code-xd/shared/orchestrationV2PendingBackgroundWork";
+} from "@better-code/shared/orchestrationV2PendingBackgroundWork";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -103,8 +103,8 @@ import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import type * as Statement from "effect/sql/Statement";
 
-import { MCP_APP_OUTPUT_KEY } from "@nowo-code-xd/shared/mcpApp";
-import { normalizeProjectPathForComparison } from "@nowo-code-xd/shared/path";
+import { MCP_APP_OUTPUT_KEY } from "@better-code/shared/mcpApp";
+import { normalizeProjectPathForComparison } from "@better-code/shared/path";
 import { threadHtmlRenderAttachmentIds } from "../attachmentStore.ts";
 import { DELEGATED_TASK_MESSAGE_CONDITION } from "./delegatedTaskMessage.ts";
 import {
@@ -142,7 +142,7 @@ import {
   type ThreadHistoryPagePolicy,
   type ThreadHistoryPrefix,
 } from "./threadHistoryPaging.ts";
-import { routineSpan } from "@nowo-code-xd/shared/observability";
+import { routineSpan } from "@better-code/shared/observability";
 
 export class ProjectionStoreApplyEventError extends Schema.TaggedError<ProjectionStoreApplyEventError>()(
   "ProjectionStoreApplyEventError",
@@ -939,7 +939,7 @@ type ProjectionWindow = Omit<
 };
 
 export class ProjectionStoreV2 extends Context.Service<ProjectionStoreV2, ProjectionStoreV2Shape>()(
-  "nowo/orchestration-v2/ProjectionStore/ProjectionStoreV2",
+  "better-code/orchestration-v2/ProjectionStore/ProjectionStoreV2",
 ) {}
 
 // The provider batch owns the writer, so no other write can change these rows before it commits.
@@ -950,7 +950,7 @@ export interface ProviderBatchProjection {
 }
 export class ProviderBatchProjectionState extends Context.Reference<
   ProviderBatchProjection | undefined
->("nowo/orchestration-v2/ProjectionStore/ProviderBatchProjectionState", {
+>("better/orchestration-v2/ProjectionStore/ProviderBatchProjectionState", {
   defaultValue: () => undefined,
 }) {}
 
@@ -1920,7 +1920,7 @@ export function threadShellFromProjection(
         (left, right) =>
           DateTime.toEpochMillis(right.updatedAt) - DateTime.toEpochMillis(left.updatedAt),
       )[0] ?? null;
-  // Nowo Code's own idle compactions stay out of the shell unless they fail, so thread lists,
+  // Better Code's own idle compactions stay out of the shell unless they fail, so thread lists,
   // notifications and the relay keep presenting the user's last turn.
   const runs = projection.runs.filter((run) => !isSilentRunForShell(run, projection));
   const latestRun =

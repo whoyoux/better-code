@@ -1,7 +1,7 @@
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import { EnvironmentId, ThreadId, type ComposerContextId } from "@nowo-code-xd/contracts";
-import { formatComposerContextReference } from "@nowo-code-xd/shared/composerContextReferences";
-import { parseNewThreadLink } from "@nowo-code-xd/shared/promptLinks";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
+import { EnvironmentId, ThreadId, type ComposerContextId } from "@better-code/contracts";
+import { formatComposerContextReference } from "@better-code/shared/composerContextReferences";
+import { parseNewThreadLink } from "@better-code/shared/promptLinks";
 import { describe, expect, it } from "vite-plus/test";
 
 import { useComposerDraftStore } from "~/composerDraftStore";

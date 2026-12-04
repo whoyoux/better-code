@@ -11,9 +11,9 @@ import {
   ProviderInstanceId,
   ProviderSessionId,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type { OpenCodeSettings } from "../settings.ts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Duration from "effect/Duration";
@@ -31,11 +31,11 @@ import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as UrlParams from "effect/http/UrlParams";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderLatestVersions from "@nowo-code-xd/provider-core/server/ProviderLatestVersions";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
-import * as ProviderEventLoggers from "@nowo-code-xd/provider-core/server/ProviderEventLoggers";
-import * as ProviderMaintenance from "@nowo-code-xd/provider-core/server/maintenanceResolver";
+import * as ProviderLatestVersions from "@better-code/provider-core/server/ProviderLatestVersions";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
+import * as ProviderEventLoggers from "@better-code/provider-core/server/ProviderEventLoggers";
+import * as ProviderMaintenance from "@better-code/provider-core/server/maintenanceResolver";
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
 import { OpenCodeDriver, isLocalOpenCodeServerUrl, openCodeUpdateFor } from "./driver.ts";
 import * as OpenCodeServerLedger from "./OpenCodeServerLedger.ts";
@@ -45,7 +45,7 @@ import {
   OPENCODE_2_WORKSPACE_RESPONSES,
   replayOpenCodeServer,
 } from "./probeResponses.fixture.ts";
-import * as TestProviderHost from "@nowo-code-xd/provider-testing/TestProviderHost";
+import * as TestProviderHost from "@better-code/provider-testing/TestProviderHost";
 
 it("only probes a locally configured OpenCode server's installed CLI", () => {
   assert.isTrue(isLocalOpenCodeServerUrl("http://127.0.0.1:35768"));
@@ -284,7 +284,7 @@ const makeIdlingOpenCode2Instance = Effect.gen(function* () {
 it.live("discovers models through a home-relative OpenCode wrapper", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
-    const home = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-opencode-home with spaces-" });
+    const home = yield* fs.makeTempDirectoryScoped({ prefix: "better-opencode-home with spaces-" });
     const binaryPath = NodePath.join(home, "opencode");
     const scriptPath = NodePath.join(home, "opencode.cjs");
     yield* fs.writeFileString(
@@ -710,7 +710,7 @@ it.layer(layer)("OpenCodeDriver runtime selection", (it) => {
   );
 
   // OpenCode 2.4.2 announces a skill that appears after a location's scan with another
-  // skill.updated: a SKILL.md written while Nowo is open, or an MCP server's skills once it connects.
+  // skill.updated: a SKILL.md written while Better is open, or an MCP server's skills once it connects.
   const makeLateSkillServer = Effect.gen(function* () {
     let skillsRead = yield* Deferred.make<void>();
     let skillAdded = false;
@@ -780,7 +780,7 @@ it.layer(layer)("OpenCodeDriver runtime selection", (it) => {
       });
     return {
       skillNames,
-      /** Opens a project OpenCode has not loaded: Nowo reads, then OpenCode ends the scan. */
+      /** Opens a project OpenCode has not loaded: Better reads, then OpenCode ends the scan. */
       open: (cwd: string) =>
         Effect.gen(function* () {
           skillsRead = yield* Deferred.make<void>();
@@ -791,7 +791,7 @@ it.layer(layer)("OpenCodeDriver runtime selection", (it) => {
           yield* TestClock.adjust("10 seconds");
           return (yield* Fiber.join(read)).skills.map((skill) => skill.name);
         }),
-      /** A skill appears in OpenCode; returns the first cwd Nowo is asked to rescan, if any. */
+      /** A skill appears in OpenCode; returns the first cwd Better is asked to rescan, if any. */
       addSkill: (cwd: string) =>
         Effect.gen(function* () {
           const leftover = yield* instance.workspaceRescans!.pipe(
@@ -1550,7 +1550,7 @@ it.effect.skipIf(HostProcess.Platform.defaultValue() === "win32")(
   () =>
     Effect.gen(function* () {
       const root = NodeFS.realpathSync(
-        NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "nowo-opencode-update-")),
+        NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "better-opencode-update-")),
       );
       const v2Prefix = NodePath.join(root, "v2");
       const v1Prefix = NodePath.join(root, "v1");
@@ -1705,7 +1705,7 @@ it.layer(layerUpdate)("OpenCodeDriver updates", (it) => {
     () =>
       Effect.gen(function* () {
         const root = NodeFS.realpathSync(
-          NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "nowo-opencode-driver-update-")),
+          NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "better-opencode-driver-update-")),
         );
         const binaryPath = npmGlobalInstall(NodePath.join(root, "v1"), ["opencode-ai"], "opencode");
         const instance = yield* OpenCodeDriver.create({

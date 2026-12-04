@@ -1,4 +1,4 @@
-import type { EnvironmentId, SourceControlProviderAuth } from "@nowo-code-xd/contracts";
+import type { EnvironmentId, SourceControlProviderAuth } from "@better-code/contracts";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 import { useState } from "react";
 import { T, useGT, Var } from "gt-react";
@@ -14,7 +14,7 @@ import {
   readHostCredentialSettings,
   type SourceControlDefinition,
   type SourceControlHostCredentials,
-} from "@nowo-code-xd/client-runtime/source-control-clients";
+} from "@better-code/client-runtime/source-control-clients";
 import { redactedPlaceholder } from "./RedactedSensitiveText";
 
 /** Sentinel select value for "follow the CLI's active login"; logins never contain spaces. */

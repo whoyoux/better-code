@@ -20,11 +20,11 @@ import {
   makeCopilotSubagentRouting,
 } from "./copilotAcp.ts";
 import { prefersHttpMcpTransport } from "./mcpTransport.ts";
-import { defaultInstanceIdForDriver, ProviderDriverKind } from "@nowo-code-xd/contracts";
-import { readCustomModelEntries } from "@nowo-code-xd/shared/model";
+import { defaultInstanceIdForDriver, ProviderDriverKind } from "@better-code/contracts";
+import { readCustomModelEntries } from "@better-code/shared/model";
 import { AcpRegistrySettings } from "../settings.ts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { resolveSelfInvocation, type SelfInvocation } from "@nowo-code-xd/shared/nodeRuntime";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { resolveSelfInvocation, type SelfInvocation } from "@better-code/shared/nodeRuntime";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -37,9 +37,9 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
-import * as ProviderContinuationRequests from "@nowo-code-xd/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@nowo-code-xd/provider-core/server/ProviderHost";
+import * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
+import * as ProviderContinuationRequests from "@better-code/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@better-code/provider-core/server/ProviderHost";
 import {
   acpRegistryLiveCatalogKey,
   normalizeAcpRegistryCommands,
@@ -48,24 +48,24 @@ import {
 } from "./probe.ts";
 import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
 import * as AcpRegistryRuntimeCoordinator from "./AcpRegistryRuntimeCoordinator.ts";
-import * as AcpSessionRuntime from "@nowo-code-xd/provider-acp/server/AcpSessionRuntime";
-import { makeAcpNativeLoggerFactory } from "@nowo-code-xd/provider-acp/server/nativeLogging";
-import * as ProviderEventLoggers from "@nowo-code-xd/provider-core/server/ProviderEventLoggers";
-import { mergeProviderInstanceEnvironment } from "@nowo-code-xd/provider-core/server/instanceEnvironment";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import { makeProviderFailure } from "@nowo-code-xd/provider-core/server/failure";
+import * as AcpSessionRuntime from "@better-code/provider-acp/server/AcpSessionRuntime";
+import { makeAcpNativeLoggerFactory } from "@better-code/provider-acp/server/nativeLogging";
+import * as ProviderEventLoggers from "@better-code/provider-core/server/ProviderEventLoggers";
+import { mergeProviderInstanceEnvironment } from "@better-code/provider-core/server/instanceEnvironment";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import { makeProviderFailure } from "@better-code/provider-core/server/failure";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@nowo-code-xd/provider-core/server/adapterDriver";
+} from "@better-code/provider-core/server/adapterDriver";
 import {
   AcpProviderCapabilitiesV2,
   makeAcpAdapterV2,
   type AcpAdapterV2ExtensionContext,
   type AcpAdapterV2Flavor,
   type AcpAdapterV2RuntimeInput,
-} from "@nowo-code-xd/provider-acp/server/adapter";
+} from "@better-code/provider-acp/server/adapter";
 
 export const ACP_REGISTRY_PROVIDER = ProviderDriverKind.make("acpRegistry");
 export const ACP_REGISTRY_DEFAULT_INSTANCE_ID = defaultInstanceIdForDriver(ACP_REGISTRY_PROVIDER);
@@ -262,7 +262,7 @@ export const makeAcpRegistryAdapterV2 = Effect.fn("makeAcpRegistryAdapterV2")(fu
   const copilotRouting = isCopilot ? makeCopilotSubagentRouting() : undefined;
   // Copilot CLI 1.0.105 rejects stdio MCP servers from the client, and Command Code cannot
   // start the stdio bridge on Windows (it spawns MCP commands through cmd.exe, which splits
-  // the unquoted "Nowo Code.exe" path). Both take Nowo's MCP endpoint over ACP HTTP.
+  // the unquoted "Better Code.exe" path). Both take Better's MCP endpoint over ACP HTTP.
   const useHttpMcpServers =
     copilotRouting !== undefined || prefersHttpMcpTransport(options.settings);
   const flavor: AcpAdapterV2Flavor = {

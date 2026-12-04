@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import type { EnvironmentId, ScopedThreadRef } from "@nowo-code-xd/contracts";
+import { scopeThreadRef } from "@better-code/client-runtime/environment";
+import type { EnvironmentId, ScopedThreadRef } from "@better-code/contracts";
 
 import { useProjects } from "~/state/entities";
 

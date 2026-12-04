@@ -1,8 +1,8 @@
 // @effect-diagnostics nodeBuiltinImport:off -- replace the native OS lookup and sync its ESM bindings.
 import * as NodeModule from "node:module";
 import { it } from "@effect/vitest";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import * as NetService from "@nowo-code-xd/shared/Net";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import * as NetService from "@better-code/shared/Net";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Sink from "effect/Sink";
@@ -121,7 +121,7 @@ describe("RemoteOpenTargets", () => {
         sshd: { ipv4: false, ipv6: false },
         tailscale: TAILSCALE_UP,
         hostname: "bb-1",
-        username: "nowo-user",
+        username: "better-user",
       });
       expect(targets).toEqual([]);
     }),
@@ -133,10 +133,10 @@ describe("RemoteOpenTargets", () => {
         sshd: { ipv4: false, ipv6: false },
         tailscale: TAILSCALE_SSH,
         hostname: "bb-1",
-        username: "nowo-user",
+        username: "better-user",
       });
       expect(targets).toEqual([
-        { kind: "tailscale", host: "bb-1.tail1234.ts.net", username: "nowo-user" },
+        { kind: "tailscale", host: "bb-1.tail1234.ts.net", username: "better-user" },
       ]);
     }),
   );
@@ -147,10 +147,10 @@ describe("RemoteOpenTargets", () => {
         sshd: { ipv4: false, ipv6: false, tailnet: true },
         tailscale: TAILSCALE_UP,
         hostname: "bb-1",
-        username: "nowo-user",
+        username: "better-user",
       });
       expect(targets).toEqual([
-        { kind: "tailscale", host: "bb-1.tail1234.ts.net", username: "nowo-user" },
+        { kind: "tailscale", host: "bb-1.tail1234.ts.net", username: "better-user" },
       ]);
     }),
   );
@@ -187,9 +187,9 @@ describe("RemoteOpenTargets", () => {
           prefs: prefsJson({ RunSSH: false, WantRunning: false }),
         },
         hostname: "bb-1",
-        username: "nowo-user",
+        username: "better-user",
       });
-      expect(targets).toEqual([{ kind: "mdns", host: "bb-1.local", username: "nowo-user" }]);
+      expect(targets).toEqual([{ kind: "mdns", host: "bb-1.local", username: "better-user" }]);
     }),
   );
 
@@ -199,9 +199,9 @@ describe("RemoteOpenTargets", () => {
         sshd: { ipv4: false, ipv6: true },
         tailscale: TAILSCALE_DOWN,
         hostname: "bb-1",
-        username: "nowo-user",
+        username: "better-user",
       });
-      expect(targets).toEqual([{ kind: "mdns", host: "bb-1.local", username: "nowo-user" }]);
+      expect(targets).toEqual([{ kind: "mdns", host: "bb-1.local", username: "better-user" }]);
     }),
   );
 });

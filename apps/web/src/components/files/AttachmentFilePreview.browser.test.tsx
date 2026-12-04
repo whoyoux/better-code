@@ -1,6 +1,6 @@
 import DocumentPages, { sanitizeDocumentHtml } from "./DocumentPages";
 import { act, fakeTimers, render, stubGlobal, type Screen } from "../../../test/render";
-import { EnvironmentId, ThreadId, type ClientSettings } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ThreadId, type ClientSettings } from "@better-code/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 import "~/index.css";
@@ -89,7 +89,7 @@ import VirtualTablePreview from "./VirtualTablePreview";
 import { OfficeFilePreview } from "./OfficeFilePreview";
 import { MermaidFilePreview } from "./MermaidFilePreview";
 import JSZip from "jszip";
-import { boundedZip } from "@nowo-code-xd/client-runtime/zip/bounded-zip";
+import { boundedZip } from "@better-code/client-runtime/zip/bounded-zip";
 import BinaryViewer from "./BinaryViewer";
 import { decodeImagePreview } from "./decodeImagePreview";
 import {
@@ -3157,7 +3157,7 @@ it("highlights EPUB narration cues during playback and pauses on chapter change"
   const activePhrase = () =>
     screen.container
       .querySelector("iframe")
-      ?.contentDocument?.querySelector(".nowocodexd-epub-narration-active")?.id;
+      ?.contentDocument?.querySelector(".bettercode-epub-narration-active")?.id;
   await read.click();
   await vi.waitFor(() => expect(activePhrase()).toBe("first"));
   player.currentTime = 4.1;

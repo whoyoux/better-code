@@ -1,4 +1,4 @@
-import type { ServerSettings, ThreadToolOverrides } from "@nowo-code-xd/contracts";
+import type { ServerSettings, ThreadToolOverrides } from "@better-code/contracts";
 
 import { mergeProjectDisabledSkills } from "./projectSettings.ts";
 

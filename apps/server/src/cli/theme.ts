@@ -8,9 +8,9 @@ import {
   EnvironmentThemeFile,
   EnvironmentThemeId,
   environmentThemeFileHasColors,
-} from "@nowo-code-xd/contracts";
-import { fromJsonStringPretty, fromLenientJson } from "@nowo-code-xd/shared/schemaJson";
-import { BUILT_IN_THEME_IDS, UNPUBLISHABLE_THEME_IDS } from "@nowo-code-xd/shared/themePalettes";
+} from "@better-code/contracts";
+import { fromJsonStringPretty, fromLenientJson } from "@better-code/shared/schemaJson";
+import { BUILT_IN_THEME_IDS, UNPUBLISHABLE_THEME_IDS } from "@better-code/shared/themePalettes";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
@@ -21,8 +21,8 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import { Argument, Command, Flag } from "effect/cli";
 
-import { writeFileStringAtomically } from "@nowo-code-xd/shared/atomicWrite";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { writeFileStringAtomically } from "@better-code/shared/atomicWrite";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as ServerConfig from "../config.ts";
 import {
   acquireThemePublishLock,
@@ -94,7 +94,7 @@ export class ThemeFileInvalidError extends Schema.TaggedError<ThemeFileInvalidEr
   { filePath: Schema.String, cause: Schema.Defect() },
 ) {
   override get message(): string {
-    return `${this.filePath} is not a valid theme file. Use a theme exported from Nowo Code, or a seeded file with name, appearance, canvas, and accent.`;
+    return `${this.filePath} is not a valid theme file. Use a theme exported from Better Code, or a seeded file with name, appearance, canvas, and accent.`;
   }
 }
 
@@ -180,11 +180,11 @@ export class ThemeTargetMissingError extends Schema.TaggedError<ThemeTargetMissi
   {},
 ) {
   override get message(): string {
-    return "Provide a theme id or file, or run `nowo theme clear` to remove the theme.";
+    return "Provide a theme id or file, or run `better theme clear` to remove the theme.";
   }
 }
 
-const envNowoHome = Config.String("NOWOCODEXD_HOME").pipe(Config.option);
+const envBetterHome = Config.String("BETTERCODE_HOME").pipe(Config.option);
 const DEV_STATE_PLACEHOLDER_URL = new URL("http://localhost");
 
 const hasLiveServer = (statePath: string) =>
@@ -194,14 +194,14 @@ const hasLiveServer = (statePath: string) =>
   );
 
 const resolveThemePaths = Effect.fn(function* (explicitBaseDir: Option.Option<string>) {
-  const envHome = Option.filter(yield* envNowoHome, (value) => value.trim().length > 0);
+  const envHome = Option.filter(yield* envBetterHome, (value) => value.trim().length > 0);
   const configuredBaseDir = Option.orElse(explicitBaseDir, () => envHome);
   const baseDir = yield* resolveBaseDir(Option.getOrUndefined(configuredBaseDir));
   const userdataPaths = yield* ServerConfig.deriveServerPaths(baseDir, undefined, {
     baseDirIsExplicit: Option.isSome(configuredBaseDir),
   });
   // A dev server with an implicit home keeps its state in `dev`; follow it unless a
-  // `userdata` server is running too, the same order `nowo pair` checks.
+  // `userdata` server is running too, the same order `better pair` checks.
   let derivedPaths = userdataPaths;
   if (
     Option.isNone(configuredBaseDir) &&

@@ -3,10 +3,10 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import { NOWO_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
 import { run } from "./shell.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./better.ts";
 
 const decodePairing = Schema.decodeEffect(
   Schema.fromJsonString(Schema.Struct({ credential: Schema.String })),
@@ -19,8 +19,8 @@ const repository = {
 test(
   "A move can choose between projects on a linked machine",
   WEB,
-  async ({ nowo, app, screen }) => {
-    const source = await nowo.project("Source checkout", repository);
+  async ({ better, app, screen }) => {
+    const source = await better.project("Source checkout", repository);
     const origin = app.baseUrl ?? "";
     const server = startSecondServer(origin);
     try {
@@ -31,7 +31,7 @@ test(
       await runPromise(
         Effect.gen(function* () {
           yield* run("git", ["fetch", "-u", source, "+main:main"], { cwd: second });
-          const primary = yield* rpcClient(NOWO_HOME, origin);
+          const primary = yield* rpcClient(BETTER_HOME, origin);
           const destination = yield* rpcClient(SECOND_HOME, host);
           for (const client of [primary, destination]) {
             yield* client["server.updateSettings"]({ patch: { linkedEnvironmentsEnabled: true } });
@@ -46,12 +46,12 @@ test(
         }).pipe(Effect.scoped),
       );
 
-      const thread = await nowo.thread({
+      const thread = await better.thread({
         project: source,
         title: "Ready to move",
         messages: ["Start"],
       });
-      await nowo.open(thread);
+      await better.open(thread);
       await screen.getByRole("button", "Thread actions for Ready to move").tap();
       await screen.getByRole("menuitem", "Continue on another machine…").tap();
       await screen.getByText(/Several projects there have this repository/).waitFor();

@@ -1,6 +1,6 @@
-import { ModelSelection } from "@nowo-code-xd/contracts";
-import type { UsageSpeed } from "@nowo-code-xd/provider-core/server/usage";
-import * as NodeSqliteClient from "@nowo-code-xd/shared/nodeSqliteClient";
+import { ModelSelection } from "@better-code/contracts";
+import type { UsageSpeed } from "@better-code/provider-core/server/usage";
+import * as NodeSqliteClient from "@better-code/shared/nodeSqliteClient";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -38,7 +38,7 @@ export class CodexUsageHistory extends Context.Service<
       CodexUsageHistoryReadError
     >;
   }
->()("nowo/usage/CodexUsageHistory") {}
+>()("better-code/usage/CodexUsageHistory") {}
 
 const make = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

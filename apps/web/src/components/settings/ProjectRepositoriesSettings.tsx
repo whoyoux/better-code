@@ -1,20 +1,20 @@
 import {
   filterFilesystemBrowseEntries,
   getFilesystemBrowsePath,
-} from "@nowo-code-xd/client-runtime/state/filesystem";
+} from "@better-code/client-runtime/state/filesystem";
 import {
   appendBrowsePathSegment,
   ensureBrowseDirectoryPath,
   getBrowseParentPath,
   suggestedTrackedFolders,
-} from "@nowo-code-xd/client-runtime/state/projects";
+} from "@better-code/client-runtime/state/projects";
 import {
   AuthOrchestrationOperateScope,
   PROJECT_TRACKED_FOLDERS_MAX,
   type EnvironmentId,
   type ProjectTrackedFolder,
   type WorkspaceFolderState,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { FolderIcon, PlusIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var, type Msg } from "gt-react";
 import { useId, useState } from "react";

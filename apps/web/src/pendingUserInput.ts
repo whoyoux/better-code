@@ -4,19 +4,19 @@ import type {
   ReviewCommentContextRecord,
   ThreadContextRecord,
   UserInputQuestion,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import {
   projectComposerContextForProvider,
   replaceComposerContextReferences,
-} from "@nowo-code-xd/shared/composerContextReferences";
-import { formatThreadLink } from "@nowo-code-xd/shared/threadLinks";
+} from "@better-code/shared/composerContextReferences";
+import { formatThreadLink } from "@better-code/shared/threadLinks";
 import {
   buildPendingUserInputAnswers,
   normalizeSelectedOptionValues,
   resolvePendingUserInputAnswer,
   type PendingUserInputAnswer,
   type PendingUserInputDraftAnswer,
-} from "@nowo-code-xd/client-runtime/state/pending-user-input";
+} from "@better-code/client-runtime/state/pending-user-input";
 
 import { collectInlineContextIds } from "./lib/composerContextReferences";
 import {

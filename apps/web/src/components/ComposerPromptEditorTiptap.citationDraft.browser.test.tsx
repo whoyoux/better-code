@@ -1,8 +1,8 @@
-import { EnvironmentId, MessageId, ThreadId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, MessageId, ThreadId } from "@better-code/contracts";
 import {
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@nowo-code-xd/shared/assistantCitations";
+} from "@better-code/shared/assistantCitations";
 import { createRef, useState } from "react";
 import { expect, it, vi } from "vite-plus/test";
 

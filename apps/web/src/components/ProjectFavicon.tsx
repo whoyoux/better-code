@@ -1,8 +1,8 @@
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/shell";
 import {
   getProjectFaviconResourceKey,
   isProjectFaviconFallbackUrl,
-} from "@nowo-code-xd/shared/projectFavicon";
+} from "@better-code/shared/projectFavicon";
 import { FolderCodeIcon } from "lucide-react";
 import type { ComponentType } from "react";
 import { createElement, lazy, Suspense, useState } from "react";

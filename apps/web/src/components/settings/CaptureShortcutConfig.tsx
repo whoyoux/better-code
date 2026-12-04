@@ -3,12 +3,12 @@ import {
   type DesktopCaptureConfigApplied,
   type DesktopCaptureConfigPreview,
   type DesktopSnapShotState,
-} from "@nowo-code-xd/contracts";
-import { parseKeybindingShortcut } from "@nowo-code-xd/shared/keybindings";
+} from "@better-code/contracts";
+import { parseKeybindingShortcut } from "@better-code/shared/keybindings";
 import { FileDiff } from "@pierre/diffs/react";
 import { T, useGT, Var } from "gt-react";
 import { parseDiffFromFile } from "@pierre/diffs";
-import { settlePromise } from "@nowo-code-xd/client-runtime/state/runtime";
+import { settlePromise } from "@better-code/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 import { useState } from "react";
 import { getDesktopSnapShotBridge } from "../../lib/desktopSnapShot";
@@ -224,7 +224,7 @@ export function CaptureShortcutConfig({
         <>
           <p className="text-muted-foreground">
             <T>
-              Allow Nowo Code to read your desktop settings. You'll review any changes here before
+              Allow Better Code to read your desktop settings. You'll review any changes here before
               saving.
             </T>
           </p>
@@ -246,7 +246,7 @@ export function CaptureShortcutConfig({
         <p role="status" className="text-muted-foreground">
           {state.shortcutPending
             ? gt`Connecting to your desktop…`
-            : gt`Restart Nowo Code to finish connecting your shortcut.`}
+            : gt`Restart Better Code to finish connecting your shortcut.`}
         </p>
       ) : null}
       <details className="text-xs text-muted-foreground">
@@ -273,7 +273,7 @@ export function CaptureShortcutConfig({
             </p>
             {niri ? (
               <p>
-                <T>Nowo Code also reads any files included by this file.</T>
+                <T>Better Code also reads any files included by this file.</T>
               </p>
             ) : null}
             {preview && preview.resolvedPath !== preview.path ? (
@@ -343,7 +343,7 @@ export function CaptureShortcutConfig({
           </Button>
           <p>
             <T>
-              Turn capture off in Nowo Code to stop it. Remove the shortcut from{" "}
+              Turn capture off in Better Code to stop it. Remove the shortcut from{" "}
               <Var>{desktop}</Var> to free up the keys.
             </T>
           </p>

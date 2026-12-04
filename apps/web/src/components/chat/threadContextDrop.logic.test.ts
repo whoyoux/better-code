@@ -1,5 +1,5 @@
-import { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
-import { threadContextRecord } from "@nowo-code-xd/shared/composerContextReferences";
+import { EnvironmentId, ThreadId } from "@better-code/contracts";
+import { threadContextRecord } from "@better-code/shared/composerContextReferences";
 import { describe, expect, it } from "vite-plus/test";
 import { droppedThreadContextRecord } from "./threadContextDrop.logic";
 

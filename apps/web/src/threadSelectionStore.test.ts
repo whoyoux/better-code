@@ -1,4 +1,4 @@
-import { ThreadId } from "@nowo-code-xd/contracts";
+import { ThreadId } from "@better-code/contracts";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import {

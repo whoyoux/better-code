@@ -3,7 +3,7 @@ import {
   ThreadId,
   ScheduledTaskId,
   type ScheduledTask,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { expect, it, vi } from "vite-plus/test";
 
 const state = vi.hoisted(() => ({ allowed: true, toggle: vi.fn(), run: vi.fn() }));

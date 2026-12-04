@@ -1,5 +1,5 @@
 {
-  "name": "@nowo-code-xd/source-control-testing",
+  "name": "@better-code/source-control-testing",
   "private": true,
   "type": "module",
   "exports": {
@@ -16,10 +16,10 @@
     "typecheck": "effect-tsgo tsrs --noEmit"
   },
   "dependencies": {
+    "@better-code/contracts": "workspace:*",
+    "@better-code/shared": "workspace:*",
+    "@better-code/source-control-core": "workspace:*",
     "@effect/platform-node": "catalog:",
-    "@nowo-code-xd/contracts": "workspace:*",
-    "@nowo-code-xd/shared": "workspace:*",
-    "@nowo-code-xd/source-control-core": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

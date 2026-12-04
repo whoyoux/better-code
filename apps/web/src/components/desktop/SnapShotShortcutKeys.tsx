@@ -1,4 +1,4 @@
-import type { SnapShotShortcut } from "@nowo-code-xd/contracts";
+import type { SnapShotShortcut } from "@better-code/contracts";
 import { snapShotShortcutKeyLabels } from "../../lib/snapShotShortcut";
 import { Kbd, KbdGroup } from "../ui/kbd";
 

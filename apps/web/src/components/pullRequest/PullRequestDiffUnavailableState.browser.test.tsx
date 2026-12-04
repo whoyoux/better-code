@@ -1,4 +1,4 @@
-import { EnvironmentId, SourceControlProviderKind, ThreadId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, SourceControlProviderKind, ThreadId } from "@better-code/contracts";
 import { expect, it, vi } from "vite-plus/test";
 
 const { openLink, useOpenLink } = vi.hoisted(() => {

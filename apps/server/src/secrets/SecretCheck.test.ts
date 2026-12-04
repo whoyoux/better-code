@@ -9,16 +9,13 @@ import {
   type SecretReference,
   SettingsSecretValue,
   type ServerProvider,
-} from "@nowo-code-xd/contracts";
-import type {
-  AnyProviderDriver,
-  ProviderInstance,
-} from "@nowo-code-xd/provider-core/server/driver";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@nowo-code-xd/provider-core/server/maintenanceResolver";
-import * as ProviderLatestVersions from "@nowo-code-xd/provider-core/server/ProviderLatestVersions";
-import * as SecretResolver from "@nowo-code-xd/secret-provider-core/server/SecretResolver";
-import { defineSecretProviderDriver } from "@nowo-code-xd/secret-provider-core/server/driver";
-import { defineSecretProvider } from "@nowo-code-xd/secret-provider-core/shared/definition";
+} from "@better-code/contracts";
+import type { AnyProviderDriver, ProviderInstance } from "@better-code/provider-core/server/driver";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@better-code/provider-core/server/maintenanceResolver";
+import * as ProviderLatestVersions from "@better-code/provider-core/server/ProviderLatestVersions";
+import * as SecretResolver from "@better-code/secret-provider-core/server/SecretResolver";
+import { defineSecretProviderDriver } from "@better-code/secret-provider-core/server/driver";
+import { defineSecretProvider } from "@better-code/secret-provider-core/shared/definition";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -191,7 +188,7 @@ const setup = Effect.fn("SecretCheckTest.setup")(function* (
 });
 
 const layerTest = Layer.mergeAll(
-  ServerConfig.layerTest(process.cwd(), { prefix: "nowo-secret-check-" }),
+  ServerConfig.layerTest(process.cwd(), { prefix: "better-secret-check-" }),
   ModelManifest.layerTest,
   ProviderLatestVersions.layer,
   Layer.succeed(

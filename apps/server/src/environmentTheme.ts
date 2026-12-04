@@ -11,14 +11,14 @@ import {
   EnvironmentThemeId,
   environmentThemeFileHasColors,
   THEME_CSS_MAX_LENGTH,
-} from "@nowo-code-xd/contracts";
-import { fromJsonStringPretty } from "@nowo-code-xd/shared/schemaJson";
-import { themeCssLoadsRemoteFiles } from "@nowo-code-xd/shared/themeCss";
+} from "@better-code/contracts";
+import { fromJsonStringPretty } from "@better-code/shared/schemaJson";
+import { themeCssLoadsRemoteFiles } from "@better-code/shared/themeCss";
 import {
   MOBILE_DEFAULT_THEME_ID,
   MOBILE_THEME_IDS,
   UNPUBLISHABLE_THEME_IDS,
-} from "@nowo-code-xd/shared/themePalettes";
+} from "@better-code/shared/themePalettes";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -111,7 +111,7 @@ export const acquireThemePublishLock = Effect.fn("EnvironmentTheme.acquirePublis
     Effect.tryPromise({
       try: () =>
         lock(themesDir, {
-          lockfilePath: NodePath.join(themesDir, ".nowocodexd-theme-publish.lock"),
+          lockfilePath: NodePath.join(themesDir, ".bettercode-theme-publish.lock"),
           stale: 60_000,
           onCompromised: () => {
             compromised = true;
@@ -183,7 +183,7 @@ export class EnvironmentThemeService extends Context.Service<
     /** Subscribes before reading to retain changes during connection. */
     readonly streamChanges: Stream.Stream<ReadonlyArray<EnvironmentTheme>>;
   }
->()("nowo/environmentTheme/EnvironmentThemeService") {}
+>()("better-code/environmentTheme/EnvironmentThemeService") {}
 
 /** True when anything, a dangling symlink included, is at the path. */
 const pathIsTaken = (filePath: string): boolean => {

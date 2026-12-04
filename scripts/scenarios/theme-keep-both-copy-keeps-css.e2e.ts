@@ -1,6 +1,6 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 const themeJson = (css?: string) =>
   JSON.stringify({
@@ -18,9 +18,9 @@ const NYX_CSS =
 test(
   "Keep both on a theme import conflict keeps the imported theme's CSS",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
-    await nowo.project("demo");
-    await nowo.open("/settings/appearance");
+  async ({ better, app, screen, browser }) => {
+    await better.project("demo");
+    await better.open("/settings/appearance");
 
     const importTheme = async (json: string) => {
       await screen.getByRole("button", "Add theme", { exact: true }).tap();

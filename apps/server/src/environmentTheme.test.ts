@@ -3,9 +3,9 @@ import {
   EnvironmentThemeFile,
   ServerSettingsError,
   THEME_CSS_MAX_LENGTH,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -20,7 +20,7 @@ import * as Stream from "effect/Stream";
 import * as ServerConfig from "./config.ts";
 import * as EnvironmentTheme from "./environmentTheme.ts";
 import { ServerSettingsService } from "./serverSettings.ts";
-import { symlinksSupported } from "@nowo-code-xd/shared/testing/symlinks";
+import { symlinksSupported } from "@better-code/shared/testing/symlinks";
 
 const encodeThemeFile = Schema.encodeSync(Schema.fromJsonString(EnvironmentThemeFile));
 /** Writes non-ASCII characters as `\uXXXX` escapes, as encoders such as Python's json.dumps do. */
@@ -67,7 +67,7 @@ const withEnvironmentThemes = <A, E>(
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "nowocodexd-environment-theme-" });
+    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "bettercode-environment-theme-" });
     const themesDir = path.join(baseDir, "userdata", "themes");
     yield* fs.makeDirectory(themesDir, { recursive: true });
     for (const [filename, contents] of Object.entries(seeds)) {
@@ -215,7 +215,7 @@ describe("environment theme", () => {
           const fs = yield* FileSystem.FileSystem;
           const path = yield* Path.Path;
           const outside = yield* fs.makeTempDirectoryScoped({
-            prefix: "nowocodexd-linked-themes-",
+            prefix: "bettercode-linked-themes-",
           });
           const targetParent = path.join(outside, "active-parent");
           const target = path.join(targetParent, "active");
@@ -308,7 +308,7 @@ describe("environment theme", () => {
           const fs = yield* FileSystem.FileSystem;
           const path = yield* Path.Path;
           const fixture = yield* fs.makeTempDirectoryScoped({
-            prefix: "nowocodexd-linked-themes-",
+            prefix: "bettercode-linked-themes-",
           });
           const active = path.join(fixture, "active");
           const restored = path.join(fixture, "restored");
@@ -372,7 +372,7 @@ describe("environment theme", () => {
             const fs = yield* FileSystem.FileSystem;
             const path = yield* Path.Path;
             const fixture = yield* fs.makeTempDirectoryScoped({
-              prefix: "nowocodexd-linked-themes-",
+              prefix: "bettercode-linked-themes-",
             });
             const active = path.join(fixture, "active");
             const previous = path.join(fixture, "previous");
@@ -451,7 +451,7 @@ describe("environment theme", () => {
             const fs = yield* FileSystem.FileSystem;
             const path = yield* Path.Path;
             const fixture = yield* fs.makeTempDirectoryScoped({
-              prefix: "nowocodexd-linked-themes-",
+              prefix: "bettercode-linked-themes-",
             });
             const active = path.join(fixture, "active");
             const previous = path.join(fixture, "previous");
@@ -657,7 +657,7 @@ describe("environment theme", () => {
       Effect.gen(function* () {
         const themes = yield* EnvironmentTheme.EnvironmentThemeService;
         yield* themes.apply({ themeId: "agent-look", theme: NIGHTFALL_THEME });
-        yield* themes.apply({ themeId: "nowo-code" });
+        yield* themes.apply({ themeId: "better-code" });
         assert.deepEqual(selected, [{ theme: "agent-look" }, { theme: "" }]);
       }),
       { selected },

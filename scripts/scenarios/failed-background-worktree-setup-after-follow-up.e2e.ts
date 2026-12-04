@@ -1,16 +1,16 @@
 import * as NodeNet from "node:net";
-import { ThreadId } from "@nowo-code-xd/contracts";
+import { ThreadId } from "@better-code/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./better.ts";
 
 test(
   "A follow-up does not hide a later background setup failure",
   WEB,
-  async ({ nowo, app, screen }) => {
+  async ({ better, app, screen }) => {
     const gate = NodeNet.createServer({ pauseOnConnect: true });
     const connected = Promise.withResolvers<NodeNet.Socket>();
     gate.once("connection", connected.resolve);
@@ -21,7 +21,7 @@ test(
     using _gate = { [Symbol.dispose]: () => gate.close() };
     const address = gate.address();
     if (!address || typeof address === "string") throw new Error("Missing setup gate port");
-    const project = await nowo.project("failing-background-setup", {
+    const project = await better.project("failing-background-setup", {
       "setup.cjs": `require('node:net').connect(${address.port}, '127.0.0.1').on('end', () => {
       console.error('Could not prepare the demo');
       process.exitCode = 1;
@@ -29,7 +29,7 @@ test(
     });
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl);
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl);
         yield* client["server.updateSettings"]({
           patch: {
             defaultProjectScripts: [
@@ -62,7 +62,7 @@ test(
         );
       }).pipe(Effect.scoped, Effect.timeout("30 seconds")),
     );
-    const { cli } = makeState(NOWO_HOME);
+    const { cli } = makeState(BETTER_HOME);
     const { stdout } = await runPromise(
       cli([
         "thread",
@@ -82,14 +82,14 @@ test(
     const socket = await connected.promise;
     using _socket = { [Symbol.dispose]: () => socket.destroy() };
     const thread = JSON.parse(stdout) as { threadId: string };
-    await nowo.open(thread);
+    await better.open(thread);
     await runPromise(cli(["thread", "send", thread.threadId, "Check the demo again", "--wait"]));
     await screen.getByText("Check the demo again", { exact: true }).last().waitFor();
 
     socket.end();
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl);
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl);
         yield* client.subscribeWorktreeSetup({ threadId: ThreadId.make(thread.threadId) }).pipe(
           Stream.filter(
             (snapshot) =>

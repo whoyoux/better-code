@@ -1,13 +1,13 @@
 import { expect } from "e2e";
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Moving the caret onto /mod leaves editing keys with the text",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
-    const project = await nowo.project("demo");
-    const thread = await nowo.thread({ project, title: "Caret control", messages: ["Hello"] });
-    await nowo.open(thread);
+  async ({ better, app, screen, browser }) => {
+    const project = await better.project("demo");
+    const thread = await better.thread({ project, title: "Caret control", messages: ["Hello"] });
+    await better.open(thread);
     const composer = screen.getByRole("textbox");
 
     await composer.pressSequentially("/mod ab");

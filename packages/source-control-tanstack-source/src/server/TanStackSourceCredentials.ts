@@ -2,11 +2,11 @@ import {
   requireSettingsSecretLiteral,
   type ServerSettings,
   type SettingsSecretUnresolvedError,
-} from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { normalizeHost } from "@nowo-code-xd/source-control-core/server/pullRequestUtils";
-import * as SourceControlHost from "@nowo-code-xd/source-control-core/server/SourceControlHost";
-import { readSourceControlHostSettings } from "@nowo-code-xd/source-control-core/shared/definition";
+} from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { normalizeHost } from "@better-code/source-control-core/server/pullRequestUtils";
+import * as SourceControlHost from "@better-code/source-control-core/server/SourceControlHost";
+import { readSourceControlHostSettings } from "@better-code/source-control-core/shared/definition";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -97,9 +97,9 @@ export class TanStackSourceCredentials extends Context.Service<
     ) => Effect.Effect<TanStackSourceCredential, TanStackSourceCredentialUnavailableError>;
     readonly invalidate: (host: string) => Effect.Effect<void>;
   }
->()("@nowo-code-xd/source-control-tanstack-source/server/TanStackSourceCredentials") {}
+>()("@better-code/source-control-tanstack-source/server/TanStackSourceCredentials") {}
 
-/** `src` sends SRC_TOKEN only to SRC_HOST (default source.tanstack.com); so does Nowo. */
+/** `src` sends SRC_TOKEN only to SRC_HOST (default source.tanstack.com); so does Better. */
 export function environmentToken(
   host: string,
   env: Readonly<Record<string, string | undefined>>,

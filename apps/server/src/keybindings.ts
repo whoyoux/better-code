@@ -9,7 +9,7 @@ import {
   type ServerRemoveKeybindingInput,
   type ServerUpsertKeybindingInput,
   ServerConfigIssue,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Array from "effect/Array";
 import * as Cache from "effect/Cache";
 import * as Cause from "effect/Cause";
@@ -35,9 +35,9 @@ import * as Stream from "effect/Stream";
 import * as Semaphore from "effect/Semaphore";
 import * as ServerConfig from "./config.ts";
 import { watchDirectoryReplacements } from "./watchDirectoryReplacements.ts";
-import { writeFileStringAtomically } from "@nowo-code-xd/shared/atomicWrite";
-import { resolveSymlinkTarget } from "@nowo-code-xd/shared/symlink";
-import { fromJsonStringPretty, fromLenientJson } from "@nowo-code-xd/shared/schemaJson";
+import { writeFileStringAtomically } from "@better-code/shared/atomicWrite";
+import { resolveSymlinkTarget } from "@better-code/shared/symlink";
+import { fromJsonStringPretty, fromLenientJson } from "@better-code/shared/schemaJson";
 import {
   DEFAULT_KEYBINDINGS,
   mergeWithDefaultKeybindings,
@@ -45,7 +45,7 @@ import {
   compileResolvedKeybindingsConfig,
   parseKeybindingShortcut,
   parseKeybindingWhenExpression,
-} from "@nowo-code-xd/shared/keybindings";
+} from "@better-code/shared/keybindings";
 
 export const ResolvedKeybindingFromConfig = KeybindingRule.pipe(
   Schema.decodeTo(
@@ -253,7 +253,7 @@ export class Keybindings extends Context.Service<
       input: ServerRemoveKeybindingInput,
     ) => Effect.Effect<KeybindingsConfigState, KeybindingsConfigError>;
   }
->()("nowo/keybindings") {}
+>()("better-code/keybindings") {}
 
 const make = Effect.gen(function* () {
   const { keybindingsConfigPath } = yield* ServerConfig.ServerConfig;

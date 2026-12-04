@@ -190,7 +190,7 @@ export const Organization = Schema.Struct({
 export interface Organization extends Schema.Struct.Type<typeof Organization.fields> {}
 
 /** A team is the primary organizational unit in Linear. Issues belong to teams, and each team has its own workflow states, cycles, labels, and settings. Teams can be public (visible to all workspace members), private (visible only to team members), or restricted (visible only within an enclosing private-team boundary). Teams can also have sub-teams that inherit settings from their parent. */
-export const NowoViewerTeamsNodesTeam = Schema.Struct({
+export const BetterViewerTeamsNodesTeam = Schema.Struct({
   /** The unique identifier of the entity. */
   id: Shared.ID,
   /** The team's unique key, used as a prefix in issue identifiers (e.g., 'ENG' in 'ENG-123') and in URLs. */
@@ -198,15 +198,15 @@ export const NowoViewerTeamsNodesTeam = Schema.Struct({
   /** The team's name. */
   name: Schema.String
 })
-export interface NowoViewerTeamsNodesTeam extends Schema.Struct.Type<typeof NowoViewerTeamsNodesTeam.fields> {}
+export interface BetterViewerTeamsNodesTeam extends Schema.Struct.Type<typeof BetterViewerTeamsNodesTeam.fields> {}
 
-export const NowoViewerTeamsTeamConnection = Schema.Struct({
-  nodes: Schema.Array(NowoViewerTeamsNodesTeam)
+export const BetterViewerTeamsTeamConnection = Schema.Struct({
+  nodes: Schema.Array(BetterViewerTeamsNodesTeam)
 })
-export interface NowoViewerTeamsTeamConnection extends Schema.Struct.Type<typeof NowoViewerTeamsTeamConnection.fields> {}
+export interface BetterViewerTeamsTeamConnection extends Schema.Struct.Type<typeof BetterViewerTeamsTeamConnection.fields> {}
 
-/** `query NowoViewer` */
-export const NowoViewer = GraphQL.query("NowoViewer", {
+/** `query BetterViewer` */
+export const BetterViewer = GraphQL.query("BetterViewer", {
   document: {
     variables: [],
     selections: [
@@ -224,12 +224,12 @@ export const NowoViewer = GraphQL.query("NowoViewer", {
     /** The authenticated user's workspace. */
     organization: Organization,
     /** All teams whose issues the user can access. This includes public teams and private teams the user is a member of. This may differ from `administrableTeams`, which returns teams whose settings the user can change but whose issues they don't necessarily have access to. */
-    teams: NowoViewerTeamsTeamConnection
+    teams: BetterViewerTeamsTeamConnection
   })
 })
-export declare namespace NowoViewer {
-  export type Variables = typeof NowoViewer.variables.Type
-  export type Result = typeof NowoViewer.result.Type
+export declare namespace BetterViewer {
+  export type Variables = typeof BetterViewer.variables.Type
+  export type Result = typeof BetterViewer.result.Type
 }
 
 export const IssueConnection = Schema.Struct({
@@ -238,8 +238,8 @@ export const IssueConnection = Schema.Struct({
 })
 export interface IssueConnection extends Schema.Struct.Type<typeof IssueConnection.fields> {}
 
-/** `query NowoIssues` */
-export const NowoIssues = GraphQL.query("NowoIssues", {
+/** `query BetterIssues` */
+export const BetterIssues = GraphQL.query("BetterIssues", {
   document: {
     variables: [
       { name: "first", body: "Int!" },
@@ -270,9 +270,9 @@ export const NowoIssues = GraphQL.query("NowoIssues", {
     issues: IssueConnection
   })
 })
-export declare namespace NowoIssues {
-  export type Variables = typeof NowoIssues.variables.Type
-  export type Result = typeof NowoIssues.result.Type
+export declare namespace BetterIssues {
+  export type Variables = typeof BetterIssues.variables.Type
+  export type Result = typeof BetterIssues.result.Type
 }
 
 export const TeamStatesWorkflowStateConnection = Schema.Struct({
@@ -348,7 +348,7 @@ export const IssueHistoryConnection = Schema.Struct({
 export interface IssueHistoryConnection extends Schema.Struct.Type<typeof IssueHistoryConnection.fields> {}
 
 /** An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes. */
-export const NowoIssueIssueIssue = Schema.Struct({
+export const BetterIssueIssueIssue = Schema.Struct({
   /** The unique identifier of the entity. */
   id: Shared.ID,
   /** Issue's human readable identifier (e.g. ENG-123). */
@@ -393,10 +393,10 @@ export const NowoIssueIssueIssue = Schema.Struct({
   /** History entries associated with the issue. */
   history: IssueHistoryConnection
 })
-export interface NowoIssueIssueIssue extends Schema.Struct.Type<typeof NowoIssueIssueIssue.fields> {}
+export interface BetterIssueIssueIssue extends Schema.Struct.Type<typeof BetterIssueIssueIssue.fields> {}
 
-/** `query NowoIssue` */
-export const NowoIssue = GraphQL.query("NowoIssue", {
+/** `query BetterIssue` */
+export const BetterIssue = GraphQL.query("BetterIssue", {
   document: {
     variables: [
       { name: "id", body: "String!" },
@@ -422,23 +422,23 @@ export const NowoIssue = GraphQL.query("NowoIssue", {
   },
   result: Schema.Struct({
     /** One specific issue, looked up by its unique identifier. */
-    issue: NowoIssueIssueIssue
+    issue: BetterIssueIssueIssue
   })
 })
-export declare namespace NowoIssue {
-  export type Variables = typeof NowoIssue.variables.Type
-  export type Result = typeof NowoIssue.result.Type
+export declare namespace BetterIssue {
+  export type Variables = typeof BetterIssue.variables.Type
+  export type Result = typeof BetterIssue.result.Type
 }
 
 /** An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes. */
-export const NowoCommentsIssueIssue = Schema.Struct({
+export const BetterCommentsIssueIssue = Schema.Struct({
   /** Comments associated with the issue, including inline comments on the issue's description. */
   comments: CommentConnection
 })
-export interface NowoCommentsIssueIssue extends Schema.Struct.Type<typeof NowoCommentsIssueIssue.fields> {}
+export interface BetterCommentsIssueIssue extends Schema.Struct.Type<typeof BetterCommentsIssueIssue.fields> {}
 
-/** `query NowoComments` */
-export const NowoComments = GraphQL.query("NowoComments", {
+/** `query BetterComments` */
+export const BetterComments = GraphQL.query("BetterComments", {
   document: {
     variables: [
       { name: "id", body: "String!" },
@@ -463,12 +463,12 @@ export const NowoComments = GraphQL.query("NowoComments", {
   },
   result: Schema.Struct({
     /** One specific issue, looked up by its unique identifier. */
-    issue: NowoCommentsIssueIssue
+    issue: BetterCommentsIssueIssue
   })
 })
-export declare namespace NowoComments {
-  export type Variables = typeof NowoComments.variables.Type
-  export type Result = typeof NowoComments.result.Type
+export declare namespace BetterComments {
+  export type Variables = typeof BetterComments.variables.Type
+  export type Result = typeof BetterComments.result.Type
 }
 
 export const NodesStatesWorkflowStateConnection = Schema.Struct({
@@ -514,7 +514,7 @@ export const TemplateConnection = Schema.Struct({
 export interface TemplateConnection extends Schema.Struct.Type<typeof TemplateConnection.fields> {}
 
 /** A team is the primary organizational unit in Linear. Issues belong to teams, and each team has its own workflow states, cycles, labels, and settings. Teams can be public (visible to all workspace members), private (visible only to team members), or restricted (visible only within an enclosing private-team boundary). Teams can also have sub-teams that inherit settings from their parent. */
-export const NowoTeamTeamsNodesTeam = Schema.Struct({
+export const BetterTeamTeamsNodesTeam = Schema.Struct({
   /** The unique identifier of the entity. */
   id: Shared.ID,
   /** The team's unique key, used as a prefix in issue identifiers (e.g., 'ENG' in 'ENG-123') and in URLs. */
@@ -530,15 +530,15 @@ export const NowoTeamTeamsNodesTeam = Schema.Struct({
   /** Templates associated with the team. */
   templates: TemplateConnection
 })
-export interface NowoTeamTeamsNodesTeam extends Schema.Struct.Type<typeof NowoTeamTeamsNodesTeam.fields> {}
+export interface BetterTeamTeamsNodesTeam extends Schema.Struct.Type<typeof BetterTeamTeamsNodesTeam.fields> {}
 
-export const NowoTeamTeamsTeamConnection = Schema.Struct({
-  nodes: Schema.Array(NowoTeamTeamsNodesTeam)
+export const BetterTeamTeamsTeamConnection = Schema.Struct({
+  nodes: Schema.Array(BetterTeamTeamsNodesTeam)
 })
-export interface NowoTeamTeamsTeamConnection extends Schema.Struct.Type<typeof NowoTeamTeamsTeamConnection.fields> {}
+export interface BetterTeamTeamsTeamConnection extends Schema.Struct.Type<typeof BetterTeamTeamsTeamConnection.fields> {}
 
-/** `query NowoTeam` */
-export const NowoTeam = GraphQL.query("NowoTeam", {
+/** `query BetterTeam` */
+export const BetterTeam = GraphQL.query("BetterTeam", {
   document: {
     variables: [
       { name: "key", body: "String!" }
@@ -560,14 +560,14 @@ export const NowoTeam = GraphQL.query("NowoTeam", {
   },
   result: Schema.Struct({
     /** All teams whose issues the user can access. This includes public teams and private teams the user is a member of. This may differ from `administrableTeams`, which returns teams whose settings the user can change but whose issues they don't necessarily have access to. */
-    teams: NowoTeamTeamsTeamConnection,
+    teams: BetterTeamTeamsTeamConnection,
     /** All issue labels. Returns a paginated list of labels visible to the authenticated user, including both workspace-level and team-scoped labels. */
     issueLabels: NodesLabelsIssueLabelConnection
   })
 })
-export declare namespace NowoTeam {
-  export type Variables = typeof NowoTeam.variables.Type
-  export type Result = typeof NowoTeam.result.Type
+export declare namespace BetterTeam {
+  export type Variables = typeof BetterTeam.variables.Type
+  export type Result = typeof BetterTeam.result.Type
 }
 
 /** An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes. */
@@ -588,8 +588,8 @@ export const IssueCreateIssuePayload = Schema.Struct({
 })
 export interface IssueCreateIssuePayload extends Schema.Struct.Type<typeof IssueCreateIssuePayload.fields> {}
 
-/** `mutation NowoIssueCreate` */
-export const NowoIssueCreate = GraphQL.mutation("NowoIssueCreate", {
+/** `mutation BetterIssueCreate` */
+export const BetterIssueCreate = GraphQL.mutation("BetterIssueCreate", {
   document: {
     variables: [
       { name: "input", body: "IssueCreateInput!" }
@@ -607,9 +607,9 @@ export const NowoIssueCreate = GraphQL.mutation("NowoIssueCreate", {
     issueCreate: IssueCreateIssuePayload
   })
 })
-export declare namespace NowoIssueCreate {
-  export type Variables = typeof NowoIssueCreate.variables.Type
-  export type Result = typeof NowoIssueCreate.result.Type
+export declare namespace BetterIssueCreate {
+  export type Variables = typeof BetterIssueCreate.variables.Type
+  export type Result = typeof BetterIssueCreate.result.Type
 }
 
 /** The result of an issue mutation, containing the created or updated issue and a success indicator. */
@@ -619,8 +619,8 @@ export const IssueUpdateIssuePayload = Schema.Struct({
 })
 export interface IssueUpdateIssuePayload extends Schema.Struct.Type<typeof IssueUpdateIssuePayload.fields> {}
 
-/** `mutation NowoIssueUpdate` */
-export const NowoIssueUpdate = GraphQL.mutation("NowoIssueUpdate", {
+/** `mutation BetterIssueUpdate` */
+export const BetterIssueUpdate = GraphQL.mutation("BetterIssueUpdate", {
   document: {
     variables: [
       { name: "id", body: "String!" },
@@ -640,9 +640,9 @@ export const NowoIssueUpdate = GraphQL.mutation("NowoIssueUpdate", {
     issueUpdate: IssueUpdateIssuePayload
   })
 })
-export declare namespace NowoIssueUpdate {
-  export type Variables = typeof NowoIssueUpdate.variables.Type
-  export type Result = typeof NowoIssueUpdate.result.Type
+export declare namespace BetterIssueUpdate {
+  export type Variables = typeof BetterIssueUpdate.variables.Type
+  export type Result = typeof BetterIssueUpdate.result.Type
 }
 
 /** The result of a comment mutation. */
@@ -652,8 +652,8 @@ export const CommentPayload = Schema.Struct({
 })
 export interface CommentPayload extends Schema.Struct.Type<typeof CommentPayload.fields> {}
 
-/** `mutation NowoCommentCreate` */
-export const NowoCommentCreate = GraphQL.mutation("NowoCommentCreate", {
+/** `mutation BetterCommentCreate` */
+export const BetterCommentCreate = GraphQL.mutation("BetterCommentCreate", {
   document: {
     variables: [
       { name: "input", body: "CommentCreateInput!" }
@@ -671,9 +671,9 @@ export const NowoCommentCreate = GraphQL.mutation("NowoCommentCreate", {
     commentCreate: CommentPayload
   })
 })
-export declare namespace NowoCommentCreate {
-  export type Variables = typeof NowoCommentCreate.variables.Type
-  export type Result = typeof NowoCommentCreate.result.Type
+export declare namespace BetterCommentCreate {
+  export type Variables = typeof BetterCommentCreate.variables.Type
+  export type Result = typeof BetterCommentCreate.result.Type
 }
 
 /** The result of a reaction mutation. */
@@ -683,8 +683,8 @@ export const ReactionPayload = Schema.Struct({
 })
 export interface ReactionPayload extends Schema.Struct.Type<typeof ReactionPayload.fields> {}
 
-/** `mutation NowoReactionCreate` */
-export const NowoReactionCreate = GraphQL.mutation("NowoReactionCreate", {
+/** `mutation BetterReactionCreate` */
+export const BetterReactionCreate = GraphQL.mutation("BetterReactionCreate", {
   document: {
     variables: [
       { name: "input", body: "ReactionCreateInput!" }
@@ -702,9 +702,9 @@ export const NowoReactionCreate = GraphQL.mutation("NowoReactionCreate", {
     reactionCreate: ReactionPayload
   })
 })
-export declare namespace NowoReactionCreate {
-  export type Variables = typeof NowoReactionCreate.variables.Type
-  export type Result = typeof NowoReactionCreate.result.Type
+export declare namespace BetterReactionCreate {
+  export type Variables = typeof BetterReactionCreate.variables.Type
+  export type Result = typeof BetterReactionCreate.result.Type
 }
 
 /** A generic payload return from entity deletion mutations. */
@@ -714,8 +714,8 @@ export const DeletePayload = Schema.Struct({
 })
 export interface DeletePayload extends Schema.Struct.Type<typeof DeletePayload.fields> {}
 
-/** `mutation NowoReactionDelete` */
-export const NowoReactionDelete = GraphQL.mutation("NowoReactionDelete", {
+/** `mutation BetterReactionDelete` */
+export const BetterReactionDelete = GraphQL.mutation("BetterReactionDelete", {
   document: {
     variables: [
       { name: "id", body: "String!" }
@@ -733,20 +733,20 @@ export const NowoReactionDelete = GraphQL.mutation("NowoReactionDelete", {
     reactionDelete: DeletePayload
   })
 })
-export declare namespace NowoReactionDelete {
-  export type Variables = typeof NowoReactionDelete.variables.Type
-  export type Result = typeof NowoReactionDelete.result.Type
+export declare namespace BetterReactionDelete {
+  export type Variables = typeof BetterReactionDelete.variables.Type
+  export type Result = typeof BetterReactionDelete.result.Type
 }
 
 /** An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes. */
-export const NowoIssueReactionsIssueIssue = Schema.Struct({
+export const BetterIssueReactionsIssueIssue = Schema.Struct({
   /** Reactions associated with the issue. */
   reactions: Schema.Array(LinearReaction)
 })
-export interface NowoIssueReactionsIssueIssue extends Schema.Struct.Type<typeof NowoIssueReactionsIssueIssue.fields> {}
+export interface BetterIssueReactionsIssueIssue extends Schema.Struct.Type<typeof BetterIssueReactionsIssueIssue.fields> {}
 
-/** `query NowoIssueReactions` */
-export const NowoIssueReactions = GraphQL.query("NowoIssueReactions", {
+/** `query BetterIssueReactions` */
+export const BetterIssueReactions = GraphQL.query("BetterIssueReactions", {
   document: {
     variables: [
       { name: "id", body: "String!" }
@@ -764,12 +764,12 @@ export const NowoIssueReactions = GraphQL.query("NowoIssueReactions", {
   },
   result: Schema.Struct({
     /** One specific issue, looked up by its unique identifier. */
-    issue: NowoIssueReactionsIssueIssue
+    issue: BetterIssueReactionsIssueIssue
   })
 })
-export declare namespace NowoIssueReactions {
-  export type Variables = typeof NowoIssueReactions.variables.Type
-  export type Result = typeof NowoIssueReactions.result.Type
+export declare namespace BetterIssueReactions {
+  export type Variables = typeof BetterIssueReactions.variables.Type
+  export type Result = typeof BetterIssueReactions.result.Type
 }
 
 /** An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes. */
@@ -788,8 +788,8 @@ export const Comment = Schema.Struct({
 })
 export interface Comment extends Schema.Struct.Type<typeof Comment.fields> {}
 
-/** `query NowoCommentReactions` */
-export const NowoCommentReactions = GraphQL.query("NowoCommentReactions", {
+/** `query BetterCommentReactions` */
+export const BetterCommentReactions = GraphQL.query("BetterCommentReactions", {
   document: {
     variables: [
       { name: "id", body: "String!" }
@@ -810,10 +810,10 @@ export const NowoCommentReactions = GraphQL.query("NowoCommentReactions", {
     comment: Comment
   })
 })
-export declare namespace NowoCommentReactions {
-  export type Variables = typeof NowoCommentReactions.variables.Type
-  export type Result = typeof NowoCommentReactions.result.Type
+export declare namespace BetterCommentReactions {
+  export type Variables = typeof BetterCommentReactions.variables.Type
+  export type Result = typeof BetterCommentReactions.result.Type
 }
 
 /** Every operation in LinearApi.graphql. */
-export const LinearApiGraphQLGroup = GraphQLGroup.make(NowoViewer, NowoIssues, NowoIssue, NowoComments, NowoTeam, NowoIssueCreate, NowoIssueUpdate, NowoCommentCreate, NowoReactionCreate, NowoReactionDelete, NowoIssueReactions, NowoCommentReactions)
+export const LinearApiGraphQLGroup = GraphQLGroup.make(BetterViewer, BetterIssues, BetterIssue, BetterComments, BetterTeam, BetterIssueCreate, BetterIssueUpdate, BetterCommentCreate, BetterReactionCreate, BetterReactionDelete, BetterIssueReactions, BetterCommentReactions)

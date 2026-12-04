@@ -9,9 +9,9 @@ import type {
   Todo as OpenCodeTodo,
   ToolPart,
 } from "@opencode-ai/sdk/v2";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { getModelSelectionStringOptionValue } from "@nowo-code-xd/shared/model";
-import { causeErrorTag } from "@nowo-code-xd/shared/observability";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { getModelSelectionStringOptionValue } from "@better-code/shared/model";
+import { causeErrorTag } from "@better-code/shared/observability";
 import {
   type AgentFeedbackMode,
   defaultInstanceIdForDriver,
@@ -39,7 +39,7 @@ import {
   type RuntimeRequestId,
   type ThreadId,
   settingsSecretLiteral,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { OpenCodeSettings } from "../settings.ts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
@@ -58,35 +58,35 @@ import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
-import { brokenVersionDetail } from "@nowo-code-xd/provider-core/server/compatibility";
-import * as ProviderHost from "@nowo-code-xd/provider-core/server/ProviderHost";
-import { mcpToolPresentation } from "@nowo-code-xd/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
-import * as ProviderEventLoggers from "@nowo-code-xd/provider-core/server/ProviderEventLoggers";
+import { brokenVersionDetail } from "@better-code/provider-core/server/compatibility";
+import * as ProviderHost from "@better-code/provider-core/server/ProviderHost";
+import { mcpToolPresentation } from "@better-code/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@better-code/provider-core/server/McpProviderSessions";
+import * as ProviderEventLoggers from "@better-code/provider-core/server/ProviderEventLoggers";
 import {
   structuralProtocolMethod,
   summarizeNativeProtocolPayload,
-} from "@nowo-code-xd/provider-core/server/nativeProtocolLogging";
-import { mergeProviderInstanceEnvironment } from "@nowo-code-xd/provider-core/server/instanceEnvironment";
-import { nowoOrchestrationSystemPrompt } from "@nowo-code-xd/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@nowo-code-xd/provider-core/server/runtimeInstructions";
+} from "@better-code/provider-core/server/nativeProtocolLogging";
+import { mergeProviderInstanceEnvironment } from "@better-code/provider-core/server/instanceEnvironment";
+import { betterOrchestrationSystemPrompt } from "@better-code/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@better-code/provider-core/server/runtimeInstructions";
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
 import { readableProviderErrorMessage } from "./providerErrorMessage.ts";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@nowo-code-xd/provider-core/server/ProviderContinuationRequests";
-import { makeProviderFailure } from "@nowo-code-xd/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@nowo-code-xd/provider-core/server/selectionTransition";
-import { providerMessageTextWithAttachmentPaths } from "@nowo-code-xd/provider-core/server/attachmentPrompt";
-import * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@better-code/provider-core/server/ProviderContinuationRequests";
+import { makeProviderFailure } from "@better-code/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@better-code/provider-core/server/selectionTransition";
+import { providerMessageTextWithAttachmentPaths } from "@better-code/provider-core/server/attachmentPrompt";
+import * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@nowo-code-xd/provider-core/server/adapterDriver";
+} from "@better-code/provider-core/server/adapterDriver";
 import {
   makeSubagentChildThread,
   subagentThreadTitle,
-} from "@nowo-code-xd/provider-core/server/subagentProjection";
+} from "@better-code/provider-core/server/subagentProjection";
 import { openCodeCommandFailed, openCodeToolOutput, openCodeToolTurnItem } from "./toolItems.ts";
 
 export const OPENCODE_PROVIDER = ProviderDriverKind.make("opencode");
@@ -412,7 +412,7 @@ interface OpenCodeSubagentContext {
   launch: ToolPart | null;
 }
 
-/** Root work OpenCode began with no Nowo turn, such as a background task's result; held until a run admits it. */
+/** Root work OpenCode began with no Better turn, such as a background task's result; held until a run admits it. */
 interface OpenCodeWake {
   readonly events: Array<OpenCodeEvent>;
   // A user message alone can be a late update; only a busy root is work worth a run.
@@ -1123,15 +1123,15 @@ export const makeOpenCodeAdapterV2 = Effect.fn("makeOpenCodeAdapterV2")(function
         });
 
         const mcpSession = yield* mcpSessions.read(input.threadId);
-        const hasNowoMcp = mcpSession !== undefined && !connection.external;
-        const orchestrationSystemPrompt = nowoOrchestrationSystemPrompt(
-          hasNowoMcp,
+        const hasBetterMcp = mcpSession !== undefined && !connection.external;
+        const orchestrationSystemPrompt = betterOrchestrationSystemPrompt(
+          hasBetterMcp,
           mcpSession?.capabilities?.has("device") === true,
         );
-        if (hasNowoMcp) {
+        if (hasBetterMcp) {
           yield* OpenCodeRuntime.runOpenCodeSdk("mcp.add", () =>
             client.mcp.add({
-              name: "nowo-code",
+              name: "better-code",
               config: {
                 type: "remote",
                 url: mcpSession.endpoint,
@@ -1141,9 +1141,9 @@ export const makeOpenCodeAdapterV2 = Effect.fn("makeOpenCodeAdapterV2")(function
             }),
           );
         }
-        // A server Nowo starts serves this session alone. An external one shares
+        // A server Better starts serves this session alone. An external one shares
         // added servers with every client in the directory, including threads
-        // that switched them off, so it gets none, like Nowo's own. One that fails
+        // that switched them off, so it gets none, like Better's own. One that fails
         // to register must not stop the session.
         for (const server of connection.external ? [] : (mcpSession?.tools?.servers ?? [])) {
           yield* OpenCodeRuntime.runOpenCodeSdk("mcp.add", () =>
@@ -2979,7 +2979,7 @@ export const makeOpenCodeAdapterV2 = Effect.fn("makeOpenCodeAdapterV2")(function
             onRunEndedWithoutStarting: () => stopWake(state, wake),
           });
 
-        // Callers hold eventPermit. A root user message with no Nowo turn starts a wake; its work stays
+        // Callers hold eventPermit. A root user message with no Better turn starts a wake; its work stays
         // held, with that of children no turn has claimed yet, until startTurn takes it.
         const acceptEvent = Effect.fnUntraced(function* (event: OpenCodeEvent) {
           const sessionId = sessionWorkEventSessionId(event);
@@ -3595,7 +3595,7 @@ export const makeOpenCodeAdapterV2 = Effect.fn("makeOpenCodeAdapterV2")(function
               buildRuntimeInstructions({
                 harness: "OpenCode",
                 model: turn.modelSelection.model,
-                agentFeedback: hasNowoMcp ? turn.agentFeedback : "off",
+                agentFeedback: hasBetterMcp ? turn.agentFeedback : "off",
                 runtimePolicy: turn.runtimePolicy,
               }),
             ]

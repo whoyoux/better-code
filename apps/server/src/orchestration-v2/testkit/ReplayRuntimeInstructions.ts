@@ -1,6 +1,6 @@
-import type { ProviderDriverKind, ProviderReplayTranscript } from "@nowo-code-xd/contracts";
+import type { ProviderDriverKind, ProviderReplayTranscript } from "@better-code/contracts";
 
-import { buildRuntimeInstructions } from "@nowo-code-xd/provider-core/server/runtimeInstructions";
+import { buildRuntimeInstructions } from "@better-code/provider-core/server/runtimeInstructions";
 
 export function materializeReplayTranscriptRuntimeInstructions(
   transcript: ProviderReplayTranscript,

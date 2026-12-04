@@ -1,8 +1,8 @@
-import { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ThreadId } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import { formatInlineContextReference } from "./lib/composerContextReferences";
 import { threadContextReference } from "./lib/composerContextRecords";
-import { threadContextRecord } from "@nowo-code-xd/shared/composerContextReferences";
+import { threadContextRecord } from "@better-code/shared/composerContextReferences";
 
 import {
   answerContextRecords,
@@ -25,7 +25,7 @@ describe("projectPendingUserInputAnswer", () => {
   it("sends thread chips as readable links with the actual thread ID", () => {
     const answer = `Compare ${formatInlineContextReference(threadContextReference(record))}`;
     expect(projectPendingUserInputAnswer(answer, [record])).toBe(
-      "Compare [Reference work](nowo-thread://v2/env-answer/reference-thread)",
+      "Compare [Reference work](better-thread://v2/env-answer/reference-thread)",
     );
   });
 

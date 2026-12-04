@@ -1,8 +1,8 @@
-import { fitImageAttachmentSize } from "@nowo-code-xd/client-runtime/image-attachment-size";
+import { fitImageAttachmentSize } from "@better-code/client-runtime/image-attachment-size";
 import {
   IMAGE_DIMENSIONS_HEADER_BYTES,
   readImageDimensions,
-} from "@nowo-code-xd/shared/imageDimensions";
+} from "@better-code/shared/imageDimensions";
 
 // Canvas work shared by the main thread and imageCompression.worker.ts, so it imports no UI code.
 

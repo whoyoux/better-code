@@ -1,4 +1,4 @@
-import { settlePromise } from "@nowo-code-xd/client-runtime/state/runtime";
+import { settlePromise } from "@better-code/client-runtime/state/runtime";
 import { useGT, useMessages } from "gt-react";
 import { useState } from "react";
 
@@ -27,7 +27,7 @@ export function NotificationSettings() {
       {...searchableSetting("thread-notifications")}
       description={
         permissionMessage ??
-        gt`System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while Nowo Code is open.`
+        gt`System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while Better Code is open.`
       }
       control={
         <Select

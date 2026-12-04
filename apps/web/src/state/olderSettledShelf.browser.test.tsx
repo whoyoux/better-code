@@ -1,5 +1,5 @@
-import type { OlderSettledScope } from "@nowo-code-xd/client-runtime/state/threads";
-import { EnvironmentId, ProjectId } from "@nowo-code-xd/contracts";
+import type { OlderSettledScope } from "@better-code/client-runtime/state/threads";
+import { EnvironmentId, ProjectId } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

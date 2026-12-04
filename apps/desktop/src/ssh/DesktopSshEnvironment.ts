@@ -3,12 +3,12 @@ import type {
   DesktopSshEnvironmentBootstrap,
   DesktopSshEnvironmentTarget,
   DesktopSshEnvironmentEnsureOptions,
-} from "@nowo-code-xd/contracts";
-import { CLI_RELEASE_BASE_URL_ENV } from "@nowo-code-xd/shared/cliRelease";
-import * as NetService from "@nowo-code-xd/shared/Net";
-import * as SshAuth from "@nowo-code-xd/ssh/auth";
-import { resolveSshTarget } from "@nowo-code-xd/ssh/command";
-import { discoverSshHosts } from "@nowo-code-xd/ssh/config";
+} from "@better-code/contracts";
+import { CLI_RELEASE_BASE_URL_ENV } from "@better-code/shared/cliRelease";
+import * as NetService from "@better-code/shared/Net";
+import * as SshAuth from "@better-code/ssh/auth";
+import { resolveSshTarget } from "@better-code/ssh/command";
+import { discoverSshHosts } from "@better-code/ssh/config";
 import {
   SshCommandError,
   SshHostDiscoveryError,
@@ -17,8 +17,8 @@ import {
   SshPairingError,
   SshPasswordPromptError,
   SshReadinessError,
-} from "@nowo-code-xd/ssh/errors";
-import * as SshTunnel from "@nowo-code-xd/ssh/tunnel";
+} from "@better-code/ssh/errors";
+import * as SshTunnel from "@better-code/ssh/tunnel";
 import * as Context from "effect/Context";
 import type * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -75,18 +75,18 @@ export class DesktopSshEnvironment extends Context.Service<
     ) => Effect.Effect<void, DesktopSshEnvironmentOperationError>;
     readonly closeAllTunnels: Effect.Effect<void>;
   }
->()("@nowo-code-xd/desktop/ssh/DesktopSshEnvironment") {}
+>()("@better-code/desktop/ssh/DesktopSshEnvironment") {}
 
 export interface DesktopSshEnvironmentLayerOptions {
-  readonly resolveCliRunner?: Effect.Effect<SshTunnel.RemoteNowoRunnerOptions>;
+  readonly resolveCliRunner?: Effect.Effect<SshTunnel.RemoteBetterRunnerOptions>;
   readonly resolveLauncherId?: Effect.Effect<string | null>;
 }
 
 export const resolveDesktopSshCliRunner = (
   environment: DesktopEnvironment.DesktopEnvironment["Service"],
   env: NodeJS.ProcessEnv,
-): SshTunnel.RemoteNowoRunnerOptions => {
-  const devRemoteEntryPath = Option.getOrUndefined(environment.devRemoteNowoServerEntryPath);
+): SshTunnel.RemoteBetterRunnerOptions => {
+  const devRemoteEntryPath = Option.getOrUndefined(environment.devRemoteBetterServerEntryPath);
   if (environment.isDevelopment && devRemoteEntryPath !== undefined) {
     return {
       nodeScriptPath: devRemoteEntryPath,
@@ -150,7 +150,7 @@ function toSshPasswordPromptError(
       break;
     case "DesktopSshPromptWindowUnavailableError":
     case "DesktopSshPromptPresentationError":
-      message = "Nowo Code window is not available for SSH authentication.";
+      message = "Better Code window is not available for SSH authentication.";
       break;
     case "DesktopSshPromptTimedOutError":
       message = `SSH authentication timed out for ${cause.destination}.`;

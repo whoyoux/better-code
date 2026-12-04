@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@nowo-code-xd/contracts";
+import { SourceControlProviderKind } from "@better-code/contracts";
 import * as NodePath from "@effect/platform-node/NodePath";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -18,19 +18,19 @@ import {
   GitCommandError,
   SourceControlProviderError,
   type SourceControlCloneRepositoryInput,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 import * as ServerConfig from "../config.ts";
 import type { GitCloneProgressLine } from "../project/gitCloneProgress.ts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
-import type * as SourceControlProvider from "@nowo-code-xd/source-control-core/server/SourceControlProvider";
+import type * as SourceControlProvider from "@better-code/source-control-core/server/SourceControlProvider";
 import * as SourceControlProviderRegistry from "./SourceControlProviderRegistry.ts";
 import * as SourceControlRepositoryService from "./SourceControlRepositoryService.ts";
 
 const CLONE_URLS = {
-  nameWithOwner: "octocat/nowocodexd",
-  url: "https://github.com/octocat/nowocodexd",
-  sshUrl: "git@github.com:octocat/nowocodexd.git",
+  nameWithOwner: "octocat/bettercode",
+  url: "https://github.com/octocat/bettercode",
+  sshUrl: "git@github.com:octocat/bettercode.git",
 };
 
 function makeProvider(
@@ -96,8 +96,8 @@ function layer(input: {
       ServerConfig.layerTest(
         process.cwd(),
         input.fileSystem
-          ? "/tmp/nowo-source-control-repos"
-          : { prefix: "nowo-source-control-repos-" },
+          ? "/tmp/better-source-control-repos"
+          : { prefix: "better-source-control-repos-" },
       ),
     ),
   );
@@ -160,17 +160,17 @@ it.effect("clones a looked-up repository after creating missing parent directori
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const temporaryDirectory = yield* fs.makeTempDirectoryScoped({
-      prefix: "nowo-source-control-clone-parent-",
+      prefix: "better-source-control-clone-parent-",
     });
     const parent = path.join(temporaryDirectory, "missing", "nested");
-    const destinationPath = path.join(parent, "nowocodexd");
+    const destinationPath = path.join(parent, "bettercode");
     const cloneCalls: Array<{ cwd: string; args: ReadonlyArray<string> }> = [];
 
     yield* Effect.gen(function* () {
       const service = yield* SourceControlRepositoryService.SourceControlRepositoryService;
       const result = yield* service.cloneRepository({
         provider: SourceControlProviderKind.make("github"),
-        repository: "octocat/nowocodexd",
+        repository: "octocat/bettercode",
         destinationPath,
         protocol: "https",
       });
@@ -183,7 +183,7 @@ it.effect("clones a looked-up repository after creating missing parent directori
       assert.deepStrictEqual(cloneCalls, [
         {
           cwd: parent,
-          args: ["clone", "--progress", "--", CLONE_URLS.url, "nowocodexd"],
+          args: ["clone", "--progress", "--", CLONE_URLS.url, "bettercode"],
         },
       ]);
     }).pipe(
@@ -210,7 +210,7 @@ it.effect.each(["--bare", "source.git"])(
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const git = yield* GitVcsDriver.GitVcsDriver;
-      const parent = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-clone-options-" });
+      const parent = yield* fs.makeTempDirectoryScoped({ prefix: "better-clone-options-" });
       yield* git.execute({
         operation: "test.init",
         cwd: parent,
@@ -231,7 +231,7 @@ it.effect.each(["--bare", "source.git"])(
         GitVcsDriver.layer.pipe(
           Layer.provide(
             ServerConfig.layerTest(process.cwd(), {
-              prefix: "nowo-clone-options-config-",
+              prefix: "better-clone-options-config-",
             }),
           ),
           Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
@@ -248,7 +248,7 @@ it.effect.each([
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const git = yield* GitVcsDriver.GitVcsDriver;
-    const parent = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-clone-refs-" });
+    const parent = yield* fs.makeTempDirectoryScoped({ prefix: "better-clone-refs-" });
     const source = path.join(parent, "source");
     const destinationPath = path.join(parent, "checkout");
     const run = (cwd: string, args: ReadonlyArray<string>) =>
@@ -297,7 +297,7 @@ it.effect.each([
       GitVcsDriver.layer.pipe(
         Layer.provide(
           ServerConfig.layerTest(process.cwd(), {
-            prefix: "nowo-clone-refs-config-",
+            prefix: "better-clone-refs-config-",
           }),
         ),
         Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
@@ -311,18 +311,18 @@ it.effect("reports clone progress from git's stderr and keeps its error text on 
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const parent = yield* fs.makeTempDirectoryScoped({
-      prefix: "nowo-source-control-clone-progress-",
+      prefix: "better-source-control-clone-progress-",
     });
-    const destinationPath = path.join(parent, "nowocodexd");
+    const destinationPath = path.join(parent, "bettercode");
     const progress: Array<{ stage: string; percent: number | null; detail: string | null }> = [];
 
     const stderrLines = [
-      "Cloning into 'nowocodexd'...",
+      "Cloning into 'bettercode'...",
       "remote: Enumerating objects: 10, done.",
       "Receiving objects:  40% (4/10), 1.00 MiB | 2.00 MiB/s",
       "Receiving objects: 100% (10/10), 2.50 MiB | 2.00 MiB/s, done.",
       "fatal: early EOF",
-      "fatal: unable to access 'https://user:s3c@ret@github.com/octocat/nowocodexd.git/': could not resolve host",
+      "fatal: unable to access 'https://user:s3c@ret@github.com/octocat/bettercode.git/': could not resolve host",
     ];
     const error = yield* Effect.gen(function* () {
       const service = yield* SourceControlRepositoryService.SourceControlRepositoryService;
@@ -361,7 +361,7 @@ it.effect("reports clone progress from git's stderr and keeps its error text on 
     ]);
     assert.strictEqual(
       error.detail,
-      "fatal: early EOF fatal: unable to access 'https://github.com/octocat/nowocodexd.git/': could not resolve host",
+      "fatal: early EOF fatal: unable to access 'https://github.com/octocat/bettercode.git/': could not resolve host",
     );
   }).pipe(Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))),
 );
@@ -370,8 +370,10 @@ it.effect("reports a Git LFS download as progress only while its partial files c
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const parent = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-source-control-clone-lfs-" });
-    const destinationPath = path.join(parent, "nowocodexd");
+    const parent = yield* fs.makeTempDirectoryScoped({
+      prefix: "better-source-control-clone-lfs-",
+    });
+    const destinationPath = path.join(parent, "bettercode");
     const incomplete = path.join(destinationPath, ".git", "lfs", "incomplete");
     const progress = yield* Queue.unbounded<GitCloneProgressLine>();
     const firstDownloading = yield* Deferred.make<void>();
@@ -449,7 +451,7 @@ it.effect("says a clone that ran out of time timed out, not git's last remote li
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const parent = yield* fs.makeTempDirectoryScoped({
-      prefix: "nowo-source-control-clone-timeout-",
+      prefix: "better-source-control-clone-timeout-",
     });
     const started = yield* Deferred.make<void>();
     const clone = yield* Effect.gen(function* () {
@@ -457,7 +459,7 @@ it.effect("says a clone that ran out of time timed out, not git's last remote li
       return yield* Effect.flip(
         service.cloneRepository({
           remoteUrl: CLONE_URLS.url,
-          destinationPath: path.join(parent, "nowocodexd"),
+          destinationPath: path.join(parent, "bettercode"),
         }),
       );
     }).pipe(
@@ -540,13 +542,13 @@ const cloneInTemporaryDirectory = (
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const parent = yield* fs
-      .makeTempDirectoryScoped({ prefix: "nowo-clone-fallback-" })
+      .makeTempDirectoryScoped({ prefix: "better-clone-fallback-" })
       .pipe(Effect.orDie);
     return yield* Effect.gen(function* () {
       const service = yield* SourceControlRepositoryService.SourceControlRepositoryService;
       return yield* service.cloneRepository({
         ...input,
-        destinationPath: path.join(parent, "nowocodexd"),
+        destinationPath: path.join(parent, "bettercode"),
       });
     }).pipe(Effect.provide(layer({ git }).pipe(Layer.orDie)));
   }).pipe(Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)));
@@ -558,8 +560,8 @@ it.effect("retries a clone over HTTPS when the SSH login is refused", () =>
       remoteUrl: CLONE_URLS.sshUrl,
     });
 
-    assert.deepStrictEqual(urls, [CLONE_URLS.sshUrl, "https://github.com/octocat/nowocodexd.git"]);
-    assert.strictEqual(result.remoteUrl, "https://github.com/octocat/nowocodexd.git");
+    assert.deepStrictEqual(urls, [CLONE_URLS.sshUrl, "https://github.com/octocat/bettercode.git"]);
+    assert.strictEqual(result.remoteUrl, "https://github.com/octocat/bettercode.git");
   }),
 );
 
@@ -647,16 +649,16 @@ it.effect("retries a GitHub HTTPS clone over SSH when HTTPS authentication is re
   Effect.gen(function* () {
     const calls: Array<{ readonly url: string; readonly env: NodeJS.ProcessEnv | undefined }> = [];
     const result = yield* cloneInTemporaryDirectory(rejectingHttps(calls, false), {
-      remoteUrl: "https://github.com/octocat/nowocodexd.git",
+      remoteUrl: "https://github.com/octocat/bettercode.git",
     });
 
     assert.deepStrictEqual(
       calls.map((call) => call.url),
-      ["https://github.com/octocat/nowocodexd.git", "git@github.com:octocat/nowocodexd.git"],
+      ["https://github.com/octocat/bettercode.git", "git@github.com:octocat/bettercode.git"],
     );
     assert.strictEqual(calls[1]?.env?.SSH_ASKPASS, "");
     assert.strictEqual(calls[1]?.env?.SSH_ASKPASS_REQUIRE, "never");
-    assert.strictEqual(result.remoteUrl, "git@github.com:octocat/nowocodexd.git");
+    assert.strictEqual(result.remoteUrl, "git@github.com:octocat/bettercode.git");
   }),
 );
 
@@ -665,7 +667,7 @@ it.effect("reports both failures and setup guidance when the GitHub SSH retry fa
     const calls: Array<{ readonly url: string; readonly env: NodeJS.ProcessEnv | undefined }> = [];
     const error = yield* Effect.flip(
       cloneInTemporaryDirectory(rejectingHttps(calls, true), {
-        remoteUrl: "https://github.com/octocat/nowocodexd.git",
+        remoteUrl: "https://github.com/octocat/bettercode.git",
       }),
     );
 
@@ -680,35 +682,35 @@ it.effect("reports both failures and setup guidance when the GitHub SSH retry fa
 it.effect.each([
   [
     "the caller asked for HTTPS",
-    "https://github.com/octocat/nowocodexd.git",
+    "https://github.com/octocat/bettercode.git",
     undefined,
     "https",
     "authentication_failed",
   ],
   [
     "git failed for another reason",
-    "https://github.com/octocat/nowocodexd.git",
+    "https://github.com/octocat/bettercode.git",
     undefined,
     undefined,
     "remote_unreachable",
   ],
   [
     "the remote is not GitHub",
-    "https://gitlab.com/octocat/nowocodexd.git",
+    "https://gitlab.com/octocat/bettercode.git",
     SourceControlProviderKind.make("github"),
     undefined,
     "authentication_failed",
   ],
   [
     "the URL carries embedded credentials",
-    "https://token@github.com/octocat/nowocodexd.git",
+    "https://token@github.com/octocat/bettercode.git",
     undefined,
     undefined,
     "authentication_failed",
   ],
   [
     "the URL uses plain HTTP",
-    "http://github.com/octocat/nowocodexd.git",
+    "http://github.com/octocat/bettercode.git",
     undefined,
     undefined,
     "authentication_failed",
@@ -745,8 +747,8 @@ it.effect.each([
       token === "abc@secret"
         ? "https://github.com"
         : token === "path-token"
-          ? "https://github.com/octocat/nowocodexd's.git"
-          : "https://github.com/octocat/nowocodexd.git";
+          ? "https://github.com/octocat/bettercode's.git"
+          : "https://github.com/octocat/bettercode.git";
     const error = yield* Effect.flip(
       cloneInTemporaryDirectory(
         {
@@ -791,13 +793,13 @@ it.effect("strips embedded credentials from the remote URL it reports", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const parent = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-source-control-redact-" });
-    const destinationPath = path.join(parent, "nowocodexd");
+    const parent = yield* fs.makeTempDirectoryScoped({ prefix: "better-source-control-redact-" });
+    const destinationPath = path.join(parent, "bettercode");
     const cloneArgs: Array<ReadonlyArray<string>> = [];
     const result = yield* Effect.gen(function* () {
       const service = yield* SourceControlRepositoryService.SourceControlRepositoryService;
       return yield* service.prepareClone({
-        remoteUrl: "https://user:s3cret@github.com/octocat/nowocodexd.git",
+        remoteUrl: "https://user:s3cret@github.com/octocat/bettercode.git",
         destinationPath,
       });
     }).pipe(
@@ -813,8 +815,8 @@ it.effect("strips embedded credentials from the remote URL it reports", () =>
         }),
       ),
     );
-    assert.equal(result.remoteUrl, "https://github.com/octocat/nowocodexd.git");
-    assert.equal(result.cloneUrl, "https://user:s3cret@github.com/octocat/nowocodexd.git");
+    assert.equal(result.remoteUrl, "https://github.com/octocat/bettercode.git");
+    assert.equal(result.cloneUrl, "https://user:s3cret@github.com/octocat/bettercode.git");
   }).pipe(Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))),
 );
 
@@ -822,7 +824,7 @@ it.effect("discards only a directory git wrote to", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const parent = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-source-control-discard-" });
+    const parent = yield* fs.makeTempDirectoryScoped({ prefix: "better-source-control-discard-" });
     const partial = path.join(parent, "partial");
     yield* fs.makeDirectory(path.join(partial, ".git"), { recursive: true });
     yield* fs.writeFileString(path.join(partial, "README.md"), "half");
@@ -853,19 +855,19 @@ it.effect("redacts query tokens and userinfo containing '@' from reported URLs",
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const parent = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-source-control-redact2-" });
+    const parent = yield* fs.makeTempDirectoryScoped({ prefix: "better-source-control-redact2-" });
     yield* Effect.gen(function* () {
       const service = yield* SourceControlRepositoryService.SourceControlRepositoryService;
       const query = yield* service.prepareClone({
-        remoteUrl: "https://github.com/octocat/nowocodexd.git?access_token=s3cret",
+        remoteUrl: "https://github.com/octocat/bettercode.git?access_token=s3cret",
         destinationPath: path.join(parent, "a"),
       });
-      assert.equal(query.remoteUrl, "https://github.com/octocat/nowocodexd.git");
+      assert.equal(query.remoteUrl, "https://github.com/octocat/bettercode.git");
       const nested = yield* service.prepareClone({
-        remoteUrl: "https://user:pa@rt@github.com/octocat/nowocodexd.git",
+        remoteUrl: "https://user:pa@rt@github.com/octocat/bettercode.git",
         destinationPath: path.join(parent, "b"),
       });
-      assert.equal(nested.remoteUrl, "https://github.com/octocat/nowocodexd.git");
+      assert.equal(nested.remoteUrl, "https://github.com/octocat/bettercode.git");
     }).pipe(Effect.provide(layer({})));
   }).pipe(Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))),
 );
@@ -875,7 +877,7 @@ it.effect("preserves destination probe failures instead of treating them as miss
     _tag: "PermissionDenied",
     module: "FileSystem",
     method: "exists",
-    pathOrDescriptor: "/restricted/nowocodexd",
+    pathOrDescriptor: "/restricted/bettercode",
   });
 
   return Effect.gen(function* () {
@@ -883,7 +885,7 @@ it.effect("preserves destination probe failures instead of treating them as miss
     const error = yield* Effect.flip(
       service.cloneRepository({
         remoteUrl: CLONE_URLS.sshUrl,
-        destinationPath: "/restricted/nowocodexd",
+        destinationPath: "/restricted/bettercode",
       }),
     );
 
@@ -910,7 +912,7 @@ it.effect("publishes to the remote name returned by ensureRemote", () => {
     const result = yield* service.publishRepository({
       cwd: "/workspace",
       provider: SourceControlProviderKind.make("github"),
-      repository: "octocat/nowocodexd",
+      repository: "octocat/bettercode",
       visibility: "private",
       remoteName: "origin",
       protocol: "ssh",
@@ -961,7 +963,7 @@ it.effect("explains a rejected SSH push after creating the repository", () =>
       service.publishRepository({
         cwd: "/workspace",
         provider: SourceControlProviderKind.make("github"),
-        repository: "octocat/nowocodexd",
+        repository: "octocat/bettercode",
         visibility: "private",
         protocol: "ssh",
       }),
@@ -970,7 +972,7 @@ it.effect("explains a rejected SSH push after creating the repository", () =>
     assert.strictEqual(error.operation, "publishRepository");
     assert.strictEqual(
       error.detail,
-      'Created octocat/nowocodexd and added it as remote "origin", but the push failed because SSH authentication was rejected. Add an SSH key to your account, or switch the remote to HTTPS with "git remote set-url origin https://github.com/octocat/nowocodexd", then push again.',
+      'Created octocat/bettercode and added it as remote "origin", but the push failed because SSH authentication was rejected. Add an SSH key to your account, or switch the remote to HTTPS with "git remote set-url origin https://github.com/octocat/bettercode", then push again.',
     );
     assert.instanceOf(error.cause, GitCommandError);
   }).pipe(Effect.provide(layer({ git: failingPush("authentication_failed") }))),
@@ -985,7 +987,7 @@ it.effect("switches an auto-selected remote to HTTPS when the SSH push is refuse
     const result = yield* service.publishRepository({
       cwd: "/workspace",
       provider: SourceControlProviderKind.make("github"),
-      repository: "octocat/nowocodexd",
+      repository: "octocat/bettercode",
       visibility: "private",
     });
 
@@ -1030,7 +1032,7 @@ it.effect("says the repository exists when an unclassified publish push fails", 
       service.publishRepository({
         cwd: "/workspace",
         provider: SourceControlProviderKind.make("github"),
-        repository: "octocat/nowocodexd",
+        repository: "octocat/bettercode",
         visibility: "private",
         protocol: "https",
       }),
@@ -1038,7 +1040,7 @@ it.effect("says the repository exists when an unclassified publish push fails", 
 
     assert.strictEqual(
       error.detail,
-      'Created octocat/nowocodexd and added it as remote "origin", but the push failed. Fix the problem, then push again.',
+      'Created octocat/bettercode and added it as remote "origin", but the push failed. Fix the problem, then push again.',
     );
   }).pipe(Effect.provide(layer({ git: failingPush() }))),
 );
@@ -1050,7 +1052,7 @@ it.effect("publish succeeds with status remote_added when the local repo has no 
     const result = yield* service.publishRepository({
       cwd: "/workspace",
       provider: SourceControlProviderKind.make("github"),
-      repository: "octocat/nowocodexd",
+      repository: "octocat/bettercode",
       visibility: "private",
       remoteName: "origin",
       protocol: "ssh",

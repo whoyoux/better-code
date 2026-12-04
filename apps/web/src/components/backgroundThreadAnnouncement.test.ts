@@ -1,4 +1,4 @@
-import { RunId, RuntimeRequestId } from "@nowo-code-xd/contracts";
+import { RunId, RuntimeRequestId } from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

@@ -1,5 +1,5 @@
-import type { EnvironmentSpeechStatus } from "@nowo-code-xd/contracts";
-import { effectiveSpeechLanguage } from "@nowo-code-xd/shared/speech";
+import type { EnvironmentSpeechStatus } from "@better-code/contracts";
+import { effectiveSpeechLanguage } from "@better-code/shared/speech";
 import { useGT, useLocale } from "gt-react";
 import { updateClientSettings, useClientSettings } from "../../hooks/useSettings";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";

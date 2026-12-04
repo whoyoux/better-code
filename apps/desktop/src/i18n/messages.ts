@@ -1,4 +1,4 @@
-import { resolveLocale } from "@nowo-code-xd/client-runtime/locales";
+import { resolveLocale } from "@better-code/client-runtime/locales";
 import * as Effect from "effect/Effect";
 import { initializeGT, setLocale } from "gt-i18n";
 

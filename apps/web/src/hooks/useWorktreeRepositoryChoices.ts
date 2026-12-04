@@ -1,8 +1,8 @@
 import {
   worktreeRepositoryChoices,
   type WorktreeRepositoryChoice,
-} from "@nowo-code-xd/client-runtime/state/thread-repositories";
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
+} from "@better-code/client-runtime/state/thread-repositories";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/shell";
 import { useEffect, useEffectEvent } from "react";
 
 import { subscribeDocumentReturn } from "~/lib/documentActivity";
@@ -59,7 +59,7 @@ export function useWorktreeRepositoryChoices(
         projectRoot: project.workspaceRoot,
       }).length === 0);
   const refreshFolders = useEffectEvent(folders.refresh);
-  // oxlint-disable-next-line nowocodexd/no-unreasoned-state-sync -- subscribes to the window's return to re-read folders changed outside the app
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- subscribes to the window's return to re-read folders changed outside the app
   useEffect(() => {
     if (!awaitsChoice) return;
     let timer: ReturnType<typeof setTimeout> | undefined;

@@ -1,4 +1,4 @@
-import type * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
 import { assert, describe, it } from "@effect/vitest";
 import {
   ContextHandoffId,
@@ -12,7 +12,7 @@ import {
   OrchestrationV2ContextHandoff,
   type OrchestrationV2HistoricalMessage,
   type OrchestrationV2ProviderThread,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
@@ -27,7 +27,7 @@ import {
   limitCommandOutput,
   selectHistory,
   historicalMessage,
-} from "@nowo-code-xd/provider-core/server/handoffBudget";
+} from "@better-code/provider-core/server/handoffBudget";
 import { projectContextHandoffForWire } from "./WireProjection.ts";
 import { deliverContextHandoffs } from "./ContextHandoffDelivery.ts";
 
@@ -88,7 +88,7 @@ const handoff: OrchestrationV2ContextHandoff = {
   summaryText: "",
   history: {
     messages,
-    coverage: "Historical context; retrieve thread:handoff with nowo_thread_read.",
+    coverage: "Historical context; retrieve thread:handoff with better_thread_read.",
     omittedItems: 0,
   },
   createdByProviderInstanceId: null,
@@ -741,7 +741,7 @@ describe("handoff delivery", () => {
       assert.equal(result.context, "");
       assert.isDefined(captured);
       assert.include(captured.context, "detailed coverage references omitted");
-      assert.include(captured.context, "nowo_thread_read");
+      assert.include(captured.context, "better_thread_read");
       assert.include(captured.context, threadId);
       assert.isAtMost(historyCost(captured.messages, captured.context), 2_500);
       assert.isAbove(captured.messages.length, 0);
@@ -806,7 +806,7 @@ describe("handoff delivery", () => {
     }),
   );
 
-  // https://github.com/whoyoux/nowo-code-xd/issues/48600
+  // https://github.com/whoyoux/better-code/issues/48600
   it.effect("fits a short retry handoff into a large window that has not reached compaction", () =>
     Effect.gen(function* () {
       const resumed: OrchestrationV2ProviderThread = {

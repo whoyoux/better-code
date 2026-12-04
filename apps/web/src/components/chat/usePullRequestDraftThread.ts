@@ -1,17 +1,17 @@
 import { msg } from "gt-react";
 import { m } from "~/i18n/messages";
-import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
-import type { UnifiedSettings } from "@nowo-code-xd/contracts";
+import type { EnvironmentProject } from "@better-code/client-runtime/state/shell";
+import type { UnifiedSettings } from "@better-code/contracts";
 import { useStableCallback } from "../../hooks/useStableCallback";
-import { scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
-import { resolveProjectSettings } from "@nowo-code-xd/shared/projectSettings";
+import { scopeProjectRef } from "@better-code/client-runtime/environment";
+import { resolveProjectSettings } from "@better-code/shared/projectSettings";
 import { useNavigate } from "@tanstack/react-router";
 import { DEFAULT_INTERACTION_MODE } from "../../types";
 import { newDraftId, newThreadId } from "~/lib/utils";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@nowo-code-xd/client-runtime/state/project-grouping";
+} from "@better-code/client-runtime/state/project-grouping";
 import { buildDraftThreadRouteParams } from "../../threadRoutes";
 import {
   type DraftCheckoutPullRequest,

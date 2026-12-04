@@ -1,4 +1,4 @@
-import type { EditorId } from "@nowo-code-xd/contracts";
+import type { EditorId } from "@better-code/contracts";
 import { FolderClosedIcon } from "lucide-react";
 
 import { isMacPlatform, isWindowsPlatform } from "~/lib/utils";

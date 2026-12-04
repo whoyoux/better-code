@@ -7,9 +7,9 @@ import {
   EMPTY_ASSET_URL_ATOM,
   makeRevisionedAssetUrlFamily,
   resolveAssetUrl,
-} from "@nowo-code-xd/client-runtime/state/assets";
-import { squashAtomCommandFailure } from "@nowo-code-xd/client-runtime/state/runtime";
-import { AssetResource, EnvironmentId } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/state/assets";
+import { squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
+import { AssetResource, EnvironmentId } from "@better-code/contracts";
 import { AsyncResult } from "effect/reactivity";
 
 import { assetEnvironment } from "~/state/assets";
@@ -17,7 +17,7 @@ import { useFilesystemReadAccess } from "~/state/filesystem";
 import { usePreparedConnection } from "~/state/session";
 import { useAtomQueryRunner } from "~/state/use-atom-query-runner";
 
-export { resolveAssetUrl } from "@nowo-code-xd/client-runtime/state/assets";
+export { resolveAssetUrl } from "@better-code/client-runtime/state/assets";
 
 export type AssetUrlState = RuntimeAssetUrlState & { readonly waiting?: boolean };
 

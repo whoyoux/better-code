@@ -1,5 +1,5 @@
-import { scriptPunctuationAfterAscii } from "@nowo-code-xd/shared/markdownLinks";
-import { parseFileUrlHref, resolvePathLinkTarget } from "@nowo-code-xd/shared/fileLinks";
+import { scriptPunctuationAfterAscii } from "@better-code/shared/markdownLinks";
+import { parseFileUrlHref, resolvePathLinkTarget } from "@better-code/shared/fileLinks";
 import { isMacPlatform } from "./lib/utils";
 
 export type TerminalLinkKind = "url" | "path";

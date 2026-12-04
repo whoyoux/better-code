@@ -2,7 +2,7 @@ import {
   DEFAULT_SNOOZE_PRESETS,
   DEFAULT_UNIFIED_SETTINGS,
   type UnifiedSettings,
-} from "@nowo-code-xd/contracts/settings";
+} from "@better-code/contracts/settings";
 import { useSyncExternalStore } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 

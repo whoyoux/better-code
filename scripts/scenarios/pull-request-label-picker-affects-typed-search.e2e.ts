@@ -3,22 +3,22 @@ import type {
   PullRequestFilterOptions,
   PullRequestListInput,
   PullRequestListResult,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./better.ts";
 
 test(
   "Selecting a label filters pull requests when the search already contains a label",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const workspaceRoot = await nowo.project("demo");
+  async ({ better, app, browser, screen }) => {
+    const workspaceRoot = await better.project("demo");
     const projectId = await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, app.baseUrl);
+        const client = yield* rpcClient(BETTER_HOME, app.baseUrl);
         const item = yield* client["orchestration.subscribeShell"]({}).pipe(Stream.runHead);
         if (item._tag !== "Some" || item.value.kind !== "snapshot") throw new Error("No snapshot");
         const project = item.value.snapshot.projects.find(
@@ -121,7 +121,7 @@ test(
       { projectId },
     );
 
-    await nowo.open("/pull-requests");
+    await better.open("/pull-requests");
     const search = screen.getByRole("searchbox", /Search pull requests/);
     await search.fill("label:bug");
     await search.press("Enter");

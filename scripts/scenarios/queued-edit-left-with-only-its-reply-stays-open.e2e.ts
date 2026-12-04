@@ -1,25 +1,25 @@
 import { expect } from "e2e";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { makeState, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { makeState, runPromise, test, WEB } from "./better.ts";
 
 test(
   "Enter on a queued edit left with only its reply keeps the edit open",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
-    const project = await nowo.project("demo");
+  async ({ better, app, screen, browser }) => {
+    const project = await better.project("demo");
     // The replay agent lists its recordings a moment after the server starts.
-    await nowo.open();
+    await better.open();
     const modelPicker = browser.locator("[data-chat-provider-model-picker-label]").first();
     await modelPicker.tap();
     await expect(screen.getByRole("option", "Multi turn", { exact: false })).toBeVisible();
     await browser.keyboard.press("Escape");
-    const thread = await nowo.thread({
+    const thread = await better.thread({
       project,
       title: "Reply in the queue",
       messages: ["Explain the plan"],
     });
-    await nowo.open(thread);
+    await better.open(thread);
     // The long stream recording keeps its turn running, so the next message can queue.
     await modelPicker.tap();
     await browser.keyboard.type("Long stream");
@@ -42,7 +42,7 @@ test(
     await composer.press("ControlOrMeta+Enter");
 
     // A CLI round trip outlasts the save Enter would send, so the app has settled when it returns.
-    await runPromise(makeState(NOWO_HOME).cli(["thread", "show", thread.threadId]));
+    await runPromise(makeState(BETTER_HOME).cli(["thread", "show", thread.threadId]));
     await app.screenshot("after-enter");
     await expect(screen.getByText("Replying to", { exact: false })).toBeVisible();
     await expect(update).toBeVisible();

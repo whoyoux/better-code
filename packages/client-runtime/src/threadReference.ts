@@ -2,9 +2,9 @@ import type {
   ComposerContextClipboardFragment,
   ScopedThreadRef,
   ThreadPullRequestLink,
-} from "@nowo-code-xd/contracts";
-import { threadContextRecord } from "@nowo-code-xd/shared/composerContextReferences";
-import { hostedThreadLink } from "@nowo-code-xd/shared/threadLinks";
+} from "@better-code/contracts";
+import { threadContextRecord } from "@better-code/shared/composerContextReferences";
+import { hostedThreadLink } from "@better-code/shared/threadLinks";
 
 import { resolveThreadCurrentPullRequestLink } from "./threadPullRequests.ts";
 import { mFallback, msg } from "gt-i18n";
@@ -16,7 +16,7 @@ export interface ThreadReferenceCopyTarget {
   readonly value: string;
   /** What a toast or palette row shows for the copy. */
   readonly description: string;
-  /** Nowo's clipboard format, which pastes a thread back into a composer as a chip. */
+  /** Better's clipboard format, which pastes a thread back into a composer as a chip. */
   readonly fragment?: ComposerContextClipboardFragment;
   readonly clipboardTarget: string;
   readonly successTitle: string;

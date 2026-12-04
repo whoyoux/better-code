@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
-import { splitFilePathPosition } from "@nowo-code-xd/shared/fileLinks";
+import type { EnvironmentId } from "@better-code/contracts";
+import { splitFilePathPosition } from "@better-code/shared/fileLinks";
 import { msg } from "gt-react";
 
 import { m } from "../../i18n/messages";

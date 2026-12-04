@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@nowo-code-xd/contracts";
+import type { ProviderDriverKind } from "@better-code/contracts";
 import { T } from "gt-react";
 import { FolderGit2Icon, FolderIcon, GitBranchIcon } from "lucide-react";
 import { ProjectFavicon, type ProjectFaviconProject } from "./ProjectFavicon";

@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import { defaultHandoffTarget } from "@nowo-code-xd/client-runtime/state/peerLinks";
+import { defaultHandoffTarget } from "@better-code/client-runtime/state/peerLinks";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import type { EnvironmentId, ProjectId, ScopedThreadRef } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/state/runtime";
+import type { EnvironmentId, ProjectId, ScopedThreadRef } from "@better-code/contracts";
 import { Link } from "@tanstack/react-router";
 import { T, useGT, Var } from "gt-react";
 import { useState } from "react";

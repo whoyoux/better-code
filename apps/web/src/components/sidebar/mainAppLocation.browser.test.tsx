@@ -1,9 +1,4 @@
-import {
-  EnvironmentId,
-  MessageId,
-  ThreadId,
-  type AssistantCitation,
-} from "@nowo-code-xd/contracts";
+import { EnvironmentId, MessageId, ThreadId, type AssistantCitation } from "@better-code/contracts";
 import type { AnyRouter } from "@tanstack/react-router";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

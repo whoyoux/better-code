@@ -4,8 +4,8 @@ import {
   NonNegativeInt,
   ProjectId,
   ThreadId,
-} from "@nowo-code-xd/contracts";
-import * as NodeSqliteClient from "@nowo-code-xd/shared/nodeSqliteClient";
+} from "@better-code/contracts";
+import * as NodeSqliteClient from "@better-code/shared/nodeSqliteClient";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlSchema from "effect/sql/SqlSchema";
 import * as Context from "effect/Context";
@@ -54,7 +54,7 @@ export class OrchestrationCommandReceiptRepository extends Context.Service<
       OrchestrationCommandReceiptRepositoryError
     >;
   }
->()("nowo/persistence/OrchestrationCommandReceipts/OrchestrationCommandReceiptRepository") {}
+>()("better-code/persistence/OrchestrationCommandReceipts/OrchestrationCommandReceiptRepository") {}
 
 const makeOrchestrationCommandReceiptRepository = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

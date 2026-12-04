@@ -1,4 +1,4 @@
-import type { EnvironmentId, EnvironmentMachineKind } from "@nowo-code-xd/contracts";
+import type { EnvironmentId, EnvironmentMachineKind } from "@better-code/contracts";
 import { T, useGT } from "gt-react";
 
 import { m, type MessageResolver } from "../i18n/messages";

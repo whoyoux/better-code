@@ -1,8 +1,8 @@
-import { resolveProviderProbeTimeoutMs } from "@nowo-code-xd/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@better-code/provider-core/server/snapshotProbe";
 import type { SendUserTurnOptions } from "@muse-code/sdk";
-import { ModelCapabilities, ServerProviderModel } from "@nowo-code-xd/contracts";
+import { ModelCapabilities, ServerProviderModel } from "@better-code/contracts";
 import { MuseSettings } from "../settings.ts";
-import { createModelCapabilities, getProviderOptionDescriptors } from "@nowo-code-xd/shared/model";
+import { createModelCapabilities, getProviderOptionDescriptors } from "@better-code/shared/model";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import {

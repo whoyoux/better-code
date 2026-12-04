@@ -1,4 +1,4 @@
-import type { OtlpSignal } from "@nowo-code-xd/contracts";
+import type { OtlpSignal } from "@better-code/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

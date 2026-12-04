@@ -1,18 +1,18 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { useScopedSettingsWriteAllowed } from "./useScopedSettings";
 import { scopedSettingsTargetMember } from "./scopedSettings";
-import { AuthSettingsWriteScope } from "@nowo-code-xd/contracts";
-import { EnvironmentId, type NowoProjectFileScript } from "@nowo-code-xd/contracts";
+import { AuthSettingsWriteScope } from "@better-code/contracts";
+import { EnvironmentId, type BetterProjectFileScript } from "@better-code/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@nowo-code-xd/shared/keybindings";
+} from "@better-code/client-runtime/state/runtime";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@better-code/shared/keybindings";
 import { ChevronDownIcon, PlusIcon } from "lucide-react";
 import { T, useGT } from "gt-react";
 import { useState } from "react";
-import { useNowoProjectFileState } from "../../hooks/useNowoProjectFileScripts";
+import { useBetterProjectFileState } from "../../hooks/useBetterProjectFileScripts";
 import { useEnvironments } from "../../state/environments";
 import {
   EMPTY_PROJECT_SCRIPT_INPUT,
@@ -72,11 +72,11 @@ export function ProjectActionsSettings() {
   );
 
   const representativeMember = target ? scopedSettingsTargetMember(scope, target) : undefined;
-  const nowoFile = useNowoProjectFileState(
+  const betterFile = useBetterProjectFileState(
     representativeMember?.environmentId ?? EnvironmentId.make("none"),
     representativeMember?.workspaceRoot ?? null,
   );
-  const importableScripts = nowoFile.scripts.filter(
+  const importableScripts = betterFile.scripts.filter(
     (fileScript) =>
       !scripts.some(
         (script) =>
@@ -84,7 +84,7 @@ export function ProjectActionsSettings() {
           script.name.toLowerCase() === fileScript.name.toLowerCase(),
       ),
   );
-  const importFileScript = async (fileScript: NowoProjectFileScript) => {
+  const importFileScript = async (fileScript: BetterProjectFileScript) => {
     const payload: NewProjectScriptInput = {
       name: fileScript.name,
       command: fileScript.command,
@@ -145,7 +145,7 @@ export function ProjectActionsSettings() {
                 <MenuPopup align="end">
                   <MenuGroup>
                     <MenuGroupLabel>
-                      <T>Import from nowocodexd.json</T>
+                      <T>Import from bettercode.json</T>
                     </MenuGroupLabel>
                     <p className="px-2 pb-2 text-pretty text-sm text-muted-foreground">
                       <T>Add actions declared by this checkout without editing them first.</T>
@@ -194,10 +194,10 @@ export function ProjectActionsSettings() {
           onEdit={(script) => setRequest(editorRequestForScript(script, keybindings))}
         />
       )}
-      {nowoFile.status === "invalid" ? (
+      {betterFile.status === "invalid" ? (
         <SettingsRow
-          title={gt`nowocodexd.json is invalid`}
-          description={gt`A nowocodexd.json exists in this checkout but fails to parse, so every action and icon it declares is ignored. Check the JSON syntax and icon values.`}
+          title={gt`bettercode.json is invalid`}
+          description={gt`A bettercode.json exists in this checkout but fails to parse, so every action and icon it declares is ignored. Check the JSON syntax and icon values.`}
           className="text-warning"
         />
       ) : null}

@@ -1,12 +1,12 @@
-import type { ProviderOptionChoice, ProviderOptionDescriptor } from "@nowo-code-xd/contracts";
+import type { ProviderOptionChoice, ProviderOptionDescriptor } from "@better-code/contracts";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
 import type { AcpSessionModeState } from "./runtimeModel.ts";
 
-export const ACP_SESSION_MODE_OPTION_ID = "_nowo/session-mode";
+export const ACP_SESSION_MODE_OPTION_ID = "_better/session-mode";
 
-/** Encodes a valid empty ACP choice as a non-empty Nowo ID; map back before applying. */
-export const ACP_EMPTY_OPTION_VALUE = "_nowo/empty";
+/** Encodes a valid empty ACP choice as a non-empty Better ID; map back before applying. */
+export const ACP_EMPTY_OPTION_VALUE = "_better/empty";
 
 const MAX_OPTION_DESCRIPTORS = 16;
 const MAX_OPTION_CHOICES = 64;
@@ -21,7 +21,7 @@ const boundedOpaqueValue = (value: string, maximumLength: number): string | unde
 
 // Longer than MAX_TEXT_LENGTH, so no advertised value is ever offered under this ID.
 export const ACP_LITERAL_EMPTY_OPTION_VALUE = `${ACP_EMPTY_OPTION_VALUE}/`.padEnd(257, "_");
-/** The Nowo choice ID for an ACP select value, or undefined when Nowo cannot offer it. */
+/** The Better choice ID for an ACP select value, or undefined when Better cannot offer it. */
 export const acpChoiceId = (value: string): string | undefined =>
   value === ""
     ? ACP_EMPTY_OPTION_VALUE
@@ -74,7 +74,7 @@ export function acpProviderOptionDescriptors(input: {
   let hasModeCategory = false;
 
   for (const option of input.configOptions ?? []) {
-    // Model and collaboration_mode choices use Nowo model and interaction controls.
+    // Model and collaboration_mode choices use Better model and interaction controls.
     if (option.category === "model" || option.category === "collaboration_mode") {
       continue;
     }

@@ -12,7 +12,7 @@ curl -fsSL https://vite.plus | bash
 On Windows, clone with long paths enabled so `.repos/` checks out cleanly:
 
 ```powershell
-git clone -c core.longpaths=true https://github.com/whoyoux/nowo-code-xd.git
+git clone -c core.longpaths=true https://github.com/whoyoux/better-code.git
 ```
 
 From the repository root:
@@ -26,11 +26,11 @@ Open the pairing URL printed by the dev runner (the bare origin does not authent
 
 ## Forge mirror (optional)
 
-GitHub is the source of truth; [source.tanstack.com/@whoyoux/nowo-code-xd](https://source.tanstack.com/@whoyoux/nowo-code-xd) is a two-way mirror for parallel agent work:
+GitHub is the source of truth; [source.tanstack.com/@whoyoux/better-code](https://source.tanstack.com/@whoyoux/better-code) is a two-way mirror for parallel agent work:
 
 ```sh
-git remote set-url origin https://source.tanstack.com/@whoyoux/nowo-code-xd.git
-git remote add github https://github.com/whoyoux/nowo-code-xd.git
+git remote set-url origin https://source.tanstack.com/@whoyoux/better-code.git
+git remote add github https://github.com/whoyoux/better-code.git
 src auth login --web && src auth setup-git
 ```
 
@@ -39,11 +39,11 @@ With `origin` on the mirror, use `src` instead of `gh`. PRs into `main` still me
 ## Running dev servers
 
 - `vp run dev` (server + web), `vp run dev:desktop` (Electron), `vp run dev:server`, `vp run dev:web`. See [apps/mobile/README.md](../../apps/mobile/README.md) for mobile.
-- Pass flags directly after the task name (e.g. `vp run dev --home-dir /tmp/nowocodexd-dev`, `--browser`).
-- **State and ports:** Linked worktrees default to `<worktree>/.nowocodexd/userdata` (outranking `NOWOCODEXD_HOME`) and seed on first start from a read-only snapshot of `~/.nowocodexd/userdata/statev2.sqlite` when it is at most 500 MiB (`--no-seed` or `NOWOCODEXD_DEV_SEED=0` skips; `vp run migrate-dev-db` refreshes manually). Plain clones and the main checkout default to `~/.nowocodexd/dev`. Never point a dev server at `~/.nowocodexd/userdata`. Read actual ports from `[dev-runner]` output (`NOWOCODEXD_PORT_OFFSET` / `NOWOCODEXD_DEV_INSTANCE` override).
+- Pass flags directly after the task name (e.g. `vp run dev --home-dir /tmp/bettercode-dev`, `--browser`).
+- **State and ports:** Linked worktrees default to `<worktree>/.bettercode/userdata` (outranking `BETTERCODE_HOME`) and seed on first start from a read-only snapshot of `~/.bettercode/userdata/statev2.sqlite` when it is at most 500 MiB (`--no-seed` or `BETTERCODE_DEV_SEED=0` skips; `vp run migrate-dev-db` refreshes manually). Plain clones and the main checkout default to `~/.bettercode/dev`. Never point a dev server at `~/.bettercode/userdata`. Read actual ports from `[dev-runner]` output (`BETTERCODE_PORT_OFFSET` / `BETTERCODE_DEV_INSTANCE` override).
 - **Resource monitor:** First start builds `native/resource-monitor` via Cargo when missing; without Rust, dev starts without process telemetry.
 - **Sharing:** `vp run dev --share` exposes the web port over Tailscale and prints a pairing URL. Add `--built` to serve `apps/web/dist` via `vp build --watch` (no HMR, faster over slow links). Never set `VITE_HTTP_URL` or `VITE_WS_URL` in dev—Vite proxies `/api` and `/ws` single-origin.
-- **Startup profiling:** `vp run profile:startup` captures the first 20 s of Node processes under `.nowocodexd/startup-profiles/<timestamp>`.
+- **Startup profiling:** `vp run profile:startup` captures the first 20 s of Node processes under `.bettercode/startup-profiles/<timestamp>`.
 
 ### Replay provider
 
@@ -51,11 +51,11 @@ With `origin` on the mirror, use `src` instead of `gh`. PRs into `main` still me
 
 ### Reusable dev credential
 
-Only use this on a hostname where you trust every service (browsers share cookies across ports on the same hostname). Generate one secret once and put it in the main checkout's gitignored `.env` (which `nowocodexd.json` links into worktrees):
+Only use this on a hostname where you trust every service (browsers share cookies across ports on the same hostname). Generate one secret once and put it in the main checkout's gitignored `.env` (which `bettercode.json` links into worktrees):
 
 ```sh
 openssl rand -hex 32
-# Add to .env: NOWOCODEXD_DEV_AUTH_TOKEN=<value>
+# Add to .env: BETTERCODE_DEV_AUTH_TOKEN=<value>
 ```
 
 Restart `vp run dev --share` and open its printed pairing URL once per browser profile. Never commit or publish the token or startup URLs. Desktop and non-dev servers ignore it; see [environment auth](../internals/04_environment-auth.md#reusable-dev-credential).

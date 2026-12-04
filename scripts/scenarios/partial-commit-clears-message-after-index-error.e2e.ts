@@ -3,30 +3,30 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./nowo.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 test(
   "An index error after recording a commit does not reuse its message",
   WEB,
-  async ({ nowo, app, screen }) => {
-    const project = await nowo.project("demo");
+  async ({ better, app, screen }) => {
+    const project = await better.project("demo");
     const git = (...args: string[]) => runPromise(run("git", args, { cwd: project }));
     await git("config", "user.name", "Scenario");
     await git("config", "user.email", "scenario@example.invalid");
     await git("config", "core.hooksPath", ".git/hooks");
     const input = { project, title: "Partial commit", messages: ["Start"] };
     // Replay advertises only its default until discovery publishes the named recordings.
-    const thread = await nowo.thread({ ...input, model: "default" }).catch((error: unknown) => {
+    const thread = await better.thread({ ...input, model: "default" }).catch((error: unknown) => {
       if (!String(error).includes("Model default is not advertised by provider devReplay.")) {
         throw error;
       }
-      return nowo.thread(input);
+      return better.thread(input);
     });
     await runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const hook = `${project}/.git/hooks/post-commit`;
-        // Hold the real index after Git has recorded the commit, before Nowo syncs the selected paths.
+        // Hold the real index after Git has recorded the commit, before Better syncs the selected paths.
         yield* fs.writeFileString(
           hook,
           '#!/bin/sh\n: > "$(git rev-parse --absolute-git-dir)/index.lock"\n',
@@ -37,7 +37,7 @@ test(
       }),
     );
 
-    await nowo.open(thread);
+    await better.open(thread);
     const openCommit = async () => {
       await screen.getByRole("button", "Git action options").tap();
       await screen.getByRole("menuitem", "Commit", { exact: true }).tap();

@@ -6,7 +6,7 @@ import {
   type WorkflowRun,
   type WorkflowRunReference,
   type WorkflowRunSubject,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page as browserPage, userEvent } from "vite-plus/test/browser";

@@ -1,7 +1,7 @@
-import type { EnvironmentThreadShell } from "@nowo-code-xd/client-runtime/state/models";
-import { scopedThreadKey, scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
-import { groupIconFallbacks } from "@nowo-code-xd/client-runtime/state/project-grouping";
-import type { ContextMenuSource } from "@nowo-code-xd/contracts";
+import type { EnvironmentThreadShell } from "@better-code/client-runtime/state/models";
+import { scopedThreadKey, scopeThreadRef } from "@better-code/client-runtime/environment";
+import { groupIconFallbacks } from "@better-code/client-runtime/state/project-grouping";
+import type { ContextMenuSource } from "@better-code/contracts";
 import { ChevronDownIcon, PlusIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { memo } from "react";

@@ -1,5 +1,5 @@
-import { markdownFlowLineLookup } from "@nowo-code-xd/shared/markdownChunks";
-import { markdownLinkDestinationScanner } from "@nowo-code-xd/shared/markdownLinks";
+import { markdownFlowLineLookup } from "@better-code/shared/markdownChunks";
+import { markdownLinkDestinationScanner } from "@better-code/shared/markdownLinks";
 import * as Effect from "effect/Effect";
 import { Atom } from "effect/reactivity";
 import { GITHUB_EMOJI_ALIASES } from "./githubEmojiAliases.ts";

@@ -22,9 +22,9 @@ import * as ExternalLauncher from "../process/externalLauncher.ts";
 import * as CliTokenManager from "./CliTokenManager.ts";
 
 const TEST_ENV = {
-  NOWOCODEXD_CLERK_PUBLISHABLE_KEY: "pk_test_Y2xlcmsuZXhhbXBsZS50ZXN0JA==",
-  NOWOCODEXD_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_client_test",
-  NOWOCODEXD_HOSTED_APP_URL: "https://hosted.example.test",
+  BETTERCODE_CLERK_PUBLISHABLE_KEY: "pk_test_Y2xlcmsuZXhhbXBsZS50ZXN0JA==",
+  BETTERCODE_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_client_test",
+  BETTERCODE_HOSTED_APP_URL: "https://hosted.example.test",
 };
 
 interface RecordedTokenRequest {
@@ -273,7 +273,7 @@ it.effect.each([
       const error = yield* manager.getExisting.pipe(Effect.flip);
       assert.instanceOf(error, CliTokenManager.CloudCliCredentialRefreshError);
       assert.equal(error.requiresLogin, requiresLogin);
-      assert.equal(error.message.includes("nowo connect login"), requiresLogin);
+      assert.equal(error.message.includes("better connect login"), requiresLogin);
       assert.equal(error.message.includes("OAuth error: invalid_grant"), diagnostic);
       assert.notInclude(error.message, "private");
       assert.equal(error.message.includes("OAuth error:"), diagnostic);

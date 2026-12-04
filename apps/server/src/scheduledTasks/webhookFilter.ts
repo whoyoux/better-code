@@ -1,4 +1,4 @@
-import type { ScheduledTaskWebhookFilter } from "@nowo-code-xd/contracts";
+import type { ScheduledTaskWebhookFilter } from "@better-code/contracts";
 
 import {
   hasWebhookWildcard,

@@ -1,17 +1,17 @@
 import { Debouncer } from "@tanstack/react-pacer";
-import { PullRequestMergeMethod } from "@nowo-code-xd/contracts";
+import { PullRequestMergeMethod } from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 import { create } from "zustand";
-import { normalizeProjectPathForComparison } from "@nowo-code-xd/client-runtime/state/projects";
+import { normalizeProjectPathForComparison } from "@better-code/client-runtime/state/projects";
 
-export const PERSISTED_STATE_KEY = "nowocodexd:ui-state:v1";
+export const PERSISTED_STATE_KEY = "bettercode:ui-state:v1";
 const LEGACY_PERSISTED_STATE_KEYS = [
-  "nowocodexd:renderer-state:v8",
-  "nowocodexd:renderer-state:v7",
-  "nowocodexd:renderer-state:v6",
-  "nowocodexd:renderer-state:v5",
-  "nowocodexd:renderer-state:v4",
-  "nowocodexd:renderer-state:v3",
+  "bettercode:renderer-state:v8",
+  "bettercode:renderer-state:v7",
+  "bettercode:renderer-state:v6",
+  "bettercode:renderer-state:v5",
+  "bettercode:renderer-state:v4",
+  "bettercode:renderer-state:v3",
   "codething:renderer-state:v4",
   "codething:renderer-state:v3",
   "codething:renderer-state:v2",

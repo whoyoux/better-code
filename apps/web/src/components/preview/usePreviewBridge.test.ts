@@ -2,7 +2,7 @@ import {
   PreviewReportStatusInput,
   ThreadId,
   type DesktopPreviewTabState,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { Schema } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 

@@ -1,4 +1,4 @@
-import type { OrchestrationV2Run, OrchestrationV2ThreadProjection } from "@nowo-code-xd/contracts";
+import type { OrchestrationV2Run, OrchestrationV2ThreadProjection } from "@better-code/contracts";
 
 import { cancelledBeforeStart } from "./RestartBackgroundNote.ts";
 

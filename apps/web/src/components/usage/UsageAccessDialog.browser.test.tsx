@@ -1,5 +1,5 @@
 import { RegistryContext } from "@effect/atom-react";
-import { EnvironmentId, ProviderDriverKind, ProviderInstanceId } from "@nowo-code-xd/contracts";
+import { EnvironmentId, ProviderDriverKind, ProviderInstanceId } from "@better-code/contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";
 

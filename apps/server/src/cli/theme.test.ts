@@ -5,7 +5,7 @@ import * as NodePath from "node:path";
 
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as NetService from "@nowo-code-xd/shared/Net";
+import * as NetService from "@better-code/shared/Net";
 import { assert, describe, it } from "@effect/vitest";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
@@ -16,8 +16,8 @@ import { lock } from "proper-lockfile";
 import { vi } from "vite-plus/test";
 
 import { cli } from "../binCli.ts";
-import { symlinksSupported } from "@nowo-code-xd/shared/testing/symlinks";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { symlinksSupported } from "@better-code/shared/testing/symlinks";
+import * as HostProcess from "@better-code/shared/HostProcess";
 
 vi.mock("node:fs", { spy: true });
 
@@ -43,7 +43,7 @@ const runCliIn = (cwd: string, args: ReadonlyArray<string>) =>
   );
 
 const makeBaseDir = () =>
-  NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "nowocodexd-theme-cli-"));
+  NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "bettercode-theme-cli-"));
 
 const settingsPathFor = (baseDir: string) => NodePath.join(baseDir, "userdata", "settings.json");
 
@@ -65,7 +65,7 @@ const writeSettings = (baseDir: string, settings: Record<string, unknown>) => {
   NodeFS.writeFileSync(settingsPathFor(baseDir), `${JSON.stringify(settings, null, 2)}\n`);
 };
 
-describe("nowo theme", () => {
+describe("better theme", () => {
   it.effect("preserves settings it does not recognise", () =>
     Effect.gen(function* () {
       const baseDir = makeBaseDir();
@@ -100,7 +100,7 @@ describe("nowo theme", () => {
   it.effect("sets the theme of a dev server running in the default home", () =>
     Effect.gen(function* () {
       const home = makeBaseDir();
-      const devStateDir = NodePath.join(home, ".nowocodexd", "dev");
+      const devStateDir = NodePath.join(home, ".bettercode", "dev");
       NodeFS.mkdirSync(devStateDir, { recursive: true });
       NodeFS.writeFileSync(
         NodePath.join(devStateDir, "server-runtime.json"),
@@ -121,7 +121,7 @@ describe("nowo theme", () => {
       );
 
       assert.equal(
-        NodeFS.existsSync(NodePath.join(home, ".nowocodexd", "userdata", "settings.json")),
+        NodeFS.existsSync(NodePath.join(home, ".bettercode", "userdata", "settings.json")),
         false,
       );
       if (result._tag === "Success") {
@@ -366,7 +366,7 @@ describe("nowo theme", () => {
       const outcome = yield* Effect.acquireUseRelease(
         Effect.promise(() =>
           lock(themesDir, {
-            lockfilePath: NodePath.join(themesDir, ".nowocodexd-theme-publish.lock"),
+            lockfilePath: NodePath.join(themesDir, ".bettercode-theme-publish.lock"),
           }),
         ),
         () =>

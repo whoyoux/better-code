@@ -3,8 +3,8 @@ import {
   isPrivateNetworkHost,
   isSharedAddressSpaceHost,
   isTailnetHost,
-} from "@nowo-code-xd/shared/hostClassification";
-import type { DesktopSshEnvironmentTarget } from "@nowo-code-xd/contracts";
+} from "@better-code/shared/hostClassification";
+import type { DesktopSshEnvironmentTarget } from "@better-code/contracts";
 import * as Option from "effect/Option";
 
 import {
@@ -207,13 +207,13 @@ function routeAddressKey(route: ConnectionRoute): string | null {
   }
 }
 
-const NOWO_CONNECT_NAME = "Nowo Connect";
+const BETTER_CONNECT_NAME = "Better Connect";
 
 /** The route's label in English. Display sites use `connectionRouteLabelText`. */
 export function connectionRouteLabel(route: ConnectionRoute): string {
   switch (connectionRouteKind(route)) {
     case "relay":
-      return NOWO_CONNECT_NAME;
+      return BETTER_CONNECT_NAME;
     case "loopback":
       return msg("This device");
     case "lan":
@@ -286,8 +286,8 @@ export function mergeLearnedRoutes(input: {
   const authorization =
     active._tag === "RelayConnectionTarget" ||
     (activeProfile?._tag === "BearerConnectionProfile" &&
-      activeProfile.authorization === "nowo-connect")
-      ? ("nowo-connect" as const)
+      activeProfile.authorization === "better-connect")
+      ? ("better-connect" as const)
       : undefined;
   const sharedCredential =
     authorization === undefined && active._tag === "BearerConnectionTarget"
@@ -404,7 +404,7 @@ export function sendsTokenInClear(
   tailscale?: boolean,
 ): boolean {
   const profile = Option.getOrNull(route.profile);
-  if (profile?._tag !== "BearerConnectionProfile" || profile.authorization === "nowo-connect") {
+  if (profile?._tag !== "BearerConnectionProfile" || profile.authorization === "better-connect") {
     return false;
   }
   if ((tailscale ?? profile.network === "tailscale") || !profile.httpBaseUrl.startsWith("http:")) {
@@ -475,13 +475,13 @@ export function isRelayLearnedRoute(route: ConnectionRoute): boolean {
   return (
     profile?._tag === "BearerConnectionProfile" &&
     profile.learned === true &&
-    profile.authorization === "nowo-connect"
+    profile.authorization === "better-connect"
   );
 }
 
 /**
  * A learned route borrows the credential of the route it was learned over, so
- * it cannot outlive that route: removing Nowo Connect also removes routes learned
+ * it cannot outlive that route: removing Better Connect also removes routes learned
  * through it, and removing a paired address removes routes that borrow its
  * token.
  */

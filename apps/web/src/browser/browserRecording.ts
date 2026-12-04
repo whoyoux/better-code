@@ -1,8 +1,8 @@
 import {
   DESKTOP_PREVIEW_RECORDING_CAPTURE_TRIGGER,
   PreviewCaptureFailure,
-} from "@nowo-code-xd/contracts";
-import type { DesktopPreviewRecordingArtifact, ScopedThreadRef } from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
+import type { DesktopPreviewRecordingArtifact, ScopedThreadRef } from "@better-code/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import * as Schema from "effect/Schema";
 import { Atom } from "effect/reactivity";

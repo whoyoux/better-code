@@ -1,15 +1,15 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Edit from here puts a sent message back with its thread mention",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
-    const project = await nowo.project("demo");
-    await nowo.thread({ project, title: "Release notes", messages: ["Draft the notes"] });
-    const thread = await nowo.thread({ project, title: "Review work", messages: ["Start"] });
-    await nowo.open(thread);
+  async ({ better, app, screen, browser }) => {
+    const project = await better.project("demo");
+    await better.thread({ project, title: "Release notes", messages: ["Draft the notes"] });
+    const thread = await better.thread({ project, title: "Review work", messages: ["Start"] });
+    await better.open(thread);
 
     const composer = screen.getByRole("textbox");
     await composer.pressSequentially("Review @Release");

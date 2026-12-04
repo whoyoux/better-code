@@ -1,4 +1,4 @@
-import type { VcsListRefsResult } from "@nowo-code-xd/contracts";
+import type { VcsListRefsResult } from "@better-code/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult } from "effect/reactivity";
 

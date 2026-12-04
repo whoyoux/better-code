@@ -1,4 +1,4 @@
-import type { ProjectId, ProjectScript, ServerSettings } from "@nowo-code-xd/contracts";
+import type { ProjectId, ProjectScript, ServerSettings } from "@better-code/contracts";
 
 type ProjectScriptSettings = Pick<
   ServerSettings,
@@ -41,10 +41,10 @@ export function projectScriptRuntimeEnv(
   input: ProjectScriptRuntimeEnvInput,
 ): Record<string, string> {
   const env: Record<string, string> = {
-    NOWOCODEXD_PROJECT_ROOT: input.project.cwd,
+    BETTERCODE_PROJECT_ROOT: input.project.cwd,
   };
   if (input.worktreePath) {
-    env.NOWOCODEXD_WORKTREE_PATH = input.worktreePath;
+    env.BETTERCODE_WORKTREE_PATH = input.worktreePath;
   }
   if (input.extraEnv) {
     return { ...env, ...input.extraEnv };

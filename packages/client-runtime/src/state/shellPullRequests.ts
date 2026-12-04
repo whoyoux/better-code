@@ -2,7 +2,7 @@ import {
   OrchestrationV2ShellSnapshot,
   type ThreadId,
   ThreadPullRequestLink,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";

@@ -41,8 +41,8 @@ import {
   type IssueUpdateInput,
   type OrchestrationProjectShell,
   type ProjectId,
-} from "@nowo-code-xd/contracts";
-import * as SourceControlRateLimit from "@nowo-code-xd/source-control-core/server/SourceControlRateLimit";
+} from "@better-code/contracts";
+import * as SourceControlRateLimit from "@better-code/source-control-core/server/SourceControlRateLimit";
 import {
   IssueTrackerError,
   isStandaloneIssueTracker,
@@ -51,9 +51,9 @@ import {
   type StandaloneIssueTrackerApi,
   type TrackerIssueDetail,
   type TrackerIssueLink,
-} from "@nowo-code-xd/source-control-core/server/IssueTracker";
-import { asIssueTrackerAccount } from "@nowo-code-xd/source-control-core/server/IssueTrackerHost";
-import { parseUrl } from "@nowo-code-xd/shared/url";
+} from "@better-code/source-control-core/server/IssueTracker";
+import { asIssueTrackerAccount } from "@better-code/source-control-core/server/IssueTrackerHost";
+import { parseUrl } from "@better-code/shared/url";
 
 import * as IssueTrackerBindings from "../persistence/IssueTrackerBindings.ts";
 import * as ProjectService from "../project/ProjectService.ts";
@@ -237,7 +237,7 @@ export class IssueService extends Context.Service<
       IssueError
     >;
   }
->()("nowo/issue/IssueService") {}
+>()("better-code/issue/IssueService") {}
 
 const make = Effect.gen(function* () {
   const registry = yield* IssueTrackerRegistry.IssueTrackerRegistry;
@@ -947,7 +947,7 @@ const make = Effect.gen(function* () {
         if (found === null) {
           return yield* new IssueOperationError({
             operation: "resolveUrl",
-            detail: `No project in Nowo Code is on ${link.host}. Add any ${link.host} project to read its issues.`,
+            detail: `No project in Better Code is on ${link.host}. Add any ${link.host} project to read its issues.`,
           });
         }
         return found.resolved;

@@ -3,14 +3,14 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
 import { run, ScenarioError } from "./shell.ts";
-import { runPromise, test, WEB } from "./nowo.ts";
+import { runPromise, test, WEB } from "./better.ts";
 
 test(
   "Changes follows a branch checkout in the same folder",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
-    await nowo.open("/settings/appearance");
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
+    await better.open("/settings/appearance");
     await screen.getByRole("button", /^Thread details: \d+ of \d+ on$/).tap();
     const changesSummary = screen.getByRole("menuitemcheckbox", "Changes", { exact: true });
     await changesSummary.tap();
@@ -36,9 +36,9 @@ test(
         yield* git("switch", "first-topic");
       }),
     );
-    const thread = await nowo.thread({ project, title: "Switch branches", messages: ["first"] });
+    const thread = await better.thread({ project, title: "Switch branches", messages: ["first"] });
 
-    await nowo.open(thread);
+    await better.open(thread);
     await screen.getByRole("button", "Toggle right panel", { exact: true }).tap();
     await screen.getByText("Diff", { exact: true }).tap();
     await screen.getByRole("combobox", /^Change comparison target/).tap();

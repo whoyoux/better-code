@@ -1,15 +1,15 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Scroll to end in one conversation keeps the next conversation's reading position",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
     const seed = (title: string) =>
-      nowo.thread({
+      better.thread({
         project,
         title,
         messages: Array.from({ length: 8 }, (_, index) => `${title} note ${index + 1}`),
@@ -19,7 +19,7 @@ test(
 
     await browser.emulateMedia({ reducedMotion: "reduce" });
     await browser.setViewport({ width: 1280, height: 600 });
-    await nowo.open(incoming);
+    await better.open(incoming);
     const end = screen.getByRole("button", /^Scroll to end/);
     const scroller = ".messages-timeline-scroll";
     const scrollUp = async () => {

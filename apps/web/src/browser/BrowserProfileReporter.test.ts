@@ -1,5 +1,5 @@
-import type { EnvironmentServerConfig } from "@nowo-code-xd/client-runtime/connection";
-import { EnvironmentId } from "@nowo-code-xd/contracts";
+import type { EnvironmentServerConfig } from "@better-code/client-runtime/connection";
+import { EnvironmentId } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

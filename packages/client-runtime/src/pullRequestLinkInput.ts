@@ -1,5 +1,5 @@
-import type { RepositoryIdentity } from "@nowo-code-xd/contracts";
-import { canonicalizeGitCafePullRequestUrl } from "@nowo-code-xd/source-control-definitions/registry";
+import type { RepositoryIdentity } from "@better-code/contracts";
+import { canonicalizeGitCafePullRequestUrl } from "@better-code/source-control-definitions/registry";
 
 import { sourceControlClients, type ChangeRequestTerminology } from "./sourceControlClients.ts";
 import { mFallback, msg } from "gt-i18n";

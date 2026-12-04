@@ -7,7 +7,7 @@ import {
   type ProjectTrackedFolder,
   TaskFolderError,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -39,7 +39,9 @@ const layerFor = (state: TaskFoldersTestState, policy?: ManagedPolicyDocument) =
   layerTaskFoldersWithGit(state, policy).pipe(
     Layer.provideMerge(
       GitVcsDriver.layer.pipe(
-        Layer.provideMerge(ServerConfig.layerTest(process.cwd(), { prefix: "nowo-task-folders-" })),
+        Layer.provideMerge(
+          ServerConfig.layerTest(process.cwd(), { prefix: "better-task-folders-" }),
+        ),
         Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
       ),
     ),
@@ -50,7 +52,7 @@ const fixture = Effect.gen(function* () {
   const path = yield* Path.Path;
   const git = yield* GitVcsDriver.GitVcsDriver;
   const tmp = yield* fileSystem.realPath(
-    yield* fileSystem.makeTempDirectoryScoped({ prefix: "nowo-task-folders-" }),
+    yield* fileSystem.makeTempDirectoryScoped({ prefix: "better-task-folders-" }),
   );
   const run = (cwd: string, ...args: ReadonlyArray<string>) =>
     git
@@ -261,7 +263,7 @@ it.effect("finds a thread's task folder while the writer connection is busy", ()
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const directory = yield* fileSystem.makeTempDirectoryScoped({
-      prefix: "nowo-task-folder-reader-",
+      prefix: "better-task-folder-reader-",
     });
     const root = path.join(directory, "task");
     yield* Effect.gen(function* () {
@@ -539,14 +541,14 @@ it.live("adopts the checkouts a project's own layout command makes, and runs its
       const web = yield* repository("shop/web");
       // The project checks `api` out itself, copies its build cache and leaves `web` out.
       yield* fileSystem.writeFileString(
-        path.join(shop, "nowocodexd.json"),
+        path.join(shop, "bettercode.json"),
         JSON.stringify({
           worktreeLayout: {
             // A plain project's folder is no worktree, even when the command leaves a `.git` there.
-            create: `mkdir -p "$NOWO_WORKTREE_PROJECT_PATH/cache" && git init -q "$NOWO_WORKTREE_PROJECT_PATH" && printf %s "$NOWO_WORKTREE_REPOSITORIES" > "$NOWO_WORKTREE_PROJECT_PATH/chosen" && git -C "$NOWO_PROJECT_ROOT/${apiName}" worktree add -q -b "$NOWO_WORKTREE_BRANCH" "$NOWO_WORKTREE_PROJECT_PATH/${apiName}" "$NOWO_WORKTREE_BASE"`,
+            create: `mkdir -p "$BETTER_WORKTREE_PROJECT_PATH/cache" && git init -q "$BETTER_WORKTREE_PROJECT_PATH" && printf %s "$BETTER_WORKTREE_REPOSITORIES" > "$BETTER_WORKTREE_PROJECT_PATH/chosen" && git -C "$BETTER_PROJECT_ROOT/${apiName}" worktree add -q -b "$BETTER_WORKTREE_BRANCH" "$BETTER_WORKTREE_PROJECT_PATH/${apiName}" "$BETTER_WORKTREE_BASE"`,
             // Cleanup never deletes files that exist only here, so the teardown clears its own.
             remove:
-              'touch "$NOWO_PROJECT_ROOT/torn-down" && rm -rf "$NOWO_WORKTREE_PROJECT_PATH/cache" "$NOWO_WORKTREE_PROJECT_PATH/chosen" "$NOWO_WORKTREE_PROJECT_PATH/.git"',
+              'touch "$BETTER_PROJECT_ROOT/torn-down" && rm -rf "$BETTER_WORKTREE_PROJECT_PATH/cache" "$BETTER_WORKTREE_PROJECT_PATH/chosen" "$BETTER_WORKTREE_PROJECT_PATH/.git"',
           },
         }),
       );
@@ -603,11 +605,11 @@ it.live("keeps a checkout that gained work while its folder's remove command wai
       const ran = path.join(tmp, "ran");
       // The project's teardown clears a checkout's drafts.
       yield* fileSystem.writeFileString(
-        path.join(shop, "nowocodexd.json"),
+        path.join(shop, "bettercode.json"),
         JSON.stringify({
           worktreeLayout: {
-            create: `mkdir -p "$NOWO_WORKTREE_PROJECT_PATH" && git -C "$NOWO_PROJECT_ROOT/api" worktree add -q -b "$NOWO_WORKTREE_BRANCH" "$NOWO_WORKTREE_PROJECT_PATH/api"`,
-            remove: `echo "$NOWO_WORKTREE_ROOT" >> "${ran}"; rm -f "$NOWO_WORKTREE_PROJECT_PATH/api/draft.txt"`,
+            create: `mkdir -p "$BETTER_WORKTREE_PROJECT_PATH" && git -C "$BETTER_PROJECT_ROOT/api" worktree add -q -b "$BETTER_WORKTREE_BRANCH" "$BETTER_WORKTREE_PROJECT_PATH/api"`,
+            remove: `echo "$BETTER_WORKTREE_ROOT" >> "${ran}"; rm -f "$BETTER_WORKTREE_PROJECT_PATH/api/draft.txt"`,
           },
         }),
       );
@@ -673,10 +675,10 @@ it.live("leaves a project's layout commands out for a request that may not run t
       const api = yield* repository("shop/api");
       const ran = path.join(tmp, "ran");
       yield* fileSystem.writeFileString(
-        path.join(shop, "nowocodexd.json"),
+        path.join(shop, "bettercode.json"),
         JSON.stringify({
           worktreeLayout: {
-            create: `echo create >> "${ran}" && mkdir -p "$NOWO_WORKTREE_PROJECT_PATH" && git -C "$NOWO_PROJECT_ROOT/api" worktree add -q -b "$NOWO_WORKTREE_BRANCH" "$NOWO_WORKTREE_PROJECT_PATH/api"`,
+            create: `echo create >> "${ran}" && mkdir -p "$BETTER_WORKTREE_PROJECT_PATH" && git -C "$BETTER_PROJECT_ROOT/api" worktree add -q -b "$BETTER_WORKTREE_BRANCH" "$BETTER_WORKTREE_PROJECT_PATH/api"`,
             remove: `echo remove >> "${ran}"`,
           },
         }),
@@ -738,7 +740,7 @@ it.live(
         const taskFolders = yield* TaskFolders.TaskFolders;
         const attempt = Effect.fnUntraced(function* (command: string) {
           yield* fileSystem.writeFileString(
-            path.join(shop, "nowocodexd.json"),
+            path.join(shop, "bettercode.json"),
             JSON.stringify({ worktreeLayout: { create: command } }),
           );
           yield* approveLayoutCommands;
@@ -755,26 +757,26 @@ it.live(
         });
 
         yield* attempt(
-          'mkdir -p "$NOWO_WORKTREE_PROJECT_PATH" && git -C "$NOWO_PROJECT_ROOT/api" worktree add -q -b "$NOWO_WORKTREE_BRANCH" "$NOWO_WORKTREE_PROJECT_PATH/api" && exit 1',
+          'mkdir -p "$BETTER_WORKTREE_PROJECT_PATH" && git -C "$BETTER_PROJECT_ROOT/api" worktree add -q -b "$BETTER_WORKTREE_BRANCH" "$BETTER_WORKTREE_PROJECT_PATH/api" && exit 1',
         );
         assert.equal(yield* worktreeCount(api), 1);
 
         // A clone has no worktree registration to remove, and no thread branch to rename.
         const refused = yield* attempt(
-          'mkdir -p "$NOWO_WORKTREE_PROJECT_PATH" && git clone -q "$NOWO_PROJECT_ROOT/api" "$NOWO_WORKTREE_PROJECT_PATH/api"',
+          'mkdir -p "$BETTER_WORKTREE_PROJECT_PATH" && git clone -q "$BETTER_PROJECT_ROOT/api" "$BETTER_WORKTREE_PROJECT_PATH/api"',
         );
         assert.include(refused.detail, "is not a Git worktree of");
 
         // The refused checkout's folder is deleted, so its registration must go too.
         const wrongBranch = yield* attempt(
-          'mkdir -p "$NOWO_WORKTREE_PROJECT_PATH" && git -C "$NOWO_PROJECT_ROOT/api" worktree add -q -b other "$NOWO_WORKTREE_PROJECT_PATH/api"',
+          'mkdir -p "$BETTER_WORKTREE_PROJECT_PATH" && git -C "$BETTER_PROJECT_ROOT/api" worktree add -q -b other "$BETTER_WORKTREE_PROJECT_PATH/api"',
         );
         assert.include(wrongBranch.detail, "is not on the branch feature");
         assert.equal(yield* worktreeCount(api), 1);
 
         // A branch that was there before the command checked it out outlives the rollback.
         yield* attempt(
-          'mkdir -p "$NOWO_WORKTREE_PROJECT_PATH" && git -C "$NOWO_PROJECT_ROOT/web" worktree add -q "$NOWO_WORKTREE_PROJECT_PATH/web" "$NOWO_WORKTREE_BRANCH" && exit 1',
+          'mkdir -p "$BETTER_WORKTREE_PROJECT_PATH" && git -C "$BETTER_PROJECT_ROOT/web" worktree add -q "$BETTER_WORKTREE_PROJECT_PATH/web" "$BETTER_WORKTREE_BRANCH" && exit 1',
         );
         assert.equal(yield* worktreeCount(web), 1);
         assert.deepEqual((yield* run(web, "branch", "--format=%(refname:short)")).split("\n"), [
@@ -796,11 +798,11 @@ it.live.each([{ linked: false }, { linked: true }])(
         const mono = path.join(tmp, "mono");
         if (linked) yield* run(origin, "worktree", "add", "-q", "-b", "dev", mono);
         yield* fileSystem.writeFileString(
-          path.join(mono, "nowocodexd.json"),
+          path.join(mono, "bettercode.json"),
           JSON.stringify({
             worktreeLayout: {
               create:
-                '(git worktree add -q "$NOWO_WORKTREE_PROJECT_PATH" "$NOWO_WORKTREE_BRANCH" 2>/dev/null || git worktree add -q -b "$NOWO_WORKTREE_BRANCH" "$NOWO_WORKTREE_PROJECT_PATH") && touch "$NOWO_WORKTREE_PROJECT_PATH/prepared"',
+                '(git worktree add -q "$BETTER_WORKTREE_PROJECT_PATH" "$BETTER_WORKTREE_BRANCH" 2>/dev/null || git worktree add -q -b "$BETTER_WORKTREE_BRANCH" "$BETTER_WORKTREE_PROJECT_PATH") && touch "$BETTER_WORKTREE_PROJECT_PATH/prepared"',
             },
           }),
         );
@@ -858,10 +860,11 @@ it.live("adopts a layout command's worktree in a reftable repository", (ctx) =>
       yield* run(mono, "config", "user.email", "task-folders@example.test");
       yield* run(mono, "config", "user.name", "Task folders");
       yield* fileSystem.writeFileString(
-        path.join(mono, "nowocodexd.json"),
+        path.join(mono, "bettercode.json"),
         JSON.stringify({
           worktreeLayout: {
-            create: 'git worktree add -q -b "$NOWO_WORKTREE_BRANCH" "$NOWO_WORKTREE_PROJECT_PATH"',
+            create:
+              'git worktree add -q -b "$BETTER_WORKTREE_BRANCH" "$BETTER_WORKTREE_PROJECT_PATH"',
           },
         }),
       );
@@ -1327,7 +1330,7 @@ it.live("restores a recorded repository the project stopped tracking as its work
 
       yield* fileSystem.remove(root, { recursive: true });
       yield* fileSystem.writeFileString(
-        path.join(shop, "nowocodexd.json"),
+        path.join(shop, "bettercode.json"),
         JSON.stringify({ ignoreRepositories: ["web"] }),
       );
       yield* (yield* TaskFolders.TaskFolders).restore({
@@ -1346,7 +1349,7 @@ it.live("restores a recorded repository the project stopped tracking as its work
         assert.isFalse(yield* isLink(worktree));
         assert.equal(yield* run(worktree, "symbolic-ref", "--short", "HEAD"), "feature");
       }
-      assert.isTrue(yield* isLink(path.join(root, "nowocodexd.json")));
+      assert.isTrue(yield* isLink(path.join(root, "bettercode.json")));
     }),
   ),
 );
@@ -1363,7 +1366,7 @@ it.live("resumes once an excluded dependency's worktree is replaced by a clone",
       yield* fileSystem.remove(clone, { recursive: true });
       yield* run(taskFolder.projectPath, "clone", "-q", "--local", dependency, clone);
       yield* fileSystem.writeFileString(
-        path.join(project, "nowocodexd.json"),
+        path.join(project, "bettercode.json"),
         JSON.stringify({ ignoreRepositories: ["deps"] }),
       );
       const taskFolders = yield* TaskFolders.TaskFolders;
@@ -1386,18 +1389,18 @@ it.live("resumes once an excluded dependency's worktree is replaced by a clone",
   ),
 );
 
-// A project whose `nowocodexd.json` lays its own folder out, with a marker file per command that ran.
+// A project whose `bettercode.json` lays its own folder out, with a marker file per command that ran.
 const layoutProject = Effect.gen(function* () {
   const { fileSystem, path, tmp, run, repository } = yield* fixture;
   const project = yield* repository("project");
   const ran = (name: string) => fileSystem.exists(path.join(tmp, name));
   const writeLayout = (create: string, remove: string) =>
     fileSystem.writeFileString(
-      path.join(project, "nowocodexd.json"),
+      path.join(project, "bettercode.json"),
       JSON.stringify({
         worktreeLayout: {
           // Restore runs it again, when the branch is already there.
-          create: `touch "${path.join(tmp, create)}" && (git worktree add -q "$NOWO_WORKTREE_PROJECT_PATH" "$NOWO_WORKTREE_BRANCH" 2>/dev/null || git worktree add -q -b "$NOWO_WORKTREE_BRANCH" "$NOWO_WORKTREE_PROJECT_PATH")`,
+          create: `touch "${path.join(tmp, create)}" && (git worktree add -q "$BETTER_WORKTREE_PROJECT_PATH" "$BETTER_WORKTREE_BRANCH" 2>/dev/null || git worktree add -q -b "$BETTER_WORKTREE_BRANCH" "$BETTER_WORKTREE_PROJECT_PATH")`,
           remove: `touch "${path.join(tmp, remove)}"`,
         },
       }),
@@ -1657,10 +1660,10 @@ it.live(
         const { fileSystem, path, run, project, createFor } = yield* layoutProject;
         // Lays out the first request's folder and fails for any other branch.
         yield* fileSystem.writeFileString(
-          path.join(project, "nowocodexd.json"),
+          path.join(project, "bettercode.json"),
           JSON.stringify({
             worktreeLayout: {
-              create: `[ "$NOWO_WORKTREE_BRANCH" = one ] && git worktree add -q -b one "$NOWO_WORKTREE_PROJECT_PATH"`,
+              create: `[ "$BETTER_WORKTREE_BRANCH" = one ] && git worktree add -q -b one "$BETTER_WORKTREE_PROJECT_PATH"`,
             },
           }),
         );

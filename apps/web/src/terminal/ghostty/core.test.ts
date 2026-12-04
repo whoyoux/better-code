@@ -7,7 +7,7 @@ import {
   readTerminalOutputUpdate,
   terminalOutputText,
   type TerminalBufferState,
-} from "@nowo-code-xd/client-runtime/state/terminal";
+} from "@better-code/client-runtime/state/terminal";
 
 import {
   terminalPromptNavigationData,
@@ -391,7 +391,7 @@ describe("GhosttyTerminalCore snapshots", () => {
       "\u0301界🙂",
       "\x1b[0",
       "m\r\n",
-      "\x1b]8;;https://github.com/whoyoux/nowo-code-xd\x1b",
+      "\x1b]8;;https://github.com/whoyoux/better-code\x1b",
       "\\link",
       "\x1b]8;;\x1b",
       "\\\x1b[?1049h",

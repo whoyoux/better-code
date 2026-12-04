@@ -1,4 +1,4 @@
-import { ProviderInstanceId } from "@nowo-code-xd/contracts";
+import { ProviderInstanceId } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { cursorSdkModelSelection } from "./sdkModel.ts";

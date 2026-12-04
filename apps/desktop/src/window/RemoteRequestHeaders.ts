@@ -85,8 +85,8 @@ function shouldPreserveOriginHeader(policy: MainWindowRequestHeaderPolicy, url: 
 }
 
 /**
- * Strips Electron's synthetic `Origin` (`nowocodexd://app`) and `Sec-Fetch-*` headers on outbound
- * main-window requests so origin-checking reverse proxies treat Desktop like native Nowo clients.
+ * Strips Electron's synthetic `Origin` (`bettercode://app`) and `Sec-Fetch-*` headers on outbound
+ * main-window requests so origin-checking reverse proxies treat Desktop like native Better clients.
  */
 export function stripDesktopOriginHeaders(
   policy: MainWindowRequestHeaderPolicy,

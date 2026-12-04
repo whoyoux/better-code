@@ -1,8 +1,8 @@
 import type { DraftId } from "~/composerDraftStore";
 import { useComposerDraftStore } from "~/composerDraftStore";
-import { resolveEnvironmentMachineKind, type ScopedProjectRef } from "@nowo-code-xd/contracts";
-import { scopedProjectKey, scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
-import { isScratchProject } from "@nowo-code-xd/client-runtime/state/projects";
+import { resolveEnvironmentMachineKind, type ScopedProjectRef } from "@better-code/contracts";
+import { scopedProjectKey, scopeProjectRef } from "@better-code/client-runtime/environment";
+import { isScratchProject } from "@better-code/client-runtime/state/projects";
 import { T, useGT, Var } from "gt-react";
 import { FolderPlusIcon } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
@@ -16,11 +16,11 @@ import { useOrderWhileOpen } from "~/hooks/useOrderWhileOpen";
 import { moveDraftToProject } from "~/lib/moveDraftToProject";
 import { useProjectPin } from "~/hooks/useProjectGroupUpdate";
 import { useScratchProject } from "~/hooks/useScratchProject";
-import { isTriagePrompt } from "@nowo-code-xd/shared/triagePrompt";
+import { isTriagePrompt } from "@better-code/shared/triagePrompt";
 import {
   groupIconFallbacks,
   pickableProjectGroups,
-} from "@nowo-code-xd/client-runtime/state/project-grouping";
+} from "@better-code/client-runtime/state/project-grouping";
 import {
   buildSidebarProjectPickerEntries,
   projectGroupsSpanEnvironments,

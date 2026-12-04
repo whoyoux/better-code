@@ -1,4 +1,4 @@
-import type { PullRequestState } from "@nowo-code-xd/contracts";
+import type { PullRequestState } from "@better-code/contracts";
 
 interface ObservedPullRequest {
   readonly state: PullRequestState;

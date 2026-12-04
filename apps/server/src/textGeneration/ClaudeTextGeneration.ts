@@ -8,21 +8,21 @@ import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
-import { type ClaudeSettings, TextGenerationError } from "@nowo-code-xd/contracts";
-import { imageMimeTypeFromBytes } from "@nowo-code-xd/shared/image";
-import { resolveSpawnCommand } from "@nowo-code-xd/shared/shell";
-import { deepMerge } from "@nowo-code-xd/shared/Struct";
+import { type ClaudeSettings, TextGenerationError } from "@better-code/contracts";
+import { imageMimeTypeFromBytes } from "@better-code/shared/image";
+import { resolveSpawnCommand } from "@better-code/shared/shell";
+import { deepMerge } from "@better-code/shared/Struct";
 
-import * as TextGenerationOperations from "@nowo-code-xd/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@better-code/provider-core/server/textGenerationOperations";
 import {
   normalizeCliError,
   toJsonSchemaObject,
-} from "@nowo-code-xd/provider-core/server/textGenerationUtils";
+} from "@better-code/provider-core/server/textGenerationUtils";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,
   getProviderOptionDescriptors,
-} from "@nowo-code-xd/shared/model";
+} from "@better-code/shared/model";
 import {
   BUNDLED_CLAUDE_MODEL_CATALOG,
   type ClaudeModelCatalog,
@@ -301,7 +301,7 @@ export const makeClaudeTextGeneration = Effect.fn("makeClaudeTextGeneration")(fu
     // The user's settings can hold credentials; a file keeps them out of the process list.
     const settingsArgument = investigate
       ? yield* fileSystem
-          .makeTempFileScoped({ prefix: "nowocodexd-claude-settings-", suffix: ".json" })
+          .makeTempFileScoped({ prefix: "bettercode-claude-settings-", suffix: ".json" })
           .pipe(
             Effect.tap((filePath) => fileSystem.writeFileString(filePath, settingsJson)),
             Effect.mapError((cause) =>

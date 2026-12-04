@@ -14,8 +14,8 @@ import * as Stream from "effect/Stream";
 import { Command, Flag } from "effect/cli";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
-import * as NetService from "@nowo-code-xd/shared/Net";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import * as NetService from "@better-code/shared/Net";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import { windowsSystemTar } from "./lib/windows-tar.ts";
 import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http";
 
@@ -66,7 +66,7 @@ const smokeCliArchive = Effect.fn("smokeCliArchive")(function* (input: {
   const path = yield* Path.Path;
   const platform = yield* HostProcess.Platform;
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-  const scratch = yield* fs.makeTempDirectory({ prefix: "nowo-cli-smoke-" });
+  const scratch = yield* fs.makeTempDirectory({ prefix: "better-cli-smoke-" });
   // Windows can briefly retain executable locks; cleanup retries but must not fail a successful smoke check.
   yield* Effect.addFinalizer(() =>
     fs.remove(scratch, { recursive: true }).pipe(
@@ -96,7 +96,7 @@ const smokeCliArchive = Effect.fn("smokeCliArchive")(function* (input: {
     });
   }
   const contentDir = path.join(scratch, root);
-  const executable = path.join(contentDir, platform === "win32" ? "nowo.exe" : "nowo");
+  const executable = path.join(contentDir, platform === "win32" ? "better.exe" : "better");
   const bundledLibatomic = path.join(contentDir, "lib/libatomic.so.1");
   for (const required of [
     executable,
@@ -122,7 +122,7 @@ const smokeCliArchive = Effect.fn("smokeCliArchive")(function* (input: {
       (yield* fs.realPath(loaded)) !== (yield* fs.realPath(bundledLibatomic))
     ) {
       return yield* new CliArchiveSmokeError({
-        step: "checking that nowo loads the bundled libatomic",
+        step: "checking that better loads the bundled libatomic",
         detail: ldd,
       });
     }
@@ -136,9 +136,9 @@ const smokeCliArchive = Effect.fn("smokeCliArchive")(function* (input: {
     });
   }
 
-  // The service launcher loads outside the embedded CLI; without NOWOCODEXD_HOME it exits right away.
+  // The service launcher loads outside the embedded CLI; without BETTERCODE_HOME it exits right away.
   const launcher = yield* runExecutable(executable, ["__service-launcher"], contentDir);
-  if (launcher.exitCode !== 1 || !launcher.stderr.includes("NOWOCODEXD_HOME is required")) {
+  if (launcher.exitCode !== 1 || !launcher.stderr.includes("BETTERCODE_HOME is required")) {
     return yield* new CliArchiveSmokeError({
       step: "running __service-launcher",
       detail: `exit ${String(launcher.exitCode)}\n${launcher.stdout}${launcher.stderr}`,
@@ -160,10 +160,10 @@ const smokeCliArchive = Effect.fn("smokeCliArchive")(function* (input: {
           USERPROFILE: home,
           TMPDIR: scratch,
           TEMP: scratch,
-          NOWOCODEXD_HOME: home,
+          BETTERCODE_HOME: home,
           // The archive has a release channel built in, so its events would
           // look like a real new install.
-          NOWOCODEXD_TELEMETRY_ENABLED: "false",
+          BETTERCODE_TELEMETRY_ENABLED: "false",
         },
         extendEnv: false,
       },

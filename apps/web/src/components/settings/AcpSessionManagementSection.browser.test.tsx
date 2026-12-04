@@ -7,7 +7,7 @@ import {
   ThreadId,
   type ServerProvider,
   type AcpRegistryConfigurableProvider,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { AsyncResult } from "effect/reactivity";
 import type { ComponentProps } from "react";
 import { expect, it, vi } from "vite-plus/test";

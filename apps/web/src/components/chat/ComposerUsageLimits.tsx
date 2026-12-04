@@ -1,6 +1,6 @@
-import type { EnvironmentId, UsageLimitsReport } from "@nowo-code-xd/contracts";
-import type { TimestampFormat } from "@nowo-code-xd/contracts/settings";
-import { limitsNotice } from "@nowo-code-xd/shared/usageLimitsCopy";
+import type { EnvironmentId, UsageLimitsReport } from "@better-code/contracts";
+import type { TimestampFormat } from "@better-code/contracts/settings";
+import { limitsNotice } from "@better-code/shared/usageLimitsCopy";
 import { msg, T, useGT, useMessages, plural, part } from "gt-react";
 import { GaugeIcon } from "lucide-react";
 

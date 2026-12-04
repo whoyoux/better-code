@@ -1,4 +1,4 @@
-import type { EnvironmentConnectionPhase } from "@nowo-code-xd/client-runtime/connection";
+import type { EnvironmentConnectionPhase } from "@better-code/client-runtime/connection";
 
 import { cn } from "~/lib/utils";
 import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";

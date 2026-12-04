@@ -1,5 +1,5 @@
-import type { ExecutionEnvironmentCapabilities } from "@nowo-code-xd/contracts";
-import { ThreadId } from "@nowo-code-xd/contracts";
+import type { ExecutionEnvironmentCapabilities } from "@better-code/contracts";
+import { ThreadId } from "@better-code/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import {
   canStartThreadPullRequestWatch,

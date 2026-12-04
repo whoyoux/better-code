@@ -1,4 +1,4 @@
-import { AuthMcpClientAccess } from "@nowo-code-xd/contracts";
+import { AuthMcpClientAccess } from "@better-code/contracts";
 import { T, useMessages } from "gt-react";
 import { useId } from "react";
 

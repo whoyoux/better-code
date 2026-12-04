@@ -1,5 +1,5 @@
-import { ProviderDriverKind, type ServerProvider } from "@nowo-code-xd/contracts";
-import { compareSemverVersions } from "@nowo-code-xd/shared/semver";
+import { ProviderDriverKind, type ServerProvider } from "@better-code/contracts";
+import { compareSemverVersions } from "@better-code/shared/semver";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
@@ -13,9 +13,9 @@ import {
   type ProviderMaintenanceCapabilities,
   type ProviderMaintenanceCapabilitiesResolver,
   resolveMiseProviderMaintenance,
-} from "@nowo-code-xd/provider-core/server/maintenanceResolver";
-import * as ProviderLatestVersions from "@nowo-code-xd/provider-core/server/ProviderLatestVersions";
-import { parseGenericCliVersion } from "@nowo-code-xd/provider-core/server/snapshotProbe";
+} from "@better-code/provider-core/server/maintenanceResolver";
+import * as ProviderLatestVersions from "@better-code/provider-core/server/ProviderLatestVersions";
+import { parseGenericCliVersion } from "@better-code/provider-core/server/snapshotProbe";
 
 const DRIVER = ProviderDriverKind.make("muse");
 const MUSE_CHANNELS = new Set(["muse-stable", "muse-canary"]);

@@ -20,16 +20,16 @@ const captureError = (run: () => unknown): unknown => {
 describe("Clerk relay auth", () => {
   it("derives a custom Frontend API hostname from a Clerk publishable key", () => {
     expect(
-      clerkFrontendApiHostnameFromPublishableKey(clerkPublishableKey("clerk.nowocodexd.invalid")),
-    ).toBe("clerk.nowocodexd.invalid");
+      clerkFrontendApiHostnameFromPublishableKey(clerkPublishableKey("clerk.bettercode.invalid")),
+    ).toBe("clerk.bettercode.invalid");
     expect(
-      clerkFrontendApiUrlFromPublishableKey(clerkPublishableKey("clerk.nowocodexd.invalid")),
-    ).toBe("https://clerk.nowocodexd.invalid");
+      clerkFrontendApiUrlFromPublishableKey(clerkPublishableKey("clerk.bettercode.invalid")),
+    ).toBe("https://clerk.bettercode.invalid");
   });
 
   it("reports semantic frontend API failures without inventing a cause", () => {
     const emptyError = captureError(() => clerkFrontendApiUrlFromPublishableKey("pk_test_"));
-    const pathFrontendApi = "clerk.nowocodexd.invalid/path";
+    const pathFrontendApi = "clerk.bettercode.invalid/path";
     const pathError = captureError(() =>
       clerkFrontendApiUrlFromPublishableKey(clerkPublishableKey(pathFrontendApi)),
     );

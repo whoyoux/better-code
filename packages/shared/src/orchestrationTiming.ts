@@ -1,4 +1,4 @@
-import { isOrchestrationV2WorkActive, type OrchestrationV2Subagent } from "@nowo-code-xd/contracts";
+import { isOrchestrationV2WorkActive, type OrchestrationV2Subagent } from "@better-code/contracts";
 
 export function deriveSubagentElapsedMs(
   agent: {

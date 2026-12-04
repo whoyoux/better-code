@@ -4,16 +4,16 @@ import type {
   IssueCommentsPage,
   IssueDetail,
   IssueRef,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "A page requested before refreshing an issue does not restore old comments",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    await nowo.project("demo");
+  async ({ better, app, browser, screen }) => {
+    await better.project("demo");
     await browser.addInitScript(() => {
       const pendingPage = new Promise<void>((resolve) => {
         Object.assign(window, { releaseOldIssuePage: () => resolve() });
@@ -132,7 +132,7 @@ test(
       };
     });
 
-    await nowo.open("/issues?selectedProjectId=demo&tracker=github&scope=example/demo&key=42");
+    await better.open("/issues?selectedProjectId=demo&tracker=github&scope=example/demo&key=42");
     const loadOlder = screen.getByRole("button", "Load older comments", { exact: true });
     // The issues route compiles on first open, which can outlast the 30 s action timeout.
     await loadOlder.waitFor({ timeout: 60_000 });

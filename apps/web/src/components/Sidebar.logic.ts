@@ -1,64 +1,61 @@
-import type { EnvironmentServerConfig } from "@nowo-code-xd/client-runtime/connection";
-import { scopeThreadRef, scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
-import { threadKey as threadEntityKey } from "@nowo-code-xd/client-runtime/state/entities";
+import type { EnvironmentServerConfig } from "@better-code/client-runtime/connection";
+import { scopeThreadRef, scopedThreadKey } from "@better-code/client-runtime/environment";
+import { threadKey as threadEntityKey } from "@better-code/client-runtime/state/entities";
 import {
   resolveThreadConnectionStatus,
   resolveThreadWorkingStartedAt,
-} from "@nowo-code-xd/client-runtime/state/models";
-import {
-  isShownUnderParent,
-  movedThreadCopyKeys,
-} from "@nowo-code-xd/client-runtime/state/threads";
-import { backgroundWorkHoldsCompletion } from "@nowo-code-xd/shared/orchestrationV2PendingBackgroundWork";
-import { threadPullRequestSearchTerms } from "@nowo-code-xd/shared/threadPullRequests";
+} from "@better-code/client-runtime/state/models";
+import { isShownUnderParent, movedThreadCopyKeys } from "@better-code/client-runtime/state/threads";
+import { backgroundWorkHoldsCompletion } from "@better-code/shared/orchestrationV2PendingBackgroundWork";
+import { threadPullRequestSearchTerms } from "@better-code/shared/threadPullRequests";
 import * as React from "react";
 import { msg } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
 import {
   isAtomCommandInterrupted,
   type AtomCommandResult,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import { defaultAnimateLayoutChanges, type AnimateLayoutChanges } from "@dnd-kit/sortable";
 import {
   threadSearchMatchKey,
   threadSearchSubject,
   type ThreadSearchShell,
-} from "@nowo-code-xd/client-runtime/state/thread-search";
+} from "@better-code/client-runtime/state/thread-search";
 import {
   foldSearchQuery,
   rankSearchItems,
   scoreThreadSearch,
-} from "@nowo-code-xd/shared/paletteSearch";
+} from "@better-code/shared/paletteSearch";
 import {
   type ContextMenuItem,
   type EnvironmentId,
   type ResolvedKeybindingsConfig,
   type ScopedThreadRef,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type {
   SidebarProjectSortOrder,
   SidebarThreadSortOrder,
-} from "@nowo-code-xd/contracts/settings";
+} from "@better-code/contracts/settings";
 import type { AsyncResult } from "effect/reactivity";
 import {
   effectiveSnoozed,
   hasUnseenRunFailure,
   type ThreadSnoozeShell,
-} from "@nowo-code-xd/client-runtime/state/thread-settled";
+} from "@better-code/client-runtime/state/thread-settled";
 import {
   getThreadSortTimestamp,
   planPinnedReorder,
   sortThreads,
   toSortableTimestamp,
   type ThreadSortInput,
-} from "@nowo-code-xd/client-runtime/state/thread-sort";
+} from "@better-code/client-runtime/state/thread-sort";
 import type { SidebarThreadSummary, Thread } from "../types";
 import { normalizeSearchText } from "../lib/utils";
 import { isLatestRunSettled } from "../session-logic";
-import { THREAD_STATUS_TEXT } from "@nowo-code-xd/client-runtime/state/thread-activity-announcement";
+import { THREAD_STATUS_TEXT } from "@better-code/client-runtime/state/thread-activity-announcement";
 import { observeIntersection } from "../lib/observeIntersection";
-import { deadlineAfter, deadlineStore, type ClockStore } from "@nowo-code-xd/client-runtime/clock";
+import { deadlineAfter, deadlineStore, type ClockStore } from "@better-code/client-runtime/clock";
 import { useDeadlinePassed } from "../hooks/useDeadline";
 import { legacyProjectCwdPreferenceKey } from "../uiStateStore";
 import { isElectron } from "../env";
@@ -1159,14 +1156,14 @@ export function firstValidTimestampMs(
   return 0;
 }
 
-export { sortActiveThreadsByOrderKey as sortThreadsForSidebar } from "@nowo-code-xd/client-runtime/state/thread-sort";
+export { sortActiveThreadsByOrderKey as sortThreadsForSidebar } from "@better-code/client-runtime/state/thread-sort";
 export {
   sortInboxThreadsByReturn,
   sortWorkingThreadsBySend,
-} from "@nowo-code-xd/client-runtime/state/thread-inbox";
+} from "@better-code/client-runtime/state/thread-inbox";
 
-export { pinOrderKeyBetween } from "@nowo-code-xd/client-runtime/state/thread-sort";
-export { sortPinnedThreadsByOrderKey as sortPinnedThreadsForSidebar } from "@nowo-code-xd/client-runtime/state/thread-sort";
+export { pinOrderKeyBetween } from "@better-code/client-runtime/state/thread-sort";
+export { sortPinnedThreadsByOrderKey as sortPinnedThreadsForSidebar } from "@better-code/client-runtime/state/thread-sort";
 
 const EMPTY_CONTENT_MATCH_KEYS: ReadonlySet<string> = new Set<string>();
 

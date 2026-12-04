@@ -1,6 +1,6 @@
-import type { ServerProviderUsageWindow } from "@nowo-code-xd/contracts";
+import type { ServerProviderUsageWindow } from "@better-code/contracts";
 import type { CursorSettings } from "../settings.ts";
-import { CURSOR_USAGE_WINDOWS } from "@nowo-code-xd/shared/usageLimits";
+import { CURSOR_USAGE_WINDOWS } from "@better-code/shared/usageLimits";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -12,7 +12,7 @@ import {
   clampPercent,
   makeUnavailableUsageLimits,
   makeUsageLimits,
-} from "@nowo-code-xd/provider-core/server/usageLimits";
+} from "@better-code/provider-core/server/usageLimits";
 import { DEFAULT_CURSOR_API_ENDPOINT, exchangeCursorApiKey } from "./apiKey.ts";
 
 const CursorUsageResponse = Schema.Struct({

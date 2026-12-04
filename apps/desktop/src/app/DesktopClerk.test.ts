@@ -4,15 +4,15 @@ import * as NodeHttp from "node:http";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import * as NodePathLayer from "@effect/platform-node/NodePath";
-import { codexAuthHandoffUrl, readCodexAuthDelivery } from "@nowo-code-xd/shared/codexAuthHandoff";
-import { EnvironmentId, ProviderInstanceId } from "@nowo-code-xd/contracts";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { codexAuthHandoffUrl, readCodexAuthDelivery } from "@better-code/shared/codexAuthHandoff";
+import { EnvironmentId, ProviderInstanceId } from "@better-code/contracts";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import { afterAll, beforeEach, vi } from "vite-plus/test";
 
-const clerkStateDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "nowo-desktop-clerk-"));
+const clerkStateDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "better-desktop-clerk-"));
 afterAll(() => {
   NodeFS.rmSync(clerkStateDir, { recursive: true, force: true });
 });
@@ -123,25 +123,25 @@ describe("DesktopClerk", () => {
       name: "packaged macOS",
       isDevelopment: false,
       platform: "darwin" as const,
-      userData: "/tmp/app-data/nowocodexd-v2",
+      userData: "/tmp/app-data/bettercode-v2",
     },
     {
       name: "packaged Linux",
       isDevelopment: false,
       platform: "linux" as const,
-      userData: "/tmp/app-data/nowocodexd-v2",
+      userData: "/tmp/app-data/bettercode-v2",
     },
     {
       name: "packaged Windows",
       isDevelopment: false,
       platform: "win32" as const,
-      userData: "/tmp/app-data/nowocodexd-v2",
+      userData: "/tmp/app-data/bettercode-v2",
     },
     {
       name: "development",
       isDevelopment: true,
       platform: "win32" as const,
-      userData: "/tmp/app-data/nowocodexd-dev",
+      userData: "/tmp/app-data/bettercode-dev",
     },
   ])(
     "creates the bridge before startup can yield to the event loop ($name)",
@@ -152,7 +152,7 @@ describe("DesktopClerk", () => {
         events.push("createClerkBridge");
         return { cleanup: vi.fn(), isPrimaryInstance: true };
       });
-      // oxlint-disable-next-line nowocodexd/no-manual-effect-runtime-in-tests -- The assertion IS that the layer builds synchronously; it.effect would mask a regression to async.
+      // oxlint-disable-next-line bettercode/no-manual-effect-runtime-in-tests -- The assertion IS that the layer builds synchronously; it.effect would mask a regression to async.
       Effect.runSync(
         Effect.scoped(
           Layer.build(
@@ -213,11 +213,11 @@ describe("DesktopClerk", () => {
 
       return Effect.gen(function* () {
         const clerk = yield* DesktopClerk.DesktopClerk;
-        if (entry === "before configure") listeners.get("second-instance")?.({}, ["nowo"]);
+        if (entry === "before configure") listeners.get("second-instance")?.({}, ["better"]);
         yield* clerk.configure;
 
         assert.equal(quit.mock.calls.length, 0);
-        if (entry === "after configure") listeners.get("second-instance")!({}, ["nowo"]);
+        if (entry === "after configure") listeners.get("second-instance")!({}, ["better"]);
         assert.strictEqual(yield* Effect.promise(() => revealed.promise), window);
       }).pipe(
         Effect.scoped,
@@ -234,11 +234,11 @@ describe("DesktopClerk", () => {
     createClerkBridgeMock.mockReturnValue({ cleanup: vi.fn(), isPrimaryInstance: true });
     const listeners = new Map<string, (...args: unknown[]) => void>();
     const received: string[] = [];
-    const first = "nowocodexd://new?prompt=first";
-    const second = "nowocodexd://threads/env-1/thread-1";
-    const later = "nowocodexd://new?prompt=later";
+    const first = "bettercode://new?prompt=first";
+    const second = "bettercode://threads/env-1/thread-1";
+    const later = "bettercode://new?prompt=later";
     const launchPair =
-      "nowocodexd://pair?pairingUrl=https%3A%2F%2Fvps.example.com%2F%23token%3Dabc";
+      "bettercode://pair?pairingUrl=https%3A%2F%2Fvps.example.com%2F%23token%3Dabc";
     const delivered = Promise.withResolvers<void>();
     const electronApp = {
       on: (name: string, listener: (...args: unknown[]) => void) =>
@@ -249,13 +249,13 @@ describe("DesktopClerk", () => {
 
     return Effect.gen(function* () {
       const clerk = yield* DesktopClerk.DesktopClerk;
-      listeners.get("second-instance")?.({}, ["nowo", first]);
-      listeners.get("second-instance")?.({}, ["nowo", second]);
+      listeners.get("second-instance")?.({}, ["better", first]);
+      listeners.get("second-instance")?.({}, ["better", second]);
       listeners.get("open-url")?.({ preventDefault: () => undefined }, launchPair);
       assert.deepEqual(received, []);
 
       yield* clerk.configure;
-      listeners.get("second-instance")!({}, ["nowo", later]);
+      listeners.get("second-instance")!({}, ["better", later]);
       yield* Effect.promise(() => delivered.promise);
 
       assert.deepEqual(received, [launchPair, first, second, later]);
@@ -301,7 +301,7 @@ describe("DesktopClerk", () => {
 
         assert.isTrue(Exit.hasInterrupts(exit));
         assert.deepEqual(events, [
-          "setPath:userData:/tmp/app-data/nowocodexd-v2",
+          "setPath:userData:/tmp/app-data/bettercode-v2",
           "requestSingleInstanceLock",
           "quit",
         ]);
@@ -334,19 +334,19 @@ it.effect(
       const clerk = yield* DesktopClerk.DesktopClerk;
       yield* clerk.configure;
       const event = { preventDefault: vi.fn() };
-      listeners.get("open-url")!(event, "nowocodexd-dev://app/auth/callback?code=clerk-code");
-      listeners.get("open-url")!(event, "nowocodexd://app/welcome");
+      listeners.get("open-url")!(event, "bettercode-dev://app/auth/callback?code=clerk-code");
+      listeners.get("open-url")!(event, "bettercode://app/welcome");
       assert.equal(loadURL.mock.calls.length, 0);
       assert.equal(event.preventDefault.mock.calls.length, 0);
       listeners.get("second-instance")!({}, [
-        "nowo",
-        "nowocodexd-dev://app/settings/providers?instanceId=work&code=never-forward",
+        "better",
+        "bettercode-dev://app/settings/providers?instanceId=work&code=never-forward",
       ]);
       yield* Effect.promise(() => revealed.promise);
       assert.deepEqual(loadURL.mock.calls, [
-        ["nowocodexd-dev://app/settings/providers?instanceId=work"],
+        ["bettercode-dev://app/settings/providers?instanceId=work"],
       ]);
-      listeners.get("open-url")!(event, "nowocodexd-dev://app/welcome#agents:machine-id");
+      listeners.get("open-url")!(event, "bettercode-dev://app/welcome#agents:machine-id");
       assert.equal(event.preventDefault.mock.calls.length, 1);
     }).pipe(
       Effect.scoped,
@@ -383,7 +383,7 @@ it.effect.each(["startup", "open-url", "early-second-instance"] as const)(
       }).toString();
       const request = {
         authorizationUrl: authorize.toString(),
-        returnUrl: "https://app.nowocodexd.invalid/welcome#agents:remote-one",
+        returnUrl: "https://app.bettercode.invalid/welcome#agents:remote-one",
         environmentId: EnvironmentId.make("remote-one"),
         instanceId: ProviderInstanceId.make("work"),
         flowId: "flow-one",
@@ -418,7 +418,7 @@ it.effect.each(["startup", "open-url", "early-second-instance"] as const)(
       yield* Effect.gen(function* () {
         const clerk = yield* DesktopClerk.DesktopClerk;
         if (entry === "early-second-instance") {
-          listeners.get("second-instance")?.({}, ["nowo", link]);
+          listeners.get("second-instance")?.({}, ["better", link]);
         }
         yield* clerk.configure;
         if (entry === "open-url") {
@@ -435,7 +435,7 @@ it.effect.each(["startup", "open-url", "early-second-instance"] as const)(
         Effect.provide(layerDesktopClerk(true, [], "darwin", undefined, shell, listeners)),
         Effect.provideService(
           HostProcess.Arguments,
-          entry === "startup" ? ["nowo", link] : ["nowo"],
+          entry === "startup" ? ["better", link] : ["better"],
         ),
         Effect.provideService(ElectronApp.ElectronApp, electronApp),
         Effect.provideService(
@@ -460,7 +460,7 @@ it.effect("hands web and app links to the renderer and leaves other links alone"
         }),
     } as unknown as ElectronApp.ElectronApp["Service"];
     const received: Array<string> = [];
-    const pairLink = "nowocodexd://pair?pairingUrl=https%3A%2F%2Fvps.example.com%2F%23token%3Dabc";
+    const pairLink = "bettercode://pair?pairingUrl=https%3A%2F%2Fvps.example.com%2F%23token%3Dabc";
     yield* Effect.gen(function* () {
       const clerk = yield* DesktopClerk.DesktopClerk;
       yield* clerk.configure;
@@ -471,23 +471,23 @@ it.effect("hands web and app links to the renderer and leaves other links alone"
       };
       assert.strictEqual(open("https://example.com/page"), 1);
       assert.strictEqual(open("http://localhost:3000/"), 1);
-      assert.strictEqual(open("nowocodexd://new?prompt=hi"), 1);
-      assert.strictEqual(open("nowocodexd://threads/env-1/thread-1"), 1);
+      assert.strictEqual(open("bettercode://new?prompt=hi"), 1);
+      assert.strictEqual(open("bettercode://threads/env-1/thread-1"), 1);
       assert.strictEqual(open(pairLink), 1);
-      assert.strictEqual(open("nowocodexd://pair"), 0);
+      assert.strictEqual(open("bettercode://pair"), 0);
       assert.strictEqual(open("mailto:hello@example.com"), 0);
-      assert.strictEqual(open("nowocodexd://somewhere-else"), 0);
+      assert.strictEqual(open("bettercode://somewhere-else"), 0);
       yield* Effect.yieldNow;
       assert.deepStrictEqual(received, [
         "https://example.com/page",
         "http://localhost:3000/",
-        "nowocodexd://new?prompt=hi",
-        "nowocodexd://threads/env-1/thread-1",
+        "bettercode://new?prompt=hi",
+        "bettercode://threads/env-1/thread-1",
         pairLink,
       ]);
     }).pipe(
       Effect.provide(layerDesktopClerk(true, [], "darwin", undefined, undefined, listeners)),
-      Effect.provideService(HostProcess.Arguments, ["nowo"]),
+      Effect.provideService(HostProcess.Arguments, ["better"]),
       Effect.provideService(ElectronApp.ElectronApp, electronApp),
       Effect.provideService(
         ElectronWindow.ElectronWindow,

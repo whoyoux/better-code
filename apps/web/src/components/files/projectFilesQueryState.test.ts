@@ -1,5 +1,5 @@
-import type { ProjectReadFileResult } from "@nowo-code-xd/contracts";
-import { EnvironmentId } from "@nowo-code-xd/contracts";
+import type { ProjectReadFileResult } from "@better-code/contracts";
+import { EnvironmentId } from "@better-code/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 

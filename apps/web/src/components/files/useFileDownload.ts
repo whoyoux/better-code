@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
-import { squashAtomCommandFailure } from "@nowo-code-xd/client-runtime/state/runtime";
-import { AuthFilesystemReadScope, type EnvironmentId } from "@nowo-code-xd/contracts";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
+import { squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
+import { AuthFilesystemReadScope, type EnvironmentId } from "@better-code/contracts";
 import { useGT } from "gt-react";
 
 import { resolveAssetUrl } from "~/assets/assetUrls";

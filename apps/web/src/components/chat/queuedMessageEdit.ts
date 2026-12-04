@@ -1,4 +1,4 @@
-import { resolveQueuedEditExit } from "@nowo-code-xd/client-runtime/queued-run-edit";
+import { resolveQueuedEditExit } from "@better-code/client-runtime/queued-run-edit";
 import type {
   ChatAttachment,
   ChatFileAttachment,
@@ -9,7 +9,7 @@ import type {
   ModelSelection,
   OrchestrationMessageContext,
   ResponseContextRecord,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import * as Equal from "effect/Equal";
 import {
   composerDraftHasUserContent,

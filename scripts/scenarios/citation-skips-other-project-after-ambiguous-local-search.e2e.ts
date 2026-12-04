@@ -1,23 +1,23 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "A bare citation leaves the file unresolved when the thread project has ambiguous matches",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("support", {
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("support", {
       "current/Handoff.txt": "Current support handoff",
       "archive/HANDOFF.txt": "Archived support handoff",
     });
-    await nowo.project("reports", { "notes/HANDOFF.txt": "Report handoff" });
-    const thread = await nowo.thread({
+    await better.project("reports", { "notes/HANDOFF.txt": "Report handoff" });
+    const thread = await better.thread({
       project,
       title: "Find the handoff",
       messages: ['See :codex-file-citation{path="handoff.txt" line_range_start="1"}'],
     });
 
-    await nowo.open(thread);
+    await better.open(thread);
     await screen.getByRole("button", /^Agent See/).tap();
     await screen.getByRole("link", /^handoff\.txt/).tap();
 

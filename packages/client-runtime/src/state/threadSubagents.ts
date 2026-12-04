@@ -2,8 +2,8 @@ import * as DateTime from "effect/DateTime";
 import type {
   OrchestrationV2Subagent,
   OrchestrationV2ThreadProjection,
-} from "@nowo-code-xd/contracts";
-import { copySorted } from "@nowo-code-xd/shared/Array";
+} from "@better-code/contracts";
+import { copySorted } from "@better-code/shared/Array";
 
 import { isActiveSubagentStatus, isTerminalSubagentStatus } from "./subagentRuntime.ts";
 import { resolveActiveThreadRun } from "./threadWorkflows.ts";

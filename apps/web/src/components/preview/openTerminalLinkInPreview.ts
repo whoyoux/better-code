@@ -1,5 +1,5 @@
-import type { ScopedThreadRef } from "@nowo-code-xd/contracts";
-import { isAtomCommandInterrupted } from "@nowo-code-xd/client-runtime/state/runtime";
+import type { ScopedThreadRef } from "@better-code/contracts";
+import { isAtomCommandInterrupted } from "@better-code/client-runtime/state/runtime";
 import * as Schema from "effect/Schema";
 
 import { resolveBrowserDefaults } from "~/browser/browserDefaults";

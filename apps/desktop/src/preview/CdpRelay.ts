@@ -65,9 +65,9 @@ const fitsPayloadBudget = (message: unknown) => {
   return visit(message);
 };
 
-const BROWSER_CONTEXT_ID = "nowo-preview";
+const BROWSER_CONTEXT_ID = "better-preview";
 const ANNOUNCE = Symbol("announce");
-const PAGE_SESSION_ID = "nowo-preview-page";
+const PAGE_SESSION_ID = "better-preview-page";
 
 const ACKNOWLEDGED = new Set([
   "Target.setDiscoverTargets",
@@ -160,7 +160,7 @@ export function createCdpRelayConnection(
   };
   let sessionSequence = 0;
   const newSession = (kind: "browser" | "page") => {
-    const sessionId = `nowo-preview-${kind}-${++sessionSequence}`;
+    const sessionId = `better-preview-${kind}-${++sessionSequence}`;
     sessions.set(sessionId, kind);
     return sessionId;
   };

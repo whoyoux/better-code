@@ -11,9 +11,9 @@ import {
   ThreadId,
   type DesktopAppActivationRequest,
   type DesktopAppActivationResponse,
-} from "@nowo-code-xd/contracts";
-import { resolveDesktopAppControlAddress } from "@nowo-code-xd/shared/desktopAppControl";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+} from "@better-code/contracts";
+import { resolveDesktopAppControlAddress } from "@better-code/shared/desktopAppControl";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import { it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -94,7 +94,9 @@ describe("desktop app control server", () => {
       const platform = yield* HostProcess.Platform;
       const userId = yield* HostProcess.UserId;
       yield* Effect.promise(async () => {
-        const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "nowo-app-cancel-test-"));
+        const root = await NodeFSP.mkdtemp(
+          NodePath.join(NodeOS.tmpdir(), "better-app-cancel-test-"),
+        );
         const target = makeTarget(NodePath.join(root, "userdata"), platform, userId);
         let resolveCanceled: (requestId: string) => void = () => undefined;
         const canceled = new Promise<string>((resolve) => {
@@ -134,7 +136,7 @@ describe("desktop app control server", () => {
       if (platform === "win32") return;
       yield* Effect.promise(async () => {
         const root = await NodeFSP.mkdtemp(
-          NodePath.join(NodeOS.tmpdir(), "nowo-app-takeover-test-"),
+          NodePath.join(NodeOS.tmpdir(), "better-app-takeover-test-"),
         );
         const target = makeTarget(NodePath.join(root, "userdata"), platform, userId);
         const older = await startOkServer(target, userId);
@@ -157,7 +159,7 @@ describe("desktop app control server", () => {
       if (platform === "win32") return;
       yield* Effect.promise(async () => {
         const root = await NodeFSP.mkdtemp(
-          NodePath.join(NodeOS.tmpdir(), "nowo-app-reclaim-test-"),
+          NodePath.join(NodeOS.tmpdir(), "better-app-reclaim-test-"),
         );
         const target = makeTarget(NodePath.join(root, "userdata"), platform, userId);
         const server = await startOkServer(target, userId);
@@ -182,7 +184,7 @@ describe("desktop app control server", () => {
       const userId = yield* HostProcess.UserId;
       const root = yield* Effect.acquireRelease(
         Effect.promise(() =>
-          NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "nowo-app-crash-test-")),
+          NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "better-app-crash-test-")),
         ),
         (dir) => Effect.promise(() => NodeFSP.rm(dir, { recursive: true, force: true })),
       );

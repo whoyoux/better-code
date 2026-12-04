@@ -1,4 +1,4 @@
-import { type UnifiedSettings, UsageLimitSourceId } from "@nowo-code-xd/contracts";
+import { type UnifiedSettings, UsageLimitSourceId } from "@better-code/contracts";
 
 export function sourceIdFromUrl(
   url: string,

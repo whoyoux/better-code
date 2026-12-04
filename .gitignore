@@ -14,7 +14,7 @@ build/
 .logs/
 release/
 release-mock/
-.nowocodexd
+.bettercode
 .idea/
 apps/web/.playwright
 apps/web/playwright-report

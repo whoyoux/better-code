@@ -1,6 +1,6 @@
-import { ThreadId, TurnItemId } from "@nowo-code-xd/contracts";
+import { ThreadId, TurnItemId } from "@better-code/contracts";
 import { assert, it } from "@effect/vitest";
-import * as NodeSqliteClient from "@nowo-code-xd/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@better-code/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as SqlClient from "effect/sql/SqlClient";

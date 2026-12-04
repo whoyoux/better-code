@@ -1,4 +1,4 @@
-import { resolveProviderProbeTimeoutMs } from "@nowo-code-xd/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@better-code/provider-core/server/snapshotProbe";
 import {
   ProviderDriverKind,
   type ModelCapabilities,
@@ -8,7 +8,7 @@ import {
   type ServerProviderSkill,
   type ServerProviderSlashCommand,
   settingsSecretLiteral,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import type { OpenCodeSettings } from "../settings.ts";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
@@ -21,19 +21,19 @@ import type * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
 
-import { createModelCapabilities, DEFAULT_VARIANT_CHOICE_ID } from "@nowo-code-xd/shared/model";
+import { createModelCapabilities, DEFAULT_VARIANT_CHOICE_ID } from "@better-code/shared/model";
 import {
   brokenVersionDetail,
   noCompatibilityPolicy,
   type ProviderCompatibilityLookup,
-} from "@nowo-code-xd/provider-core/server/compatibility";
+} from "@better-code/provider-core/server/compatibility";
 import {
   buildServerProvider,
   COMPACT_SLASH_COMMAND,
   nonEmptyTrimmed,
   providerModelsFromSettings,
   type ServerProviderDraft,
-} from "@nowo-code-xd/provider-core/server/snapshotProbe";
+} from "@better-code/provider-core/server/snapshotProbe";
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
 import type { ProbedOpenCode } from "./versionProbe.ts";
 import type { Agent, ProviderListResponse } from "@opencode-ai/sdk/v2";
@@ -503,8 +503,8 @@ export const makePendingOpenCodeProvider = Effect.fn(
         auth: { status: "unknown" },
         message:
           openCodeSettings.serverUrl.trim().length > 0
-            ? "OpenCode is disabled in Nowo Code settings. A server URL is configured."
-            : "OpenCode is disabled in Nowo Code settings.",
+            ? "OpenCode is disabled in Better Code settings. A server URL is configured."
+            : "OpenCode is disabled in Better Code settings.",
       },
     });
   }
@@ -1053,8 +1053,8 @@ export const checkOpenCodeProviderStatus = Effect.fn("checkOpenCodeProviderStatu
         status: "warning",
         auth: { status: "unknown" },
         message: isExternalServer
-          ? "OpenCode is disabled in Nowo Code settings. A server URL is configured."
-          : "OpenCode is disabled in Nowo Code settings.",
+          ? "OpenCode is disabled in Better Code settings. A server URL is configured."
+          : "OpenCode is disabled in Better Code settings.",
       },
     });
   }

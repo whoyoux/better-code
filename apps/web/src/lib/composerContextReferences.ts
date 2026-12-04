@@ -1,9 +1,9 @@
-import type { ComposerContextId, ComposerContextKind } from "@nowo-code-xd/contracts";
+import type { ComposerContextId, ComposerContextKind } from "@better-code/contracts";
 import {
   collectComposerContextReferences,
   formatComposerContextReference,
   replaceComposerContextReferences,
-} from "@nowo-code-xd/shared/composerContextReferences";
+} from "@better-code/shared/composerContextReferences";
 
 export interface ComposerContextReference {
   kind: ComposerContextKind;

@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
-import type { ServerProviderModel } from "@nowo-code-xd/contracts";
+import type { ServerProviderModel } from "@better-code/contracts";
 
 import * as ModelCatalog from "./ModelCatalog.ts";
 

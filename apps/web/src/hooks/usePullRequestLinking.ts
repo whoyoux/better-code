@@ -1,21 +1,17 @@
-import type {
-  EnvironmentId,
-  ScopedThreadRef,
-  ThreadPullRequestLink,
-} from "@nowo-code-xd/contracts";
+import type { EnvironmentId, ScopedThreadRef, ThreadPullRequestLink } from "@better-code/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
+} from "@better-code/client-runtime/state/runtime";
 import {
   planThreadPullRequestMutation,
   threadPullRequestLinkMode,
-} from "@nowo-code-xd/client-runtime/thread-pull-request-compatibility";
+} from "@better-code/client-runtime/thread-pull-request-compatibility";
 import {
   threadPullRequestKeysEqual,
   visibleThreadPullRequests,
-} from "@nowo-code-xd/client-runtime/thread-pull-requests";
-import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
+} from "@better-code/client-runtime/thread-pull-requests";
+import { sourceControlClients } from "@better-code/client-runtime/source-control-clients";
 import { useAtomValue } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-react";

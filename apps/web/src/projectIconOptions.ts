@@ -1,5 +1,5 @@
-import { ProjectMonogramText } from "@nowo-code-xd/contracts";
-import { countProjectMonogramGraphemes } from "@nowo-code-xd/shared/projectMonogram";
+import { ProjectMonogramText } from "@better-code/contracts";
+import { countProjectMonogramGraphemes } from "@better-code/shared/projectMonogram";
 import * as Schema from "effect/Schema";
 import { msg, type Msg } from "gt-react";
 import { lucideIconNames } from "./lib/lucideIconByName";

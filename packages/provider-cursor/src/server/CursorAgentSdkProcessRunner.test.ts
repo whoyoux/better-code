@@ -1,8 +1,8 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderSessionId, ThreadId } from "@nowo-code-xd/contracts";
-import { AgentScope } from "@nowo-code-xd/shared/AgentScope";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { ProviderSessionId, ThreadId } from "@better-code/contracts";
+import { AgentScope } from "@better-code/shared/AgentScope";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -249,27 +249,27 @@ describe("CursorAgentSdkWorkerProtocol", () => {
       new Error("Inline mcpServers were rejected by team MCP policy and were not started"),
       {
         name: "InlineMcpServersBlockedError",
-        servers: [{ name: "nowo-code", reason: "teamPolicy", message: "Blocked by team policy" }],
+        servers: [{ name: "better-code", reason: "teamPolicy", message: "Blocked by team policy" }],
       },
     );
     const wrapped = Object.assign(new Error(blocked.message, { cause: blocked }), {
       name: "UnknownAgentError",
     });
     const restored = deserializeWorkerError(serializeWorkerError(wrapped));
-    assert.deepEqual(CursorAgentSdk.blockedInlineMcpServers(restored), ["nowo-code"]);
+    assert.deepEqual(CursorAgentSdk.blockedInlineMcpServers(restored), ["better-code"]);
   });
 });
 
 describe("scrubCursorWorkerEnvironment", () => {
   it("removes the AppImage runtime env the worker inherited before agent shells see it", () => {
     const env: NodeJS.ProcessEnv = {
-      APPIMAGE: "/home/ada/Nowo-Code.AppImage",
-      APPDIR: "/tmp/.mount_Nowo-test",
-      ARGV0: "Nowo-Code.AppImage",
+      APPIMAGE: "/home/ada/Better-Code.AppImage",
+      APPDIR: "/tmp/.mount_Better-test",
+      ARGV0: "Better-Code.AppImage",
       OWD: "/home/ada",
       ELECTRON_RUN_AS_NODE: "1",
-      LD_LIBRARY_PATH: "/tmp/.mount_Nowo-test/usr/lib",
-      PATH: "/tmp/.mount_Nowo-test/usr/bin:/usr/bin",
+      LD_LIBRARY_PATH: "/tmp/.mount_Better-test/usr/lib",
+      PATH: "/tmp/.mount_Better-test/usr/bin:/usr/bin",
       CURSOR_API_KEY: "key",
     };
     scrubCursorWorkerEnvironment(env);
@@ -281,7 +281,7 @@ describe("CursorAgentSdkProcessRunner", () => {
   const writeFakeWorker = Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const dir = yield* fs.makeTempDirectoryScoped({ prefix: "nowo-cursor-worker-test-" });
+    const dir = yield* fs.makeTempDirectoryScoped({ prefix: "better-cursor-worker-test-" });
     const scriptPath = path.join(dir, "fake-worker.cjs");
     yield* fs.writeFileString(scriptPath, FAKE_WORKER_SCRIPT);
     return scriptPath;

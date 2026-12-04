@@ -1,5 +1,5 @@
-import type { ResponseStreamingMode } from "@nowo-code-xd/contracts";
-import type * as ProviderAdapter from "@nowo-code-xd/provider-core/server/ProviderAdapter";
+import type { ResponseStreamingMode } from "@better-code/contracts";
+import type * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
 
 // List fences can open at any indentation; closers may be at most three spaces deeper.
 // A backtick fence's info string cannot contain a backtick, so "```npm test``` runs" is inline code.

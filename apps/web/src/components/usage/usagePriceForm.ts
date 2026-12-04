@@ -1,5 +1,5 @@
 import { msg } from "gt-react";
-import type { UsageModelPriceOverride } from "@nowo-code-xd/contracts";
+import type { UsageModelPriceOverride } from "@better-code/contracts";
 
 export const USAGE_PRICE_FIELDS = [
   {

@@ -1,6 +1,6 @@
 import * as NodeAssert from "node:assert/strict";
 
-import { NOWO_CODE_DEVICE_TOOL_INSTRUCTIONS } from "@nowo-code-xd/provider-core/server/orchestrationInstructions";
+import { BETTER_CODE_DEVICE_TOOL_INSTRUCTIONS } from "@better-code/provider-core/server/orchestrationInstructions";
 import { describe, it } from "vite-plus/test";
 
 import {
@@ -46,7 +46,7 @@ describe("Codex runtime context", () => {
 describe("Codex orchestration context", () => {
   it("routes subagents native first, delegate_task for the rest", () => {
     const orchestration = Object.entries(buildCodexAdditionalContext({ model: "gpt-6.1-sol" }))
-      .filter(([key]) => key.startsWith("nowo_code_orchestration_"))
+      .filter(([key]) => key.startsWith("better_code_orchestration_"))
       .map(([, entry]) => entry.value)
       .join("\n");
 
@@ -59,7 +59,7 @@ describe("Codex orchestration context", () => {
     NodeAssert.ok(
       orchestration.includes("Every new delegate review or re-check is a new `delegate_task`"),
     );
-    NodeAssert.ok(orchestration.includes("never a `nowo_thread_send`"));
+    NodeAssert.ok(orchestration.includes("never a `better_thread_send`"));
     NodeAssert.ok(!orchestration.includes("inheritedOptions"));
     NodeAssert.ok(!orchestration.includes("Prefer native"));
     // The ACP terminal fallback is ACP-only; Codex agents never need it.
@@ -71,14 +71,14 @@ describe("Codex device context", () => {
   it("adds the shared device block only when the session holds device access", () => {
     const tools = (device: boolean) =>
       buildCodexAdditionalContext({ model: "gpt-6.1-sol" }, { browser: true, device })
-        .nowocodexd_code_tools?.value ?? "";
+        .bettercode_code_tools?.value ?? "";
 
-    NodeAssert.ok(tools(true).includes(NOWO_CODE_DEVICE_TOOL_INSTRUCTIONS));
+    NodeAssert.ok(tools(true).includes(BETTER_CODE_DEVICE_TOOL_INSTRUCTIONS));
     NodeAssert.ok(!tools(true).includes("ToolSearch"));
-    NodeAssert.ok(!tools(false).includes("## Nowo Code devices"));
+    NodeAssert.ok(!tools(false).includes("## Better Code devices"));
   });
 });
 
 function runtimeInstructions(runtime: Parameters<typeof buildCodexAdditionalContext>[0]) {
-  return buildCodexAdditionalContext(runtime).nowocodexd_code_runtime!.value;
+  return buildCodexAdditionalContext(runtime).bettercode_code_runtime!.value;
 }

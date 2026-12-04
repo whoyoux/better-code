@@ -1,11 +1,11 @@
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
-import type { IssueCandidatesTarget } from "@nowo-code-xd/client-runtime/state/issues";
+import type { IssueCandidatesTarget } from "@better-code/client-runtime/state/issues";
 import type {
   EnvironmentId,
   IssueInvolvement,
   IssueListState,
   ProjectId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { FolderGit2Icon, LayersIcon, ListFilterIcon, TagIcon, UserIcon } from "lucide-react";
 import { T, useGT, plural, part } from "gt-react";
 import { useState, type ReactNode } from "react";

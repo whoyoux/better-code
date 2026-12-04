@@ -6,7 +6,7 @@ import { cliTestFiles } from "./scripts/lib/cli-test-files.ts";
 
 const TEST_EXCLUDE = [
   "**/.repos/**",
-  "**/.nowocodexd/**",
+  "**/.bettercode/**",
   "**/node_modules/**",
   "**/dist/**",
   "**/dist-electron/**",
@@ -43,9 +43,9 @@ const RESTRICTED_IMPORT_PATHS = [
       "Use LegendList from @legendapp/list/react-native, with renderScrollComponent={NativeScrollView} in a screen. Pass whatever renderItem reads through extraData: rows only re-render when their item or extraData changes.",
   },
   {
-    name: "@nowo-code-xd/client-runtime",
+    name: "@better-code/client-runtime",
     message:
-      "Import from an explicit @nowo-code-xd/client-runtime/* subpath. The package has no root export.",
+      "Import from an explicit @better-code/client-runtime/* subpath. The package has no root export.",
   },
   {
     name: "@pierre/diffs/react",
@@ -103,7 +103,7 @@ export default defineConfig({
   run: {
     cache: taskCacheConfig,
     tasks: {
-      ...cachedTestTasks(process.env.NOWO_CACHED_TESTS),
+      ...cachedTestTasks(process.env.BETTER_CACHED_TESTS),
     },
   },
   resolve: {
@@ -215,7 +215,7 @@ export default defineConfig({
       "apps/server/schema/**",
     ],
     plugins: ["eslint", "oxc", "react", "unicorn", "typescript"],
-    jsPlugins: ["./oxlint-plugin-nowocodexd/index.ts", "@shadcn/lint"],
+    jsPlugins: ["./oxlint-plugin-bettercode/index.ts", "@shadcn/lint"],
     settings: {
       shadcn: { ui: "~/components/ui" },
     },
@@ -287,26 +287,26 @@ export default defineConfig({
         "error",
         { paths: [...RESTRICTED_IMPORT_PATHS, RESTRICTED_PULL_REQUEST_GLYPH_IMPORTS] },
       ],
-      "nowocodexd/no-global-process-runtime": "error",
-      "nowocodexd/no-inline-schema-compile": "error",
-      "nowocodexd/no-low-value-comments": "error",
-      "nowocodexd/no-manual-effect-runtime-in-tests": "error",
-      "nowocodexd/no-native-title-tooltip": "error",
+      "bettercode/no-global-process-runtime": "error",
+      "bettercode/no-inline-schema-compile": "error",
+      "bettercode/no-low-value-comments": "error",
+      "bettercode/no-manual-effect-runtime-in-tests": "error",
+      "bettercode/no-native-title-tooltip": "error",
       // Test files only (the rule checks the filename).
-      "nowocodexd/no-polling-loop-in-tests": "error",
-      "nowocodexd/no-layout-command-approval-writes": "error",
-      "nowocodexd/no-raw-mcp-registration": "error",
-      "nowocodexd/no-real-time-wait-in-tests": "error",
-      "nowocodexd/no-test-in-loop": "error",
-      "nowocodexd/no-test-timeout-or-unreasoned-skip": "error",
-      "nowocodexd/no-rpc-permission-bypass": ["error", { allowRawClientAccess: true }],
-      "nowocodexd/no-unscoped-has": "error",
-      "nowocodexd/no-wall-clock-in-tests": "error",
-      "nowocodexd/namespace-node-imports": "error",
-      "nowocodexd/prefer-catch-tags": "error",
-      "nowocodexd/prefer-effect-fn": "error",
-      "nowocodexd/require-centered-scroll-gutter": "error",
-      "nowocodexd/require-suppression-reason": "error",
+      "bettercode/no-polling-loop-in-tests": "error",
+      "bettercode/no-layout-command-approval-writes": "error",
+      "bettercode/no-raw-mcp-registration": "error",
+      "bettercode/no-real-time-wait-in-tests": "error",
+      "bettercode/no-test-in-loop": "error",
+      "bettercode/no-test-timeout-or-unreasoned-skip": "error",
+      "bettercode/no-rpc-permission-bypass": ["error", { allowRawClientAccess: true }],
+      "bettercode/no-unscoped-has": "error",
+      "bettercode/no-wall-clock-in-tests": "error",
+      "bettercode/namespace-node-imports": "error",
+      "bettercode/prefer-catch-tags": "error",
+      "bettercode/prefer-effect-fn": "error",
+      "bettercode/require-centered-scroll-gutter": "error",
+      "bettercode/require-suppression-reason": "error",
     },
     overrides: [
       {
@@ -315,30 +315,30 @@ export default defineConfig({
           "**/{test,tests,testkit,testing,fixtures,integration}/**",
           "packages/provider-testing/**",
         ],
-        rules: { "nowocodexd/prefer-effect-fn": "off" },
+        rules: { "bettercode/prefer-effect-fn": "off" },
       },
       {
         files: ["apps/web/src/**", "apps/mobile/src/**", "apps/desktop/src/**"],
         // Users still pick their own project icon from the full Lucide set.
         excludeFiles: ["apps/web/src/projectIconOptions.ts"],
-        rules: { "nowocodexd/no-sparkles-icon": "error" },
+        rules: { "bettercode/no-sparkles-icon": "error" },
       },
       {
         files: ["apps/web/**/*.test.{ts,tsx}"],
-        rules: { "nowocodexd/require-disposable-render": "error" },
+        rules: { "bettercode/require-disposable-render": "error" },
       },
       {
         files: ["apps/web/src/**/*.browser.test.{ts,tsx}"],
-        rules: { "nowocodexd/no-frame-waits-in-browser-tests": "error" },
+        rules: { "bettercode/no-frame-waits-in-browser-tests": "error" },
       },
       {
         files: ["apps/**/src/**", "packages/**/src/**"],
-        rules: { "nowocodexd/no-dom-test-environment": "error" },
+        rules: { "bettercode/no-dom-test-environment": "error" },
       },
       {
         files: ["packages/client-runtime/src/state/**", "apps/{web,mobile,desktop}/src/**"],
         rules: {
-          "nowocodexd/no-rpc-permission-bypass": ["error", { allowRawClientAccess: false }],
+          "bettercode/no-rpc-permission-bypass": ["error", { allowRawClientAccess: false }],
         },
       },
       {
@@ -347,7 +347,7 @@ export default defineConfig({
           "packages/client-runtime/src/state/vcsAction.ts",
         ],
         rules: {
-          "nowocodexd/no-rpc-permission-bypass": [
+          "bettercode/no-rpc-permission-bypass": [
             "error",
             { allowGuardInstallation: true, allowRawClientAccess: false },
           ],
@@ -360,34 +360,34 @@ export default defineConfig({
           "apps/web/src/components/device/DevicePhoneViewport.tsx",
           "apps/web/src/components/device/DeviceDuoViewport.tsx",
         ],
-        rules: { "nowocodexd/no-rpc-permission-bypass": ["error", { allowRawClientAccess: true }] },
+        rules: { "bettercode/no-rpc-permission-bypass": ["error", { allowRawClientAccess: true }] },
       },
       {
         files: ["packages/client-runtime/src/connection/outdatedHostUpdate.ts"],
-        rules: { "nowocodexd/no-rpc-permission-bypass": "off" },
+        rules: { "bettercode/no-rpc-permission-bypass": "off" },
       },
       {
         files: [
           "packages/client-runtime/src/rpc/**",
           "**/*.{test,spec}.{ts,tsx,js,jsx,mts,cts,mjs,cjs}",
         ],
-        rules: { "nowocodexd/no-rpc-permission-bypass": "off" },
+        rules: { "bettercode/no-rpc-permission-bypass": "off" },
       },
       {
         files: ["packages/shared/src/HostProcess.ts"],
-        rules: { "nowocodexd/no-global-process-runtime": "off" },
+        rules: { "bettercode/no-global-process-runtime": "off" },
       },
       {
-        // The `nowo` npm launcher is published as plain, dependency-free Node.
+        // The `better` npm launcher is published as plain, dependency-free Node.
         files: ["scripts/npm-launcher/**"],
         rules: {
-          "nowocodexd/no-global-process-runtime": "off",
-          "nowocodexd/namespace-node-imports": "off",
+          "bettercode/no-global-process-runtime": "off",
+          "bettercode/namespace-node-imports": "off",
         },
       },
       {
         files: ["apps/server/src/mcp/McpHttpServer.ts"],
-        rules: { "nowocodexd/no-raw-mcp-registration": "off" },
+        rules: { "bettercode/no-raw-mcp-registration": "off" },
       },
       {
         // The client RPC, the layer that builds it, and the tests that stand in for a person.
@@ -397,7 +397,7 @@ export default defineConfig({
           "apps/server/src/ws.test.ts",
           "apps/server/src/workspace/TaskFolders.testkit.ts",
         ],
-        rules: { "nowocodexd/no-layout-command-approval-writes": "off" },
+        rules: { "bettercode/no-layout-command-approval-writes": "off" },
       },
       {
         files: ["apps/web/src/**"],
@@ -434,16 +434,16 @@ export default defineConfig({
                     "expo",
                     "expo-*",
                     "lucide-react",
-                    "@nowo-code-xd/client-runtime",
-                    "@nowo-code-xd/client-runtime/*",
+                    "@better-code/client-runtime",
+                    "@better-code/client-runtime/*",
                     "../client/*",
                     "../server/*",
                     "../../client/*",
                     "../../server/*",
                     "../../../client/*",
                     "../../../server/*",
-                    "@nowo-code-xd/source-control-*/client/*",
-                    "@nowo-code-xd/source-control-*/server/*",
+                    "@better-code/source-control-*/client/*",
+                    "@better-code/source-control-*/server/*",
                   ],
                   message:
                     "Shared forge definitions load on the server and every client; keep UI and server code out.",
@@ -463,7 +463,7 @@ export default defineConfig({
               patterns: [
                 {
                   group: [
-                    "@nowo-code-xd/source-control-*/client/*",
+                    "@better-code/source-control-*/client/*",
                     "../client/*",
                     "../../client/*",
                     "../../../client/*",
@@ -479,8 +479,8 @@ export default defineConfig({
       {
         files: ["apps/mobile/src/**"],
         rules: {
-          "nowocodexd/no-mobile-uniwind-theme-escape-hatches": "error",
-          "nowocodexd/require-registered-list-scroll": "error",
+          "bettercode/no-mobile-uniwind-theme-escape-hatches": "error",
+          "bettercode/require-registered-list-scroll": "error",
         },
       },
       {
@@ -490,12 +490,12 @@ export default defineConfig({
           "apps/mobile/src/components/ui/AppSymbol.android.tsx",
           "apps/mobile/src/features/pull-requests/pullRequestGlyphs.ts",
         ],
-        rules: { "nowocodexd/no-mobile-pull-request-glyph-literals": "error" },
+        rules: { "bettercode/no-mobile-pull-request-glyph-literals": "error" },
       },
       {
         files: ["apps/mobile/src/**"],
         excludeFiles: ["**/*.test.{ts,tsx}"],
-        rules: { "nowocodexd/no-ambiguous-detail-navigation": "error" },
+        rules: { "bettercode/no-ambiguous-detail-navigation": "error" },
       },
       {
         // Raw ResizeObserver state commits miss the paint; observeResize flushes derived layout together.
@@ -504,7 +504,7 @@ export default defineConfig({
           "apps/web/src/lib/observeResize.ts",
           "**/*.{test,spec}.{ts,tsx,js,jsx,mts,cts,mjs,cjs}",
         ],
-        rules: { "nowocodexd/no-raw-resize-observer": "error" },
+        rules: { "bettercode/no-raw-resize-observer": "error" },
       },
       {
         files: ["apps/web/src/**"],
@@ -512,11 +512,11 @@ export default defineConfig({
       },
       {
         files: ["apps/web/src/**"],
-        rules: { "nowocodexd/no-outset-state-indicators": "error" },
+        rules: { "bettercode/no-outset-state-indicators": "error" },
       },
       {
         files: ["apps/web/src/**"],
-        rules: { "nowocodexd/max-settings-description-length": "error" },
+        rules: { "bettercode/max-settings-description-length": "error" },
       },
       {
         files: ["apps/*/src/**", "packages/*/src/**"],
@@ -525,7 +525,7 @@ export default defineConfig({
           "**/testkit/**",
           "**/_generated/**",
         ],
-        rules: { "nowocodexd/no-em-dash-copy": "error" },
+        rules: { "bettercode/no-em-dash-copy": "error" },
       },
       {
         files: ["apps/web/src/**"],
@@ -591,7 +591,7 @@ export default defineConfig({
           "apps/mobile/src/features/development/**",
           "packages/client-runtime/src/rpc/**",
         ],
-        rules: { "nowocodexd/no-untranslated-copy": "error" },
+        rules: { "bettercode/no-untranslated-copy": "error" },
       },
       {
         // React Compiler owns memoization; upstream rules do not ban redundant useMemo/useCallback.
@@ -605,7 +605,7 @@ export default defineConfig({
           "react/jsx-no-constructed-context-values": "off",
           "react/memo-dependencies": "error",
           "react/preserve-manual-memoization": "error",
-          // Render-time clock reads use @nowo-code-xd/client-runtime/clock or state seeded with the
+          // Render-time clock reads use @better-code/client-runtime/clock or state seeded with the
           // time; any other read carries a suppression that says why. oxlint also flags time reads
           // inside event handlers (oxc#27309); those suppressions cite it.
           "react/purity": "error",
@@ -614,7 +614,7 @@ export default defineConfig({
           "react/set-state-in-render": "error",
           "react/static-components": "error",
           "react/unsupported-syntax": "error",
-          "nowocodexd/no-manual-memo": "error",
+          "bettercode/no-manual-memo": "error",
         },
       },
       {
@@ -626,22 +626,22 @@ export default defineConfig({
           "packages/shared/src/**",
         ],
         excludeFiles: ["**/*.test.ts", "**/*.test.tsx"],
-        rules: { "nowocodexd/no-hermes-unsupported-apis": "error" },
+        rules: { "bettercode/no-hermes-unsupported-apis": "error" },
       },
       {
         // Directives hide bailouts from mobile's compiler-coverage check; retain hooks until its allowlist is empty.
         files: ["apps/mobile/src/**/*.{ts,tsx}"],
-        rules: { "nowocodexd/no-manual-memo": ["error", { allowMemoHooks: true }] },
+        rules: { "bettercode/no-manual-memo": ["error", { allowMemoHooks: true }] },
       },
       {
         files: ["apps/web/src/**", "apps/mobile/src/**", "packages/*/src/**"],
-        rules: { "nowocodexd/no-unreasoned-state-sync": "error" },
+        rules: { "bettercode/no-unreasoned-state-sync": "error" },
       },
       {
         // React Compiler caches use* functions only if they call a hook.
         files: ["apps/web/src/**/*.{ts,tsx}", "apps/mobile/src/**/*.{ts,tsx}"],
         excludeFiles: ["**/*.test.ts", "**/*.test.tsx"],
-        rules: { "nowocodexd/no-hookless-use-function": "error" },
+        rules: { "bettercode/no-hookless-use-function": "error" },
       },
       {
         files: [
@@ -664,13 +664,13 @@ export default defineConfig({
           "apps/mobile/src/features/threads/thread-list-v2-items.tsx",
           "apps/mobile/src/components/ui/SecretTextInput.android.tsx",
           "apps/mobile/src/lib/useMobileNavigationTheme.ts",
-          "apps/mobile/src/native/NowoComposerEditor.ios.tsx",
-          "apps/mobile/src/native/NowoComposerEditor.native.tsx",
+          "apps/mobile/src/native/BetterComposerEditor.ios.tsx",
+          "apps/mobile/src/native/BetterComposerEditor.native.tsx",
           "apps/mobile/src/native/SelectableMarkdownText.tsx",
           "apps/mobile/src/native/useEnrichedLinkVariants.ts",
         ],
         rules: {
-          "nowocodexd/no-mobile-uniwind-theme-escape-hatches": [
+          "bettercode/no-mobile-uniwind-theme-escape-hatches": [
             "error",
             { allowUniwindTheme: true },
           ],

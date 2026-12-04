@@ -1,4 +1,4 @@
-import type { PullRequestReviewPosition } from "@nowo-code-xd/contracts";
+import type { PullRequestReviewPosition } from "@better-code/contracts";
 
 import { HUNK_HEADER, headerPath } from "./pullRequestReviewGuideNormalize.ts";
 

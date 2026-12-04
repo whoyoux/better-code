@@ -1,6 +1,6 @@
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { isListedThreadLineage, isWebhookDedupeTemplate } from "@nowo-code-xd/contracts";
+import { isListedThreadLineage, isWebhookDedupeTemplate } from "@better-code/contracts";
 import {
   EnvironmentId,
   MAX_WEBHOOK_DELIVERY_AGE_MINUTES,
@@ -16,23 +16,23 @@ import {
   type ProviderInteractionMode,
   type ServerSettings,
   type ThreadId,
-} from "@nowo-code-xd/contracts";
-import type { EnvironmentThreadShell } from "@nowo-code-xd/client-runtime/state/models";
+} from "@better-code/contracts";
+import type { EnvironmentThreadShell } from "@better-code/client-runtime/state/models";
 import {
   parseMaxDeliveryAge,
   parseWebhookFilterDrafts,
   webhookFilterDrafts,
   webhookFilterDraftsChanged,
   type WebhookFilterDraft,
-} from "@nowo-code-xd/client-runtime/scheduled-task-webhook";
-import { scheduleTimeZoneLabel } from "@nowo-code-xd/client-runtime/scheduled-task-time-zone";
-import type { TimestampFormat } from "@nowo-code-xd/contracts/settings";
+} from "@better-code/client-runtime/scheduled-task-webhook";
+import { scheduleTimeZoneLabel } from "@better-code/client-runtime/scheduled-task-time-zone";
+import type { TimestampFormat } from "@better-code/contracts/settings";
 import { msg, type Msg } from "gt-react";
 
 import {
   resolveProjectSettings,
   type LegacyProjectSettingsFields,
-} from "@nowo-code-xd/shared/projectSettings";
+} from "@better-code/shared/projectSettings";
 import { getActiveLocale, m, type MessageResolver } from "../../i18n/messages";
 import type { ProviderInstanceEntry } from "../../providerInstances";
 import { formatDateTimeTimestamp, formatTimeOfDay } from "../../timestampFormat";

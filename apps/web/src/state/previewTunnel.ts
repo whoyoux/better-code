@@ -1,4 +1,4 @@
-import { createPreviewTunnelUrlReader } from "@nowo-code-xd/client-runtime/state/previewTunnel";
+import { createPreviewTunnelUrlReader } from "@better-code/client-runtime/state/previewTunnel";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { appAtomRegistry } from "../rpc/atomRegistry";

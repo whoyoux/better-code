@@ -4,7 +4,7 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
-import type { DesktopUpdateChannel } from "@nowo-code-xd/contracts";
+import type { DesktopUpdateChannel } from "@better-code/contracts";
 import * as Electron from "electron";
 import { msg } from "gt-i18n";
 
@@ -35,7 +35,7 @@ export class DesktopApplicationMenu extends Context.Service<
   {
     readonly configure: Effect.Effect<void>;
   }
->()("@nowo-code-xd/desktop/window/DesktopApplicationMenu") {}
+>()("@better-code/desktop/window/DesktopApplicationMenu") {}
 
 type DesktopApplicationMenuRuntimeServices =
   | DesktopUpdates.DesktopUpdates
@@ -85,7 +85,7 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
       type: "info",
       title: m(msg("You're up to date!")),
       message: m(
-        msg`Nowo Code ${{ version: updateState.currentVersion }} is currently the newest version available.`,
+        msg`Better Code ${{ version: updateState.currentVersion }} is currently the newest version available.`,
       ),
       buttons: [m(msg("OK"))],
     });
@@ -95,9 +95,9 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
       title: m(msg("Update available")),
       message:
         updateState.availableVersion === null
-          ? m(msg("A new version of Nowo Code is available."))
-          : m(msg`Nowo Code ${{ version: updateState.availableVersion }} is available.`),
-      detail: m(msg`You're running Nowo Code ${{ version: updateState.currentVersion }}.`),
+          ? m(msg("A new version of Better Code is available."))
+          : m(msg`Better Code ${{ version: updateState.availableVersion }} is available.`),
+      detail: m(msg`You're running Better Code ${{ version: updateState.currentVersion }}.`),
       buttons: [m(msg({ context: "button, downloads an app update" })`Download`), m(msg("Later"))],
       defaultId: 0,
       cancelId: 1,
@@ -109,8 +109,10 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
       title: m(msg("Update downloading")),
       message:
         updateState.availableVersion === null
-          ? m(msg("A new version of Nowo Code is already downloading."))
-          : m(msg`Nowo Code ${{ version: updateState.availableVersion }} is already downloading.`),
+          ? m(msg("A new version of Better Code is already downloading."))
+          : m(
+              msg`Better Code ${{ version: updateState.availableVersion }} is already downloading.`,
+            ),
       buttons: [m(msg("OK"))],
     });
   } else if (updateState.status === "downloaded") {
@@ -120,10 +122,10 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
       title: m(msg("Update ready")),
       message:
         version === null
-          ? m(msg("A new version of Nowo Code is ready to install."))
-          : m(msg`Nowo Code ${{ version }} is ready to install.`),
+          ? m(msg("A new version of Better Code is ready to install."))
+          : m(msg`Better Code ${{ version }} is ready to install.`),
       detail: m(
-        msg("Nowo Code will restart to install it. Any running tasks will be interrupted."),
+        msg("Better Code will restart to install it. Any running tasks will be interrupted."),
       ),
       buttons: [m(msg({ context: "button, restarts the app" })`Restart`), m(msg("Later"))],
       defaultId: 0,

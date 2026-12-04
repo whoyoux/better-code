@@ -1,6 +1,6 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 const CHAPTERS = String.raw`{\rtf1\ansi\pard\pagebb Chapter one\par
 Chapter two\par
@@ -10,10 +10,10 @@ Chapter three\par
 test(
   "An RTF page break before applies to following paragraphs until reset",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
-    const project = await nowo.project("demo", { "chapters.rtf": CHAPTERS });
-    const thread = await nowo.thread({ project, title: "Review chapters", messages: ["Start"] });
-    await nowo.open(thread);
+  async ({ better, app, screen, browser }) => {
+    const project = await better.project("demo", { "chapters.rtf": CHAPTERS });
+    const thread = await better.thread({ project, title: "Review chapters", messages: ["Start"] });
+    await better.open(thread);
     await expect(screen.getByText("fixture turn complete", { exact: false })).toBeVisible();
 
     await browser.keyboard.press("Control+p");

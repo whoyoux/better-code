@@ -1,7 +1,7 @@
 import "~/index.css";
 
-import { EnvironmentId, MessageId, ThreadId } from "@nowo-code-xd/contracts";
-import { serializeAssistantCitation } from "@nowo-code-xd/shared/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId } from "@better-code/contracts";
+import { serializeAssistantCitation } from "@better-code/shared/assistantCitations";
 import { expect, it } from "vite-plus/test";
 
 import { formatInlineContextReference } from "~/lib/composerContextReferences";

@@ -1,16 +1,16 @@
 import { T, Var, msg, useGT, useMessages, type Msg } from "gt-react";
-import { runStopReasonLabel } from "@nowo-code-xd/client-runtime/contract-labels";
+import { runStopReasonLabel } from "@better-code/client-runtime/contract-labels";
 import { ThreadHoverCardPopup } from "../ThreadHoverCard";
 import { AgentElapsed } from "./AgentElapsed";
-import { projectedSubagentsToRuntime } from "@nowo-code-xd/client-runtime/state/subagentRuntime";
+import { projectedSubagentsToRuntime } from "@better-code/client-runtime/state/subagentRuntime";
 import { use, type ReactNode } from "react";
 import { useThreadShell, useProject } from "../../state/entities";
-import type { SideThreadOpenIntent } from "@nowo-code-xd/client-runtime/side-thread";
+import type { SideThreadOpenIntent } from "@better-code/client-runtime/side-thread";
 import { SideThreadsOpenContext, useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
 import { useLinkedThreadOpener } from "../../state/linkedThreadView";
 import { SubagentTooltipContent } from "./SubagentTooltipContent";
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef, scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
+import { scopeThreadRef, scopeProjectRef } from "@better-code/client-runtime/environment";
 import { environmentThreadDetails } from "../../state/threads";
 import { EMPTY_SERVER_PROVIDERS, serverEnvironment } from "../../state/server";
 import { MiddleTruncate } from "../ui/middle-truncate";
@@ -21,11 +21,11 @@ import {
   type HandoffEndpoints,
   type HandoffTimelineRun,
   resolveModelSwitchChange,
-} from "@nowo-code-xd/client-runtime/handoff";
+} from "@better-code/client-runtime/handoff";
 import {
   formatSubagentDisplayTitle,
   subagentCardDetail,
-} from "@nowo-code-xd/client-runtime/state/subagent-display";
+} from "@better-code/client-runtime/state/subagent-display";
 import {
   ProviderDriverKind,
   type ModelSelection,
@@ -40,8 +40,8 @@ import {
   type EnvironmentId,
   type NodeId,
   type ScopedThreadRef,
-} from "@nowo-code-xd/contracts";
-import type { TimestampFormat } from "@nowo-code-xd/contracts/settings";
+} from "@better-code/contracts";
+import type { TimestampFormat } from "@better-code/contracts/settings";
 import {
   BotIcon,
   ChevronRightIcon,
@@ -70,9 +70,9 @@ import { cn } from "~/lib/utils";
 import { TimelineSystemDivider } from "./TimelineSystemDivider";
 import { subagentResumedSince } from "./V2LifecycleRow.logic";
 import { Button, InlineButton } from "../ui/button";
-import { NowoWordmark } from "../NowoWordmark";
+import { BetterWordmark } from "../BetterWordmark";
 
-export type { HandoffTimelineRun } from "@nowo-code-xd/client-runtime/handoff";
+export type { HandoffTimelineRun } from "@better-code/client-runtime/handoff";
 
 export function V2LifecycleRow(props: {
   readonly item: OrchestrationV2TurnItem;
@@ -157,7 +157,7 @@ export function V2LifecycleRow(props: {
     return (
       <WorkLogRow
         data-v2-item-type={item.type}
-        icon={<NowoWordmark className="size-4 text-icon-muted" aria-hidden />}
+        icon={<BetterWordmark className="size-4 text-icon-muted" aria-hidden />}
         label={
           item.title ? (
             <T>

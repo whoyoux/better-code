@@ -1,18 +1,18 @@
 import { T, msg, useGT } from "gt-react";
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { m, type MessageResolver } from "~/i18n/messages";
 import {
   type OrchestrationV2LimitRecovery,
   type OrchestrationV2LimitRecoveryUpdate,
   type RunId,
-} from "@nowo-code-xd/contracts";
-import { type TimestampFormat } from "@nowo-code-xd/contracts/settings";
-import { deadlineStore } from "@nowo-code-xd/client-runtime/clock";
-import { limitRecoveryOwnsSnooze } from "@nowo-code-xd/client-runtime/state/thread-execution";
+} from "@better-code/contracts";
+import { type TimestampFormat } from "@better-code/contracts/settings";
+import { deadlineStore } from "@better-code/client-runtime/clock";
+import { limitRecoveryOwnsSnooze } from "@better-code/client-runtime/state/thread-execution";
 import {
   CHATGPT_USAGE_LIMIT_CODE,
   CHATGPT_WORKSPACE_USAGE_LIMIT_CODE,
-} from "@nowo-code-xd/shared/usageLimits";
+} from "@better-code/shared/usageLimits";
 import { GaugeIcon } from "lucide-react";
 import { useState } from "react";
 import { useDeadlinePassed } from "../../hooks/useDeadline";

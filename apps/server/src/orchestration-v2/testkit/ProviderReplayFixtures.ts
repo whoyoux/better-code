@@ -1,13 +1,13 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import type { OrchestrationV2DomainEvent, ProviderReplayTranscript } from "@nowo-code-xd/contracts";
+import type { OrchestrationV2DomainEvent, ProviderReplayTranscript } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import { checkpointWorkspace } from "@nowo-code-xd/provider-testing/replayWorkspace";
-import { readProviderReplayTranscript } from "@nowo-code-xd/provider-testing/replayTranscript";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import { checkpointWorkspace } from "@better-code/provider-testing/replayWorkspace";
+import { readProviderReplayTranscript } from "@better-code/provider-testing/replayTranscript";
 import type { ProviderInstanceRegistry } from "../../provider/ProviderInstanceRegistry.ts";
 import { provideDeterministicTestRuntime } from "./DeterministicRuntime.ts";
 import { ORCHESTRATOR_REPLAY_FIXTURES } from "./fixtures/index.ts";

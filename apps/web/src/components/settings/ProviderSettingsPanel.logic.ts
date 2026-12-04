@@ -1,4 +1,4 @@
-import type { EnvironmentConnectionPhase } from "@nowo-code-xd/client-runtime/connection";
+import type { EnvironmentConnectionPhase } from "@better-code/client-runtime/connection";
 import {
   AuthProvidersManageScope,
   type EnvironmentId,
@@ -9,7 +9,7 @@ import {
   sessionGrantsScope,
   type ServerSettings,
   type SessionGrantInput,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 
 export interface ProviderEnvironmentOptionLike {
   readonly environmentId: EnvironmentId;

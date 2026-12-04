@@ -6,28 +6,28 @@ import * as NodeOS from "node:os";
 import * as NodeSea from "node:sea";
 
 export const Platform = Context.Reference<NodeJS.Platform>(
-  "@nowo-code-xd/shared/HostProcess/Platform",
+  "@better-code/shared/HostProcess/Platform",
   {
     defaultValue: () => process.platform,
   },
 );
 
 export const Architecture = Context.Reference<NodeJS.Architecture>(
-  "@nowo-code-xd/shared/HostProcess/Architecture",
+  "@better-code/shared/HostProcess/Architecture",
   {
     defaultValue: () => process.arch,
   },
 );
 
 export const KernelRelease = Context.Reference<string>(
-  "@nowo-code-xd/shared/HostProcess/KernelRelease",
+  "@better-code/shared/HostProcess/KernelRelease",
   {
     defaultValue: () => NodeOS.release(),
   },
 );
 
 export const LinuxLibc = Context.Reference<"gnu" | "musl">(
-  "@nowo-code-xd/shared/HostProcess/LinuxLibc",
+  "@better-code/shared/HostProcess/LinuxLibc",
   {
     defaultValue: () => {
       try {
@@ -42,12 +42,12 @@ export const LinuxLibc = Context.Reference<"gnu" | "musl">(
   },
 );
 
-export const Hostname = Context.Reference<string>("@nowo-code-xd/shared/HostProcess/Hostname", {
+export const Hostname = Context.Reference<string>("@better-code/shared/HostProcess/Hostname", {
   defaultValue: () => NodeOS.hostname(),
 });
 
 export const Username = Context.Reference<string | null>(
-  "@nowo-code-xd/shared/HostProcess/Username",
+  "@better-code/shared/HostProcess/Username",
   {
     defaultValue: () => {
       try {
@@ -60,47 +60,47 @@ export const Username = Context.Reference<string | null>(
 );
 
 export const HomeDirectory = Context.Reference<string>(
-  "@nowo-code-xd/shared/HostProcess/HomeDirectory",
+  "@better-code/shared/HostProcess/HomeDirectory",
   {
     defaultValue: () => NodeOS.homedir(),
   },
 );
 
 export const Environment = Context.Reference<NodeJS.ProcessEnv>(
-  "@nowo-code-xd/shared/HostProcess/Environment",
+  "@better-code/shared/HostProcess/Environment",
   {
     defaultValue: () => process.env,
   },
 );
 
 export const WorkingDirectory = Context.Reference<string>(
-  "@nowo-code-xd/shared/HostProcess/WorkingDirectory",
+  "@better-code/shared/HostProcess/WorkingDirectory",
   {
     defaultValue: () => process.cwd(),
   },
 );
 
 export const ExecutablePath = Context.Reference<string>(
-  "@nowo-code-xd/shared/HostProcess/ExecutablePath",
+  "@better-code/shared/HostProcess/ExecutablePath",
   {
     defaultValue: () => process.execPath,
   },
 );
 
 export const Arguments = Context.Reference<ReadonlyArray<string>>(
-  "@nowo-code-xd/shared/HostProcess/Arguments",
+  "@better-code/shared/HostProcess/Arguments",
   {
     defaultValue: () => process.argv,
   },
 );
 
 /** Original shell command spelling; argv[0] and execPath instead identify the resolved binary. */
-export const InvokedAs = Context.Reference<string>("@nowo-code-xd/shared/HostProcess/InvokedAs", {
+export const InvokedAs = Context.Reference<string>("@better-code/shared/HostProcess/InvokedAs", {
   defaultValue: () => process.argv0,
 });
 
 export const IsExecutable = Context.Reference<boolean>(
-  "@nowo-code-xd/shared/HostProcess/IsExecutable",
+  "@better-code/shared/HostProcess/IsExecutable",
   {
     defaultValue: () => NodeSea.isSea(),
   },
@@ -117,7 +117,7 @@ export class HostnameLookupError extends Schema.TaggedError<HostnameLookupError>
 
 /** Includes hostname-resolved addresses absent from interfaces, such as Debian's 127.0.1.1 used by Firefox locks. */
 export const Addresses = Context.Reference<Effect.Effect<ReadonlySet<string>>>(
-  "@nowo-code-xd/shared/HostProcess/Addresses",
+  "@better-code/shared/HostProcess/Addresses",
   {
     // The enclosing operation owns the span for this inline handler.
     defaultValue: Effect.fnUntraced(function* () {
@@ -138,7 +138,7 @@ export const Addresses = Context.Reference<Effect.Effect<ReadonlySet<string>>>(
 );
 
 export const UserId = Context.Reference<number | undefined>(
-  "@nowo-code-xd/shared/HostProcess/UserId",
+  "@better-code/shared/HostProcess/UserId",
   {
     defaultValue: () => process.getuid?.(),
   },

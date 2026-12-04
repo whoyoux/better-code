@@ -1,8 +1,8 @@
 import {
   type OrchestrationV2UserInputQuestion,
   TrimmedNonEmptyString,
-} from "@nowo-code-xd/contracts";
-import type { AcpAdapterV2Flavor } from "@nowo-code-xd/provider-acp/server/adapter";
+} from "@better-code/contracts";
+import type { AcpAdapterV2Flavor } from "@better-code/provider-acp/server/adapter";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 

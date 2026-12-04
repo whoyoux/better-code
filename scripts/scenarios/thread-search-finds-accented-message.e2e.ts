@@ -1,14 +1,14 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Thread search finds an accented message by a short unaccented word",
   WEB,
-  async ({ nowo, app, screen }) => {
-    const project = await nowo.project("demo");
-    const thread = await nowo.thread({ project, title: "Weekly notes", messages: ["Start"] });
-    await nowo.open(thread);
+  async ({ better, app, screen }) => {
+    const project = await better.project("demo");
+    const thread = await better.thread({ project, title: "Weekly notes", messages: ["Start"] });
+    await better.open(thread);
 
     // Search reads what the user wrote; messages the CLI sends count as an agent's.
     const composer = screen.getByRole("textbox");

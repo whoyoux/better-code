@@ -1,9 +1,9 @@
-import { scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
+import { scopedThreadKey } from "@better-code/client-runtime/environment";
 import type {
   EnvironmentId,
   ScopedThreadRef,
   ThreadWorkspaceDestination,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { Atom } from "effect/reactivity";
 
 import {

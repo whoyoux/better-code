@@ -1,12 +1,12 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Finishing a pairing link leaves a reopened Create link dialog open",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    await nowo.project("demo");
+  async ({ better, app, browser, screen }) => {
+    await better.project("demo");
     const pairingToken = "**/api/auth/pairing-token";
     const requested = Promise.withResolvers<void>();
     const release = Promise.withResolvers<void>();
@@ -17,7 +17,7 @@ test(
       await route.continue();
     });
 
-    await nowo.open("/settings/access");
+    await better.open("/settings/access");
     const authorizedClients = browser.locator("#authorized-clients");
     const open = authorizedClients.getByRole("button", "Create link", { exact: true });
     const dialog = screen.getByRole("dialog", "Create pairing link", { exact: true });

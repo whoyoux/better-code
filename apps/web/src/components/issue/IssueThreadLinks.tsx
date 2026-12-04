@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import { squashAtomCommandFailure } from "@nowo-code-xd/client-runtime/state/runtime";
-import { visibleLinkedThreads } from "@nowo-code-xd/client-runtime/state/threads";
-import { AuthOrchestrationOperateScope, threadIssueKeysEqual } from "@nowo-code-xd/contracts";
+import { squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
+import { visibleLinkedThreads } from "@better-code/client-runtime/state/threads";
+import { AuthOrchestrationOperateScope, threadIssueKeysEqual } from "@better-code/contracts";
 import type {
   EnvironmentId,
   IssueDetail,
   IssueRef,
   ScopedThreadRef,
   ThreadId,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { Link2Icon, Link2OffIcon, MessageSquareIcon } from "lucide-react";
 import { msg, T, useGT, plural, part } from "gt-react";
 import { useRef, useState } from "react";

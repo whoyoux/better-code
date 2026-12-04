@@ -1,14 +1,14 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./nowo.ts";
+import { test, WEB } from "./better.ts";
 
 test(
   "Raising Appearance contrast strengthens the open thread details toggle",
   WEB,
-  async ({ nowo, app, screen, browser }) => {
-    const project = await nowo.project("appearance-contrast");
-    const thread = await nowo.thread({
+  async ({ better, app, screen, browser }) => {
+    const project = await better.project("appearance-contrast");
+    const thread = await better.thread({
       project,
       title: "Panel contrast",
       messages: ["Hello"],
@@ -30,15 +30,15 @@ test(
     };
 
     await browser.emulateMedia({ colorScheme: "dark" });
-    await nowo.open(thread);
+    await better.open(thread);
     const background100 = await readPressedBackground();
     await app.screenshot("contrast-100");
 
-    await nowo.open("/settings/appearance");
+    await better.open("/settings/appearance");
     await screen.getByRole("slider", "Contrast", { exact: true }).press("End");
     await screen.getByText("200%", { exact: true }).waitFor();
 
-    await nowo.open(thread);
+    await better.open(thread);
     const background200 = await readPressedBackground();
     await app.screenshot("contrast-200");
     expect(background200).not.toBe(background100);

@@ -3,8 +3,8 @@ import {
   fetchRemoteSessionState,
   RemoteEnvironmentAuthUndeclaredStatusError,
   type RemoteEnvironmentAuthError,
-} from "@nowo-code-xd/client-runtime/authorization";
-import { fetchRemoteEnvironmentDescriptor } from "@nowo-code-xd/client-runtime/environment";
+} from "@better-code/client-runtime/authorization";
+import { fetchRemoteEnvironmentDescriptor } from "@better-code/client-runtime/environment";
 import {
   EnvironmentAuthInvalidError,
   DesktopDiscoveredSshHostSchema,
@@ -23,9 +23,9 @@ import {
   EnvironmentScopeRequiredError,
   AuthAccessTokenResult,
   AuthSessionState,
-} from "@nowo-code-xd/contracts";
-import { SshHttpBridgeError } from "@nowo-code-xd/ssh/errors";
-import { resolveLoopbackSshHttpBaseUrl } from "@nowo-code-xd/ssh/tunnel";
+} from "@better-code/contracts";
+import { SshHttpBridgeError } from "@better-code/ssh/errors";
+import { resolveLoopbackSshHttpBaseUrl } from "@better-code/ssh/tunnel";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Electron from "electron";

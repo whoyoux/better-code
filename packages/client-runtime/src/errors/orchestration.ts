@@ -1,4 +1,4 @@
-import { OrchestrationDispatchCommandError } from "@nowo-code-xd/contracts";
+import { OrchestrationDispatchCommandError } from "@better-code/contracts";
 import * as Schema from "effect/Schema";
 
 const isOrchestrationDispatchCommandError = Schema.is(OrchestrationDispatchCommandError);

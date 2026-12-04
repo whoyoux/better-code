@@ -9,13 +9,13 @@ import {
   type WorkspaceListFoldersResult,
   type WorkspaceScanFoldersInput,
   type WorkspaceScanFoldersResult,
-} from "@nowo-code-xd/contracts";
-import { expandHomePath } from "@nowo-code-xd/provider-core/server/pathExpansion";
-import { splitsSurrogatePair } from "@nowo-code-xd/shared/assistantCitations";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
-import { fromLenientJson } from "@nowo-code-xd/shared/schemaJson";
-import { NOWO_PROJECT_FILE_NAME } from "@nowo-code-xd/contracts";
-import { parseNowoProjectFile } from "@nowo-code-xd/shared/nowoProjectFile";
+} from "@better-code/contracts";
+import { expandHomePath } from "@better-code/provider-core/server/pathExpansion";
+import { splitsSurrogatePair } from "@better-code/shared/assistantCitations";
+import * as HostProcess from "@better-code/shared/HostProcess";
+import { fromLenientJson } from "@better-code/shared/schemaJson";
+import { BETTER_PROJECT_FILE_NAME } from "@better-code/contracts";
+import { parseBetterProjectFile } from "@better-code/shared/betterProjectFile";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -76,7 +76,7 @@ export class WorkspaceFolders extends Context.Service<
       input: WorkspaceScanFoldersInput,
     ) => Effect.Effect<WorkspaceScanFoldersResult, WorkspaceFoldersError>;
   }
->()("nowo/workspace/WorkspaceFolders") {}
+>()("better-code/workspace/WorkspaceFolders") {}
 
 const DETECTION_CONCURRENCY = 8;
 // What `ProjectTrackedFolder.name` allows.
@@ -331,7 +331,7 @@ const scanFolders = Effect.fn("WorkspaceFolders.scan")(function* (
 
 /**
  * The repositories inside a project folder, read from disk: the ones a scan finds there, less
- * those the project's `nowocodexd.json` leaves out. A folder outside it is never found this way, since
+ * those the project's `bettercode.json` leaves out. A folder outside it is never found this way, since
  * tracking one grants agents a place they could not reach before.
  */
 export const discoverFolders = Effect.fn("WorkspaceFolders.discover")(function* (
@@ -342,9 +342,9 @@ export const discoverFolders = Effect.fn("WorkspaceFolders.discover")(function* 
   const { realPath, ownsHistory } = yield* folderProbes;
   const root = path.resolve(expandHomePath(workspaceRoot.trim(), yield* HostProcess.HomeDirectory));
   const ignored = (
-    parseNowoProjectFile(
+    parseBetterProjectFile(
       yield* fileSystem
-        .readFileString(path.join(root, NOWO_PROJECT_FILE_NAME))
+        .readFileString(path.join(root, BETTER_PROJECT_FILE_NAME))
         .pipe(Effect.orElseSucceed(() => "")),
     )?.ignoreRepositories ?? []
   ).map((entry) => path.resolve(root, entry));

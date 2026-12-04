@@ -1,8 +1,8 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { ProviderDriverKind } from "@nowo-code-xd/contracts";
-import * as IdAllocator from "@nowo-code-xd/provider-core/server/IdAllocator";
-import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
+import { ProviderDriverKind } from "@better-code/contracts";
+import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";

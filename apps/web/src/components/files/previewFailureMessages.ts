@@ -1,6 +1,6 @@
-import { errorDisplayMessage } from "@nowo-code-xd/client-runtime/errors";
-import { isZipError } from "@nowo-code-xd/client-runtime/zip/error";
-import { ZIP_ERROR_MESSAGES } from "@nowo-code-xd/client-runtime/zip/error-messages";
+import { errorDisplayMessage } from "@better-code/client-runtime/errors";
+import { isZipError } from "@better-code/client-runtime/zip/error";
+import { ZIP_ERROR_MESSAGES } from "@better-code/client-runtime/zip/error-messages";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "~/i18n/messages";

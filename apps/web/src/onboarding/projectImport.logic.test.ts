@@ -2,7 +2,7 @@ import {
   EnvironmentId,
   ProjectId,
   type AgentSessionProjectCandidate,
-} from "@nowo-code-xd/contracts";
+} from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -77,18 +77,18 @@ describe("partitionOnboardingProjects", () => {
 
 describe("groupOnboardingProjects", () => {
   it("groups clones by origin, keeps local repos separate, and folds non-git folders away", () => {
-    const main = candidate("/code/nowocodexd", {
-      git: github("whoyoux/nowo-code-xd"),
+    const main = candidate("/code/bettercode", {
+      git: github("whoyoux/better-code"),
       threadCount: 79,
       lastActiveAt: "2026-08-21T12:00:00.000Z",
     });
-    const clone = candidate("/code/clones/nowocodexd-2", {
-      git: github("whoyoux/nowo-code-xd"),
+    const clone = candidate("/code/clones/bettercode-2", {
+      git: github("whoyoux/better-code"),
       threadCount: 13,
       lastActiveAt: "2026-08-10T12:00:00.000Z",
     });
     const older = candidate("/code/fleet", {
-      git: github("nowodotgg/fleet"),
+      git: github("betterdotgg/fleet"),
       threadCount: 295,
       lastActiveAt: "2026-08-22T00:00:00.000Z",
     });
@@ -107,14 +107,14 @@ describe("groupOnboardingProjects", () => {
       })),
     ).toEqual([
       {
-        label: "nowodotgg/fleet",
+        label: "betterdotgg/fleet",
         paths: ["/code/fleet"],
         threadCount: 295,
         lastActiveAt: "2026-08-22T00:00:00.000Z",
       },
       {
-        label: "whoyoux/nowo-code-xd",
-        paths: ["/code/nowocodexd", "/code/clones/nowocodexd-2"],
+        label: "whoyoux/better-code",
+        paths: ["/code/bettercode", "/code/clones/bettercode-2"],
         threadCount: 92,
         lastActiveAt: "2026-08-21T12:00:00.000Z",
       },

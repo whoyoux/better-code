@@ -1,6 +1,6 @@
-import type { UsageProviderKind } from "@nowo-code-xd/contracts";
+import type { UsageProviderKind } from "@better-code/contracts";
 
-import { PROVIDER_DISPLAY_NAMES, ProviderDriverKind } from "@nowo-code-xd/contracts";
+import { PROVIDER_DISPLAY_NAMES, ProviderDriverKind } from "@better-code/contracts";
 
 import type { UsageMetric } from "./usageShortcuts";
 

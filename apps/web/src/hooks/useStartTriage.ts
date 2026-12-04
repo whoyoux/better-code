@@ -1,11 +1,11 @@
-import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
-import { scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
+import { thrownErrorMessage } from "@better-code/client-runtime/errors";
+import { scopeProjectRef } from "@better-code/client-runtime/environment";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@nowo-code-xd/client-runtime/state/runtime";
-import type { EnvironmentId } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/state/runtime";
+import type { EnvironmentId } from "@better-code/contracts";
 import { useRouter } from "@tanstack/react-router";
 import { msg } from "gt-react";
 
@@ -19,7 +19,7 @@ import { writeTextToClipboard } from "./useCopyToClipboard";
 import { useNewThreadHandler } from "./useHandleNewThread";
 import { useScratchProject } from "./useScratchProject";
 
-export const TRIAGE_CLI_COMMAND = "npx nowo triage";
+export const TRIAGE_CLI_COMMAND = "npx better triage";
 
 const copyTriageCliCommand = () =>
   writeTextToClipboard(TRIAGE_CLI_COMMAND, {
@@ -34,7 +34,7 @@ const copyTriageCliCommand = () =>
   );
 
 /**
- * In-app `nowo triage`: the server writes the session files and starts cloning
+ * In-app `better triage`: the server writes the session files and starts cloning
  * the matching source, then a No project draft opens with the playbook linked.
  * The draft hero explains the rest; the user picks a provider and describes
  * the problem.
@@ -86,7 +86,7 @@ export function useStartTriage() {
     // A null result means the user went elsewhere; only a throw is a failure.
     await handleNewThread(scopeProjectRef(project.value.environmentId, project.value.id), {
       prompt: prepared.value.prompt,
-    }).catch(() => fail(m(msg("Nowo Code could not open a new thread."))));
+    }).catch(() => fail(m(msg("Better Code could not open a new thread."))));
   };
 
   return async (environmentId: EnvironmentId) => {

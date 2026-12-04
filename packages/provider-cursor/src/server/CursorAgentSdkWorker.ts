@@ -1,4 +1,4 @@
-import { stripAppImageRuntimeEnv } from "@nowo-code-xd/shared/appImageRuntimeEnv";
+import { stripAppImageRuntimeEnv } from "@better-code/shared/appImageRuntimeEnv";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";

@@ -1,11 +1,11 @@
 /// <reference lib="dom" />
-import { WS_METHODS, type ServerSettings } from "@nowo-code-xd/contracts";
+import { WS_METHODS, type ServerSettings } from "@better-code/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./better.ts";
 
 function matchingActions(settings: ServerSettings) {
   return Object.values(settings.projectSettingsOverrides)
@@ -17,7 +17,7 @@ const readConfig = (origin: string) =>
   runPromise(
     Effect.scoped(
       Effect.gen(function* () {
-        const client = yield* rpcClient(NOWO_HOME, origin);
+        const client = yield* rpcClient(BETTER_HOME, origin);
         return yield* client[WS_METHODS.serverGetConfig]({});
       }),
     ),
@@ -26,9 +26,9 @@ const readConfig = (origin: string) =>
 test(
   "Retrying a shortcut file error saves the shortcut for the original action",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
-    const thread = await nowo.thread({ project, title: "Project work", messages: ["Start"] });
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
+    const thread = await better.thread({ project, title: "Project work", messages: ["Start"] });
     const origin = app.baseUrl ?? "";
     const { keybindingsConfigPath } = await readConfig(origin);
     const original = await runPromise(
@@ -42,7 +42,7 @@ test(
       );
 
     await browser.setViewport({ width: 1920, height: 1000 });
-    await nowo.open(thread);
+    await better.open(thread);
     await screen.getByRole("button", "Add project script", { exact: true }).tap();
     await browser.locator("#script-name").fill("Run smoke checks");
     await browser.locator("#script-command").fill("echo checks");

@@ -1,6 +1,6 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import type { DesktopUpdateState } from "@nowo-code-xd/contracts";
+import type { DesktopUpdateState } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as PlatformError from "effect/PlatformError";
@@ -190,7 +190,7 @@ export function makeHarness(options: UpdatesHarnessOptions = {}) {
 
   const layerEnvironment = DesktopEnvironment.layer({
     dirname: "/repo/apps/desktop/src",
-    homeDirectory: `/tmp/nowo-desktop-updates-home-${process.pid}`,
+    homeDirectory: `/tmp/better-desktop-updates-home-${process.pid}`,
     platform: options.platform ?? "darwin",
     processArch: "x64",
     appVersion: options.appVersion ?? "1.2.3",
@@ -203,9 +203,9 @@ export function makeHarness(options: UpdatesHarnessOptions = {}) {
       Layer.mergeAll(
         NodeServices.layer,
         DesktopConfig.layerTest({
-          NOWOCODEXD_HOME: `/tmp/nowo-desktop-updates-test-${process.pid}`,
-          NOWOCODEXD_DESKTOP_MOCK_UPDATES: "true",
-          NOWOCODEXD_DESKTOP_MOCK_UPDATE_SERVER_PORT: "4141",
+          BETTERCODE_HOME: `/tmp/better-desktop-updates-test-${process.pid}`,
+          BETTERCODE_DESKTOP_MOCK_UPDATES: "true",
+          BETTERCODE_DESKTOP_MOCK_UPDATE_SERVER_PORT: "4141",
           ...options.env,
         }),
       ),
@@ -313,9 +313,9 @@ export function makeHarness(options: UpdatesHarnessOptions = {}) {
     Layer.provideMerge(layerSettings),
     Layer.provideMerge(
       DesktopConfig.layerTest({
-        NOWOCODEXD_HOME: `/tmp/nowo-desktop-updates-test-${process.pid}`,
-        NOWOCODEXD_DESKTOP_MOCK_UPDATES: "true",
-        NOWOCODEXD_DESKTOP_MOCK_UPDATE_SERVER_PORT: "4141",
+        BETTERCODE_HOME: `/tmp/better-desktop-updates-test-${process.pid}`,
+        BETTERCODE_DESKTOP_MOCK_UPDATES: "true",
+        BETTERCODE_DESKTOP_MOCK_UPDATE_SERVER_PORT: "4141",
         ...options.env,
       }),
     ),

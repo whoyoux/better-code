@@ -1,5 +1,5 @@
-import type { ModelSelection, ProviderInstanceId, RuntimeMode } from "@nowo-code-xd/contracts";
-import { createModelSelection } from "@nowo-code-xd/shared/model";
+import type { ModelSelection, ProviderInstanceId, RuntimeMode } from "@better-code/contracts";
+import { createModelSelection } from "@better-code/shared/model";
 import { T, useGT, useMessages } from "gt-react";
 import { type ComponentProps, memo, use, useId, useRef, useState } from "react";
 

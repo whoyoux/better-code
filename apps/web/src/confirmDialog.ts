@@ -1,4 +1,4 @@
-import type { ConfirmDialogOptions, ConfirmDialogVariant } from "@nowo-code-xd/contracts";
+import type { ConfirmDialogOptions, ConfirmDialogVariant } from "@better-code/contracts";
 
 export type ConfirmDialogState =
   | { readonly status: "idle" }

@@ -2,8 +2,8 @@ import {
   BearerConnectionTarget,
   RelayConnectionTarget,
   SshConnectionTarget,
-} from "@nowo-code-xd/client-runtime/connection";
-import { EnvironmentId } from "@nowo-code-xd/contracts";
+} from "@better-code/client-runtime/connection";
+import { EnvironmentId } from "@better-code/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { folderDropTarget } from "./folderDrop";
@@ -82,7 +82,7 @@ describe("folderDropTarget", () => {
         ...thinClient,
         connection: {
           target: new RelayConnectionTarget(base),
-          httpBaseUrl: "https://relay.nowocodexd.invalid",
+          httpBaseUrl: "https://relay.bettercode.invalid",
         },
       },
       "remote",

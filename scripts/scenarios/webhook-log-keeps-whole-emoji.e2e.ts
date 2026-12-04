@@ -1,17 +1,17 @@
-import { ProjectSnapshot, ProviderInstanceId } from "@nowo-code-xd/contracts";
+import { ProjectSnapshot, ProviderInstanceId } from "@better-code/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import { FetchHttpClient, HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
-import { NOWO_HOME } from "../e2e.config.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./nowo.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./better.ts";
 
 const PROMPT_LOG_LIMIT = 64 * 1024;
 const FRAME_OPEN = "<webhook-data-000000000000>".length;
 
 const deliverStraddlingEmoji = Effect.fn("scenario.deliverStraddlingEmoji")(
   function* (origin: string) {
-    const issued = yield* makeState(NOWO_HOME).cli(["auth", "session", "issue", "--token-only"]);
+    const issued = yield* makeState(BETTER_HOME).cli(["auth", "session", "issue", "--token-only"]);
     const { projects } = yield* HttpClient.execute(
       HttpClientRequest.get(`${origin}/api/projects`).pipe(
         HttpClientRequest.bearerToken(issued.stdout.trim()),
@@ -20,7 +20,7 @@ const deliverStraddlingEmoji = Effect.fn("scenario.deliverStraddlingEmoji")(
       Effect.flatMap(HttpClientResponse.filterStatusOk),
       Effect.flatMap(HttpClientResponse.schemaBodyJson(ProjectSnapshot)),
     );
-    const client = yield* rpcClient(NOWO_HOME, origin);
+    const client = yield* rpcClient(BETTER_HOME, origin);
     const { task } = yield* client["scheduledTasks.upsert"]({
       title: "Webhook log",
       prompt: "{{body.text}}",
@@ -47,11 +47,11 @@ const deliverStraddlingEmoji = Effect.fn("scenario.deliverStraddlingEmoji")(
 test(
   "A long webhook prompt in the delivery log does not end in a broken character",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    await nowo.project("webhook-log");
+  async ({ better, app, browser, screen }) => {
+    await better.project("webhook-log");
     await runPromise(deliverStraddlingEmoji(app.baseUrl ?? ""));
 
-    await nowo.open("/settings/scheduled-tasks");
+    await better.open("/settings/scheduled-tasks");
     await screen.getByRole("button", "Actions for Webhook log").tap();
     await screen.getByRole("menuitem", "Deliveries").tap();
     const dialog = screen.getByRole("dialog");

@@ -1,18 +1,18 @@
-import { scopedThreadKey, scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@better-code/client-runtime/environment";
 import { findForMessageMatch, openThreadFindOnQuery } from "./chat/threadFindStore";
 import {
   claimThreadOpen,
   nextShownOrder,
   type EnvironmentThreadSearchMatch,
   type ShownOrder,
-} from "@nowo-code-xd/client-runtime/state/thread-search";
+} from "@better-code/client-runtime/state/thread-search";
 import {
   foldSearchQuery,
   PALETTE_MESSAGE_LIMIT,
   pickedQuery,
   rankMessageMatches,
-} from "@nowo-code-xd/shared/paletteSearch";
-import type { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
+} from "@better-code/shared/paletteSearch";
+import type { EnvironmentId, ThreadId } from "@better-code/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigate } from "@tanstack/react-router";
 import { MessageSquareIcon } from "lucide-react";

@@ -1,22 +1,22 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { environmentId, runPromise, test, WEB } from "./nowo.ts";
+import { environmentId, runPromise, test, WEB } from "./better.ts";
 
 test(
   "A thread link pasted after a list code example becomes a chip",
   WEB,
-  async ({ nowo, app, browser, screen }) => {
-    const project = await nowo.project("demo");
-    const source = await nowo.thread({
+  async ({ better, app, browser, screen }) => {
+    const project = await better.project("demo");
+    const source = await better.thread({
       project,
       title: "Release checklist",
       messages: ["Checklist"],
     });
-    const target = await nowo.thread({ project, title: "Release notes", messages: ["Notes"] });
+    const target = await better.thread({ project, title: "Release notes", messages: ["Notes"] });
     const environment = await runPromise(environmentId(app.baseUrl ?? ""));
-    const href = `https://app.nowocodexd.invalid/threads/${environment}/${encodeURIComponent(source.threadId)}`;
-    await nowo.open(target);
+    const href = `https://app.bettercode.invalid/threads/${environment}/${encodeURIComponent(source.threadId)}`;
+    await better.open(target);
     await screen.getByRole("textbox").tap();
 
     await browser.evaluate((text) => {
