@@ -115,29 +115,14 @@ const resolveDesktopServerExposure = (input: {
   const localHttpUrl = `http://${DESKTOP_LOOPBACK_HOST}:${input.port}`;
   const localWsUrl = `ws://${DESKTOP_LOOPBACK_HOST}:${input.port}`;
 
-  if (input.mode === "local-only") {
-    return {
-      mode: input.mode,
-      bindHost: DESKTOP_LOOPBACK_HOST,
-      localHttpUrl,
-      localWsUrl,
-      endpointUrl: null,
-      advertisedHost: null,
-    };
-  }
-
-  const advertisedHost = resolveLanAdvertisedHost(
-    input.networkInterfaces,
-    input.advertisedHostOverride,
-  );
-
+  // Nowo Code is local only: the server always binds to loopback, whatever mode was saved.
   return {
-    mode: input.mode,
-    bindHost: DESKTOP_LAN_BIND_HOST,
+    mode: "local-only",
+    bindHost: DESKTOP_LOOPBACK_HOST,
     localHttpUrl,
     localWsUrl,
-    endpointUrl: advertisedHost ? `http://${advertisedHost}:${input.port}` : null,
-    advertisedHost,
+    endpointUrl: null,
+    advertisedHost: null,
   };
 };
 
