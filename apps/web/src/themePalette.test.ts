@@ -25,7 +25,7 @@ import {
   resolveDesktopTheme,
   resolveThemeAppearance,
   serializeThemeFile,
-  BETTER_CHAT_THEME,
+  ROSE_THEME,
   GROVE_THEME,
   updateCustomTheme,
   updateThemeColorFamily,
@@ -300,11 +300,11 @@ describe("theme files", () => {
       canvas: canonical("#101827"),
       text: canonical("#eef5ff"),
     });
-    expect(getThemeModes(BETTER_CHAT_THEME)).toEqual(["light", "dark"]);
-    expect(resolveThemeAppearance(BETTER_CHAT_THEME.id, true, true)).toBe("dark");
-    expect(resolveDesktopTheme(BETTER_CHAT_THEME.id, true)).toBe("system");
-    expect(resolveThemeAppearance(BETTER_CHAT_THEME.id, false, false, "dark")).toBe("dark");
-    expect(resolveDesktopTheme(BETTER_CHAT_THEME.id, false, "dark")).toBe("dark");
+    expect(getThemeModes(ROSE_THEME)).toEqual(["light", "dark"]);
+    expect(resolveThemeAppearance(ROSE_THEME.id, true, true)).toBe("dark");
+    expect(resolveDesktopTheme(ROSE_THEME.id, true)).toBe("system");
+    expect(resolveThemeAppearance(ROSE_THEME.id, false, false, "dark")).toBe("dark");
+    expect(resolveDesktopTheme(ROSE_THEME.id, false, "dark")).toBe("dark");
     expect(JSON.parse(serializeThemeFile(theme)).variants.dark).toMatchObject({
       canvas: canonical("#101827"),
       text: canonical("#eef5ff"),

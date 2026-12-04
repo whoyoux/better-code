@@ -13,7 +13,7 @@ import {
   GROVE_THEME,
   IRIS_THEME,
   OCEAN_THEME,
-  BETTER_CHAT_THEME,
+  ROSE_THEME,
   BETTER_CODE_LIGHT_THEME_COLORS,
   BETTER_CODE_DARK_THEME_COLORS,
   RESERVED_THEME_IDS,
@@ -37,10 +37,10 @@ import { applyThemeBackground } from "./themeBackground";
 import { applyThemeCss } from "./themeCss";
 import { themeServerEnvironmentThemesAtom } from "./state/server";
 
-export { EMBER_THEME, GROVE_THEME, IRIS_THEME, OCEAN_THEME, BETTER_CHAT_THEME, THEME_COLOR_ROLES };
+export { EMBER_THEME, GROVE_THEME, IRIS_THEME, OCEAN_THEME, ROSE_THEME, THEME_COLOR_ROLES };
 export type { ThemeAppearance, ThemeColorRole, ThemeColors, ThemeDefinition, ThemeVariants };
 
-const BETTER_CHAT_THEME_ID = "better-chat" as const;
+const ROSE_THEME_ID = "rose" as const;
 const GROVE_THEME_ID = "grove" as const;
 const OCEAN_THEME_ID = "ocean" as const;
 const EMBER_THEME_ID = "ember" as const;
@@ -52,7 +52,7 @@ export const THEME_APPEARANCE_MODE_STORAGE_KEY = "bettercode:theme-appearance-mo
 export const THEME_HALVES_STORAGE_KEY = "bettercode:theme-halves:v1";
 export const ENVIRONMENT_THEMES_STORAGE_KEY = "bettercode:environment-themes:v1";
 
-const LEGACY_BETTER_CHAT_DARK_THEME_ID = "better-chat-dark";
+const LEGACY_ROSE_DARK_THEME_ID = "rose-dark";
 
 export const ThemePreference = Schema.String;
 export type ThemePreference = typeof ThemePreference.Type;
@@ -457,7 +457,7 @@ export function subscribeToCustomThemes(listener: () => void): () => void {
 }
 
 const LEGACY_THEME_ID_ALIASES: Readonly<Record<string, string>> = {
-  [LEGACY_BETTER_CHAT_DARK_THEME_ID]: BETTER_CHAT_THEME_ID,
+  [LEGACY_ROSE_DARK_THEME_ID]: ROSE_THEME_ID,
   "better-grove": GROVE_THEME_ID,
   "better-ocean": OCEAN_THEME_ID,
   "better-ember": EMBER_THEME_ID,
@@ -471,7 +471,7 @@ function normalizeThemeId(themeId: string): string {
 }
 
 export function canonicalThemePreference(theme: string): string {
-  return theme === LEGACY_BETTER_CHAT_DARK_THEME_ID ? theme : normalizeThemeId(theme);
+  return theme === LEGACY_ROSE_DARK_THEME_ID ? theme : normalizeThemeId(theme);
 }
 
 function themeIdFromPreference(theme: ThemePreference): string {
@@ -479,7 +479,7 @@ function themeIdFromPreference(theme: ThemePreference): string {
 }
 
 function legacyThemeMode(theme: ThemePreference): ThemeAppearance | null {
-  return theme === LEGACY_BETTER_CHAT_DARK_THEME_ID ? "dark" : null;
+  return theme === LEGACY_ROSE_DARK_THEME_ID ? "dark" : null;
 }
 
 export function getStandardThemeColors(appearance: ThemeAppearance): ThemeColors {
@@ -1073,7 +1073,7 @@ function standardMutedThemeText(
 }
 
 export function getDefaultThemeColors(appearance: ThemeAppearance): ThemeColors {
-  return appearance === "dark" ? BETTER_CHAT_THEME.variants!.dark! : BETTER_CHAT_THEME.colors;
+  return appearance === "dark" ? ROSE_THEME.variants!.dark! : ROSE_THEME.colors;
 }
 
 export function updateThemeColorFamily(

@@ -10,7 +10,7 @@ import {
   isKnownThemePreference,
   publishedThemeDefinitions,
   resolveThemeAppearance,
-  BETTER_CHAT_THEME,
+  ROSE_THEME,
   EMBER_THEME,
   GROVE_THEME,
   IRIS_THEME,
@@ -155,14 +155,14 @@ describe("index.html boot script", () => {
   }> = [
     { name: "no stored preference on a dark OS", storage: {}, prefersDark: true },
     {
-      name: "Better Chat follows a dark OS",
-      storage: { [THEME_STORAGE_KEY]: "better-chat", [THEME_FOLLOW_SYSTEM_STORAGE_KEY]: "true" },
+      name: "Rose follows a dark OS",
+      storage: { [THEME_STORAGE_KEY]: "rose", [THEME_FOLLOW_SYSTEM_STORAGE_KEY]: "true" },
       prefersDark: true,
     },
     {
-      name: "an explicit global dark mode applies to Better Chat",
+      name: "an explicit global dark mode applies to Rose",
       storage: {
-        [THEME_STORAGE_KEY]: "better-chat",
+        [THEME_STORAGE_KEY]: "rose",
         [THEME_APPEARANCE_MODE_STORAGE_KEY]: "dark",
         [THEME_FOLLOW_SYSTEM_STORAGE_KEY]: "false",
       },
@@ -194,8 +194,8 @@ describe("index.html boot script", () => {
       prefersDark: true,
     },
     {
-      name: "legacy better-chat-dark resolves to dark Better Chat",
-      storage: { [THEME_STORAGE_KEY]: "better-chat-dark" },
+      name: "legacy rose-dark resolves to dark Rose",
+      storage: { [THEME_STORAGE_KEY]: "rose-dark" },
       prefersDark: true,
     },
     {
@@ -310,7 +310,7 @@ describe("index.html boot script", () => {
   });
 
   it("keeps every built-in boot splash in sync with the real palettes", () => {
-    for (const theme of [BETTER_CHAT_THEME, GROVE_THEME, OCEAN_THEME, EMBER_THEME, IRIS_THEME]) {
+    for (const theme of [ROSE_THEME, GROVE_THEME, OCEAN_THEME, EMBER_THEME, IRIS_THEME]) {
       expect(theme.appearance).toBe("light");
       for (const mode of ["light", "dark"] as const) {
         const colors = getThemeColorsForMode(theme, mode);
@@ -335,7 +335,7 @@ describe("index.html boot script", () => {
 
   it("applies the matching half of an automatic mix to the splash", () => {
     const storage = {
-      [THEME_STORAGE_KEY]: "better-chat",
+      [THEME_STORAGE_KEY]: "rose",
       [THEME_APPEARANCE_MODE_STORAGE_KEY]: "system",
       "bettercode:theme-halves:v1": JSON.stringify({ dark: GROVE_THEME.id }),
     };
@@ -349,9 +349,9 @@ describe("index.html boot script", () => {
 
     const light = runBootScript({ storage, prefersDark: false });
     expect(light.isDark).toBe(false);
-    expect(light.themeId).toBe("better-chat");
+    expect(light.themeId).toBe("rose");
     expect(light.bootVariables["--boot-background"]).toBe(
-      getThemeColorsForMode(BETTER_CHAT_THEME, "light")!.canvas,
+      getThemeColorsForMode(ROSE_THEME, "light")!.canvas,
     );
   });
 

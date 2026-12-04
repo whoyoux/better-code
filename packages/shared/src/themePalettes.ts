@@ -1,4 +1,4 @@
-export const BUILT_IN_THEME_IDS = ["better-chat", "grove", "ocean", "ember", "iris"] as const;
+export const BUILT_IN_THEME_IDS = ["rose", "grove", "ocean", "ember", "iris"] as const;
 
 export const MOBILE_DEFAULT_THEME_ID = "better-code";
 
@@ -10,7 +10,7 @@ export const RESERVED_THEME_IDS: ReadonlySet<string> = new Set([
   "light",
   "dark",
   ...BUILT_IN_THEME_IDS,
-  "better-chat-dark",
+  "rose-dark",
   "better-grove",
   "better-ocean",
   "better-ember",
@@ -243,9 +243,9 @@ export const BETTER_CODE_DARK_THEME_COLORS: ThemeColors = {
   terminalScrollbarHover: "#363636",
 };
 
-export const BETTER_CHAT_THEME: ThemeDefinition = {
-  id: "better-chat",
-  label: "Better Chat",
+export const ROSE_THEME: ThemeDefinition = {
+  id: "rose",
+  label: "Rose",
   appearance: "light",
   colors: {
     canvas: "oklch(0.982446 0.010114 325.653)",
@@ -919,7 +919,7 @@ export const IRIS_THEME: ThemeDefinition = {
 };
 
 export const BUILT_IN_THEMES: ReadonlyArray<ThemeDefinition> = [
-  BETTER_CHAT_THEME,
+  ROSE_THEME,
   GROVE_THEME,
   OCEAN_THEME,
   EMBER_THEME,

@@ -22,7 +22,7 @@ import {
   type ThemeAppearance,
   type ThemeDefinition,
   type ThemeHalves,
-  BETTER_CHAT_THEME,
+  ROSE_THEME,
   EMBER_THEME,
   GROVE_THEME,
   IRIS_THEME,
@@ -56,7 +56,7 @@ import { ThemeWireframe } from "./ThemeWireframe";
 import { T, useGT, plural, part } from "gt-react";
 
 const MAINTAINER_THEMES: ReadonlyArray<ThemeDefinition> = [
-  BETTER_CHAT_THEME,
+  ROSE_THEME,
   GROVE_THEME,
   OCEAN_THEME,
   EMBER_THEME,
