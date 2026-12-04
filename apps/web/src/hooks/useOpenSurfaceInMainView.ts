@@ -2,7 +2,7 @@ import { scopeThreadRef } from "@better-code/client-runtime/environment";
 import type { ScopedThreadRef } from "@better-code/contracts";
 import { useNavigate } from "@tanstack/react-router";
 
-import { type LinkedThreadSurface, linkedThreadRouteParams } from "../linkedThreadSurface";
+import { type LinkedThreadSurface } from "../linkedThreadSurface";
 import { type ThreadSurface, useRightPanelStore } from "../rightPanelStore";
 import { buildThreadRouteParams } from "../threadRoutes";
 
@@ -15,13 +15,7 @@ export function useOpenSurfaceInMainView(panelRef: ScopedThreadRef | null) {
   return (surface: ThreadSurface | LinkedThreadSurface) => {
     if (panelRef === null) return;
     useRightPanelStore.getState().closeSurface(panelRef, surface.id);
-    if (surface.kind === "linked-thread") {
-      void navigate({
-        to: "/linked/$viaEnvironmentId/$linkedEnvironmentId/$linkedThreadId",
-        params: linkedThreadRouteParams(surface),
-      });
-      return;
-    }
+    if (surface.kind === "linked-thread") return;
     void navigate({
       to: "/$environmentId/$threadId",
       params: buildThreadRouteParams(scopeThreadRef(panelRef.environmentId, surface.threadId)),

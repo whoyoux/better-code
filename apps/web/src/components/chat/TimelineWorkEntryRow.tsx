@@ -207,15 +207,7 @@ export function ThreadReadLabel({
   const title = !linked ? (
     <span className="min-w-0 truncate">{label.title}</span>
   ) : label.useLinkedRoute || links.has(label.environmentId) ? (
-    <Link
-      {...linkProps}
-      to="/linked/$viaEnvironmentId/$linkedEnvironmentId/$linkedThreadId"
-      params={{
-        viaEnvironmentId: label.sourceEnvironmentId,
-        linkedEnvironmentId: label.environmentId,
-        linkedThreadId: label.threadId,
-      }}
-    />
+    <span className="min-w-0 truncate">{label.title}</span>
   ) : (
     <Link
       {...linkProps}

@@ -14,7 +14,6 @@ import type { LinkedThreadTarget } from "@better-code/client-runtime/linked-thre
 import type { useNavigate } from "@tanstack/react-router";
 
 import { getClientSettings } from "../hooks/useSettings";
-import { linkedThreadRouteParams } from "../linkedThreadSurface";
 import { rightPanelHostRef, useRightPanelStore } from "../rightPanelStore";
 
 /** Whether an event started in the side chat pane (`data-side-chat-pane`), which the main chat ignores. */
@@ -106,8 +105,5 @@ export function openLinkedThreadRead(input: {
     useRightPanelStore.getState().openLinkedThread(panelRef, target);
     return;
   }
-  void input.navigate({
-    to: "/linked/$viaEnvironmentId/$linkedEnvironmentId/$linkedThreadId",
-    params: linkedThreadRouteParams(target),
-  });
+  // Better Code has no other machines, so a linked thread has no page of its own to open.
 }

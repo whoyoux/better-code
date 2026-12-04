@@ -6,7 +6,7 @@ import { ComposerHandleContext } from "../../composerHandleContext";
 import type { SideChatParentPanel } from "../../lib/sideChatPane";
 import { useQuietThreadShell } from "../../state/entities";
 import { useEnvironmentShellHasSnapshot } from "../../state/shell";
-import { linkedThreadRouteParams, linkedThreadSurface } from "../../linkedThreadSurface";
+import { linkedThreadSurface } from "../../linkedThreadSurface";
 import { buildThreadRouteParams } from "../../threadRoutes";
 import ChatView from "../ChatView";
 import { BackgroundThreadContext } from "../chat/backgroundThread";
@@ -19,13 +19,8 @@ function useOpenThreadPage(): (
   viaEnvironmentId?: EnvironmentId,
 ) => void {
   const navigate = useNavigate();
-  return (threadRef, viaEnvironmentId) =>
-    void (viaEnvironmentId === undefined
-      ? navigate({ to: "/$environmentId/$threadId", params: buildThreadRouteParams(threadRef) })
-      : navigate({
-          to: "/linked/$viaEnvironmentId/$linkedEnvironmentId/$linkedThreadId",
-          params: linkedThreadRouteParams({ viaEnvironmentId, ...threadRef }),
-        }));
+  return (threadRef) =>
+    void navigate({ to: "/$environmentId/$threadId", params: buildThreadRouteParams(threadRef) });
 }
 
 /**

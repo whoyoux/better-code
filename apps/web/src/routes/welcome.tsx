@@ -1,4 +1,5 @@
-import { createFileRoute, redirect, useLocation, useNavigate } from "@tanstack/react-router";
+import { requireLocalServerAuth } from "../localAuthGate";
+import { createFileRoute, useLocation, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { EnvironmentId } from "@better-code/contracts";
 import * as Schema from "effect/Schema";
@@ -14,9 +15,7 @@ const decodeEnvironmentId = Schema.decodeOption(EnvironmentId);
 export const Route = createFileRoute("/welcome")({
   beforeLoad: ({ context }) => {
     const { authGateState } = context;
-    if (authGateState.status !== "authenticated" && authGateState.status !== "hosted-static") {
-      throw redirect({ to: "/pair", replace: true });
-    }
+    requireLocalServerAuth(authGateState);
   },
   component: WelcomeRouteView,
 });
