@@ -1,6 +1,6 @@
-import type { ChatAttachment } from "@t3tools/contracts";
-import { assistantCitationsToPlainText } from "@t3tools/shared/assistantCitations";
-import { isAttachmentOnlyBootstrapPrompt } from "@t3tools/shared/composerContextReferences";
+import type { ChatAttachment } from "@nowo-code-xd/contracts";
+import { assistantCitationsToPlainText } from "@nowo-code-xd/shared/assistantCitations";
+import { isAttachmentOnlyBootstrapPrompt } from "@nowo-code-xd/shared/composerContextReferences";
 
 export type ThreadTitleMessage = {
   readonly role: "user" | "assistant" | "system" | "reasoning";

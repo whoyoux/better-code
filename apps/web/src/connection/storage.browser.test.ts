@@ -1,6 +1,6 @@
-import { Persistence } from "@t3tools/client-runtime/platform";
-import { EnvironmentQueryStore } from "@t3tools/client-runtime/state/query-persistence";
-import { EnvironmentId } from "@t3tools/contracts";
+import { Persistence } from "@nowo-code-xd/client-runtime/platform";
+import { EnvironmentQueryStore } from "@nowo-code-xd/client-runtime/state/query-persistence";
+import { EnvironmentId } from "@nowo-code-xd/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

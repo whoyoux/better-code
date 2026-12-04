@@ -5,19 +5,19 @@ import {
   handoffRequestDisplay,
   type HandoffRequestItem,
   handoffRequestTarget,
-} from "@t3tools/client-runtime/handoff-request";
-import { linkRequestFailureMessage } from "@t3tools/client-runtime/link-request";
+} from "@nowo-code-xd/client-runtime/handoff-request";
+import { linkRequestFailureMessage } from "@nowo-code-xd/client-runtime/link-request";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@nowo-code-xd/client-runtime/state/runtime";
 import {
   AuthAccessWriteScope,
   type AuthMcpClientAccess,
   type EnvironmentId,
   type OrchestrationV2ProjectedTurnItem,
   type ProjectId,
-} from "@t3tools/contracts";
+} from "@nowo-code-xd/contracts";
 import * as Result from "effect/Result";
 import { T, msg, useGT, useMessages } from "gt-react";
 import { CheckIcon, LockIcon, MinusIcon, MonitorUpIcon } from "lucide-react";

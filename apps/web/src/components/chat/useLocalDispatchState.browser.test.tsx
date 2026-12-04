@@ -1,5 +1,5 @@
-import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts";
+import { scopedThreadKey, scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@nowo-code-xd/contracts";
 import { expect, it } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 

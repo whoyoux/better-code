@@ -1,4 +1,4 @@
-import type { PreviewAnnotationPayload } from "@t3tools/contracts";
+import type { PreviewAnnotationPayload } from "@nowo-code-xd/contracts";
 
 import { dataUrlToFile } from "./imageCompression";
 

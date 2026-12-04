@@ -1,11 +1,11 @@
-import type { ServerProviderUpdateRequiredModel } from "@t3tools/contracts";
-import * as ModelCatalog from "@t3tools/provider-core/server/ModelCatalog";
-import type { ServerProviderDraft } from "@t3tools/provider-core/server/snapshotProbe";
-import { codexModelFamily } from "@t3tools/shared/model";
-import { compareSemverVersions, parseSemver } from "@t3tools/shared/semver";
+import type { ServerProviderUpdateRequiredModel } from "@nowo-code-xd/contracts";
+import * as ModelCatalog from "@nowo-code-xd/provider-core/server/ModelCatalog";
+import type { ServerProviderDraft } from "@nowo-code-xd/provider-core/server/snapshotProbe";
+import { codexModelFamily } from "@nowo-code-xd/shared/model";
+import { compareSemverVersions, parseSemver } from "@nowo-code-xd/shared/semver";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { TrimmedNonEmptyString } from "@t3tools/contracts";
+import { TrimmedNonEmptyString } from "@nowo-code-xd/contracts";
 
 const CODEX_MATCHING: ModelCatalog.CatalogMatching = { family: codexModelFamily };
 

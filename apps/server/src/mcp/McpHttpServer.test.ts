@@ -17,7 +17,7 @@ import {
   ProviderInteractionMode,
   RuntimeMode,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@nowo-code-xd/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -64,7 +64,7 @@ import * as McpToolAccess from "./McpToolAccess.ts";
 import * as McpToolAccessTestkit from "./McpToolAccess.testkit.ts";
 import * as McpClientInput from "./McpClientInput.ts";
 import * as McpInvocationContext from "./McpInvocationContext.ts";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
+import * as McpProviderSessions from "@nowo-code-xd/provider-core/server/McpProviderSessions";
 import * as McpSessionRegistry from "./McpSessionRegistry.ts";
 import * as OrchestratorMcpService from "./OrchestratorMcpService.ts";
 import * as PreviewAutomationBroker from "./PreviewAutomationBroker.ts";
@@ -111,7 +111,9 @@ const layerTest = McpHttpServer.layerPreviewToolkit.pipe(
   Layer.provideMerge(McpHttpServer.layerInProcessMcpServer),
   Layer.provideMerge(McpToolAccessTestkit.liveThreadsLayer),
   Layer.provideMerge(PreviewAutomationBroker.layer),
-  Layer.provideMerge(ServerConfig.layerTest(process.cwd(), { prefix: "t3-mcp-http-server-test-" })),
+  Layer.provideMerge(
+    ServerConfig.layerTest(process.cwd(), { prefix: "nowo-mcp-http-server-test-" }),
+  ),
   Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
 );
 const layerPullRequestsTest = McpHttpServer.layerPullRequestsToolkit.pipe(
@@ -285,7 +287,7 @@ it.effect.each([
             }),
           ),
           Layer.provide(Layer.mock(ProjectService.ProjectService)({})),
-          Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-device-mcp-test-" })),
+          Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "nowo-device-mcp-test-" })),
           Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
         ),
       ),
@@ -311,14 +313,14 @@ it.effect("rejects a metadata-only response when the screenshot is saved", () =>
 const layerRecordingTools = (calls: Array<unknown>) => {
   const RecordingToolkit = Toolkit.make(
     OrchestratorToolkit.tools.delegate_task,
-    OrchestratorToolkit.tools.t3_thread_list,
-    OrchestratorToolkit.tools.t3_thread_read,
-    OrchestratorToolkit.tools.t3_thread_wait,
-    ProjectToolkit.tools.t3_project_list,
-    ProjectToolkit.tools.t3_project_update,
-    ThreadToolkit.tools.t3_queue,
-    PreviewControlsToolkit.tools.t3_preview_list,
-    ProjectToolkit.tools.t3_thread_launch,
+    OrchestratorToolkit.tools.nowo_thread_list,
+    OrchestratorToolkit.tools.nowo_thread_read,
+    OrchestratorToolkit.tools.nowo_thread_wait,
+    ProjectToolkit.tools.nowo_project_list,
+    ProjectToolkit.tools.nowo_project_update,
+    ThreadToolkit.tools.nowo_queue,
+    PreviewControlsToolkit.tools.nowo_preview_list,
+    ProjectToolkit.tools.nowo_thread_launch,
   );
   const record = McpToolAccess.reads((params: unknown) =>
     Effect.sync(() => calls.push(params)).pipe(
@@ -331,14 +333,14 @@ const layerRecordingTools = (calls: Array<unknown>) => {
     RecordingToolkit,
     McpToolAccess.toLayer(RecordingToolkit, {
       delegate_task: record,
-      t3_thread_list: record,
-      t3_thread_read: record,
-      t3_thread_wait: record,
-      t3_project_list: record,
-      t3_project_update: record,
-      t3_queue: record,
-      t3_preview_list: record,
-      t3_thread_launch: record,
+      nowo_thread_list: record,
+      nowo_thread_read: record,
+      nowo_thread_wait: record,
+      nowo_project_list: record,
+      nowo_project_update: record,
+      nowo_queue: record,
+      nowo_preview_list: record,
+      nowo_thread_launch: record,
     }),
   ).pipe(
     Layer.provideMerge(McpHttpServer.layerInProcessMcpServer),
@@ -357,7 +359,7 @@ const layerRecordingTools = (calls: Array<unknown>) => {
         Layer.mock(ServerSettings.ServerSettingsService)({}),
         Layer.mock(DocumentText.DocumentText)({}),
         Layer.mock(ProviderRegistry.ProviderRegistry)({}),
-        ServerConfig.layerTest(process.cwd(), { prefix: "t3-mcp-http-server-test-" }),
+        ServerConfig.layerTest(process.cwd(), { prefix: "nowo-mcp-http-server-test-" }),
         NodeCrypto.layer,
       ),
     ),
@@ -698,11 +700,11 @@ it.effect("decodes null optional arguments the way it decodes omitted ones", () 
   const calls: Array<unknown> = [];
   return Effect.gen(function* () {
     const thread = { threadId: "thread-null-arguments" };
-    yield* callTool("t3_thread_read", thread);
-    yield* callTool("t3_thread_read", { ...thread, afterPosition: null, view: null });
+    yield* callTool("nowo_thread_read", thread);
+    yield* callTool("nowo_thread_read", { ...thread, afterPosition: null, view: null });
     yield* callTool("delegate_task", { task: "Inspect", target: {} });
     yield* callTool("delegate_task", { task: "Inspect", title: null, target: { model: null } });
-    yield* callTool("t3_project_update", { projectId: "project-1", projectIcon: null });
+    yield* callTool("nowo_project_update", { projectId: "project-1", projectIcon: null });
 
     expect(calls).toHaveLength(5);
     expect(calls[1]).toEqual(calls[0]);
@@ -743,10 +745,10 @@ it.effect("rejects arguments a tool does not declare instead of dropping them", 
   const calls: Array<unknown> = [];
   return Effect.gen(function* () {
     const launch = yield* Effect.flip(
-      callTool("t3_thread_launch", { title: "Repro", scratch: true, prompt: "say hi" }),
+      callTool("nowo_thread_launch", { title: "Repro", scratch: true, prompt: "say hi" }),
     );
     const wait = yield* Effect.flip(
-      callTool("t3_thread_wait", { threadId: "thread-excess-arguments", timeout: 5_000 }),
+      callTool("nowo_thread_wait", { threadId: "thread-excess-arguments", timeout: 5_000 }),
     );
 
     expect(calls).toEqual([]);
@@ -757,11 +759,11 @@ it.effect("rejects arguments a tool does not declare instead of dropping them", 
 
 it.effect("records invalid_params for rejected arguments and notes it for feedback", () => {
   const recorded = Deferred.makeUnsafe<{ event: string; properties: object }>();
-  const WaitToolkit = Toolkit.make(OrchestratorToolkit.tools.t3_thread_wait);
+  const WaitToolkit = Toolkit.make(OrchestratorToolkit.tools.nowo_thread_wait);
   const layerWait = McpHttpServer.toolkitRegistration(
     WaitToolkit,
     McpToolAccess.toLayer(WaitToolkit, {
-      t3_thread_wait: McpToolAccess.reads(() => Effect.die("handler must not run")),
+      nowo_thread_wait: McpToolAccess.reads(() => Effect.die("handler must not run")),
     }),
   ).pipe(
     Layer.provideMerge(McpHttpServer.layerInProcessMcpServer),
@@ -785,14 +787,14 @@ it.effect("records invalid_params for rejected arguments and notes it for feedba
   return Effect.gen(function* () {
     const failures = yield* ToolFailures.ToolFailures;
     const error = yield* Effect.flip(
-      callTool("t3_thread_wait", { threadId: "thread-invalid-params", timeout: 5_000 }),
+      callTool("nowo_thread_wait", { threadId: "thread-invalid-params", timeout: 5_000 }),
     );
     expect(error).toBeInstanceOf(McpSchema.InvalidParams);
     expect(yield* Deferred.await(recorded)).toMatchObject({
       event: "mcp.tool.invoked",
-      properties: { tool: "t3_thread_wait", outcome: "error", errorCode: "invalid_params" },
+      properties: { tool: "nowo_thread_wait", outcome: "error", errorCode: "invalid_params" },
     });
-    expect(failures.latest(threadId, "t3_thread_wait", yield* Clock.currentTimeMillis)).toBe(
+    expect(failures.latest(threadId, "nowo_thread_wait", yield* Clock.currentTimeMillis)).toBe(
       "invalid_params",
     );
   }).pipe(Effect.provide(layerWait));
@@ -801,11 +803,11 @@ it.effect("records invalid_params for rejected arguments and notes it for feedba
 it.effect("records cancelled for interrupted tool calls without noting a tool failure", () => {
   const entered = Deferred.makeUnsafe<void>();
   const recorded = Deferred.makeUnsafe<{ event: string; properties: object }>();
-  const WaitToolkit = Toolkit.make(OrchestratorToolkit.tools.t3_thread_wait);
+  const WaitToolkit = Toolkit.make(OrchestratorToolkit.tools.nowo_thread_wait);
   const layerWait = McpHttpServer.toolkitRegistration(
     WaitToolkit,
     McpToolAccess.toLayer(WaitToolkit, {
-      t3_thread_wait: McpToolAccess.reads(() =>
+      nowo_thread_wait: McpToolAccess.reads(() =>
         Deferred.succeed(entered, undefined).pipe(Effect.andThen(Effect.never)),
       ),
     }),
@@ -831,16 +833,16 @@ it.effect("records cancelled for interrupted tool calls without noting a tool fa
   return Effect.gen(function* () {
     const failures = yield* ToolFailures.ToolFailures;
     const fiber = yield* Effect.forkChild(
-      callTool("t3_thread_wait", { threadId: "thread-interrupted" }),
+      callTool("nowo_thread_wait", { threadId: "thread-interrupted" }),
     );
     yield* Deferred.await(entered);
     yield* Fiber.interrupt(fiber);
     expect(yield* Deferred.await(recorded)).toMatchObject({
       event: "mcp.tool.invoked",
-      properties: { tool: "t3_thread_wait", outcome: "error", errorCode: "cancelled" },
+      properties: { tool: "nowo_thread_wait", outcome: "error", errorCode: "cancelled" },
     });
     expect(
-      failures.latest(threadId, "t3_thread_wait", yield* Clock.currentTimeMillis),
+      failures.latest(threadId, "nowo_thread_wait", yield* Clock.currentTimeMillis),
     ).toBeUndefined();
   }).pipe(Effect.provide(layerWait));
 });
@@ -849,7 +851,7 @@ it.effect("accepts a nested key the merged advertised schema shows", () => {
   const calls: Array<unknown> = [];
   return Effect.gen(function* () {
     yield* Effect.exit(
-      callTool("t3_thread_launch", {
+      callTool("nowo_thread_launch", {
         title: "Root",
         projectId: "project-1",
         message: "say hi",
@@ -862,25 +864,25 @@ it.effect("accepts a nested key the merged advertised schema shows", () => {
 });
 
 it.effect(
-  "clamps t3_thread_read page sizes above their maximum instead of rejecting the call",
+  "clamps nowo_thread_read page sizes above their maximum instead of rejecting the call",
   () => {
     const calls: Array<unknown> = [];
     return Effect.gen(function* () {
       const thread = { threadId: "thread-clamped-arguments" };
       // Codex never shows the model these bounds, so an over-large page must still read.
-      yield* callTool("t3_thread_read", {
+      yield* callTool("nowo_thread_read", {
         ...thread,
         limit: 150,
         runLimit: 80,
         maxCharsPerItem: 60_000,
       });
-      yield* callTool("t3_thread_read", {
+      yield* callTool("nowo_thread_read", {
         ...thread,
         limit: 100,
         runLimit: 50,
         maxCharsPerItem: 20_000,
       });
-      yield* callTool("t3_thread_read", { ...thread, limit: 7, runLimit: 1, maxCharsPerItem: 1 });
+      yield* callTool("nowo_thread_read", { ...thread, limit: 7, runLimit: 1, maxCharsPerItem: 1 });
 
       expect(calls).toEqual([
         { ...thread, limit: 100, runLimit: 50, maxCharsPerItem: 20_000 },
@@ -892,12 +894,12 @@ it.effect(
 );
 
 it.effect.each(["limit", "runLimit", "maxCharsPerItem"])(
-  "still rejects a t3_thread_read %s below its minimum",
+  "still rejects a nowo_thread_read %s below its minimum",
   (field) => {
     const calls: Array<unknown> = [];
     return Effect.gen(function* () {
       // Zero is a different request than one item, so it fails rather than answering another question.
-      const rejected = yield* callTool("t3_thread_read", {
+      const rejected = yield* callTool("nowo_thread_read", {
         threadId: "thread-below-minimum",
         [field]: 0,
       }).pipe(Effect.flip);
@@ -909,10 +911,10 @@ it.effect.each(["limit", "runLimit", "maxCharsPerItem"])(
 );
 
 const clampedListLimits = [
-  { tool: "t3_thread_list", input: { allProjects: true }, maximum: 100 },
-  { tool: "t3_project_list", input: {}, maximum: 100 },
-  { tool: "t3_queue", input: { action: "list" }, maximum: 100 },
-  { tool: "t3_preview_list", input: {}, maximum: 50 },
+  { tool: "nowo_thread_list", input: { allProjects: true }, maximum: 100 },
+  { tool: "nowo_project_list", input: {}, maximum: 100 },
+  { tool: "nowo_queue", input: { action: "list" }, maximum: 100 },
+  { tool: "nowo_preview_list", input: {}, maximum: 50 },
 ];
 
 it.effect.each(clampedListLimits)(
@@ -935,7 +937,7 @@ it("keeps cross-tool routing out of the delegate_task description", () => {
   const description = OrchestratorToolkit.tools.delegate_task.description ?? "";
   expect(description).toContain("Start one child agent with only `task`");
   // Review rounds, follow-ups, and polling are routed in the system text.
-  expect(description).not.toContain("t3_thread_send");
+  expect(description).not.toContain("nowo_thread_send");
   expect(description).not.toContain("Do not poll");
   expect(description).not.toContain("Prefer native");
 });
@@ -984,7 +986,7 @@ it.effect("bounds large ARIA trees without dropping every server locator", () =>
     Effect.gen(function* () {
       const accessibilityTree = Array.from(
         { length: 2_000 },
-        (_, index) => `- button "删除 ${index}" [ref=t3-snapshot-e${index}]`,
+        (_, index) => `- button "删除 ${index}" [ref=nowo-snapshot-e${index}]`,
       ).join("\n");
       const visibleText = Array.from({ length: 700 }, (_, index) => `Row ${index} value`).join(
         "\n",
@@ -1001,7 +1003,7 @@ it.effect("bounds large ARIA trees without dropping every server locator", () =>
         visibleText: string;
       };
       expect(metadata.visibleText.slice(0, 1_000)).toBe(visibleText.slice(0, 1_000));
-      expect(metadata.accessibilityTree).toContain("[ref=t3-snapshot-e0]");
+      expect(metadata.accessibilityTree).toContain("[ref=nowo-snapshot-e0]");
       expect(metadata.accessibilityTree.length).toBeLessThan(accessibilityTree.length);
       const body = result.content[1];
       expect(Buffer.byteLength(body?.type === "text" ? body.text : "", "utf8")).toBeLessThanOrEqual(
@@ -1098,7 +1100,7 @@ it.effect("bounds page text made of wide characters before dropping locators", (
     Effect.gen(function* () {
       const accessibilityTree = Array.from(
         { length: 20 },
-        (_, i) => `- button "Button ${i}" [ref=t3-1-e${i}]`,
+        (_, i) => `- button "Button ${i}" [ref=nowo-1-e${i}]`,
       ).join("\n");
       yield* serveSnapshots("mcp-wide-text-client", {
         ...snapshotResult,
@@ -1552,7 +1554,7 @@ it.effect("admits provider and OAuth client credentials and points only clients 
         ),
         Layer.provide(ServerHttp.layerBrowserApiCors),
         Layer.provide(
-          ServerConfig.layerTest(process.cwd(), { prefix: "t3-mcp-origin-test-" }).pipe(
+          ServerConfig.layerTest(process.cwd(), { prefix: "nowo-mcp-origin-test-" }).pipe(
             Layer.provide(NodeServices.layer),
           ),
         ),
@@ -1679,7 +1681,7 @@ it.effect("accepts case-insensitive MCP bearer schemes and diagnoses rejected cr
     Layer.provide(ServerSecretStore.layer),
     Layer.provide(ManagedPolicy.layerTest()),
     Layer.provideMerge(ServerEnvironment.layerIdentity),
-    Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-mcp-auth-header-test-" })),
+    Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "nowo-mcp-auth-header-test-" })),
     Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
   );
   return Effect.scoped(
@@ -1800,7 +1802,9 @@ it.effect("gives outside clients an upload URL on the origin their request reach
         Layer.provide(
           AssetSigner.layer.pipe(
             Layer.provideMerge(ServerSecretStore.layer),
-            Layer.provideMerge(ServerConfig.layerTest(process.cwd(), { prefix: "t3-mcp-upload-" })),
+            Layer.provideMerge(
+              ServerConfig.layerTest(process.cwd(), { prefix: "nowo-mcp-upload-" }),
+            ),
             Layer.provideMerge(DocumentText.layer),
             Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
           ),
@@ -1836,7 +1840,7 @@ it.effect("gives outside clients an upload URL on the origin their request reach
                 id: 2,
                 method: "tools/call",
                 params: {
-                  name: "t3_attachment_prepare_upload",
+                  name: "nowo_attachment_prepare_upload",
                   arguments: {
                     upload: {
                       type: "image",
@@ -2004,7 +2008,7 @@ it.effect("offers agent feedback tools only while the setting is on, to every cl
         capabilities: new Set(["orchestration"]),
         issuedAt: 1,
       };
-      // Any OAuth client can register under the label `t3 feedback` signs in with.
+      // Any OAuth client can register under the label `nowo feedback` signs in with.
       const cliScope: McpInvocationContext.McpInvocationScope = {
         environmentId,
         requestNamespace: "cliToken",
@@ -2090,29 +2094,29 @@ it.effect("offers agent feedback tools only while the setting is on, to every cl
       // Only provider sessions can search.
       const found = rpc("agentToken", "tools/call", {
         name: "tool_search",
-        arguments: { query: "t3_feedback feedback report" },
+        arguments: { query: "nowo_feedback feedback report" },
       }).pipe(
         Effect.map((body) => body.result?.structuredContent?.tools?.map((tool) => tool.name)),
       );
       const report = (token: string) =>
         rpc(token, "tools/call", {
-          name: "t3_feedback",
+          name: "nowo_feedback",
           arguments: { kind: "bug", subject: "", expected: "a", actual: "b", workaround: "" },
         });
 
       expect(yield* found).toEqual([]);
       for (const token of ["agentToken", "cliToken"]) {
         expect(yield* listed(token)).toEqual([]);
-        // `t3 feedback` turns exactly this answer into the Labs message.
+        // `nowo feedback` turns exactly this answer into the Labs message.
         expect(yield* report(token)).toMatchObject({
-          error: { code: -32602, message: "Tool 't3_feedback' not found" },
+          error: { code: -32602, message: "Tool 'nowo_feedback' not found" },
         });
       }
 
       yield* settings.updateSettings({ agentFeedback: { mode: "on-request" } });
-      expect(yield* found).toEqual(expect.arrayContaining(["t3_feedback"]));
+      expect(yield* found).toEqual(expect.arrayContaining(["nowo_feedback"]));
       for (const token of ["agentToken", "cliToken"]) {
-        expect(yield* listed(token)).toEqual(["t3_feedback"]);
+        expect(yield* listed(token)).toEqual(["nowo_feedback"]);
       }
     }),
   ).pipe(Effect.provide(NodeHttpServer.layerTest)),
@@ -2313,7 +2317,7 @@ it.effect("admits an MCP request while the thread's forge lookup has not answere
 );
 
 it.effect(
-  "narrows an OAuth client's modes to the T3-Mode-Limit it sends, and never widens them",
+  "narrows an OAuth client's modes to the Nowo-Mode-Limit it sends, and never widens them",
   () =>
     Effect.scoped(
       Effect.gen(function* () {
@@ -2322,7 +2326,7 @@ it.effect(
           environmentId,
           requestNamespace: "client:linked",
           thread: undefined,
-          client: { sessionId: "linked", label: "T3 Code · laptop", access: "auto" },
+          client: { sessionId: "linked", label: "Nowo Code · laptop", access: "auto" },
           capabilities: new Set(["orchestration"]),
           issuedAt: 1,
         };
@@ -2395,13 +2399,13 @@ it.effect(
             ]),
           ),
         );
-        /** Starts a thread as the client, with `limit` as T3-Mode-Limit; the HTTP status or the outcome. */
+        /** Starts a thread as the client, with `limit` as Nowo-Mode-Limit; the HTTP status or the outcome. */
         const start = (limit: string | undefined, args: Record<string, string> = {}) =>
           Effect.gen(function* () {
             const headers = {
               accept: "application/json, text/event-stream",
               authorization: `Bearer ${clientToken}`,
-              ...(limit === undefined ? {} : { "t3-mode-limit": limit }),
+              ...(limit === undefined ? {} : { "nowo-mode-limit": limit }),
             };
             const initialize = yield* httpClient.post("/mcp", {
               headers,
@@ -2567,7 +2571,7 @@ it.effect("lists optional tools to a deferring client only after tool_search loa
           }),
         ),
         Layer.provide(Layer.mock(ProjectService.ProjectService)({})),
-        Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-mcp-proxy-test-" })),
+        Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "nowo-mcp-proxy-test-" })),
         Layer.provide(
           Layer.mock(McpSessionRegistry.McpSessionRegistry)({
             resolve: (token) => Effect.succeed(scopes.get(token)),
@@ -2583,7 +2587,7 @@ it.effect("lists optional tools to a deferring client only after tool_search loa
           const headers = {
             accept: "application/json, text/event-stream",
             authorization: `Bearer ${token}`,
-            ...(exposure === undefined ? {} : { "t3-tool-exposure": exposure }),
+            ...(exposure === undefined ? {} : { "nowo-tool-exposure": exposure }),
           };
           const initialize = yield* httpClient.post("/mcp", {
             headers,

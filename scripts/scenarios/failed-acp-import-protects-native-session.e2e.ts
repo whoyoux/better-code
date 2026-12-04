@@ -1,12 +1,12 @@
 // @effect-diagnostics nodeBuiltinImport:off -- The scenario launches a local ACP fixture.
 import * as NodePath from "node:path";
 
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@nowo-code-xd/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { T3_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { NOWO_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./nowo.ts";
 
 const SESSION_TITLE = "Native session to recover";
 const ACP = `
@@ -39,14 +39,14 @@ createInterface({ input: process.stdin }).on("line", (line) => {
 `;
 
 test(
-  "A failed history import protects the native session once its T3 thread exists",
+  "A failed history import protects the native session once its Nowo thread exists",
   WEB,
-  async ({ t3, app, screen }) => {
+  async ({ nowo, app, screen }) => {
     const instanceId = ProviderInstanceId.make("scenario-failed-import-agent");
-    const project = await t3.project("demo", { "session-agent.mjs": ACP });
+    const project = await nowo.project("demo", { "session-agent.mjs": ACP });
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(T3_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(NOWO_HOME, app.baseUrl ?? "");
         yield* client["server.updateSettings"]({
           patch: {},
           providerInstanceMutation: {
@@ -67,7 +67,7 @@ test(
       }).pipe(Effect.scoped),
     );
 
-    await t3.open(`/settings/providers?instanceId=${instanceId}`);
+    await nowo.open(`/settings/providers?instanceId=${instanceId}`);
     await screen.getByRole("button", "List sessions", { exact: true }).tap({ timeout: 60_000 });
     await screen.getByText(SESSION_TITLE, { exact: true }).waitFor();
     const remove = screen.getByRole("button", "Delete", { exact: true });

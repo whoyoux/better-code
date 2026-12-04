@@ -1,4 +1,4 @@
-import { resolvePathLinkTarget } from "@t3tools/shared/fileLinks";
+import { resolvePathLinkTarget } from "@nowo-code-xd/shared/fileLinks";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

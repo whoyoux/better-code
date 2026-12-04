@@ -2,14 +2,14 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   createEnvironmentSessionAtoms,
   sessionDeniesScope,
-} from "@t3tools/client-runtime/state/session";
+} from "@nowo-code-xd/client-runtime/state/session";
 import {
   type AuthEnvironmentScope,
   type AuthSessionState,
   AuthRelayConfigureScope,
   type EnvironmentId,
   sessionGrantsScope,
-} from "@t3tools/contracts";
+} from "@nowo-code-xd/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 

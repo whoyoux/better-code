@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vite-plus/test";
-import { EnvironmentId, MessageId, ThreadId } from "@t3tools/contracts";
-import { serializeAssistantCitation } from "@t3tools/shared/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId } from "@nowo-code-xd/contracts";
+import { serializeAssistantCitation } from "@nowo-code-xd/shared/assistantCitations";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   formatComposerContextReference,
   toComposerContextId,
-} from "@t3tools/shared/composerContextReferences";
+} from "@nowo-code-xd/shared/composerContextReferences";
 
 import { deriveTimelineMinimapItems, resolveTimelineMinimapPreview } from "./timelineMinimapItems";
 
@@ -46,7 +46,7 @@ describe("resolveTimelineMinimapPreview", () => {
       rowIndex: 0,
       userText: null,
       assistantText:
-        "Started <t3-thread://v2/env-1/thread-1> and [Fix CI](t3-thread://v2/env-1/t2).",
+        "Started <nowo-thread://v2/env-1/thread-1> and [Fix CI](nowo-thread://v2/env-1/t2).",
     });
     expect(preview?.assistantText).toBe("Started a thread and Fix CI.");
   });
@@ -125,7 +125,7 @@ describe("resolveTimelineMinimapPreview", () => {
       id: "turn-1",
       rowIndex: 0,
       userText:
-        "Fix <Button> focus and Promise<string> handling in <t3-thread://v2/env-1/thread-1>",
+        "Fix <Button> focus and Promise<string> handling in <nowo-thread://v2/env-1/thread-1>",
       assistantText: null,
     });
     expect(preview?.userText).toBe("Fix <Button> focus and Promise<string> handling in a thread");

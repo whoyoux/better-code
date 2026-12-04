@@ -13,12 +13,12 @@ import {
   type WorkflowRunSubject,
   type WorkflowStep,
   type WorkflowSummary,
-} from "@t3tools/contracts";
+} from "@nowo-code-xd/contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { markdownLinkDestinationScanner } from "@t3tools/shared/markdownLinks";
-import { formatDuration } from "@t3tools/shared/orchestrationTimingCopy";
-import { parseUrl } from "@t3tools/shared/url";
+import { markdownLinkDestinationScanner } from "@nowo-code-xd/shared/markdownLinks";
+import { formatDuration } from "@nowo-code-xd/shared/orchestrationTimingCopy";
+import { parseUrl } from "@nowo-code-xd/shared/url";
 
 export interface WorkflowQuestionChoice {
   readonly value: string;

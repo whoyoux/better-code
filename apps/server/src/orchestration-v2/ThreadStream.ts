@@ -1,10 +1,10 @@
 import type {
   OrchestrationV2ThreadProjection,
   OrchestrationV2ThreadStreamItem,
-} from "@t3tools/contracts";
+} from "@nowo-code-xd/contracts";
 
-import { omitLocalVisibleTurnItems } from "@t3tools/shared/orchestrationV2BoundedSnapshot";
-import { dedupeSnapshotBodies } from "@t3tools/shared/orchestrationV2DedupedBodies";
+import { omitLocalVisibleTurnItems } from "@nowo-code-xd/shared/orchestrationV2BoundedSnapshot";
+import { dedupeSnapshotBodies } from "@nowo-code-xd/shared/orchestrationV2DedupedBodies";
 
 import {
   buildBoundedThreadProjection,

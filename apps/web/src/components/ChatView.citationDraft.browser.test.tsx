@@ -1,11 +1,11 @@
 import { createMemoryHistory } from "@tanstack/react-router";
-import { scopeProjectRef, scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { MessageId, ThreadId } from "@t3tools/contracts";
-import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
+import { scopeProjectRef, scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+import { MessageId, ThreadId } from "@nowo-code-xd/contracts";
+import { DEFAULT_CLIENT_SETTINGS } from "@nowo-code-xd/contracts/settings";
 import {
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@t3tools/shared/assistantCitations";
+} from "@nowo-code-xd/shared/assistantCitations";
 import type * as Context from "effect/Context";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";

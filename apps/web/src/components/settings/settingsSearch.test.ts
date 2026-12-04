@@ -3,8 +3,8 @@ import {
   EnvironmentId,
   makeProviderSettingsSchema,
   SourceControlProviderKind,
-} from "@t3tools/contracts";
-import { UNKNOWN_SOURCE_CONTROL_CLIENT } from "@t3tools/client-runtime/source-control-clients";
+} from "@nowo-code-xd/contracts";
+import { UNKNOWN_SOURCE_CONTROL_CLIENT } from "@nowo-code-xd/client-runtime/source-control-clients";
 import * as Schema from "effect/Schema";
 import { mFallback, type Msg } from "gt-react";
 
@@ -220,7 +220,7 @@ describe("searchSettings", () => {
       "review-guide-model",
       "review-guide-instructions",
       "source-control-writing-style",
-      "t3-connect",
+      "nowo-connect",
       "hold-webhooks-while-offline",
       "tailscale-https",
       "wsl-backend",

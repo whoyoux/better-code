@@ -3,8 +3,8 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ServerProvider,
-} from "@t3tools/contracts";
-import { CHATGPT_USAGE_URL } from "@t3tools/shared/usageLimits";
+} from "@nowo-code-xd/contracts";
+import { CHATGPT_USAGE_URL } from "@nowo-code-xd/shared/usageLimits";
 import { describe, expect, it } from "vite-plus/test";
 
 import "~/index.css";

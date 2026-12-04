@@ -1,7 +1,7 @@
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { parsePullRequestAnchor } from "@t3tools/shared/pullRequestAnchor";
-import type { EnvironmentId, ProjectId, ScopedThreadRef } from "@t3tools/contracts";
+import { scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
+import { thrownErrorMessage } from "@nowo-code-xd/client-runtime/errors";
+import { parsePullRequestAnchor } from "@nowo-code-xd/shared/pullRequestAnchor";
+import type { EnvironmentId, ProjectId, ScopedThreadRef } from "@nowo-code-xd/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import { type MouseEvent } from "react";
@@ -10,9 +10,9 @@ import { msg } from "gt-react";
 import {
   resolveChangeRequestLinkTarget,
   resolvePullRequestPreviewTarget,
-} from "@t3tools/client-runtime/change-request-links";
+} from "@nowo-code-xd/client-runtime/change-request-links";
 
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
 
 import { canOpenLinksInApp } from "../browser/browserLinkTarget";
 import { useOpenLink } from "../browser/useOpenLink";

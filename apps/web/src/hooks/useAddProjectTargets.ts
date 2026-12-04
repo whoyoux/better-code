@@ -1,6 +1,9 @@
-import { canCreateProjectInEnvironment } from "@t3tools/client-runtime/operations/projects";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { AuthSourceControlWriteScope, resolveEnvironmentMachineKind } from "@t3tools/contracts";
+import { canCreateProjectInEnvironment } from "@nowo-code-xd/client-runtime/operations/projects";
+import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
+import {
+  AuthSourceControlWriteScope,
+  resolveEnvironmentMachineKind,
+} from "@nowo-code-xd/contracts";
 
 import type { EnvironmentOption } from "../components/BranchToolbar.logic";
 import { useEnvironments } from "../state/environments";

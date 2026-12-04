@@ -34,17 +34,17 @@ it("keeps clipped repository error details valid Unicode across surrogate bounda
 });
 
 it.each([
-  ["git@github.com:T3Tools/t3code.git", "T3Tools/t3code"],
-  ["git@github.com:/T3Tools/t3code.git", "T3Tools/t3code"],
-  ["github.com:T3Tools/t3code.git", "T3Tools/t3code"],
-  ["github.com:/T3Tools/t3code.git", "T3Tools/t3code"],
-  ["gitlab.com:T3Tools/platform/t3code", "T3Tools/platform/t3code"],
+  ["git@github.com:NowoCodeXd/nowocodexd.git", "NowoCodeXd/nowocodexd"],
+  ["git@github.com:/NowoCodeXd/nowocodexd.git", "NowoCodeXd/nowocodexd"],
+  ["github.com:NowoCodeXd/nowocodexd.git", "NowoCodeXd/nowocodexd"],
+  ["github.com:/NowoCodeXd/nowocodexd.git", "NowoCodeXd/nowocodexd"],
+  ["gitlab.com:NowoCodeXd/platform/nowocodexd", "NowoCodeXd/platform/nowocodexd"],
   ["hg::user@host:Owner/Repo.git", null],
-  ["https://github.com/T3Tools/t3code.git", "T3Tools/t3code"],
-  ["https://github.com/T3Tools/t3code.git?view=compact", "T3Tools/t3code"],
-  ["https://github.com/T3Tools/t3code.git#section", "T3Tools/t3code"],
-  ["C:/repos/t3code", null],
-  ["file:///tmp/T3Tools/t3code.git", null],
+  ["https://github.com/NowoCodeXd/nowocodexd.git", "NowoCodeXd/nowocodexd"],
+  ["https://github.com/NowoCodeXd/nowocodexd.git?view=compact", "NowoCodeXd/nowocodexd"],
+  ["https://github.com/NowoCodeXd/nowocodexd.git#section", "NowoCodeXd/nowocodexd"],
+  ["C:/repos/nowocodexd", null],
+  ["file:///tmp/NowoCodeXd/nowocodexd.git", null],
 ])("reads the repository path of %s", (remoteUrl, expected) => {
   assert.strictEqual(repositoryPathFromRemoteUrl(remoteUrl), expected);
 });

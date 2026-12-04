@@ -3,8 +3,8 @@ import {
   SourceControlProviderKind,
   ThreadId,
   type VcsStatusResult,
-} from "@t3tools/contracts";
-import type { RunVcsStackedActionInput } from "@t3tools/client-runtime/state/vcs";
+} from "@nowo-code-xd/contracts";
+import type { RunVcsStackedActionInput } from "@nowo-code-xd/client-runtime/state/vcs";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import * as Option from "effect/Option";

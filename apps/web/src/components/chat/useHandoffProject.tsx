@@ -3,7 +3,7 @@ import type {
   ProjectId,
   ScopedThreadRef,
   ThreadHandoffProjectChoice,
-} from "@t3tools/contracts";
+} from "@nowo-code-xd/contracts";
 import { useGT } from "gt-react";
 import { useState } from "react";
 

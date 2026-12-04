@@ -6,9 +6,9 @@ import {
   ProviderInstanceId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { threadContextRecord } from "@t3tools/shared/composerContextReferences";
+} from "@nowo-code-xd/contracts";
+import { scopeThreadRef } from "@nowo-code-xd/client-runtime/environment";
+import { threadContextRecord } from "@nowo-code-xd/shared/composerContextReferences";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 import {
   DraftId,

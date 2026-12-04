@@ -1,4 +1,4 @@
-import type { PullRequestCheck } from "@t3tools/contracts";
+import type { PullRequestCheck } from "@nowo-code-xd/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { pullRequestChecksCountLabel } from "./pullRequestPresentation";

@@ -3,8 +3,8 @@ import {
   EnvironmentId,
   ORCHESTRATION_PROTOCOL_VERSION,
   type ExecutionEnvironmentDescriptor,
-} from "@t3tools/contracts";
-import { type RelayEnvironmentConnectResponse } from "@t3tools/contracts/relay";
+} from "@nowo-code-xd/contracts";
+import { type RelayEnvironmentConnectResponse } from "@nowo-code-xd/contracts/relay";
 import { describe, expect, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -63,7 +63,7 @@ function recordedFetch(responses: ReadonlyArray<RecordedResponse>, descriptor?: 
   let responseIndex = 0;
   const fetchFn = ((input, init) => {
     calls.push([input, init ?? {}]);
-    if (descriptor !== undefined && String(input).endsWith("/.well-known/t3/environment")) {
+    if (descriptor !== undefined && String(input).endsWith("/.well-known/nowo/environment")) {
       return Promise.resolve(Response.json(descriptor));
     }
     const response = responses[responseIndex++];
@@ -193,9 +193,9 @@ const makeHarness = Effect.fn("TestRemoteAuthorization.makeHarness")(function* (
     createEnvironmentLinkChallenge: unexpected,
     linkEnvironment: unexpected,
     unlinkEnvironment: unexpected,
-    getT3ChatLink: unexpected,
-    createT3ChatLinkRequest: unexpected,
-    unlinkT3Chat: unexpected,
+    getNowoChatLink: unexpected,
+    createNowoChatLinkRequest: unexpected,
+    unlinkNowoChat: unexpected,
     getEnvironmentStatus: unexpected,
     connectEnvironment: (request) =>
       Effect.gen(function* () {
@@ -233,7 +233,7 @@ const makeHarness = Effect.fn("TestRemoteAuthorization.makeHarness")(function* (
           ClientCapabilities.ClientPresentation,
           ClientCapabilities.ClientPresentation.of({
             metadata: {
-              label: "T3 Code Test",
+              label: "Nowo Code Test",
               deviceType: "mobile",
               os: "test",
             },
@@ -348,8 +348,8 @@ describe("RemoteEnvironmentAuthorization", () => {
       }
       expect(harness.fetch.calls.map(([url]) => new URL(String(url)).pathname)).toEqual(
         directWebSocketHeaders
-          ? ["/.well-known/t3/environment"]
-          : ["/.well-known/t3/environment", "/api/auth/websocket-ticket/rpc"],
+          ? ["/.well-known/nowo/environment"]
+          : ["/.well-known/nowo/environment", "/api/auth/websocket-ticket/rpc"],
       );
     }),
   );
@@ -515,11 +515,11 @@ describe("RemoteEnvironmentAuthorization", () => {
       expect(harness.fetch.calls.map(([url]) => new URL(String(url)).pathname)).toEqual([
         "/api/auth/websocket-ticket/rpc",
         ...Array.from({ length: 4 }, () => [
-          "/.well-known/t3/environment",
+          "/.well-known/nowo/environment",
           "/api/auth/websocket-ticket/rpc",
         ]).flat(),
         "/api/auth/websocket-ticket/rpc",
-        "/.well-known/t3/environment",
+        "/.well-known/nowo/environment",
         "/api/auth/websocket-ticket/rpc",
       ]);
     }),
@@ -583,7 +583,9 @@ describe("RemoteEnvironmentAuthorization", () => {
       expect(first.socketUrl).toContain("wsTicket=first-ticket");
       expect(second.socketUrl).toContain("wsTicket=second-ticket");
       expect(
-        harness.fetch.calls.filter(([url]) => String(url).endsWith("/.well-known/t3/environment")),
+        harness.fetch.calls.filter(([url]) =>
+          String(url).endsWith("/.well-known/nowo/environment"),
+        ),
       ).toHaveLength(2);
       expect(
         harness.fetch.calls.filter(([url]) =>
@@ -661,13 +663,13 @@ describe("RemoteEnvironmentAuthorization", () => {
       // The descriptor is read beside the ticket, so the connect needs no later read.
       expect(authorized.descriptor).toMatchObject({ environmentId: ENVIRONMENT_ID });
       expect(harness.fetch.calls.map(([url]) => String(url)).toSorted()).toEqual([
-        "https://environment.example.test/.well-known/t3/environment",
+        "https://environment.example.test/.well-known/nowo/environment",
         "https://environment.example.test/api/auth/websocket-ticket/rpc",
       ]);
     }),
   );
 
-  it.effect("uses the T3 Connect token on a learned direct address without the relay", () =>
+  it.effect("uses the Nowo Connect token on a learned direct address without the relay", () =>
     Effect.gen(function* () {
       const cached = new TokenStore.RemoteDpopAccessToken({
         environmentId: ENVIRONMENT_ID,
@@ -699,7 +701,7 @@ describe("RemoteEnvironmentAuthorization", () => {
       expect(new URL(authorized.socketUrl).searchParams.get("connectionMethod")).toBe("direct");
       expect(yield* Ref.get(harness.bootstrapCalls)).toBe(0);
       expect(harness.fetch.calls.map(([url]) => String(url))).toEqual([
-        "http://192.168.1.10:3773/.well-known/t3/environment",
+        "http://192.168.1.10:3773/.well-known/nowo/environment",
         "http://192.168.1.10:3773/api/auth/websocket-ticket/rpc",
       ]);
     }),
@@ -731,7 +733,7 @@ describe("RemoteEnvironmentAuthorization", () => {
       }).pipe(Effect.provide(harness.layer));
 
       expect(error).toMatchObject({ hop: "server", via: "direct" });
-      expect(error.detail).not.toContain("T3 Connect");
+      expect(error.detail).not.toContain("Nowo Connect");
     }),
   );
 
@@ -759,7 +761,7 @@ describe("RemoteEnvironmentAuthorization", () => {
 
       expect(error).toMatchObject({ _tag: "ConnectionBlockedError", reason: "configuration" });
       expect(harness.fetch.calls.map(([url]) => String(url))).toEqual([
-        "http://192.168.1.10:3773/.well-known/t3/environment",
+        "http://192.168.1.10:3773/.well-known/nowo/environment",
       ]);
       expect((yield* Ref.get(harness.tokens)).get(ENVIRONMENT_ID)?.accessToken).toBe(
         "cached-access-token",
@@ -876,7 +878,7 @@ describe("RemoteEnvironmentAuthorization", () => {
         for (const [, init] of exchanges) {
           expect(Object.fromEntries(tokenFields(init))).toMatchObject({
             subject_token: BOOTSTRAP.credential,
-            client_label: "T3 Code Test",
+            client_label: "Nowo Code Test",
             client_device_type: "mobile",
             client_os: "test",
           });

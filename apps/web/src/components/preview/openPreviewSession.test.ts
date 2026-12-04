@@ -2,7 +2,7 @@ import {
   DEFAULT_CLIENT_SETTINGS,
   type PreviewSessionSnapshot,
   type ScopedThreadRef,
-} from "@t3tools/contracts";
+} from "@nowo-code-xd/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
@@ -40,7 +40,7 @@ const snapshot: PreviewSessionSnapshot = {
   tabId: "tab-1",
   navStatus: {
     _tag: "Loading",
-    url: "https://t3.chat/",
+    url: "https://chat.nowocodexd.invalid/",
     title: "",
   },
   canGoBack: false,
@@ -79,7 +79,7 @@ describe("openPreviewSession", () => {
       environmentId: threadRef.environmentId,
       input: {
         threadId: threadRef.threadId,
-        url: "https://t3.chat/",
+        url: "https://chat.nowocodexd.invalid/",
         profileId: "work",
         viewport: source.viewport,
         runtime: "server",
@@ -147,7 +147,7 @@ describe("openPreviewSession", () => {
         browserProfiles: [{ id: "work", name: "Work", kind: "persistent" }],
       });
       const openPreview = vi.fn(async () => AsyncResult.success(snapshot));
-      const input = { openPreview, threadRef, url: "https://t3.chat/" };
+      const input = { openPreview, threadRef, url: "https://chat.nowocodexd.invalid/" };
       const open = entryPoint === "session" ? openPreviewSession : openUrlInPreview;
 
       const result = await open(input);
@@ -186,7 +186,7 @@ describe("openPreviewSession", () => {
 
       if (entryPoint === "link") {
         vi.spyOn(previewRuntime, "previewRuntimeFor").mockReturnValue("server");
-        await openUrlInPreview({ openPreview, threadRef, url: "https://t3.chat/" });
+        await openUrlInPreview({ openPreview, threadRef, url: "https://chat.nowocodexd.invalid/" });
       } else {
         await openPreviewSession({ openPreview, threadRef, runtime: "server" });
       }
@@ -213,7 +213,11 @@ describe("openUrlInPreview from a link", () => {
       });
 
       if (entryPoint === "link") {
-        await openUrlInPreview({ openPreview, threadRef: sideChatRef, url: "https://t3.chat/" });
+        await openUrlInPreview({
+          openPreview,
+          threadRef: sideChatRef,
+          url: "https://chat.nowocodexd.invalid/",
+        });
       } else {
         await openFileInPreview({
           threadRef: sideChatRef,
@@ -248,7 +252,7 @@ describe("openUrlInPreview from a link", () => {
     await openUrlInPreview({
       openPreview: async () => AsyncResult.success(snapshot),
       threadRef,
-      url: "https://t3.chat/",
+      url: "https://chat.nowocodexd.invalid/",
       background: true,
     });
 
@@ -269,7 +273,7 @@ describe("openUrlInPreview from a link", () => {
         return AsyncResult.success(snapshot);
       },
       threadRef,
-      url: "https://t3.chat/",
+      url: "https://chat.nowocodexd.invalid/",
       background: true,
     });
 

@@ -1,5 +1,5 @@
-import { runRanAfter } from "@t3tools/shared/orchestrationV2ThreadError";
-import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
+import { runRanAfter } from "@nowo-code-xd/shared/orchestrationV2ThreadError";
+import { resolveProjectSettings } from "@nowo-code-xd/shared/projectSettings";
 import {
   CommandId,
   isOrchestrationV2WorkActive,
@@ -8,7 +8,7 @@ import {
   type OrchestrationV2Run,
   type RunId,
   type ThreadId,
-} from "@t3tools/contracts";
+} from "@nowo-code-xd/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import type {
@@ -348,8 +348,8 @@ export const continueRestartedRun = Effect.fn("RestartContinuation.continueResta
             input.cause === "provider_exit"
               ? "The agent runtime exited and stopped background work"
               : note.settled
-                ? "T3 Code restarted and stopped background work"
-                : "T3 Code restarted and resumed this turn",
+                ? "Nowo Code restarted and stopped background work"
+                : "Nowo Code restarted and resumed this turn",
           detail: text,
         },
         attachments: [],

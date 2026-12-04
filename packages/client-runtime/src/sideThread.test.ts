@@ -1,4 +1,4 @@
-import { ThreadId } from "@t3tools/contracts";
+import { ThreadId } from "@nowo-code-xd/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

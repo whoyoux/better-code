@@ -3,9 +3,9 @@ import type {
   ProjectId,
   PullRequestRef,
   RepositoryIdentity,
-} from "@t3tools/contracts";
-import { canonicalRepositoryPath } from "@t3tools/shared/git";
-import type { ChangeRequestLink } from "@t3tools/source-control-core/shared/definition";
+} from "@nowo-code-xd/contracts";
+import { canonicalRepositoryPath } from "@nowo-code-xd/shared/git";
+import type { ChangeRequestLink } from "@nowo-code-xd/source-control-core/shared/definition";
 
 import { sourceControlClients } from "./sourceControlClients.ts";
 

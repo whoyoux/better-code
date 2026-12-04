@@ -1,4 +1,8 @@
-import type { EnvironmentId, ManagedPolicySummary, ProviderDriverKind } from "@t3tools/contracts";
+import type {
+  EnvironmentId,
+  ManagedPolicySummary,
+  ProviderDriverKind,
+} from "@nowo-code-xd/contracts";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../i18n/messages";

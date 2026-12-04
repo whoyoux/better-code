@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts";
+import type { EnvironmentId, ProjectId } from "@nowo-code-xd/contracts";
 
 import { useIntentTarget } from "~/hooks/useIntentTarget";
 import { pullRequestEnvironment } from "~/state/pullRequests";

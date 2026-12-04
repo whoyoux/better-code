@@ -1,4 +1,4 @@
-import type { DuoPose } from "@t3tools/client-runtime/device/duo-control";
+import type { DuoPose } from "@nowo-code-xd/client-runtime/device/duo-control";
 import { cn } from "~/lib/utils";
 
 const stancePaths = {

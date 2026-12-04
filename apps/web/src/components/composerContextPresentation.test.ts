@@ -1,4 +1,9 @@
-import { ChatAttachmentId, ComposerContextId, EnvironmentId, ThreadId } from "@t3tools/contracts";
+import {
+  ChatAttachmentId,
+  ComposerContextId,
+  EnvironmentId,
+  ThreadId,
+} from "@nowo-code-xd/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { composerFileNeedsReattach } from "~/composerDraftStore";

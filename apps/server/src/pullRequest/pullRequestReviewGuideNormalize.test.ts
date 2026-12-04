@@ -4,8 +4,8 @@ import {
   ProviderInstanceId,
   PullRequestReviewGuide,
   type PullRequestReviewGuideStop,
-} from "@t3tools/contracts";
-import type { ReviewGuideGenerationResult } from "@t3tools/provider-core/server/textGeneration";
+} from "@nowo-code-xd/contracts";
+import type { ReviewGuideGenerationResult } from "@nowo-code-xd/provider-core/server/textGeneration";
 
 import { normalizeReviewGuide, parseReviewGuideChange } from "./pullRequestReviewGuideNormalize.ts";
 

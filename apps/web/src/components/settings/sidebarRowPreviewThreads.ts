@@ -1,4 +1,7 @@
-import { presentThreadShell, type EnvironmentProject } from "@t3tools/client-runtime/state/models";
+import {
+  presentThreadShell,
+  type EnvironmentProject,
+} from "@nowo-code-xd/client-runtime/state/models";
 import {
   type EnvironmentId,
   IssueTrackerKind,
@@ -8,7 +11,7 @@ import {
   RunId,
   RuntimeRequestId,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@nowo-code-xd/contracts";
 import * as DateTime from "effect/DateTime";
 import { msg } from "gt-react";
 
@@ -67,7 +70,7 @@ const TITLES = [
 ] as const;
 
 const BRANCHES = [
-  "t3/mobile-workflows",
+  "nowo/mobile-workflows",
   "fix/deploy-check",
   "feature/settings-rename",
   "perf/build-cache",
@@ -230,7 +233,7 @@ function previewProjects(
       updatedAt: "2026-01-01T00:00:00.000Z",
     }) satisfies EnvironmentProject;
   return [
-    project("preview-project-app", "t3code", "T3", "blue"),
+    project("preview-project-app", "nowocodexd", "Nowo", "blue"),
     project("preview-project-site", "website", "WS", "emerald"),
   ];
 }
@@ -311,9 +314,9 @@ function previewThread(
       ? [
           {
             host: "github.com",
-            repository: "pingdotgg/t3code",
+            repository: "whoyoux/nowo-code-xd",
             number: spec.pullRequest.number,
-            url: `https://github.com/pingdotgg/t3code/pull/${spec.pullRequest.number}`,
+            url: `https://github.com/whoyoux/nowo-code-xd/pull/${spec.pullRequest.number}`,
             source: "manual",
             linkedAt: iso(now, spec.minutesAgo),
             snapshot: {
@@ -332,10 +335,10 @@ function previewThread(
     issues: Array.from({ length: spec.issues }, (_, issue) => ({
       tracker: IssueTrackerKind.make("github"),
       host: "github.com",
-      scope: "pingdotgg/t3code",
+      scope: "whoyoux/nowo-code-xd",
       key: String(41 + issue),
       projectId: project.id,
-      url: `https://github.com/pingdotgg/t3code/issues/${41 + issue}`,
+      url: `https://github.com/whoyoux/nowo-code-xd/issues/${41 + issue}`,
       source: "manual" as const,
       linkedAt: iso(now, spec.minutesAgo),
       displayKey: `#${41 + issue}`,

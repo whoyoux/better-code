@@ -2,7 +2,7 @@ import {
   chunkTerminalWrite,
   terminalWritePhase,
   type TerminalWriteInput,
-} from "@t3tools/contracts";
+} from "@nowo-code-xd/contracts";
 
 /**
  * Sends one chunk of terminal input; resolves false when it failed and the rest should drop.

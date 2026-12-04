@@ -1,8 +1,12 @@
 import {
   findProjectByPath,
   normalizeProjectPathForComparison,
-} from "@t3tools/client-runtime/state/projects";
-import type { AgentSessionProjectCandidate, EnvironmentId, ProjectId } from "@t3tools/contracts";
+} from "@nowo-code-xd/client-runtime/state/projects";
+import type {
+  AgentSessionProjectCandidate,
+  EnvironmentId,
+  ProjectId,
+} from "@nowo-code-xd/contracts";
 
 const RECENT_PROJECT_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 const DEFAULT_SELECTION_MIN_THREADS = 3;

@@ -5,7 +5,7 @@ import type {
   PullRequestChecksState,
   PullRequestRef,
   ScopedThreadRef,
-} from "@t3tools/contracts";
+} from "@nowo-code-xd/contracts";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 

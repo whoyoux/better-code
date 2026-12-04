@@ -1,6 +1,6 @@
 import "~/index.css";
-import { EnvironmentId, ProjectId } from "@t3tools/contracts";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+import { EnvironmentId, ProjectId } from "@nowo-code-xd/contracts";
+import { sourceControlClients } from "@nowo-code-xd/client-runtime/source-control-clients";
 import { Cause } from "effect";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";

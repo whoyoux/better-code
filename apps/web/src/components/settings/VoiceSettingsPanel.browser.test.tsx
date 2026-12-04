@@ -3,13 +3,13 @@ import {
   PrimaryConnectionTarget,
   RelayConnectionTarget,
   type PreparedConnection,
-} from "@t3tools/client-runtime/connection";
+} from "@nowo-code-xd/client-runtime/connection";
 import type * as Effect from "effect/Effect";
 import {
   EnvironmentId,
   type EnvironmentSpeechModel,
   type EnvironmentSpeechStatus,
-} from "@t3tools/contracts";
+} from "@nowo-code-xd/contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 import { act, render } from "../../../test/render";
@@ -34,15 +34,15 @@ vi.mock(import("../../state/session"), { spy: true });
 // The real connection runtime authorizes relay requests with a signed-in cloud session.
 vi.mock("../../connection/runtime", async () => {
   const [{ ManagedRelay }, rpc, { Atom }, Context, Effect, Layer] = await Promise.all([
-    import("@t3tools/client-runtime/relay"),
-    import("@t3tools/client-runtime/rpc"),
+    import("@nowo-code-xd/client-runtime/relay"),
+    import("@nowo-code-xd/client-runtime/rpc"),
     import("effect/reactivity"),
     import("effect/Context"),
     import("effect/Effect"),
     import("effect/Layer"),
   ]);
   type AuthorizedHttp =
-    import("@t3tools/client-runtime/authorization").AuthorizedRemoteHttpEnvironment;
+    import("@nowo-code-xd/client-runtime/authorization").AuthorizedRemoteHttpEnvironment;
   // Services resolve by key, and client-runtime does not export this one.
   class RemoteEnvironmentAuthorization extends Context.Service<
     RemoteEnvironmentAuthorization,
@@ -52,7 +52,7 @@ vi.mock("../../connection/runtime", async () => {
       }) => Effect.Effect<AuthorizedHttp>;
     }
     // @effect-diagnostics-next-line deterministicKeys:off
-  >()("@t3tools/client-runtime/authorization/service/RemoteEnvironmentAuthorization") {}
+  >()("@nowo-code-xd/client-runtime/authorization/service/RemoteEnvironmentAuthorization") {}
   return {
     connectionAtomRuntime: Atom.runtime(
       Layer.mergeAll(
@@ -692,7 +692,7 @@ it.each([
 it("tells an unchosen destination apart from a saved Off", async () => {
   using cleanup = new DisposableStack();
   cleanup.defer(() => chooseAudioDestination(null));
-  window.localStorage.removeItem("t3code:voice-audio-grant:v1");
+  window.localStorage.removeItem("nowocodexd:voice-audio-grant:v1");
   await using screen = await render(
     <SettingsScopeProvider search={{}} onChange={() => {}}>
       <VoiceSettingsPanel />
@@ -703,7 +703,7 @@ it("tells an unchosen destination apart from a saved Off", async () => {
   await userEvent.click(destination);
   await userEvent.click(screen.getByRole("option", { name: "Off" }));
   await vi.waitFor(() =>
-    expect(window.localStorage.getItem("t3code:voice-audio-grant:v1")).toBe('"off"'),
+    expect(window.localStorage.getItem("nowocodexd:voice-audio-grant:v1")).toBe('"off"'),
   );
   await expect.element(destination).toHaveTextContent("Off");
 });

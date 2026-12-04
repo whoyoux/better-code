@@ -1,4 +1,4 @@
-import type { ThreadId } from "@t3tools/contracts";
+import type { ThreadId } from "@nowo-code-xd/contracts";
 import * as Effect from "effect/Effect";
 import type * as Option from "effect/Option";
 

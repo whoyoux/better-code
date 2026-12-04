@@ -2,7 +2,7 @@ import {
   workflowRunState,
   type WorkflowRunNode,
   type WorkflowRunTone,
-} from "@t3tools/client-runtime/workflows";
+} from "@nowo-code-xd/client-runtime/workflows";
 import { useGT, useMessages } from "gt-react";
 
 import { useNowMinute } from "../../hooks/useNowMinute";

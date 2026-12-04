@@ -1,5 +1,5 @@
-import type { EnvironmentServerConfig } from "@t3tools/client-runtime/connection";
-import { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentServerConfig } from "@nowo-code-xd/client-runtime/connection";
+import { EnvironmentId } from "@nowo-code-xd/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

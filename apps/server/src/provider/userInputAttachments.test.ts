@@ -12,7 +12,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as TestClock from "effect/testing/TestClock";
 import { vi } from "vite-plus/test";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@nowo-code-xd/shared/HostProcess";
 import * as ServerConfig from "../config.ts";
 import * as DocumentText from "./DocumentText.ts";
 import { extractDocumentText } from "./documentTextWorker.ts";
@@ -27,7 +27,7 @@ import { appendUserInputAttachmentPaths } from "./userInputAttachments.ts";
 vi.mock("node:child_process", { spy: true });
 
 const layer = Layer.merge(
-  ServerConfig.layerTest(process.cwd(), { prefix: "t3-answer-paths-" }),
+  ServerConfig.layerTest(process.cwd(), { prefix: "nowo-answer-paths-" }),
   DocumentText.layer,
 ).pipe(Layer.provideMerge(NodeServices.layer));
 const attachment = {
@@ -473,12 +473,12 @@ describe("question answer paths", () => {
     [
       "table cells with several paragraphs",
       String.raw`{\rtf1\ansi Stock\par\trowd\cellx2000\cellx4000\pard\intbl Item\cell Qty\cell\row\trowd\cellx2000\cellx4000\pard\intbl Apples\par\pard\intbl green\cell 3\cell\row\pard After\par}`,
-      "Stock\nItem\tQty\t\nApples green\t3\t\nAfter",
+      "Stock\nItem\tQty\t\nApples green\nowo\t\nAfter",
     ],
     [
       "table cells with TextEdit paragraphs",
       "{\\rtf1\\ansi Stock\\\n\\trowd\\cellx2000\\cellx4000\\pard\\intbl Item\\cell Qty\\cell\\row\\trowd\\cellx2000\\cellx4000\\pard\\intbl Apples\\\ngreen\\cell 3\\cell\\row\\pard After\\\n}",
-      "Stock\nItem\tQty\t\nApples green\t3\t\nAfter",
+      "Stock\nItem\tQty\t\nApples green\nowo\t\nAfter",
     ],
     ["destination symbol", String.raw`{\rtf1\ansi\u945\*Z}`, "αZ"],
     ["multiple units", String.raw`{\rtf1\ansi\uc4\u945?\tab\'3f\~Z}`, "αZ"],
@@ -1936,14 +1936,14 @@ describe("question answer paths", () => {
               '<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:s="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:foreign="urn:example">',
               '<office:automatic-styles><s:style s:name="T1" s:family="text"><s:text-properties text:display="none"/></s:style>',
               '<s:style s:name="T2" s:family="text" s:parent-style-name="Retired"/>',
-              '<s:style s:name="T3" s:family="text"><s:text-properties foreign:display="none"/></s:style>',
+              '<s:style s:name="Nowo" s:family="text"><s:text-properties foreign:display="none"/></s:style>',
               '<s:style s:name="Base" s:family="text"><s:text-properties text:display="none"/></s:style>',
               '<s:style s:name="Child" s:family="text" s:parent-style-name="Base"/></office:automatic-styles>',
               "<office:body><office:text>",
               '<text:p>Use <text:span text:style-name="T1">the obsolete west or <text:line-break/></text:span> the north entrance.</text:p>',
               '<text:p>Wait near the <text:span text:style-name="T2">old blue or </text:span>red marker.</text:p>',
               '<text:p>Bring your <text:span text:style-name="Retired">draft <text:span text:style-name="Published">badge</text:span> or permit</text:span>.</text:p>',
-              '<text:p><text:span text:style-name="T3">Visible control</text:span>.</text:p>',
+              '<text:p><text:span text:style-name="Nowo">Visible control</text:span>.</text:p>',
               '<text:p>Keep <text:span text:style-name="Child">common parent</text:span>.</text:p>',
               "</office:text></office:body></office:document-content>",
             ].join(""),

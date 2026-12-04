@@ -1,6 +1,6 @@
 import "~/index.css";
 
-import { formatDayShort } from "@t3tools/shared/usageFormat";
+import { formatDayShort } from "@nowo-code-xd/shared/usageFormat";
 import { expect, it } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 

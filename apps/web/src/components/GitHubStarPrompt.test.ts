@@ -9,7 +9,7 @@ import {
   type ClientSettings,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@t3tools/contracts";
+} from "@nowo-code-xd/contracts";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 import { describe, expect, it, vi } from "vite-plus/test";
 
@@ -147,7 +147,7 @@ vi.mock("../state/server", () => ({
   },
 }));
 vi.mock("../state/session", async () => {
-  const { sessionGrantsScope } = await import("@t3tools/contracts");
+  const { sessionGrantsScope } = await import("@nowo-code-xd/contracts");
   return {
     environmentSession: {
       sessionStateAtom: (environmentId: EnvironmentId) => getSessionAtom(environmentId),
@@ -196,7 +196,7 @@ vi.mock("../hooks/useSettings", () => ({
   },
 }));
 vi.mock("../state/sourceControl", () => ({ sourceControlEnvironment: sourceControlCommands }));
-vi.mock("@t3tools/client-runtime/state/runtime", () => ({
+vi.mock("@nowo-code-xd/client-runtime/state/runtime", () => ({
   runAtomCommand: async (
     _registry: unknown,
     command: unknown,
@@ -232,7 +232,7 @@ vi.mock("@t3tools/client-runtime/state/runtime", () => ({
 const environmentId = EnvironmentId.make("environment-1");
 const environment2Id = EnvironmentId.make("environment-2");
 const IDLE_MS = 30_000;
-const DISMISSED_KEY = "t3code:github-star-prompt:dismissed";
+const DISMISSED_KEY = "nowocodexd:github-star-prompt:dismissed";
 const DISMISSED_SERVER_SETTINGS = { ...DEFAULT_SERVER_SETTINGS, githubStarPromptDismissed: true };
 
 function setEnvironment(id: EnvironmentId, state: Partial<MockEnvState> = {}) {
@@ -259,7 +259,7 @@ function setEnvironment(id: EnvironmentId, state: Partial<MockEnvState> = {}) {
         policy: "desktop-managed-local" as const,
         bootstrapMethods: ["desktop-bootstrap"] as const,
         sessionMethods: ["bearer-access-token"] as const,
-        sessionCookieName: "t3_session",
+        sessionCookieName: "nowo_session",
       },
       sessionMethod: "bearer-access-token" as const,
       scopes: next.scopes,
@@ -326,7 +326,7 @@ function setup({
   clientSettingsState.listeners.clear();
   clientSettingsState.hydrationListeners.clear();
 
-  const store = new Map<string, string>([["t3code:github-star-prompt:sent", String(sent)]]);
+  const store = new Map<string, string>([["nowocodexd:github-star-prompt:sent", String(sent)]]);
   if (localDismissed) store.set(DISMISSED_KEY, "true");
   vi.stubGlobal("document", {
     hasFocus: () => page.focused,
@@ -505,7 +505,7 @@ describe("recordPromptSent", () => {
     await (await startSession()).send();
     click(add.mock.lastCall?.[0].actionProps);
     await vi.advanceTimersByTimeAsync(0);
-    expect(openExternal).toHaveBeenCalledWith("https://github.com/pingdotgg/t3code");
+    expect(openExternal).toHaveBeenCalledWith("https://github.com/whoyoux/nowo-code-xd");
     expect(serverDismissed(environmentId)).toBe(true);
     expect(update.mock.lastCall?.[1]).not.toMatchObject({
       actionProps: { children: "Open GitHub" },

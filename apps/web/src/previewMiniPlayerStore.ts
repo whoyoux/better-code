@@ -1,5 +1,5 @@
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import type { DevicePlatform, ScopedThreadRef } from "@t3tools/contracts";
+import { scopedThreadKey } from "@nowo-code-xd/client-runtime/environment";
+import type { DevicePlatform, ScopedThreadRef } from "@nowo-code-xd/contracts";
 import { create } from "zustand";
 
 export interface PreviewMiniPlayerPosition {

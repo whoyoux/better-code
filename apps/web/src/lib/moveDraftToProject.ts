@@ -1,9 +1,9 @@
-import { scopeProjectRef } from "@t3tools/client-runtime/environment";
+import { scopeProjectRef } from "@nowo-code-xd/client-runtime/environment";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@t3tools/client-runtime/state/project-grouping";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+} from "@nowo-code-xd/client-runtime/state/project-grouping";
+import type { EnvironmentProject } from "@nowo-code-xd/client-runtime/state/shell";
 
 import {
   composerDraftHasUserContent,

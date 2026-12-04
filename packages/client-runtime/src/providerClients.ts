@@ -4,16 +4,16 @@ import {
   CodexSettings,
   isProviderDriverKind,
   ProviderDriverKind,
-} from "@t3tools/contracts";
-import { acpRegistryClient } from "@t3tools/provider-acp-registry/client";
-import { makeProviderClientRegistry, type ProviderIcon } from "@t3tools/provider-core/client";
-import { modelShortName } from "@t3tools/provider-core/modelShortName";
-import { cursorClient } from "@t3tools/provider-cursor/client";
-import { fxClient } from "@t3tools/provider-fx/client";
-import { kiroClient } from "@t3tools/provider-kiro/client";
-import { museClient } from "@t3tools/provider-muse/client";
-import { openCodeClient } from "@t3tools/provider-opencode/client";
-import { piClient } from "@t3tools/provider-pi/client";
+} from "@nowo-code-xd/contracts";
+import { acpRegistryClient } from "@nowo-code-xd/provider-acp-registry/client";
+import { makeProviderClientRegistry, type ProviderIcon } from "@nowo-code-xd/provider-core/client";
+import { modelShortName } from "@nowo-code-xd/provider-core/modelShortName";
+import { cursorClient } from "@nowo-code-xd/provider-cursor/client";
+import { fxClient } from "@nowo-code-xd/provider-fx/client";
+import { kiroClient } from "@nowo-code-xd/provider-kiro/client";
+import { museClient } from "@nowo-code-xd/provider-muse/client";
+import { openCodeClient } from "@nowo-code-xd/provider-opencode/client";
+import { piClient } from "@nowo-code-xd/provider-pi/client";
 
 // OpenRouter's Ink and Cloud glyphs from https://openrouter.ai/brand.
 export const openRouterIcon: ProviderIcon = {

@@ -1,5 +1,5 @@
 {
-  "name": "@t3tools/tailscale",
+  "name": "@nowo-code-xd/tailscale",
   "private": true,
   "type": "module",
   "exports": {
@@ -13,8 +13,8 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@t3tools/contracts": "workspace:*",
-    "@t3tools/shared": "workspace:*",
+    "@nowo-code-xd/contracts": "workspace:*",
+    "@nowo-code-xd/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {
