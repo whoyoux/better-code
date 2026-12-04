@@ -12,8 +12,8 @@ import sharp from "sharp";
 
 import { encodePngIco, WINDOWS_ICON_SIZES } from "./lib/icon-export.ts";
 
-/** The "N" mark on a 100×100 grid. */
-export const MARK_PATH = "M14 86V14H32L68 58V14H86V86H68L32 42V86Z";
+/** The "B" mark on a 100×100 grid; draw it with fill-rule="evenodd" so the bowls stay open. */
+export const MARK_PATH = "M16 14H56C71 14 80 22 80 34C80 42 76 47 70 50C79 53 84 60 84 70C84 81 75 86 60 86H16ZM33 28V44H54C60 44 63 41 63 36C63 31 60 28 54 28ZM33 57V72H56C63 72 67 69 67 64.5C67 60 63 57 56 57Z";
 
 interface Palette {
   readonly from: string;
@@ -55,7 +55,7 @@ function iconSvg(palette: Palette, options: { inset: number; radius: number }): 
   </defs>
   <rect x="${options.inset}" y="${options.inset}" width="${body}" height="${body}" rx="${options.radius}" fill="url(#bg)"/>
   <svg x="${markOffset}" y="${markOffset}" width="${markSize}" height="${markSize}" viewBox="0 0 100 100">
-    <path d="${MARK_PATH}" fill="#FFFFFF"/>
+    <path d="${MARK_PATH}" fill="#FFFFFF" fill-rule="evenodd"/>
   </svg>
 </svg>`;
 }
@@ -64,7 +64,7 @@ function iconSvg(palette: Palette, options: { inset: number; radius: number }): 
 function composerLayerSvg(): string {
   return `<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
   <svg x="34" y="34" width="60" height="60" viewBox="0 0 100 100">
-    <path d="${MARK_PATH}" fill="#FFFFFF"/>
+    <path d="${MARK_PATH}" fill="#FFFFFF" fill-rule="evenodd"/>
   </svg>
 </svg>
 `;
