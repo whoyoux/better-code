@@ -31,7 +31,6 @@ import { resolveTailscaleAdvertisedEndpoints } from "./tailscaleEndpointProvider
 const TAILSCALE_STATUS_CACHE_TTL = Duration.seconds(60);
 
 const DESKTOP_LOOPBACK_HOST = "127.0.0.1";
-const DESKTOP_LAN_BIND_HOST = "0.0.0.0";
 
 interface ResolvedDesktopServerExposure {
   readonly mode: DesktopServerExposureMode;
@@ -62,48 +61,12 @@ const DESKTOP_MANUAL_ENDPOINT_PROVIDER: AdvertisedEndpointProvider = {
   isAddon: false,
 };
 
-const normalizeOptionalHost = (value: string | undefined): string | undefined => {
-  const normalized = value?.trim();
-  return normalized && normalized.length > 0 ? normalized : undefined;
-};
-
-const isUsableLanIpv4Address = (address: string): boolean =>
-  !address.startsWith("127.") &&
-  !address.startsWith("169.254.") &&
-  !isTailscaleIpv4Address(address);
-
-// Private bridges and VM adapters are fallbacks; host bridges can carry the real LAN address.
-const HOST_ONLY_INTERFACE =
-  /^(bridge\d|utun|ipsec|ppp|tun|tap|wg|docker|br-|veth|virbr|vmnet|vboxnet|VirtualBox|VMware)/;
-
 const isHttpsEndpointUrl = (value: string): boolean => {
   try {
     return new URL(value).protocol === "https:";
   } catch {
     return false;
   }
-};
-
-const resolveLanAdvertisedHost = (
-  networkInterfaces: DesktopNetworkInterfaces.NetworkInterfaces,
-  explicitHost: string | undefined,
-): string | null => {
-  const normalizedExplicitHost = normalizeOptionalHost(explicitHost);
-  if (normalizedExplicitHost) {
-    return normalizedExplicitHost;
-  }
-
-  const lanAddresses = Object.entries(networkInterfaces).flatMap(([name, addresses]) =>
-    (addresses ?? [])
-      .filter(
-        (address) =>
-          !address.internal && address.family === "IPv4" && isUsableLanIpv4Address(address.address),
-      )
-      .map((address) => ({ name, address: address.address })),
-  );
-  const preferred =
-    lanAddresses.find(({ name }) => !HOST_ONLY_INTERFACE.test(name)) ?? lanAddresses[0];
-  return preferred?.address ?? null;
 };
 
 const resolveDesktopServerExposure = (input: {

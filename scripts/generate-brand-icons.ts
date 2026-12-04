@@ -12,8 +12,9 @@ import sharp from "sharp";
 
 import { encodePngIco, WINDOWS_ICON_SIZES } from "./lib/icon-export.ts";
 
-/** The "B" mark on a 100×100 grid; draw it with fill-rule="evenodd" so the bowls stay open. */
-export const MARK_PATH = "M16 14H56C71 14 80 22 80 34C80 42 76 47 70 50C79 53 84 60 84 70C84 81 75 86 60 86H16ZM33 28V44H54C60 44 63 41 63 36C63 31 60 28 54 28ZM33 57V72H56C63 72 67 69 67 64.5C67 60 63 57 56 57Z";
+/** The terminal-prompt mark (">_") on a 100×100 grid that fills the icon body. */
+export const MARK_ELEMENTS = (color: string) =>
+  `<g fill="none" stroke="${color}" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="27.9,31.6 46.1,50 27.9,68.4"/><line x1="55.8" y1="68.4" x2="72.8" y2="68.4"/></g>`;
 
 interface Palette {
   readonly from: string;
@@ -44,8 +45,6 @@ const MAC_PREFIX: Record<Brand, string> = {
 function iconSvg(palette: Palette, options: { inset: number; radius: number }): string {
   const size = 1024;
   const body = size - options.inset * 2;
-  const markSize = body * 0.56;
-  const markOffset = options.inset + (body - markSize) / 2;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -54,8 +53,8 @@ function iconSvg(palette: Palette, options: { inset: number; radius: number }): 
     </linearGradient>
   </defs>
   <rect x="${options.inset}" y="${options.inset}" width="${body}" height="${body}" rx="${options.radius}" fill="url(#bg)"/>
-  <svg x="${markOffset}" y="${markOffset}" width="${markSize}" height="${markSize}" viewBox="0 0 100 100">
-    <path d="${MARK_PATH}" fill="#FFFFFF" fill-rule="evenodd"/>
+  <svg x="${options.inset}" y="${options.inset}" width="${body}" height="${body}" viewBox="0 0 100 100">
+    ${MARK_ELEMENTS("#FFFFFF")}
   </svg>
 </svg>`;
 }
@@ -63,8 +62,8 @@ function iconSvg(palette: Palette, options: { inset: number; radius: number }): 
 /** The Icon Composer foreground layer: the mark alone on a 128pt canvas. */
 function composerLayerSvg(): string {
   return `<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <svg x="34" y="34" width="60" height="60" viewBox="0 0 100 100">
-    <path d="${MARK_PATH}" fill="#FFFFFF" fill-rule="evenodd"/>
+  <svg x="0" y="0" width="128" height="128" viewBox="0 0 100 100">
+    ${MARK_ELEMENTS("#FFFFFF")}
   </svg>
 </svg>
 `;
