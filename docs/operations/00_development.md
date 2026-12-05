@@ -111,4 +111,13 @@ Install Rust, Python 3, and Visual Studio Build Tools (**Desktop development wit
 rustup target add x86_64-pc-windows-msvc   # or aarch64-pc-windows-msvc
 ```
 
-WSL support also requires passing the Linux CLI archive via `--wsl-runtime`; see release runbook. For signing and macOS passkeys, see release and Connect setup.
+WSL support also requires passing the Linux CLI archive via `--wsl-runtime`.
+
+### Releases
+
+Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds every platform and publishes a GitHub Release that installed apps update from. macOS builds are signed and notarized only when the repository has these Actions secrets; without them the release is unsigned:
+
+- `CSC_LINK`: base64 of the **Developer ID Application** certificate exported as `.p12`, and `CSC_KEY_PASSWORD`: its export password.
+- `APPLE_API_KEY_P8`: contents of an App Store Connect API key (`.p8`), with `APPLE_API_KEY_ID` and `APPLE_API_ISSUER`.
+
+A provisioning profile is optional and only enables passkeys in the in-app browser (see `.env.example`).

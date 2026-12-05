@@ -19,7 +19,6 @@ import * as Sink from "effect/Sink";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
-import { fromYaml } from "@better-code/shared/schemaYaml";
 
 import {
   buildDesktopBundles,
@@ -31,17 +30,15 @@ import {
   readWorkspaceConfig,
   createBuildConfig,
   DESKTOP_FILE_EXCLUSIONS,
-  InvalidMacPasskeyRpDomainError,
-  InvalidMacPasskeyPublishableKeyError,
+  InvalidAppleTeamIdError,
   UnsupportedDesktopBuildArchitectureError,
-  MacPasskeySigningConfigurationResolutionError,
-  MissingMacPasskeyProvisioningProfileError,
+  MacSigningConfigurationResolutionError,
   packWindowsServerAsar,
   preflightWindowsDesktopBuild,
-  renderMacPasskeyEntitlements,
+  renderMacEntitlements,
   resolveMacFileExclusions,
   resolveMacWebAuthnEntitlements,
-  resolveMacPasskeySigningConfiguration,
+  resolveMacProvisioningConfiguration,
   resolveMergedStageDependencies,
   resolveBuildOptions,
   stageWslRuntimeArchive,
@@ -545,8 +542,8 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
       assert.deepStrictEqual(release.publish, [
         {
           provider: "github",
-          owner: "acmecorp",
-          repo: "bettercode",
+          owner: "whoyoux",
+          repo: "better-code",
           releaseType: "release",
         },
       ]);
@@ -1516,36 +1513,6 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     ),
   );
 
-  it.effect("packages the macOS preview's PR bundle as untrusted", () =>
-    Effect.gen(function* () {
-      const fs = yield* FileSystem.FileSystem;
-      const path = yield* Path.Path;
-      const workflow = yield* fs.readFileString(
-        yield* path.fromFileUrl(
-          new URL("../.github/workflows/desktop-macos-preview-publish.yml", import.meta.url),
-        ),
-      );
-      const { jobs } = yield* Schema.decodeEffect(
-        fromYaml(
-          Schema.Struct({
-            jobs: Schema.Record(
-              Schema.String,
-              Schema.Struct({
-                uses: Schema.optional(Schema.String),
-                with: Schema.optional(Schema.Record(Schema.String, Schema.Unknown)),
-              }),
-            ),
-          }),
-        ),
-      )(workflow);
-      const packaging = Object.values(jobs).filter(
-        (job) => job.uses === "./.github/workflows/release-desktop.yml",
-      );
-      assert.isNotEmpty(packaging);
-      for (const job of packaging) assert.strictEqual(job.with?.untrusted_bundle, true);
-    }),
-  );
-
   it.effect("rejects a macOS stage without a packaged app", () =>
     Effect.scoped(
       Effect.gen(function* () {
@@ -1626,40 +1593,13 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     ),
   );
 
-  it("derives macOS passkey signing configuration from the Clerk publishable key", () => {
-    const configuration = resolveMacPasskeySigningConfiguration({
-      BETTERCODE_APPLE_TEAM_ID: "abc1234567",
-      BETTERCODE_MACOS_PROVISIONING_PROFILE: "/tmp/bettercode.provisionprofile",
-      BETTERCODE_CLERK_PUBLISHABLE_KEY: `pk_test_${btoa("example.clerk.accounts.dev$")}`,
-    });
+  it("signs macOS builds without a provisioning profile and keeps hardened-runtime entitlements", () => {
+    assert.isUndefined(resolveMacProvisioningConfiguration({}));
+    assert.isUndefined(
+      resolveMacProvisioningConfiguration({ BETTERCODE_APPLE_TEAM_ID: "ABC1234567" }),
+    );
 
-    assert.deepStrictEqual(configuration, {
-      appId: "dev.whxx.bettercode",
-      teamId: "ABC1234567",
-      rpDomains: ["example.clerk.accounts.dev"],
-      provisioningProfilePath: "/tmp/bettercode.provisionprofile",
-    });
-  });
-
-  it("normalizes explicit macOS passkey RP domains and renders required entitlements", () => {
-    const configuration = resolveMacPasskeySigningConfiguration({
-      BETTERCODE_APPLE_TEAM_ID: "ABC1234567",
-      BETTERCODE_MACOS_PROVISIONING_PROFILE: "/tmp/bettercode.provisionprofile",
-      BETTERCODE_CLERK_PASSKEY_RP_DOMAINS:
-        " Clerk.Example.com,example.clerk.accounts.dev,clerk.example.com ",
-    });
-    const entitlements = renderMacPasskeyEntitlements(configuration, {
-      touchIdKeychainAccessGroup: undefined,
-      browserPasskeys: false,
-    });
-
-    assert.deepStrictEqual(configuration.rpDomains, [
-      "clerk.example.com",
-      "example.clerk.accounts.dev",
-    ]);
-    assert.include(entitlements, "<string>ABC1234567.dev.whxx.bettercode</string>");
-    assert.include(entitlements, "<string>webcredentials:clerk.example.com</string>");
-    assert.include(entitlements, "<string>webcredentials:example.clerk.accounts.dev</string>");
+    const entitlements = renderMacEntitlements(undefined);
     assert.include(entitlements, "<key>com.apple.security.cs.allow-jit</key>");
     assert.match(
       entitlements,
@@ -1667,7 +1607,28 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     );
     assert.match(entitlements, /<key>com\.apple\.security\.device\.camera<\/key>\s*<true\/>/u);
     assert.match(entitlements, /<key>com\.apple\.security\.device\.audio-input<\/key>\s*<true\/>/u);
+    assert.notInclude(entitlements, "com.apple.application-identifier");
+    assert.notInclude(entitlements, "associated-domains");
     assert.notInclude(entitlements, "keychain-access-groups");
+  });
+
+  it("resolves the optional provisioning profile and renders the app identity", () => {
+    const configuration = resolveMacProvisioningConfiguration({
+      BETTERCODE_APPLE_TEAM_ID: "abc1234567",
+      BETTERCODE_MACOS_PROVISIONING_PROFILE: "/tmp/bettercode.provisionprofile",
+    });
+    assert.deepStrictEqual(configuration, {
+      appId: "dev.whxx.bettercode",
+      teamId: "ABC1234567",
+      provisioningProfilePath: "/tmp/bettercode.provisionprofile",
+    });
+
+    const entitlements = renderMacEntitlements({
+      configuration: configuration!,
+      webAuthn: { touchIdKeychainAccessGroup: undefined, browserPasskeys: false },
+    });
+    assert.include(entitlements, "<string>ABC1234567.dev.whxx.bettercode</string>");
+    assert.notInclude(entitlements, "associated-domains");
     assert.notInclude(entitlements, "com.apple.developer.web-browser.public-key-credential");
   });
 
@@ -1719,18 +1680,18 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
       },
     );
 
-    const entitlements = renderMacPasskeyEntitlements(
-      { ...configuration, rpDomains: ["clerk.example.com"], provisioningProfilePath: "" },
-      resolveMacWebAuthnEntitlements(
+    const entitlements = renderMacEntitlements({
+      configuration,
+      webAuthn: resolveMacWebAuthnEntitlements(
         profile(
           `${teamWildcardGroups}<key>com.apple.developer.web-browser.public-key-credential</key><true/>`,
         ),
         configuration,
       ),
-    );
+    });
     assert.match(
       entitlements,
-      /<key>keychain-access-groups<\/key>\s*<array>\s*<string>ABC1234567\.com\.bettercode\.bettercode\.webauthn<\/string>\s*<\/array>/u,
+      /<key>keychain-access-groups<\/key>\s*<array>\s*<string>ABC1234567\.dev\.whxx\.bettercode\.webauthn<\/string>\s*<\/array>/u,
     );
     assert.match(
       entitlements,
@@ -1738,76 +1699,28 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     );
   });
 
-  it("rejects incomplete macOS passkey signing configuration", () => {
-    const captureError = (env: Readonly<Record<string, string | undefined>>) => {
-      try {
-        resolveMacPasskeySigningConfiguration(env);
-      } catch (error) {
-        return error;
-      }
-      return assert.fail("Expected passkey signing configuration to fail.");
-    };
-
-    const missingProfileError = captureError({
-      BETTERCODE_APPLE_TEAM_ID: "ABC1234567",
-      BETTERCODE_CLERK_PASSKEY_RP_DOMAINS: "example.clerk.accounts.dev",
-    });
-    assert.instanceOf(missingProfileError, MissingMacPasskeyProvisioningProfileError);
-    assert.equal(
-      missingProfileError.message,
-      "BETTERCODE_MACOS_PROVISIONING_PROFILE must point to an Associated Domains provisioning profile.",
-    );
-
-    const unsafeDomain =
-      "https://domain-user:domain-secret@example.clerk.accounts.dev/path?token=query-secret";
-    const invalidDomainError = captureError({
-      BETTERCODE_APPLE_TEAM_ID: "ABC1234567",
-      BETTERCODE_MACOS_PROVISIONING_PROFILE: "/tmp/bettercode.provisionprofile",
-      BETTERCODE_CLERK_PASSKEY_RP_DOMAINS: unsafeDomain,
-    });
-    assert.instanceOf(invalidDomainError, InvalidMacPasskeyRpDomainError);
-    assert.equal(invalidDomainError.reason, "scheme-not-allowed");
-    assert.equal(invalidDomainError.inputLength, unsafeDomain.length);
-    assert.equal(invalidDomainError.message, "Invalid passkey RP domain (scheme-not-allowed).");
-    assert.notProperty(invalidDomainError, "domain");
-    assert.notProperty(invalidDomainError, "cause");
-    const serializedInvalidDomainError = JSON.stringify(invalidDomainError);
-    assert.notInclude(serializedInvalidDomainError, unsafeDomain);
-    assert.notInclude(serializedInvalidDomainError, "domain-user");
-    assert.notInclude(serializedInvalidDomainError, "domain-secret");
-    assert.notInclude(serializedInvalidDomainError, "query-secret");
-    assert.throws(
-      () =>
-        resolveMacPasskeySigningConfiguration({
-          BETTERCODE_APPLE_TEAM_ID: "ABC1234567",
-          BETTERCODE_MACOS_PROVISIONING_PROFILE: "/tmp/bettercode.provisionprofile",
-          BETTERCODE_CLERK_PASSKEY_RP_DOMAINS: "example.clerk.accounts.dev:8443",
-        }),
-      /Invalid passkey RP domain/u,
-    );
-    const invalidPublishableKeyError = captureError({
-      BETTERCODE_APPLE_TEAM_ID: "ABC1234567",
-      BETTERCODE_MACOS_PROVISIONING_PROFILE: "/tmp/bettercode.provisionprofile",
-      BETTERCODE_CLERK_PUBLISHABLE_KEY: "pk_test_%",
-    });
-    assert.instanceOf(invalidPublishableKeyError, InvalidMacPasskeyPublishableKeyError);
-    assert.ok(invalidPublishableKeyError.cause);
-    assert.equal(
-      invalidPublishableKeyError.message,
-      "BETTERCODE_CLERK_PUBLISHABLE_KEY is invalid.",
-    );
-    assert.notProperty(invalidPublishableKeyError, "publishableKey");
-    assert.notInclude(invalidPublishableKeyError.message, "pk_test_%");
+  it("requires a valid team ID when a provisioning profile is set", () => {
+    let error: unknown;
+    try {
+      resolveMacProvisioningConfiguration({
+        BETTERCODE_APPLE_TEAM_ID: "short",
+        BETTERCODE_MACOS_PROVISIONING_PROFILE: "/tmp/bettercode.provisionprofile",
+      });
+    } catch (cause) {
+      error = cause;
+    }
+    assert.instanceOf(error, InvalidAppleTeamIdError);
+    assert.strictEqual(MacSigningConfigurationResolutionError.fromCause(error), error);
   });
 
-  it("wraps unknown passkey signing configuration defects without copying cause text", () => {
-    const secret = "pk_test_do-not-retain";
+  it("wraps unknown signing configuration defects without copying cause text", () => {
+    const secret = "do-not-retain";
     const cause = new Error(secret);
-    const error = MacPasskeySigningConfigurationResolutionError.fromCause(cause);
+    const error = MacSigningConfigurationResolutionError.fromCause(cause);
 
-    assert.instanceOf(error, MacPasskeySigningConfigurationResolutionError);
+    assert.instanceOf(error, MacSigningConfigurationResolutionError);
     assert.strictEqual(error.cause, cause);
-    assert.equal(error.message, "Failed to resolve macOS passkey signing configuration.");
+    assert.equal(error.message, "Failed to resolve macOS signing configuration.");
     assert.notInclude(error.message, secret);
   });
 
@@ -1848,7 +1761,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
   it("parses Windows bsdtar member listings with CRLF line endings", () => {
     assert.deepStrictEqual(
       parseWslRuntimeArchiveMembers(
-        "./better-1.2.3-linux-x64/better\r\nt3-1.2.3-linux-x64/client/\r\n",
+        "./better-1.2.3-linux-x64/better\r\nbetter-1.2.3-linux-x64/client/\r\n",
       ),
       ["better-1.2.3-linux-x64/better", "better-1.2.3-linux-x64/client"],
     );
