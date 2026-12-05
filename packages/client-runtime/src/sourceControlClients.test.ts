@@ -26,7 +26,7 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
       const url = `https://git.cafe/AcmeCorp/BetterCode/${path}/23897`;
       expect(parse(url), path).toEqual({
         host: "git.cafe",
-        repository: "whoyoux/better-code",
+        repository: "acmecorp/bettercode",
         number: 23897,
       });
       expect(kindOf(url), path).toBe("gitcafe");
@@ -216,7 +216,7 @@ describe("sourceControlClients.isSameChangeRequest", () => {
     expect(
       sourceControlClients.isSameChangeRequest(
         linked,
-        "https://github.com/AcmeCorp/BetterCode/pull/42/files",
+        "https://github.com/WhoYouX/Better-Code/pull/42/files",
       ),
     ).toBe(true);
   });

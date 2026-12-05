@@ -4547,7 +4547,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         linked?.pullRequests?.map(({ host, repository, number }) => ({ host, repository, number })),
         [1, 2].map((number) => ({
           host: "github.com",
-          repository: "whoyoux/better-code",
+          repository: "acmecorp/bettercode",
           number,
         })),
       );
@@ -4713,7 +4713,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         threadId,
         ...key,
         host: "github.com",
-        scope: "whoyoux/better-code",
+        scope: "acmecorp/bettercode",
         projectId,
         url: "https://github.com/whoyoux/better-code/issues/42",
         displayKey: "#42",

@@ -97,12 +97,12 @@ describe("add project shared logic", () => {
 
   it("clones the repository when given a page URL copied from the browser", () => {
     for (const [pageUrl, pageRoute, repository] of [
-      ["https://github.com/whoyoux/better-code/tree/main", "/tree/", "bettercode"],
+      ["https://github.com/whoyoux/better-code/tree/main", "/tree/", "better-code"],
       ["https://gitlab.com/gitlab-org/gitlab-runner/-/tree/main", "/-/", "gitlab-runner"],
-      ["https://git.cafe/whoyoux/better-code/tree/main", "/tree/", "bettercode"],
+      ["https://git.cafe/whoyoux/better-code/tree/main", "/tree/", "better-code"],
       ["https://gitlab.example.test/g/p/-/blob/main/src/branch/x", "/-/", "p"],
       ["https://code.company.test/g/p/-/tree/main", "/-/", "p"],
-      ["https://github.com/whoyoux/better-code/tree/release.git", "/tree/", "bettercode"],
+      ["https://github.com/whoyoux/better-code/tree/release.git", "/tree/", "better-code"],
     ] as const) {
       const cloneUrl = normalizePastedCloneUrl(pageUrl);
       expect(cloneUrl).not.toContain(pageRoute);
