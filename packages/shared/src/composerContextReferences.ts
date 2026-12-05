@@ -443,10 +443,7 @@ function formatComposerContextProviderPayload(record: KnownComposerContextRecord
       return lines.join("\n");
     }
     case "environment":
-      return [
-        `label: ${record.label}`,
-        `environmentId: ${record.environmentId}`,
-      ].join("\n");
+      return [`label: ${record.label}`, `environmentId: ${record.environmentId}`].join("\n");
   }
 }
 

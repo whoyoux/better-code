@@ -93,7 +93,6 @@ export const peerLinkFailureKind = (
         ? "code_refused"
         : "other";
 
-
 const peerLinkClientPairingTarget = {
   environmentId: EnvironmentId,
   label: Schema.String,

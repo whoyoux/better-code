@@ -1,9 +1,5 @@
 import { expect, it } from "@effect/vitest";
-import {
-  EnvironmentId,
-  type OrchestrationV2ThreadShell,
-  ThreadId,
-} from "@better-code/contracts";
+import { EnvironmentId, type OrchestrationV2ThreadShell, ThreadId } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
@@ -52,9 +48,7 @@ it.effect("points a bare uuid at the mcp: thread it belongs to", () =>
     const error = yield* readBare([ThreadId.make(`mcp:${bareId}`)]);
 
     expect(error.code).toBe("thread_not_found");
-    expect(error.message).toBe(
-      `The thread was not found. Did you mean \`mcp:${bareId}\`?`,
-    );
+    expect(error.message).toBe(`The thread was not found. Did you mean \`mcp:${bareId}\`?`);
   }),
 );
 
@@ -65,9 +59,7 @@ it.effect("points a bare launch hash at the mcp:launch: thread it belongs to", (
     const error = yield* readBare([launched], client, ThreadId.make(hash));
 
     expect(error.code).toBe("thread_not_found");
-    expect(error.message).toBe(
-      `The thread was not found. Did you mean \`${launched}\`?`,
-    );
+    expect(error.message).toBe(`The thread was not found. Did you mean \`${launched}\`?`);
   }),
 );
 

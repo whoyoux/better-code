@@ -8,7 +8,6 @@ import {
   type PeerLinkName,
   type PeerLinkSummary,
   resolveEnvironmentMachineKind,
-  type ServerConfig,
 } from "@better-code/contracts";
 import { isLocalLoopbackHost } from "@better-code/shared/hostClassification";
 import * as Option from "effect/Option";
@@ -20,12 +19,6 @@ import { mFallback, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
 export type LinkRequestItem = Extract<OrchestrationV2TurnItem, { readonly type: "link_request" }>;
-
-/** Whether an environment offers links: it supports them and its Linked environments beta is on. */
-const offersLinkedEnvironments = (
-  config: Pick<ServerConfig, "environment" | "settings"> | null | undefined,
-): boolean =>
-  config?.environment.capabilities.peerLinks === true && config.settings.linkedEnvironmentsEnabled;
 
 /**
  * The machines an environment's agents can work on, by name: its unexpired links (the server
@@ -47,11 +40,6 @@ export function linkedEnvironmentNames(input: {
     ),
   );
 }
-
-/** The access a request opens with: the agent's suggestion, else supervised. */
-const linkRequestDefaultAccess = (
-  item: Pick<LinkRequestItem, "requestedAccess">,
-): AuthMcpClientAccess => item.requestedAccess ?? "approval-required";
 
 const parsedUrl = (url: string) => {
   try {
