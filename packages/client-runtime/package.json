@@ -123,18 +123,6 @@
       "types": "./src/feedbackRequest.ts",
       "default": "./src/feedbackRequest.ts"
     },
-    "./handoff-request": {
-      "types": "./src/handoffRequest.ts",
-      "default": "./src/handoffRequest.ts"
-    },
-    "./link-batch": {
-      "types": "./src/linkBatch.ts",
-      "default": "./src/linkBatch.ts"
-    },
-    "./link-request": {
-      "types": "./src/linkRequest.ts",
-      "default": "./src/linkRequest.ts"
-    },
     "./linked-thread": {
       "types": "./src/linkedThread.ts",
       "default": "./src/linkedThread.ts"
@@ -166,10 +154,6 @@
     "./authorization": {
       "types": "./src/authorization/index.ts",
       "default": "./src/authorization/index.ts"
-    },
-    "./connect-device-notices": {
-      "types": "./src/connectDeviceNotices.ts",
-      "default": "./src/connectDeviceNotices.ts"
     },
     "./host-pressure-dismissals": {
       "types": "./src/hostPressureDismissals.ts",
@@ -342,14 +326,6 @@
     "./state/environmentHttpAuth": {
       "types": "./src/state/environmentHttpAuth.ts",
       "default": "./src/state/environmentHttpAuth.ts"
-    },
-    "./state/connectMcpApproval": {
-      "types": "./src/state/connectMcpApproval.ts",
-      "default": "./src/state/connectMcpApproval.ts"
-    },
-    "./state/peerPairingCode": {
-      "types": "./src/state/peerPairingCode.ts",
-      "default": "./src/state/peerPairingCode.ts"
     },
     "./state/preview": {
       "types": "./src/state/preview.ts",

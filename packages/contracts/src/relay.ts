@@ -761,7 +761,6 @@ export const RelayJwtSubjectTokenType = "urn:ietf:params:oauth:token-type:jwt" a
 export const RelayAccessTokenType = "urn:ietf:params:oauth:token-type:access_token" as const;
 export const RelayPublicClientId = Schema.Literals(["better-mobile", "better-web"]);
 export type RelayPublicClientId = typeof RelayPublicClientId.Type;
-export const RelayMobileClientId = "better-mobile" as const;
 export const RelayWebClientId = "better-web" as const;
 
 export const RelayDpopAccessTokenRequest = Schema.Struct({
@@ -966,8 +965,6 @@ export type RelayOkResponse = typeof RelayOkResponse.Type;
 
 export const RelayBetterChatPlan = Schema.Literals(["free", "pro", "premier"]);
 export type RelayBetterChatPlan = typeof RelayBetterChatPlan.Type;
-
-export const DEFAULT_MANAGED_TUNNEL_LIMIT = 3;
 
 // A linked paid Better Chat plan raises the default managed tunnel cap.
 export const BETTERCHAT_PLAN_TUNNEL_LIMITS = { pro: 10, premier: 100 } as const;

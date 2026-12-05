@@ -67,7 +67,7 @@ export const FeedbackAwaitingApproval = Schema.Struct({
 });
 export type FeedbackAwaitingApproval = typeof FeedbackAwaitingApproval.Type;
 
-export const FEEDBACK_OFF_MESSAGE =
+const FEEDBACK_OFF_MESSAGE =
   "Agent feedback is off. Turn it on in Better Code under Settings > Labs, then try again.";
 
 export class FeedbackOffError extends Schema.TaggedError<FeedbackOffError>()(
@@ -130,7 +130,7 @@ export class FeedbackStorageError extends Schema.TaggedError<FeedbackStorageErro
 export const FEEDBACK_CLI_CLIENT_LABEL = "better feedback cli";
 
 /** Listed `better` command paths a report may name. A CLI test keeps this in step with binCli. */
-export const BETTER_CLI_COMMANDS: ReadonlyArray<string> = [
+const BETTER_CLI_COMMANDS: ReadonlyArray<string> = [
   "better",
   "better help",
   "better serve",

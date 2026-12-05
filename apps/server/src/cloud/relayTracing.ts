@@ -45,13 +45,6 @@ export const relayLayer = (
     }),
   );
 
-export const layerHeadlessRelayClient = relayLayer({
-  serviceName: "bettercode-server",
-  runtime: "node",
-  attributes: nodeProcessRuntimeAttributes(),
-  client: "headless-cli",
-});
-
 export const layerServerRelayBroker = relayLayer({
   serviceName: "bettercode-server",
   runtime: "node",

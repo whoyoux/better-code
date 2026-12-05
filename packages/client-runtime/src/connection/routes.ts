@@ -249,14 +249,6 @@ export function connectionRouteLabelText(route: ConnectionRoute, resolve: M = mF
   }
 }
 
-export function connectionRouteAddress(route: ConnectionRoute): string | null {
-  if (route.target._tag === "SshConnectionTarget") {
-    const profile = Option.getOrNull(route.profile);
-    return profile?._tag === "SshConnectionProfile" ? profile.target.alias : null;
-  }
-  return routeHttpBaseUrl(route);
-}
-
 /** Learned routes alone must not make relay environments manually retryable. */
 export const hasSavedBearerRoute = (entry: ConnectionCatalogEntry) =>
   connectionRoutes(entry).some((r) => !isLearned(r) && r.target._tag === "BearerConnectionTarget");
@@ -499,20 +491,6 @@ export function routesAfterRemoving(
     }
     return credentialConnectionId(connectionRouteId(route.target)) !== removedId;
   });
-}
-
-/**
- * A route is offered for removal only when removing it leaves a route behind.
- * A learned route would be learned again, and the last route a learned route
- * borrows from would take the whole environment with it.
- */
-export function canRemoveRoute(
-  routes: ReadonlyArray<ConnectionRoute>,
-  route: ConnectionRoute,
-): boolean {
-  return (
-    !isLearned(route) && routesAfterRemoving(routes, connectionRouteId(route.target)).length > 0
-  );
 }
 
 /**

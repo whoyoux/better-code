@@ -9,7 +9,6 @@ import type { ServerSettings, SourceControlAppAccessInput } from "@better-code/c
 import { parseGitRemoteRepository } from "@better-code/shared/git";
 
 export {
-  isMonochromeSourceControlIcon,
   UNKNOWN_SOURCE_CONTROL_CLIENT,
   type ChangeRequestLink,
   type ChangeRequestTerminology,

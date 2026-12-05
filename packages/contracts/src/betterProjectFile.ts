@@ -7,7 +7,7 @@ import type { ProjectScopedServerSettingKey, ServerSettings } from "./settings.t
 
 export const BETTER_PROJECT_FILE_NAME = "bettercode.json";
 
-export const BETTER_PROJECT_FILE_SCHEMA_URL =
+const BETTER_PROJECT_FILE_SCHEMA_URL =
   "https://raw.githubusercontent.com/whoyoux/better-code/main/schema/bettercode.json";
 
 const BETTER_PROJECT_FILE_PATH_MAX_LENGTH = 512;
