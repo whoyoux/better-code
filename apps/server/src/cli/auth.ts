@@ -91,7 +91,7 @@ const baseUrlFlag = Flag.String("base-url").pipe(
       ),
     ),
   ),
-  Flag.withDescription("Optional public base URL used to print a ready `/pair#token=...` link."),
+  Flag.withDescription("Optional public base URL used to print a ready `/#token=...` link."),
   Flag.optional,
 );
 

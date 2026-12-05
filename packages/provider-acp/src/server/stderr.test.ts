@@ -10,6 +10,7 @@ describe("AcpStderr", () => {
         "Authorization: Bearer secret-token-value",
         "Sign in: https://accounts.google.com/o/oauth2/v2/auth?state=oauth-state-value",
         "Visit http://localhost:5733/pair#token=ABCDEF for pairing",
+        "Open http://localhost:5733/#token=GHIJKL to sign in",
         "key=sk-abcdefghijklmnopqrstuv",
       ].join("\n"),
       "/home/server",
@@ -22,6 +23,7 @@ describe("AcpStderr", () => {
     expect(excerpt).toContain("[redacted]");
     expect(excerpt).not.toContain("secret-token-value");
     expect(excerpt).not.toContain("ABCDEF");
+    expect(excerpt).not.toContain("GHIJKL");
     expect(excerpt).toContain("[sign-in-url]");
     expect(excerpt).not.toContain("oauth-state-value");
     expect(excerpt).not.toContain("sk-abcdefghijklmnopqrstuv");
