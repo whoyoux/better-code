@@ -59,7 +59,7 @@ export const resolveEntryPath = Effect.gen(function* () {
       .pipe(Effect.flatMap(decodeInstallManifest), Effect.option);
     if (
       Option.isSome(manifest) &&
-      manifest.value.name === "better-code" &&
+      manifest.value.name === "better" &&
       manifest.value.version === packageJson.version
     ) {
       return npmLauncher;
@@ -230,17 +230,6 @@ export const resolveHostCliCommand = Effect.fn("invocation.resolveHostCliCommand
   const call = platform === "win32" ? `& ${quoted}` : quoted;
   return { command: withArgs(`${call} ${subcommand}`), launcher: true };
 });
-
-/** A hint's command, run against the caller's `--base-dir` when one was given. */
-export const resolveHostCliHint = (
-  subcommand: string,
-  baseDir: Option.Option<string>,
-  args: ReadonlyArray<string> = [],
-) =>
-  resolveHostCliCommand(subcommand, [
-    ...Option.match(baseDir, { onNone: () => [], onSome: (dir) => ["--base-dir", dir] }),
-    ...args,
-  ]).pipe(Effect.map(({ command }) => command));
 
 /**
  * `sudo` resets PATH on most distributions, which drops a user-installed Node
