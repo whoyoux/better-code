@@ -2923,7 +2923,6 @@ export const CLAUDE_READ_ONLY_BETTER_MCP_ALLOWED_TOOLS: ReadonlyArray<string> = 
   "mcp__better-code__better_thread_search",
   "mcp__better-code__better_preview_list",
   "mcp__better-code__better_environment_read",
-  "mcp__better-code__better_environment_links",
   "mcp__better-code__better_mcp_servers_read",
   "mcp__better-code__better_theme_read",
   "mcp__better-code__html_preview",

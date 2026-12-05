@@ -1,6 +1,4 @@
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
-import * as PeerLinks from "../peer/PeerLinks.ts";
-import * as PeerMcpClient from "../peer/PeerMcpClient.ts";
 import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
 import * as WorkflowAgentThreads from "../workflows/WorkflowAgentThreads.ts";
 import { WorkflowAgents } from "../workflows/WorkflowAgents.ts";
@@ -12937,8 +12935,6 @@ const layerWorkflowAgentThreads = WorkflowAgentThreads.layer.pipe(
     Layer.mergeAll(
       Layer.mock(ThreadLaunchService.ThreadLaunchService)({}),
       Layer.mock(ThreadIssueService.ThreadIssueService)({}),
-      Layer.mock(PeerLinks.PeerLinks)({}),
-      Layer.mock(PeerMcpClient.PeerMcpClient)({}),
       Layer.mock(ProviderRegistry.ProviderRegistry)({}),
       Layer.mock(ServerEnvironment.ServerEnvironment)({
         getEnvironmentId: Effect.succeed(EnvironmentId.make("workflow-agents")),

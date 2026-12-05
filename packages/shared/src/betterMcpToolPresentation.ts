@@ -51,9 +51,6 @@ export type BetterMcpToolSummaryAction =
   | "project-delete"
   | "project-clone"
   | "environment-read"
-  | "environment-links"
-  | "environment-link"
-  | "environment-unlink"
   | "environment-update"
   | "theme-read"
   | "theme-set"
@@ -438,22 +435,6 @@ const BETTER_MCP_TOOLS: Readonly<Record<string, BetterMcpToolDefinition>> = {
     ["Read", "Reading", "Read", "environment preferences"],
     "environment-read",
   ),
-  better_thread_handoff: tool(
-    ["Ask", "Asking", "Asked", "to move this thread to another environment"],
-    "thread-update",
-  ),
-  better_environment_links: tool(
-    ["List", "Listing", "Listed", "linked environments"],
-    "environment-links",
-  ),
-  better_environment_link: tool(
-    ["Ask to link", "Asking to link", "Asked to link", "an environment"],
-    "environment-link",
-  ),
-  better_environment_unlink: tool(
-    ["Forget", "Forgetting", "Forgot", "a linked environment"],
-    "environment-unlink",
-  ),
   better_environment_preferences_update: tool(
     ["Update", "Updating", "Updated", "environment preferences"],
     "environment-update",
@@ -462,10 +443,6 @@ const BETTER_MCP_TOOLS: Readonly<Record<string, BetterMcpToolDefinition>> = {
   better_theme_set: tool(["Set", "Setting", "Set", "the theme"], "theme-set"),
   better_thread_launch: tool(
     ["Launch", "Launching", "Launched", "a project thread"],
-    "thread-create",
-  ),
-  better_thread_import: tool(
-    ["Import", "Importing", "Imported", "a thread from another environment"],
     "thread-create",
   ),
   better_project_list: tool(["List", "Listing", "Listed", "projects"], "project-list"),

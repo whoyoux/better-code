@@ -1,6 +1,6 @@
 import * as Schema from "effect/Schema";
 
-import { AuthEnvironmentScope, AuthMcpClientAccess } from "./auth.ts";
+import { AuthMcpClientAccess } from "./auth.ts";
 import { EnvironmentId, ThreadId, TrimmedNonEmptyString, TurnItemId } from "./baseSchemas.ts";
 
 /**
@@ -60,16 +60,6 @@ export const PeerLinkCreateInput = Schema.Struct({
 });
 export type PeerLinkCreateInput = typeof PeerLinkCreateInput.Type;
 
-export const PeerLinkRemoveInput = Schema.Struct({ environmentId: EnvironmentId });
-export type PeerLinkRemoveInput = typeof PeerLinkRemoveInput.Type;
-
-export const PeerLinkRemoveResult = Schema.Struct({
-  removed: Schema.Boolean,
-  // Whether the peer ended the link's session. Older servers never ask it to.
-  endedThere: Schema.optionalKey(Schema.Boolean),
-});
-export type PeerLinkRemoveResult = typeof PeerLinkRemoveResult.Type;
-
 /** Why linking or calling a peer failed, in words a user can act on. */
 export class PeerLinkError extends Schema.TaggedError<PeerLinkError>()("PeerLinkError", {
   reason: Schema.Literals([
@@ -103,77 +93,6 @@ export const peerLinkFailureKind = (
         ? "code_refused"
         : "other";
 
-/**
- * Where an environment serves one of its threads to an environment linked to it, signed in with
- * the link's own session as on `/mcp`. The stream carries the same items the owner's thread
- * subscription does; history pages and item detail are the owner's too.
- */
-const PEER_LINK_THREAD_ROUTE_PREFIX = "/api/links/thread";
-export const PEER_LINK_THREAD_STREAM_ROUTE = `${PEER_LINK_THREAD_ROUTE_PREFIX}/stream`;
-export const PEER_LINK_THREAD_HISTORY_ROUTE = `${PEER_LINK_THREAD_ROUTE_PREFIX}/history`;
-export const PEER_LINK_THREAD_ITEM_ROUTE = `${PEER_LINK_THREAD_ROUTE_PREFIX}/item`;
-
-/** A thread on a linked environment, as a client of this environment names it. */
-export const PeerLinkThreadInput = Schema.Struct({
-  /** The linked environment the thread lives in. */
-  environmentId: EnvironmentId,
-  threadId: ThreadId,
-});
-export type PeerLinkThreadInput = typeof PeerLinkThreadInput.Type;
-
-export const PeerLinkThreadHistoryInput = Schema.Struct({
-  ...PeerLinkThreadInput.fields,
-  /** The `historyCursor` of the snapshot or of the page before. */
-  cursor: TrimmedNonEmptyString,
-});
-export type PeerLinkThreadHistoryInput = typeof PeerLinkThreadHistoryInput.Type;
-
-export const PeerLinkThreadItemInput = Schema.Struct({
-  ...PeerLinkThreadInput.fields,
-  itemId: TurnItemId,
-  /** Unused by the server; a client keys its cache on it, as for its own threads' items. */
-  revision: Schema.optional(Schema.String),
-});
-export type PeerLinkThreadItemInput = typeof PeerLinkThreadItemInput.Type;
-
-/** Why a linked environment's thread could not be read, with the reason in words. */
-export class PeerLinkThreadReadError extends Schema.TaggedError<PeerLinkThreadReadError>()(
-  "PeerLinkThreadReadError",
-  {
-    reason: Schema.Literals([
-      /** Linked environments is off here. */
-      "disabled",
-      "unknown_link",
-      "expired",
-      /** The linked environment no longer accepts the link, or refuses the read. */
-      "rejected",
-      "unreachable",
-      "thread_not_found",
-      /** The linked environment runs a version that does not serve its threads to a link. */
-      "incompatible",
-    ]),
-    /** What this environment calls the linked one, when it still has the link. */
-    label: Schema.NullOr(Schema.String),
-    message: Schema.String,
-    /** The failure underneath, when the read got as far as the link or the linked environment. */
-    cause: Schema.optionalKey(Schema.Defect()),
-  },
-) {}
-
-/** A client of this environment asks to pair with one it links to, without typing a code. */
-export const PeerLinkClientPairingInput = Schema.Struct({ environmentId: EnvironmentId });
-export type PeerLinkClientPairingInput = typeof PeerLinkClientPairingInput.Type;
-
-/**
- * A client of this environment asks it for a pairing code from one it links to, to link another
- * environment there with: the linked one mints it, so the user fetches none.
- */
-export const PeerLinkLinkPairingInput = Schema.Struct({
-  environmentId: EnvironmentId,
-  /** The access the new link will have. */
-  access: AuthMcpClientAccess,
-});
-export type PeerLinkLinkPairingInput = typeof PeerLinkLinkPairingInput.Type;
 
 const peerLinkClientPairingTarget = {
   environmentId: EnvironmentId,
@@ -210,26 +129,6 @@ export const PeerLinkClientPairingResult = Schema.Union([
 ]);
 export type PeerLinkClientPairingResult = typeof PeerLinkClientPairingResult.Type;
 
-/** What a linking environment asks of the linked one, over the link, for one of its clients. */
-export const PeerLinkClientPairingRequest = Schema.Struct({
-  /** The client's scopes on the linking environment. The credential never carries more. */
-  scopes: Schema.Array(AuthEnvironmentScope),
-  /** The client's name there, shown in Connections here. */
-  clientLabel: TrimmedNonEmptyString,
-  /**
-   * Set when the pairing is for a link from another environment, not for the client itself: the
-   * credential is then a link pairing code at this access, and `scopes` is not used.
-   */
-  link: Schema.optionalKey(Schema.Struct({ access: AuthMcpClientAccess })),
-});
-export type PeerLinkClientPairingRequest = typeof PeerLinkClientPairingRequest.Type;
-
-export const PeerLinkClientPairingCredential = Schema.Struct({
-  credential: TrimmedNonEmptyString,
-  expiresAt: Schema.DateTimeUtc,
-});
-export type PeerLinkClientPairingCredential = typeof PeerLinkClientPairingCredential.Type;
-
 /**
  * The user's answer to an agent asking to link an environment. The pairing
  * code is used once to link and is never recorded; the thread learns only the
@@ -256,46 +155,3 @@ export const PeerLinkRequestAnswerInput = Schema.Struct({
   ]),
 });
 export type PeerLinkRequestAnswerInput = typeof PeerLinkRequestAnswerInput.Type;
-
-const PEER_LINK_REQUEST_FAILURE_MESSAGES = {
-  load_failed: "Could not load the link request.",
-  not_found: "This link request no longer exists.",
-  already_answered: "This link request was already answered.",
-  record_failed: "Could not update the link request.",
-} as const;
-
-export const PeerLinkRequestFailureReason = Schema.Literals(
-  Object.keys(PEER_LINK_REQUEST_FAILURE_MESSAGES) as Array<
-    keyof typeof PEER_LINK_REQUEST_FAILURE_MESSAGES
-  >,
-);
-export type PeerLinkRequestFailureReason = typeof PeerLinkRequestFailureReason.Type;
-
-/**
- * Answering a link request failed before anything was linked. A link the
- * other environment refused is not this error: the card records it as failed.
- */
-export class PeerLinkRequestError extends Schema.TaggedError<PeerLinkRequestError>()(
-  "PeerLinkRequestError",
-  {
-    reason: PeerLinkRequestFailureReason,
-    cause: Schema.optionalKey(Schema.Defect()),
-  },
-) {
-  override get message(): string {
-    return PEER_LINK_REQUEST_FAILURE_MESSAGES[this.reason];
-  }
-}
-
-/**
- * Moving a thread to a linked environment failed or was refused. The message
- * says why and what to do; the move itself, when one started, records it too.
- */
-export class ThreadHandoffError extends Schema.TaggedError<ThreadHandoffError>()(
-  "ThreadHandoffError",
-  {
-    reason: Schema.Literals(["not_found", "refused", "failed", "project_required"]),
-    message: Schema.String,
-    cause: Schema.optionalKey(Schema.Defect()),
-  },
-) {}

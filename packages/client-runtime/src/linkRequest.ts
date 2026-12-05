@@ -22,7 +22,7 @@ import type { M } from "gt-i18n";
 export type LinkRequestItem = Extract<OrchestrationV2TurnItem, { readonly type: "link_request" }>;
 
 /** Whether an environment offers links: it supports them and its Linked environments beta is on. */
-export const offersLinkedEnvironments = (
+const offersLinkedEnvironments = (
   config: Pick<ServerConfig, "environment" | "settings"> | null | undefined,
 ): boolean =>
   config?.environment.capabilities.peerLinks === true && config.settings.linkedEnvironmentsEnabled;
@@ -49,7 +49,7 @@ export function linkedEnvironmentNames(input: {
 }
 
 /** The access a request opens with: the agent's suggestion, else supervised. */
-export const linkRequestDefaultAccess = (
+const linkRequestDefaultAccess = (
   item: Pick<LinkRequestItem, "requestedAccess">,
 ): AuthMcpClientAccess => item.requestedAccess ?? "approval-required";
 
@@ -68,7 +68,7 @@ const originOf = (url: string) => {
 };
 
 /** Where a link to `address` sends its pairing code, which a username or path in it can hide. */
-export const linkDestination = (address: string): string => originOf(address) ?? address.trim();
+const linkDestination = (address: string): string => originOf(address) ?? address.trim();
 
 /** What the card calls the other environment: where the address asked for leads, never a name it answers with. */
 export const linkRequestTargetName = (
