@@ -169,12 +169,8 @@ import { useOlderSettledShelf, useOlderSettledShelfGrowth } from "../state/older
 import { useThreadSearch } from "../state/queries";
 import { threadTriagePermitted, useOrchestrationCommand } from "../state/use-orchestration-command";
 import { readEnvironmentScope, useEnvironmentScope } from "../state/session";
-import { appAtomRegistry } from "../rpc/atomRegistry";
-import { canShareWithGuestAtom } from "./chat/guestShareAvailability";
-import { openGuestShareDialog } from "./chat/guestShareDialogState";
-import { threadCanStartHandoff } from "@better-code/client-runtime/state/peerLinks";
+
 import { openThreadWorkspaceDialog, readCanMoveThreadWorkspace } from "../state/threadWorkspace";
-import { openThreadHandoffDialog, readCanMoveThreads } from "../state/threadHandoff";
 import {
   buildThreadRouteParams,
   resolveActiveThreadRouteRef,
@@ -2882,16 +2878,9 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
               isRegeneratingTitle,
               isRunning: !threadRuntimeCanArchive(thread.runtime),
               hasCompletedRun: canMarkLatestRunUnread(thread.latestRun),
-              canShareWithGuest: appAtomRegistry.get(
-                canShareWithGuestAtom(threadRef.environmentId),
-              ),
               canMoveWorkspace:
                 thread.lineage.relationshipToParent !== "subagent" &&
-                threadCanStartHandoff(thread.handoff) &&
                 readCanMoveThreadWorkspace(threadRef.environmentId),
-              canContinueElsewhere:
-                threadCanStartHandoff(thread.handoff) &&
-                readCanMoveThreads(threadRef.environmentId),
               canTurnIntoProject: canTurnThreadIntoProject(threadRef),
               canRename: !fromSearch,
               supports: {
@@ -3021,14 +3010,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
           case "rename":
             startThreadRename(threadRef, thread.title);
             return;
-          case "share-guest":
-            openGuestShareDialog(threadRef);
-            return;
           case "move-workspace":
             openThreadWorkspaceDialog(threadRef, "project");
-            return;
-          case "continue-elsewhere":
-            openThreadHandoffDialog(threadRef);
             return;
           case "regenerate-title": {
             if (isRegeneratingTitle) return;

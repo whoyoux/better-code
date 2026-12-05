@@ -1703,12 +1703,6 @@ export function createServerEnvironmentAtoms<R, E>(
       label: "environment-data:server:trace-diagnostics",
       tag: WS_METHODS.serverGetTraceDiagnostics,
     }),
-    npmRelease: createEnvironmentRpcQueryAtomFamily(runtime, {
-      label: "environment-data:server:npm-release",
-      tag: WS_METHODS.serverGetNpmRelease,
-      staleTimeMs: 60_000,
-      refreshIntervalMs: 5 * 60_000,
-    }),
     processDiagnostics: createEnvironmentRpcQueryAtomFamily(runtime, {
       label: "environment-data:server:process-diagnostics",
       tag: WS_METHODS.serverGetProcessDiagnostics,
@@ -2109,10 +2103,6 @@ export function createServerEnvironmentAtoms<R, E>(
       tag: WS_METHODS.workflowsDeleteDefinition,
       scheduler: workflowDefinitionScheduler,
       concurrency: workflowDefinitionConcurrency,
-    }),
-    createGuestShare: createEnvironmentRpcCommand(runtime, {
-      label: "environment-data:server:guest-share:create",
-      tag: WS_METHODS.guestShareCreate,
     }),
     // Off the config lane: answering a card must not queue behind settings
     // edits. One answer per card at a time.

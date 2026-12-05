@@ -56,7 +56,6 @@ import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { environmentPresentations } from "../../state/presentation";
 import { orchestrationEnvironment } from "../../state/orchestration";
-import { useLinkedEnvironments } from "../../state/peerLinks";
 import { useEnvironmentQuerySelector } from "../../state/query";
 import { workEntryDisplayLabel, workEntryReadOutput } from "./MessagesTimeline.logic";
 import { cn } from "~/lib/utils";
@@ -86,6 +85,9 @@ import {
   thoughtPreviewMarkdown,
 } from "./TimelineWorkEntryRow.logic";
 import { inspectorHasDetail, inspectorRepeatsLabel } from "./V2ItemInspector.logic";
+
+// Better Code has no linked environments; code that reads them sees none.
+const NO_LINKED_ENVIRONMENTS: ReadonlyMap<EnvironmentId, string> = new Map();
 
 const NO_TARGET_ENVIRONMENT = Atom.make(null);
 const readThreadTitles = (result: AsyncResult.AsyncResult<Record<ThreadId, string>, unknown>) =>
@@ -193,10 +195,7 @@ export function ThreadReadLabel({
   label: NonNullable<ReturnType<typeof threadReadLabel>>;
   linked: boolean;
 }) {
-  const links = useLinkedEnvironments(
-    linked && label.checkLinkedRoute ? label.sourceEnvironmentId : null,
-    linked && label.checkLinkedRoute ? label.environmentId : undefined,
-  );
+  const links = NO_LINKED_ENVIRONMENTS;
   const linkProps = {
     className:
       "min-w-0 truncate rounded-sm text-foreground underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-ring",

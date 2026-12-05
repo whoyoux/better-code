@@ -39,7 +39,6 @@ import {
   type OrchestrationV2Subagent,
   type OrchestrationV2ThreadShell,
   type ScopedThreadRef,
-  type ServerProvider,
   type ThreadId,
 } from "@better-code/contracts";
 import { deriveSubagentElapsedMs } from "@better-code/shared/orchestrationTiming";
@@ -65,7 +64,6 @@ import type { MessageResolver } from "~/i18n/messages";
 import { useArchivedThreadSnapshots } from "../../lib/archivedThreadsState";
 import { buildThreadRouteParams } from "../../threadRoutes";
 import type { SideThreadOpenIntent } from "@better-code/client-runtime/side-thread";
-import { useLinkedThreadOpener } from "../../state/linkedThreadView";
 import {
   useProjects,
   useQuietThreadProjection,
@@ -336,109 +334,6 @@ function currentSubagent<Agent extends RuntimeSubagent>(
   };
 }
 
-/**
- * A task delegated to a linked environment. It has no thread here, so it opens the thread there:
- * in place when this client is connected to that environment, else read-only through this one.
- */
-function RemoteSubagentRow(props: {
-  readonly agent: RemoteSubagent;
-  /** The thread that delegated the task; its environment holds the link and its panel shows the read. */
-  readonly parentRef: ScopedThreadRef;
-  readonly provider: ServerProvider | undefined;
-  readonly anyInstanceBadge: boolean;
-}) {
-  const gt = useGT();
-  const m = useMessages();
-  const { remoteChild } = props.agent;
-  const childRef = scopeThreadRef(remoteChild.environmentId, remoteChild.threadId);
-  const child = useQuietThreadShell(childRef);
-  const connected = useEnvironment(remoteChild.environmentId)?.connection.phase === "connected";
-  const titles = useEnvironmentQuery(
-    connected && child === null
-      ? orchestrationEnvironment.threadTitles({
-          environmentId: childRef.environmentId,
-          input: { threadIds: [childRef.threadId] },
-        })
-      : null,
-  );
-  const status = props.agent.status;
-  const failed = status === "failed";
-  const timing = {
-    status,
-    startedAt: props.agent.startedAt ? DateTime.formatIso(props.agent.startedAt) : null,
-    completedAt: props.agent.completedAt ? DateTime.formatIso(props.agent.completedAt) : null,
-  };
-  const showElapsed = !failed && deriveSubagentElapsedMs(timing, 0) !== null;
-  const title = relationshipThreadTitle({
-    title: child?.title ?? titles.data?.[childRef.threadId] ?? props.agent.title ?? gt`Subagent`,
-    isSubagent: true,
-  });
-  const opener = useLinkedThreadOpener(props.parentRef, remoteChild, title);
-  const trigger = useSideThreadTrigger();
-  return (
-    <li className="group relative flex h-8 items-center rounded-lg">
-      <Tooltip>
-        <TooltipTrigger
-          delay={200}
-          render={
-            <ThreadDetailsControl
-              size="sm"
-              variant="ghost"
-              part="row"
-              {...(opener ? trigger(opener.open, { panel: opener.mode === "linked" }) : {})}
-            />
-          }
-        >
-          <ThreadRelationshipIcon
-            // The task's own driver here is only a "remote" label.
-            driver={props.provider?.driver}
-            provider={props.provider}
-            anyInstanceBadge={props.anyInstanceBadge}
-            fallbackIcon={BotIcon}
-            status={status}
-          />
-          <span className="min-w-0 flex-1">
-            <span className="block truncate text-left text-sm font-medium leading-4 text-foreground/85">
-              {title}
-            </span>
-          </span>
-          <span
-            className={`flex max-w-1/2 shrink-0 gap-1 text-2xs ${failed ? "text-destructive" : "text-muted-foreground"}`}
-          >
-            <span className="truncate">
-              <T>
-                on <Var>{remoteChild.label}</Var>
-              </T>
-            </span>
-            <span className="shrink-0 tabular-nums">
-              ·{" "}
-              {showElapsed ? (
-                <AgentElapsed agent={timing} compact />
-              ) : (
-                threadRelationshipStatusLabel(status, m)
-              )}
-            </span>
-          </span>
-        </TooltipTrigger>
-        <TooltipPopup side="left">
-          <LineageTooltipContent
-            title={title}
-            hint={
-              opener?.mode === "linked"
-                ? gt`Read the thread on ${{ label: remoteChild.label }}`
-                : gt`Open on ${{ label: remoteChild.label }}`
-            }
-          />
-        </TooltipPopup>
-      </Tooltip>
-    </li>
-  );
-}
-
-/**
- * The thread on a linked environment whose agent delegated this one. It opens
- * there when this client is connected to that environment.
- */
 function DelegatedFromRow(props: {
   readonly delegatedFrom: OrchestrationV2DelegatedFrom;
   readonly fallbackLabel: string | undefined;
@@ -1214,22 +1109,7 @@ export function ThreadRelationshipsPanel(props: {
               }
             >
               {(visibleRows) =>
-                visibleRows.map((row) =>
-                  "remote" in row ? (
-                    <RemoteSubagentRow
-                      key={row.remote.id}
-                      agent={row.remote}
-                      parentRef={ref}
-                      // Its provider instance belongs to the environment it runs in.
-                      provider={providersByEnvironment
-                        .get(row.remote.remoteChild.environmentId)
-                        ?.find((entry) => entry.instanceId === row.remote.providerInstanceId)}
-                      anyInstanceBadge={hasInstanceBadge(providerEntries)}
-                    />
-                  ) : (
-                    renderRelationshipRow(row)
-                  ),
-                )
+                visibleRows.map((row) => ("remote" in row ? null : renderRelationshipRow(row)))
               }
             </ThreadLineageGroup>
           ))}

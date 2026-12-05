@@ -48,7 +48,6 @@ import { isQueuedFileAttachment, isQueuedImageAttachment } from "./chat/queuedMe
 import { ComposerPendingTerminalContextChip } from "./chat/ComposerPendingTerminalContexts";
 import { EnvironmentContextChip } from "./EnvironmentContextChip";
 import { ThreadContextChip } from "./ThreadContextChip";
-import { useLinkedEnvironments } from "~/state/peerLinks";
 import {
   createContextPresentationRegistry,
   type ContextPresentationCapability,
@@ -64,6 +63,9 @@ import {
   UnresolvedChip,
 } from "./contextChipParts";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
+
+// Better Code has no linked environments; code that reads them sees none.
+const NO_LINKED_ENVIRONMENTS: ReadonlyMap<EnvironmentId, string> = new Map();
 
 export interface ComposerImageContextAttachment extends Omit<ComposerImageAttachment, "file"> {
   readonly file: File | null;
@@ -506,7 +508,7 @@ function ComposerPreviewAnnotationDetails({
 
 function ComposerThreadContextChip(props: { record: ThreadContextRecord }) {
   const { environmentId } = use(ComposerContextActionsContext);
-  const linkedEnvironments = useLinkedEnvironments(environmentId);
+  const linkedEnvironments = NO_LINKED_ENVIRONMENTS;
   return (
     <ThreadContextChip
       record={props.record}

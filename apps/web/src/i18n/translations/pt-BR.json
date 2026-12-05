@@ -6055,45 +6055,6 @@
   "a707480bc6b4d1ff": "Não foi possível importar a chave privada DPoP.",
   "71ef516a6e88d519": "Não foi possível carregar a chave de prova DPoP.",
   "3f9563182b529c14": "Não foi possível assinar a prova DPoP.",
-  "ff1dd4ea3170126c": "Não foi possível verificar a disponibilidade do cliente do relay.",
-  "46327b2528095fad": [
-    "O Better Code não consegue instalar o cliente do relay automaticamente em ",
-    ["platform"],
-    "-",
-    ["arch"],
-    "."
-  ],
-  "d65253205c9f4a93": "Não foi possível confirmar a instalação do cliente do relay.",
-  "4a5bb477d80642f2": "A instalação do cliente do relay foi cancelada.",
-  "a5f4d16e788288fe": "Não foi possível instalar o cliente do relay.",
-  "ec010ae84682fb57": "A instalação do cliente do relay terminou sem um status final.",
-  "c13f974f7fad12e5": "O cliente do relay continua indisponível após a instalação.",
-  "070330891adff2ed": [["message"], ": ", ["detail"]],
-  "702ff6b513e4f343": "O relay retornou credenciais de outro ambiente.",
-  "5cf4c79bd08492bb": "O relay retornou credenciais de outro provedor de endpoint.",
-  "30a9390efc0600cb": "Não foi possível acessar o ambiente.",
-  "81f6e90eef5f263d": ["Não foi possível acessar o ambiente: ", ["detail"]],
-  "6c350cb3d31f0b1f": "Não foi possível ler o estado do vínculo do ambiente com a nuvem.",
-  "e7ed649228ac3e85": [
-    "Não foi possível ler o estado do vínculo do ambiente com a nuvem: ",
-    ["detail"]
-  ],
-  "d1040b4162b8ceb4": "Não foi possível verificar o Better Connect.",
-  "e33cf870b7c23145": ["Não foi possível verificar o Better Connect: ", ["detail"]],
-  "b2c710b504122c28": "Não foi possível atualizar as preferências de nuvem do ambiente.",
-  "8a14edbbeff4ced8": [
-    "Não foi possível atualizar as preferências de nuvem do ambiente: ",
-    ["detail"]
-  ],
-  "fdbd1c065b321168": "Não foi possível desvincular o ambiente da nuvem.",
-  "c95c7a4b64686703": ["Não foi possível desvincular o ambiente da nuvem: ", ["detail"]],
-  "30c9664a500254c0": "Desconectado localmente, mas o Better Connect não confirmou a remoção deste ambiente",
-  "49976d69bc531856": [["name"], " não está configurado."],
-  "8644905e6409f91f": [["url"], " falhou"],
-  "f8df23da823ee450": "Não foi possível obter a prova de vínculo do ambiente.",
-  "0bb9f236205a2fd7": ["Não foi possível obter a prova de vínculo do ambiente: ", ["detail"]],
-  "e2899c8054fbb173": "Não foi possível configurar o acesso do ambiente ao relay.",
-  "c378c8beacc25fb8": ["Não foi possível configurar o acesso do ambiente ao relay: ", ["detail"]],
   "4dab407e4b5bb516": "Escolha uma pasta na outra máquina.",
   "36ece9a6a959f73c": "Não foi possível iniciar o clone.",
   "26ae99e654c28a70": "Esta máquina",
@@ -6435,7 +6396,6 @@
   "646a8bc95b317f8c": "Copiar thread",
   "a9d175e987c826db": "Vincular pull request à thread",
   "521642b9445bb6f1": "Mostrar itens vinculados",
-  "ee6c5844f9bfa854": "Compartilhar com convidado",
   "2d3d7b18b952105e": "Reiniciar a sessão do agente",
   "9f8126ae246984b2": "A sessão do agente será reiniciada",
   "d9bbb9ad8b910a4f": "Sua próxima mensagem reinicia o agente. Esta conversa é mantida.",
@@ -8326,7 +8286,6 @@
   "a63790d180d14271": "Gerar título novamente",
   "9d28d58651b90271": "Marcar como não lida",
   "37217296b2d03faf": "Mover para projeto…",
-  "73b1134b02efda15": "Continuar em outra máquina…",
   "c3f232dde5df8094": "Mostrar todos os projetos",
   "67e4f470a455ad23": ["Filtrar por ", ["project"]],
   "be9c6f9e4e9bd781": "Transformar em projeto",
@@ -8851,10 +8810,6 @@
   "540fd44cfe628730": "Falha ao carregar o estado do WSL.",
   "857a246a038cdef7": "O projeto não apareceu no app para desktop.",
   "004b2b37fbbf025e": ["Gerenciado por ", ["organization"], "."],
-  "32fc030f2962f0cf": "Conecte-se a este servidor para verificar as versões.",
-  "14cba9a2080ebbc9": "Este servidor não permite consultas ao registro. Atualize-o antes de trocar de canal.",
-  "5d381e48fec89417": "Não foi possível verificar o registro npm deste ambiente. Verifique a conexão e as configurações do registro.",
-  "86fc7cdafcf9b958": "Conecte-se a um servidor para verificar as versões.",
   "b7aedb07ed89a954": "Não foi possível saber se este ambiente roda neste computador.",
   "6f0b47519a5e3916": "O encaminhamento de portas precisa do app para desktop.",
   "e92a5ec017519378": [
@@ -8873,106 +8828,6 @@
   "516ba3b741c07f77": "Entrada de inicialização do terminal inválida",
   "49413c094f376c9d": "Este ambiente não conseguiu informar o uso.",
   "78a3c5c5e2ef4710": "Esta conexão não pode alterar threads nem projetos.",
-  "cbb0ab0547a749c5": "Somente leitura",
-  "9240bd2df689ab30": "Lê projetos e threads. Não pode iniciar, enviar mensagens nem alterar nada.",
-  "a6a09f42e0a46d4c": "O ambiente retornou um endereço que esta página não vai abrir.",
-  "6299380f954608f7": "Não foi possível acessar este ambiente. Tente novamente.",
-  "c869b4b20ebcd982": "Não foi possível continuar o login.",
-  "3a3b74e78a9cdfbb": "Verificando a solicitação de login",
-  "bf6cf9f06276433c": "Um momento enquanto este ambiente verifica a solicitação do agente.",
-  "9b8d730a3582217a": "Este login não pode continuar",
-  "3f4fbbcf677e2848": ["Conectar ", ["app"]],
-  "c0fc97d53012261d": "Colar um código",
-  "87bf5fac913854c3": "Aprovando…",
-  "ff2be1207818c3c8": "Escolha o que ele pode fazer",
-  "0c4ec0d50bf9f420": ["Aprovar ", ["level"]],
-  "64a47e3d433dc74c": "Negando…",
-  "1b724aa461039271": "Negar",
-  "8083855caa76e0e9": "Login do agente",
-  "1017e5f07acb58b8": "Feche esta página e inicie o login novamente pelo seu agente.",
-  "dfcb681be96b3254": [
-    "Este agente quer usar as threads de todos os projetos em",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    " ",
-    "(",
-    {
-      "i": 3,
-      "v": "v"
-    },
-    ")."
-  ],
-  "d630952bc31a3244": [
-    "Este agente quer usar as threads de todos os projetos em",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    "."
-  ],
-  "06c894eff8be1d35": "App",
-  "121e7b3031ae44fc": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    {
-      "t": "span",
-      "i": 2,
-      "c": "· nome definido pelo app"
-    }
-  ],
-  "47d3ba1a39016131": "O acesso vai para",
-  "ec3858ad5c9b5446": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    {
-      "t": "span",
-      "i": 2,
-      "c": [" ", "no computador que abriu esta página"]
-    }
-  ],
-  "d45fa27e38818ed1": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    {
-      "t": "span",
-      "i": 2,
-      "c": [" ", "· quem executar recebe este acesso"]
-    }
-  ],
-  "c54cc9c75db9dc58": "Aprove apenas um login que você acabou de iniciar.",
-  "e9f4b93c4ec30453": "Código de login",
-  "a43d549d7b060172": [
-    "Obtenha um em Usar o Better Code em outro app (MCP), Configurações → Compartilhamento ou com",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": "better auth pairing create"
-    },
-    " nesta máquina."
-  ],
-  "49e3cf16b3ac3e5f": "Acesso",
-  "9699d255b374e215": "O que ele pode fazer",
-  "86f5769278f5fa4d": "Além da leitura, ele pode iniciar, enviar mensagens e parar threads, e nenhuma delas pode rodar com mais do que o modo que você escolher.",
   "4ece402ab42212cd": [["seconds"], "s"],
   "8e4c1631604e90ae": [["minutes"], "min ", ["seconds"], "s"],
   "bd43ef78050fc7b2": [["hours"], "h ", ["minutes"], "min"],
@@ -9025,9 +8880,9 @@
   "87d9fff2bd603dde": "Comando",
   "014fa4b777e09303": "Aguardando",
   "d3287679a6193a80": "Executando",
-  "2188eee8f81b0f51": "Abrir subagente",
   "b90e87f4b7125237": "Detalhes",
   "16dc67f5429d8bae": "Trabalho em segundo plano",
+  "2188eee8f81b0f51": "Abrir subagente",
   "3a630343c380cc91": "A saída do terminal não pode ser adicionada à resposta de uma pergunta.",
   "f18898795b277134": "Responda ou dispense a pergunta primeiro e depois adicione ao chat.",
   "8178a60ae9696668": "Atualize este servidor para enviar arquivos com respostas a perguntas",
@@ -9446,54 +9301,6 @@
       }
     ]
   ],
-  "63f75ec36920cae5": "A API da área de transferência não está disponível ao copiar o link de convidado.",
-  "c7ba48a2a49be332": "Falha ao copiar o link de convidado para a área de transferência.",
-  "8d28dd7db37deb81": "Não foi possível criar um link de convidado.",
-  "f6c27c57a1184b52": "Link de convidado",
-  "f6d06308dde2a062": "Copiar",
-  "738d62a1279097dd": "Um novo link encerra o atual.",
-  "790f22fda326432d": "O link funciona uma vez e expira em 24 horas.",
-  "22b64f4a5b05269d": "Criando...",
-  "ec5e89ce54bc1048": "Criar link",
-  "e2b5f170e6809236": [["guestName"], " é convidado"],
-  "012e3236dca5e881": "Link de convidado ativo",
-  "46215f972e430c49": "Convidado",
-  "360366a33f235a20": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " mensagem de convidado aguardando"],
-        "other": [["count"], " mensagens de convidado aguardando"]
-      }
-    ]
-  ],
-  "ff14af278ec777a8": ["Dispensar a mensagem de ", ["guestName"]],
-  "8f08cbfce09b2162": ["Enviar a mensagem de ", ["guestName"]],
-  "1b8e5125412bfefb": "Compartilhar com convidado",
-  "356ec2ce33231586": "O convidado vê a thread como você, incluindo a saída dos comandos e o raciocínio do agente. Cada mensagem enviada por ele aguarda você.",
-  "abd89e9eefedf11b": "Concluído",
-  "18d166056c1ab6ff": "Parar de compartilhar",
-  "7a2d510eac9e4587": "Link de convidado expirado",
-  "fd895c390f33d87d": "Mover esta conversa",
-  "a43197fc01c3931b": "Não foi possível mover a conversa.",
-  "f8aff030f772cdeb": "Máquina na qual continuar",
-  "95aa1ee493ef0d9d": "Consultando as máquinas vinculadas…",
-  "3142a6397a47397d": "Escolha uma máquina",
-  "bd89fcb9c155edd4": [["machine"], " (ainda não vinculada)"],
-  "abb2b1c0ab8a69cf": [
-    "Esta máquina ainda não está vinculada a ",
-    ["machine"],
-    ". Ao mover a conversa, elas são vinculadas primeiro, com um código que este dispositivo cria lá. Escolha o que os agentes daqui podem fazer lá."
-  ],
-  "0f07629ec19e8b16": "Não há projetos disponíveis nesta máquina.",
-  "ecda9fcf706022e0": "Adicionar projeto e mover",
-  "f857fb59247dda45": "Mover esta conversa para outra máquina?",
-  "1ad453f8658db1fe": "Ela se move com a conversa e o código, incluindo alterações sem commit. Esta cópia passa a ser somente leitura.",
-  "6b2743e5e1d65c18": "Somente quem pode executar agentes nesta máquina pode mover a conversa ou recusar.",
-  "21d0ab2cb7685f9c": "Agora não",
-  "599ad83173ef7607": "Mover",
-  "8d565e4ae2a09706": "Vincular e mover",
   "7a8be2a02eeeb420": ["Pré-visualização expandida de ", ["title"]],
   "d14a69aabac45068": "Diminuir zoom",
   "f4dee37d2c7da429": "Redefinir zoom",
@@ -9527,74 +9334,6 @@
   "39aaa5d9fd739713": "Apagar",
   "ad422c0ee1a91555": "Cor do traço",
   "e1f48e1e3fde408a": "Não foi possível salvar o desenho. Tente novamente ou cancele.",
-  "a6acbdd310cb0a6e": "Vincular uma máquina a este ambiente",
-  "3b9e74970ae903b3": ["Vincular ", ["target"], " a este ambiente"],
-  "6f9afd26b0a99540": "Escolher máquina…",
-  "426f839dd0edd25a": "Revisar vínculo…",
-  "d6ea3e6e3cae3dbb": "Vincular uma máquina",
-  "9244ee7f89e09a0a": ["Vincular ", ["targetName"]],
-  "36493e9b3a8ee7a1": "Os agentes daqui poderão iniciar, enviar mensagens e aguardar threads lá. Revogue em Compartilhamento e acesso naquela máquina.",
-  "746aed20f0de2083": "Máquina",
-  "c01870a0f6e931c1": "Acesso",
-  "d2a1bf41151c3ed6": "Cole o código",
-  "39b198b273068df8": "Vinculando…",
-  "27c5912abdd81aef": "Usar este vínculo",
-  "2e0d5a4cbdfc4afd": "Vincular",
-  "a752a4c8a0a665c4": "Máquina",
-  "a5d211c810f56b07": "Recusar",
-  "481373fbd4042755": "Só uma sessão que gerencia o acesso aqui pode responder a isto.",
-  "474774458cbb272c": "Endereço",
-  "89a68ae66d9266dc": "Este app não tem um endereço desta máquina que outra máquina consiga acessar. Digite o endereço https ou do Tailscale dela.",
-  "890d9af4a3637219": [
-    "Este app não tem um endereço de ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " que outra máquina consiga acessar. Informe o endereço https ou do Tailscale."
-  ],
-  "7ebb23e6bf9b19e8": "Código de pareamento",
-  "e8235ebb43ad7228": "Crie um link em uma máquina: Configurações → Compartilhamento e acesso → Clientes autorizados → Criar link e cole o código aqui.",
-  "328711cef53afae8": [
-    "Crie um link em ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ": Configurações → Compartilhamento → Clientes autorizados → Criar link e cole o código aqui."
-  ],
-  "b45e9badadee2740": [
-    "Este ambiente já está vinculado a ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ". O agente pode usar esse vínculo como está; altere o acesso em Configurações → Ambientes."
-  ],
-  "000b0df227182d39": "Outro endereço…",
-  "4004d4b5a854dac4": ["Em ", ["label"], " via ", ["via"], " · Trabalhando"],
-  "bff148052d4f9ff3": ["Em ", ["label"], " via ", ["via"]],
-  "6e7b13e85e075f50": ["Conectado a ", ["label"]],
-  "1c2c38af6c109fe0": "Este dispositivo está pareado com ele e pode usar suas threads.",
-  "e92cc2a7387f69a1": ["Conectando a ", ["label"], "…"],
-  "46825d7858411a48": [["label"], " não está acessível a partir deste dispositivo"],
-  "b21c1d0c74f1cffd": "Entre em uma rede em que ele esteja, como a rede Tailscale dele, e tente novamente. Você pode continuar lendo aqui.",
-  "8166890d0907697b": [["label"], " precisa de um código de pareamento"],
-  "cef6c171c6d117e9": "Crie um nele e adicione-o a este dispositivo como ambiente.",
-  "d5604fd43cb6d42a": ["Abra este thread em ", ["label"], " para ver este visual."],
-  "96049c45cbd5f0e5": "Não foi possível carregar os turnos anteriores. Tente novamente.",
-  "0014ce0aaf1bd68a": "Somente leitura",
-  "10ca916def8211d4": "Inserir código",
-  "a446e3bda256c2b3": "Conectar para interagir",
-  "969a58ef2619f301": [
-    "Lendo de ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "…"
-  ],
-  "c3e8cd9bf44e2f43": "Mostrando o que foi lido antes.",
   "40feda290b02e463": ["Linguagem: ", ["language"]],
   "851e344cd1d660bb": "Desativar quebra de linha",
   "7680872380257a67": "Quebrar linhas",
@@ -9979,6 +9718,7 @@
   "51bd35fbd0e9fb0d": "Atualize o servidor do Better Code deste ambiente para navegar pelas issues.",
   "d11234c744676a1e": ["Mostrar ", ["label"]],
   "993dcd04611f9571": "Salvar com segurança",
+  "a5d211c810f56b07": "Recusar",
   "c4e024a0269050de": ["Excluir o chat paralelo \"", ["title"], "\"?"],
   "a64b88f40d61fcbb": "Isso apaga permanentemente o histórico dele.",
   "a35ead4a249eb413": "Não foi possível excluir o chat paralelo",
@@ -10342,34 +10082,6 @@
   "de15a761c845d969": "Resultado anterior",
   "0a64b8e3c2f85eed": "Próximo resultado",
   "a5c773ea160bd33a": "Fechar a localização",
-  "4a4f474fd09e90fd": ["Movendo para ", ["machine"]],
-  "735861fe5a3126ac": ["Continua em ", ["machine"]],
-  "54636ba8f7b5d514": "Esta conversa foi movida para cá por um vínculo limitado",
-  "e12d120334726a46": [
-    "O agente só pode alterar o que ",
-    ["origin"],
-    " iniciou aqui e não pode usar os vínculos desta máquina até que você a torne uma conversa normal."
-  ],
-  "f98692d4248cd7c5": "Não foi possível torná-la uma conversa normal",
-  "7f7d9cafe0ef59ce": "Tornar uma conversa normal",
-  "25acf871e04fd9e1": ["Será movida para ", ["machine"], " quando este turno terminar"],
-  "baf64071cc2e04c5": "Enviar uma mensagem a mantém aqui.",
-  "a7035bda0397843c": "Não foi possível cancelar a movimentação",
-  "7741c39a6118bd1b": "Manter aqui",
-  "9fc74d4e879282e0": ["Movendo para ", ["machine"], "…"],
-  "fa8c2a354a92a66a": ["Esta thread continua em ", ["machine"]],
-  "99203222db28dd1c": "Esta cópia é somente leitura.",
-  "be370e07948a1bd6": ["Abrir em ", ["machine"]],
-  "8b89c0dbe806dc05": ["Não foi possível mover para ", ["machine"]],
-  "54aa046892677e0e": "Tentar novamente",
-  "ad21c43bec138cbf": ["Não foi possível mover a thread para ", ["machine"]],
-  "eb1ec0903b8ed338": "Esta máquina não tem máquinas vinculadas.",
-  "36b67972144524cb": "Vincule uma em Configurações",
-  "6984eaf8ef935d1e": "Mover thread",
-  "66e4b3e778f6dc5b": ["Mover para ", ["machine"]],
-  "5c22704c8f35eb62": "Continuar em outra máquina",
-  "f174b5d3c91658f9": "A thread é movida com a conversa e o código, incluindo commits que você não enviou e alterações não commitadas. Esta cópia passa a ser somente leitura.",
-  "619892264737e0aa": "Consultando as máquinas vinculadas…",
   "560be3ec0622a04c": "em execução",
   "f854bef94bef8739": "com falha",
   "5eec9a47686ed263": "parada",
@@ -10415,7 +10127,6 @@
   "2f99392641dd648d": "Abrir o fork neste chat",
   "d953677bb0d9bf59": "Abrir a thread principal neste chat",
   "9700c9049eca60f7": "Threads relacionadas",
-  "a0670e2dc3d3c7af": ["Abrir em ", ["label"]],
   "658f0fb266dfb29d": "Não foi possível abrir a thread principal",
   "7e2cba596d81ca14": "A thread principal foi excluída",
   "d31763024acacb68": [
@@ -10822,6 +10533,7 @@
   "b526890a6850ee95": "Atualizar microfones",
   "9ed5508f0bc1e2fa": "Outros modelos",
   "0bd010593ad7eac7": "Escolha um modelo",
+  "54aa046892677e0e": "Tentar novamente",
   "a749074814609067": "Baixar modelo",
   "49ded0dd78951482": "Precisa de um administrador para baixar",
   "efd1be7cc04dd85d": [
@@ -11351,8 +11063,6 @@
   "42da23aaecb3b0db": "Formato da dobra",
   "c76879f05e97c85b": "Posição do dispositivo",
   "72a261e74ed2ba03": "iPhone Duo 3D interativo. Arraste a tela para interagir. Arraste fora dela ou deslize com dois dedos para girar. Faça pinça sobre o dispositivo para abrir ou fechar a dobradiça.",
-  "444175ad551f9122": [["platform"], " disponível"],
-  "c9a7c4cfee15373e": [["platform"], " indisponível"],
   "bd7f1893452bbe75": "Não foi possível iniciar o suporte a dispositivos.",
   "d3a56bccdd98ac95": "Instalando as ferramentas de dispositivo…",
   "2079b62d3aa8498a": "Iniciando as ferramentas de dispositivo…",
@@ -12100,6 +11810,7 @@
   "7a35b2050efbd057": ["Atividade (", ["count"], ")"],
   "7bab2b82defa0500": "Você não pode comentar aqui.",
   "516def6f5a881e00": "Fecha esta issue",
+  "0014ce0aaf1bd68a": "Somente leitura",
   "fd93f4720ff70aaf": "Nenhuma",
   "b6a29fff7c7c0808": "Ninguém",
   "54420465784bb1bd": "Carregar comentários mais antigos",
@@ -14999,6 +14710,7 @@
   "b9a29a7513949379": "Os comandos do terminal podem ler ou alterar arquivos conforme as permissões da conta do servidor.",
   "cd904b1454c70227": "Este cliente pode alterar quem pode emitir credenciais de pareamento.",
   "83415d81aad5dbb9": "Criando…",
+  "ec5e89ce54bc1048": "Criar link",
   "d15bc134303f23f2": "Padrão",
   "814f90c6276141ed": "Configurar",
   "deac3ea8d60804a3": "Desativar",
@@ -15614,84 +15326,6 @@
     " min. Os agentes em execução param quando ele reiniciar."
   ],
   "c56b618d212bf018": "Reiniciar e recuperar",
-  "2f712bd044f73b7d": "Verificando ambientes…",
-  "3da1c6c4ef6f1238": [["failed"], " de ", ["total"], " falharam"],
-  "9687446be04c134d": "Verificações de conexão aprovadas",
-  "2c451ef753d87b29": "Verificar acesso antes de salvar",
-  "64513ec98c90736a": "Adicionar host de dispositivos",
-  "75f97d2bfc2fef04": "Editar host de dispositivos",
-  "f348940aacff7c59": ["Conectar a partir de ", ["environment"], "."],
-  "fb08b2687233b3f1": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Conectar a partir de ", ["count"], " ambiente selecionado."],
-        "other": ["Conectar a partir de ", ["count"], " ambientes selecionados."]
-      }
-    ]
-  ],
-  "6d4c94c88b159c3f": "user@host ou alias SSH",
-  "132e8b3bf51eaaf2": "Padrão da configuração SSH",
-  "e16c2dd39013fc32": "Padrão",
-  "9dbc8bb0779bb4c4": [["summary"], ". Resultados por máquina"],
-  "0868ef671189f03c": "Falhou",
-  "11323027ec760800": "Hosts na mesma máquina são ignorados.",
-  "28dc849a7db65cd8": "Destino SSH",
-  "3b4e21681f58e79f": "Opções SSH",
-  "fb6aec30fa6cb71c": "Arquivo de identidade",
-  "f625bc5e4ff61842": "Porta",
-  "314f73e9224b0f02": "Opcional. Resolvido separadamente em cada ambiente.",
-  "3c19380bfa6b6f38": "Testar conexão",
-  "0b94a344e96fcd76": "Já disponível localmente",
-  "6f07262f55e55748": "Conectado",
-  "d0ff3301635f91ab": "Mostrar erro",
-  "22ae7f418a124cfb": "Salvar host",
-  "95ba87d3f22e9cdd": "A lista de dispositivos pode estar incompleta",
-  "265a9156386708bf": "A lista de iOS pode estar incompleta",
-  "7d3639715128f7c7": "A lista de Android pode estar incompleta",
-  "1f8735dafa3ab66d": "Falhou",
-  "ad7f012e7aa29f5f": ["Esta conexão não pode alterar as configurações em ", ["environments"], "."],
-  "0917ba52475693ba": "Host de dispositivos não removido de todos os ambientes",
-  "d5e5bfb6d22434ec": "Host de dispositivos não salvo em todos os ambientes",
-  "05e7a14f18a2bd72": "Host de dispositivos não salvo",
-  "59b2ca74daa522a1": "Host Expo não removido de todos os ambientes",
-  "a99a4d9b381db58c": "Host Expo não salvo em todos os ambientes",
-  "45a0bc211c695e67": "Host Simlock não salvo em todos os ambientes",
-  "45d907abe3f0b2b6": "Host Simlock não removido de todos os ambientes",
-  "bbc8c49a486ca959": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["host"], ": ", ["count"], " de ", ["total"], " ambientes falhou"],
-        "other": [["host"], ": ", ["count"], " de ", ["total"], " ambientes falharam"]
-      }
-    ]
-  ],
-  "af3cbefebb560df6": [["host"], ": verificações de conexão aprovadas"],
-  "73dca59d0f6bef83": "falhou",
-  "fb297f2e39e7f83f": "Conectado ou já disponível localmente em cada ambiente selecionado.",
-  "cbc8c349c33c0b8b": "Mais",
-  "53a7e2c8c19a08f3": "Remover",
-  "a111e8475a8d7c76": "Simuladores locais",
-  "636d82a780b3cda2": "Simuladores e emuladores instalados na máquina de cada ambiente.",
-  "c7851820e43780a1": "Simuladores e emuladores instalados na máquina deste ambiente.",
-  "ac96ea66e02257ee": "Testando conexão",
-  "49fbb69dc6e9af91": "Não foi possível conectar",
-  "b29f24537a1881ef": "Fontes de dispositivos",
-  "9c72ac25f8113732": "Disponível",
-  "9cc5b1693651040e": "Indisponível",
-  "3f8d665962f5a2a4": "Não adicionado",
-  "e8f6b55327ac71ed": [["source"], ": ", ["platform"], " disponível"],
-  "2644167696e563e0": [["source"], ": ", ["platform"], " indisponível"],
-  "28ae40441a7b3ab3": [["platform"], " disponível em alguns"],
-  "d12a179efc5bf053": [["platform"], " indisponível"],
-  "66d57dda38bd60f6": "Não configurado nesta máquina.",
-  "f5b66c481aa3e4df": "Editar",
-  "3b20ef0670ae4b0b": "Máquina via SSH",
-  "121ccffacb6b8c6d": "Expo Simulators",
-  "130b55a1410a8030": "Pool do Simlock (alfa)",
   "1936a63ac805b25d": "A API da área de transferência não está disponível ao copiar o ID de rastreamento.",
   "03820481d442c134": "Falha ao copiar o ID de rastreamento para a área de transferência.",
   "72a07b3f7c9cb16d": "Subprocesso",
@@ -15810,32 +15444,6 @@
   "90bdd3b254b5264a": "Span",
   "6b3e8bc1f3ded083": "Mensagem",
   "e638ba944fde98c2": "Trace",
-  "b7081d2139dc9690": ["Conectado como ", ["account"], " com o token de acesso salvo aqui."],
-  "093313bf5d058a1a": ["Conectado como ", ["account"], " com o EXPO_TOKEN do servidor."],
-  "3c13e8661fe5ee4c": ["Conectado como ", ["account"], " com o eas login do servidor."],
-  "5f6aaaac8ca19fe2": "Informe uma referência de segredo válida.",
-  "3b5d8e9f36218fc6": "Os minutos de inatividade devem ser menores que os minutos de sessão.",
-  "3ef6796d2484c64f": "Dê um rótulo ao host e limites dentro dos intervalos mostrados.",
-  "8b85290a208e569e": "Adicionar host Expo",
-  "0af5347acc9ee0af": "Editar host Expo",
-  "35a8914ed3a5e295": "Token de acesso do Expo",
-  "e2308f51e089a1a7": "Opcional",
-  "10836f7feddfb797": "Limpar token de acesso",
-  "5b82a3d7ae2b8358": "Verificando a conta Expo…",
-  "fdebafe2d78433fd": "Verifique a conta Expo antes de escolher um projeto.",
-  "ec3eb511c34cda27": "Projeto Expo",
-  "1baa22111971cf0c": "Do projeto da thread",
-  "7dbd8301a6cf363b": "Sessões simultâneas",
-  "77ec4337a4da955d": "Minutos de sessão",
-  "e51c447fc7c634c6": "Minutos de inatividade",
-  "b9ff041d93ad97fa": "O servidor do ambiente entra no Expo e inicia as sessões. Sem um token aqui, ele usa o EXPO_TOKEN e depois o eas login.",
-  "49c88c3463114ac9": "Token de acesso do Expo",
-  "4fa923fdbe2e528a": "Verificar conta",
-  "8d048506cc1c0046": "Projeto Expo",
-  "4edb4b5da168c9b7": "Do projeto da thread",
-  "a0115a6c72e4a254": "As sessões são cobradas na conta Expo do projeto. \"Do projeto da thread\" lê extra.eas.projectId da configuração do app do projeto.",
-  "0e195fc3051aab63": "O Expo Simulators exige uma conta Expo paga. Uma sessão dura até 115 minutos e para antes quando fica inativa pelos minutos de inatividade, então os minutos de inatividade devem ser menores que os minutos de sessão.",
-  "51871067d54921fa": "Salvar reinicia este host e encerra as sessões em execução.",
   "36e52cafc2686202": "Conecte-se a este ambiente para alterar o ícone.",
   "3668294eefc55e68": "Sua sessão neste ambiente não pode alterar as configurações.",
   "9296fad97c2a6585": "detectado",
@@ -15922,6 +15530,7 @@
   "45c58c290029a7fc": "Padrão",
   "dffcdfb797dc8a95": ["Opções de ", ["name"]],
   "0a50dcfccedd6ac3": "Conecte-se a um ambiente para limpar os dados do perfil",
+  "2f712bd044f73b7d": "Verificando ambientes…",
   "f0d321812ac7d718": "Removendo…",
   "f49e36698fbde6b1": "Remover perfil",
   "f63f7adfba08c279": "Não foi possível abrir os Ajustes do Sistema",
@@ -16163,13 +15772,6 @@
     },
     ". Recurso alfa que pode mudar ou quebrar. O Better Code nunca instala o Simlock."
   ],
-  "3836976622328d61": "O que os agentes daqui podem fazer lá",
-  "b20c269e7ad96f42": "Um agente nunca recebe lá mais acesso do que o próprio modo dele aqui. Abaixo do acesso total, ele só pode alterar threads iniciadas por este vínculo, não as threads, projetos ou configurações daquela máquina.",
-  "3aea27773d2ebc38": "Outro endereço…",
-  "9cab5bd6475291cf": "Verifique este endereço",
-  "03ce9bea5f88ddbd": "Este app não pode confirmar que esta é uma das suas máquinas. O código de pareamento que você colar será enviado para lá.",
-  "30b696434167411f": "Vinculado",
-  "80bbda74ee500b82": "Máquina",
   "b33170f529f000d0": "This computer",
   "84d72e038c648352": "Local server",
   "1a52bad1eef7f7f7": "Better Code runs its server on this computer and only accepts connections from it.",
@@ -17165,6 +16767,7 @@
       "i": 1
     }
   ],
+  "f5b66c481aa3e4df": "Editar",
   "f2a687289f3b3c81": "Entregas",
   "fdf273ca647a967f": "Excluir",
   "bb8f728be563f991": [
@@ -17234,6 +16837,7 @@
   "da2f9537da3bbaf5": [["label"], " resolvido"],
   "efb19324bb4104ae": ["Referência de ", ["label"]],
   "7b4a7b001b62dc5e": ["Verificar ", ["label"]],
+  "5f6aaaac8ca19fe2": "Informe uma referência de segredo válida.",
   "5207923ffaa3ba45": ["Voz · ", ["provider"]],
   "f4c41486b4a774b1": "Nenhum provedor de segredos configurado.",
   "64f4418aeb64d5dc": "Adicione uma conta do 1Password e escolha-a como origem de uma variável de provedor.",
@@ -17372,24 +16976,6 @@
   "93a0de7f3ff8287b": "Verificar atualizações",
   "68898ceffcc969e0": "Atualização disponível.",
   "074d225fd9ccdd66": "Versão atual do aplicativo.",
-  "57c78e9c8d07f649": [
-    ["policy"],
-    " As builds Nightly não estão disponíveis; mude para Estável para continuar recebendo atualizações."
-  ],
-  "ca076b96fd7c5815": [["policy"], " As builds Nightly não estão disponíveis."],
-  "26ce9e63ab01b36f": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " máquina ainda roda ", ["track"], "."],
-        "other": [["count"], " máquinas ainda rodam ", ["track"], "."]
-      }
-    ]
-  ],
-  "f6e315143348a1ff": "Muda este app e todas as máquinas conectadas cujo banco de dados a versão de destino suporta.",
-  "22ebda96e6e5d30b": "Canal de atualização",
-  "8e331bd08e2e005e": "Muda o canal de versão do app hospedado.",
   "660d62a2c17be79f": "Tema",
   "0acdabe0cc54abe7": "Seguir o sistema",
   "a0e2f0f6d62630a3": "Mistura de temas",
@@ -17570,10 +17156,6 @@
   "f21837892a7c1322": "Veja seus agentes, importe projetos e configure seu celular.",
   "4caaafb5bd6e5556": "Jurídico",
   "76ffbb857ff31c48": "Avisos de dependências, recursos e ferramentas opcionais usados pelo Better Code.",
-  "e39a57514be028e9": "Revisar",
-  "7c0512387c3a42ea": "Estável",
-  "3476687eaa175b32": "Nightly",
-  "0dde92a0e2d0258a": "Mais recente",
   "cbf6a6bbc17e75e1": "Mostra um aviso quando outra thread termina, falha ou precisa de uma resposta ou aprovação enquanto o app está em foco.",
   "83ca942c7163904f": "Combina repositórios correspondentes entre ambientes.",
   "609da998ca13521e": "Ordem dos projetos no seletor da barra lateral e na paleta de comandos.",
@@ -17880,6 +17462,7 @@
     },
     " dela é este gateway."
   ],
+  "22ae7f418a124cfb": "Salvar host",
   "aea955d43377a7fc": "Verificando snapshots…",
   "47c140553625f808": "Sem suporte nesta plataforma.",
   "b86ef3ff81126e2d": "Ative para configurar os snapshots.",
@@ -18524,6 +18107,7 @@
   "bd4222786f070821": "Exclui as capturas do navegador salvas após esta quantidade de dias. Links de capturas mais antigas deixarão de abrir.",
   "2c7c50c2fa083703": "Excluir logs rotacionados antigos",
   "9b4cb2120752a649": "Exclui os arquivos de log rotacionados inativos após esta quantidade de dias. Os logs atuais são mantidos.",
+  "80bbda74ee500b82": "Máquina",
   "80d58a3fd4e4212a": "Projeto",
   "de770505be25f1ff": "Pasta",
   "ada7b9a4d96959d2": "Thread",
@@ -18995,32 +18579,6 @@
   "aa30e856573729b0": "Blocos de código, diffs, pré-visualizações de arquivos e o terminal.",
   "08b028810a47dcf4": "Tipografia",
   "a1fdf30827883729": ["Família de ", ["title"]],
-  "f185179de4cad4e1": [
-    "Não foi possível encontrar a versão mais recente de ",
-    ["label"],
-    " no registro npm deste ambiente."
-  ],
-  "6809d46f90948c8f": "Verificando versões…",
-  "9009d3dd5fa62bb6": ["Não foi possível mudar para ", ["label"]],
-  "c92ee2b4eb62994b": ["Este app não baixou nada, nem ", ["version"], " nem mais recente."],
-  "f33eefd0ed491c5f": [
-    "Este app baixou ",
-    ["downloaded"],
-    ", não ",
-    ["version"],
-    " ou mais recente."
-  ],
-  "203b0c7de6b8a59b": ["Mudar para ", ["label"], "?"],
-  "b12bea69716ccd10": "As atualizações deste app estão desativadas aqui, então reinstale-o você mesmo para mudar.",
-  "e6a33ff7d8fccd85": "Se o Better Code não abrir novamente depois de reiniciar, abra-o de novo.",
-  "af1ffbe630449b72": ["Mudar para ", ["label"]],
-  "3f2a49a89d19f97d": [
-    "Mudar para ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "72c93eccca3a0af2": "Nenhuma fonte de uso configurada.",
   "2a942f0bc16dcc63": "Fonte de cotas HTTP",
   "d0c48c036ea14b08": [["name"], " · Desativado"],
@@ -19363,6 +18921,7 @@
   "aba29d437ae25c42": "Preferências",
   "6eefc4a4a2fea182": "Código",
   "b35682794f0edef1": "Conexões",
+  "cbc8c349c33c0b8b": "Mais",
   "b9ffed6cd6a28aed": ["Contas e token do ", ["label"]],
   "867dca6444e71536": ["Credenciais do ", ["label"]],
   "02c2801b9dccd002": "quaisquer arquivos locais alterações sem commit arquivos rastreados editados ignorados env saída de build limpeza",
@@ -19474,6 +19033,7 @@
   "d503b7b5c884e329": "títulos gerados de threads prompt estilo personalizado nomenclatura renomear gerar novamente",
   "32f50e2de26da758": "Versão",
   "4a586e2689f2d497": "sobre verificar atualizações baixar instalar atualizar versão",
+  "22ebda96e6e5d30b": "Canal de atualização",
   "44d8a71d6a8af6ff": "canal de versões estável latest nightly pré-lançamento",
   "7a18fe6a2535008e": "Comando better",
   "53950e7deed2d40e": "cli terminal shell path instalar linha de comando",
@@ -19499,11 +19059,13 @@
   "ba742ef27be1950e": "Intervalo de verificação de saúde",
   "17705d2a5c2f4986": "atualizar disponibilidade versões estado de autenticação modelos verificações em segundo plano segundos desativado",
   "9218dce2812c9f0d": "permitir desativar ativar abrir controlar ferramentas de pré-visualização sessões substituição por projeto",
+  "b29f24537a1881ef": "Fontes de dispositivos",
   "81aca3de1b2118ca": "dispositivo hosts ssh remoto mac mini identidade chave conexão eas expo nuvem simlock pool gateway simuladores locais",
   "13af20be1cca2a7e": "Agentes podem usar dispositivos",
   "6acc981c55b72099": "permitir simulador emulador ios android controlar ferramentas sessões",
   "d619bbb1d51bb16b": "Usar dispositivos",
   "3b5beae9541e613b": "dispositivo hub simulador emulador ios android instalar iniciar versão",
+  "a111e8475a8d7c76": "Simuladores locais",
   "1b2f5a8deec6762f": "simulador suporte xcode android studio sdk avd runtime",
   "57f4ae0cbcf14d19": "Perfis do navegador",
   "dde823a184dc8596": "Perfil padrão do navegador",
@@ -20457,6 +20019,7 @@
   "54d2358efdae8e57": "ID do modelo",
   "edbb6302eec8dfd6": ["Mapear ", ["model"], " para o modelo"],
   "c36548f319d7bfff": "novo modelo",
+  "e2308f51e089a1a7": "Opcional",
   "734122215c56149a": ["Preço de ", ["field"], " para ", ["model"]],
   "e69c3aa0be928f38": "Taxa de entrada",
   "b2cfab07692c7974": ["Desfazer redefinição de ", ["model"]],

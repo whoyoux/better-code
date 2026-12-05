@@ -6008,39 +6008,6 @@
   "a707480bc6b4d1ff": "Kunde inte importera den privata DPoP-nyckeln.",
   "71ef516a6e88d519": "Kunde inte läsa in DPoP-bevisnyckeln.",
   "3f9563182b529c14": "Kunde inte signera DPoP-beviset.",
-  "ff1dd4ea3170126c": "Kunde inte kontrollera om reläklienten är tillgänglig.",
-  "46327b2528095fad": [
-    "Better Code kan inte installera reläklienten automatiskt på ",
-    ["platform"],
-    "-",
-    ["arch"],
-    "."
-  ],
-  "d65253205c9f4a93": "Kunde inte bekräfta installationen av reläklienten.",
-  "4a5bb477d80642f2": "Installationen av reläklienten avbröts.",
-  "a5f4d16e788288fe": "Kunde inte installera reläklienten.",
-  "ec010ae84682fb57": "Installationen av reläklienten slutfördes utan slutstatus.",
-  "c13f974f7fad12e5": "Reläklienten är fortfarande inte tillgänglig efter installationen.",
-  "070330891adff2ed": [["message"], ": ", ["detail"]],
-  "702ff6b513e4f343": "Reläet returnerade autentiseringsuppgifter för en annan miljö.",
-  "5cf4c79bd08492bb": "Reläet returnerade autentiseringsuppgifter för en annan slutpunktsleverantör.",
-  "30a9390efc0600cb": "Kunde inte nå miljön.",
-  "81f6e90eef5f263d": ["Kunde inte nå miljön: ", ["detail"]],
-  "6c350cb3d31f0b1f": "Kunde inte läsa miljöns molnlänkstatus.",
-  "e7ed649228ac3e85": ["Kunde inte läsa miljöns molnlänkstatus: ", ["detail"]],
-  "d1040b4162b8ceb4": "Kunde inte kontrollera Better Connect.",
-  "e33cf870b7c23145": ["Kunde inte kontrollera Better Connect: ", ["detail"]],
-  "b2c710b504122c28": "Kunde inte uppdatera miljöns molninställningar.",
-  "8a14edbbeff4ced8": ["Kunde inte uppdatera miljöns molninställningar: ", ["detail"]],
-  "fdbd1c065b321168": "Kunde inte ta bort miljöns länk till molnet.",
-  "c95c7a4b64686703": ["Kunde inte ta bort miljöns länk till molnet: ", ["detail"]],
-  "30c9664a500254c0": "Frånkopplad lokalt, men Better Connect bekräftade inte att miljön togs bort",
-  "49976d69bc531856": [["name"], " är inte konfigurerad."],
-  "8644905e6409f91f": [["url"], " misslyckades"],
-  "f8df23da823ee450": "Kunde inte hämta bevis för miljölänken.",
-  "0bb9f236205a2fd7": ["Kunde inte hämta miljöns länkbevis: ", ["detail"]],
-  "e2899c8054fbb173": "Kunde inte konfigurera miljöns reläåtkomst.",
-  "c378c8beacc25fb8": ["Kunde inte konfigurera miljöns reläåtkomst: ", ["detail"]],
   "4dab407e4b5bb516": "Välj en mapp på den andra datorn.",
   "36ece9a6a959f73c": "Kunde inte starta kloningen.",
   "26ae99e654c28a70": "Den här datorn",
@@ -6372,7 +6339,6 @@
   "646a8bc95b317f8c": "Kopiera tråd",
   "a9d175e987c826db": "Länka pull request till tråd",
   "521642b9445bb6f1": "Visa länkade objekt",
-  "ee6c5844f9bfa854": "Dela med gäst",
   "2d3d7b18b952105e": "Starta om agentsessionen",
   "9f8126ae246984b2": "Agentsessionen startas om",
   "d9bbb9ad8b910a4f": "Ditt nästa meddelande startar om agenten. Den här konversationen behålls.",
@@ -8244,7 +8210,6 @@
   "a63790d180d14271": "Generera om titel",
   "9d28d58651b90271": "Markera som oläst",
   "37217296b2d03faf": "Flytta till projekt…",
-  "73b1134b02efda15": "Fortsätt på en annan dator…",
   "c3f232dde5df8094": "Visa alla projekt",
   "67e4f470a455ad23": ["Filtrera efter ", ["project"]],
   "be9c6f9e4e9bd781": "Gör om till projekt",
@@ -8767,10 +8732,6 @@
   "540fd44cfe628730": "Det gick inte att läsa in WSL-statusen.",
   "857a246a038cdef7": "Projektet visades inte i skrivbordsappen.",
   "004b2b37fbbf025e": ["Hanteras av ", ["organization"], "."],
-  "32fc030f2962f0cf": "Anslut till den här servern för att söka efter versioner.",
-  "14cba9a2080ebbc9": "Den här servern stöder inte registeruppslag. Uppdatera den innan du byter spår.",
-  "5d381e48fec89417": "Kunde inte kontrollera den här miljöns npm-register. Kontrollera anslutningen och registerinställningarna.",
-  "86fc7cdafcf9b958": "Anslut till en server för att söka efter versioner.",
   "b7aedb07ed89a954": "Det gick inte att avgöra om den här miljön körs på den här datorn.",
   "6f0b47519a5e3916": "Portvidarebefordring kräver skrivbordsappen.",
   "e92a5ec017519378": [
@@ -8789,106 +8750,6 @@
   "516ba3b741c07f77": "Ogiltig indata för terminalstart",
   "49413c094f376c9d": "Den här miljön kunde inte rapportera användning.",
   "78a3c5c5e2ef4710": "Den här anslutningen kan inte ändra trådar eller projekt.",
-  "cbb0ab0547a749c5": "Endast läsning",
-  "9240bd2df689ab30": "Läs projekt och trådar. Kan inte starta, skicka meddelanden eller ändra något.",
-  "a6a09f42e0a46d4c": "Miljön returnerade en adress som den här sidan inte öppnar.",
-  "6299380f954608f7": "Kunde inte nå den här miljön. Försök igen.",
-  "c869b4b20ebcd982": "Inloggningen kunde inte fortsätta.",
-  "3a3b74e78a9cdfbb": "Kontrollerar inloggningsbegäran",
-  "bf6cf9f06276433c": "Ett ögonblick medan den här miljön verifierar agentens begäran.",
-  "9b8d730a3582217a": "Den här inloggningen kan inte fortsätta",
-  "3f4fbbcf677e2848": ["Anslut ", ["app"]],
-  "c0fc97d53012261d": "Klistra in en kod",
-  "87bf5fac913854c3": "Godkänner…",
-  "ff2be1207818c3c8": "Välj vad den får göra",
-  "0c4ec0d50bf9f420": ["Godkänn ", ["level"]],
-  "64a47e3d433dc74c": "Nekar…",
-  "1b724aa461039271": "Neka",
-  "8083855caa76e0e9": "Agentinloggning",
-  "1017e5f07acb58b8": "Stäng den här sidan och starta inloggningen igen från din agent.",
-  "dfcb681be96b3254": [
-    "Den här agenten vill använda trådarna i alla projekt på",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    " ",
-    "(",
-    {
-      "i": 3,
-      "v": "v"
-    },
-    ")."
-  ],
-  "d630952bc31a3244": [
-    "Den här agenten vill använda trådarna i alla projekt på",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    "."
-  ],
-  "06c894eff8be1d35": "App",
-  "121e7b3031ae44fc": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    {
-      "t": "span",
-      "i": 2,
-      "c": "· namn satt av appen"
-    }
-  ],
-  "47d3ba1a39016131": "Åtkomsten går till",
-  "ec3858ad5c9b5446": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    {
-      "t": "span",
-      "i": 2,
-      "c": [" ", "på datorn som öppnade den här sidan"]
-    }
-  ],
-  "d45fa27e38818ed1": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    {
-      "t": "span",
-      "i": 2,
-      "c": [" ", "· den som kör den får den här åtkomsten"]
-    }
-  ],
-  "c54cc9c75db9dc58": "Godkänn bara en inloggning som du själv precis har startat.",
-  "e9f4b93c4ec30453": "Inloggningskod",
-  "a43d549d7b060172": [
-    "Hämta en från Använd Better Code i en annan app (MCP), Inställningar → Delning och åtkomst eller",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": "better auth pairing create"
-    },
-    " på den här datorn."
-  ],
-  "49e3cf16b3ac3e5f": "Åtkomst",
-  "9699d255b374e215": "Vad den får göra",
-  "86f5769278f5fa4d": "Utöver endast läsning kan den starta, skicka meddelanden till och stoppa trådar, och ingen av dem kan köras med mer än det läge du väljer.",
   "4ece402ab42212cd": [["seconds"], " s"],
   "8e4c1631604e90ae": [["minutes"], " min ", ["seconds"], " s"],
   "bd43ef78050fc7b2": [["hours"], " h ", ["minutes"], " min"],
@@ -8941,9 +8802,9 @@
   "87d9fff2bd603dde": "Kommando",
   "014fa4b777e09303": "Väntar",
   "d3287679a6193a80": "Körs",
-  "2188eee8f81b0f51": "Öppna subagent",
   "b90e87f4b7125237": "Detaljer",
   "16dc67f5429d8bae": "Bakgrundsarbete",
+  "2188eee8f81b0f51": "Öppna subagent",
   "3a630343c380cc91": "Terminalutdata kan inte läggas till i ett svar på en fråga.",
   "f18898795b277134": "Svara på eller stäng frågan först och lägg sedan till det i chatten.",
   "8178a60ae9696668": "Uppdatera servern för att skicka filer med svar på frågor",
@@ -9362,54 +9223,6 @@
       }
     ]
   ],
-  "63f75ec36920cae5": "Urklipps-API:t är inte tillgängligt vid kopiering av gästlänken.",
-  "c7ba48a2a49be332": "Kunde inte kopiera gästlänken till urklipp.",
-  "8d28dd7db37deb81": "Kunde inte skapa en gästlänk.",
-  "f6c27c57a1184b52": "Gästlänk",
-  "f6d06308dde2a062": "Kopiera",
-  "738d62a1279097dd": "En ny länk avslutar den nuvarande.",
-  "790f22fda326432d": "Länken fungerar en gång och går ut om 24 timmar.",
-  "22b64f4a5b05269d": "Skapar...",
-  "ec5e89ce54bc1048": "Skapa länk",
-  "e2b5f170e6809236": [["guestName"], " är gäst"],
-  "012e3236dca5e881": "Gästlänken är aktiv",
-  "46215f972e430c49": "Gäst",
-  "360366a33f235a20": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " gästmeddelande väntar"],
-        "other": [["count"], " gästmeddelanden väntar"]
-      }
-    ]
-  ],
-  "ff14af278ec777a8": ["Avvisa meddelande från ", ["guestName"]],
-  "8f08cbfce09b2162": ["Skicka meddelande från ", ["guestName"]],
-  "1b8e5125412bfefb": "Dela med gäst",
-  "356ec2ce33231586": "Gästen ser tråden som du gör, inklusive kommandoutdata och agentens resonemang. Varje meddelande gästen skickar väntar på dig.",
-  "abd89e9eefedf11b": "Klar",
-  "18d166056c1ab6ff": "Sluta dela",
-  "7a2d510eac9e4587": "Gästlänken har gått ut",
-  "fd895c390f33d87d": "Flytta den här tråden",
-  "a43197fc01c3931b": "Tråden kunde inte flyttas.",
-  "f8aff030f772cdeb": "Dator att fortsätta på",
-  "95aa1ee493ef0d9d": "Frågar länkade maskiner…",
-  "3142a6397a47397d": "Välj en dator",
-  "bd89fcb9c155edd4": [["machine"], " (inte länkad än)"],
-  "abb2b1c0ab8a69cf": [
-    "Den här maskinen är inte länkad till ",
-    ["machine"],
-    " än. När tråden flyttas länkas de först, med en kod som den här enheten skapar där. Välj vad agenter här får göra där."
-  ],
-  "0f07629ec19e8b16": "Det finns inget tillgängligt projekt på den här maskinen.",
-  "ecda9fcf706022e0": "Lägg till projekt och flytta",
-  "f857fb59247dda45": "Flytta den här tråden till en annan maskin?",
-  "1ad453f8658db1fe": "Den flyttas med sin konversation och sin kod, även ändringar som inte har committats. Den här kopian blir skrivskyddad.",
-  "6b2743e5e1d65c18": "Bara den som kan köra agenter på den här datorn kan flytta tråden eller avböja.",
-  "21d0ab2cb7685f9c": "Inte nu",
-  "599ad83173ef7607": "Flytta",
-  "8d565e4ae2a09706": "Länka och flytta",
   "7a8be2a02eeeb420": ["Expanderad förhandsvisning av ", ["title"]],
   "d14a69aabac45068": "Zooma ut",
   "f4dee37d2c7da429": "Återställ zoom",
@@ -9443,78 +9256,6 @@
   "39aaa5d9fd739713": "Sudda",
   "ad422c0ee1a91555": "Streckfärg",
   "e1f48e1e3fde408a": "Teckningen kunde inte sparas. Försök igen eller avbryt.",
-  "a6acbdd310cb0a6e": "Länka en dator till den här miljön",
-  "3b9e74970ae903b3": ["Länka ", ["target"], " till den här miljön"],
-  "6f9afd26b0a99540": "Välj dator…",
-  "426f839dd0edd25a": "Granska länk…",
-  "d6ea3e6e3cae3dbb": "Länka en dator",
-  "9244ee7f89e09a0a": ["Länka ", ["targetName"]],
-  "36493e9b3a8ee7a1": "Agenter här kan då starta, skicka meddelanden till och vänta på trådar där. Återkalla det under Delning och åtkomst på den datorn.",
-  "746aed20f0de2083": "Dator",
-  "c01870a0f6e931c1": "Åtkomst",
-  "d2a1bf41151c3ed6": "Klistra in koden",
-  "39b198b273068df8": "Länkar…",
-  "27c5912abdd81aef": "Använd den här länken",
-  "2e0d5a4cbdfc4afd": "Länka",
-  "a752a4c8a0a665c4": "Dator",
-  "a5d211c810f56b07": "Avböj",
-  "481373fbd4042755": "Bara en session som hanterar åtkomst här kan svara på det här.",
-  "474774458cbb272c": "Adress",
-  "89a68ae66d9266dc": "Den här appen har ingen adress som en annan dator kan nå. Ange dess https- eller Tailscale-adress.",
-  "890d9af4a3637219": [
-    "Den här appen har ingen adress till ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " som en annan dator kan nå. Ange dess https- eller Tailscale-adress."
-  ],
-  "7ebb23e6bf9b19e8": "Parkopplingskod",
-  "e8235ebb43ad7228": "Skapa en länk på en dator: Inställningar → Delning och åtkomst → Auktoriserade klienter → Skapa länk, och klistra sedan in koden här.",
-  "328711cef53afae8": [
-    "Skapa en länk på ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ": Inställningar → Delning och åtkomst → Auktoriserade klienter → Skapa länk och klistra sedan in dess kod här."
-  ],
-  "b45e9badadee2740": [
-    "Den här miljön är redan länkad till ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ". Agenten kan använda den länken som den är; ändra dess åtkomst under Inställningar → Miljöer."
-  ],
-  "000b0df227182d39": "En annan adress…",
-  "4004d4b5a854dac4": ["På ", ["label"], " via ", ["via"], " · Arbetar"],
-  "bff148052d4f9ff3": ["På ", ["label"], " via ", ["via"]],
-  "6e7b13e85e075f50": ["Ansluten till ", ["label"]],
-  "1c2c38af6c109fe0": "Den här enheten är parkopplad med den och kan använda dess trådar.",
-  "e92cc2a7387f69a1": ["Ansluter till ", ["label"], "…"],
-  "46825d7858411a48": [["label"], " kan inte nås från den här enheten"],
-  "b21c1d0c74f1cffd": "Anslut till ett nätverk som den finns på, till exempel dess Tailscale-nätverk, och försök igen. Du kan fortsätta läsa här.",
-  "8166890d0907697b": [["label"], " behöver en parkopplingskod"],
-  "cef6c171c6d117e9": "Skapa en där och lägg till den på den här enheten som en miljö.",
-  "d5604fd43cb6d42a": [
-    "Öppna den här tråden på ",
-    ["label"],
-    " för att se den här visualiseringen."
-  ],
-  "96049c45cbd5f0e5": "Kunde inte läsa in tidigare omgångar. Försök igen.",
-  "0014ce0aaf1bd68a": "Skrivskyddad",
-  "10ca916def8211d4": "Ange kod",
-  "a446e3bda256c2b3": "Anslut för att interagera",
-  "969a58ef2619f301": [
-    "Läser från ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "…"
-  ],
-  "c3e8cd9bf44e2f43": "Visar det som lästes tidigare.",
   "40feda290b02e463": ["Språk: ", ["language"]],
   "851e344cd1d660bb": "Inaktivera radbrytning",
   "7680872380257a67": "Bryt rader",
@@ -9903,6 +9644,7 @@
   "51bd35fbd0e9fb0d": "Uppdatera Better Code-servern i den här miljön för att bläddra bland ärenden.",
   "d11234c744676a1e": ["Visa ", ["label"]],
   "993dcd04611f9571": "Spara säkert",
+  "a5d211c810f56b07": "Avböj",
   "c4e024a0269050de": ["Ta bort sidochatten ”", ["title"], "”?"],
   "a64b88f40d61fcbb": "Det här rensar dess konversationshistorik permanent.",
   "a35ead4a249eb413": "Kunde inte ta bort sidochatten",
@@ -10267,34 +10009,6 @@
   "de15a761c845d969": "Föregående träff",
   "0a64b8e3c2f85eed": "Nästa träff",
   "a5c773ea160bd33a": "Stäng sökningen",
-  "4a4f474fd09e90fd": ["Flyttas till ", ["machine"]],
-  "735861fe5a3126ac": ["Fortsätter på ", ["machine"]],
-  "54636ba8f7b5d514": "Den här tråden flyttades hit via en begränsad länk",
-  "e12d120334726a46": [
-    "Agenten kan bara ändra det som ",
-    ["origin"],
-    " startade här och kan inte använda den här maskinens länkar förrän du gör den till en vanlig tråd."
-  ],
-  "f98692d4248cd7c5": "Det gick inte att göra den till en vanlig tråd",
-  "7f7d9cafe0ef59ce": "Gör till vanlig tråd",
-  "25acf871e04fd9e1": ["Flyttas till ", ["machine"], " när den här omgången är klar"],
-  "baf64071cc2e04c5": "Om du skickar ett meddelande stannar den här i stället.",
-  "a7035bda0397843c": "Det gick inte att avbryta flytten",
-  "7741c39a6118bd1b": "Behåll den här",
-  "9fc74d4e879282e0": ["Flyttas till ", ["machine"], "…"],
-  "fa8c2a354a92a66a": ["Den här tråden fortsätter på ", ["machine"]],
-  "99203222db28dd1c": "Den här kopian är skrivskyddad.",
-  "be370e07948a1bd6": ["Öppna på ", ["machine"]],
-  "8b89c0dbe806dc05": ["Det gick inte att flytta till ", ["machine"]],
-  "54aa046892677e0e": "Försök igen",
-  "ad21c43bec138cbf": ["Det gick inte att flytta tråden till ", ["machine"]],
-  "eb1ec0903b8ed338": "Den här datorn har inga länkade datorer.",
-  "36b67972144524cb": "Länka en i Inställningar",
-  "6984eaf8ef935d1e": "Flytta tråd",
-  "66e4b3e778f6dc5b": ["Flytta till ", ["machine"]],
-  "5c22704c8f35eb62": "Fortsätt på en annan dator",
-  "f174b5d3c91658f9": "Tråden flyttas med sin konversation och sin kod, inklusive commits som du inte har pushat och ändringar som inte är committade. Den här kopian blir skrivskyddad.",
-  "619892264737e0aa": "Frågar länkade datorer…",
   "560be3ec0622a04c": "körs",
   "f854bef94bef8739": "misslyckad",
   "5eec9a47686ed263": "stoppad",
@@ -10340,7 +10054,6 @@
   "2f99392641dd648d": "Öppna forken i den här chatten",
   "d953677bb0d9bf59": "Öppna den överordnade tråden i den här chatten",
   "9700c9049eca60f7": "Relaterade trådar",
-  "a0670e2dc3d3c7af": ["Öppna på ", ["label"]],
   "658f0fb266dfb29d": "Kunde inte öppna den överordnade tråden",
   "7e2cba596d81ca14": "Den överordnade tråden togs bort",
   "d31763024acacb68": [
@@ -10747,6 +10460,7 @@
   "b526890a6850ee95": "Uppdatera mikrofoner",
   "9ed5508f0bc1e2fa": "Andra modeller",
   "0bd010593ad7eac7": "Välj en modell",
+  "54aa046892677e0e": "Försök igen",
   "a749074814609067": "Ladda ned modell",
   "49ded0dd78951482": "Kräver en administratör för att laddas ned",
   "efd1be7cc04dd85d": [
@@ -11267,8 +10981,6 @@
   "42da23aaecb3b0db": "Vikform",
   "c76879f05e97c85b": "Enhetens hållning",
   "72a261e74ed2ba03": "Interaktiv iPhone Duo i 3D. Dra på skärmen för att interagera. Dra utanför den eller svep med två fingrar för att vrida. Nyp över enheten för att öppna eller stänga gångjärnet.",
-  "444175ad551f9122": [["platform"], " tillgänglig"],
-  "c9a7c4cfee15373e": [["platform"], " inte tillgänglig"],
   "bd7f1893452bbe75": "Enhetsstödet kunde inte starta.",
   "d3a56bccdd98ac95": "Installerar enhetsverktyg…",
   "2079b62d3aa8498a": "Startar enhetsverktyg…",
@@ -12016,6 +11728,7 @@
   "7a35b2050efbd057": ["Aktivitet (", ["count"], ")"],
   "7bab2b82defa0500": "Du kan inte kommentera här.",
   "516def6f5a881e00": "Stänger det här ärendet",
+  "0014ce0aaf1bd68a": "Skrivskyddad",
   "fd93f4720ff70aaf": "Inga",
   "b6a29fff7c7c0808": "Ingen",
   "54420465784bb1bd": "Läs in äldre kommentarer",
@@ -14904,6 +14617,7 @@
   "b9a29a7513949379": "Terminalkommandon kan läsa eller ändra filer inom serverkontots behörigheter.",
   "cd904b1454c70227": "Den här klienten kan ändra vem som får utfärda parkopplingsuppgifter.",
   "83415d81aad5dbb9": "Skapar…",
+  "ec5e89ce54bc1048": "Skapa länk",
   "d15bc134303f23f2": "Standard",
   "814f90c6276141ed": "Konfigurera",
   "deac3ea8d60804a3": "Inaktivera",
@@ -15515,88 +15229,6 @@
     " min. Agenter som körs stoppas vid omstarten."
   ],
   "c56b618d212bf018": "Starta om och återta",
-  "2f712bd044f73b7d": "Kontrollerar miljöer…",
-  "3da1c6c4ef6f1238": [["failed"], " av ", ["total"], " misslyckades"],
-  "9687446be04c134d": "Anslutningskontrollerna lyckades",
-  "2c451ef753d87b29": "Kontrollera åtkomst innan du sparar",
-  "64513ec98c90736a": "Lägg till enhetsvärd",
-  "75f97d2bfc2fef04": "Redigera enhetsvärd",
-  "f348940aacff7c59": ["Anslut från ", ["environment"], "."],
-  "fb08b2687233b3f1": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Anslut från ", ["count"], " vald miljö."],
-        "other": ["Anslut från ", ["count"], " valda miljöer."]
-      }
-    ]
-  ],
-  "6d4c94c88b159c3f": "user@host eller SSH-alias",
-  "132e8b3bf51eaaf2": "Standard från SSH-konfigurationen",
-  "e16c2dd39013fc32": "Standard",
-  "9dbc8bb0779bb4c4": [["summary"], ". Resultat per dator"],
-  "0868ef671189f03c": "Misslyckades",
-  "11323027ec760800": "Värdar på samma dator hoppas över.",
-  "28dc849a7db65cd8": "SSH-mål",
-  "3b4e21681f58e79f": "SSH-alternativ",
-  "fb6aec30fa6cb71c": "Identitetsfil",
-  "f625bc5e4ff61842": "Port",
-  "314f73e9224b0f02": "Valfritt. Löses separat i varje miljö.",
-  "3c19380bfa6b6f38": "Testa anslutning",
-  "0b94a344e96fcd76": "Redan tillgänglig lokalt",
-  "6f07262f55e55748": "Ansluten",
-  "d0ff3301635f91ab": "Visa fel",
-  "22ae7f418a124cfb": "Spara värd",
-  "95ba87d3f22e9cdd": "Enhetslistan kan vara ofullständig",
-  "265a9156386708bf": "iOS-listan kan vara ofullständig",
-  "7d3639715128f7c7": "Android-listan kan vara ofullständig",
-  "1f8735dafa3ab66d": "Misslyckades",
-  "ad7f012e7aa29f5f": [
-    "Den här anslutningen kan inte ändra inställningar på ",
-    ["environments"],
-    "."
-  ],
-  "0917ba52475693ba": "Enhetsvärden togs inte bort överallt",
-  "d5e5bfb6d22434ec": "Enhetsvärden sparades inte överallt",
-  "05e7a14f18a2bd72": "Enhetsvärden sparades inte",
-  "59b2ca74daa522a1": "Expo-värden togs inte bort överallt",
-  "a99a4d9b381db58c": "Expo-värden sparades inte överallt",
-  "45a0bc211c695e67": "Simlock-värden sparades inte överallt",
-  "45d907abe3f0b2b6": "Simlock-värden togs inte bort överallt",
-  "bbc8c49a486ca959": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["host"], ": ", ["count"], " av ", ["total"], " miljöer misslyckades"],
-        "other": [["host"], ": ", ["count"], " av ", ["total"], " miljöer misslyckades"]
-      }
-    ]
-  ],
-  "af3cbefebb560df6": [["host"], ": anslutningskontrollerna lyckades"],
-  "73dca59d0f6bef83": "misslyckades",
-  "fb297f2e39e7f83f": "Ansluten eller redan tillgänglig lokalt i varje vald miljö.",
-  "cbc8c349c33c0b8b": "Mer",
-  "53a7e2c8c19a08f3": "Ta bort",
-  "a111e8475a8d7c76": "Lokala simulatorer",
-  "636d82a780b3cda2": "Simulatorer och emulatorer installerade på varje miljös egen dator.",
-  "c7851820e43780a1": "Simulatorer och emulatorer installerade på den här miljöns dator.",
-  "ac96ea66e02257ee": "Testar anslutning",
-  "49fbb69dc6e9af91": "Kan inte ansluta",
-  "b29f24537a1881ef": "Enhetskällor",
-  "9c72ac25f8113732": "Tillgänglig",
-  "9cc5b1693651040e": "Inte tillgänglig",
-  "3f8d665962f5a2a4": "Inte tillagd",
-  "e8f6b55327ac71ed": [["source"], ": ", ["platform"], " tillgänglig"],
-  "2644167696e563e0": [["source"], ": ", ["platform"], " inte tillgänglig"],
-  "28ae40441a7b3ab3": [["platform"], " tillgänglig på vissa"],
-  "d12a179efc5bf053": [["platform"], " inte tillgänglig"],
-  "66d57dda38bd60f6": "Inte konfigurerad på den här datorn.",
-  "f5b66c481aa3e4df": "Redigera",
-  "3b20ef0670ae4b0b": "Dator via SSH",
-  "121ccffacb6b8c6d": "Expo-simulatorer",
-  "130b55a1410a8030": "Simlock-pool (alfa)",
   "1936a63ac805b25d": "Urklipps-API:t är inte tillgängligt vid kopiering av spårnings-ID:t.",
   "03820481d442c134": "Kunde inte kopiera spårnings-ID:t till urklipp.",
   "72a07b3f7c9cb16d": "Underprocess",
@@ -15717,32 +15349,6 @@
   "90bdd3b254b5264a": "Spann",
   "6b3e8bc1f3ded083": "Meddelande",
   "e638ba944fde98c2": "Spårning",
-  "b7081d2139dc9690": ["Inloggad som ", ["account"], " med åtkomsttoken som sparats här."],
-  "093313bf5d058a1a": ["Inloggad som ", ["account"], " med EXPO_TOKEN på servern."],
-  "3c13e8661fe5ee4c": ["Inloggad som ", ["account"], " med serverns eas login."],
-  "5f6aaaac8ca19fe2": "Ange en giltig hemlighetsreferens.",
-  "3b5d8e9f36218fc6": "Antalet inaktiva minuter måste vara mindre än sessionsminuterna.",
-  "3ef6796d2484c64f": "Ge värden en etikett och gränser inom de visade intervallen.",
-  "8b85290a208e569e": "Lägg till Expo-värd",
-  "0af5347acc9ee0af": "Redigera Expo-värd",
-  "35a8914ed3a5e295": "Expo-åtkomsttoken",
-  "e2308f51e089a1a7": "Valfritt",
-  "10836f7feddfb797": "Rensa åtkomsttoken",
-  "5b82a3d7ae2b8358": "Kontrollerar Expo-kontot…",
-  "fdebafe2d78433fd": "Kontrollera Expo-kontot innan du väljer ett projekt.",
-  "ec3eb511c34cda27": "Expo-projekt",
-  "1baa22111971cf0c": "Från trådens projekt",
-  "7dbd8301a6cf363b": "Samtidiga sessioner",
-  "77ec4337a4da955d": "Sessionsminuter",
-  "e51c447fc7c634c6": "Inaktiva minuter",
-  "b9ff041d93ad97fa": "Miljöns server loggar in på Expo och startar sessionerna. Utan token här använder den EXPO_TOKEN och sedan sin eas login.",
-  "49c88c3463114ac9": "Expo-åtkomsttoken",
-  "4fa923fdbe2e528a": "Kontrollera konto",
-  "8d048506cc1c0046": "Expo-projekt",
-  "4edb4b5da168c9b7": "Från trådens projekt",
-  "a0115a6c72e4a254": "Sessioner debiteras projektets Expo-konto. ”Från trådens projekt” läser extra.eas.projectId från projektets appkonfiguration.",
-  "0e195fc3051aab63": "Expo-simulatorer kräver ett betalt Expo-konto. En session körs i upp till 115 minuter och stoppas tidigare om den är inaktiv i det angivna antalet inaktiva minuter, så inaktiva minuter måste vara färre än sessionsminuterna.",
-  "51871067d54921fa": "När du sparar startas värden om och dess pågående sessioner stoppas.",
   "36e52cafc2686202": "Anslut till den här miljön för att ändra dess ikon.",
   "3668294eefc55e68": "Din session i den här miljön kan inte ändra dess inställningar.",
   "9296fad97c2a6585": "identifierad",
@@ -15829,6 +15435,7 @@
   "45c58c290029a7fc": "Standard",
   "dffcdfb797dc8a95": ["Alternativ för ", ["name"]],
   "0a50dcfccedd6ac3": "Anslut till en miljö för att rensa profildata",
+  "2f712bd044f73b7d": "Kontrollerar miljöer…",
   "f0d321812ac7d718": "Tar bort…",
   "f49e36698fbde6b1": "Ta bort profil",
   "f63f7adfba08c279": "Kunde inte öppna Systeminställningar",
@@ -16069,13 +15676,6 @@
     },
     ". En alfaversion som kan ändras eller sluta fungera. Better Code installerar aldrig Simlock."
   ],
-  "3836976622328d61": "Vad agenter här får göra där",
-  "b20c269e7ad96f42": "En agent får aldrig mer åtkomst där än sitt eget läge här. Utan full åtkomst kan den bara ändra trådar som den här länken startade, inte den datorns egna trådar, projekt eller inställningar.",
-  "3aea27773d2ebc38": "En annan adress…",
-  "9cab5bd6475291cf": "Kontrollera den här adressen",
-  "03ce9bea5f88ddbd": "Appen kan inte bekräfta att det är en av dina datorer. Parkopplingskoden du klistrar in skickas dit.",
-  "30b696434167411f": "Länkad",
-  "80bbda74ee500b82": "Dator",
   "b33170f529f000d0": "This computer",
   "84d72e038c648352": "Local server",
   "1a52bad1eef7f7f7": "Better Code runs its server on this computer and only accepts connections from it.",
@@ -17066,6 +16666,7 @@
       "i": 1
     }
   ],
+  "f5b66c481aa3e4df": "Redigera",
   "f2a687289f3b3c81": "Leveranser",
   "fdf273ca647a967f": "Ta bort",
   "bb8f728be563f991": [
@@ -17135,6 +16736,7 @@
   "da2f9537da3bbaf5": [["label"], " löstes"],
   "efb19324bb4104ae": ["Referens för ", ["label"]],
   "7b4a7b001b62dc5e": ["Kontrollera ", ["label"]],
+  "5f6aaaac8ca19fe2": "Ange en giltig hemlighetsreferens.",
   "5207923ffaa3ba45": ["Röst · ", ["provider"]],
   "f4c41486b4a774b1": "Inga hemlighetsleverantörer konfigurerade.",
   "64f4418aeb64d5dc": "Lägg till ett 1Password-konto och välj det sedan som källa för en leverantörsvariabel.",
@@ -17273,24 +16875,6 @@
   "93a0de7f3ff8287b": "Sök efter uppdateringar",
   "68898ceffcc969e0": "Uppdatering tillgänglig.",
   "074d225fd9ccdd66": "Programmets aktuella version.",
-  "57c78e9c8d07f649": [
-    ["policy"],
-    " Nightly-versioner är inte tillgängliga; byt till Stable för att fortsätta få uppdateringar."
-  ],
-  "ca076b96fd7c5815": [["policy"], " Nightly-versioner är inte tillgängliga."],
-  "26ce9e63ab01b36f": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " dator kör fortfarande ", ["track"], "."],
-        "other": [["count"], " datorer kör fortfarande ", ["track"], "."]
-      }
-    ]
-  ],
-  "f6e315143348a1ff": "Byter den här appen och varje ansluten dator vars databas målversionen stöder.",
-  "22ebda96e6e5d30b": "Uppdateringsspår",
-  "8e331bd08e2e005e": "Byter releasekanal för den webbaserade appen.",
   "660d62a2c17be79f": "Tema",
   "0acdabe0cc54abe7": "Följ systemet",
   "a0e2f0f6d62630a3": "Temablandning",
@@ -17471,10 +17055,6 @@
   "f21837892a7c1322": "Se dina agenter, importera projekt och konfigurera din telefon.",
   "4caaafb5bd6e5556": "Juridiskt",
   "76ffbb857ff31c48": "Meddelanden för beroenden, resurser och valfria verktyg som Better Code använder.",
-  "e39a57514be028e9": "Granska",
-  "7c0512387c3a42ea": "Stable",
-  "3476687eaa175b32": "Nightly",
-  "0dde92a0e2d0258a": "Senaste",
   "cbf6a6bbc17e75e1": "Visa ett popup-meddelande när en annan tråd blir klar, misslyckas eller behöver indata eller godkännande medan appen har fokus.",
   "83ca942c7163904f": "Slå ihop matchande repon från olika miljöer.",
   "609da998ca13521e": "Ordningen på projekt i sidofältets projektväljare och kommandopaletten.",
@@ -17781,6 +17361,7 @@
     },
     " är den här gatewayen."
   ],
+  "22ae7f418a124cfb": "Spara värd",
   "aea955d43377a7fc": "Kontrollerar ögonblicksbilder…",
   "47c140553625f808": "Stöds inte på den här plattformen.",
   "b86ef3ff81126e2d": "Slå på detta för att konfigurera ögonblicksbilder.",
@@ -18425,6 +18006,7 @@
   "bd4222786f070821": "Ta bort sparade webbläsarfångster efter så här många dagar. Äldre länkar till fångster öppnas inte längre.",
   "2c7c50c2fa083703": "Ta bort gamla roterade loggar",
   "9b4cb2120752a649": "Ta bort inaktiva roterade loggfiler efter så här många dagar. Aktuella loggar behålls.",
+  "80bbda74ee500b82": "Dator",
   "80d58a3fd4e4212a": "Projekt",
   "de770505be25f1ff": "Mapp",
   "ada7b9a4d96959d2": "Tråd",
@@ -18907,32 +18489,6 @@
   "aa30e856573729b0": "Kodblock, diffar, förhandsvisningar av filer och terminalen.",
   "08b028810a47dcf4": "Typografi",
   "a1fdf30827883729": ["Teckensnittsfamilj för ", ["title"]],
-  "f185179de4cad4e1": [
-    "Kunde inte hitta den senaste versionen av ",
-    ["label"],
-    " i miljöns npm-register."
-  ],
-  "6809d46f90948c8f": "Kontrollerar versioner…",
-  "9009d3dd5fa62bb6": ["Kunde inte byta till ", ["label"]],
-  "c92ee2b4eb62994b": ["Appen laddade inte ned något, varken ", ["version"], " eller nyare."],
-  "f33eefd0ed491c5f": [
-    "Appen laddade ned ",
-    ["downloaded"],
-    ", inte ",
-    ["version"],
-    " eller nyare."
-  ],
-  "203b0c7de6b8a59b": ["Byta till ", ["label"], "?"],
-  "b12bea69716ccd10": "Appens uppdateringar är avstängda här, så installera om den själv för att byta.",
-  "e6a33ff7d8fccd85": "Om Better Code inte öppnas igen efter omstarten öppnar du det igen.",
-  "af1ffbe630449b72": ["Byt till ", ["label"]],
-  "3f2a49a89d19f97d": [
-    "Byt till ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "72c93eccca3a0af2": "Inga användningskällor har konfigurerats.",
   "2a942f0bc16dcc63": "HTTP-källa för kvoter",
   "d0c48c036ea14b08": [["name"], " · Inaktiverad"],
@@ -19266,6 +18822,7 @@
   "aba29d437ae25c42": "Inställningar",
   "6eefc4a4a2fea182": "Kod",
   "b35682794f0edef1": "Anslutningar",
+  "cbc8c349c33c0b8b": "Mer",
   "b9ffed6cd6a28aed": [["label"], "-konton och token"],
   "867dca6444e71536": ["Autentiseringsuppgifter för ", ["label"]],
   "02c2801b9dccd002": "alla lokala filer ocommittade ändringar redigerade spårade filer ignorerade env byggutdata rensning uncommitted cleanup",
@@ -19377,6 +18934,7 @@
   "d503b7b5c884e329": "genererade trådtitlar prompt anpassad stil namngivning byt namn generera om",
   "32f50e2de26da758": "Version",
   "4a586e2689f2d497": "om sök efter uppdateringar ladda ner installera uppgradera version",
+  "22ebda96e6e5d30b": "Uppdateringsspår",
   "44d8a71d6a8af6ff": "versionskanal stabil latest nightly förhandsversion",
   "7a18fe6a2535008e": "Kommandot better",
   "53950e7deed2d40e": "cli terminal skal sökväg installera kommandorad",
@@ -19402,11 +18960,13 @@
   "ba742ef27be1950e": "Intervall för hälsokontroll",
   "17705d2a5c2f4986": "uppdatera tillgänglighet versioner autentiseringsstatus modeller bakgrundskontroller sekunder av",
   "9218dce2812c9f0d": "tillåt inaktivera aktivera öppna styr förhandsvisning verktyg sessioner projekt åsidosätt",
+  "b29f24537a1881ef": "Enhetskällor",
   "81aca3de1b2118ca": "enhetsvärdar ssh fjärr mac mini identitet nyckel anslutning eas expo moln simlock pool gateway lokala simulatorer",
   "13af20be1cca2a7e": "Agenter kan använda enheter",
   "6acc981c55b72099": "tillåt simulator emulator ios android styr verktyg sessioner",
   "d619bbb1d51bb16b": "Använd enheter",
   "3b5beae9541e613b": "enhetshubb simulator emulator ios android installera starta version",
+  "a111e8475a8d7c76": "Lokala simulatorer",
   "1b2f5a8deec6762f": "simulatorstöd xcode android studio sdk avd körmiljö",
   "57f4ae0cbcf14d19": "Webbläsarprofiler",
   "dde823a184dc8596": "Standardprofil för webbläsaren",
@@ -20329,6 +19889,7 @@
   "54d2358efdae8e57": "Modell-id",
   "edbb6302eec8dfd6": ["Mappa ", ["model"], " till modell"],
   "c36548f319d7bfff": "ny modell",
+  "e2308f51e089a1a7": "Valfritt",
   "734122215c56149a": ["Pris för ", ["field"], " för ", ["model"]],
   "e69c3aa0be928f38": "Pris för indata",
   "b2cfab07692c7974": ["Ångra återställning för ", ["model"]],

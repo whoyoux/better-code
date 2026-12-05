@@ -7,7 +7,6 @@ import { use, type ReactNode } from "react";
 import { useThreadShell, useProject } from "../../state/entities";
 import type { SideThreadOpenIntent } from "@better-code/client-runtime/side-thread";
 import { SideThreadsOpenContext, useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
-import { useLinkedThreadOpener } from "../../state/linkedThreadView";
 import { SubagentTooltipContent } from "./SubagentTooltipContent";
 import { useAtomValue } from "@effect/atom-react";
 import { scopeThreadRef, scopeProjectRef } from "@better-code/client-runtime/environment";
@@ -473,17 +472,14 @@ function SubagentTimelineLink(props: {
   const gt = useGT();
   const m = useMessages();
   const threadId = props.threadId;
-  // A task in a linked environment opens there, or read-only through this one.
-  const remoteOpener = useLinkedThreadOpener(props.parentRef, remote, props.title);
   const trigger = useSideThreadTrigger();
   const canOpen = use(SideThreadsOpenContext);
   const open = !canOpen
     ? null
     : threadId !== null
       ? (intent: SideThreadOpenIntent) => props.onOpenThread(threadId, undefined, intent)
-      : (remoteOpener?.open ?? null);
-  // A task on a connected linked environment opens there, on the main screen only.
-  const panel = threadId !== null || remoteOpener?.mode === "linked";
+      : null;
+  const panel = threadId !== null;
   const liveStatus = agent?.status ?? props.status;
   const status = props.event ? props.event.status : liveStatus;
   const statusLabel = props.event?.label ?? m(subagentStatusVisual(liveStatus).label);

@@ -5,7 +5,9 @@ import {
 import type { EnvironmentId } from "@better-code/contracts";
 
 import { useConnectedEnvironmentIds, useEnvironment } from "../../state/environments";
-import { useLinkedEnvironments } from "../../state/peerLinks";
+
+// Better Code has no linked environments; code that reads them sees none.
+const NO_LINKED_ENVIRONMENTS: ReadonlyMap<EnvironmentId, string> = new Map();
 
 /**
  * How this client opens an agent's thread on `environmentId` from a run on `viaEnvironmentId`:
@@ -17,10 +19,7 @@ export function useWorkflowThreadOpen(
 ): { readonly open: LinkedThreadOpen; readonly label: string | null } {
   const own = useEnvironment(environmentId);
   const connected = useConnectedEnvironmentIds().includes(environmentId);
-  const linkedLabel = useLinkedEnvironments(
-    connected || environmentId === viaEnvironmentId ? null : viaEnvironmentId,
-    environmentId,
-  ).get(environmentId);
+  const linkedLabel = NO_LINKED_ENVIRONMENTS.get(environmentId);
   const open = resolveLinkedThreadOpen({
     environmentId,
     viaEnvironmentId,

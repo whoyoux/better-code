@@ -16,13 +16,15 @@ import { useThreadRefs, useThreadShell } from "../../state/entities";
 import { useConnectedEnvironmentIds, useEnvironmentIdentities } from "../../state/environments";
 import { useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
 import { openLinkedThreadRead } from "../../lib/sideChatPane";
-import { useLinkedEnvironments } from "../../state/peerLinks";
 import { orchestrationEnvironment } from "../../state/orchestration";
 import { useEnvironmentQuery } from "../../state/query";
 import { ContextChip, ContextChipLabel } from "../ContextChip";
 import { UnresolvedChip } from "../contextChipParts";
 import { ThreadContextChip } from "../ThreadContextChip";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
+
+// Better Code has no linked environments; code that reads them sees none.
+const NO_LINKED_ENVIRONMENTS: ReadonlyMap<EnvironmentId, string> = new Map();
 
 /** `label` is the link's written text; an autolink has none. */
 export function MarkdownThreadLink(props: {
@@ -45,10 +47,7 @@ export function MarkdownThreadLink(props: {
   );
   const connected = useConnectedEnvironmentIds().includes(writtenRef.environmentId);
   // A thread on a machine this client is not connected to still reads through the one that links to it.
-  const linkedLabel = useLinkedEnvironments(
-    connected || writtenRef.environmentId === props.environmentId ? null : props.environmentId,
-    writtenRef.environmentId,
-  ).get(writtenRef.environmentId);
+  const linkedLabel = NO_LINKED_ENVIRONMENTS.get(writtenRef.environmentId);
   // A shell cached from an earlier connection does not make the thread open there now.
   const linked =
     resolveLinkedThreadOpen({

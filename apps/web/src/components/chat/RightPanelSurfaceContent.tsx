@@ -13,7 +13,6 @@ import type {
 } from "@better-code/contracts";
 import { scopedThreadKey } from "@better-code/client-runtime/environment";
 import { lazy, Suspense } from "react";
-import { LinkedThreadPane } from "./LinkedThreadPane";
 import SideThreadPane from "./SideThreadPane";
 import type { ComposerImageAttachment, DraftId } from "../../composerDraftStore";
 import type { ShortcutMatchContext } from "../../keybindings";
@@ -246,14 +245,7 @@ export function RightPanelSurfaceContent(props: {
         />
       );
     case "linked-thread":
-      return (
-        <LinkedThreadPane
-          key={surface.id}
-          panelRef={threadRef}
-          surface={surface}
-          visible={visible && props.activeSurfaceId === surface.id}
-        />
-      );
+      return null;
     case "device":
       return (
         <Suspense fallback={null}>

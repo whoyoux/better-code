@@ -51,10 +51,6 @@ vi.mock(import("../../state/environments"), () => ({
   ],
   useConnectedEnvironmentIds: () => state.connected as never,
 }));
-vi.mock(import("../../state/peerLinks"), () => ({
-  useLinkedEnvironments: ((environmentId: string | null) =>
-    environmentId === null ? new Map() : state.linked) as never,
-}));
 vi.mock(import("../ProjectFavicon"), () => ({
   ProjectFavicon: () => (
     <span role="img" aria-label="Essays project icon">
