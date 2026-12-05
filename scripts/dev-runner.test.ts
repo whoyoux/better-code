@@ -1038,7 +1038,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             );
             assert.deepStrictEqual(spawned.at(-1), [
               "run",
-              "--filter=better",
+              "--filter=better-code",
               "dev",
               ...devServerInput.runArgs,
             ]);

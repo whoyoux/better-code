@@ -21,7 +21,11 @@ import { Argument, Command, Flag } from "effect/cli";
 import { ChildProcess } from "effect/process";
 
 import { defaultDevMemoryLimitBytes, enforceDevMemoryLimit } from "./lib/dev-memory-limit.ts";
-import { acquireDevRunnerLock } from "./lib/dev-runner-lock.ts";
+import {
+  acquireDevRunnerLock,
+  findRunningDevServerPort,
+  formatDevRunnerOwner,
+} from "./lib/dev-runner-lock.ts";
 import { type DevShareError, shareDevServer, unshareDevServer } from "./lib/dev-share.ts";
 import { loadRepoEnv } from "./lib/public-config.ts";
 
@@ -77,11 +81,11 @@ const MODE_ARGS = {
     "run",
     "--filter=@better-code/contracts",
     "--filter=@better-code/web",
-    "--filter=better",
+    "--filter=better-code",
     "--parallel",
     "dev",
   ],
-  "dev:server": ["run", "--filter=better", "dev"],
+  "dev:server": ["run", "--filter=better-code", "dev"],
   "dev:web": ["run", "--filter=@better-code/web", "dev"],
   "dev:desktop": ["run", "--filter=@better-code/desktop", "--filter=@better-code/web", "dev"],
 } as const satisfies Record<string, ReadonlyArray<string>>;
@@ -91,7 +95,7 @@ const MODE_ARGS = {
 const BUILT_DEV_ARGS = [
   "run",
   "--filter=@better-code/web",
-  "--filter=better",
+  "--filter=better-code",
   "--parallel",
   "dev:built",
 ] as const;
@@ -816,7 +820,7 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
     (input.betterHome?.trim() || undefined) ??
     worktreeHome ??
     (hostEnvironment.BETTERCODE_HOME?.trim() || undefined);
-  const env = yield* createDevRunnerEnv({
+  const envInput: CreateDevRunnerEnvInput = {
     mode: input.mode,
     baseEnv: hostEnvironment,
     serverOffset,
@@ -828,13 +832,30 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
     host: input.host,
     port: input.port,
     devUrl: input.devUrl,
-  });
+  };
+  let env = yield* createDevRunnerEnv(envInput);
+  const baseDir = env.BETTERCODE_HOME ?? (yield* DEFAULT_BETTER_HOME);
+  const path = yield* Path.Path;
+  // Same state directory as the server's deriveServerPaths.
+  const stateDir = env.BETTERCODE_HOME
+    ? path.join(env.BETTERCODE_HOME, "userdata")
+    : path.join(baseDir, "dev");
+
+  if (input.mode === "dev:web" && input.port === undefined) {
+    const runningServerPort = yield* findRunningDevServerPort(stateDir);
+    if (Option.isSome(runningServerPort)) {
+      env = yield* createDevRunnerEnv({ ...envInput, port: runningServerPort.value });
+    } else {
+      yield* Effect.logWarning(
+        `[dev-runner] No dev server is running for ${stateDir}; proxying to port ${String(env.BETTERCODE_PORT)}. Start \`vp run dev:server\` first or pass --port.`,
+      );
+    }
+  }
 
   const selectionSuffix =
     serverOffset !== offset || webOffset !== offset
       ? ` selectedOffset(server=${serverOffset},web=${webOffset})`
       : "";
-  const baseDir = env.BETTERCODE_HOME ?? (yield* DEFAULT_BETTER_HOME);
 
   yield* Effect.logInfo(
     `[dev-runner] mode=${input.mode} source=${source}${selectionSuffix} serverPort=${String(env.BETTERCODE_PORT)} webPort=${String(env.PORT)} baseDir=${baseDir}`,
@@ -847,12 +868,16 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
     return;
   }
 
-  // Same state directory as the server's deriveServerPaths, so `dev:web` (no server) skips it.
+  // `dev:web` runs no server, so it leaves the lock to the runner that does.
   if (input.mode !== "dev:web") {
-    const path = yield* Path.Path;
     yield* acquireDevRunnerLock(
-      env.BETTERCODE_HOME ? path.join(env.BETTERCODE_HOME, "userdata") : path.join(baseDir, "dev"),
-      `pid ${String(process.pid)}, ${input.mode}, server port ${String(env.BETTERCODE_PORT)}, web port ${String(env.PORT)}`,
+      stateDir,
+      formatDevRunnerOwner({
+        pid: process.pid,
+        mode: input.mode,
+        serverPort: env.BETTERCODE_PORT,
+        webPort: env.PORT,
+      }),
     );
   }
 

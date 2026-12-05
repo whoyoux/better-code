@@ -38,7 +38,7 @@ With `origin` on the mirror, use `src` instead of `gh`. PRs into `main` still me
 
 ## Running dev servers
 
-- `vp run dev` (server + web), `vp run dev:desktop` (Electron), `vp run dev:server`, `vp run dev:web`. See [apps/mobile/README.md](../../apps/mobile/README.md) for mobile.
+- `vp run dev` (server + web), `vp run dev:desktop` (Electron), `vp run dev:server`, `vp run dev:web`. Started on its own, `dev:web` proxies to the `dev:server` running for the same home, even when that server moved off a busy default port.
 - Pass flags directly after the task name (e.g. `vp run dev --home-dir /tmp/bettercode-dev`, `--browser`).
 - **State and ports:** Linked worktrees default to `<worktree>/.bettercode/userdata` (outranking `BETTERCODE_HOME`) and seed on first start from a read-only snapshot of `~/.bettercode/userdata/statev2.sqlite` when it is at most 500 MiB (`--no-seed` or `BETTERCODE_DEV_SEED=0` skips; `vp run migrate-dev-db` refreshes manually). Plain clones and the main checkout default to `~/.bettercode/dev`. Never point a dev server at `~/.bettercode/userdata`. Read actual ports from `[dev-runner]` output (`BETTERCODE_PORT_OFFSET` / `BETTERCODE_DEV_INSTANCE` override).
 - **Resource monitor:** First start builds `native/resource-monitor` via Cargo when missing; without Rust, dev starts without process telemetry.
