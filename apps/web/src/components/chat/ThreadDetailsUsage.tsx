@@ -14,6 +14,7 @@ import {
   paceRemainingPercent,
   remainingPercent,
 } from "@better-code/shared/usageLimits";
+import { formatCurrencyAmount } from "@better-code/shared/usageFormat";
 import { formatDuration, limitsNotice } from "@better-code/shared/usageLimitsCopy";
 import { Link } from "@tanstack/react-router";
 import { msg, useGT, useLocale, useMessages } from "gt-react";
@@ -22,7 +23,10 @@ import { useId, useState, type ReactNode } from "react";
 import { usePrimarySettings } from "../../hooks/useSettings";
 import { useNowMinute } from "../../hooks/useNowMinute";
 import { useEnvironmentScope } from "../../state/session";
-import type { ContextWindowSnapshot } from "@better-code/client-runtime/state/context-window";
+import type {
+  ContextWindowSnapshot,
+  ThreadProviderCost,
+} from "@better-code/client-runtime/state/context-window";
 import { formatContextWindowTokens } from "../../lib/contextWindow";
 import { cn } from "../../lib/utils";
 import { formatUpcomingTimestamp } from "../../timestampFormat";
@@ -50,6 +54,7 @@ export interface ThreadDetailsUsageInput {
   readonly providers: readonly ServerProvider[];
   readonly sources: UsageLimitSourceSnapshots;
   readonly contextWindow: ContextWindowSnapshot | null;
+  readonly cost: ReadonlyArray<ThreadProviderCost>;
 }
 
 export type UsageTone = "error" | "warning" | null;
@@ -67,7 +72,9 @@ export function ThreadDetailsUsage({
   model,
   providers,
   sources,
-}: Omit<ThreadDetailsUsageInput, "contextWindow"> & { readonly environmentId: EnvironmentId }) {
+}: Omit<ThreadDetailsUsageInput, "contextWindow" | "cost"> & {
+  readonly environmentId: EnvironmentId;
+}) {
   const gt = useGT();
   const nowMinute = useNowMinute();
   const now = Date.parse(`${nowMinute}:00Z`);
@@ -127,7 +134,44 @@ function InstanceRows({
       />
     );
   }
-  return limits.windows.map((window) => <LimitRow key={window.id} window={window} now={now} />);
+  return (
+    <>
+      {limits.windows.map((window) => (
+        <LimitRow key={window.id} window={window} now={now} />
+      ))}
+      {limits.balance ? <BalanceRow balance={limits.balance} /> : null}
+    </>
+  );
+}
+
+/** Prepaid credit left on the account, such as a team's shared balance. */
+function BalanceRow({
+  balance,
+}: {
+  readonly balance: NonNullable<ServerProviderUsageLimits["balance"]>;
+}) {
+  const gt = useGT();
+  const locale = useLocale();
+  const value = formatCurrencyAmount(balance, locale);
+  return (
+    <UsageRow
+      label={gt({ context: "prepaid credit row label" })`Credits`}
+      fill={null}
+      tone={balance.amount <= 0 ? "error" : null}
+      value={value}
+      tooltip={
+        <>
+          <span className="text-foreground">{gt`Credits left: ${{ value }}`}</span>
+          {balance.label ? (
+            <span className="text-muted-foreground">
+              {gt`Account: ${{ account: balance.label }}`}
+            </span>
+          ) : null}
+        </>
+      }
+      opensUsage
+    />
+  );
 }
 
 /** Limits that need Better to read the agent's sign-in, which the user has not allowed yet. */
@@ -179,7 +223,29 @@ function UsageAccessRow({
 }
 
 /** The thread's context window. The bar fills as context is used; the tick marks auto-compaction. */
-export function ThreadDetailsContext({ usage }: { readonly usage: ContextWindowSnapshot }) {
+export function ThreadDetailsContext({
+  usage,
+  cost,
+}: {
+  readonly usage: ContextWindowSnapshot | null;
+  readonly cost: ReadonlyArray<ThreadProviderCost>;
+}) {
+  const gt = useGT();
+  return (
+    <ThreadDetailsSection
+      headingId="thread-details-context-heading"
+      title={gt`Context window`}
+      showHeading={false}
+    >
+      <div className="grid grid-cols-[auto_minmax(3rem,1fr)_auto] gap-x-3 text-xs">
+        {usage ? <ContextRow usage={usage} /> : null}
+        {cost.length > 0 ? <CostRow cost={cost} /> : null}
+      </div>
+    </ThreadDetailsSection>
+  );
+}
+
+function ContextRow({ usage }: { readonly usage: ContextWindowSnapshot }) {
   const maxTokens = usage.maxTokens != null && usage.maxTokens > 0 ? usage.maxTokens : null;
   const used =
     maxTokens !== null && usage.usedPercentage !== null
@@ -195,46 +261,58 @@ export function ThreadDetailsContext({ usage }: { readonly usage: ContextWindowS
   const locale = useLocale();
   const usedTokens = formatContextWindowTokens(usage.usedTokens);
   return (
-    <ThreadDetailsSection
-      headingId="thread-details-context-heading"
-      title={gt`Context window`}
-      showHeading={false}
-    >
-      <div className="grid grid-cols-[auto_minmax(3rem,1fr)_auto] gap-x-3 text-xs">
-        <UsageRow
-          label={gt({ context: "context window row label" })`Context`}
-          fill={used}
-          tone={used === null ? null : used >= 90 ? "error" : used >= 80 ? "warning" : null}
-          tick={tick}
-          muted
-          value={
-            maxTokens !== null
-              ? `${usedTokens} / ${formatContextWindowTokens(maxTokens)}`
-              : usedTokens
-          }
-          ariaValue={used !== null ? gt`${{ used }}% used` : gt`${{ usedTokens }} tokens used`}
-          tooltip={
-            <>
-              <span className="text-foreground">
-                {used !== null
-                  ? gt`Context: ${{ used }}% used`
-                  : gt`Context: ${{ usedTokens }} tokens used`}
-              </span>
-              {maxTokens !== null ? (
-                <span className="text-muted-foreground">
-                  {gt`${{ used: usage.usedTokens.toLocaleString(locale) }} of ${{ max: maxTokens.toLocaleString(locale) }} tokens`}
-                </span>
-              ) : null}
-              {threshold !== null && threshold > 0 ? (
-                <span className="text-muted-foreground">
-                  {formatContextWindowCompactionMessage(threshold, m)}
-                </span>
-              ) : null}
-            </>
-          }
-        />
-      </div>
-    </ThreadDetailsSection>
+    <UsageRow
+      label={gt({ context: "context window row label" })`Context`}
+      fill={used}
+      tone={used === null ? null : used >= 90 ? "error" : used >= 80 ? "warning" : null}
+      tick={tick}
+      muted
+      value={
+        maxTokens !== null ? `${usedTokens} / ${formatContextWindowTokens(maxTokens)}` : usedTokens
+      }
+      ariaValue={used !== null ? gt`${{ used }}% used` : gt`${{ usedTokens }} tokens used`}
+      tooltip={
+        <>
+          <span className="text-foreground">
+            {used !== null
+              ? gt`Context: ${{ used }}% used`
+              : gt`Context: ${{ usedTokens }} tokens used`}
+          </span>
+          {maxTokens !== null ? (
+            <span className="text-muted-foreground">
+              {gt`${{ used: usage.usedTokens.toLocaleString(locale) }} of ${{ max: maxTokens.toLocaleString(locale) }} tokens`}
+            </span>
+          ) : null}
+          {threshold !== null && threshold > 0 ? (
+            <span className="text-muted-foreground">
+              {formatContextWindowCompactionMessage(threshold, m)}
+            </span>
+          ) : null}
+        </>
+      }
+    />
+  );
+}
+
+function CostRow({ cost }: { readonly cost: ReadonlyArray<ThreadProviderCost> }) {
+  const gt = useGT();
+  const locale = useLocale();
+  const value = cost.map((entry) => formatCurrencyAmount(entry, locale)).join(" + ");
+  return (
+    <UsageRow
+      label={gt({ context: "thread cost row label" })`Cost`}
+      fill={null}
+      tone={null}
+      value={value}
+      tooltip={
+        <>
+          <span className="text-foreground">{gt`Cost of this chat: ${{ value }}`}</span>
+          <span className="text-muted-foreground">
+            {gt`As reported by the agent for its sessions in this chat.`}
+          </span>
+        </>
+      }
+    />
   );
 }
 

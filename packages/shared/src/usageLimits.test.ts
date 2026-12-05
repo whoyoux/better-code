@@ -240,6 +240,28 @@ describe("pools", () => {
   };
   const laptop = { entry: { target: { label: "Laptop" } } };
 
+  it("lists an account that reports only a credit balance, outside every pool", () => {
+    const kilo = provider({
+      driver: ProviderDriverKind.make("acpRegistry"),
+      instanceId: ProviderInstanceId.make("acpRegistry_kilo"),
+      auth: { status: "authenticated", email: "dev@example.com", label: "Acme" },
+      usageLimits: {
+        checkedAt,
+        windows: [],
+        balance: { amount: 42.5, currency: "USD", label: "Acme" },
+      },
+    });
+    const input = new Map([
+      [EnvironmentId.make("env-a"), { ...laptop, serverConfig: { providers: [kilo] } }],
+    ]);
+    const accounts = collectLimitAccounts(input);
+    expect(accounts.map((account) => account.limits.balance)).toEqual([
+      { amount: 42.5, currency: "USD", label: "Acme" },
+    ]);
+    expect(collectLimitPools(accounts, now)).toEqual([]);
+    expect(collectLimitNotices(input)).toEqual([]);
+  });
+
   it("merges one account reported natively on two environments and by a hub into one entry", () => {
     const native = provider({
       driver: claude,

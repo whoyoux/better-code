@@ -1,7 +1,8 @@
 import {
-  AcpRegistryDriver,
+  makeAcpRegistryDriver,
   type AcpRegistryDriverEnv,
 } from "@better-code/provider-acp-registry/server";
+import { KILO_REGISTRY_AGENT_ID, probeKiloAccount } from "@better-code/provider-kilo/server";
 import { AntigravityDriver, type AntigravityDriverEnv } from "./Drivers/AntigravityDriver.ts";
 import { ClaudeDriver, type ClaudeDriverEnv } from "./Drivers/ClaudeDriver.ts";
 import { CodexDriver, type CodexDriverEnv } from "./Drivers/CodexDriver.ts";
@@ -27,6 +28,11 @@ export type BuiltInDriversEnv =
   | OpenCodeDriverEnv
   | PiDriverEnv
   | MuseDriverEnv;
+
+// Registry agents whose account a dedicated package reads, through the agent's own CLI.
+const AcpRegistryDriver = makeAcpRegistryDriver({
+  agentAccounts: new Map([[KILO_REGISTRY_AGENT_ID, probeKiloAccount]]),
+});
 
 export const BUILT_IN_DRIVERS: ReadonlyArray<AnyProviderDriver<BuiltInDriversEnv>> = [
   CodexDriver,

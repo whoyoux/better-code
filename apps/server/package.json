@@ -42,6 +42,7 @@
     "@better-code/provider-core": "workspace:*",
     "@better-code/provider-cursor": "workspace:*",
     "@better-code/provider-fx": "workspace:*",
+    "@better-code/provider-kilo": "workspace:*",
     "@better-code/provider-kiro": "workspace:*",
     "@better-code/provider-muse": "workspace:*",
     "@better-code/provider-opencode": "workspace:*",

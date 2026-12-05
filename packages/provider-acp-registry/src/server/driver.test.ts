@@ -26,8 +26,10 @@ import * as Stream from "effect/Stream";
 
 import * as AcpRegistryRuntimeCoordinator from "./AcpRegistryRuntimeCoordinator.ts";
 import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
+import type { AcpRegistryAgentAccountProbeInput } from "./agentAccounts.ts";
 import {
   AcpRegistryDriver,
+  makeAcpRegistryDriver,
   applyAcpRegistryAvailableCommands,
   applyAcpRegistryLiveConfiguration,
   buildCheckedAcpRegistrySnapshot,
@@ -1138,6 +1140,87 @@ it.layer(driverLayer, { excludeTestServices: true })("AcpRegistryDriver", (it) =
       yield* instance.invalidateCaches ?? Effect.void;
       yield* instance.snapshot.refresh;
       expect(Option.isSome(yield* Fiber.join(refreshed))).toBe(true);
+    }),
+  );
+
+  it.effect("reads the signed-in account of an agent its owning package probes", () =>
+    Effect.gen(function* () {
+      const fileSystem = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const directory = yield* fileSystem.makeTempDirectoryScoped({ prefix: "acp-driver-" });
+      const agentPath = path.join(directory, "agent.mjs");
+      const modelsPath = path.join(directory, "models.json");
+      yield* fileSystem.writeFileString(agentPath, fakeAgentSource);
+      yield* fileSystem.writeFileString(modelsPath, JSON.stringify(["model-a"]));
+      const probes: Array<AcpRegistryAgentAccountProbeInput> = [];
+      const driver = makeAcpRegistryDriver({
+        agentAccounts: new Map([
+          [
+            "test-agent",
+            (input: AcpRegistryAgentAccountProbeInput) =>
+              Effect.sync(() => {
+                probes.push(input);
+                return {
+                  usageLimits: {
+                    checkedAt: "2026-12-05T08:00:00.000Z",
+                    windows: [],
+                    balance: { amount: 42.5, currency: "USD", label: "Acme" },
+                  },
+                  auth: { email: "dev@example.com", label: "Acme", workspaceId: "org_1" },
+                };
+              }),
+          ],
+        ]),
+      });
+      const catalog = {
+        ...catalogWithInspection({
+          status: "ready",
+          agentId: "test-agent",
+          version: "1.0.0",
+          distribution: "npx",
+        }),
+        resolve: () =>
+          Effect.succeed({
+            distribution: "npx" as const,
+            spawn: { command: process.execPath, args: [agentPath, modelsPath] },
+          }),
+      };
+
+      const instance = yield* driver
+        .create({
+          instanceId: identity.instanceId,
+          displayName: identity.displayName,
+          enabled: true,
+          environment: [],
+          config: decodeSettings({ agentId: "test-agent" }),
+        })
+        .pipe(Effect.provideService(AcpRegistrySupport.AcpRegistryCatalog, catalog));
+      const snapshot = yield* instance.snapshot.refresh;
+      expect(probes[0]?.executable).toBe(process.execPath);
+      expect(snapshot.usageLimits?.balance).toEqual({
+        amount: 42.5,
+        currency: "USD",
+        label: "Acme",
+      });
+      expect(snapshot.auth).toMatchObject({
+        status: "authenticated",
+        email: "dev@example.com",
+        label: "Acme",
+        workspaceId: "org_1",
+      });
+
+      const probesBeforeOther = probes.length;
+      const other = yield* driver
+        .create({
+          instanceId: ProviderInstanceId.make("acpRegistry_other"),
+          displayName: "Other",
+          enabled: true,
+          environment: [],
+          config: decodeSettings({ agentId: "other-agent" }),
+        })
+        .pipe(Effect.provideService(AcpRegistrySupport.AcpRegistryCatalog, catalog));
+      expect((yield* other.snapshot.refresh).usageLimits).toBeUndefined();
+      expect(probes).toHaveLength(probesBeforeOther);
     }),
   );
 

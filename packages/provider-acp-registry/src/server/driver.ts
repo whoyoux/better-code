@@ -62,6 +62,7 @@ import {
   setAcpRegistryProvider,
 } from "./probe.ts";
 import { makeAcpRegistrySessionPages } from "./sessionPages.ts";
+import type { AcpRegistryAgentAccount, AcpRegistryAgentAccountProbes } from "./agentAccounts.ts";
 import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
 import * as AcpRegistryRuntimeCoordinator from "./AcpRegistryRuntimeCoordinator.ts";
 import * as AcpRegistryAuth from "./auth.ts";
@@ -613,7 +614,13 @@ export type AcpRegistryDriverEnv =
   | Digest.Digest
   | ProviderHost.ProviderHost;
 
-export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryDriverEnv> = {
+export interface AcpRegistryDriverOptions {
+  readonly agentAccounts?: AcpRegistryAgentAccountProbes;
+}
+
+export const makeAcpRegistryDriver = (
+  options: AcpRegistryDriverOptions = {},
+): ProviderDriver<AcpRegistrySettings, AcpRegistryDriverEnv> => ({
   driverKind: DRIVER_KIND,
   metadata: {
     displayName: "ACP Registry",
@@ -727,6 +734,25 @@ export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryD
       return builtIn.length === 0 || (builtIn.length === 1 && builtIn[0]?.slug === "default");
     };
     const clearLearnedModels = learnedModelOptions.clear;
+    const accountProbe =
+      effectiveConfig.source === "registry"
+        ? options.agentAccounts?.get(effectiveConfig.agentId.trim())
+        : undefined;
+    // The last account the probe read; the readiness check and enrichment do not know it.
+    const lastAccount = yield* Ref.make<AcpRegistryAgentAccount["auth"]>(undefined);
+    const withAccountAuth = (provider: ServerProvider, account: AcpRegistryAgentAccount["auth"]) =>
+      account === undefined || provider.auth.status === "unauthenticated"
+        ? provider
+        : {
+            ...provider,
+            auth: {
+              ...provider.auth,
+              status: "authenticated" as const,
+              ...(account.email ? { email: account.email } : {}),
+              ...(account.label ? { label: account.label } : {}),
+              ...(account.workspaceId ? { workspaceId: account.workspaceId } : {}),
+            },
+          };
     const withLiveRuntimeState = Effect.fn("AcpRegistryDriver.withLiveRuntimeState")(function* (
       input: ServerProvider,
     ) {
@@ -735,13 +761,14 @@ export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryD
         yield* Ref.set(lastAcceptedCatalog, null);
       }
       if (input.installed) yield* learnedModelOptions.setVersion(input.version);
-      const provider =
+      const confirmed =
         input.enabled &&
         input.installed &&
         input.auth.status === "unknown" &&
         (yield* confirmedAuthentication.get)
           ? { ...input, auth: { ...input.auth, status: "authenticated" as const } }
           : input;
+      const provider = withAccountAuth(confirmed, yield* Ref.get(lastAccount));
       const withAcceptedFallback = Effect.fnUntraced(function* (candidate: ServerProvider) {
         const learned = yield* learnedModelOptions.get;
         const accepted = yield* Ref.get(lastAcceptedCatalog);
@@ -781,6 +808,39 @@ export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryD
     });
     // A local executable's version comes only from probing it, so readiness checks reuse the last report.
     const reportedLocalVersion = yield* Ref.make<string | null>(null);
+    const checkAccount =
+      accountProbe === undefined
+        ? undefined
+        : Effect.scoped(
+            catalog.resolve(effectiveConfig, host.paths.cwd, processEnvironment).pipe(
+              Effect.flatMap(({ spawn }) =>
+                accountProbe({
+                  executable: spawn.command,
+                  environment: spawn.env ?? processEnvironment,
+                  cwd: host.paths.cwd,
+                }),
+              ),
+            ),
+          ).pipe(
+            Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
+            Effect.catch((error) =>
+              DateTime.now.pipe(
+                Effect.map((now): AcpRegistryAgentAccount => ({
+                  usageLimits: {
+                    checkedAt: DateTime.formatIso(now),
+                    windows: [],
+                    unavailable: { reason: "probeFailed", message: error.message },
+                  },
+                })),
+              ),
+            ),
+            // A failed read says nothing about who is signed in.
+            Effect.tap((account) =>
+              account.usageLimits.unavailable?.reason === "probeFailed"
+                ? Effect.void
+                : Ref.set(lastAccount, account.auth),
+            ),
+          );
     const checkProvider = checkAcpRegistryProviderReadiness(readinessInput).pipe(
       Effect.provideService(AcpRegistrySupport.AcpRegistryCatalog, catalog),
       Effect.flatMap((provider) =>
@@ -791,6 +851,16 @@ export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryD
               : provider,
           ),
         ),
+      ),
+      Effect.filterOrElse(
+        (provider) => checkAccount === undefined || !provider.enabled || !provider.installed,
+        (provider) =>
+          checkAccount === undefined
+            ? Effect.succeed(provider)
+            : Effect.map(checkAccount, (account) => ({
+                ...provider,
+                usageLimits: account.usageLimits,
+              })),
       ),
       Effect.flatMap(withLiveRuntimeState),
     );
@@ -996,6 +1066,7 @@ export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryD
       // Inspection may fetch the registry when its disk cache is missing; creation must not wait on that.
       initialSnapshot: () => buildInitialAcpRegistrySnapshot(readinessInput),
       checkProvider,
+      ...(checkAccount === undefined ? {} : { checkUsageLimits: checkAccount }),
       enrichSnapshot: Effect.fn("enrichSnapshot")(function* ({
         snapshot,
         getSnapshot,
@@ -1382,4 +1453,6 @@ export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryD
       },
     } satisfies ProviderInstance;
   }),
-};
+});
+
+export const AcpRegistryDriver = makeAcpRegistryDriver();

@@ -364,3 +364,39 @@ export function compactBeforeSendTokens(input: {
     ? contextWindow.usedTokens
     : null;
 }
+
+export interface ThreadProviderCost {
+  readonly amount: number;
+  readonly currency: string;
+}
+
+/**
+ * What the thread's provider sessions report they cost, per currency. ACP's `usage_update.cost`
+ * is cumulative per native session, so sessions add up, except a fork's ancestors: a native fork
+ * copies its parent's history and that history's cost into its own total.
+ */
+export function deriveThreadProviderCost(
+  providerThreads: ReadonlyArray<
+    Pick<OrchestrationV2ProviderThread, "id" | "contextUsage" | "forkedFrom">
+  >,
+  activeProviderThreadId: string | null | undefined,
+): ReadonlyArray<ThreadProviderCost> {
+  const byId = new Map<string, (typeof providerThreads)[number]>(
+    providerThreads.map((thread) => [thread.id, thread] as const),
+  );
+  const ancestors = new Set<string>();
+  for (
+    let parent = byId.get(activeProviderThreadId ?? "")?.forkedFrom?.providerThreadId;
+    parent !== undefined && !ancestors.has(parent);
+    parent = byId.get(parent)?.forkedFrom?.providerThreadId
+  ) {
+    ancestors.add(parent);
+  }
+  const totals = new Map<string, number>();
+  for (const thread of providerThreads) {
+    const cost = thread.contextUsage?.cost;
+    if (cost === undefined || ancestors.has(thread.id) || !(cost.amount >= 0)) continue;
+    totals.set(cost.currency, (totals.get(cost.currency) ?? 0) + cost.amount);
+  }
+  return [...totals].map(([currency, amount]) => ({ currency, amount }));
+}

@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vite-plus/test";
 import type { UsageSource } from "@better-code/contracts";
 
 import {
+  formatCurrencyAmount,
   formatDateTimeShort,
   formatHourShort,
   formatPercent,
@@ -261,5 +262,14 @@ describe("localized usage source messages", () => {
     expect(localizedUsageSourceMessages([malformedSource(2)])).toEqual([
       "2 malformed or inconsistent usage records were skipped; usage may be incomplete.",
     ]);
+  });
+});
+
+describe("formatCurrencyAmount", () => {
+  it("keeps sub-unit amounts readable and names currencies Intl does not know", () => {
+    expect(formatCurrencyAmount({ amount: 0.0004, currency: "USD" })).toBe("$0.0004");
+    expect(formatCurrencyAmount({ amount: 0.0123, currency: "USD" })).toBe("$0.0123");
+    expect(formatCurrencyAmount({ amount: 12.5, currency: "USD" })).toBe("$12.50");
+    expect(formatCurrencyAmount({ amount: 3, currency: "credits" })).toBe("3.00 credits");
   });
 });

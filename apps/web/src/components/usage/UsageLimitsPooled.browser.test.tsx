@@ -103,3 +103,31 @@ describe("UsageLimitsPooled next refill", () => {
     await expect.element(screen.getByText(/^↻ \+\d+%$/)).not.toBeInTheDocument();
   });
 });
+
+describe("UsageLimitsPooled credits", () => {
+  it("lists an account's credit balance instead of an empty limits card", async () => {
+    const kilo: ServerProvider = {
+      ...managedChatGpt("acpRegistry_kilo", "Kilo Code"),
+      driver: ProviderDriverKind.make("acpRegistry"),
+      auth: { status: "authenticated", email: "dev@example.com", label: "Acme" },
+      usageLimits: {
+        checkedAt,
+        windows: [],
+        balance: { amount: 1234.5, currency: "USD", label: "Acme" },
+      },
+    };
+    const presentations = new Map([
+      [
+        EnvironmentId.make("desk"),
+        { entry: { target: { label: "Desk" } }, serverConfig: { providers: [kilo] } },
+      ],
+    ]);
+    await using screen = await render(
+      <UsageLimitsPooled presentations={presentations} now={Date.parse(checkedAt)} />,
+    );
+
+    await expect.element(screen.getByText("Kilo Code")).toBeVisible();
+    await expect.element(screen.getByText("$1,234.50 credits left · Acme")).toBeVisible();
+    expect(screen.container.textContent).not.toContain("reports subscription limits");
+  });
+});

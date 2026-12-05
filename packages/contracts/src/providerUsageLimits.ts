@@ -49,6 +49,15 @@ export const ServerProviderUsageLimits = Schema.Struct({
   windows: ForwardCompatibleArray(ServerProviderUsageWindow),
   /** A $0 monthly spend cap has no percentage, so it cannot be a window. */
   zeroSpendCap: Schema.optional(Schema.Boolean),
+  /** Prepaid credit left on the account; an amount has no percentage, so it is not a window. */
+  balance: Schema.optional(
+    Schema.Struct({
+      amount: Schema.Finite,
+      currency: TrimmedNonEmptyString,
+      /** Whose credit it is, such as a team name. */
+      label: Schema.optional(TrimmedNonEmptyString),
+    }),
+  ),
   credentialFingerprint: Schema.optional(TrimmedNonEmptyString),
   resetCredits: Schema.optional(ServerProviderResetCredits),
   externalUsage: Schema.optional(

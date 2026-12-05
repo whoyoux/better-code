@@ -6,6 +6,7 @@ import {
   ServerProvider,
   ServerProviderResetCredits,
   ServerProviderUsageWindow,
+  type ServerProviderUsageLimits,
   UsageProviderKind,
 } from "@better-code/contracts";
 import { useAtomValue } from "@effect/atom-react";
@@ -19,7 +20,8 @@ import {
   type ResetCreditChoice,
 } from "@better-code/shared/usageLimits";
 import { GaugeIcon, TrendingDownIcon, TrendingUpIcon } from "lucide-react";
-import { msg, T, useGT, useMessages } from "gt-react";
+import { formatCurrencyAmount } from "@better-code/shared/usageFormat";
+import { msg, T, useGT, useLocale, useMessages } from "gt-react";
 import { Fragment, useLayoutEffect, useState } from "react";
 
 import { usePrimarySettings } from "../../hooks/useSettings";
@@ -249,6 +251,24 @@ export function LimitWindows({
         );
       })}
     </div>
+  );
+}
+
+/** Prepaid credit an account has left, with whose credit it is when the provider says. */
+export function CreditBalance({
+  balance,
+}: {
+  readonly balance: NonNullable<ServerProviderUsageLimits["balance"]>;
+}) {
+  const gt = useGT();
+  const locale = useLocale();
+  const value = formatCurrencyAmount(balance, locale);
+  return (
+    <span className="text-xs text-muted-foreground tabular-nums">
+      {balance.label
+        ? gt`${{ value }} credits left · ${{ account: balance.label }}`
+        : gt`${{ value }} credits left`}
+    </span>
   );
 }
 

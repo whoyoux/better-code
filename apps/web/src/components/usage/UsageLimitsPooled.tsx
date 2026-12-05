@@ -38,7 +38,14 @@ import { Button } from "../ui/button";
 import { OpenAI } from "../Icons";
 import { Alert, AlertTitle } from "../ui/alert";
 import { Popover, PopoverCreateHandle, PopoverPopup, PopoverTrigger } from "../ui/popover";
-import { PaceIcon, ResetCreditDialog, barColor, usePaceMark, useResetCredit } from "./UsageLimits";
+import {
+  CreditBalance,
+  PaceIcon,
+  ResetCreditDialog,
+  barColor,
+  usePaceMark,
+  useResetCredit,
+} from "./UsageLimits";
 import {
   collectExternalUsageLinks,
   collectLimitNotices,
@@ -692,13 +699,18 @@ export function UsageLimitsPooled({
   const m = useMessages();
   const [segmentPopover] = useState(() => PopoverCreateHandle<SegmentPayload>());
   const segmentPopoverActions = useRef<PopoverPrimitive.Root.Actions | null>(null);
-  const pools = collectLimitPools(collectLimitAccounts(presentations), now);
+  const accounts = collectLimitAccounts(presentations);
+  const pools = collectLimitPools(accounts, now);
+  const credits = accounts.flatMap((account) =>
+    account.limits.balance ? [{ account, balance: account.limits.balance }] : [],
+  );
   const quotaSources = collectHttpQuotaSources(presentations);
   const notices = collectLimitNotices(presentations, m);
   const externalLinks = collectExternalUsageLinks(presentations, m);
   return (
     <div className="flex flex-col gap-8">
       {pools.length === 0 &&
+      credits.length === 0 &&
       notices.length === 0 &&
       externalLinks.length === 0 &&
       quotaSources.length === 0 ? (
@@ -726,6 +738,22 @@ export function UsageLimitsPooled({
           ) : null
         }
       </Popover>
+      {credits.length > 0 ? (
+        <section className="space-y-3 rounded-xl border p-4">
+          <h2 className="text-sm font-medium">{gt({
+            context: "prepaid credit heading",
+          })`Credits`}</h2>
+          {credits.map(({ account, balance }) => (
+            <div key={account.key} className="flex items-center justify-between gap-3 text-sm">
+              <span className="flex min-w-0 items-center gap-2">
+                <AccountAvatar account={account} />
+                <AccountName account={account} className="truncate" />
+              </span>
+              <CreditBalance balance={balance} />
+            </div>
+          ))}
+        </section>
+      ) : null}
       {quotaSources.map((source) => (
         <section key={source.key} className="space-y-3 rounded-xl border p-4">
           <h2 className="text-sm font-medium">{source.label}</h2>

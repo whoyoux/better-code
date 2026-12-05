@@ -14,7 +14,7 @@ import {
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 
-import { compactBeforeSendTokens } from "./contextWindow.ts";
+import { compactBeforeSendTokens, deriveThreadProviderCost } from "./contextWindow.ts";
 import type { ThreadStructure } from "./models.ts";
 import { v2Projection } from "./orchestrationV2TestFixtures.ts";
 
@@ -260,5 +260,53 @@ describe("compactBeforeSendTokens", () => {
     expect(compactBeforeSendTokens(sendInput(overrides as Parameters<typeof sendInput>[0]))).toBe(
       expected ? 293_611 : null,
     );
+  });
+});
+
+describe("deriveThreadProviderCost", () => {
+  const session = (
+    id: string,
+    cost: { readonly amount: number; readonly currency: string } | null,
+    forkedFrom?: string,
+  ) => ({
+    id: ProviderThreadId.make(id),
+    contextUsage: cost === null ? null : { usedTokens: 1, cost },
+    forkedFrom:
+      forkedFrom === undefined ? null : { providerThreadId: ProviderThreadId.make(forkedFrom) },
+  });
+
+  it("adds up the sessions a thread ran, per currency", () => {
+    expect(
+      deriveThreadProviderCost(
+        [
+          session("first", { amount: 0.25, currency: "USD" }),
+          session("second", { amount: 1.5, currency: "USD" }),
+          session("unreported", null),
+          session("other", { amount: 2, currency: "EUR" }),
+        ],
+        "second",
+      ),
+    ).toEqual([
+      { currency: "USD", amount: 1.75 },
+      { currency: "EUR", amount: 2 },
+    ]);
+  });
+
+  it("leaves out the active session's fork ancestors, whose cost the fork already carries", () => {
+    expect(
+      deriveThreadProviderCost(
+        [
+          session("root", { amount: 1, currency: "USD" }),
+          session("middle", { amount: 2, currency: "USD" }, "root"),
+          session("active", { amount: 3, currency: "USD" }, "middle"),
+          session("unrelated", { amount: 0.5, currency: "USD" }),
+        ],
+        "active",
+      ),
+    ).toEqual([{ currency: "USD", amount: 3.5 }]);
+  });
+
+  it("reports nothing when no session reports a cost", () => {
+    expect(deriveThreadProviderCost([session("only", null)], "only")).toEqual([]);
   });
 });

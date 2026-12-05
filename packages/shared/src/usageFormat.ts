@@ -87,6 +87,28 @@ export function formatUsd(value: number, locale?: string): string {
   return numberFormatter(formatLocale(locale), true).format(value);
 }
 
+/**
+ * An amount a provider reports in its own currency, such as a chat's cost or credit left. Amounts
+ * under one unit keep up to four decimals, so a cheap chat does not read as zero.
+ */
+export function formatCurrencyAmount(
+  amount: { readonly amount: number; readonly currency: string },
+  locale?: string,
+): string {
+  const fractionDigits = amount.amount > 0 && amount.amount < 1 ? 4 : 2;
+  try {
+    return new Intl.NumberFormat(formatLocale(locale), {
+      style: "currency",
+      currency: amount.currency,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: fractionDigits,
+    }).format(amount.amount);
+  } catch {
+    // An agent may report a currency Intl does not know.
+    return `${amount.amount.toFixed(fractionDigits)} ${amount.currency}`;
+  }
+}
+
 export function formatCount(value: number, locale?: string): string {
   return numberFormatter(formatLocale(locale), false).format(Math.round(value));
 }
