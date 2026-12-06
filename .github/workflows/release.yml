@@ -36,7 +36,7 @@ jobs:
               arch: arm64,
               rust: aarch64-apple-darwin,
             }
-          - { os: macos-latest, platform: mac, target: dmg, arch: x64, rust: x86_64-apple-darwin }
+          - { os: macos-15-intel, platform: mac, target: dmg, arch: x64, rust: x86_64-apple-darwin }
           - {
               os: windows-latest,
               platform: win,
@@ -45,7 +45,7 @@ jobs:
               rust: x86_64-pc-windows-msvc,
             }
           - {
-              os: ubuntu-latest,
+              os: ubuntu-24.04,
               platform: linux,
               target: AppImage,
               arch: x64,
