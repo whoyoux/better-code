@@ -40,6 +40,7 @@ const unavailable = (
   message: string,
 ): AcpRegistryAgentAccount => ({
   usageLimits: { checkedAt, windows: [], unavailable: { reason, message } },
+  ...(reason === "unsupported" ? { auth: { status: "unauthenticated" } } : {}),
 });
 
 /**
@@ -81,6 +82,7 @@ export function kiloAccountFromProfile(
       balance: { amount: profile.balance, currency: "USD", ...(team ? { label: team } : {}) },
     },
     auth: {
+      status: "authenticated",
       ...(email ? { email } : {}),
       ...(team ? { label: team } : {}),
       ...(organizationId ? { workspaceId: organizationId } : {}),

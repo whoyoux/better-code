@@ -1,6 +1,7 @@
 import {
   officialAcpRegistryIconUrlForAgentId,
   ProviderDriverKind,
+  ProviderSetupError,
   resolveOfficialAcpRegistryIconUrl,
   type AcpRegistryOperationError,
   type AcpRegistryProbeModel,
@@ -62,7 +63,10 @@ import {
   setAcpRegistryProvider,
 } from "./probe.ts";
 import { makeAcpRegistrySessionPages } from "./sessionPages.ts";
-import type { AcpRegistryAgentAccount, AcpRegistryAgentAccountProbes } from "./agentAccounts.ts";
+import type {
+  AcpRegistryAgentAccount,
+  AcpRegistryAgentAccountIntegration,
+} from "./agentAccounts.ts";
 import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
 import * as AcpRegistryRuntimeCoordinator from "./AcpRegistryRuntimeCoordinator.ts";
 import * as AcpRegistryAuth from "./auth.ts";
@@ -617,7 +621,7 @@ export type AcpRegistryDriverEnv =
 type ModelDecorator = (model: ServerProviderModel) => ServerProviderModel;
 
 export interface AcpRegistryDriverOptions {
-  readonly agentAccounts?: AcpRegistryAgentAccountProbes;
+  readonly agentAccounts?: ReadonlyMap<string, AcpRegistryAgentAccountIntegration>;
   readonly agentModels?: ReadonlyMap<
     string,
     {
@@ -766,23 +770,30 @@ export const makeAcpRegistryDriver = (
       return builtIn.length === 0 || (builtIn.length === 1 && builtIn[0]?.slug === "default");
     };
     const clearLearnedModels = learnedModelOptions.clear;
-    const accountProbe =
+    const accountIntegration =
       effectiveConfig.source === "registry"
         ? options.agentAccounts?.get(effectiveConfig.agentId.trim())
         : undefined;
+    const accountProbe = accountIntegration?.probe;
+    const accountAuth = accountIntegration?.auth;
     // The last account the probe read; the readiness check and enrichment do not know it.
     const lastAccount = yield* Ref.make<AcpRegistryAgentAccount["auth"]>(undefined);
     const withAccountAuth = (provider: ServerProvider, account: AcpRegistryAgentAccount["auth"]) =>
-      account === undefined || provider.auth.status === "unauthenticated"
+      accountProbe === undefined || !provider.enabled || !provider.installed
         ? provider
         : {
             ...provider,
             auth: {
               ...provider.auth,
-              status: "authenticated" as const,
-              ...(account.email ? { email: account.email } : {}),
-              ...(account.label ? { label: account.label } : {}),
-              ...(account.workspaceId ? { workspaceId: account.workspaceId } : {}),
+              status:
+                account?.status === "authenticated" && provider.auth.status === "unknown"
+                  ? ("authenticated" as const)
+                  : provider.auth.status,
+              accountStatus: account?.status ?? ("unknown" as const),
+              ...(accountAuth ? { canLogout: true } : {}),
+              ...(account?.email ? { email: account.email } : {}),
+              ...(account?.label ? { label: account.label } : {}),
+              ...(account?.workspaceId ? { workspaceId: account.workspaceId } : {}),
             },
           };
     const withLiveRuntimeState = Effect.fn("AcpRegistryDriver.withLiveRuntimeState")(function* (
@@ -794,6 +805,7 @@ export const makeAcpRegistryDriver = (
       }
       if (input.installed) yield* learnedModelOptions.setVersion(input.version);
       const confirmed =
+        accountProbe === undefined &&
         input.enabled &&
         input.installed &&
         input.auth.status === "unknown" &&
@@ -866,12 +878,6 @@ export const makeAcpRegistryDriver = (
                 })),
               ),
             ),
-            // A failed read says nothing about who is signed in.
-            Effect.tap((account) =>
-              account.usageLimits.unavailable?.reason === "probeFailed"
-                ? Effect.void
-                : Ref.set(lastAccount, account.auth),
-            ),
           );
     const checkProvider = checkAcpRegistryProviderReadiness(readinessInput).pipe(
       Effect.provideService(AcpRegistrySupport.AcpRegistryCatalog, catalog),
@@ -889,10 +895,10 @@ export const makeAcpRegistryDriver = (
         (provider) =>
           checkAccount === undefined
             ? Effect.succeed(provider)
-            : Effect.map(checkAccount, (account) => ({
-                ...provider,
-                usageLimits: account.usageLimits,
-              })),
+            : checkAccount.pipe(
+                Effect.tap((account) => Ref.set(lastAccount, account.auth)),
+                Effect.map((account) => ({ ...provider, usageLimits: account.usageLimits })),
+              ),
       ),
       Effect.flatMap(withLiveRuntimeState),
     );
@@ -1315,15 +1321,25 @@ export const makeAcpRegistryDriver = (
       settings: effectiveConfig,
       cwd: host.paths.cwd,
       environment: processEnvironment,
-      onChanged: (authenticated) =>
-        confirmedAuthentication
-          .set(authenticated)
-          .pipe(
-            Effect.andThen(authenticated ? Effect.void : clearLiveState),
-            Effect.andThen(liveSnapshotSemaphore.withPermit(invalidateEnrichmentCache)),
-            Effect.andThen(snapshot.refresh),
-            Effect.asVoid,
-          ),
+      ...(accountAuth ? { accountAuth } : {}),
+      onChanged: Effect.fn("AcpRegistryDriver.onAuthChanged")(function* (authenticated) {
+        yield* confirmedAuthentication.set(accountProbe === undefined && authenticated);
+        if (!authenticated) yield* clearLiveState;
+        yield* liveSnapshotSemaphore.withPermit(invalidateEnrichmentCache);
+        const current = yield* snapshot.refresh;
+        if (
+          accountAuth &&
+          current.auth.accountStatus !== (authenticated ? "authenticated" : "unauthenticated")
+        ) {
+          return yield* new ProviderSetupError({
+            instanceId,
+            operation: authenticated ? "verify" : "logout",
+            detail: authenticated
+              ? "The provider did not report a signed-in account. Refresh provider status or try signing in again."
+              : "Could not verify sign-out. Refresh provider status or try signing out again.",
+          });
+        }
+      }),
     }).pipe(
       Effect.provideService(AcpRegistrySupport.AcpRegistryCatalog, catalog),
       Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),

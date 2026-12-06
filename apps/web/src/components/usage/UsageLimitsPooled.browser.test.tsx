@@ -127,7 +127,8 @@ describe("UsageLimitsPooled credits", () => {
     );
 
     await expect.element(screen.getByText("Kilo Code")).toBeVisible();
-    await expect.element(screen.getByText("$1,234.50 credits left · Acme")).toBeVisible();
+    await expect.element(screen.getByText("$1,234.50", { exact: true })).toBeVisible();
+    await expect.element(screen.getByText("Acme", { exact: true })).toBeVisible();
     expect(screen.container.textContent).not.toContain("reports subscription limits");
   });
 });

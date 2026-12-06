@@ -7,6 +7,7 @@ import { EMPTY_SERVER_PROVIDERS, serverEnvironment } from "../../state/server";
 import { Button } from "../ui/button";
 import { WizardFooter, WizardPanel } from "../ui/wizard";
 import { ProviderAuthenticationSection } from "./ProviderAuthenticationSection";
+import { isProviderAccountSignedIn } from "./providerStatus";
 import { SettingsGroup } from "./SettingsGroup";
 import { SettingsRow } from "./settingsLayout";
 
@@ -32,9 +33,7 @@ export function ProviderWizardAuthenticationStep({
   const auth = query.data;
   const active =
     auth?.phase === "starting" || auth?.phase === "waiting" || auth?.phase === "verifying";
-  const signedIn =
-    provider?.auth.status === "authenticated" ||
-    (provider?.auth.status === "unknown" && auth?.phase === "succeeded");
+  const signedIn = isProviderAccountSignedIn(provider?.auth, auth?.phase === "succeeded");
   const isDiscovering = !signedIn && !query.error && auth?.methods === undefined;
   const canAuthenticate = (auth?.methods?.length ?? 0) > 0;
 
@@ -42,7 +41,8 @@ export function ProviderWizardAuthenticationStep({
     <>
       <WizardPanel className="min-h-72">
         <SettingsGroup variant="plain">
-          {provider && (canAuthenticate || signedIn) ? (
+          {provider &&
+          (canAuthenticate || signedIn || provider.auth.accountStatus !== undefined) ? (
             <ProviderAuthenticationSection
               environmentId={environmentId}
               environmentLabel={environmentLabel}

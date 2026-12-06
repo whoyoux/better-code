@@ -26,6 +26,7 @@ import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
 import { SettingsRow } from "./settingsLayout";
+import { isProviderAccountSignedIn } from "./providerStatus";
 import { RedactedSensitiveText } from "./RedactedSensitiveText";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
@@ -64,9 +65,8 @@ export function ProviderAuthenticationSection({
   const interaction = auth?.interaction;
   const active =
     auth?.phase === "starting" || auth?.phase === "waiting" || auth?.phase === "verifying";
-  const signedIn =
-    provider.auth.status === "authenticated" ||
-    (provider.auth.status === "unknown" && auth?.phase === "succeeded");
+  const accountStatus = provider.auth.accountStatus;
+  const signedIn = isProviderAccountSignedIn(provider.auth, auth?.phase === "succeeded");
   const isDiscovering =
     provider.driver === "acpRegistry" &&
     !active &&
@@ -95,13 +95,17 @@ export function ProviderAuthenticationSection({
             : gt`Finish signing in in your browser.`
     : signedIn
       ? gt`Signed in.`
-      : isDiscovering
-        ? gt`Discovering sign-in methods…`
-        : needsExternalSetup
-          ? gt`No in-app sign-in advertised. Follow the provider's docs to finish setup.`
-          : usesCredentials
-            ? gt`Connect on ${{ environment: environmentLabel }} to load models.`
-            : gt`Sign in on ${{ environment: environmentLabel }}.`;
+      : accountStatus === "unauthenticated"
+        ? gt`No account signed in.`
+        : accountStatus === "unknown"
+          ? gt`Could not verify the account.`
+          : isDiscovering
+            ? gt`Discovering sign-in methods…`
+            : needsExternalSetup
+              ? gt`No in-app sign-in advertised. Follow the provider's docs to finish setup.`
+              : usesCredentials
+                ? gt`Connect on ${{ environment: environmentLabel }} to load models.`
+                : gt`Sign in on ${{ environment: environmentLabel }}.`;
   const statusMessage = auth?.phase === "failed" ? auth.message : null;
   const disabled = readOnly || pending || query.error !== null || isDiscovering;
   const draftId = `${auth?.flowId ?? ""}:${interaction?.id ?? ""}`;

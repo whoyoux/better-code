@@ -257,12 +257,28 @@ export function LimitWindows({
 /** Prepaid credit an account has left, with whose credit it is when the provider says. */
 export function CreditBalance({
   balance,
+  prominent = false,
 }: {
   readonly balance: NonNullable<ServerProviderUsageLimits["balance"]>;
+  readonly prominent?: boolean;
 }) {
   const gt = useGT();
   const locale = useLocale();
   const value = formatCurrencyAmount(balance, locale);
+  if (prominent) {
+    return (
+      <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="min-w-0 text-3xl font-semibold break-words text-foreground tabular-nums">
+          {value}
+        </span>
+        {balance.label ? (
+          <span className="min-w-0 text-base font-medium break-words text-foreground">
+            {balance.label}
+          </span>
+        ) : null}
+      </div>
+    );
+  }
   return (
     <span className="text-xs text-muted-foreground tabular-nums">
       {balance.label

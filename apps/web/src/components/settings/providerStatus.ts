@@ -27,6 +27,14 @@ export const PROVIDER_STATUS_STYLES = {
 
 export type ProviderStatusKey = keyof typeof PROVIDER_STATUS_STYLES;
 
+export function isProviderAccountSignedIn(
+  auth: ServerProvider["auth"] | undefined,
+  signInSucceeded: boolean,
+) {
+  if (auth?.accountStatus !== undefined) return auth.accountStatus === "authenticated";
+  return auth?.status === "authenticated" || (auth?.status === "unknown" && signInSucceeded);
+}
+
 /** The server names a custom endpoint in English; other auth labels are product or plan names. */
 export function providerAuthLabel(
   auth: Pick<ServerProvider["auth"], "label" | "type">,

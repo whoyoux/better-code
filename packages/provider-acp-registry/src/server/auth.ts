@@ -22,6 +22,7 @@ import * as EffectAcpErrors from "effect-acp/errors";
 import * as PtyAdapter from "@better-code/shared/PtyAdapter";
 import * as ProviderAuthFlow from "@better-code/provider-core/server/providerAuthFlow";
 import { normalizeAcpRegistryAuthMethods, normalizeAcpRegistryWebUrl } from "./probe.ts";
+import type { AcpRegistryAgentAccountAuth } from "./agentAccounts.ts";
 import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
 import * as AcpRegistryRuntimeCoordinator from "./AcpRegistryRuntimeCoordinator.ts";
 import * as AcpSessionRuntime from "@better-code/provider-acp/server/AcpSessionRuntime";
@@ -82,7 +83,8 @@ export const makeAcpRegistryAuth = Effect.fn("makeAcpRegistryAuth")(function* (o
   readonly settings: AcpRegistrySettings;
   readonly cwd: string;
   readonly environment: NodeJS.ProcessEnv;
-  readonly onChanged: (authenticated: boolean) => Effect.Effect<void>;
+  readonly accountAuth?: AcpRegistryAgentAccountAuth;
+  readonly onChanged: (authenticated: boolean) => Effect.Effect<void, ProviderSetupError>;
   readonly makeRuntime?: (
     spawn: AcpSessionRuntime.AcpSpawnInput,
   ) => Effect.Effect<Runtime, ProviderSetupError, Scope.Scope>;
@@ -110,6 +112,12 @@ export const makeAcpRegistryAuth = Effect.fn("makeAcpRegistryAuth")(function* (o
         failure("start", "Could not prepare the selected ACP agent.", cause),
       ),
     );
+  const accountInput = ({ spawn }: AcpRegistrySupport.ResolvedAcpRegistryAgent) => ({
+    instanceId: options.instanceId,
+    executable: spawn.command,
+    environment: spawn.env ?? options.environment,
+    cwd: options.cwd,
+  });
   const makeRuntime =
     options.makeRuntime ??
     ((spawn) =>
@@ -158,6 +166,7 @@ export const makeAcpRegistryAuth = Effect.fn("makeAcpRegistryAuth")(function* (o
         );
       if (inspected.status !== "ready")
         return yield* failure("methods", "Prepare this ACP agent before signing in.");
+      if (options.accountAuth) return [options.accountAuth.method];
       // Path overrides can change in place; cache discovery only for registry versions.
       if (inspected.version !== null && knownMethods?.version === inspected.version)
         return knownMethods.methods;
@@ -299,6 +308,15 @@ export const makeAcpRegistryAuth = Effect.fn("makeAcpRegistryAuth")(function* (o
     const login = Effect.scoped(
       Effect.gen(function* () {
         const resolved = yield* resolve;
+        if (options.accountAuth) {
+          if (methodId !== options.accountAuth.method.id)
+            return yield* failure("start", "The agent no longer offers this sign-in method.");
+          yield* options.accountAuth
+            .authenticate(accountInput(resolved), context)
+            .pipe(Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner));
+          yield* context.verifying;
+          return;
+        }
         const runtimeScope = yield* Scope.make();
         yield* Effect.addFinalizer(() => Scope.close(runtimeScope, Exit.void));
         const runtime = yield* makeRuntime(resolved.spawn).pipe(
@@ -391,6 +409,12 @@ export const makeAcpRegistryAuth = Effect.fn("makeAcpRegistryAuth")(function* (o
   const logout = Effect.scoped(
     Effect.gen(function* () {
       const resolved = yield* resolve;
+      if (options.accountAuth) {
+        yield* options.accountAuth
+          .logout(accountInput(resolved))
+          .pipe(Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner));
+        return;
+      }
       const runtime = yield* makeRuntime(resolved.spawn);
       yield* runtime.logout.pipe(
         Effect.mapError((cause) =>

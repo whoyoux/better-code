@@ -1153,22 +1153,40 @@ it.layer(driverLayer, { excludeTestServices: true })("AcpRegistryDriver", (it) =
       yield* fileSystem.writeFileString(agentPath, fakeAgentSource);
       yield* fileSystem.writeFileString(modelsPath, JSON.stringify(["model-a"]));
       const probes: Array<AcpRegistryAgentAccountProbeInput> = [];
+      let signedIn = true;
       const driver = makeAcpRegistryDriver({
         agentAccounts: new Map([
           [
             "test-agent",
-            (input: AcpRegistryAgentAccountProbeInput) =>
-              Effect.sync(() => {
-                probes.push(input);
-                return {
-                  usageLimits: {
-                    checkedAt: "2026-12-05T08:00:00.000Z",
-                    windows: [],
-                    balance: { amount: 42.5, currency: "USD", label: "Acme" },
-                  },
-                  auth: { email: "dev@example.com", label: "Acme", workspaceId: "org_1" },
-                };
-              }),
+            {
+              probe: (input: AcpRegistryAgentAccountProbeInput) =>
+                Effect.sync(() => {
+                  probes.push(input);
+                  if (!signedIn) {
+                    return {
+                      usageLimits: {
+                        checkedAt: "2026-12-05T08:00:00.000Z",
+                        windows: [],
+                        unavailable: { reason: "unsupported", message: "No account" },
+                      },
+                      auth: { status: "unauthenticated" },
+                    };
+                  }
+                  return {
+                    usageLimits: {
+                      checkedAt: "2026-12-05T08:00:00.000Z",
+                      windows: [],
+                      balance: { amount: 42.5, currency: "USD", label: "Acme" },
+                    },
+                    auth: {
+                      status: "authenticated",
+                      email: "dev@example.com",
+                      label: "Acme",
+                      workspaceId: "org_1",
+                    },
+                  };
+                }),
+            },
           ],
         ]),
       });
@@ -1204,10 +1222,17 @@ it.layer(driverLayer, { excludeTestServices: true })("AcpRegistryDriver", (it) =
       });
       expect(snapshot.auth).toMatchObject({
         status: "authenticated",
+        accountStatus: "authenticated",
         email: "dev@example.com",
         label: "Acme",
         workspaceId: "org_1",
       });
+
+      signedIn = false;
+      const signedOut = yield* instance.snapshot.refresh;
+      expect(signedOut.auth.accountStatus).toBe("unauthenticated");
+      expect(signedOut.auth.email).toBeUndefined();
+      expect(signedOut.auth.status).toBe("unknown");
 
       const probesBeforeOther = probes.length;
       const other = yield* driver

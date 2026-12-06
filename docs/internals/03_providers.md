@@ -35,7 +35,9 @@ A registry agent's signed-in account, such as Kilo's credit balance, comes from 
 that agent ([provider-kilo](../../packages/provider-kilo)) through the registry driver's
 [account probes](../../packages/provider-acp-registry/src/server/agentAccounts.ts). A probe runs the
 agent's own CLI command; it never reads the agent's credentials or calls its vendor's API, which keeps
-Better within the vendor's terms, and the shared adapter stays agent-neutral.
+Better within the vendor's terms, and the shared adapter stays agent-neutral. The same package can
+supply account sign-in and sign-out using the agent's public CLI when they are separate from ACP
+session authentication.
 
 Decline workarounds for agents that violate the ACP spec and ask the author to file an issue with
 the agent's maintainer, including a minimal protocol transcript and the relevant spec section.

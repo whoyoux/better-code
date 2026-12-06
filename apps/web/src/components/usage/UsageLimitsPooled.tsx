@@ -739,17 +739,20 @@ export function UsageLimitsPooled({
         }
       </Popover>
       {credits.length > 0 ? (
-        <section className="space-y-3 rounded-xl border p-4">
+        <section className="flex flex-col gap-3">
           <h2 className="text-sm font-medium">{gt({
             context: "prepaid credit heading",
           })`Credits`}</h2>
           {credits.map(({ account, balance }) => (
-            <div key={account.key} className="flex items-center justify-between gap-3 text-sm">
-              <span className="flex min-w-0 items-center gap-2">
+            <div
+              key={account.key}
+              className="flex min-w-0 flex-col gap-1 rounded-lg border border-border/60 p-4"
+            >
+              <span className="flex min-w-0 items-center gap-2 text-sm font-medium">
                 <AccountAvatar account={account} />
                 <AccountName account={account} className="truncate" />
               </span>
-              <CreditBalance balance={balance} />
+              <CreditBalance balance={balance} prominent />
             </div>
           ))}
         </section>

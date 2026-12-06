@@ -30,7 +30,12 @@ describe("kiloAccountFromProfile", () => {
         windows: [],
         balance: { amount: 1234.5, currency: "USD", label: "Acme" },
       },
-      auth: { email: "dev@example.com", label: "Acme", workspaceId: "org_123" },
+      auth: {
+        status: "authenticated",
+        email: "dev@example.com",
+        label: "Acme",
+        workspaceId: "org_123",
+      },
     });
   });
 
@@ -48,7 +53,11 @@ describe("kiloAccountFromProfile", () => {
       currency: "USD",
       label: "Personal",
     });
-    assert.deepEqual(account.auth, { email: "dev@example.com", label: "Personal" });
+    assert.deepEqual(account.auth, {
+      status: "authenticated",
+      email: "dev@example.com",
+      label: "Personal",
+    });
   });
 
   // Recorded from Kilo CLI 7.8.32 with no Kilo login.
@@ -63,6 +72,7 @@ describe("kiloAccountFromProfile", () => {
           message: "Sign in to Kilo to see your credit balance.",
         },
       },
+      auth: { status: "unauthenticated" },
     });
   });
 
@@ -77,11 +87,13 @@ describe("kiloAccountFromProfile", () => {
       checkedAt,
     );
     assert.equal(expired.usageLimits.unavailable?.reason, "unsupported");
+    assert.equal(expired.auth?.status, "unauthenticated");
     const failed = kiloAccountFromProfile(
       { code: 1, stdout: "", stderr: "Error: Could not load your Kilo profile" },
       checkedAt,
     );
     assert.equal(failed.usageLimits.unavailable?.reason, "probeFailed");
+    assert.isUndefined(failed.auth);
     assert.equal(
       kiloAccountFromProfile(undefined, checkedAt).usageLimits.unavailable?.reason,
       "probeFailed",

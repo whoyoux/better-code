@@ -80,6 +80,11 @@ it("filters Kilo models by vendor and updates the docked details when selection 
   }
 
   await using screen = await render(<Picker />);
+  const triggerVendor = (vendor: string) =>
+    screen.container.querySelector(
+      `[data-chat-provider-model-picker] [data-kilo-model-vendor="${vendor}"]`,
+    );
+  expect(triggerVendor("aion-labs")).toBeVisible();
   await screen.getByRole("button", { name: "AionLabs: Aion 3.5", exact: true }).click();
   const details = page.getByRole("region", { name: "Model details", exact: true });
   const context = details.getByText("1m", { exact: true });
@@ -114,6 +119,8 @@ it("filters Kilo models by vendor and updates the docked details when selection 
   await modelSearch.fill("V4 Pro");
   await expect.element(deepSeek).toBeVisible();
   await expect.element(page.getByRole("option", { name: /Flash Latest/ })).not.toBeInTheDocument();
+  await deepSeek.click();
+  expect(triggerVendor("deepseek")).toBeVisible();
   await modelSearch.fill("Example");
   await expect.element(page.getByText("No models found", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Model provider: DeepSeek" }).click();

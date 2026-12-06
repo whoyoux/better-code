@@ -23,6 +23,8 @@ Open the agent's account section in **Settings → Providers** and click **Sign 
 
 Credentials stay in the agent's own store; changing a shared login stops running threads for that agent on the server while keeping history.
 
+For **Kilo Code**, click **Sign in** or **Change account**, then **Open browser** to authorize the Kilo device. After authorization, the **Account** row shows the email from your Kilo profile. Click the masked email to reveal it.
+
 ## Models, commands, and native sessions
 
 - **Models & options**: Reported automatically by the agent in the model picker. Add unlisted model IDs under **Custom models**.

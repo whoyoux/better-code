@@ -4,6 +4,7 @@ import {
 } from "@better-code/provider-acp-registry/server";
 import {
   decorateKiloModelName,
+  kiloAccountAuth,
   KILO_REGISTRY_AGENT_ID,
   loadKiloModelDecorator,
   probeKiloAccount,
@@ -34,9 +35,11 @@ export type BuiltInDriversEnv =
   | PiDriverEnv
   | MuseDriverEnv;
 
-// Registry agents whose account a dedicated package reads, through the agent's own CLI.
+// Registry agents whose account a dedicated package manages through the agent's CLI.
 const AcpRegistryDriver = makeAcpRegistryDriver({
-  agentAccounts: new Map([[KILO_REGISTRY_AGENT_ID, probeKiloAccount]]),
+  agentAccounts: new Map([
+    [KILO_REGISTRY_AGENT_ID, { probe: probeKiloAccount, auth: kiloAccountAuth }],
+  ]),
   agentModels: new Map([
     [KILO_REGISTRY_AGENT_ID, { load: loadKiloModelDecorator, fallback: decorateKiloModelName }],
   ]),

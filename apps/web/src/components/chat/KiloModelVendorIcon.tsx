@@ -38,13 +38,19 @@ const logos = new Map([
   ["z-ai", { asset: zai }],
 ]);
 
-export function KiloModelVendorIcon({ vendor }: { vendor: KiloModelVendor }) {
+export function KiloModelVendorIcon({
+  vendor,
+  className,
+}: {
+  vendor: KiloModelVendor;
+  className?: string | undefined;
+}) {
   const logo = logos.get(vendor.id);
   return (
     <span
       aria-hidden
       data-kilo-model-vendor={vendor.id}
-      className="inline-flex size-4 shrink-0 items-center justify-center"
+      className={cn("inline-flex size-4 shrink-0 items-center justify-center", className)}
     >
       {vendor.id === "openai" ? (
         <OpenAI className="size-4" />

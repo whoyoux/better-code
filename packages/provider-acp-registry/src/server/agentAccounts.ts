@@ -1,5 +1,12 @@
-import type { ServerProviderUsageLimits } from "@better-code/contracts";
+import type {
+  ProviderAuthMethod,
+  ProviderInstanceId,
+  ProviderSetupError,
+  ServerProviderUsageLimits,
+} from "@better-code/contracts";
+import type { ProviderAuthFlowContext } from "@better-code/provider-core/server/providerAuthFlow";
 import type * as Effect from "effect/Effect";
+import type * as Scope from "effect/Scope";
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 /** The registry agent's own executable, as the registry launches it for this instance. */
@@ -12,6 +19,7 @@ export interface AcpRegistryAgentAccountProbeInput {
 export interface AcpRegistryAgentAccount {
   readonly usageLimits: ServerProviderUsageLimits;
   readonly auth?: {
+    readonly status: "authenticated" | "unauthenticated";
     readonly email?: string;
     readonly label?: string;
     readonly workspaceId?: string;
@@ -27,5 +35,31 @@ export type AcpRegistryAgentAccountProbe = (
   input: AcpRegistryAgentAccountProbeInput,
 ) => Effect.Effect<AcpRegistryAgentAccount, never, ChildProcessSpawner.ChildProcessSpawner>;
 
-/** Account probes by registry agent id. */
-export type AcpRegistryAgentAccountProbes = ReadonlyMap<string, AcpRegistryAgentAccountProbe>;
+type AccountAuthInput = AcpRegistryAgentAccountProbeInput & {
+  readonly instanceId: ProviderInstanceId;
+};
+
+/** Account management via the agent's CLI, separate from ACP session authentication. */
+export interface AcpRegistryAgentAccountAuth {
+  readonly method: ProviderAuthMethod;
+  readonly authenticate: (
+    input: AccountAuthInput,
+    context: ProviderAuthFlowContext,
+  ) => Effect.Effect<
+    void,
+    ProviderSetupError,
+    ChildProcessSpawner.ChildProcessSpawner | Scope.Scope
+  >;
+  readonly logout: (
+    input: AccountAuthInput,
+  ) => Effect.Effect<
+    void,
+    ProviderSetupError,
+    ChildProcessSpawner.ChildProcessSpawner | Scope.Scope
+  >;
+}
+
+export interface AcpRegistryAgentAccountIntegration {
+  readonly probe: AcpRegistryAgentAccountProbe;
+  readonly auth?: AcpRegistryAgentAccountAuth;
+}

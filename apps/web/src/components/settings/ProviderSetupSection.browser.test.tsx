@@ -25,6 +25,7 @@ const setup = vi.hoisted(() => ({
   cancelInstall: vi.fn(),
   removeInstall: vi.fn(),
   confirm: vi.fn(),
+  openExternal: vi.fn(),
 }));
 
 vi.mock(import("../../state/server"), async (original) => {
@@ -75,9 +76,14 @@ const publish = () =>
   });
 vi.mock(import("../../localApi"), async (original) => ({
   ...(await original()),
-  ensureLocalApi: () => ({ dialogs: { confirm: setup.confirm } }) as never,
+  ensureLocalApi: () =>
+    ({
+      dialogs: { confirm: setup.confirm },
+      shell: { openExternal: setup.openExternal },
+    }) as never,
 }));
 
+import { ProviderAuthenticationSection } from "./ProviderAuthenticationSection";
 import { ProviderSetupSection } from "./ProviderSetupSection";
 
 const environmentId = EnvironmentId.make("remote-google");
@@ -178,7 +184,51 @@ function resetSetup() {
     command.mockReset().mockResolvedValue({ _tag: "Success", value: undefined });
   }
   setup.confirm.mockReset().mockResolvedValue(false);
+  setup.openExternal.mockReset().mockResolvedValue(undefined);
 }
+
+it("opens Kilo authorization when changing accounts and shows the verified email", async () => {
+  resetSetup();
+  setup.auth = authState({ phase: "succeeded", authorizationUrl: null });
+  const accountSection = (auth: ServerProvider["auth"]) => (
+    <ProviderAuthenticationSection
+      environmentId={environmentId}
+      environmentLabel="Local"
+      instanceId={instanceId}
+      provider={{ ...provider, driver: ProviderDriverKind.make("acpRegistry"), auth }}
+      readOnly={false}
+    />
+  );
+  const signedIn = {
+    status: "authenticated",
+    accountStatus: "authenticated",
+    email: "dev@example.com",
+  } as const;
+  await using screen = await render(accountSection(signedIn), { locale: "pl" });
+  const email = screen.getByRole("button", { name: "Przełącz widoczność e-maila konta" });
+  await expect.element(email).not.toHaveTextContent(signedIn.email);
+  await email.click();
+  await expect.element(email).toHaveTextContent(signedIn.email);
+
+  await screen.getByRole("button", { name: "Zmień konto" }).click();
+  expect(setup.startAuth).toHaveBeenCalledWith({ environmentId, input: { instanceId } });
+  const url = "https://app.kilo.ai/device-auth?code=example";
+  setup.auth = authState({
+    interaction: { type: "deviceCode", id: "kilo-device-code", url, userCode: "example" },
+    authorizationUrl: url,
+  });
+  await publish();
+  await screen.getByRole("button", { name: "Otwórz przeglądarkę" }).click();
+  expect(setup.openExternal).toHaveBeenCalledWith(url);
+
+  setup.auth = authState({ phase: "succeeded", authorizationUrl: null });
+  await publish();
+  await screen.rerender(accountSection({ status: "unknown", accountStatus: "unauthenticated" }));
+  await expect
+    .element(screen.getByRole("status").filter({ hasText: "Brak zalogowanego konta." }))
+    .toBeVisible();
+  await expect.element(email).not.toBeInTheDocument();
+});
 
 describe("Antigravity setup", () => {
   it("can start installation before the first install snapshot arrives", async () => {
