@@ -29,14 +29,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {
-              os: macos-latest,
-              platform: mac,
-              target: dmg,
-              arch: arm64,
-              rust: aarch64-apple-darwin,
-            }
-          - { os: macos-15-intel, platform: mac, target: dmg, arch: x64, rust: x86_64-apple-darwin }
+          # The Apple Speech helper requires the macOS 26 SDK.
+          - { os: macos-26, platform: mac, target: dmg, arch: arm64, rust: aarch64-apple-darwin }
+          - { os: macos-26-intel, platform: mac, target: dmg, arch: x64, rust: x86_64-apple-darwin }
           - {
               os: windows-latest,
               platform: win,
