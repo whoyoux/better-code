@@ -1327,6 +1327,9 @@ importers:
 
   packages/provider-kilo:
     dependencies:
+      '@better-code/contracts':
+        specifier: workspace:*
+        version: link:../contracts
       '@better-code/provider-acp-registry':
         specifier: workspace:*
         version: link:../provider-acp-registry

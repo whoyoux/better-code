@@ -15,6 +15,111 @@ import { act, fakeTimers, render } from "../../../test/render";
 import { __setClientSettingsForTests } from "../../hooks/useSettings";
 import { deriveProviderInstanceEntries } from "../../providerInstances";
 import { ProviderModelPicker } from "./ProviderModelPicker";
+import { ComposerEffortColumn } from "./ComposerModelEffort";
+
+it("filters Kilo models by vendor and updates the docked details when selection changes", async () => {
+  const instanceId = ProviderInstanceId.make("kilo");
+  const entries = deriveProviderInstanceEntries([
+    {
+      instanceId,
+      driver: ProviderDriverKind.make("acpRegistry"),
+      displayName: "Kilo",
+      enabled: true,
+      installed: true,
+      version: null,
+      status: "ready",
+      auth: { status: "authenticated" },
+      checkedAt: "2026-01-01T00:00:00.000Z",
+      models: [
+        {
+          slug: "kilo/aion-labs/aion-3.5",
+          name: "AionLabs: Aion 3.5",
+          details: {
+            contextTokens: 1048576,
+            maxOutputTokens: 32768,
+            inputUsdPerMillion: 3,
+            outputUsdPerMillion: 0.00429,
+          },
+          isCustom: false,
+          capabilities: null,
+        },
+        { slug: "kilo/example/no-data", name: "Example", isCustom: false, capabilities: null },
+        {
+          slug: "kilo/deepseek/deepseek-v4-pro",
+          name: "DeepSeek: DeepSeek V4 Pro",
+          isCustom: false,
+          capabilities: null,
+        },
+        {
+          slug: "kilo/~deepseek/deepseek-flash-latest",
+          name: "DeepSeek: Flash Latest",
+          isCustom: false,
+          capabilities: null,
+        },
+      ],
+      slashCommands: [],
+      skills: [],
+    },
+  ]).map((entry) => ({ ...entry, acpRegistryAgentId: "kilo" }));
+  const options = new Map(entries.map((entry) => [entry.instanceId, entry.models]));
+
+  function Picker() {
+    const [model, setModel] = useState("kilo/aion-labs/aion-3.5");
+    return (
+      <ProviderModelPicker
+        environmentId={null}
+        activeInstanceId={instanceId}
+        model={model}
+        lockedProvider={null}
+        instanceEntries={entries}
+        modelOptionsByInstance={options}
+        onInstanceModelChange={(_, selected) => setModel(selected)}
+        effortColumn={<ComposerEffortColumn traits={null} />}
+      />
+    );
+  }
+
+  await using screen = await render(<Picker />);
+  await screen.getByRole("button", { name: "AionLabs: Aion 3.5", exact: true }).click();
+  const details = page.getByRole("region", { name: "Model details", exact: true });
+  const context = details.getByText("1m", { exact: true });
+  await expect.element(context).toBeVisible();
+  await context.hover();
+  await expect.element(page.getByText("1,048,576", { exact: true })).toBeVisible();
+  await expect.element(details.getByText("33k", { exact: true })).toBeVisible();
+  await expect.element(details.getByText("$3", { exact: true })).toBeVisible();
+  await expect.element(details.getByText("$0.0043", { exact: true })).toBeVisible();
+  await page.getByRole("option", { name: /Example/ }).click();
+  await expect
+    .element(details.getByText("Model details unavailable", { exact: true }))
+    .toBeVisible();
+  await expect.element(context).not.toBeInTheDocument();
+
+  const deepSeek = page.getByRole("option", { name: /DeepSeek V4 Pro/ });
+  const example = page.getByRole("option", { name: /Example/ });
+  await expect.element(deepSeek).toBeVisible();
+  expect(
+    deepSeek.element().compareDocumentPosition(example.element()) &
+      Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  expect(deepSeek.element().querySelector('[data-kilo-model-vendor="deepseek"]')).not.toBeNull();
+  await page.getByRole("button", { name: "Model provider: All providers" }).click();
+  const providerSearch = page.getByPlaceholder("Search providers");
+  await providerSearch.fill("DeepSeek");
+  await page.getByRole("menuitemradio", { name: /DeepSeek/ }).click();
+  await expect.element(providerSearch).not.toBeInTheDocument();
+  await expect.element(example).not.toBeInTheDocument();
+  await expect.element(page.getByRole("option", { name: /Flash Latest/ })).toBeVisible();
+  const modelSearch = page.getByPlaceholder("Search models...");
+  await modelSearch.fill("V4 Pro");
+  await expect.element(deepSeek).toBeVisible();
+  await expect.element(page.getByRole("option", { name: /Flash Latest/ })).not.toBeInTheDocument();
+  await modelSearch.fill("Example");
+  await expect.element(page.getByText("No models found", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Model provider: DeepSeek" }).click();
+  await page.getByRole("menuitemradio", { name: "All providers" }).click();
+  await expect.element(example).toBeVisible();
+});
 
 it("keeps each registry image when adding a model from another ACP agent", async () => {
   const icons = [

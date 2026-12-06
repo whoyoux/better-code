@@ -20296,5 +20296,13 @@
   "8a7fde7c3ead39fc": "Guide de revue prêt",
   "6d7f7e9d1c304fbf": "Échec du guide de revue",
   "3c0251c48f1b09b1": "Ouvrir le guide",
-  "f105ebba00bd4f07": "Impossible de démarrer un guide de revue"
+  "f105ebba00bd4f07": "Impossible de démarrer un guide de revue",
+  "eaf6a4e700f06f3f": "Sortie maximale",
+  "d2155c037bc497e9": "Entrée / 1 M de jetons",
+  "87d2af16d1ce4351": "Sortie / 1 M de jetons",
+  "800f266a8be8e117": "Détails du modèle",
+  "48970e413b951b1d": "Détails du modèle indisponibles",
+  "42ac48c51a4858ff": "Rechercher des fournisseurs",
+  "4657e86e1904e35c": ["Fournisseur du modèle : ", ["label"]],
+  "dd69a0915f089e48": "Aucun fournisseur trouvé"
 }

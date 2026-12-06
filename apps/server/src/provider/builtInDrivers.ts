@@ -2,7 +2,12 @@ import {
   makeAcpRegistryDriver,
   type AcpRegistryDriverEnv,
 } from "@better-code/provider-acp-registry/server";
-import { KILO_REGISTRY_AGENT_ID, probeKiloAccount } from "@better-code/provider-kilo/server";
+import {
+  decorateKiloModelName,
+  KILO_REGISTRY_AGENT_ID,
+  loadKiloModelDecorator,
+  probeKiloAccount,
+} from "@better-code/provider-kilo/server";
 import { AntigravityDriver, type AntigravityDriverEnv } from "./Drivers/AntigravityDriver.ts";
 import { ClaudeDriver, type ClaudeDriverEnv } from "./Drivers/ClaudeDriver.ts";
 import { CodexDriver, type CodexDriverEnv } from "./Drivers/CodexDriver.ts";
@@ -32,6 +37,9 @@ export type BuiltInDriversEnv =
 // Registry agents whose account a dedicated package reads, through the agent's own CLI.
 const AcpRegistryDriver = makeAcpRegistryDriver({
   agentAccounts: new Map([[KILO_REGISTRY_AGENT_ID, probeKiloAccount]]),
+  agentModels: new Map([
+    [KILO_REGISTRY_AGENT_ID, { load: loadKiloModelDecorator, fallback: decorateKiloModelName }],
+  ]),
 });
 
 export const BUILT_IN_DRIVERS: ReadonlyArray<AnyProviderDriver<BuiltInDriversEnv>> = [

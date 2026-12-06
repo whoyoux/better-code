@@ -4,14 +4,19 @@ import {
   isReasoningControl,
   selectableProviderOptionChoices,
 } from "@better-code/client-runtime/model-traits";
-import type { ProviderOptionDescriptor, RuntimeMode } from "@better-code/contracts";
+import type {
+  ProviderModelDetails,
+  ProviderOptionDescriptor,
+  RuntimeMode,
+} from "@better-code/contracts";
 import type { EffortDisplay } from "@better-code/contracts/settings";
 import { getProviderOptionCurrentLabel } from "@better-code/shared/model";
-import { msg, T, useGT, useMessages } from "gt-react";
+import { msg, T, useGT, useLocale, useMessages } from "gt-react";
 import { CheckIcon, ChevronRightIcon, ChevronUpIcon, WorkflowIcon } from "lucide-react";
-import { type KeyboardEvent, type ReactNode, use, useRef, useState } from "react";
+import { type KeyboardEvent, type ReactNode, use, useId, useRef, useState } from "react";
 
 import { m, type MessageResolver } from "~/i18n/messages";
+import { formatContextWindowTokens } from "~/lib/contextWindow";
 import { cn } from "~/lib/utils";
 import {
   Menu,
@@ -530,6 +535,73 @@ function NoEffortRow() {
   );
 }
 
+function ModelDetailsSection({ details }: { details: ProviderModelDetails | null }) {
+  const gt = useGT();
+  const locale = useLocale();
+  const headingId = useId();
+  const tokens = new Intl.NumberFormat(locale);
+  const price = new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 2,
+    trailingZeroDisplay: "stripIfInteger",
+  });
+  const subCentPrice = new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: "USD",
+    maximumSignificantDigits: 2,
+  });
+  const formatPrice = (value: number) =>
+    (value > 0 && value < 0.01 ? subCentPrice : price).format(value);
+  const rows = details
+    ? ([
+        [gt`Context window`, details.contextTokens, formatContextWindowTokens],
+        [gt`Max output`, details.maxOutputTokens, formatContextWindowTokens],
+        [gt`Input / 1M tokens`, details.inputUsdPerMillion, formatPrice],
+        [gt`Output / 1M tokens`, details.outputUsdPerMillion, formatPrice],
+      ] as const)
+    : [];
+  return (
+    <section
+      aria-labelledby={headingId}
+      className="mt-1.5 shrink-0 border-t border-border/70 px-2 pt-2.5 pb-1 text-xs"
+    >
+      <h3 id={headingId} className="mb-1.5 font-medium text-foreground">
+        <T>Model details</T>
+      </h3>
+      {rows.length ? (
+        <dl className="space-y-1">
+          {rows.map(([label, value, formatter]) =>
+            value === undefined ? null : (
+              <div key={label} className="flex items-baseline justify-between gap-2">
+                <dt className="text-muted-foreground">{label}</dt>
+                <dd className="shrink-0 tabular-nums">
+                  {formatter === formatContextWindowTokens ? (
+                    <SharedTooltipTrigger
+                      render={
+                        <span tabIndex={0} className="rounded-sm focus-visible:outline-ring" />
+                      }
+                      label={tokens.format(value)}
+                    >
+                      {formatter(value)}
+                    </SharedTooltipTrigger>
+                  ) : (
+                    formatter(value)
+                  )}
+                </dd>
+              </div>
+            ),
+          )}
+        </dl>
+      ) : (
+        <p className="text-muted-foreground">
+          <T>Model details unavailable</T>
+        </p>
+      )}
+    </section>
+  );
+}
+
 /** The model picker's effort column: the selected model's levels and its other options. */
 export function ComposerEffortColumn(props: { traits: TraitsSelectionInput | null }) {
   const gt = useGT();
@@ -565,6 +637,9 @@ export function ComposerEffortColumn(props: { traits: TraitsSelectionInput | nul
         onKeyDownCapture={moveBetweenRows}
       >
         {props.traits ? <EffortLevels traits={props.traits} /> : <NoEffortRow />}
+        {picker.modelDetails !== undefined ? (
+          <ModelDetailsSection details={picker.modelDetails} />
+        ) : null}
       </div>
     </>
   );

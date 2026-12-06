@@ -20232,5 +20232,13 @@
   "8a7fde7c3ead39fc": "Review-Leitfaden bereit",
   "6d7f7e9d1c304fbf": "Review-Leitfaden fehlgeschlagen",
   "3c0251c48f1b09b1": "Leitfaden öffnen",
-  "f105ebba00bd4f07": "Review-Leitfaden konnte nicht gestartet werden"
+  "f105ebba00bd4f07": "Review-Leitfaden konnte nicht gestartet werden",
+  "eaf6a4e700f06f3f": "Max. Ausgabe",
+  "d2155c037bc497e9": "Eingabe / 1 Mio. Token",
+  "87d2af16d1ce4351": "Ausgabe / 1 Mio. Token",
+  "800f266a8be8e117": "Modelldetails",
+  "48970e413b951b1d": "Keine Modelldetails verfügbar",
+  "42ac48c51a4858ff": "Anbieter suchen",
+  "4657e86e1904e35c": ["Modellanbieter: ", ["label"]],
+  "dd69a0915f089e48": "Keine Anbieter gefunden"
 }

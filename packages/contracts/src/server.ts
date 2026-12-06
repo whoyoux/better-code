@@ -76,6 +76,15 @@ export const ServerProviderAuth = Schema.Struct({
 });
 export type ServerProviderAuth = typeof ServerProviderAuth.Type;
 
+const ModelPrice = Schema.Finite.check(Schema.isGreaterThanOrEqualTo(0));
+export const ProviderModelDetails = Schema.Struct({
+  contextTokens: Schema.optional(PositiveInt),
+  maxOutputTokens: Schema.optional(PositiveInt),
+  inputUsdPerMillion: Schema.optional(ModelPrice),
+  outputUsdPerMillion: Schema.optional(ModelPrice),
+});
+export type ProviderModelDetails = typeof ProviderModelDetails.Type;
+
 export const ServerProviderModel = Schema.Struct({
   slug: TrimmedNonEmptyString,
   name: TrimmedNonEmptyString,
@@ -86,6 +95,7 @@ export const ServerProviderModel = Schema.Struct({
   isCustom: Schema.Boolean,
   isDefault: Schema.optional(Schema.Boolean),
   isLegacy: Schema.optional(Schema.Boolean),
+  details: Schema.optional(ProviderModelDetails),
   // False when the provider can run this model in sessions but not for
   // application text generation. Absent means supported.
   supportsTextGeneration: Schema.optional(Schema.Boolean),

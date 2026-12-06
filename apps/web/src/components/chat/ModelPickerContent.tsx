@@ -29,6 +29,8 @@ import {
 } from "react";
 import { ChevronRightIcon } from "lucide-react";
 import { ModelListRow } from "./ModelListRow";
+import { KiloModelVendorFilter, type KiloModelVendorChoice } from "./KiloModelVendorFilter";
+import { kiloModelVendor, type KiloModelVendor } from "./kiloModelVendors";
 import { ModelPickerSidebar } from "./ModelPickerSidebar";
 import { useProviderWorkspaceSnapshotRefresh } from "./useProviderWorkspaceSnapshotRefresh";
 import { getProviderStatusMessage, hasProviderSetup } from "./ProviderStatusBanner";
@@ -88,6 +90,7 @@ type ModelPickerItem = {
   instanceAccentColor?: string | undefined;
   acpRegistryAgentId?: string | undefined;
   acpRegistryIconUrl?: string | undefined;
+  kiloVendor?: KiloModelVendor | undefined;
   continuationGroupKey?: string | undefined;
   isLegacy?: boolean | undefined;
   isUnavailable?: boolean | undefined;
@@ -386,6 +389,7 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
     onOpenProviderSetup,
   } = props;
   const [searchQuery, setSearchQuery] = useState("");
+  const [kiloVendorId, setKiloVendorId] = useState("");
   const modelListRef = useRef<LegendListRef | null>(null);
   const pickerContentRef = useRef<HTMLDivElement>(null);
   // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- publishes this picker's mount to global keydown handlers
@@ -497,6 +501,10 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
   };
 
   const handleSelectInstance = (instanceId: ProviderInstanceId | "favorites") => {
+    if (instanceId !== selectedInstanceId) {
+      setKiloVendorId("");
+      setSearchQuery("");
+    }
     setSelectedInstanceId(instanceId);
     // Focusing the search on touch raises the on-screen keyboard on every provider tap.
     if (window.matchMedia("(pointer: coarse)").matches) return;
@@ -609,6 +617,7 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
           continue;
         }
         seenKeys.add(key);
+        const kiloVendor = kiloModelVendor(entry.acpRegistryAgentId, model.slug);
         out.push({
           slug: model.slug,
           name: model.name,
@@ -623,6 +632,7 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
           ...(entry.accentColor ? { instanceAccentColor: entry.accentColor } : {}),
           ...(entry.acpRegistryAgentId ? { acpRegistryAgentId: entry.acpRegistryAgentId } : {}),
           ...(entry.acpRegistryIconUrl ? { acpRegistryIconUrl: entry.acpRegistryIconUrl } : {}),
+          ...(kiloVendor ? { kiloVendor } : {}),
           ...(entry.continuationGroupKey
             ? { continuationGroupKey: entry.continuationGroupKey }
             : {}),
@@ -641,6 +651,25 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
   );
   const isLocked = lockedProvider !== null;
   const isSearching = searchQuery.trim().length > 0;
+  const selectedEntry =
+    selectedInstanceId === "favorites" ? undefined : entryByInstanceId.get(selectedInstanceId);
+  const isKiloTab = selectedEntry?.acpRegistryAgentId === "kilo";
+  const kiloVendors = new Map<string, KiloModelVendorChoice>();
+  if (isKiloTab) {
+    for (const model of flatModels) {
+      if (model.instanceId !== selectedInstanceId || !model.kiloVendor) continue;
+      const current = kiloVendors.get(model.kiloVendor.id);
+      kiloVendors.set(model.kiloVendor.id, {
+        ...model.kiloVendor,
+        count: (current?.count ?? 0) + 1,
+      });
+    }
+  }
+  const vendorCollator = new Intl.Collator(locale);
+  const kiloVendorChoices = [...kiloVendors.values()].sort((a, b) =>
+    vendorCollator.compare(a.name, b.name),
+  );
+  const selectedKiloVendor = kiloVendors.get(kiloVendorId);
   // Fit the tallest tab so switching tabs never resizes the popup and moves the rail under the cursor.
   const tallestTabUnits = (() => {
     const unitsByTab = new Map<ProviderInstanceId | "favorites", number>();
@@ -696,24 +725,33 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
     }
     return [...available, ...disabled];
   })();
-  const showSidebar = !isSearching && sidebarInstanceEntries.length > 0;
+  const showSidebar = (isKiloTab || !isSearching) && sidebarInstanceEntries.length > 0;
   const instanceOrder = instanceEntries.map((entry) => entry.instanceId);
 
   const filteredModels = (() => {
-    let result = flatModels;
+    let result = isKiloTab
+      ? flatModels.filter(
+          (model) =>
+            model.instanceId === selectedInstanceId &&
+            (!selectedKiloVendor || model.kiloVendor?.id === selectedKiloVendor.id),
+        )
+      : flatModels;
 
     if (searchQuery.trim()) {
       const candidates =
         lockedProvider !== null ? result.filter((m) => matchesLockedProvider(m)) : result;
-      return rankModelPickerSearch(candidates, searchQuery, (model) => ({
-        name: model.name,
-        slug: model.slug,
-        ...(model.shortName ? { shortName: model.shortName } : {}),
-        ...(model.subProvider ? { subProvider: model.subProvider } : {}),
-        driverKind: model.driverKind,
-        providerDisplayName: model.instanceDisplayName,
-        isFavorite: favoritesSet.has(providerModelKey(model.instanceId, model.slug)),
-      }));
+      return rankModelPickerSearch(candidates, searchQuery, (model) => {
+        const subProvider = model.kiloVendor?.name ?? model.subProvider;
+        return {
+          name: model.name,
+          slug: model.slug,
+          ...(model.shortName ? { shortName: model.shortName } : {}),
+          ...(subProvider ? { subProvider } : {}),
+          driverKind: model.driverKind,
+          providerDisplayName: model.instanceDisplayName,
+          isFavorite: favoritesSet.has(providerModelKey(model.instanceId, model.slug)),
+        };
+      });
     }
 
     if (lockedProvider !== null) {
@@ -729,11 +767,16 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
       result = result.filter((m) => m.instanceId === selectedInstanceId);
     }
 
-    return sortProviderModelItems(result, {
+    const ordered = sortProviderModelItems(result, {
       favoriteModelKeys: favoritesSet,
       groupFavorites: selectedInstanceId !== "favorites",
       instanceOrder: selectedInstanceId === "favorites" ? instanceOrder : [],
     });
+    return isKiloTab && !selectedKiloVendor
+      ? ordered.sort((a, b) =>
+          vendorCollator.compare(a.kiloVendor?.name ?? "", b.kiloVendor?.name ?? ""),
+        )
+      : ordered;
   })();
 
   const legacySection = (() => {
@@ -807,8 +850,6 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
     ];
   })();
 
-  const selectedEntry =
-    selectedInstanceId === "favorites" ? undefined : entryByInstanceId.get(selectedInstanceId);
   const providerSetupEntries =
     !isSearching && canOpenProviderSetup
       ? instanceEntries.filter(
@@ -905,6 +946,8 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
       event.repeat ||
       event.isComposing ||
       event.keyCode === 229 ||
+      (event.target instanceof Element &&
+        event.target.closest("[data-model-picker-option-menu]")) ||
       isCommandPaletteOpen()
     ) {
       return;
@@ -1139,6 +1182,17 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
               onTouchStart={(e) => e.stopPropagation()}
             />
 
+            {kiloVendorChoices.length > 1 ? (
+              <KiloModelVendorFilter
+                choices={kiloVendorChoices}
+                selected={selectedKiloVendor}
+                onChange={(id) => {
+                  setKiloVendorId(id);
+                  void modelListRef.current?.scrollToOffset({ offset: 0, animated: false });
+                }}
+              />
+            ) : null}
+
             <ModelPickerList
               listRef={modelListRef}
               itemKeys={filteredItemKeys}
@@ -1225,6 +1279,7 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
                     providerAccentColor={model.instanceAccentColor}
                     acpRegistryAgentId={model.acpRegistryAgentId}
                     acpRegistryIconUrl={model.acpRegistryIconUrl}
+                    kiloVendor={model.kiloVendor}
                     isFavorite={favoritesSet.has(providerModelKey(model.instanceId, model.slug))}
                     isSelected={
                       selectedModelKeys !== undefined

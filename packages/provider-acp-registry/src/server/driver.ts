@@ -614,8 +614,17 @@ export type AcpRegistryDriverEnv =
   | Digest.Digest
   | ProviderHost.ProviderHost;
 
+type ModelDecorator = (model: ServerProviderModel) => ServerProviderModel;
+
 export interface AcpRegistryDriverOptions {
   readonly agentAccounts?: AcpRegistryAgentAccountProbes;
+  readonly agentModels?: ReadonlyMap<
+    string,
+    {
+      readonly load: Effect.Effect<Option.Option<ModelDecorator>>;
+      readonly fallback: ModelDecorator;
+    }
+  >;
 }
 
 export const makeAcpRegistryDriver = (
@@ -668,6 +677,27 @@ export const makeAcpRegistryDriver = (
       continuationKey: continuationIdentity.continuationKey,
     };
     const effectiveConfig = { ...config, enabled } satisfies AcpRegistrySettings;
+    const agentModels =
+      effectiveConfig.source === "registry"
+        ? options.agentModels?.get(effectiveConfig.agentId.trim())
+        : undefined;
+    const loadModelDecorator = agentModels
+      ? yield* Effect.cachedWithTTL(agentModels.load, (result) =>
+          result._tag === "Success" && Option.isSome(result.value) ? "30 minutes" : "1 minute",
+        )
+      : undefined;
+    const withAgentModels = (provider: ServerProvider) =>
+      agentModels &&
+      loadModelDecorator &&
+      provider.enabled &&
+      provider.models.some((model) => !model.isCustom && model.slug !== "default")
+        ? loadModelDecorator.pipe(
+            Effect.map((decorator) => ({
+              ...provider,
+              models: provider.models.map(Option.getOrElse(decorator, () => agentModels.fallback)),
+            })),
+          )
+        : Effect.succeed(provider);
     const processEnvironment = yield* mergeProviderInstanceEnvironment(
       environment,
       hostEnvironment,
@@ -718,9 +748,11 @@ export const makeAcpRegistryDriver = (
       if (reported !== undefined) {
         yield* learnedModelOptions.learn(reported.modelId, reported.options, "live");
       }
-      return withAcpRegistryLearnedModelOptions(
-        applyAcpRegistryLiveConfiguration(provider, configuration, effectiveConfig.customModels),
-        yield* learnedModelOptions.get,
+      return yield* withAgentModels(
+        withAcpRegistryLearnedModelOptions(
+          applyAcpRegistryLiveConfiguration(provider, configuration, effectiveConfig.customModels),
+          yield* learnedModelOptions.get,
+        ),
       );
     });
     // Tracks the latest live revision already applied so restarting enrichSnapshot skips replaying it.
@@ -896,7 +928,11 @@ export const makeAcpRegistryDriver = (
                   modelIds.length === 0
                     ? Effect.void
                     : Ref.get(modelsFromSelectRef).pipe(
-                        Effect.flatMap((fromSelect) => publishProbed(provider, fromSelect)),
+                        Effect.flatMap((fromSelect) =>
+                          withAgentModels(provider).pipe(
+                            Effect.flatMap((decorated) => publishProbed(decorated, fromSelect)),
+                          ),
+                        ),
                       ),
                 ),
               ),
@@ -921,7 +957,10 @@ export const makeAcpRegistryDriver = (
         Effect.provideService(Path.Path, path),
         Effect.provideService(SecureRandom.SecureRandom, random),
       );
-      return { provider, modelsFromModelSelect: yield* Ref.get(modelsFromSelectRef) };
+      return {
+        provider: yield* withAgentModels(provider),
+        modelsFromModelSelect: yield* Ref.get(modelsFromSelectRef),
+      };
     });
     const hasRegistryAgent =
       effectiveConfig.enabled &&

@@ -20199,5 +20199,13 @@
   "8a7fde7c3ead39fc": "Guía de revisión lista",
   "6d7f7e9d1c304fbf": "Falló la guía de revisión",
   "3c0251c48f1b09b1": "Abrir guía",
-  "f105ebba00bd4f07": "No se pudo iniciar una guía de revisión"
+  "f105ebba00bd4f07": "No se pudo iniciar una guía de revisión",
+  "eaf6a4e700f06f3f": "Salida máxima",
+  "d2155c037bc497e9": "Entrada / 1 M de tokens",
+  "87d2af16d1ce4351": "Salida / 1 M de tokens",
+  "800f266a8be8e117": "Detalles del modelo",
+  "48970e413b951b1d": "Detalles del modelo no disponibles",
+  "42ac48c51a4858ff": "Buscar proveedores",
+  "4657e86e1904e35c": ["Proveedor del modelo: ", ["label"]],
+  "dd69a0915f089e48": "No se encontraron proveedores"
 }

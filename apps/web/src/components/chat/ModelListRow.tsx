@@ -11,6 +11,8 @@ import { cn } from "~/lib/utils";
 import { modelPickerModelKey } from "./modelPickerKeys";
 import { ProviderInstanceIcon } from "./ProviderInstanceIcon";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
+import { KiloModelVendorIcon } from "./KiloModelVendorIcon";
+import type { KiloModelVendor } from "./kiloModelVendors";
 
 export const ModelListRow = memo(function ModelListRow(props: {
   index: number;
@@ -23,6 +25,7 @@ export const ModelListRow = memo(function ModelListRow(props: {
   providerAccentColor?: string | undefined;
   acpRegistryAgentId?: string | undefined;
   acpRegistryIconUrl?: string | undefined;
+  kiloVendor?: KiloModelVendor | undefined;
   isFavorite: boolean;
   /** In Favorites every row is starred, so the star shows only on hover. */
   favoriteStarOnHover?: boolean;
@@ -36,11 +39,19 @@ export const ModelListRow = memo(function ModelListRow(props: {
   onToggleFavorite: (instanceId: ProviderInstanceId, slug: string) => void;
 }) {
   const gt = useGT();
-  const model = {
+  const providerSeparator = props.name.indexOf(":");
+  const shorterName =
+    props.kiloVendor &&
+    providerSeparator > 0 &&
+    props.name.slice(0, providerSeparator).trim().toLowerCase() ===
+      props.kiloVendor.name.toLowerCase()
+      ? props.name.slice(providerSeparator + 1).trim() || props.name
+      : props.name;
+  const displayName = getDisplayModelName({
     slug: props.slug,
-    name: props.name,
+    name: shorterName,
     subProvider: props.subProvider,
-  };
+  });
 
   const row = (
     <ComboboxItem
@@ -55,31 +66,43 @@ export const ModelListRow = memo(function ModelListRow(props: {
           "data-disabled:pointer-events-auto data-disabled:cursor-not-allowed",
       )}
     >
-      {/* One row shape in every tab: the logo names the provider, so Favorites needs no second line. */}
-      <ProviderInstanceIcon
-        driverKind={props.driverKind}
-        displayName={props.providerDisplayName}
-        accentColor={props.providerAccentColor}
-        acpRegistryAgentId={props.acpRegistryAgentId}
-        acpRegistryIconUrl={props.acpRegistryIconUrl}
-        showBadge={props.showInstanceBadge}
-        className="size-4"
-        iconClassName="size-4"
-        indicatorBackground="var(--popover)"
-        badgeClassName="right-[-0.125rem] bottom-[-0.125rem] h-3 min-w-3 px-0.5 text-5xs"
-      />
+      {props.kiloVendor ? (
+        <SharedTooltipTrigger
+          render={<span className="inline-flex shrink-0" />}
+          label={props.kiloVendor.name}
+          side="left"
+        >
+          <KiloModelVendorIcon vendor={props.kiloVendor} />
+        </SharedTooltipTrigger>
+      ) : (
+        <ProviderInstanceIcon
+          driverKind={props.driverKind}
+          displayName={props.providerDisplayName}
+          accentColor={props.providerAccentColor}
+          acpRegistryAgentId={props.acpRegistryAgentId}
+          acpRegistryIconUrl={props.acpRegistryIconUrl}
+          showBadge={props.showInstanceBadge}
+          className="size-4"
+          iconClassName="size-4"
+          indicatorBackground="var(--popover)"
+          badgeClassName="right-[-0.125rem] bottom-[-0.125rem] h-3 min-w-3 px-0.5 text-5xs"
+        />
+      )}
       <div className="flex min-w-0 flex-1 items-center gap-2 text-left">
         <div
           className="min-w-0 truncate text-sm font-normal leading-snug"
           // Names the row in full on hover only when it is cut off.
           onPointerEnter={(event) => {
             const name = event.currentTarget;
-            name.title = name.scrollWidth > name.clientWidth ? getDisplayModelName(model) : "";
+            name.title = name.scrollWidth > name.clientWidth ? displayName : "";
           }}
         >
-          {getDisplayModelName(model)}
+          {displayName}
           {/* The logo is decorative, so name the provider for screen readers. */}
-          <span className="sr-only">, {props.providerDisplayName}</span>
+          <span className="sr-only">
+            , {props.kiloVendor ? `${props.kiloVendor.name} · ` : ""}
+            {props.providerDisplayName}
+          </span>
         </div>
         {props.isSelected ? <CheckIcon className="size-3.5 shrink-0" aria-hidden="true" /> : null}
         {props.subProvider ? (

@@ -13,6 +13,7 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
+    "@better-code/contracts": "workspace:*",
     "@better-code/provider-acp-registry": "workspace:*",
     "@better-code/provider-core": "workspace:*",
     "@better-code/shared": "workspace:*",

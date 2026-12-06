@@ -20225,5 +20225,13 @@
   "8a7fde7c3ead39fc": "Guia de revisão pronto",
   "6d7f7e9d1c304fbf": "O guia de revisão falhou",
   "3c0251c48f1b09b1": "Abrir guia",
-  "f105ebba00bd4f07": "Não foi possível iniciar um guia de revisão"
+  "f105ebba00bd4f07": "Não foi possível iniciar um guia de revisão",
+  "eaf6a4e700f06f3f": "Saída máxima",
+  "d2155c037bc497e9": "Entrada / 1 mi de tokens",
+  "87d2af16d1ce4351": "Saída / 1 mi de tokens",
+  "800f266a8be8e117": "Detalhes do modelo",
+  "48970e413b951b1d": "Detalhes do modelo indisponíveis",
+  "42ac48c51a4858ff": "Buscar provedores",
+  "4657e86e1904e35c": ["Provedor do modelo: ", ["label"]],
+  "dd69a0915f089e48": "Nenhum provedor encontrado"
 }

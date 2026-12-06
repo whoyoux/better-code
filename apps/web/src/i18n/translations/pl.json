@@ -21736,5 +21736,13 @@
   "8a7fde7c3ead39fc": "Przewodnik przeglądu gotowy",
   "6d7f7e9d1c304fbf": "Przewodnik przeglądu nie powiódł się",
   "3c0251c48f1b09b1": "Otwórz przewodnik",
-  "f105ebba00bd4f07": "Nie udało się rozpocząć przewodnika przeglądu"
+  "f105ebba00bd4f07": "Nie udało się rozpocząć przewodnika przeglądu",
+  "eaf6a4e700f06f3f": "Maks. odpowiedź",
+  "d2155c037bc497e9": "Wejście / 1 mln tokenów",
+  "87d2af16d1ce4351": "Wyjście / 1 mln tokenów",
+  "800f266a8be8e117": "Informacje o modelu",
+  "48970e413b951b1d": "Dane modelu są niedostępne",
+  "42ac48c51a4858ff": "Szukaj dostawców",
+  "4657e86e1904e35c": ["Dostawca modelu: ", ["label"]],
+  "dd69a0915f089e48": "Nie znaleziono dostawców"
 }
