@@ -1,9 +1,18 @@
-<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+<svg width="1024" height="1024" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1E293B"/>
-      <stop offset="1" stop-color="#6366F1"/>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#11132E"/>
+      <stop offset="1" stop-color="#301F65"/>
+    </linearGradient>
+    <linearGradient id="clouds" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#8068E5" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#301F65"/>
     </linearGradient>
   </defs>
-  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="100" height="100" fill="url(#sky)"/>
+  <path d="M0 79c11-10 23-10 33-4 9-8 25-6 31 5 12-10 29-8 36 2v18H0z" fill="url(#clouds)"/>
+  <path d="M0 92c15-7 29-8 42-1 12-7 26-9 39-4 9-5 15-5 19-4v17H0z" fill="#11132E" opacity="0.32"/>
+  <path d="M79 9l1.5 4.5L85 15l-4.5 1.5L79 21l-1.5-4.5L73 15l4.5-1.5z" fill="#B5D9FF"/>
+  <circle cx="23" cy="14" r="1.5" fill="#C5DCFF" opacity="0.8"/>
+  <circle cx="50" cy="11" r="0.9" fill="#C5DCFF" opacity="0.65"/>
 </svg>

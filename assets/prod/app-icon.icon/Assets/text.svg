@@ -1,5 +1,5 @@
 <svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
   <svg x="0" y="0" width="128" height="128" viewBox="0 0 100 100">
-    <g fill="none" stroke="#FFFFFF" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="27.9,31.6 46.1,50 27.9,68.4"/><line x1="55.8" y1="68.4" x2="72.8" y2="68.4"/></g>
+    <path d="M15 25h18c10 0 16 5 16 13 0 5-3 9-7 11 6 2 9 6 9 12 0 9-7 15-17 15H15z M25 35v10h8c4 0 6-2 6-5s-2-5-6-5z M25 55v11h9c5 0 7-2 7-6s-2-5-7-5z M58 29c4-3 9-5 15-5 10 0 16 5 16 13 0 5-3 9-8 12 6 2 10 6 10 13 0 9-7 15-18 15-7 0-12-2-17-6l5-8c4 3 8 4 12 4 5 0 8-3 8-7 0-5-4-7-10-7h-5v-8h5c5 0 8-2 8-6 0-3-3-5-7-5-4 0-8 1-11 4l-5-8z" fill="#F4F8FF" fill-rule="evenodd"/>
   </svg>
 </svg>

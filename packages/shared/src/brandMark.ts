@@ -1,0 +1,5 @@
+export const BRAND_MARK_PATH =
+  "M12 37l13 13-13 13 M39 32v33 M39 50c2-3 5-5 9-5 6 0 10 4 10 10s-4 11-10 11c-4 0-7-2-9-5 M88 46c-2-2-5-3-8-3-6 0-10 5-10 12s4 12 10 12c3 0 6-1 8-3";
+export const BRAND_MARK_VIEW_BOX = "6 26 88 47";
+export const BRAND_MARK_STROKE_WIDTH = 8;
+export const BRAND_MARK_BLUE = "#2563EB";

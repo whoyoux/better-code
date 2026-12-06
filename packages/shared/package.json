@@ -3,6 +3,10 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./brandMark": {
+      "types": "./src/brandMark.ts",
+      "import": "./src/brandMark.ts"
+    },
     "./png": {
       "types": "./src/png.ts",
       "import": "./src/png.ts"

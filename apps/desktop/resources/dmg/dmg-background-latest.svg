@@ -2,14 +2,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="864" viewBox="0 0 640 432">
   <defs>
     <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
-      <stop stop-color="#6D5DFC" stop-opacity=".16"/>
-      <stop offset="1" stop-color="#18B9C4" stop-opacity=".16"/>
+      <stop stop-color="#2546D8" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#087CC5" stop-opacity=".16"/>
     </linearGradient>
   </defs>
   <rect width="640" height="432" fill="#EEEEF1"/>
   <path d="M-60 290C110 236 220 300 364 262S556 214 706 262" stroke="url(#band)" stroke-width="120" fill="none" stroke-linecap="round"/>
-  <svg x="32" y="23" width="21" height="18" viewBox="22 26 56 48">
-    <g fill="none" stroke="#303034" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="27.9,31.6 46.1,50 27.9,68.4"/><line x1="55.8" y1="68.4" x2="72.8" y2="68.4"/></g>
+  <svg x="32" y="23" width="34" height="18" viewBox="6 26 88 47">
+    <path d="M12 37l13 13-13 13 M39 32v33 M39 50c2-3 5-5 9-5 6 0 10 4 10 10s-4 11-10 11c-4 0-7-2-9-5 M88 46c-2-2-5-3-8-3-6 0-10 5-10 12s4 12 10 12c3 0 6-1 8-3" fill="none" stroke="#2563EB" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
   <text x="320" y="104" fill="#303034" font-family="Helvetica" font-size="23" font-weight="700" text-anchor="middle">Drag Better Code into Applications.</text>
   <path d="M270 204Q320 179 370 204M358 190L370 204L351 209" stroke="#505057" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
