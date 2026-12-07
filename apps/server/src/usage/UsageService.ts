@@ -384,7 +384,7 @@ export const make = Effect.gen(function* () {
       entries.push([defaultId, { driver: driver.driverKind }]);
     }
     const decodeConfig = Schema.decodeUnknownOption(driver.configSchema);
-    return yield* Effect.forEach(
+    const instances = yield* Effect.forEach(
       entries.filter(
         ([, instance]) =>
           resolveProviderInstanceEnabled(instance) &&
@@ -405,6 +405,8 @@ export const make = Effect.gen(function* () {
         return instanceConfig;
       }),
     );
+    const matchesInstance = driver.usage?.matchesInstance;
+    return matchesInstance ? instances.filter(matchesInstance) : instances;
   });
 
   // Enabled instances nobody has answered for yet. Finding a transcript folder only resolves paths.

@@ -1,5 +1,6 @@
 import {
   AuthProvidersManageScope,
+  isKiloRegistryAgentConfig,
   type EnvironmentId,
   type ProviderConsumeResetCreditOutcome,
   ProviderConsumeResetCreditInput,
@@ -60,7 +61,7 @@ const PACE: Record<LimitPace, { readonly label: string; readonly icon: typeof Ga
 
 export function barColor(driver: ServerProvider["driver"]): string {
   const presentation = Object.values(PROVIDER_PRESENTATION).find(
-    (entry) => entry.driverKind === driver,
+    (entry) => entry.driverKind === driver && driver !== "acpRegistry",
   );
   return presentation?.color ?? "var(--foreground)";
 }
@@ -422,14 +423,19 @@ export function UsageLimitsSection({
 }) {
   const presentations = useAtomValue(environmentPresentations.presentationsWithProvidersAtom);
   const hiddenDrivers = new Set<ServerProvider["driver"]>(
-    [...hiddenProviders].map((provider) => PROVIDER_PRESENTATION[provider].driverKind),
+    [...hiddenProviders]
+      .filter((provider) => provider !== "kilo")
+      .map((provider) => PROVIDER_PRESENTATION[provider].driverKind),
   );
+  const hideKilo = hiddenProviders.has("kilo");
   const isVisible = (driver: ServerProvider["driver"]) => !hiddenDrivers.has(driver);
   const selected = new Map(
     [...presentations].flatMap(([id, presentation]) => {
       if (selectedEnvironmentIds !== null && !selectedEnvironmentIds.has(id)) return [];
       const config = presentation.serverConfig;
-      if (hiddenDrivers.size === 0 || config === null) return [[id, presentation] as const];
+      if ((!hideKilo && hiddenDrivers.size === 0) || config === null) {
+        return [[id, presentation] as const];
+      }
       return [
         [
           id,
@@ -437,7 +443,17 @@ export function UsageLimitsSection({
             ...presentation,
             serverConfig: {
               ...config,
-              providers: config.providers.filter((provider) => isVisible(provider.driver)),
+              providers: config.providers.filter(
+                (provider) =>
+                  isVisible(provider.driver) &&
+                  !(
+                    hideKilo &&
+                    provider.driver === "acpRegistry" &&
+                    isKiloRegistryAgentConfig(
+                      config.settings.providerInstances[provider.instanceId]?.config,
+                    )
+                  ),
+              ),
               usageLimitSources: config.usageLimitSources?.flatMap((source) => {
                 const accounts = source.accounts.filter((account) => isVisible(account.driver));
                 return accounts.length === 0 && source.accounts.length > 0

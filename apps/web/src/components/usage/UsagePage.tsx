@@ -1121,6 +1121,7 @@ function ProviderMark({
     <ProviderInstanceIcon
       driverKind={presentation.driverKind}
       displayName={presentation.label}
+      acpRegistryAgentId={provider === "kilo" ? "kilo" : undefined}
       iconClassName={className}
     />
   );

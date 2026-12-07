@@ -22,8 +22,20 @@ export const UsageProviderKind = Schema.Literals([
   "antigravity",
   "pi",
   "muse",
+  "kilo",
 ]);
 export type UsageProviderKind = typeof UsageProviderKind.Type;
+
+export function isKiloRegistryAgentConfig(config: unknown): boolean {
+  return (
+    typeof config === "object" &&
+    config !== null &&
+    "agentId" in config &&
+    typeof config.agentId === "string" &&
+    config.agentId.trim() === "kilo" &&
+    (!("source" in config) || config.source === undefined || config.source === "registry")
+  );
+}
 
 const USAGE_DAY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 

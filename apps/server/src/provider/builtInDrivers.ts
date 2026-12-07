@@ -5,6 +5,7 @@ import {
 import {
   decorateKiloModelName,
   kiloAccountAuth,
+  kiloUsageReader,
   KILO_REGISTRY_AGENT_ID,
   loadKiloModelDecorator,
   probeKiloAccount,
@@ -78,4 +79,5 @@ export const BUILT_IN_USAGE_DRIVERS: ReadonlyArray<
   MuseDriver,
   AntigravityDriver,
   CursorDriver,
+  { ...AcpRegistryDriver, usage: kiloUsageReader },
 ];

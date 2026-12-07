@@ -2989,6 +2989,68 @@ describe("UsageService", () => {
     }),
   );
 
+  it.effect("offers Kilo usage access only for Kilo and includes allowed data in Cost", () =>
+    Effect.gen(function* () {
+      const { home, settings } = yield* setup;
+      const filename = NodePath.join(home, "kilo-test.db");
+      yield* Effect.sync(() => {
+        using db = new NodeSqlite.DatabaseSync(filename);
+        db.exec("CREATE TABLE message (id TEXT, session_id TEXT, time_created INTEGER, data TEXT)");
+        db.prepare("INSERT INTO message VALUES ('request', 'session', ?, ?)").run(
+          Date.parse("2026-08-01T10:00:00Z"),
+          JSON.stringify({
+            role: "assistant",
+            providerID: "kilo",
+            modelID: "deepseek/example",
+            tokens: { input: 20, output: 5 },
+            cost: 0.125,
+          }),
+        );
+      });
+      yield* Effect.gen(function* () {
+        const settingsService = yield* ServerSettings.ServerSettingsService;
+        const { providerInstances } = yield* settingsService.getSettings;
+        const kilo = ProviderInstanceId.make("acpRegistry_kilo");
+        const driver = ProviderDriverKind.make("acpRegistry");
+        const instance = {
+          driver,
+          enabled: true,
+          config: { agentId: "kilo" },
+          environment: [{ name: "KILO_DB", value: filename, sensitive: false }],
+        } satisfies ProviderInstanceConfig;
+        const setKilo = (entry: ProviderInstanceConfig) =>
+          settingsService.updateSettings({
+            providerInstances: {
+              ...providerInstances,
+              [kilo]: entry,
+              [ProviderInstanceId.make("acpRegistry_other")]: {
+                driver,
+                enabled: true,
+                config: { agentId: "other" },
+              },
+            },
+          });
+        yield* setKilo(instance);
+        const service = yield* UsageService.make;
+        const asked = yield* service.readSummary(WINDOW);
+        assert.deepStrictEqual(
+          asked.accessRequests?.map((item) => item.instanceId),
+          [kilo],
+        );
+        assert.isFalse(asked.buckets.some((bucket) => bucket.provider === "kilo"));
+        yield* setKilo({ ...instance, usageAccess: "allowed" });
+        const allowed = yield* service.readSummary(WINDOW);
+        const bucket = allowed.buckets.find((entry) => entry.provider === "kilo");
+        assert.strictEqual(bucket?.costUsd, 0.125);
+        assert.strictEqual(bucket?.totals.outputTokens, 5);
+        assert.strictEqual(bucket?.day, "2026-08-01");
+      }).pipe(
+        Effect.scoped,
+        Effect.provide(layerService({ prefix: "usage-kilo", home, settings })),
+      );
+    }),
+  );
+
   it.effect(
     "uses explicit account settings before environment and default homes, then refreshes them",
     () =>

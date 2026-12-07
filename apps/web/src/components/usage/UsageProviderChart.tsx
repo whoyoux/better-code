@@ -265,6 +265,7 @@ function UsageChartTooltip({
               <ProviderInstanceIcon
                 driverKind={driverKind}
                 displayName={providerLabel}
+                acpRegistryAgentId={provider === "kilo" ? "kilo" : undefined}
                 iconClassName="size-3"
               />
               {providerLabel}

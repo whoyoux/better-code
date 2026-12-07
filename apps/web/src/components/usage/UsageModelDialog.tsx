@@ -80,6 +80,7 @@ export function UsageModelDialog({
             <ProviderInstanceIcon
               driverKind={presentation.driverKind}
               displayName={presentation.label}
+              acpRegistryAgentId={model.provider === "kilo" ? "kilo" : undefined}
               iconClassName="size-5"
             />
             <DialogTitle>{model.model}</DialogTitle>
