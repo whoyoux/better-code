@@ -3,7 +3,6 @@ import { formatPercent, formatTokens, formatUsd } from "@better-code/shared/usag
 import { isModelCostUnknown, type ModelTotals } from "@better-code/shared/usageMerge";
 
 import { mergeAnsweredUsage, type EnvironmentUsageStatus } from "../../state/usage";
-import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import { Button } from "../ui/button";
 import {
   Dialog,
@@ -15,6 +14,7 @@ import {
   DialogTitle,
 } from "../ui/dialog";
 import { UsageProviderChart, type UsageChartMetric } from "./UsageProviderChart";
+import { UsageProviderMark } from "./UsageProviderMark";
 import { UsageShareBar } from "./UsageShareBar";
 import {
   cacheHitRate,
@@ -23,7 +23,7 @@ import {
   speedCostSegments,
   tokenTypeSegments,
 } from "./usageBreakdown";
-import { PROVIDER_PRESENTATION } from "./usageProviders";
+import { PROVIDER_PRESENTATION, usageModelLabel } from "./usageProviders";
 
 export interface UsageChartWindow {
   readonly days: readonly string[];
@@ -77,13 +77,8 @@ export function UsageModelDialog({
       <DialogPopup className="max-w-3xl">
         <DialogHeader>
           <div className="flex items-center gap-2">
-            <ProviderInstanceIcon
-              driverKind={presentation.driverKind}
-              displayName={presentation.label}
-              acpRegistryAgentId={model.provider === "kilo" ? "kilo" : undefined}
-              iconClassName="size-5"
-            />
-            <DialogTitle>{model.model}</DialogTitle>
+            <UsageProviderMark provider={model.provider} model={model.model} className="size-5" />
+            <DialogTitle>{usageModelLabel(model.provider, model.model)}</DialogTitle>
           </div>
           <DialogDescription>
             {presentation.label}

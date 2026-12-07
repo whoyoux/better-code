@@ -1,6 +1,17 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { rankProvidersByMetric } from "./usageProviders";
+import { rankProvidersByMetric, usageModelLabel } from "./usageProviders";
+
+describe("usageModelLabel", () => {
+  it.each([
+    ["Kilo Gateway/kilo/~deepseek/deepseek-v4-pro", "deepseek/deepseek-v4-pro"],
+    ["kilo/anthropic/claude-sonnet-4-6", "anthropic/claude-sonnet-4-6"],
+    ["deepseek/deepseek-v4-pro", "deepseek/deepseek-v4-pro"],
+  ])("formats the Kilo model %s", (model, label) => {
+    expect(usageModelLabel("kilo", model)).toBe(label);
+    expect(usageModelLabel("opencode", model)).toBe(model);
+  });
+});
 
 describe("rankProvidersByMetric", () => {
   it("ranks by the selected metric, highest first", () => {

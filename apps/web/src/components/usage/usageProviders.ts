@@ -61,6 +61,17 @@ export const PROVIDER_PRESENTATION = {
 
 export const PROVIDER_ORDER = Object.keys(PROVIDER_PRESENTATION) as UsageProviderKind[];
 
+export function usageModelLabel(provider: UsageProviderKind, model: string) {
+  if (provider !== "kilo") return model;
+  return (
+    model
+      .replace(/^Kilo Gateway\s*\/\s*/i, "")
+      .replace(/^kilo\//i, "")
+      .replace(/^~/, "")
+      .trim() || model
+  );
+}
+
 export function providersWithUsage(
   totals: readonly {
     readonly provider: UsageProviderKind;
