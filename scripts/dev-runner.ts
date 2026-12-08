@@ -49,21 +49,6 @@ const DEV_PORT_PROBE_HOSTS = ["127.0.0.1", "::1"] as const;
 // Migration prunes after copying, so large sources also need an automatic-seeding limit.
 const LARGE_DEV_DATABASE_BYTES = 500 * 1024 * 1024;
 
-/** Only loopback and wildcard binds keep the loopback proxy target reachable. */
-export function isProxiableBindHost(host: string): boolean {
-  const normalized = host.trim();
-  return (
-    normalized === "" ||
-    normalized === "localhost" ||
-    normalized === "127.0.0.1" ||
-    normalized === "::1" ||
-    normalized === "[::1]" ||
-    normalized === "0.0.0.0" ||
-    normalized === "::" ||
-    normalized === "[::]"
-  );
-}
-
 export const DEFAULT_BETTER_HOME = Effect.map(Effect.service(Path.Path), (path) =>
   path.join(NodeOS.homedir(), ".bettercode"),
 );
@@ -83,10 +68,8 @@ const MODE_ARGS = {
 } as const satisfies Record<string, ReadonlyArray<string>>;
 
 type DevMode = keyof typeof MODE_ARGS;
-// Only backend ports honor --host/BETTERCODE_HOST; web ports stay loopback.
 type PortAvailabilityCheck<R = never> = (
   port: number,
-  role?: "server" | "web",
 ) => Effect.Effect<boolean, NetService.NetListenError, R>;
 
 const DEV_RUNNER_MODES = Object.keys(MODE_ARGS) as Array<DevMode>;
@@ -164,18 +147,6 @@ export class DevRunnerProcessExitError extends Schema.TaggedError<DevRunnerProce
 ) {
   override get message(): string {
     return `Dev-runner process exited with code ${this.exitCode} in mode "${this.mode}".`;
-  }
-}
-
-export class DevRunnerHostNotProxiableError extends Schema.TaggedError<DevRunnerHostNotProxiableError>()(
-  "DevRunnerHostNotProxiableError",
-  {
-    mode: Schema.Literals(["dev", "dev:web"]),
-    host: Schema.String,
-  },
-) {
-  override get message(): string {
-    return `--host ${this.host} cannot be combined with ${this.mode}: single-origin browser dev proxies the backend at localhost, and a backend bound only to ${this.host} leaves localhost unanswered, so every proxied request fails. Use a wildcard (0.0.0.0 or ::) to serve that interface and loopback together.`;
   }
 }
 
@@ -273,7 +244,6 @@ interface CreateDevRunnerEnvInput {
   readonly browser: boolean | undefined;
   readonly autoBootstrapProjectFromCwd: boolean | undefined;
   readonly logWebSocketEvents: boolean | undefined;
-  readonly host: string | undefined;
   readonly port: number | undefined;
   readonly devUrl: URL | undefined;
 }
@@ -287,7 +257,6 @@ export const createDevRunnerEnv = Effect.fn("dev-runner.createDevRunnerEnv")(fun
   browser,
   autoBootstrapProjectFromCwd,
   logWebSocketEvents,
-  host,
   port,
   devUrl,
 }: CreateDevRunnerEnvInput): Effect.fn.Return<NodeJS.ProcessEnv, never, Path.Path> {
@@ -357,14 +326,6 @@ export const createDevRunnerEnv = Effect.fn("dev-runner.createDevRunnerEnv")(fun
     delete output.BETTERCODE_DEV_AUTH_TOKEN;
   }
 
-  // Agent shells inherit the parent Better server's bind settings; only --host widens the dev server.
-  delete output.BETTERCODE_LAN;
-  if (!isDesktopMode && host !== undefined) {
-    output.BETTERCODE_HOST = host;
-  } else {
-    delete output.BETTERCODE_HOST;
-  }
-
   if (!isDesktopMode) {
     output.BETTERCODE_NO_BROWSER = browser === true ? "0" : "1";
   }
@@ -425,14 +386,6 @@ export const checkPortAvailabilityOnHosts = Effect.fn("dev-runner.checkPortAvail
   },
 );
 
-export function devPortProbeHosts(configuredHost: string | undefined): ReadonlyArray<string> {
-  const host = configuredHost?.trim();
-  if (!host || DEV_PORT_PROBE_HOSTS.includes(host as (typeof DEV_PORT_PROBE_HOSTS)[number])) {
-    return DEV_PORT_PROBE_HOSTS;
-  }
-  return [...DEV_PORT_PROBE_HOSTS, host];
-}
-
 // Windows reserves port ranges (Hyper-V, WSL, Docker), so one port can be denied while binding
 // still works.
 const probePortSkippingReserved = (
@@ -452,18 +405,14 @@ const probePortSkippingReserved = (
     }),
   );
 
-const makeDefaultCheckPortAvailability =
-  (configuredHost: string | undefined): PortAvailabilityCheck<NetService.NetService> =>
-  (port, role) =>
-    Effect.gen(function* () {
-      const net = yield* NetService.NetService;
-      const hosts = role === "web" ? DEV_PORT_PROBE_HOSTS : devPortProbeHosts(configuredHost);
-      return yield* checkPortAvailabilityOnHosts(port, hosts, (candidatePort, host) =>
-        probePortSkippingReserved(net, candidatePort, host),
-      );
-    });
-
-const defaultCheckPortAvailability = makeDefaultCheckPortAvailability(undefined);
+const defaultCheckPortAvailability: PortAvailabilityCheck<NetService.NetService> = Effect.fn(
+  "dev-runner.defaultCheckPortAvailability",
+)(function* (port) {
+  const net = yield* NetService.NetService;
+  return yield* checkPortAvailabilityOnHosts(port, DEV_PORT_PROBE_HOSTS, (candidatePort, host) =>
+    probePortSkippingReserved(net, candidatePort, host),
+  );
+});
 
 interface FindFirstAvailableOffsetInput<R = NetService.NetService> {
   readonly startOffset: number;
@@ -506,10 +455,10 @@ export const findFirstAvailableOffset = Effect.fn("dev-runner.findFirstAvailable
 
     const checks: Array<Effect.Effect<boolean, NetService.NetListenError, R>> = [];
     if (requireServerPort) {
-      checks.push(checkPort(serverPort, "server"));
+      checks.push(checkPort(serverPort));
     }
     if (requireWebPort) {
-      checks.push(checkPort(webPort, "web"));
+      checks.push(checkPort(webPort));
     }
 
     if (checks.length === 0) {
@@ -727,7 +676,6 @@ interface DevRunnerCliInput {
   readonly browser: boolean | undefined;
   readonly autoBootstrapProjectFromCwd: boolean | undefined;
   readonly logWebSocketEvents: boolean | undefined;
-  readonly host: string | undefined;
   readonly port: number | undefined;
   readonly devUrl: URL | undefined;
   readonly dryRun: boolean;
@@ -749,14 +697,6 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
     ),
   );
 
-  if (
-    (input.mode === "dev" || input.mode === "dev:web") &&
-    input.host !== undefined &&
-    !isProxiableBindHost(input.host)
-  ) {
-    return yield* new DevRunnerHostNotProxiableError({ mode: input.mode, host: input.host });
-  }
-
   const worktreePath = yield* resolveGitWorktreePath(yield* HostProcess.WorkingDirectory);
 
   const { offset, source } = yield* resolveOffset({
@@ -770,7 +710,7 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
     startOffset: offset,
     hasExplicitServerPort: input.port !== undefined,
     hasExplicitDevUrl: input.devUrl !== undefined,
-    checkPortAvailability: makeDefaultCheckPortAvailability(input.host),
+    checkPortAvailability: defaultCheckPortAvailability,
   });
 
   const hostEnvironment = yield* HostProcess.Environment;
@@ -794,7 +734,6 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
     browser: input.browser,
     autoBootstrapProjectFromCwd: input.autoBootstrapProjectFromCwd,
     logWebSocketEvents: input.logWebSocketEvents,
-    host: input.host,
     port: input.port,
     devUrl: input.devUrl,
   };
@@ -934,13 +873,6 @@ const devRunnerCli = Command.make("dev-runner", {
     ),
     Flag.withAlias("log-ws-events"),
     Flag.withFallbackConfig(optionalBooleanConfig("BETTERCODE_LOG_WS_EVENTS")),
-  ),
-  host: Flag.String("host").pipe(
-    Flag.withDescription(
-      "Server host/interface override (forwards to BETTERCODE_HOST). Ambient BETTERCODE_HOST is ignored: agent shells inherit it from the Better server that spawned them.",
-    ),
-    Flag.optional,
-    Flag.map(Option.getOrUndefined),
   ),
   port: Flag.Int("port").pipe(
     Flag.withSchema(Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 65535 }))),

@@ -37,7 +37,6 @@ const deriveExplicitServerPaths = (baseDir: string, devUrl: URL | undefined) =>
 const minimalDesktopFlags = (baseDir: string) => ({
   mode: Option.some("desktop" as const),
   port: Option.some(4888),
-  host: Option.none<string>(),
   baseDir: Option.some(baseDir),
   cwd: Option.none<string>(),
   devUrl: Option.none<URL>(),
@@ -92,7 +91,6 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
     otlpMetricsExport: DEFAULT_SIGNAL_EXPORT,
     otlpLogsExport: DEFAULT_SIGNAL_EXPORT,
     otelEnvironment: OtelEnvironment.none,
-    devAllowedOrigins: [],
   } as const;
 
   const openBootstrapFd = Effect.fn(function* (payload: DesktopBackendBootstrapValue) {
@@ -128,7 +126,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
         ["stale", 2_147_483_647, "web", true],
         ["own-pid", process.pid, "web", true],
         ["desktop", child.pid, "desktop", true],
-        ["serve", child.pid, "web", false],
+        ["unchecked", child.pid, "web", false],
       ] as const) {
         const baseDir = path.join(root, name);
         const stateDir = path.join(baseDir, "userdata");
@@ -291,7 +289,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
       }),
   );
 
-  it.effect("names the pair command for the refused server's home", () =>
+  it.effect("names the refused server's home", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
@@ -335,11 +333,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
           Effect.provideService(HostProcess.Platform, "linux"),
           Effect.flip,
         );
-        // A temp dir with spaces or backslashes is single-quoted for the shell.
-        const homePattern = baseDir.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        expect(String(error)).toMatch(
-          new RegExp(`pair --base-dir (${homePattern}|'${homePattern}')`),
-        );
+        expect(String(error)).toContain(`already running for ${baseDir}`);
       }
     }),
   );
@@ -352,7 +346,6 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
       const flags = {
         mode: Option.some("web" as const),
         port: Option.some(8788),
-        host: Option.none<string>(),
         baseDir: Option.some(baseDir),
         cwd: Option.none<string>(),
         devUrl: Option.some(new URL("http://127.0.0.1:5173")),
@@ -396,7 +389,6 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
       const flags = {
         mode: Option.some("web" as const),
         port: Option.some(8788),
-        host: Option.none<string>(),
         baseDir: Option.some(baseDir),
         cwd: Option.none<string>(),
         devUrl: Option.some(new URL("http://127.0.0.1:5173")),
@@ -447,7 +439,6 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
         {
           mode: Option.some("web"),
           port: Option.some(8788),
-          host: Option.some("127.0.0.1"),
           baseDir: Option.some(baseDir),
           cwd: Option.none(),
           devUrl: Option.some(new URL("http://127.0.0.1:4173")),
@@ -487,7 +478,6 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
         staticDir: undefined,
         devUrl: new URL("http://127.0.0.1:4173"),
         noBrowser: false,
-        startupPresentation: "browser",
         desktopBootstrapToken: "desktop-bootstrap-token",
         autoBootstrapProjectFromCwd: false,
         logWebSocketEvents: false,
@@ -517,7 +507,6 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
         {
           mode: Option.none(),
           port: Option.some(8788),
-          host: Option.some("127.0.0.1"),
           baseDir: Option.none(),
           cwd: Option.none(),
           devUrl: Option.some(new URL("http://127.0.0.1:4173")),
@@ -555,11 +544,10 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
         cwd: process.cwd(),
         baseDir,
         ...derivedPaths,
-        host: "127.0.0.1",
+        host: "127.0.0.2",
         staticDir: undefined,
         devUrl: new URL("http://127.0.0.1:4173"),
         noBrowser: true,
-        startupPresentation: "browser",
         desktopBootstrapToken: "desktop-token",
         autoBootstrapProjectFromCwd: true,
         logWebSocketEvents: true,
@@ -662,7 +650,6 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
         {
           mode: Option.some("desktop"),
           port: Option.some(4888),
-          host: Option.none(),
           baseDir: Option.some(baseDir),
           cwd: Option.none(),
           devUrl: Option.none(),
@@ -710,7 +697,6 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
           {
             mode: Option.some("desktop"),
             port: Option.some(4888),
-            host: Option.none(),
             baseDir: Option.some(baseDir),
             cwd: Option.none(),
             devUrl: Option.none(),
@@ -738,70 +724,6 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
       }),
   );
 
-  it.effect("forces noBrowser and disables auto-bootstrap for headless startup presentation", () =>
-    Effect.gen(function* () {
-      const { join } = yield* Path.Path;
-      const baseDir = join(NodeOS.tmpdir(), "better-cli-config-headless-base");
-      const derivedPaths = yield* deriveExplicitServerPaths(baseDir, undefined);
-
-      const resolved = yield* resolveServerConfig(
-        {
-          mode: Option.some("web"),
-          port: Option.some(3773),
-          host: Option.none(),
-          baseDir: Option.some(baseDir),
-          cwd: Option.none(),
-          devUrl: Option.none(),
-          noBrowser: Option.none(),
-          bootstrapFd: Option.none(),
-          autoBootstrapProjectFromCwd: Option.none(),
-          logWebSocketEvents: Option.none(),
-        },
-        Option.none(),
-        {
-          startupPresentation: "headless",
-        },
-      ).pipe(
-        Effect.provide(
-          Layer.mergeAll(
-            ConfigProvider.layer(
-              ConfigProvider.fromEnv({
-                env: {
-                  BETTERCODE_NO_BROWSER: "false",
-                  BETTERCODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "true",
-                },
-              }),
-            ),
-            NetService.layer,
-          ),
-        ),
-      );
-
-      expect(resolved).toEqual({
-        logLevel: "Info",
-        ...defaultObservabilityConfig,
-        mode: "web",
-        port: 3773,
-        cwd: process.cwd(),
-        baseDir,
-        ...derivedPaths,
-        host: "127.0.0.1",
-        staticDir: resolved.staticDir,
-        devUrl: undefined,
-        noBrowser: true,
-        startupPresentation: "headless",
-        desktopBootstrapToken: undefined,
-        desktopBrowserFd: undefined,
-        desktopBrowserControlFd: undefined,
-        desktopTelemetryFd: undefined,
-        desktopTelemetryControlFd: undefined,
-        resourceMonitorPath: undefined,
-        autoBootstrapProjectFromCwd: false,
-        logWebSocketEvents: false,
-      });
-    }),
-  );
-
   it.effect("keeps whitespace-separated pairs and literal equals signs in OTLP headers", () =>
     Effect.gen(function* () {
       const { join } = yield* Path.Path;
@@ -811,7 +733,6 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
         {
           mode: Option.some("web"),
           port: Option.some(3773),
-          host: Option.none(),
           baseDir: Option.some(baseDir),
           cwd: Option.none(),
           devUrl: Option.none(),
@@ -848,7 +769,6 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
   const minimalWebFlags = (baseDir: string) => ({
     mode: Option.some("web" as const),
     port: Option.some(3773),
-    host: Option.none<string>(),
     baseDir: Option.some(baseDir),
     cwd: Option.none<string>(),
     devUrl: Option.none<URL>(),
@@ -857,32 +777,6 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
     autoBootstrapProjectFromCwd: Option.none<boolean>(),
     logWebSocketEvents: Option.none<boolean>(),
   });
-
-  it.effect("uses the same unbracketed IPv6 wildcard for port selection and startup", () =>
-    Effect.gen(function* () {
-      const baseDir = yield* FileSystem.FileSystem.pipe(
-        Effect.flatMap((fs) => fs.makeTempDirectoryScoped({ prefix: "better-cli-ipv6-host-" })),
-      );
-      const config = yield* resolveServerConfig(
-        { ...minimalWebFlags(baseDir), port: Option.none() },
-        Option.none(),
-        {
-          selectAutomaticPort: (_preferred, host) =>
-            Effect.succeed(host === "::" ? 50_123 : 50_124),
-        },
-      ).pipe(
-        Effect.provide(
-          Layer.merge(
-            NetService.layer,
-            ConfigProvider.layer(ConfigProvider.fromEnv({ env: { BETTERCODE_HOST: "[::]" } })),
-          ),
-        ),
-      );
-
-      expect(config.host).toBe("::");
-      expect(config.port).toBe(50_123);
-    }),
-  );
 
   it.effect("uses the automatic port selector only when no port is configured", () =>
     Effect.gen(function* () {
@@ -898,7 +792,6 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
       const resolvePort = (flags: {
         readonly mode?: Option.Option<"web" | "desktop">;
         readonly port: Option.Option<number>;
-        readonly host?: Option.Option<string>;
       }) =>
         resolveServerConfig({ ...minimalWebFlags(baseDir), ...flags }, Option.none(), {
           selectAutomaticPort,
@@ -913,18 +806,12 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
         );
 
       expect(yield* resolvePort({ port: Option.none() })).toBe(50_123);
-      expect(yield* resolvePort({ port: Option.none(), host: Option.some("100.64.0.7") })).toBe(
-        50_123,
-      );
-      expect(selected).toEqual([
-        [3773, "127.0.0.1"],
-        [3773, "100.64.0.7"],
-      ]);
+      expect(selected).toEqual([[3773, "127.0.0.1"]]);
       expect(yield* resolvePort({ port: Option.some(8788) })).toBe(8788);
       expect(
         yield* resolvePort({ mode: Option.some("desktop" as const), port: Option.none() }),
       ).toBe(3773);
-      expect(selected).toHaveLength(2);
+      expect(selected).toHaveLength(1);
     }),
   );
 

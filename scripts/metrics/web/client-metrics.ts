@@ -264,7 +264,7 @@ const startSeededApp = Effect.fn("clientMetrics.startSeededApp")(function* (
   const child = yield* spawner.spawn(
     ChildProcess.make(
       node,
-      ["src/bin.ts", "serve", "--base-dir", baseDir, "--port", `${port}`, "--host", "127.0.0.1"],
+      ["src/bin.ts", "--no-browser", "--base-dir", baseDir, "--port", `${port}`],
       {
         cwd: serverDir,
         env,

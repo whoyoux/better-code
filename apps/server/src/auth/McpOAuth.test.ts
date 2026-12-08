@@ -33,6 +33,7 @@ import * as McpOAuthHttp from "./mcpOAuthHttp.ts";
 import * as ServerSecretStore from "./ServerSecretStore.ts";
 import * as AuthHttp from "./http.ts";
 import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
+import { issuePairingCode } from "./pairingCode.testkit.ts";
 
 class AuthTestApi extends HttpApi.make("environment")
   .add(EnvironmentHttpApi.groups.auth)
@@ -335,7 +336,7 @@ it.live("signs in with a pairing code and issues a token only /mcp accepts", () 
   withRoutes((handler, auth) =>
     Effect.gen(function* () {
       const clientId = yield* registeredClientId(handler);
-      const pairing = yield* auth.issuePairingCredential();
+      const pairing = yield* issuePairingCode(auth);
       const params = authorizeParams(clientId);
 
       const wrongCode = yield* decide(handler, params, {
@@ -405,7 +406,7 @@ it.live("signs in with a pairing code and issues a token only /mcp accepts", () 
 
       // Revocation ends only an MCP client's own session; any other token is answered alike and kept.
       const owner = yield* auth.exchangeBootstrapCredentialForAccessToken(
-        (yield* auth.issuePairingCredential()).credential,
+        (yield* issuePairingCode(auth)).credential,
         undefined,
         { deviceType: "desktop" },
       );
@@ -450,7 +451,7 @@ it.live("signs in a hosted agent with an https callback that asked for a client 
       );
       expect(details).toMatchObject({ clientName: "Hosted bot", redirectHost: "bot.example" });
 
-      const pairing = yield* auth.issuePairingCredential();
+      const pairing = yield* issuePairingCode(auth);
       const approved = yield* decide(handler, params, {
         _tag: "pairing-code",
         access: "approval-required",
@@ -509,7 +510,7 @@ it.live("signs in Gemini, which registers six user-bound redirect URIs for one c
 
       const callbackUrl = redirectUris[5]!;
       const params = authorizeParams(client.client_id, callbackUrl);
-      const pairing = yield* auth.issuePairingCredential();
+      const pairing = yield* issuePairingCode(auth);
       const approved = yield* decide(handler, params, {
         _tag: "pairing-code",
         access: "approval-required",
@@ -521,49 +522,11 @@ it.live("signs in Gemini, which registers six user-bound redirect URIs for one c
   ),
 );
 
-it.live("issues no session for a sign-in approved before all other sessions were revoked", () =>
-  withRoutes((handler, auth) =>
-    Effect.gen(function* () {
-      const clientId = yield* registeredClientId(handler);
-      const params = authorizeParams(clientId);
-      const approved = yield* decide(handler, params, {
-        _tag: "pairing-code",
-        access: "approval-required",
-        code: (yield* auth.issuePairingCredential()).credential,
-      });
-      const code = new URL(approved.redirectTo!).searchParams.get("code")!;
-      const owner = yield* auth.issueSession();
-      yield* auth.revokeOtherClientSessions(owner.sessionId);
-
-      const response = yield* handler(
-        at(
-          "/oauth/mcp/token",
-          form({
-            grant_type: "authorization_code",
-            code,
-            redirect_uri: params.redirect_uri,
-            client_id: clientId,
-            code_verifier: verifier,
-          }),
-        ),
-      );
-      expect(response.status).toBe(400);
-      expect(yield* json<unknown>(response)).toEqual({
-        error: "invalid_grant",
-        error_description: "The authorization code is invalid or expired.",
-      });
-      expect((yield* auth.listSessions()).map((session) => session.sessionId)).toEqual([
-        owner.sessionId,
-      ]);
-    }),
-  ),
-);
-
 it.live("rejects a wrong PKCE verifier and spends the code", () =>
   withRoutes((handler, auth) =>
     Effect.gen(function* () {
       const clientId = yield* registeredClientId(handler);
-      const pairing = yield* auth.issuePairingCredential();
+      const pairing = yield* issuePairingCode(auth);
       const params = authorizeParams(clientId);
       const approved = yield* decide(handler, params, {
         _tag: "pairing-code",
@@ -625,11 +588,11 @@ it.live(
           );
         expect(stillValid).toBe(true);
 
-        const readOnly = yield* auth.issuePairingCredential({ scopes: ["orchestration:read"] });
+        const readOnly = yield* issuePairingCode(auth, { scopes: ["orchestration:read"] });
         const readOnlyResponse = yield* approveWith(readOnly.credential);
         expect(readOnlyResponse.status).toBe(400);
         expect(readOnlyResponse.message).toContain("cannot grant this access");
-        const operator = yield* auth.issuePairingCredential({
+        const operator = yield* issuePairingCode(auth, {
           scopes: ["orchestration:read", "orchestration:operate"],
         });
         const operatorFull = yield* decide(handler, params, {
@@ -674,7 +637,7 @@ it.live("a code minted with an access level's scopes approves that access", () =
     Effect.gen(function* () {
       const params = authorizeParams(yield* registeredClientId(handler));
       for (const access of AuthMcpClientAccess.literals) {
-        const code = yield* auth.issuePairingCredential({ scopes: [...mcpClientScopes(access)] });
+        const code = yield* issuePairingCode(auth, { scopes: [...mcpClientScopes(access)] });
         const approval = yield* decide(handler, params, {
           _tag: "pairing-code",
           access,
@@ -691,8 +654,7 @@ it.live("an app approval code approves only an app sign-in, at its own level", (
     Effect.gen(function* () {
       const clientId = yield* registeredClientId(handler);
       const params = authorizeParams(clientId);
-      const issued = yield* auth.issuePairingCredential({ access: "approval-required" });
-      expect(issued.access).toBe("approval-required");
+      const issued = yield* issuePairingCode(auth, { access: "approval-required" });
       const code = issued.credential;
       expect(code).toMatch(/^SUPERVISED-[2-9A-HJ-NP-Z]{12}$/);
 
@@ -759,7 +721,7 @@ it.live("one-click approves only access the browser session holds the scopes for
       const params = authorizeParams(clientId);
       const browserCookie = (scopes: NonNullable<AuthCreatePairingCredentialInput["scopes"]>) =>
         Effect.gen(function* () {
-          const pairing = yield* auth.issuePairingCredential({ scopes });
+          const pairing = yield* issuePairingCode(auth, { scopes });
           const response = yield* handler(
             at("/api/auth/browser-session", {
               method: "POST",
@@ -837,7 +799,7 @@ it.live("one-click approves only access the browser session holds the scopes for
       // A client may load and decide with two credentials minted for the same browser key.
       const key = makeDpopKey();
       const dpopSession = (thumbprint: string) =>
-        auth.issuePairingCredential({ scopes: [...AuthStandardClientScopes] }).pipe(
+        issuePairingCode(auth, { scopes: [...AuthStandardClientScopes] }).pipe(
           Effect.flatMap((pairing) =>
             auth.exchangeBootstrapCredentialForAccessToken(
               pairing.credential,

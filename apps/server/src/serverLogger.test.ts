@@ -85,9 +85,7 @@ const layerConfig = (overrides: Partial<ServerConfig.ServerConfig["Service"]>) =
         resourceMonitorPath: undefined,
         staticDir: undefined,
         devUrl: undefined,
-        devAllowedOrigins: [],
         noBrowser: false,
-        startupPresentation: "browser",
         ...overrides,
       });
     }),

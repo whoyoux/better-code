@@ -1,12 +1,5 @@
 import { thrownErrorMessage } from "@better-code/client-runtime/errors";
-import type {
-  AuthBrowserSessionResult,
-  AuthClientMetadata,
-  AuthEnvironmentScope,
-  ServerAuthSessionMethod,
-  AuthSessionId,
-  AuthSessionState,
-} from "@better-code/contracts";
+import type { AuthBrowserSessionResult, AuthSessionState } from "@better-code/contracts";
 import { EnvironmentHttpCommonError, PRIMARY_LOCAL_ENVIRONMENT_ID } from "@better-code/contracts";
 import type { EnvironmentHttpCommonError as EnvironmentHttpCommonErrorType } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
@@ -27,12 +20,6 @@ const PrimaryEnvironmentRequestOperation = Schema.Literals([
   "fetch-session-state",
   "exchange-bootstrap-credential",
   "fetch-environment-descriptor",
-  "create-pairing-credential",
-  "list-pairing-links",
-  "revoke-pairing-link",
-  "list-client-sessions",
-  "revoke-client-session",
-  "revoke-other-client-sessions",
 ]);
 type PrimaryEnvironmentRequestOperation = typeof PrimaryEnvironmentRequestOperation.Type;
 
@@ -41,23 +28,17 @@ export class PrimaryEnvironmentRequestError extends Schema.TaggedError<PrimaryEn
   {
     operation: PrimaryEnvironmentRequestOperation,
     status: Schema.Number,
-    pairingLinkId: Schema.optional(Schema.String),
-    sessionId: Schema.optional(Schema.String),
     cause: Schema.Defect(),
   },
 ) {
   static fromCause(input: {
     readonly operation: PrimaryEnvironmentRequestOperation;
     readonly cause: unknown;
-    readonly pairingLinkId?: string;
-    readonly sessionId?: string;
   }): PrimaryEnvironmentRequestError {
     const status = readHttpApiStatus(input.cause) ?? 500;
     return new PrimaryEnvironmentRequestError({
       operation: input.operation,
       status,
-      ...(input.pairingLinkId !== undefined ? { pairingLinkId: input.pairingLinkId } : {}),
-      ...(input.sessionId !== undefined ? { sessionId: input.sessionId } : {}),
       cause: input.cause,
     });
   }
@@ -107,28 +88,6 @@ export class PrimaryEnvironmentPairingCredentialRequiredError extends Schema.Tag
 }
 
 const isEnvironmentHttpCommonError = Schema.is(EnvironmentHttpCommonError);
-
-export interface ServerPairingLinkRecord {
-  readonly id: string;
-  readonly scopes: ReadonlyArray<AuthEnvironmentScope>;
-  readonly subject: string;
-  readonly label?: string;
-  readonly createdAt: string;
-  readonly expiresAt: string;
-}
-
-export interface ServerClientSessionRecord {
-  readonly sessionId: AuthSessionId;
-  readonly subject: string;
-  readonly scopes: ReadonlyArray<AuthEnvironmentScope>;
-  readonly method: ServerAuthSessionMethod;
-  readonly client: AuthClientMetadata;
-  readonly issuedAt: string;
-  readonly expiresAt: string;
-  readonly lastConnectedAt: string | null;
-  readonly connected: boolean;
-  readonly current: boolean;
-}
 
 type ServerAuthGateState =
   | { status: "authenticated" }

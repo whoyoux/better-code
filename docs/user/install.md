@@ -25,7 +25,7 @@ Set `BETTERCODE_CHANNEL=nightly` for nightly builds or `BETTERCODE_VERSION=<ver>
 | Task                          | Command                             |
 | ----------------------------- | ----------------------------------- |
 | Start server and open web app | `better` (or `better ./my-project`) |
-| Start server without browser  | `better serve`                      |
+| Start server without browser  | `better --no-browser`               |
 | Update                        | `better update`                     |
 | Reclaim database space        | `better doctor`                     |
 | Uninstall                     | `better uninstall`                  |
@@ -93,7 +93,7 @@ Open **Settings → Providers** (web or desktop), select the environment, and en
 If a working CLI times out during Better Code's readiness check, increase its probe deadline (in milliseconds) in the server's environment and restart:
 
 ```bash
-BETTERCODE_CODEX_PROBE_TIMEOUT_MS=60000 BETTERCODE_CLAUDE_PROBE_TIMEOUT_MS=60000 better serve
+BETTERCODE_CODEX_PROBE_TIMEOUT_MS=60000 BETTERCODE_CLAUDE_PROBE_TIMEOUT_MS=60000 better --no-browser
 ```
 
 | Provider     | Environment variable                       |

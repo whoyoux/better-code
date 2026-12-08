@@ -824,6 +824,7 @@ const startServer = Effect.fn("serverMetrics.startServer")(function* (
     CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
     OTEL_SDK_DISABLED: "true",
     BETTERCODE_DEV_SEED: "0",
+    BETTERCODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "0",
     ...options.forge?.env,
   };
   const port = yield* freePort;
@@ -834,13 +835,11 @@ const startServer = Effect.fn("serverMetrics.startServer")(function* (
       [
         "--inspect=127.0.0.1:0",
         "src/bin.ts",
-        "serve",
+        "--no-browser",
         "--base-dir",
         baseDir,
         "--port",
         `${port}`,
-        "--host",
-        "127.0.0.1",
         project,
       ],
       {

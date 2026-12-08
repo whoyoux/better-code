@@ -17,38 +17,13 @@ afterEach(() => {
 describe("loadRepoEnv", () => {
   it("applies process, root local, and root precedence in that order", () => {
     const repoRoot = makeTemporaryDirectory();
-    NodeFS.writeFileSync(
-      NodePath.join(repoRoot, ".env"),
-      "BETTERCODE_CLERK_PUBLISHABLE_KEY=pk_root\nBETTERCODE_CLERK_JWT_TEMPLATE=template_root\nBETTERCODE_CLERK_CLI_OAUTH_CLIENT_ID=oauth_root\nBETTERCODE_RELAY_URL=https://root.example.test\n",
-    );
-    NodeFS.writeFileSync(
-      NodePath.join(repoRoot, ".env.local"),
-      "BETTERCODE_CLERK_PUBLISHABLE_KEY=pk_local\nBETTERCODE_CLERK_JWT_TEMPLATE=template_local\nBETTERCODE_CLERK_CLI_OAUTH_CLIENT_ID=oauth_local\nBETTERCODE_RELAY_URL=https://local.example.test\n",
-    );
+    NodeFS.writeFileSync(NodePath.join(repoRoot, ".env"), "A=root\nB=root\nC=root\n");
+    NodeFS.writeFileSync(NodePath.join(repoRoot, ".env.local"), "B=local\nC=local\n");
 
-    expect(loadRepoEnv({ baseEnv: {}, repoRoot }).BETTERCODE_RELAY_URL).toBe(
-      "https://local.example.test",
-    );
-    expect(
-      loadRepoEnv({
-        baseEnv: {
-          BETTERCODE_CLERK_PUBLISHABLE_KEY: "pk_ci",
-          BETTERCODE_CLERK_JWT_TEMPLATE: "template_ci",
-          BETTERCODE_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
-          BETTERCODE_RELAY_URL: "https://ci.example.test",
-        },
-        repoRoot,
-      }),
-    ).toMatchObject({
-      BETTERCODE_CLERK_PUBLISHABLE_KEY: "pk_ci",
-      BETTERCODE_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
-      VITE_CLERK_PUBLISHABLE_KEY: "pk_ci",
-      EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_ci",
-      BETTERCODE_CLERK_JWT_TEMPLATE: "template_ci",
-      VITE_CLERK_JWT_TEMPLATE: "template_ci",
-      EXPO_PUBLIC_CLERK_JWT_TEMPLATE: "template_ci",
-      BETTERCODE_RELAY_URL: "https://ci.example.test",
-      VITE_BETTERCODE_RELAY_URL: "https://ci.example.test",
+    expect(loadRepoEnv({ baseEnv: { C: "process" }, repoRoot })).toMatchObject({
+      A: "root",
+      B: "local",
+      C: "process",
     });
   });
 });

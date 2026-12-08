@@ -2,7 +2,6 @@ import {
   AuthStandardClientScopes,
   type AuthEnvironmentScope,
   type AuthMcpClientAccess,
-  type AuthPairingLink,
   mcpApprovalCode,
   PAIRING_CODE_ALPHABET,
   PAIRING_CODE_LENGTH,
@@ -21,10 +20,8 @@ import * as Mac from "effect/crypto/Mac";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import * as PubSub from "effect/PubSub";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
-import * as Stream from "effect/Stream";
 
 import * as ServerConfig from "../config.ts";
 import * as AuthPairingLinks from "../persistence/AuthPairingLinks.ts";
@@ -91,29 +88,6 @@ export const BootstrapCredentialInvalidError = Schema.Union([
 ]);
 export type BootstrapCredentialInvalidError = typeof BootstrapCredentialInvalidError.Type;
 
-export class ActivePairingLinksLoadError extends Schema.TaggedError<ActivePairingLinksLoadError>()(
-  "ActivePairingLinksLoadError",
-  {
-    cause: Schema.Defect(),
-  },
-) {
-  override get message(): string {
-    return "Failed to load active pairing links.";
-  }
-}
-
-export class PairingLinkRevokeError extends Schema.TaggedError<PairingLinkRevokeError>()(
-  "PairingLinkRevokeError",
-  {
-    pairingLinkId: Schema.String,
-    cause: Schema.Defect(),
-  },
-) {
-  override get message(): string {
-    return `Failed to revoke pairing link '${this.pairingLinkId}'.`;
-  }
-}
-
 export class PairingCredentialIssueError extends Schema.TaggedError<PairingCredentialIssueError>()(
   "PairingCredentialIssueError",
   {
@@ -174,8 +148,6 @@ export class BootstrapCredentialLookupError extends Schema.TaggedError<Bootstrap
 }
 
 export const BootstrapCredentialInternalError = Schema.Union([
-  ActivePairingLinksLoadError,
-  PairingLinkRevokeError,
   PairingCredentialIssueError,
   PairingCredentialRandomGenerationError,
   BootstrapCredentialConsumeError,
@@ -200,16 +172,6 @@ export interface IssuedBootstrapCredential {
   readonly expiresAt: DateTime.Utc;
 }
 
-export type BootstrapCredentialChange =
-  | {
-      readonly type: "pairingLinkUpserted";
-      readonly pairingLink: AuthPairingLink;
-    }
-  | {
-      readonly type: "pairingLinkRemoved";
-      readonly id: string;
-    };
-
 export class PairingGrantStore extends Context.Service<
   PairingGrantStore,
   {
@@ -223,16 +185,6 @@ export class PairingGrantStore extends Context.Service<
       /** Issues a hidden `<LEVEL>-` code that only an agent sign-in at this level can spend. */
       readonly mcpApproval?: AuthMcpClientAccess;
     }) => Effect.Effect<IssuedBootstrapCredential, BootstrapCredentialInternalError>;
-    readonly listActive: () => Effect.Effect<
-      ReadonlyArray<AuthPairingLink>,
-      BootstrapCredentialInternalError
-    >;
-    readonly streamChanges: Stream.Stream<BootstrapCredentialChange>;
-    readonly revoke: (id: string) => Effect.Effect<boolean, BootstrapCredentialInternalError>;
-    /** Revokes unspent pairing codes, except those bound to `keepProofKeyThumbprint`. */
-    readonly revokeUnspentExcept: (
-      keepProofKeyThumbprint: string | null,
-    ) => Effect.Effect<void, BootstrapCredentialInternalError>;
     readonly consume: (
       credential: string,
       input?: {
@@ -263,14 +215,6 @@ type ConsumeResult =
 
 const DEFAULT_ONE_TIME_TOKEN_TTL_MINUTES = Duration.minutes(5);
 
-const toPairingLink = (row: AuthPairingLinks.AuthPairingLinkRecord): AuthPairingLink => ({
-  id: row.id,
-  scopes: row.scopes,
-  subject: row.subject,
-  ...(row.label ? { label: row.label } : {}),
-  createdAt: row.createdAt,
-  expiresAt: row.expiresAt,
-});
 const DESKTOP_BOOTSTRAP_TTL_HOURS = Duration.hours(24);
 const DEV_STARTUP_TTL_HOURS = Duration.hours(24);
 const PAIRING_TOKEN_REJECTION_LIMIT =
@@ -286,7 +230,6 @@ const make = Effect.gen(function* () {
   const config = yield* ServerConfig.ServerConfig;
   const pairingLinks = yield* AuthPairingLinks.AuthPairingLinkRepository;
   const seededGrantsRef = yield* Ref.make(new Map<string, StoredBootstrapGrant>());
-  const changesPubSub = yield* PubSub.unbounded<BootstrapCredentialChange>();
   const generatePairingToken = Effect.gen(function* () {
     let credential = "";
     while (credential.length < PAIRING_CODE_LENGTH) {
@@ -318,18 +261,6 @@ const make = Effect.gen(function* () {
       return next;
     });
 
-  const emitUpsert = (pairingLink: AuthPairingLink) =>
-    PubSub.publish(changesPubSub, {
-      type: "pairingLinkUpserted",
-      pairingLink,
-    }).pipe(Effect.asVoid);
-
-  const emitRemoved = (id: string) =>
-    PubSub.publish(changesPubSub, {
-      type: "pairingLinkRemoved",
-      id,
-    }).pipe(Effect.asVoid);
-
   // Accept tokens derived from the rotating desktop secret; older desktops send only a token.
   const desktopBootstrapSecret = config.desktopBootstrapSecret;
   const mac = yield* Mac.Mac;
@@ -353,33 +284,6 @@ const make = Effect.gen(function* () {
       remainingUses: "unbounded",
     });
   }
-
-  const listActive: PairingGrantStore["Service"]["listActive"] = Effect.fn(
-    "PairingGrantStore.listActive",
-  )(
-    function* () {
-      const now = yield* DateTime.now;
-      const rows = yield* pairingLinks.listActive({ now });
-      return rows.map(toPairingLink);
-    },
-    Effect.mapError((cause) => new ActivePairingLinksLoadError({ cause })),
-  );
-
-  const revoke: PairingGrantStore["Service"]["revoke"] = Effect.fn("PairingGrantStore.revoke")(
-    function* (id) {
-      const revokedAt = yield* DateTime.now;
-      const revoked = yield* pairingLinks
-        .revoke({
-          id,
-          revokedAt,
-        })
-        .pipe(Effect.mapError((cause) => new PairingLinkRevokeError({ pairingLinkId: id, cause })));
-      if (revoked) {
-        yield* emitRemoved(id);
-      }
-      return revoked;
-    },
-  );
 
   const issueOneTimeToken: PairingGrantStore["Service"]["issueOneTimeToken"] = Effect.fn(
     "PairingGrantStore.issueOneTimeToken",
@@ -434,17 +338,6 @@ const make = Effect.gen(function* () {
             }),
         ),
       );
-    // Purpose-bound codes stay out of the pairing links and QR codes that clients show.
-    if (!subject.startsWith(AuthPairingLinks.MCP_APPROVAL_SUBJECT_PREFIX)) {
-      yield* emitUpsert({
-        id,
-        scopes: input?.scopes ?? AuthStandardClientScopes,
-        subject,
-        ...(input?.label ? { label: input.label } : {}),
-        createdAt: now,
-        expiresAt,
-      });
-    }
     return issued;
   });
 
@@ -577,9 +470,6 @@ const make = Effect.gen(function* () {
         .pipe(Effect.mapError((cause) => new BootstrapCredentialConsumeAvailableError({ cause })));
 
       if (Option.isSome(consumed)) {
-        if (!consumed.value.subject.startsWith(AuthPairingLinks.MCP_APPROVAL_SUBJECT_PREFIX)) {
-          yield* emitRemoved(consumed.value.id);
-        }
         return {
           method: consumed.value.method,
           scopes: consumed.value.scopes,
@@ -631,29 +521,8 @@ const make = Effect.gen(function* () {
     },
   );
 
-  const revokeUnspentExcept: PairingGrantStore["Service"]["revokeUnspentExcept"] = Effect.fn(
-    "PairingGrantStore.revokeUnspentExcept",
-  )(function* (keepProofKeyThumbprint) {
-    const revokedAt = yield* DateTime.now;
-    const ids = yield* pairingLinks
-      .revokeUnspentByProofKey({
-        proofKeyThumbprint: null,
-        keepProofKeyThumbprint,
-        includeUnbound: true,
-        revokedAt,
-      })
-      .pipe(Effect.mapError((cause) => new PairingLinkRevokeError({ pairingLinkId: "*", cause })));
-    yield* Effect.forEach(ids, emitRemoved, { discard: true });
-  });
-
   return PairingGrantStore.of({
     issueOneTimeToken,
-    listActive,
-    get streamChanges() {
-      return Stream.fromPubSub(changesPubSub);
-    },
-    revoke,
-    revokeUnspentExcept,
     consume,
   });
 });

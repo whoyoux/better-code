@@ -8,9 +8,7 @@ import {
   type AuthBrowserSessionResult,
   type AuthClientMetadata,
   type AuthClientSession,
-  type AuthCreatePairingCredentialInput,
   type AuthEnvironmentScope,
-  type AuthPairingLink,
   type AuthPairingCredentialResult,
   type AuthSessionId,
   type AuthSessionState,
@@ -52,7 +50,7 @@ import { MCP_APPROVAL_SUBJECT_PREFIX } from "../persistence/AuthPairingLinks.ts"
 import { requestUrl } from "../requestUrl.ts";
 
 const DEFAULT_SESSION_SUBJECT = "cli-issued-session";
-export const INTERNAL_ADMINISTRATIVE_BOOTSTRAP_SUBJECT = "administrative-bootstrap";
+const INTERNAL_ADMINISTRATIVE_BOOTSTRAP_SUBJECT = "administrative-bootstrap";
 
 export interface IssuedPairingLink {
   readonly id: string;
@@ -164,28 +162,6 @@ export class ServerAuthPairingLinkCreationError extends Schema.TaggedError<Serve
   }
 }
 
-export class ServerAuthPairingLinksListError extends Schema.TaggedError<ServerAuthPairingLinksListError>()(
-  "ServerAuthPairingLinksListError",
-  {
-    ...serverAuthInternalErrorContext,
-  },
-) {
-  override get message(): string {
-    return "Failed to list pairing links.";
-  }
-}
-
-export class ServerAuthPairingLinkRevocationError extends Schema.TaggedError<ServerAuthPairingLinkRevocationError>()(
-  "ServerAuthPairingLinkRevocationError",
-  {
-    ...serverAuthInternalErrorContext,
-  },
-) {
-  override get message(): string {
-    return "Failed to revoke pairing link.";
-  }
-}
-
 export class ServerAuthSessionTokenIssueError extends Schema.TaggedError<ServerAuthSessionTokenIssueError>()(
   "ServerAuthSessionTokenIssueError",
   {
@@ -216,17 +192,6 @@ export class ServerAuthSessionRevocationError extends Schema.TaggedError<ServerA
 ) {
   override get message(): string {
     return "Failed to revoke session.";
-  }
-}
-
-export class ServerAuthOtherSessionsRevocationError extends Schema.TaggedError<ServerAuthOtherSessionsRevocationError>()(
-  "ServerAuthOtherSessionsRevocationError",
-  {
-    ...serverAuthInternalErrorContext,
-  },
-) {
-  override get message(): string {
-    return "Failed to revoke other sessions.";
   }
 }
 
@@ -269,12 +234,9 @@ export const ServerAuthInternalError = Schema.Union([
   ServerAuthAuthenticatedSessionIssueError,
   ServerAuthAuthenticatedAccessTokenIssueError,
   ServerAuthPairingLinkCreationError,
-  ServerAuthPairingLinksListError,
-  ServerAuthPairingLinkRevocationError,
   ServerAuthSessionTokenIssueError,
   ServerAuthSessionsListError,
   ServerAuthSessionRevocationError,
-  ServerAuthOtherSessionsRevocationError,
   ServerAuthWebSocketTokenIssueError,
   ServerAuthDpopReplayStateRecordError,
   ServerAuthDpopReplayKeyCalculationError,
@@ -419,17 +381,10 @@ export class EnvironmentAuth extends Context.Service<
       readonly purpose?: "startup";
       readonly mcpApproval?: AuthMcpClientAccess;
     }) => Effect.Effect<IssuedPairingLink, ServerAuthInternalError>;
-    readonly issuePairingCredential: (
-      input?: AuthCreatePairingCredentialInput,
-    ) => Effect.Effect<AuthPairingCredentialResult, ServerAuthInternalError>;
     readonly issueStartupPairingCredential: () => Effect.Effect<
       AuthPairingCredentialResult,
       ServerAuthInternalError
     >;
-    readonly listPairingLinks: (input?: {
-      readonly excludeSubjects?: ReadonlyArray<string>;
-    }) => Effect.Effect<ReadonlyArray<AuthPairingLink>, ServerAuthInternalError>;
-    readonly revokePairingLink: (id: string) => Effect.Effect<boolean, ServerAuthInternalError>;
     readonly issueSession: (input?: {
       readonly ttl?: Duration.Duration;
       readonly subject?: string;
@@ -454,9 +409,6 @@ export class EnvironmentAuth extends Context.Service<
       currentSessionId: AuthSessionId,
       targetSessionId: AuthSessionId,
     ) => Effect.Effect<boolean, ServerAuthForbiddenOperationError | ServerAuthInternalError>;
-    readonly revokeOtherClientSessions: (
-      currentSessionId: AuthSessionId,
-    ) => Effect.Effect<number, ServerAuthInternalError>;
     readonly authenticateHttpRequest: (
       request: HttpServerRequest.HttpServerRequest,
     ) => Effect.Effect<AuthenticatedSession, ServerAuthCredentialError | ServerAuthInternalError>;
@@ -707,7 +659,6 @@ export const make = Effect.gen(function* () {
   const trustedBrowserOrigins = new Set<string>([
     ...(config.devUrl ? [config.devUrl.origin] : []),
     ...DESKTOP_RENDERER_ORIGINS,
-    ...config.devAllowedOrigins,
   ]);
 
   const authenticateRequest = (
@@ -1051,33 +1002,6 @@ export const make = Effect.gen(function* () {
 
   const createPairingLink: EnvironmentAuth["Service"]["createPairingLink"] = issuePairingLink;
 
-  const listPairingLinks: EnvironmentAuth["Service"]["listPairingLinks"] = (input) =>
-    bootstrapCredentials.listActive().pipe(
-      Effect.map((pairingLinks) => {
-        const excludedSubjects = input?.excludeSubjects ?? [
-          INTERNAL_ADMINISTRATIVE_BOOTSTRAP_SUBJECT,
-        ];
-        return pairingLinks
-          .filter(
-            (pairingLink) =>
-              !excludedSubjects.includes(pairingLink.subject) &&
-              !pairingLink.subject.startsWith(MCP_APPROVAL_SUBJECT_PREFIX),
-          )
-          .map((link) => ({ ...link, ...authScopeResponse(link.scopes) }))
-          .toSorted(
-            (left, right) => right.createdAt.epochMilliseconds - left.createdAt.epochMilliseconds,
-          );
-      }),
-      Effect.mapError((cause) => new ServerAuthPairingLinksListError({ cause })),
-      Effect.withSpan("EnvironmentAuth.listPairingLinks"),
-    );
-
-  const revokePairingLink: EnvironmentAuth["Service"]["revokePairingLink"] = (id) =>
-    bootstrapCredentials.revoke(id).pipe(
-      Effect.mapError((cause) => new ServerAuthPairingLinkRevocationError({ cause })),
-      Effect.withSpan("EnvironmentAuth.revokePairingLink"),
-    );
-
   const issueSession: EnvironmentAuth["Service"]["issueSession"] = (input) =>
     sessions
       .issue({
@@ -1118,28 +1042,6 @@ export const make = Effect.gen(function* () {
     sessions.revoke(sessionId).pipe(
       Effect.mapError((cause) => new ServerAuthSessionRevocationError({ cause })),
       Effect.withSpan("EnvironmentAuth.revokeSession"),
-    );
-
-  const revokeOtherSessionsExcept = (sessionId: AuthSessionId) =>
-    sessions.revokeAllExcept(sessionId).pipe(
-      Effect.mapError((cause) => new ServerAuthOtherSessionsRevocationError({ cause })),
-      Effect.withSpan("EnvironmentAuth.revokeOtherSessionsExcept"),
-    );
-
-  const issuePairingCredential: EnvironmentAuth["Service"]["issuePairingCredential"] = (input) =>
-    createPairingLink({
-      scopes: input?.access
-        ? mcpClientScopes(input.access)
-        : (input?.scopes ?? AuthStandardClientScopes),
-      subject: "one-time-token",
-      ...(input?.label ? { label: input.label } : {}),
-      ...(input?.access ? { mcpApproval: input.access } : {}),
-    }).pipe(
-      Effect.map((issued) => ({
-        ...toPairingCredential(issued),
-        ...(input?.access ? { access: input.access } : {}),
-      })),
-      Effect.withSpan("EnvironmentAuth.issuePairingCredential"),
     );
 
   const issueStartupPairingCredential: EnvironmentAuth["Service"]["issueStartupPairingCredential"] =
@@ -1194,25 +1096,6 @@ export const make = Effect.gen(function* () {
     }
     return yield* revokeSession(targetSessionId);
   });
-
-  const revokeOtherClientSessions: EnvironmentAuth["Service"]["revokeOtherClientSessions"] =
-    Effect.fn("EnvironmentAuth.revokeOtherClientSessions")(function* (currentSessionId) {
-      const currentProofKey = yield* sessions
-        .proofKeyThumbprintOf(currentSessionId)
-        .pipe(Effect.mapError((cause) => new ServerAuthOtherSessionsRevocationError({ cause })));
-      return yield* Effect.gen(function* () {
-        // "Revoke all others" promises every other way in is gone, so unspent codes go too.
-        yield* bootstrapCredentials
-          .revokeUnspentExcept(Option.getOrNull(currentProofKey))
-          .pipe(Effect.mapError((cause) => new ServerAuthOtherSessionsRevocationError({ cause })));
-        return yield* revokeOtherSessionsExcept(currentSessionId);
-      }).pipe(
-        // Counted last, after unspent links and session rows are gone, so whatever reads the
-        // new count can no longer use either.
-        Effect.ensuring(Ref.update(otherSessionRevocations, (count) => count + 1)),
-        revocationLock.withPermits(1),
-      );
-    });
 
   const issueStartupPairingUrl: EnvironmentAuth["Service"]["issueStartupPairingUrl"] = (baseUrl) =>
     issueStartupPairingCredential().pipe(
@@ -1409,17 +1292,13 @@ export const make = Effect.gen(function* () {
     exchangeBootstrapCredentialForAccessToken,
     renewAccessToken,
     createPairingLink,
-    issuePairingCredential,
     issueStartupPairingCredential,
-    listPairingLinks,
-    revokePairingLink,
     issueSession,
     listSessions,
     revokeSession,
     listClientSessions,
     revokeClient,
     revokeClientSession,
-    revokeOtherClientSessions,
     authenticateHttpRequest,
     authenticateWebSocketUpgrade,
     issueWebSocketTicket,

@@ -146,26 +146,6 @@ it.effect("sets the selected browser session cookies through the HTTP route", ()
           );
           expect(environmentBSession.status).toBe(200);
           expect(await environmentBSession.json()).toMatchObject({ authenticated: true });
-
-          const pairingResponse = await environmentA.handler(
-            postJson(
-              "/api/auth/pairing-token",
-              { scopes: ["orchestration:read"] },
-              { cookie: devCookieHeader },
-            ),
-            requestContext,
-          );
-          expect(pairingResponse.status).toBe(200);
-          const pairing = (await pairingResponse.json()) as { credential: string };
-          const restrictedResponse = await environmentA.handler(
-            postJson("/api/auth/browser-session", { credential: pairing.credential }),
-            requestContext,
-          );
-          expect(restrictedResponse.status).toBe(200);
-          const restrictedCookies = restrictedResponse.headers.getSetCookie();
-          expect(restrictedCookies).toHaveLength(1);
-          expect(restrictedCookies[0]).toMatch(/^better_session_/);
-          expect(restrictedCookies[0]).not.toContain("better_dev_session_");
         }),
       ([environmentA, environmentB]) =>
         Effect.promise(() => Promise.all([environmentA.dispose(), environmentB.dispose()])),
@@ -192,8 +172,8 @@ it.effect.each(["DPoP", "dpop"])("challenges a refused %s request with DPoP", (s
         Effect.promise(async () => {
           const refused = await environment.handler(
             postJson(
-              "/api/auth/pairing-token",
-              { scopes: ["orchestration:read"] },
+              "/api/auth/websocket-ticket",
+              {},
               { authorization: `${scheme} not-a-valid-token` },
             ),
             requestContext,

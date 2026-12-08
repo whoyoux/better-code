@@ -9,7 +9,7 @@ See [Install Better Code](./install.md#command-line) for installation (`curl -fs
 | Command                          | Description                                                                         |
 | -------------------------------- | ----------------------------------------------------------------------------------- |
 | `better [path]` / `better start` | Start a foreground server and open the web app (optionally in a project directory). |
-| `better serve`                   | Start the server without opening a browser (`--host`, `--port`, `--base-dir`).      |
+| `better --no-browser`            | Start the server without opening a browser (`--port`, `--base-dir`).                |
 | `better app [path]`              | Open a directory as a project/thread in the running desktop app.                    |
 
 ## Threads, projects, and workflows
@@ -24,7 +24,7 @@ See [Install Better Code](./install.md#command-line) for installation (`curl -fs
 
 | Command         | Description                                                                                                                               |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `better auth`   | Manage pairing codes and sessions (`pairing create`, `session list/revoke/issue`).                                                        |
+| `better auth`   | Manage access tokens for scripts on this computer (`session list/revoke/issue`).                                                          |
 | `better theme`  | Manage server-published themes (`set <id>`, `clear`, `show`). See [Appearance](./appearance.md#environment-themes).                       |
 | `better policy` | Validate, inspect, and generate MDM/GPO templates for [managed policies](./managed-policy.md) (`check`, `show`, `settings`, `templates`). |
 

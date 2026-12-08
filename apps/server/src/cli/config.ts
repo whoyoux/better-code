@@ -28,7 +28,6 @@ import * as ServerConfig from "../config.ts";
 import { expandHomePath, resolveBaseDir } from "../os-jank.ts";
 import { isProcessAlive, readPersistedServerRuntimeState } from "../serverRuntimeState.ts";
 import { isServerOwnershipHeld } from "../serverOwnership.ts";
-import { resolveHostCliCommand } from "./invocation.ts";
 
 const modeFlag = Flag.Literals("mode", ServerConfig.RuntimeMode.literals).pipe(
   Flag.withDescription("Runtime mode. `desktop` keeps loopback defaults unless overridden."),
@@ -37,10 +36,6 @@ const modeFlag = Flag.Literals("mode", ServerConfig.RuntimeMode.literals).pipe(
 const portFlag = Flag.Int("port").pipe(
   Flag.withSchema(PortSchema),
   Flag.withDescription("Port for the HTTP/WebSocket server."),
-  Flag.optional,
-);
-const hostFlag = Flag.String("host").pipe(
-  Flag.withDescription("Host/interface to bind (for example 127.0.0.1, 0.0.0.0, or a Tailnet IP)."),
   Flag.optional,
 );
 export const baseDirFlag = Flag.String("base-dir").pipe(
@@ -126,21 +121,11 @@ const EnvServerConfig = Config.all({
     Config.map(Option.getOrUndefined),
   ),
   port: Config.Port("BETTERCODE_PORT").pipe(Config.option, Config.map(Option.getOrUndefined)),
-  host: Config.String("BETTERCODE_HOST").pipe(Config.option, Config.map(Option.getOrUndefined)),
   betterHome: Config.String("BETTERCODE_HOME").pipe(
     Config.option,
     Config.map(Option.getOrUndefined),
   ),
   devUrl: Config.URL("VITE_DEV_SERVER_URL").pipe(Config.option, Config.map(Option.getOrUndefined)),
-  devAllowedOrigins: Config.String("BETTERCODE_DEV_ALLOWED_ORIGINS").pipe(
-    Config.withDefault(""),
-    Config.map((value) =>
-      value
-        .split(",")
-        .map((entry) => entry.trim())
-        .filter((entry) => entry.length > 0),
-    ),
-  ),
   noBrowser: Config.Boolean("BETTERCODE_NO_BROWSER").pipe(
     Config.option,
     Config.map(Option.getOrUndefined),
@@ -182,7 +167,6 @@ const DevAuthTokenConfig = Config.Redacted("BETTERCODE_DEV_AUTH_TOKEN").pipe(
 export interface CliServerFlags {
   readonly mode: Option.Option<ServerConfig.RuntimeMode>;
   readonly port: Option.Option<number>;
-  readonly host: Option.Option<string>;
   readonly baseDir: Option.Option<string>;
   readonly cwd: Option.Option<string>;
   readonly devUrl: Option.Option<URL>;
@@ -209,7 +193,6 @@ export const projectLocationFlags = {
 export const sharedServerCommandFlags = {
   mode: modeFlag,
   port: portFlag,
-  host: hostFlag,
   baseDir: baseDirFlag,
   cwd: Argument.String("cwd").pipe(
     Argument.withDescription(
@@ -253,8 +236,6 @@ export const resolveServerConfig = Effect.fn("config.resolveServerConfig")(funct
   flags: CliServerFlags,
   cliLogLevel: Option.Option<LogLevel.LogLevel>,
   options?: {
-    readonly startupPresentation?: ServerConfig.StartupPresentation;
-    readonly forceAutoBootstrapProjectFromCwd?: boolean;
     readonly rejectRunningServer?: boolean;
     readonly prepareDirectories?: boolean;
     readonly selectAutomaticPort?: (
@@ -271,7 +252,6 @@ export const resolveServerConfig = Effect.fn("config.resolveServerConfig")(funct
   const normalizedFlags = {
     mode: flags.mode ?? Option.none(),
     port: flags.port ?? Option.none(),
-    host: flags.host ?? Option.none(),
     baseDir: flags.baseDir ?? Option.none(),
     cwd: flags.cwd ?? Option.none(),
     devUrl: flags.devUrl ?? Option.none(),
@@ -332,13 +312,8 @@ export const resolveServerConfig = Effect.fn("config.resolveServerConfig")(funct
       (runtime.value.ownerId === undefined ||
         isServerOwnershipHeld(derivedPaths.serverRuntimeStatePath))
     ) {
-      // Bare `better pair` prefers a linked worktree's `.bettercode`, so always name this home.
-      const { command: pairCommand } = yield* resolveHostCliCommand("pair", [
-        "--base-dir",
-        baseDir,
-      ]);
       return yield* new CliError.UserError({
-        cause: `A Better Code server is already running for ${baseDir} (pid ${runtime.value.pid}, ${runtime.value.origin}). To open it, run \`${pairCommand}\` and open the pairing URL it prints. To start another server, stop this one first or use a different --base-dir.`,
+        cause: `A Better Code server is already running for ${baseDir} (pid ${runtime.value.pid}, ${runtime.value.origin}). To start another server, stop this one first or use a different --base-dir.`,
       });
     }
   }
@@ -351,11 +326,8 @@ export const resolveServerConfig = Effect.fn("config.resolveServerConfig")(funct
   const persistedObservabilitySettings = yield* loadPersistedObservabilitySettings(
     derivedPaths.settingsPath,
   );
-  const startupPresentation = options?.startupPresentation ?? "browser";
-  const isHeadlessStartup = startupPresentation === "headless";
   const noBrowser = Option.getOrElse(
     resolveOptionPrecedence(
-      isHeadlessStartup ? Option.some(true) : Option.none(),
       normalizedFlags.noBrowser,
       Option.fromUndefinedOr(env.noBrowser),
       Option.fromUndefinedOr(bootstrap?.noBrowser),
@@ -374,8 +346,6 @@ export const resolveServerConfig = Effect.fn("config.resolveServerConfig")(funct
   const resourceMonitorPath = bootstrap?.resourceMonitorPath;
   const autoBootstrapProjectFromCwd = Option.getOrElse(
     resolveOptionPrecedence(
-      Option.fromUndefinedOr(options?.forceAutoBootstrapProjectFromCwd),
-      isHeadlessStartup ? Option.some(false) : Option.none(),
       normalizedFlags.autoBootstrapProjectFromCwd,
       Option.fromUndefinedOr(env.autoBootstrapProjectFromCwd),
     ),
@@ -389,12 +359,14 @@ export const resolveServerConfig = Effect.fn("config.resolveServerConfig")(funct
     () => Boolean(devUrl),
   );
   const staticDir = devUrl ? undefined : yield* ServerConfig.resolveStaticDir();
-  const explicitHost = resolveOptionPrecedence(
-    normalizedFlags.host,
-    Option.fromUndefinedOr(env.host),
-    Option.fromUndefinedOr(bootstrap?.host),
-  ).pipe(Option.map((host) => (isWildcardHost(host) ? normalizeHostname(host) : host)));
-  const host = Option.getOrElse(explicitHost, () => "127.0.0.1");
+  // Only the desktop shell picks another bind address: its WSL backend must be reachable from Windows.
+  const bootstrapHost = bootstrap?.host;
+  const host =
+    bootstrapHost === undefined
+      ? "127.0.0.1"
+      : isWildcardHost(bootstrapHost)
+        ? normalizeHostname(bootstrapHost)
+        : bootstrapHost;
   const port = yield* Option.match(
     resolveOptionPrecedence(
       normalizedFlags.port,
@@ -478,9 +450,7 @@ export const resolveServerConfig = Effect.fn("config.resolveServerConfig")(funct
     staticDir,
     devUrl,
     ...(devAuthToken === undefined ? {} : { devAuthToken }),
-    devAllowedOrigins: env.devAllowedOrigins,
     noBrowser,
-    startupPresentation,
     desktopBootstrapToken,
     ...(desktopBootstrapSecret === undefined ? {} : { desktopBootstrapSecret }),
     ...(desktopReadinessSecret === undefined ? {} : { desktopReadinessSecret }),
@@ -507,7 +477,6 @@ export const resolveCliAuthConfig = (
     {
       mode: Option.none(),
       port: Option.none(),
-      host: Option.none(),
       baseDir: flags.baseDir,
       cwd: Option.none(),
       devUrl: flags.devUrl ?? Option.none(),

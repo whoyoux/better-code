@@ -13,11 +13,11 @@ import { makeDpopKey } from "./dpop.testkit.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as EnvironmentAuth from "./EnvironmentAuth.ts";
-import * as PairingGrantStore from "./PairingGrantStore.ts";
 
 import * as ServerSecretStore from "./ServerSecretStore.ts";
 import * as SessionStore from "./SessionStore.ts";
 import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
+import { issuePairingCode } from "./pairingCode.testkit.ts";
 
 const TEST_SERVER_PORT = 13_773;
 
@@ -86,7 +86,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
         const sessions = yield* SessionStore.SessionStore;
         const token = "reusable-dev-auth-token-that-is-long-enough";
         const devExchange = yield* serverAuth.createBrowserSession(token, requestMetadata);
-        const pairing = yield* serverAuth.issuePairingCredential({
+        const pairing = yield* issuePairingCode(serverAuth, {
           scopes: ["orchestration:read"],
         });
         const scopedExchange = yield* serverAuth.createBrowserSession(
@@ -125,7 +125,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
         const sessions = yield* SessionStore.SessionStore;
         const token = "reusable-dev-auth-token-that-is-long-enough";
         const devExchange = yield* serverAuth.createBrowserSession(token, requestMetadata);
-        const pairing = yield* serverAuth.issuePairingCredential({
+        const pairing = yield* issuePairingCode(serverAuth, {
           scopes: ["orchestration:read"],
         });
         const scopedExchange = yield* serverAuth.createBrowserSession(
@@ -315,18 +315,16 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
         const key = makeDpopKey();
         const other = makeDpopKey();
         const pair = (proofKeyThumbprint?: string) =>
-          serverAuth
-            .issuePairingCredential({ scopes: ["orchestration:read"] })
-            .pipe(
-              Effect.flatMap((pairing) =>
-                serverAuth.exchangeBootstrapCredentialForAccessToken(
-                  pairing.credential,
-                  undefined,
-                  requestMetadata,
-                  proofKeyThumbprint ? { proofKeyThumbprint } : undefined,
-                ),
+          issuePairingCode(serverAuth, { scopes: ["orchestration:read"] }).pipe(
+            Effect.flatMap((pairing) =>
+              serverAuth.exchangeBootstrapCredentialForAccessToken(
+                pairing.credential,
+                undefined,
+                requestMetadata,
+                proofKeyThumbprint ? { proofKeyThumbprint } : undefined,
               ),
-            );
+            ),
+          );
         const sessionExpiry = (sessionId: string) =>
           serverAuth
             .listClientSessions(admin.sessionId)
@@ -403,7 +401,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
     it.effect("preserves pairing grants after rejecting scopes they do not grant", () =>
       Effect.gen(function* () {
         const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
-        const pairingCredential = yield* serverAuth.issuePairingCredential({
+        const pairingCredential = yield* issuePairingCode(serverAuth, {
           scopes: ["orchestration:read", "orchestration:operate"],
         });
 
@@ -416,9 +414,6 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
           .pipe(Effect.flip);
 
         expect(error._tag).toBe("ServerAuthScopeNotGrantedError");
-        expect((yield* serverAuth.listPairingLinks()).map((link) => link.id)).toContain(
-          pairingCredential.id,
-        );
         expect(yield* serverAuth.listSessions()).toEqual([]);
 
         const token = yield* serverAuth.exchangeBootstrapCredentialForAccessToken(
@@ -432,9 +427,6 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
 
         expect(token.scope).toBe("orchestration:read");
         expect(session.scopes).toEqual(["orchestration:read"]);
-        expect((yield* serverAuth.listPairingLinks()).map((link) => link.id)).not.toContain(
-          pairingCredential.id,
-        );
         const reused = yield* serverAuth
           .exchangeBootstrapCredentialForAccessToken(
             pairingCredential.credential,
@@ -455,7 +447,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
     ])("inherits a constrained pairing grant when token exchange $label", ({ requestedScopes }) =>
       Effect.gen(function* () {
         const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
-        const pairingCredential = yield* serverAuth.issuePairingCredential({
+        const pairingCredential = yield* issuePairingCode(serverAuth, {
           scopes: ["orchestration:read"],
         });
 
@@ -474,7 +466,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
       () =>
         Effect.gen(function* () {
           const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
-          const pairing = yield* serverAuth.issuePairingCredential({
+          const pairing = yield* issuePairingCode(serverAuth, {
             scopes: ["orchestration:read"],
           });
 
@@ -531,7 +523,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
         const staleSessions = yield* Effect.forEach([1, 2, 3], () =>
           sessions.issue({ subject: "desktop-bootstrap", method: "bearer-access-token" }),
         );
-        const pairing = yield* serverAuth.issuePairingCredential();
+        const pairing = yield* issuePairingCode(serverAuth);
         const paired = yield* serverAuth.exchangeBootstrapCredentialForAccessToken(
           pairing.credential,
           undefined,
@@ -589,13 +581,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
 
         const pairingUrl = yield* serverAuth.issueStartupPairingUrl("http://127.0.0.1:3773");
         const token = new URLSearchParams(new URL(pairingUrl).hash.slice(1)).get("token");
-        const listedPairingLinks = yield* serverAuth.listPairingLinks();
         expect(token).toBeTruthy();
-        expect(
-          listedPairingLinks.some(
-            (pairingLink) => pairingLink.subject === "administrative-bootstrap",
-          ),
-        ).toBe(false);
 
         const exchanged = yield* serverAuth.createBrowserSession(token ?? "", requestMetadata);
         const verified = yield* serverAuth.authenticateHttpRequest(
@@ -607,142 +593,11 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
       }).pipe(Effect.provide(layerEnvironmentAuth())),
     );
 
-    it.effect(
-      "lists pairing links and revokes other sessions while keeping the administrative session",
-      () =>
-        Effect.gen(function* () {
-          const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
-          const sessions = yield* SessionStore.SessionStore;
-
-          const administrativeExchange = yield* serverAuth.createBrowserSession(
-            "desktop-bootstrap-token",
-            requestMetadata,
-          );
-          const administrativeSession = yield* serverAuth.authenticateHttpRequest(
-            makeCookieRequest(sessions.cookieName, administrativeExchange.sessionToken),
-          );
-          const pairingCredential = yield* serverAuth.issuePairingCredential({
-            label: "Jordan iPhone",
-          });
-          const listedPairingLinks = yield* serverAuth.listPairingLinks();
-          const clientExchange = yield* serverAuth.createBrowserSession(
-            pairingCredential.credential,
-            {
-              ...requestMetadata,
-              deviceType: "mobile",
-              os: "iOS",
-              browser: "Safari",
-              ipAddress: "192.168.1.88",
-            },
-          );
-          const clientSession = yield* serverAuth.authenticateHttpRequest(
-            makeCookieRequest(sessions.cookieName, clientExchange.sessionToken),
-          );
-          const clientsBeforeRevoke = yield* serverAuth.listClientSessions(
-            administrativeSession.sessionId,
-          );
-          const unspentCode = yield* serverAuth.issuePairingCredential({ label: "unspent" });
-          const unspentApproval = yield* serverAuth.issuePairingCredential({
-            access: "read-only",
-          });
-          const revokedCount = yield* serverAuth.revokeOtherClientSessions(
-            administrativeSession.sessionId,
-          );
-          const clientsAfterRevoke = yield* serverAuth.listClientSessions(
-            administrativeSession.sessionId,
-          );
-          expect(
-            (yield* serverAuth
-              .createBrowserSession(unspentCode.credential, requestMetadata)
-              .pipe(Effect.exit))._tag,
-          ).toBe("Failure");
-          expect(
-            (yield* serverAuth
-              .consumeMcpApprovalCode(unspentApproval.credential, "read-only")
-              .pipe(Effect.exit))._tag,
-          ).toBe("Failure");
-
-          expect(listedPairingLinks.map((entry) => entry.id)).toContain(pairingCredential.id);
-          expect(listedPairingLinks.find((entry) => entry.id === pairingCredential.id)?.label).toBe(
-            "Jordan iPhone",
-          );
-          expect(clientsBeforeRevoke).toHaveLength(2);
-          expect(
-            clientsBeforeRevoke.find((entry) => entry.sessionId === administrativeSession.sessionId)
-              ?.current,
-          ).toBe(true);
-          expect(
-            clientsBeforeRevoke.find((entry) => entry.sessionId === clientSession.sessionId)
-              ?.current,
-          ).toBe(false);
-          expect(
-            clientsBeforeRevoke.find((entry) => entry.sessionId === clientSession.sessionId)?.client
-              .label,
-          ).toBe("Jordan iPhone");
-          expect(
-            clientsBeforeRevoke.find((entry) => entry.sessionId === clientSession.sessionId)?.client
-              .deviceType,
-          ).toBe("mobile");
-          expect(revokedCount).toBe(1);
-          expect(clientsAfterRevoke).toHaveLength(1);
-          expect(clientsAfterRevoke[0]?.sessionId).toBe(administrativeSession.sessionId);
-        }).pipe(
-          Effect.provide(
-            layerEnvironmentAuth({
-              desktopBootstrapToken: "desktop-bootstrap-token",
-            }),
-          ),
-        ),
-    );
-
-    it.effect("issues no session to an exchange that revoking all others overtook", () =>
-      Effect.gen(function* () {
-        const pairingLinks = yield* PairingGrantStore.PairingGrantStore;
-        let afterSpend: Effect.Effect<void> = Effect.void;
-        const serverAuth = yield* EnvironmentAuth.make.pipe(
-          Effect.provideService(PairingGrantStore.PairingGrantStore, {
-            ...pairingLinks,
-            consume: (credential, input) =>
-              pairingLinks.consume(credential, input).pipe(Effect.tap(() => afterSpend)),
-          }),
-          Effect.provide(
-            Layer.merge(
-              ManagedPolicy.layerTest(),
-              ServerSecretStore.layer.pipe(Layer.provideMerge(layerServerConfig())),
-            ),
-          ),
-        );
-        const owner = yield* serverAuth.issueSession();
-        const succeeded = { onFailure: () => false, onSuccess: () => true };
-        const exchanges = [
-          (credential: string) =>
-            serverAuth
-              .createBrowserSession(credential, requestMetadata)
-              .pipe(Effect.match(succeeded)),
-          (credential: string) =>
-            serverAuth
-              .exchangeBootstrapCredentialForAccessToken(credential, undefined, requestMetadata)
-              .pipe(Effect.match(succeeded)),
-        ];
-        for (const exchange of exchanges) {
-          const pairing = yield* serverAuth.issuePairingCredential();
-          afterSpend = serverAuth.revokeOtherClientSessions(owner.sessionId).pipe(Effect.orDie);
-          const exchanged = yield* exchange(pairing.credential);
-          afterSpend = Effect.void;
-
-          expect(exchanged).toBe(false);
-          expect((yield* serverAuth.listSessions()).map((session) => session.sessionId)).toEqual([
-            owner.sessionId,
-          ]);
-        }
-      }).pipe(Effect.provide(layerEnvironmentAuth())),
-    );
-
     it.effect("accepts cookie sessions on socket upgrades only from the app's own origins", () =>
       Effect.gen(function* () {
         const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
         const sessions = yield* SessionStore.SessionStore;
-        const pairing = yield* serverAuth.issuePairingCredential();
+        const pairing = yield* issuePairingCode(serverAuth);
         const exchanged = yield* serverAuth.createBrowserSession(
           pairing.credential,
           requestMetadata,
@@ -785,7 +640,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
       Effect.gen(function* () {
         const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
         const sessions = yield* SessionStore.SessionStore;
-        const pairing = yield* serverAuth.issuePairingCredential();
+        const pairing = yield* issuePairingCode(serverAuth);
         const exchanged = yield* serverAuth.createBrowserSession(
           pairing.credential,
           requestMetadata,

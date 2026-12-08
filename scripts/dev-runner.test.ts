@@ -71,7 +71,6 @@ const devServerInput = {
   browser: undefined,
   autoBootstrapProjectFromCwd: undefined,
   logWebSocketEvents: undefined,
-  host: undefined,
   port: 13_773,
   devUrl: undefined,
   dryRun: false,
@@ -90,7 +89,6 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           browser: undefined,
           autoBootstrapProjectFromCwd: undefined,
           logWebSocketEvents: undefined,
-          host: undefined,
           port: undefined,
           devUrl: undefined,
         } as const;
@@ -112,7 +110,6 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           browser: undefined,
           autoBootstrapProjectFromCwd: undefined,
           logWebSocketEvents: undefined,
-          host: undefined,
           port: undefined,
           devUrl: undefined,
         } as const;
@@ -141,7 +138,6 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           browser: undefined,
           autoBootstrapProjectFromCwd: undefined,
           logWebSocketEvents: undefined,
-          host: undefined,
           port: undefined,
           devUrl: undefined,
         });
@@ -167,7 +163,6 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             browser: undefined,
             autoBootstrapProjectFromCwd: undefined,
             logWebSocketEvents: undefined,
-            host: undefined,
             port: undefined,
             devUrl: undefined,
           });
@@ -190,7 +185,6 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           browser: undefined,
           autoBootstrapProjectFromCwd: undefined,
           logWebSocketEvents: undefined,
-          host: undefined,
           port: undefined,
           devUrl: undefined,
         });
@@ -199,37 +193,30 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
       }),
     );
 
-    it.effect(
-      "drops an inherited BETTERCODE_HOST and BETTERCODE_LAN from a parent Better server",
-      () =>
-        Effect.gen(function* () {
-          const env = yield* createDevRunnerEnv({
-            mode: "dev",
-            baseEnv: {
-              BETTERCODE_PORT: "3773",
-              BETTERCODE_HOST: "0.0.0.0",
-              BETTERCODE_LAN: "true",
-            },
-            serverOffset: 0,
-            webOffset: 0,
-            betterHome: undefined,
-            browser: undefined,
-            autoBootstrapProjectFromCwd: undefined,
-            logWebSocketEvents: undefined,
-            host: undefined,
-            port: undefined,
-            devUrl: undefined,
-          });
+    it.effect("replaces an inherited BETTERCODE_PORT from a parent Better server", () =>
+      Effect.gen(function* () {
+        const env = yield* createDevRunnerEnv({
+          mode: "dev",
+          baseEnv: {
+            BETTERCODE_PORT: "3773",
+          },
+          serverOffset: 0,
+          webOffset: 0,
+          betterHome: undefined,
+          browser: undefined,
+          autoBootstrapProjectFromCwd: undefined,
+          logWebSocketEvents: undefined,
+          port: undefined,
+          devUrl: undefined,
+        });
 
-          assert.equal(env.BETTERCODE_PORT, "13773");
-          assert.equal(env.BETTERCODE_HOST, undefined);
-          assert.equal(env.BETTERCODE_LAN, undefined);
-        }),
+        assert.equal(env.BETTERCODE_PORT, "13773");
+      }),
     );
   });
 
   describe("cli", () => {
-    it("ignores the parent Better server's BETTERCODE_PORT and BETTERCODE_HOST", () => {
+    it("ignores the parent Better server's BETTERCODE_PORT", () => {
       const result = NodeChildProcess.spawnSync(
         process.execPath,
         ["scripts/dev-runner.ts", "dev:server", "--dry-run"],
@@ -239,7 +226,6 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           env: {
             ...process.env,
             BETTERCODE_PORT: "3773",
-            BETTERCODE_HOST: "0.0.0.0",
           },
         },
       );
@@ -268,23 +254,20 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
 
     it.effect("skips browser-blocked web ports before probing availability", () =>
       Effect.gen(function* () {
-        const probed: Array<{ port: number; role: string | undefined }> = [];
+        const probed: Array<number> = [];
         const offset = yield* findFirstAvailableOffset({
           // 5733 + 833 = 6566, which browsers block as sane-port.
           startOffset: 833,
           requireServerPort: true,
           requireWebPort: true,
-          checkPortAvailability: (port, role) => {
-            probed.push({ port, role });
+          checkPortAvailability: (port) => {
+            probed.push(port);
             return Effect.succeed(true);
           },
         });
 
         assert.equal(offset, 834);
-        assert.deepStrictEqual(probed, [
-          { port: 14_607, role: "server" },
-          { port: 6567, role: "web" },
-        ]);
+        assert.deepStrictEqual(probed, [14_607, 6567]);
       }),
     );
 
@@ -387,30 +370,6 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           [13_773, "127.0.0.1"],
           [13_773, "0.0.0.0"],
           [13_773, "::"],
-        ]);
-      }),
-    );
-  });
-
-  describe("devPortProbeHosts", () => {
-    it.effect("passes the port role so only the server port sees the bind host", () =>
-      Effect.gen(function* () {
-        const probed: Array<{ port: number; role: string | undefined }> = [];
-
-        yield* resolveModePortOffsets({
-          mode: "dev",
-          startOffset: 0,
-          hasExplicitServerPort: false,
-          hasExplicitDevUrl: false,
-          checkPortAvailability: (port, role) => {
-            probed.push({ port, role });
-            return Effect.succeed(true);
-          },
-        });
-
-        assert.deepStrictEqual(probed, [
-          { port: 13_773, role: "server" },
-          { port: 5733, role: "web" },
         ]);
       }),
     );
@@ -586,7 +545,6 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           browser: undefined,
           autoBootstrapProjectFromCwd: undefined,
           logWebSocketEvents: undefined,
-          host: undefined,
           port: undefined,
           devUrl: undefined,
         });
@@ -608,7 +566,6 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             browser: undefined,
             autoBootstrapProjectFromCwd: undefined,
             logWebSocketEvents: undefined,
-            host: undefined,
             port: undefined,
             devUrl: undefined,
           }).pipe(
@@ -628,33 +585,6 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         assert.equal(yield* homeFor("/home/dev/.bettercode/"), undefined);
       }),
     );
-
-    it.effect("rejects a specific non-loopback --host for browser dev modes", () => {
-      const spawnerLayer = Layer.succeed(
-        ChildProcessSpawner.ChildProcessSpawner,
-        ChildProcessSpawner.make(() => Effect.succeed(mockProcess(0))),
-      );
-
-      return Effect.gen(function* () {
-        const error = yield* runDevRunnerWithInput({
-          ...devServerInput,
-          mode: "dev",
-          port: undefined,
-          host: "192.168.1.10",
-        }).pipe(
-          Effect.provide(Layer.mergeAll(emptyConfigLayer, netServiceLayer, spawnerLayer)),
-          Effect.provideService(HostProcess.Platform, "linux"),
-          Effect.flip,
-        );
-
-        if (error._tag !== "DevRunnerHostNotProxiableError") {
-          assert.fail(`Unexpected error: ${error._tag}`);
-        }
-        assert.equal(error.mode, "dev");
-        assert.equal(error.host, "192.168.1.10");
-        assert.include(error.message, "0.0.0.0");
-      });
-    });
 
     it.effect("reports non-zero exits without manufacturing a cause", () => {
       const spawnerLayer = Layer.succeed(

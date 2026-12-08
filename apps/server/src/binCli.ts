@@ -19,7 +19,7 @@ import { sharedServerCommandFlags } from "./cli/config.ts";
 import { projectCommand } from "./cli/project.ts";
 import { threadCommand } from "./cli/thread.ts";
 import { workflowCommand } from "./cli/workflow.ts";
-import { runDefaultServerCommand, serveCommand, startCommand } from "./cli/server.ts";
+import { runDefaultServerCommand, startCommand } from "./cli/server.ts";
 import { speechWorkerCommand } from "./cli/speechWorker.ts";
 import { claudeHistoryCommand } from "./cli/claudeHistory.ts";
 import { themeCommand } from "./cli/theme.ts";
@@ -42,7 +42,6 @@ export const makeCli = () =>
       acpMcpBridgeCommand,
       acpMcpCallCommand,
       startCommand,
-      serveCommand,
       appCommand,
       authCommand,
       browserCommand,

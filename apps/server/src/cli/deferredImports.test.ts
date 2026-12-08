@@ -63,7 +63,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("CLI deferred imp
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "better-deferred-server-" });
       const baseDir = NodePath.join(root, "state");
 
-      for (const command of ["serve", "start"]) {
+      for (const command of ["start"]) {
         const exit = yield* runCli([command, "--base-dir", baseDir]).pipe(Effect.exit);
         assert.isTrue(Exit.hasDies(exit));
       }

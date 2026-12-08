@@ -324,7 +324,7 @@ export const layerBrowserApiCors = Layer.unwrap(
     });
     const devCors = devOrigin
       ? HttpMiddleware.cors({
-          allowedOrigins: [devOrigin, ...DESKTOP_RENDERER_ORIGINS, ...config.devAllowedOrigins],
+          allowedOrigins: [devOrigin, ...DESKTOP_RENDERER_ORIGINS],
           credentials: true,
           allowedMethods: browserApiCorsAllowedMethods,
           allowedHeaders: browserApiCorsAllowedHeaders,

@@ -37,9 +37,6 @@ export const DEFAULT_PORT = 3773;
 export const RuntimeMode = Schema.Literals(["web", "desktop"]);
 export type RuntimeMode = typeof RuntimeMode.Type;
 
-export const StartupPresentation = Schema.Literals(["browser", "headless"]);
-export type StartupPresentation = typeof StartupPresentation.Type;
-
 export interface ServerDerivedPaths {
   readonly stateDir: string;
   readonly dbPath: string;
@@ -98,9 +95,7 @@ export class ServerConfig extends Context.Service<
     readonly staticDir: string | undefined;
     readonly devUrl: URL | undefined;
     readonly devAuthToken?: Redacted.Redacted<string> | undefined;
-    readonly devAllowedOrigins: ReadonlyArray<string>;
     readonly noBrowser: boolean;
-    readonly startupPresentation: StartupPresentation;
     readonly desktopBootstrapToken: string | undefined;
     readonly desktopBootstrapSecret?: string | undefined;
     readonly desktopReadinessSecret?: string | undefined;
@@ -269,9 +264,7 @@ const makeTest = Effect.fn("ServerConfig.makeTest")(function* (
     resourceMonitorPath: undefined,
     staticDir: undefined,
     devUrl,
-    devAllowedOrigins: [],
     noBrowser: false,
-    startupPresentation: "browser",
   });
 });
 

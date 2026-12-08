@@ -33,8 +33,6 @@
     // Root node_modules holds the whole pnpm virtual store (.pnpm), so one
     // volume keeps the heavy tree off the slow macOS/Windows bind mount.
     // Scoped by devcontainerId so parallel checkouts do not share it.
-    // Codespaces note: prebuild snapshots exclude volumes; drop these mounts
-    // if prebuilt codespaces become the primary workflow.
     "source=bettercode-node-modules-${devcontainerId},target=${containerWorkspaceFolder}/node_modules,type=volume"
   ],
   "onCreateCommand": "bash .devcontainer/on-create.sh",

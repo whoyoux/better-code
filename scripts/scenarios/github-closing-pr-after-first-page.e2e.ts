@@ -117,9 +117,7 @@ function startFixtureServer(webOrigin: string) {
         args: [
           `--import=data:text/javascript;base64,${Buffer.from(upstream).toString("base64")}`,
           "apps/server/src/bin.ts",
-          "serve",
-          "--host",
-          "127.0.0.1",
+          "--no-browser",
           "--port",
           String(port),
           "--base-dir",
@@ -136,7 +134,7 @@ function startFixtureServer(webOrigin: string) {
           BETTERCODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "0",
         },
         onLine: (line) => {
-          const value = /^Token:\s*(\S+)/.exec(line)?.[1];
+          const value = /pairingUrl:\s*\S*#token=(\S+)/.exec(line)?.[1];
           return value === undefined
             ? Effect.void
             : Deferred.succeed(token, value).pipe(Effect.asVoid);
