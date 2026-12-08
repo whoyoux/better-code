@@ -9,6 +9,7 @@ import {
 } from "@better-code/client-runtime/work-log/presentation";
 import { resolveWorkGroupScrollAnchor } from "@better-code/client-runtime/work-log/scroll-anchor";
 import { useAssetUrls } from "~/assets/assetUrls";
+import { useStableCallback } from "~/hooks/useStableCallback";
 import { observeResize } from "~/lib/observeResize";
 import { tickTextContent } from "~/lib/tickTextContent";
 import { observeVisibleAnimation } from "../../lib/visibleAnimation";
@@ -17,6 +18,7 @@ import { memo, use, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { LegendList, type LegendListRef } from "@legendapp/list/react";
 import { workEntryDisplayIndicatesToolFailure } from "../../session-logic";
 import ChatMarkdown from "../ChatMarkdown";
+import { escapeAsterisksOutsideMath } from "~/markdown/wordsHast";
 import { assetMediaActionsSource } from "./ChatMarkdownMedia";
 import { Minimize2Icon, XIcon } from "lucide-react";
 import { Button } from "../ui/button";
@@ -75,15 +77,11 @@ export const WorkGroupSection = memo(function WorkGroupSection({
   isExpandedToolGroup: boolean;
   displayLabel?: string | undefined;
 }) {
-  const { workspaceRoot, routeThreadKey, pendingApprovals } = use(TimelineRowCtx);
+  const { workspaceRoot, routeThreadKey } = use(TimelineRowCtx);
   const gt = useGT();
-  const nonEmptyEntries = groupedEntries.filter((entry) => {
-    const item = entry.projectedItem?.item;
-    return (
-      (item?.type === "approval_request" && pendingApprovals.has(item.requestId)) ||
-      workEntryIsVisibleInGroup(entry, isExpandedToolGroup)
-    );
-  });
+  const nonEmptyEntries = groupedEntries.filter(
+    (entry) => entry.itemType !== "reasoning" || workEntryIsVisibleInGroup(entry),
+  );
 
   if (nonEmptyEntries.length === 0) return null;
   if (isExpandedToolGroup && nonEmptyEntries.every((entry) => entry.itemType === "reasoning")) {
@@ -213,7 +211,7 @@ function ExpandedWorkGroupEntries({
     viewedImages,
     onToggleEntry: () => onToggleWorkEntry(anchorKey),
   };
-  const updateScrollFades = () => {
+  const updateScrollFades = useStableCallback(() => {
     const element = listRef.current?.getScrollableNode();
     if (!element) return;
     const distanceFromEnd = element.scrollHeight - element.clientHeight - element.scrollTop;
@@ -227,7 +225,7 @@ function ExpandedWorkGroupEntries({
         ? previous
         : { top, bottom, viewportHeight },
     );
-  };
+  });
 
   const handleScroll = () => {
     const state = listRef.current?.getState();
@@ -266,13 +264,15 @@ function ExpandedWorkGroupEntries({
       const overflow = element.scrollHeight - element.clientHeight;
       // Fractional zoom can round scrollHeight 1px above clientHeight on content that fits;
       // without this slack the allowance toggles on every layout pass.
-      setFitsWithAllowance(overflow <= (fitsWithAllowance ? 1 : workGroupOverflowAllowance - 1));
+      setFitsWithAllowance(
+        (previous) => overflow <= (previous ? 1 : workGroupOverflowAllowance - 1),
+      );
       updateScrollFades();
     };
     updateLayout();
     const content = element.firstElementChild;
     return observeResize(content ? [element, content] : element, updateLayout);
-  }, [fitsWithAllowance, updateScrollFades]);
+  }, [updateScrollFades]);
 
   const renderEntry = ({ item }: { item: TimelineWorkEntry }) => (
     <SimpleWorkEntryRow key={item.id} workEntry={item} workspaceRoot={workspaceRoot} />
@@ -614,7 +614,7 @@ export function LiveWorkEntryTimelineRow({
     ctx.activeThreadEnvironmentId,
     ctx.threadRef !== null,
   );
-  const label = liveWorkEntryLabel(row.entry, ctx.workspaceRoot, row.active, m);
+  const label = liveWorkEntryLabel(row.entry, ctx.workspaceRoot, row.active, m, ctx.windowsHost);
   const threadLabel = threadReadLabel(label, row.entry, threadTarget, m);
 
   const item = row.entry.projectedItem?.item;
@@ -660,7 +660,7 @@ export function LiveWorkEntryTimelineRow({
             <span className="line-clamp-4">
               <ChatMarkdown
                 inline
-                text={thoughtLine}
+                text={escapeAsterisksOutsideMath(thoughtLine)}
                 cwd={ctx.markdownCwd}
                 parseRawHtml={false}
                 extensions={thoughtPreviewMarkdown(gt`Thought`)}

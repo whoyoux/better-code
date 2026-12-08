@@ -44,6 +44,7 @@ import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import * as SynchronizedRef from "effect/SynchronizedRef";
 import * as TestClock from "effect/testing/TestClock";
+import * as Tracer from "effect/Tracer";
 import { expect, vi } from "vite-plus/test";
 
 import * as ServerConfig from "../config.ts";
@@ -53,7 +54,10 @@ import * as ServerSettings from "../serverSettings.ts";
 import * as ProjectService from "../project/ProjectService.ts";
 import * as ProjectSetupScriptRunner from "../project/ProjectSetupScriptRunner.ts";
 import * as TerminalManager from "./Manager.ts";
+import * as GitManager from "../git/GitManager.ts";
 import * as GitWorkflowService from "../git/GitWorkflowService.ts";
+import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
+import * as VcsDriverRegistry from "../vcs/VcsDriverRegistry.ts";
 import {
   layerThreadWorktreeRestore,
   makePrepareTerminalLaunch,
@@ -694,6 +698,51 @@ it.layer(
       }),
   );
 
+  it.effect("opens while a Git action runs in the same checkout", () =>
+    Effect.gen(function* () {
+      const { manager } = yield* createManager();
+      const cwd = yield* Effect.service(FileSystem.FileSystem).pipe(
+        Effect.flatMap((fs) => fs.realPath(process.cwd())),
+      );
+      const started = yield* Deferred.make<void>();
+      const release = yield* Deferred.make<void>();
+      const workflow = yield* GitWorkflowService.make.pipe(
+        Effect.provide(
+          Layer.mergeAll(
+            Layer.mock(VcsDriverRegistry.VcsDriverRegistry)({
+              resolve: () =>
+                Effect.succeed({
+                  kind: "git",
+                  repository: { rootPath: cwd },
+                } as VcsDriverRegistry.VcsDriverHandle),
+            }),
+            Layer.mock(GitVcsDriver.GitVcsDriver)({}),
+            // Stands in for commit message generation and `git push`.
+            Layer.mock(GitManager.GitManager)({
+              runStackedAction: () =>
+                Deferred.succeed(started, undefined).pipe(
+                  Effect.andThen(Deferred.await(release)),
+                  Effect.as({} as never),
+                ),
+            }),
+          ),
+        ),
+      );
+      const action = yield* workflow
+        .runStackedAction({ actionId: "action-1", cwd, action: "commit_push" })
+        .pipe(Effect.forkChild);
+      yield* Deferred.await(started);
+
+      const opened = yield* manager
+        .open(openInput({ cwd }))
+        .pipe(Effect.timeoutOption("5 seconds"));
+      yield* Deferred.succeed(release, undefined);
+      yield* Fiber.join(action);
+
+      assert.isTrue(Option.isSome(opened), "terminal.open waited for the Git action");
+    }),
+  );
+
   it.effect("spawns lazily and reuses running terminal per thread", () =>
     Effect.gen(function* () {
       const { manager, ptyAdapter } = yield* createManager();
@@ -1032,6 +1081,33 @@ it.layer(
       }).pipe(Effect.provide(TestClock.layer())),
   );
 
+  it.effect("checks permission for a write after a pending paste finishes", () =>
+    Effect.gen(function* () {
+      const { manager, ptyAdapter } = yield* createManager();
+      const target = { threadId: "thread-1", terminalId: DEFAULT_TERMINAL_ID };
+      yield* manager.open(openInput());
+      const process = ptyAdapter.processes[0]!;
+      process.onKill = () => process.emitExit({ exitCode: 0, signal: 0 });
+      yield* manager.write({ ...target, data: "first", plainWrite: "start" }, "paste");
+      let permitted = true;
+      const canWrite = Effect.sync(() => permitted);
+      const pending = yield* manager
+        .writeAuthorized({ ...target, data: "guarded" }, canWrite)
+        .pipe(Effect.forkScoped({ startImmediately: true }));
+      expect(process.writes).toEqual(["first"]);
+
+      permitted = false;
+      yield* manager.write({ ...target, data: "last", plainWrite: "end" }, "paste");
+
+      expect(yield* Fiber.join(pending)).toBe(false);
+      expect(process.writes).toEqual(["first", "last"]);
+
+      permitted = true;
+      expect(yield* manager.writeAuthorized({ ...target, data: "guarded" }, canWrite)).toBe(true);
+      expect(process.writes).toEqual(["first", "last", "guarded"]);
+    }).pipe(Effect.provide(TestClock.layer())),
+  );
+
   it.effect.each(["raw", "close", "deadline"] as const)(
     "holds a new shell's overlong command until its terminal leaves canonical mode (%s)",
     (outcome) =>
@@ -1168,7 +1244,7 @@ it.layer(
       }).pipe(Effect.provide([TestClock.layer(), layerWithHostPlatform("linux")])),
   );
 
-  it.effect.each(["raw", "deadline", "close", "interrupt"] as const)(
+  it.effect.each(["raw", "deadline", "close", "interrupt", "denied"] as const)(
     "keeps Enter behind a held overlong line that has no newline yet (%s)",
     (outcome) =>
       Effect.gen(function* () {
@@ -1190,12 +1266,16 @@ it.layer(
         const line = `echo ${"x".repeat(5_000)}`;
 
         yield* manager.write({ ...target, data: "y\r" });
-        const pasted = yield* manager
-          .write({ ...target, data: line })
-          .pipe(Effect.forkScoped({ startImmediately: true }));
-        const enter = yield* manager
-          .write({ ...target, data: "\r" })
-          .pipe(Effect.forkScoped({ startImmediately: true }));
+        const pasted = yield* (
+          outcome === "denied"
+            ? manager.writeAuthorized({ ...target, data: line }, Effect.succeed(false))
+            : manager.write({ ...target, data: line })
+        ).pipe(Effect.forkScoped({ startImmediately: true }));
+        const enter = yield* (
+          outcome === "denied"
+            ? manager.writeAuthorized({ ...target, data: "\r" }, Effect.succeed(true))
+            : manager.write({ ...target, data: "\r" })
+        ).pipe(Effect.forkScoped({ startImmediately: true }));
         yield* answerProbe(true);
         expect(process.writes).toEqual(["y\r"]);
 
@@ -1223,8 +1303,14 @@ it.layer(
         process.emitData("$ ");
         yield* TestClock.adjust("250 millis");
         yield* answerProbe(false);
-        yield* Fiber.join(pasted);
-        yield* Fiber.join(enter);
+        const pastedResult = yield* Fiber.join(pasted);
+        const enterResult = yield* Fiber.join(enter);
+        if (outcome === "denied") {
+          expect(pastedResult).toBe(false);
+          expect(enterResult).toBe(false);
+          expect(process.writes).toEqual(["y\r"]);
+          return;
+        }
         expect(process.writes).toEqual(["y\r", line, "\r"]);
       }).pipe(Effect.provide([TestClock.layer(), layerWithHostPlatform("linux")])),
   );
@@ -2029,6 +2115,37 @@ it.layer(
         expect(yield* Fiber.join(done)).toMatchObject({ exitCode: 0 });
         expect(shell.killed).toBe(true);
       }).pipe(Effect.provide(TestClock.layer())),
+  );
+
+  it.effect("does not start a trace span for each output chunk", () =>
+    Effect.gen(function* () {
+      let spans = 0;
+      const tracer = Tracer.make({
+        span(options) {
+          spans++;
+          return new Tracer.NativeSpan(options);
+        },
+      });
+      const { manager, ptyAdapter } = yield* createManager(5, { processKillGraceMs: 0 }).pipe(
+        Effect.provideService(Tracer.Tracer, tracer),
+      );
+      const outputs = yield* Queue.unbounded<void>();
+      const unsubscribe = yield* manager.subscribe((event) =>
+        event.type === "output" ? Queue.offer(outputs, undefined).pipe(Effect.asVoid) : Effect.void,
+      );
+      yield* Effect.addFinalizer(() => Effect.sync(unsubscribe));
+      yield* manager.open(openInput());
+      const process = ptyAdapter.processes[0]!;
+
+      const chunks = 50;
+      const before = spans;
+      for (let index = 0; index < chunks; index++) {
+        process.emitData(`line ${index}\n`);
+        yield* Queue.take(outputs);
+      }
+
+      expect(spans - before).toBeLessThan(chunks);
+    }).pipe(Effect.provide(TestClock.layer())),
   );
 
   it.effect("caps incrementally appended history without losing partial or empty lines", () =>

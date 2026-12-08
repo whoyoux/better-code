@@ -1,6 +1,7 @@
 import { SourceControlProviderKind } from "@better-code/contracts";
 import {
   GitCommandError,
+  IssueOperationError,
   ProjectId,
   type PullRequestCheck,
   type PullRequestComment,
@@ -1743,9 +1744,9 @@ describe("pull request panel context beside a thread", () => {
 
   it("recognizes an unsynced manual link, and matches host and repository case-insensitively", () => {
     const thread = { projectId: "proj-a", pullRequests: [link(7, { host: "GitHub.com" })] };
-    expect(
-      pullRequestPanelContext(thread, surface(7, { repository: "AcmeCorp/BetterCode" })),
-    ).toBe("thread");
+    expect(pullRequestPanelContext(thread, surface(7, { repository: "AcmeCorp/BetterCode" }))).toBe(
+      "thread",
+    );
     expect(pullRequestPanelContext(thread, surface(7, { host: undefined }))).toBe("thread");
     expect(pullRequestPanelContext(thread, surface(7, { host: "gitlab.com" }))).toBe("page");
   });
@@ -2205,6 +2206,14 @@ describe("readableFailure", () => {
     expect(readableFailure(new Error("Branch is protected."), "Try again.")).toBe(
       "Branch is protected.",
     );
+  });
+
+  it("strips an issue operation's prefix like a pull request's", () => {
+    const failure = (detail: string) => new IssueOperationError({ operation: "comment", detail });
+    expect(readableFailure(failure("Comments are locked."), "Try again.")).toBe(
+      "Comments are locked.",
+    );
+    expect(readableFailure(failure("GitHub CLI failed."), "Try again.")).toBe("Try again.");
   });
 });
 

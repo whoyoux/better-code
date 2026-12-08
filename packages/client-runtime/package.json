@@ -630,6 +630,18 @@
     "./pull-request-references": {
       "types": "./src/pullRequestReferences.ts",
       "default": "./src/pullRequestReferences.ts"
+    },
+    "./search-query-history": {
+      "types": "./src/searchQueryHistory.ts",
+      "default": "./src/searchQueryHistory.ts"
+    },
+    "./pull-request-agent-tasks": {
+      "types": "./src/pullRequestAgentTasks.ts",
+      "import": "./src/pullRequestAgentTasks.ts"
+    },
+    "./navigation-entries": {
+      "types": "./src/navigationEntries.ts",
+      "import": "./src/navigationEntries.ts"
     }
   },
   "scripts": {

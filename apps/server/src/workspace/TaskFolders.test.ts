@@ -596,6 +596,61 @@ it.live("adopts the checkouts a project's own layout command makes, and runs its
   ),
 );
 
+it.live("adopts and restores symlinked layout worktrees with relative Git paths", (ctx) =>
+  withState((state) =>
+    Effect.gen(function* () {
+      const { fileSystem, path, tmp, run, repository } = yield* fixture;
+      const [, major = 0, minor = 0] = (
+        /(\d+)\.(\d+)/u.exec(yield* run(tmp, "--version")) ?? []
+      ).map(Number);
+      if (major < 2 || (major === 2 && minor < 48))
+        return ctx.skip("Needs Git 2.48 or later for relative worktree paths.");
+
+      const project = yield* repository("project");
+      yield* run(project, "config", "worktree.useRelativePaths", "true");
+      yield* run(project, "branch", "feature");
+      const checkout = path.join(tmp, "wt");
+      yield* fileSystem.writeFileString(
+        path.join(project, "layout.cjs"),
+        `const { execFileSync } = require("node:child_process");
+const { rmdirSync, symlinkSync } = require("node:fs");
+const { T3_WORKTREE_PROJECT_PATH: folder, T3_WORKTREE_BRANCH: branch } = process.env;
+const checkout = ${JSON.stringify(checkout)};
+execFileSync("git", ["worktree", "add", "-q", checkout, branch]);
+rmdirSync(folder);
+symlinkSync(checkout, folder, process.platform === "win32" ? "junction" : "dir");`,
+      );
+      yield* fileSystem.writeFileString(
+        path.join(project, "bettercode.json"),
+        JSON.stringify({ worktreeLayout: { create: "node layout.cjs" } }),
+      );
+      state.workspaceRoot = project;
+      yield* approveLayoutCommands;
+
+      const { taskFolder } = yield* create("feature");
+      assert.isTrue(taskFolder.projectIsWorktree);
+      const adminDir = yield* run(taskFolder.projectPath, "rev-parse", "--absolute-git-dir");
+      const backlink = (yield* fileSystem.readFileString(path.join(adminDir, "gitdir"))).trim();
+      assert.isFalse(path.isAbsolute(backlink));
+
+      const taskFolders = yield* TaskFolders.TaskFolders;
+      const { kept } = yield* taskFolders.remove({
+        root: taskFolder.root,
+        force: false,
+        forget: false,
+        projectCommands: "permitted",
+      });
+      assert.deepEqual(kept, []);
+      yield* taskFolders.restore({
+        taskFolder,
+        branch: "feature",
+        projectCommands: "permitted",
+        recreate: () => Effect.die("the layout command restores the worktree"),
+      });
+    }),
+  ),
+);
+
 it.live("keeps a checkout that gained work while its folder's remove command waited its turn", () =>
   withState((state) =>
     Effect.gen(function* () {
@@ -1350,6 +1405,41 @@ it.live("restores a recorded repository the project stopped tracking as its work
         assert.equal(yield* run(worktree, "symbolic-ref", "--short", "HEAD"), "feature");
       }
       assert.isTrue(yield* isLink(path.join(root, "bettercode.json")));
+    }),
+  ),
+);
+
+it.live("reports a nested checkout whose parent folder cannot be made through recreate", () =>
+  withState((state) =>
+    Effect.gen(function* () {
+      const { fileSystem, path, tmp, run, repository } = yield* fixture;
+      const shop = path.join(tmp, "shop");
+      const api = yield* repository("shop/packages/api");
+      state.workspaceRoot = shop;
+      const { taskFolder } = yield* create("feature");
+      const packages = path.join(taskFolder.root, "packages");
+
+      yield* fileSystem.remove(packages, { recursive: true });
+      yield* run(api, "worktree", "prune");
+      yield* fileSystem.writeFileString(packages, "not a folder\n");
+      const failed = yield* (yield* TaskFolders.TaskFolders)
+        .restore({
+          taskFolder,
+          branch: "feature",
+          projectCommands: "permitted",
+          recreate: (checkout) =>
+            run(
+              checkout.repositoryPath,
+              "worktree",
+              "add",
+              "-q",
+              checkout.worktreePath,
+              "feature",
+            ).pipe(Effect.mapError(() => checkout.worktreePath)),
+        })
+        .pipe(Effect.flip);
+
+      assert.equal(failed, path.join(packages, "api"));
     }),
   ),
 );

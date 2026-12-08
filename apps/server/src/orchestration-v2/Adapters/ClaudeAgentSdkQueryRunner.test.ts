@@ -825,7 +825,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("Claude CLI pro
         yield* tracker.refresh;
         yield* tracker.refresh;
         assert.deepStrictEqual(
-          (yield* tracker.leftovers).map((row) => row.pid),
+          (yield* tracker.leftovers).startedSince.map((row) => row.pid),
           [1300],
         );
       });
@@ -847,7 +847,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("Claude CLI pro
     return Effect.gen(function* () {
       yield* tracker.refresh;
       yield* tracker.refresh;
-      assert.deepStrictEqual(yield* tracker.leftovers, []);
+      assert.deepStrictEqual(yield* tracker.leftovers, { tracked: [], startedSince: [] });
     });
   });
 
@@ -884,7 +884,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("Claude CLI pro
         yield* Fiber.join(newer);
         read = Effect.succeed([processRow(1200, 1, 1), processRow(1300, 1, 2)]);
         assert.deepStrictEqual(
-          (yield* tracker.leftovers).map((row) => row.pid).toSorted(byNumber),
+          (yield* tracker.leftovers).startedSince.map((row) => row.pid).toSorted(byNumber),
           [1200, 1300],
         );
       });
@@ -1331,7 +1331,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("Claude CLI pro
       const cli = fakeClaudeCli(
         [
           'dir=$(dirname "$0")',
-          `printf '%s' "$${PortScanner.AGENT_THREAD_ENV}" > "$dir/thread"`,
+          `printf '%s %s' "$${PortScanner.AGENT_THREAD_ENV}" "$CLAUDE_CODE_TASK_LIST_ID" > "$dir/thread"`,
           "cat > /dev/null",
         ].join("\n"),
       );
@@ -1348,7 +1348,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("Claude CLI pro
       });
 
       const session = yield* openFakeCli(cli);
-      assert.equal(yield* Effect.promise(() => threadRead), "thread-fake-cli");
+      assert.equal(yield* Effect.promise(() => threadRead), "thread-fake-cli thread-fake-cli");
       assert.equal(runningAgents, 1);
       yield* session.close;
       yield* Effect.promise(() => agentReleased);

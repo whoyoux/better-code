@@ -112,7 +112,14 @@ describe("composerSubmissionIntentForKey", () => {
     isSoftwareKeyboardOpen: false,
     isDraftThread: false,
   };
-  const enter = { key: "Enter", metaKey: false, ctrlKey: false, altKey: false, shiftKey: false };
+  const enter = {
+    key: "Enter",
+    code: "Enter",
+    metaKey: false,
+    ctrlKey: false,
+    altKey: false,
+    shiftKey: false,
+  };
 
   it.each([
     ["enter", "one line", false, "foreground"],
@@ -269,11 +276,41 @@ describe("composerSubmissionIntentForKey", () => {
 
   it.each([
     { isSoftwareKeyboardOpen: true },
+    { event: { ...enter, code: "" } },
     { event: { ...enter, isComposing: true } },
     { event: { ...enter, keyCode: 229 } },
     { event: { ...enter, repeat: true } },
   ])("does not submit with %j", (override) => {
     expect(composerSubmissionIntentForKey({ ...input, event: enter, ...override })).toBeNull();
+  });
+
+  it("falls through Ctrl+Enter to foreground submit when no queued message intercepted it", () => {
+    const cases = [
+      ["MacIntel", { composerEmpty: false }, "enter", "hello", { ctrlKey: true }, "foreground"],
+      ["MacIntel", { composerEmpty: false }, "mod-enter", "hello", { ctrlKey: true }, "foreground"],
+      ["Linux", { composerEmpty: true }, "mod-enter", "", { ctrlKey: true }, "foreground"],
+      [
+        "MacIntel",
+        { composerEmpty: true },
+        "enter",
+        "hello",
+        { metaKey: true, shiftKey: true },
+        null,
+      ],
+      ["Linux", { composerEmpty: true }, "enter", "hello", { ctrlKey: true, shiftKey: true }, null],
+    ] as const;
+    for (const [platform, context, sendShortcut, prompt, mods, expected] of cases) {
+      expect(
+        composerSubmissionIntentForKey({
+          ...input,
+          platform,
+          context,
+          sendShortcut,
+          prompt,
+          event: { ...enter, ...mods },
+        }),
+      ).toBe(expected);
+    }
   });
 });
 

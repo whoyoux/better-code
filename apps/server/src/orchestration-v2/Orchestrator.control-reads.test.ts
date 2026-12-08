@@ -840,7 +840,13 @@ it.effect(
             updatedAt: now,
             type: "user_input_request",
             requestId,
-            questions: [],
+            // "invalid" keeps the value checks below from failing on the key instead.
+            questions: ["text", "list", "codex", "invalid"].map((id) => ({
+              id,
+              header: id,
+              question: id,
+              options: [],
+            })),
           },
         });
         const answers = { text: "Blue", list: ["Red"], codex: { answers: ["Green"] } };
@@ -2852,7 +2858,7 @@ it.effect("a user message dispatched first stays run 1 when its lineage read is 
   }).pipe(Effect.provide(layerGatedLineageRead));
 });
 
-it.effect("queued-message commands read a long thread's history without walking all of it", () =>
+const checkQueueAndStopReads = (type: "thread.stop" | "run.interrupt") =>
   Effect.gen(function* () {
     const orchestrator = yield* Orchestrator.OrchestratorV2;
     const projections = yield* ProjectionStore.ProjectionStoreV2;
@@ -3037,7 +3043,9 @@ it.effect("queued-message commands read a long thread's history without walking 
         });
       }
     }
-    const activeRun = (yield* projections.getThreadProjection(threadId)).runs.at(-1)!;
+    const { runs } = yield* projections.getThreadRecords(threadId, ["runs"]);
+    const activeRun = runs.at(-1)!;
+    const oldRun = runs[0]!;
     // Stop needs a live provider turn to interrupt.
     yield* projections.apply({
       id: EventId.make("event:long-history-reads:active-turn"),
@@ -3059,11 +3067,19 @@ it.effect("queued-message commands read a long thread's history without walking 
     });
 
     const statements: Array<ReturnType<Statement.Statement<unknown>["compile"]>> = [];
+    const stopReads: typeof statements = [];
     const observe: Statement.Transformer = (statement) => {
       const compiled = statement.compile();
       // Row reads and the message-ordering pass; a MAX(ordinal) probe reads one index entry.
       if (/_(nodes|turn_items)\b/.test(compiled[0]) && /payload_json|GROUP BY/.test(compiled[0])) {
         statements.push(compiled);
+      }
+      if (
+        /^\s*SELECT payload_json\s+FROM orchestration_v2_projection_(runs|messages)\b/.test(
+          compiled[0],
+        )
+      ) {
+        stopReads.push(compiled);
       }
       return Effect.succeed(statement);
     };
@@ -3074,8 +3090,7 @@ it.effect("queued-message commands read a long thread's history without walking 
         for (const { detail } of plan) {
           // A history-sized read: an ordering pass over every message item for a narrowed
           // message read, or a node/turn-item row search bounded by nothing but the thread.
-          // Walking only a covering index's ids reads no payloads. Stop still loads every
-          // message, so its ordering pass is no larger than that read.
+          // Walking only a covering index's ids reads no payloads.
           if (
             (detail.includes("TEMP B-TREE FOR GROUP BY") && query.includes("json_each")) ||
             (/^SEARCH .*(node|turn_item).* \(thread_id=\?\)$/.test(detail) &&
@@ -3135,15 +3150,29 @@ it.effect("queued-message commands read a long thread's history without walking 
       }),
     );
     walks.push(...(yield* historyWalks("queued-run.cancel")));
-    yield* observed(
-      orchestrator.dispatch({
-        type: "run.interrupt",
-        commandId: CommandId.make("interrupt:long-history-reads"),
-        threadId,
-        runId: activeRun.id,
-      }),
+    stopReads.length = 0;
+    const commandId = CommandId.make(`${type}:long-history-reads`);
+    const result = yield* observed(
+      orchestrator.dispatch(
+        type === "thread.stop"
+          ? { type, commandId, threadId }
+          : { type, commandId, threadId, runId: activeRun.id, holdQueue: true },
+      ),
     );
-    walks.push(...(yield* historyWalks("run.interrupt")));
+    assert.isTrue(
+      result.storedEvents.some(
+        ({ event }) =>
+          event.type === "turn-item.updated" && event.payload.type === "run_interrupt_request",
+      ),
+    );
+    for (const [query, params] of stopReads) {
+      const rows = yield* sql.unsafe<{ payload_json: string }>(query, params);
+      for (const row of rows) {
+        const payload = JSON.parse(row.payload_json);
+        assert.notInclude([oldRun.id, oldRun.userMessageId], payload.id, type);
+      }
+    }
+    walks.push(...(yield* historyWalks(type)));
 
     const after = yield* projections.getThreadProjection(threadId);
     assert.deepEqual(
@@ -3162,7 +3191,11 @@ it.effect("queued-message commands read a long thread's history without walking 
       [providerThreadId],
     );
     assert.deepEqual(walks, [], walks.join("\n"));
-  }).pipe(Effect.provide(layerTest)),
+  }).pipe(Effect.provide(layerTest));
+
+it.effect.each(["thread.stop", "run.interrupt"] as const)(
+  "queue commands and %s do not walk a long thread's history",
+  checkQueueAndStopReads,
 );
 
 it.effect("a running provider-turn update reads only the thread's queued and running runs", () =>
@@ -3659,4 +3692,139 @@ it.effect("a message waits for the worktree a launch is still preparing", () =>
     assert.equal(projection.thread.worktreePath, "/repo-worktrees/better-send-before-bind");
     assert.lengthOf(projection.runs, 1);
   }).pipe(Effect.provide(Layer.mergeAll(layerTest, WorktreeSetupTracker.layer))),
+);
+
+it.effect("refuses a live question answer keyed by an unknown question id", () =>
+  Effect.gen(function* () {
+    const orchestrator = yield* Orchestrator.OrchestratorV2;
+    const projections = yield* ProjectionStore.ProjectionStoreV2;
+    const outbox = yield* EffectOutbox.EffectOutboxV2;
+    const threadId = ThreadId.make("thread:unknown-answer-key");
+    const sessionId = ProviderSessionId.make("session:unknown-answer-key");
+    const requestId = RuntimeRequestId.make("request:unknown-answer-key");
+    const nodeId = NodeId.make("node:unknown-answer-key");
+    const questionId = "To test the fix live, I need to restart Helium. Should I restart Helium?";
+    const now = yield* DateTime.now;
+    yield* orchestrator.dispatch({
+      type: "thread.create",
+      commandId: CommandId.make("create-unknown-answer-key"),
+      threadId,
+      projectId: ProjectId.make("project:unknown-answer-key"),
+      title: "Unknown answer key",
+      modelSelection,
+      runtimeMode: "full-access",
+      interactionMode: "default",
+      branch: null,
+      worktreePath: null,
+      createdBy: "user",
+      creationSource: "web",
+    });
+    yield* projections.apply({
+      id: EventId.make("unknown-answer-key:session"),
+      type: "provider-session.attached",
+      threadId,
+      occurredAt: now,
+      payload: {
+        id: sessionId,
+        driver: adapter.driver,
+        providerInstanceId: instanceId,
+        status: "ready",
+        cwd: "/repo",
+        model: modelSelection.model,
+        capabilities: CodexProviderCapabilitiesV2,
+        createdAt: now,
+        updatedAt: now,
+        lastError: null,
+      },
+    });
+    yield* projections.apply({
+      id: EventId.make("unknown-answer-key:request"),
+      type: "runtime-request.updated",
+      threadId,
+      occurredAt: now,
+      payload: {
+        id: requestId,
+        nodeId,
+        providerTurnId: null,
+        nativeRequestRef: null,
+        kind: "user_input",
+        status: "pending",
+        responseCapability: { type: "live", providerSessionId: sessionId },
+        createdAt: now,
+        resolvedAt: null,
+      },
+    });
+    yield* projections.apply({
+      id: EventId.make("unknown-answer-key:node"),
+      type: "node.updated",
+      threadId,
+      occurredAt: now,
+      payload: {
+        id: nodeId,
+        threadId,
+        runId: null,
+        parentNodeId: null,
+        rootNodeId: nodeId,
+        kind: "user_input_request",
+        status: "waiting",
+        countsForRun: false,
+        providerThreadId: null,
+        providerTurnId: null,
+        nativeItemRef: null,
+        runtimeRequestId: requestId,
+        checkpointScopeId: null,
+        startedAt: now,
+        completedAt: null,
+      },
+    });
+    yield* projections.apply({
+      id: EventId.make("unknown-answer-key:item"),
+      type: "turn-item.updated",
+      threadId,
+      occurredAt: now,
+      payload: {
+        id: TurnItemId.make("item:unknown-answer-key"),
+        threadId,
+        runId: null,
+        nodeId,
+        providerThreadId: null,
+        providerTurnId: null,
+        nativeItemRef: null,
+        parentItemId: null,
+        ordinal: 1,
+        status: "waiting",
+        title: null,
+        startedAt: now,
+        completedAt: null,
+        updatedAt: now,
+        type: "user_input_request",
+        requestId,
+        questions: [
+          {
+            id: questionId,
+            header: "Helium",
+            question: questionId,
+            options: [
+              { label: "Continue", description: "Continue" },
+              { label: "Stop", description: "Stop" },
+            ],
+            multiSelect: false,
+          },
+        ],
+      },
+    });
+    const commandId = CommandId.make("respond-unknown-answer-key");
+    const result = yield* orchestrator
+      .dispatch({
+        type: "runtime-request.respond",
+        commandId,
+        threadId,
+        requestId,
+        answers: { [`"${questionId}"`]: "Continue" },
+      })
+      .pipe(Effect.result);
+    assert.isTrue(Result.isFailure(result));
+    assert.equal((yield* projections.getRuntimeRequest(threadId, requestId))?.status, "pending");
+    assert.deepEqual(yield* outbox.listByCommandId(commandId), []);
+  }).pipe(Effect.provide(layerTest)),
 );

@@ -30,6 +30,7 @@ import type {
   ContextWindowSnapshot,
   ThreadProviderCost,
 } from "@better-code/client-runtime/state/context-window";
+import { useFormattingLocale } from "../../i18n/I18nProvider";
 import { formatContextWindowTokens } from "../../lib/contextWindow";
 import { cn } from "../../lib/utils";
 import { formatUpcomingTimestamp } from "../../timestampFormat";
@@ -308,7 +309,8 @@ function ContextRow({ usage }: { readonly usage: ContextWindowSnapshot }) {
   const gt = useGT();
   const m = useMessages();
   const locale = useLocale();
-  const usedTokens = formatContextWindowTokens(usage.usedTokens);
+  const formattingLocale = useFormattingLocale();
+  const usedTokens = formatContextWindowTokens(usage.usedTokens, formattingLocale);
   return (
     <UsageRow
       label={gt({ context: "context window row label" })`Context`}
@@ -317,7 +319,9 @@ function ContextRow({ usage }: { readonly usage: ContextWindowSnapshot }) {
       tick={tick}
       muted
       value={
-        maxTokens !== null ? `${usedTokens} / ${formatContextWindowTokens(maxTokens)}` : usedTokens
+        maxTokens !== null
+          ? `${usedTokens} / ${formatContextWindowTokens(maxTokens, formattingLocale)}`
+          : usedTokens
       }
       ariaValue={used !== null ? gt`${{ used }}% used` : gt`${{ usedTokens }} tokens used`}
       tooltip={

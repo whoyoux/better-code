@@ -131,12 +131,12 @@ function ModelDialogOnUsage({ input }: { readonly input: UsageSummaryInput }) {
 }
 
 describe("UsageModelDialog", () => {
-  it("exposes each stat as its own label and value to screen readers", async () => {
+  it("shows the Kilo model vendor, shortened name, and accessible cost stats", async () => {
     await using _screen = await render(
       <UsageModelDialog
         model={{
-          model: "claude-sonnet-4-5",
-          provider: "claude",
+          model: "Kilo Gateway/kilo/~deepseek/deepseek-v4-pro",
+          provider: "kilo",
           costUsd: 2,
           totalTokens: 1_000_000,
           tokens: {
@@ -168,6 +168,10 @@ describe("UsageModelDialog", () => {
     );
 
     const dialog = page.getByRole("dialog");
+    await expect
+      .element(dialog.getByRole("heading", { name: "deepseek/deepseek-v4-pro" }))
+      .toBeVisible();
+    expect(dialog.element().querySelector('[data-kilo-model-vendor="deepseek"]')).not.toBeNull();
     for (const [label, value] of [
       ["Cost", "$2.00"],
       ["Tokens", "1M"],

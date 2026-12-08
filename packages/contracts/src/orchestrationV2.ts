@@ -2364,6 +2364,8 @@ export const OrchestrationV2ThreadShell = Schema.Struct({
   pendingBackgroundTasks: Schema.optional(Schema.Array(OrchestrationV2PendingBackgroundTask)).pipe(
     Schema.withDecodingDefault(Effect.succeed([])),
   ),
+  /** Active subagents currently running on this thread, including during an active run. Absent when 0 with no pending subagent tasks, or from older servers. */
+  runningSubagentCount: Schema.optional(NonNegativeInt),
   providerInstanceHistory: Schema.optional(Schema.Array(ProviderInstanceId)).pipe(
     Schema.withDecodingDefault(Effect.succeed([])),
   ),
@@ -4137,6 +4139,8 @@ export const OrchestrationV2SubscribeThreadInput = Schema.Struct({
   /** The client restores `*Omitted` bodies from records it already holds. */
   acceptDedupedBodies: Schema.optionalKey(Schema.Boolean),
   acceptCompactIds: Schema.optionalKey(Schema.Boolean),
+  /** The client applies incremental text-delta items for streaming text, reasoning, and plans. */
+  acceptTextDeltas: Schema.optionalKey(Schema.Boolean),
 });
 export type OrchestrationV2SubscribeThreadInput = typeof OrchestrationV2SubscribeThreadInput.Type;
 
@@ -4244,6 +4248,45 @@ const OrchestrationV2UnknownThreadStreamEvent = Schema.Struct({
   ),
 );
 
+const OrchestrationV2ThreadTextDelta = Schema.Union([
+  Schema.Struct({
+    kind: Schema.Literal("text-delta"),
+    sequence: NonNegativeInt,
+    target: Schema.Literal("message"),
+    id: MessageId,
+    mirrorItemId: Schema.optionalKey(TurnItemId),
+    offset: NonNegativeInt,
+    chunk: Schema.String,
+    occurredAt: Schema.DateTimeUtc,
+    updatedAt: Schema.optionalKey(Schema.DateTimeUtc),
+    mirrorUpdatedAt: Schema.optionalKey(Schema.DateTimeUtc),
+    done: Schema.optionalKey(Schema.Literal(true)),
+  }),
+  Schema.Struct({
+    kind: Schema.Literal("text-delta"),
+    sequence: NonNegativeInt,
+    target: Schema.Literal("turn-item"),
+    id: TurnItemId,
+    offset: NonNegativeInt,
+    chunk: Schema.String,
+    occurredAt: Schema.DateTimeUtc,
+    updatedAt: Schema.optionalKey(Schema.DateTimeUtc),
+    done: Schema.optionalKey(Schema.Literal(true)),
+  }),
+  Schema.Struct({
+    kind: Schema.Literal("text-delta"),
+    sequence: NonNegativeInt,
+    target: Schema.Literal("plan"),
+    id: PlanId,
+    mirrorItemId: Schema.optionalKey(TurnItemId),
+    offset: NonNegativeInt,
+    chunk: Schema.String,
+    occurredAt: Schema.DateTimeUtc,
+    mirrorUpdatedAt: Schema.optionalKey(Schema.DateTimeUtc),
+  }),
+]);
+export type OrchestrationV2ThreadTextDelta = typeof OrchestrationV2ThreadTextDelta.Type;
+
 export const OrchestrationV2ThreadStreamItem = withRecordIdTable(
   Schema.Union([
     Schema.Struct({
@@ -4264,6 +4307,7 @@ export const OrchestrationV2ThreadStreamItem = withRecordIdTable(
       sequence: NonNegativeInt,
       event: OrchestrationV2DomainEvent,
     }),
+    ...OrchestrationV2ThreadTextDelta.members,
     OrchestrationV2UnknownThreadStreamEvent,
   ]),
   (item) => (item.kind === "snapshot" ? "projection" : undefined),
@@ -4305,6 +4349,8 @@ export class OrchestrationV2ThreadLaunchError extends Schema.TaggedError<Orchest
     projectId: ProjectId,
     message: Schema.String,
     cause: Schema.optional(Schema.Defect()),
+    // Nothing was created: the requested thread id belongs to another thread, so retry with a new one.
+    threadIdTaken: Schema.optional(Schema.Literal(true)),
   },
 ) {}
 

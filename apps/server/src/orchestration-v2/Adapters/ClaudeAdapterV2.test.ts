@@ -14,6 +14,7 @@ import type {
   SDKMessage,
   SDKResultMessage,
   SDKUserMessage,
+  SessionCronSummary,
   SpawnedProcess,
   SpawnOptions,
 } from "@anthropic-ai/claude-agent-sdk";
@@ -9177,6 +9178,63 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       ),
   );
 
+  // regression: #40477 a changed repository list was refused as a model or setting change.
+  it.effect(
+    "keeps a process running a background shell when the project's repositories change",
+    () =>
+      Effect.gen(function* () {
+        const harness = yield* makeWakeHarness;
+        const now = yield* DateTime.now;
+        const turn = (
+          ordinal: number,
+          workspace?: ProviderAdapter.ProviderAdapterV2RuntimePolicy["workspace"],
+        ) =>
+          makeClaudeTestTurnInput({
+            threadId: harness.threadId,
+            providerThread: harness.providerThread,
+            now,
+            attemptId: RunAttemptId.make(`attempt-workspace-background:${ordinal}`),
+            text: `Request ${ordinal}`,
+            attachments: [],
+            providerTurnOrdinal: ordinal,
+            runtimePolicy: ProviderAdapter.ProviderAdapterV2RuntimePolicy.make({
+              ...CLAUDE_TEST_RUNTIME_POLICY,
+              ...(workspace === undefined ? {} : { workspace }),
+            }),
+          });
+        yield* harness.runtime.startTurn(
+          turn(1, {
+            folders: [{ name: "foo", path: "/workspace/vendor/foo", isGitRepository: true }],
+            extraRoots: [],
+          }),
+        );
+        const originalOptions = harness.getOpenedOptions();
+        yield* harness.offerAndWait(wakeTaskStarted);
+        yield* harness.offerAndWait(turnOneResult);
+        yield* Queue.take(harness.terminalReceipts);
+        assert.isTrue(yield* harness.hasPendingBackgroundWork);
+
+        // bettercode.json now ignores vendor/foo, so discovery returns no folders.
+        const sent = yield* harness.runtime.startTurn(turn(2)).pipe(Effect.result);
+        assert.notInstanceOf(
+          sent._tag === "Failure" ? sent.failure.cause : undefined,
+          ClaudeAdapterV2.ClaudeBackgroundWorkBlocksQueryReplacementError,
+        );
+        assert.equal(sent._tag, "Success");
+        assert.strictEqual(harness.getOpenedOptions(), originalOptions);
+        assert.lengthOf(harness.offeredMessages, 2);
+      }).pipe(
+        Effect.provide(
+          Layer.mergeAll(
+            IdAllocator.layer,
+            McpProviderSessions.layer,
+            NodeServices.layer,
+            NodeCrypto.layer,
+          ),
+        ),
+      ),
+  );
+
   // regression: #34549 a model change sent with a steer was shown but never applied to the turn.
   it.effect("applies a model change sent with a steer to the running turn", () =>
     Effect.gen(function* () {
@@ -14151,7 +14209,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       let sequence = 600;
       let turn = 0;
       const nextUuid = () => `00000000-0000-4000-8000-${String(++sequence).padStart(12, "0")}`;
-      const startTurn = Effect.fnUntraced(function* () {
+      const startTurn = Effect.fnUntraced(function* (resumed?: boolean) {
         turn++;
         yield* harness.runtime.startTurn(
           makeClaudeTestTurnInput({
@@ -14160,6 +14218,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
             now: yield* DateTime.now,
             attemptId: RunAttemptId.make(`attempt-claude-task-tools-${turn}`),
             providerTurnOrdinal: turn,
+            ...(resumed === undefined ? {} : { nativeThreadHasTurns: resumed }),
             text: "Update the task list.",
             attachments: [],
           }),
@@ -14198,7 +14257,15 @@ describe("ClaudeAdapterV2 background wake turns", () => {
             session_id: WAKE_NATIVE_SESSION,
           }),
         );
-      return { configDir, startTurn, call, launchSubagent, finishTurn, plans };
+      return {
+        configDir,
+        threadId: harness.threadId,
+        startTurn,
+        call,
+        launchSubagent,
+        finishTurn,
+        plans,
+      };
     });
 
   const makeTaskToolHarness = makeTaskToolHarnessWithOptions();
@@ -14376,7 +14443,14 @@ describe("ClaudeAdapterV2 background wake turns", () => {
     {
       tool: updateTask({ taskId: "2", status: "completed" }),
       listId: undefined,
-      directory: WAKE_NATIVE_SESSION,
+      store: "thread",
+      status: "completed",
+    },
+    {
+      // Written before Better launched Claude with the thread as its task list.
+      tool: updateTask({ taskId: "2", status: "completed" }),
+      listId: undefined,
+      store: "session",
       status: "completed",
     },
     {
@@ -14386,12 +14460,12 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       status: "pending",
     },
   ] as const)(
-    "recovers persisted tasks on the first $tool.name after restart",
-    ({ tool, listId, directory, status }) =>
+    "recovers persisted tasks from the $store store on the first $tool.name after restart",
+    ({ tool, listId, store, status }) =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const harness = yield* makeTaskToolHarnessWithOptions({ CLAUDE_CODE_TASK_LIST_ID: listId });
-        const tasksDir = `${harness.configDir}/tasks/${directory}`;
+        const tasksDir = `${harness.configDir}/tasks/${store === "thread" ? harness.threadId : WAKE_NATIVE_SESSION}`;
         yield* fs.makeDirectory(tasksDir, { recursive: true });
         // The native tool has already written its result before emitting the SDK frame.
         for (const task of [
@@ -14407,7 +14481,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         yield* fs.writeFileString(`${tasksDir}/4.json`, "{");
         yield* fs.makeDirectory(`${tasksDir}/5.json`);
 
-        yield* harness.startTurn();
+        yield* harness.startTurn(true);
         yield* harness.call(tool);
         assert.equal((yield* harness.finishTurn()).status, "completed");
         assert.deepEqual(
@@ -15964,6 +16038,68 @@ describe("ClaudeAdapterV2 background wake turns", () => {
     yield* Queue.offer(harness.sdkMessages, result);
     yield* harness.awaitTerminal(1);
   });
+
+  // CronCreate and /loop jobs live only in the Claude process, which the SDK
+  // reports only through the Stop hook's session_crons.
+  it.effect("a pending session cron keeps the idle Claude session from being released", () =>
+    Effect.gen(function* () {
+      const harness = yield* makeWakeHarness;
+      const now = yield* DateTime.now;
+      yield* harness.runtime.startTurn(
+        makeClaudeTestTurnInput({
+          threadId: harness.threadId,
+          providerThread: harness.providerThread,
+          now,
+          attemptId: RunAttemptId.make("attempt-claude-session-cron-1"),
+          text: "Run this at 00:13.",
+          attachments: [],
+        }),
+      );
+      const cron: SessionCronSummary = {
+        id: "35f28405",
+        schedule: "13 0 * * *",
+        recurring: false,
+        prompt: "Start the overnight task.",
+      };
+      yield* Effect.promise(() =>
+        Promise.all(
+          (harness.getOpenedOptions()?.hooks?.Stop ?? []).flatMap((matcher) =>
+            matcher.hooks.map((hook) =>
+              hook(
+                {
+                  hook_event_name: "Stop",
+                  session_id: WAKE_NATIVE_SESSION,
+                  transcript_path: "/tmp/transcript.jsonl",
+                  cwd: "/tmp",
+                  stop_hook_active: false,
+                  session_crons: [cron],
+                },
+                undefined,
+                { signal: new AbortController().signal },
+              ),
+            ),
+          ),
+        ),
+      );
+      yield* harness.offerAndWait(
+        makeResultFrame({ uuid: "00000000-0000-4000-8000-000000013439", result: "Scheduled." }),
+      );
+      yield* harness.awaitTerminal(1);
+      assert.isTrue(
+        yield* harness.hasPendingBackgroundWork,
+        "a session cron that has not fired must keep the session from being released",
+      );
+    }).pipe(
+      Effect.provide(
+        Layer.mergeAll(
+          IdAllocator.layer,
+          McpProviderSessions.layer,
+          NodeServices.layer,
+          NodeCrypto.layer,
+        ),
+      ),
+    ),
+  );
 
   const publishedRoster = (harness: Effect.Success<typeof makeWakeHarness>) =>
     providerThreadRosterEvents(harness.events).at(-1)?.providerThread.pendingBackgroundTasks ?? [];
@@ -22022,6 +22158,162 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         finalSubagent?.type === "subagent.updated" && finalSubagent.subagent.status,
         "completed",
       );
+    }).pipe(
+      Effect.provide(
+        Layer.mergeAll(
+          IdAllocator.layer,
+          McpProviderSessions.layer,
+          NodeServices.layer,
+          NodeCrypto.layer,
+        ),
+      ),
+    ),
+  );
+
+  it.effect("drops a subagent's finished background command while the root turn is idle", () =>
+    Effect.gen(function* () {
+      const TASK_ID = "task-sub-owned-bg";
+      const TOOL_USE_ID = "toolu-sub-owned-bg";
+      const BG_BASH = "toolu-sub-owned-bg-bash";
+      const BG_TASK_ID = "sub-owned-shell";
+      const harness = yield* makeWakeHarness;
+      const now = yield* DateTime.now;
+      const latestPending = () =>
+        harness.events
+          .findLast((event) => event.type === "provider_thread.updated")
+          ?.providerThread.pendingBackgroundTasks?.map((task) => task.taskId) ?? [];
+      yield* harness.runtime.startTurn(
+        makeClaudeTestTurnInput({
+          threadId: harness.threadId,
+          providerThread: harness.providerThread,
+          now,
+          attemptId: RunAttemptId.make("attempt-claude-sub-owned-bg-1"),
+          text: "Audit in the background.",
+          attachments: [],
+        }),
+      );
+      for (const frame of [
+        makeSubagentTaskStartedFrame({
+          taskId: TASK_ID,
+          toolUseId: TOOL_USE_ID,
+          uuid: "00000000-0000-4000-8000-000000005031",
+        }),
+        claudeSdkFrame({
+          type: "system",
+          subtype: "background_tasks_changed",
+          tasks: [{ task_id: TASK_ID, task_type: "local_agent", description: "Audit" }],
+          uuid: "00000000-0000-4000-8000-000000005032",
+          session_id: WAKE_NATIVE_SESSION,
+        }),
+        makeResultFrame({
+          uuid: "00000000-0000-4000-8000-000000005033",
+          result: "Auditing in the background.",
+        }),
+      ]) {
+        yield* Queue.offer(harness.sdkMessages, frame);
+      }
+      yield* harness.awaitTerminal(1);
+
+      // While the root is idle, the still-running subagent backgrounds a command.
+      for (const frame of [
+        ...makeSubagentAssistantFrames({
+          parentToolUseId: TOOL_USE_ID,
+          uuid: "00000000-0000-4000-8000-000000005034",
+          bashToolUseId: BG_BASH,
+        }),
+        claudeSdkFrame({
+          type: "system",
+          subtype: "background_tasks_changed",
+          tasks: [
+            { task_id: TASK_ID, task_type: "local_agent", description: "Audit" },
+            {
+              task_id: BG_TASK_ID,
+              task_type: "local_bash",
+              description: "git log -5",
+              parent_task_id: TASK_ID,
+            },
+          ],
+          uuid: "00000000-0000-4000-8000-000000005035",
+          session_id: WAKE_NATIVE_SESSION,
+        }),
+        claudeSdkFrame({
+          type: "system",
+          subtype: "task_started",
+          task_id: BG_TASK_ID,
+          owned_by_subagent: true,
+          tool_use_id: BG_BASH,
+          description: "git log -5",
+          is_backgrounded: true,
+          parent_task_id: TASK_ID,
+          task_type: "local_bash",
+          uuid: "00000000-0000-4000-8000-000000005036",
+          session_id: WAKE_NATIVE_SESSION,
+        }),
+        makeSubagentToolResultFrame({
+          parentToolUseId: TOOL_USE_ID,
+          uuid: "00000000-0000-4000-8000-000000005037",
+          toolUseId: BG_BASH,
+        }),
+      ]) {
+        yield* Queue.offer(harness.sdkMessages, frame);
+      }
+      yield* harness.until(() => latestPending().includes(BG_TASK_ID));
+
+      // The command finishes; its notice goes to the subagent, which keeps running.
+      const publishedBefore = harness.events.filter(
+        (event) => event.type === "provider_thread.updated",
+      ).length;
+      for (const frame of [
+        claudeSdkFrame({
+          type: "system",
+          subtype: "task_updated",
+          task_id: BG_TASK_ID,
+          patch: { status: "completed", end_time: 1 },
+          uuid: "00000000-0000-4000-8000-000000005038",
+          session_id: WAKE_NATIVE_SESSION,
+        }),
+        claudeSdkFrame({
+          type: "system",
+          subtype: "task_notification",
+          task_id: BG_TASK_ID,
+          owned_by_subagent: true,
+          tool_use_id: BG_BASH,
+          status: "completed",
+          output_file: `/tmp/${BG_TASK_ID}.output`,
+          summary: 'Background command "git log -5" completed (exit code 0)',
+          uuid: "00000000-0000-4000-8000-000000005039",
+          session_id: WAKE_NATIVE_SESSION,
+        }),
+        claudeSdkFrame({
+          type: "system",
+          subtype: "background_tasks_changed",
+          tasks: [{ task_id: TASK_ID, task_type: "local_agent", description: "Audit" }],
+          uuid: "00000000-0000-4000-8000-000000005040",
+          session_id: WAKE_NATIVE_SESSION,
+        }),
+        claudeSdkFrame({
+          type: "system",
+          subtype: "task_progress",
+          task_id: TASK_ID,
+          description: "Reading the output",
+          uuid: "00000000-0000-4000-8000-000000005041",
+          session_id: WAKE_NATIVE_SESSION,
+        }),
+      ]) {
+        yield* Queue.offer(harness.sdkMessages, frame);
+      }
+      yield* harness.until(() =>
+        harness.events.some(
+          (event) =>
+            event.type === "subagent.updated" && event.subagent.progress === "Reading the output",
+        ),
+      );
+      assert.isAbove(
+        harness.events.filter((event) => event.type === "provider_thread.updated").length,
+        publishedBefore,
+      );
+
+      assert.notInclude(latestPending(), BG_TASK_ID);
     }).pipe(
       Effect.provide(
         Layer.mergeAll(

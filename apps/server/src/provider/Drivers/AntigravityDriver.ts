@@ -16,10 +16,11 @@ import {
 import type { ProviderMaintenanceManagedAction } from "@better-code/provider-core/server/maintenance";
 import { writeFileStringAtomically } from "@better-code/shared/atomicWrite";
 import * as HostProcess from "@better-code/shared/HostProcess";
-import { resolveSelfInvocation } from "@better-code/shared/nodeRuntime";
 import {
   NodeRuntimeUnavailableError,
   nodeRuntimeUnavailableMessage,
+  resolveNodeExecutable,
+  resolveSelfInvocation,
 } from "@better-code/shared/nodeRuntime";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -61,7 +62,6 @@ import {
   antigravityModelOptions,
   antigravityServesBetterCode,
   antigravitySessionMode,
-  antigravityThinkingConfig,
   makeAntigravityAcpRuntime,
   OPEN_MODEL_ACCESS_RELEASE,
   type AntigravityAcpRuntimeInput,
@@ -197,6 +197,7 @@ export const AntigravityDriver: ProviderDriver<
     accentColor,
     environment,
     enabled,
+    usageAccess = Effect.succeed(false),
     config,
   }) {
     const digest = yield* Digest.Digest;
@@ -658,10 +659,14 @@ export const AntigravityDriver: ProviderDriver<
       // Thinking levels differ per model and are reported only for the selected one.
       const configOptions = started.sessionSetupResult.configOptions ?? [];
       const current = configOptions.find((option) => option.id === "model")?.currentValue;
-      if (antigravityThinkingConfig(configOptions) !== undefined && typeof current === "string") {
-        for (const model of [...antigravityModelOptions(configOptions), { value: current }]) {
+      const otherModels = antigravityModelOptions(configOptions).filter(
+        (model) => model.value !== current,
+      );
+      if (typeof current === "string" && otherModels.length > 0) {
+        for (const model of otherModels) {
           yield* runtime.setModel(model.value).pipe(Effect.ignore);
         }
+        yield* runtime.setModel(current).pipe(Effect.ignore);
       }
       yield* runtime.drainEvents;
     }, Effect.scoped);
@@ -733,6 +738,20 @@ export const AntigravityDriver: ProviderDriver<
           return yield* new AntigravityProbeIncompatibility({ version, detail: refused.detail });
         }
       }
+      // Every session's profile needs Node.js for its browser helper; see prepareAntigravityProfile.
+      yield* resolveNodeExecutable("Antigravity sign-in", processEnvironment).pipe(
+        Effect.provideService(FileSystem.FileSystem, fileSystem),
+        Effect.provideService(Path.Path, path),
+        Effect.mapError(
+          (cause) =>
+            new ProviderSetupError({
+              instanceId,
+              operation: "start",
+              detail: nodeRuntimeUnavailableMessage("Antigravity sign-in"),
+              cause,
+            }),
+        ),
+      );
       return {
         protocolVersion: 1,
         ...(invalidatedVersion === undefined ? {} : { invalidatedVersion }),
@@ -790,6 +809,7 @@ export const AntigravityDriver: ProviderDriver<
       ),
       probe,
       probeUsage: usage.probe,
+      usageAccess,
       clearUsage: usage.clear,
       auth: { type: auth.authMethod, label: antigravityAuthLabel(auth.authMethod) },
       ...(rememberedRuntimeModes ? { rememberedRuntimeModes } : {}),
@@ -891,7 +911,12 @@ export const AntigravityDriver: ProviderDriver<
           ),
       }),
       Effect.tapError((cause) =>
-        isAntigravitySignInRequiredError(cause) ? provider.onAuthRequired : Effect.void,
+        isAntigravitySignInRequiredError(cause)
+          ? provider.onAuthRequired
+          : // The health check reports setup failures too, so re-run it to put this one on the card.
+            cause._tag === "ProviderSetupError"
+            ? provider.snapshot.refresh
+            : Effect.void,
       ),
       Effect.mapError((cause) =>
         cause._tag === "ProviderDriverError"

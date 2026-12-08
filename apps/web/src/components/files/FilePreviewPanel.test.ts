@@ -421,6 +421,10 @@ O, then {\up0 level} again.}
   it.each([
     '<a href="a.xhtml#target"><img src="dot.svg" alt="Opening scene"/></a>',
     '<a href="a.xhtml#target" title="Opening scene"><img src="dot.svg" alt=""/></a>',
+    '<a href="a.xhtml#target" aria-label="Opening scene"><img src="dot.svg" alt=""/></a>',
+    '<a href="a.xhtml#target" aria-label="Opening scene" title="Not the label"><img src="dot.svg" alt=""/></a>',
+    '<a href="a.xhtml#target" aria-label=" Opening   scene ">Not the label</a>',
+    '<a href="a.xhtml#target" aria-label=" ">Opening scene</a>',
     '<a href="a.xhtml#target"><span><img src="dot.svg" alt=" " title="Opening"/></span> scene</a>',
   ])("keeps image-labeled EPUB contents: %s", async (link) => {
     const archive = new JSZip()
@@ -1704,6 +1708,18 @@ Third}`;
     });
   });
 
+  it("keeps ODT footnote citations inline on styled paragraphs", async () => {
+    const archive = new JSZip().file(
+      "content.xml",
+      '<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"><office:automatic-styles><style:style style:name="P1" style:family="paragraph"><style:text-properties fo:font-weight="normal" fo:font-style="normal"/></style:style></office:automatic-styles><office:body><office:text><text:p>Body<text:note text:id="ftn1" text:note-class="footnote"><text:note-citation>1</text:note-citation><text:note-body><text:p text:style-name="P1">Note</text:p></text:note-body></text:note></text:p></office:text></office:body></office:document-content>',
+    );
+    const result = await openDocument(archive, "odt");
+    if (result.type !== "document") throw new Error("Expected document");
+    expect(result.pages[0]!.html).toBe(
+      "<p>Body<sup>1</sup></p><hr><p data-odf-normal-weight data-odf-normal-style><sup>1</sup>Note</p>",
+    );
+  });
+
   it("keeps OpenDocument image descriptions in image alt text", async () => {
     const archive = new JSZip()
       .file(
@@ -1724,7 +1740,7 @@ Third}`;
     );
   });
 
-  it("renders ODT and ODP JPEGs with metadata larger than 256 KiB", async () => {
+  it("renders ODT, ODP and notebook JPEGs with metadata larger than 256 KiB", async () => {
     const metadata = Buffer.alloc(65_537);
     metadata.set([0xff, 0xe2, 0xff, 0xff]);
     const jpeg = Buffer.concat([
@@ -1755,9 +1771,33 @@ Third}`;
         /<img src="data:image\/jpeg;base64,[^"]+" alt="Photo">/,
       );
     }
+    const notebook = openNotebook(
+      bytes(
+        JSON.stringify({
+          nbformat: 4,
+          cells: [
+            {
+              cell_type: "code",
+              source: "",
+              outputs: [
+                {
+                  output_type: "display_data",
+                  data: { "image/jpeg": jpeg.toString("base64"), "text/plain": "Photo" },
+                },
+              ],
+            },
+          ],
+        }),
+      ),
+    );
+    if (notebook.type !== "notebook") throw new Error("Expected notebook");
+    expect(notebook.cells[0]!.outputs).toEqual([
+      { kind: "image", text: `data:image/jpeg;base64,${jpeg.toString("base64")}` },
+    ]);
   });
 
   it("reads EPUB chapters in spine order and removes active and remote content", async () => {
+    const reversedList = '<ol reversed="reversed"><li>First</li><li>Second</li><li>Third</li></ol>';
     const metadata = Buffer.alloc(65_537);
     metadata.set([0xff, 0xe2, 0xff, 0xff]);
     const jpeg = Buffer.concat([
@@ -1777,7 +1817,7 @@ Third}`;
       )
       .file(
         "Book/one.xhtml",
-        `<html><head><title>${"a".repeat(119)}🚀</title></head><body><h1>First chapter</h1><img src="cover.png" alt="Cover"/><img src="logo.jpg" alt="Logo"/><img src="https://example.com/tracker.png"/><script>alert(1)</script><style>@import "https://example.com/style.css";</style></body></html>`,
+        `<html><head><title>${"a".repeat(119)}🚀</title></head><body><h1>First chapter</h1>${reversedList}<img src="cover.png" alt="Cover"/><img src="logo.jpg" alt="Logo"/><img src="https://example.com/tracker.png"/><script>alert(1)</script><style>@import "https://example.com/style.css";</style></body></html>`,
       )
       .file(
         "Book/two&&&.xhtml",
@@ -1804,6 +1844,7 @@ Third}`;
       "<pre>&lt;!DOCTYPE html&gt;&lt;!ENTITY author &quot;Ada&quot;&gt;</pre>",
     );
     expect(first.html).toContain('alt="&lt; © ≂̸"');
+    expect(second.html).toContain(reversedList);
     expect(second.html).toContain(`src="${second.assets[0]}"`);
     expect(second.html).toContain(`alt="Logo" src="${second.assets[1]}"`);
     const image = await fetch(second.assets[0]!);

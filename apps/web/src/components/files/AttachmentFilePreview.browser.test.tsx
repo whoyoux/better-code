@@ -593,6 +593,57 @@ describe("bounded binary previews", () => {
     expect(refresh).toHaveBeenCalledTimes(2);
   });
 
+  it("previews a draft SVG from a data URL, like archive images", async () => {
+    const file = new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"/>'], {
+      type: "image/svg+xml",
+    });
+    await using screen = await render(
+      <AttachmentFilePreview
+        name="logo.svg"
+        mimeType="image/svg+xml"
+        sizeBytes={file.size}
+        file={file}
+      />,
+    );
+    await vi.waitFor(() =>
+      expect(screen.container.querySelector("img")?.getAttribute("src")).toMatch(
+        /^data:image\/svg\+xml;base64,/,
+      ),
+    );
+  });
+
+  it("reads a draft SVG again when retry is clicked after a failed read", async () => {
+    const file = new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"/>'], {
+      type: "image/svg+xml",
+    });
+    const read = file.arrayBuffer.bind(file);
+    const arrayBuffer = vi
+      .fn<() => Promise<ArrayBuffer>>()
+      .mockRejectedValueOnce(new Error("read failed"))
+      .mockImplementation(read);
+    Object.defineProperty(file, "arrayBuffer", { value: arrayBuffer });
+    await using screen = await render(
+      <AttachmentFilePreview
+        name="logo.svg"
+        mimeType="image/svg+xml"
+        sizeBytes={file.size}
+        file={file}
+      />,
+    );
+    await vi.waitFor(() =>
+      expect(screen.container.querySelector('[role="alert"]')?.textContent).toContain(
+        "The attachment is unavailable.",
+      ),
+    );
+    await screen.getByRole("button", { name: "Try again" }).click();
+    await vi.waitFor(() =>
+      expect(screen.container.querySelector("img")?.getAttribute("src")).toMatch(
+        /^data:image\/svg\+xml;base64,/,
+      ),
+    );
+    expect(arrayBuffer).toHaveBeenCalledTimes(2);
+  });
+
   it("reads a small ZIP64 archive and rejects understated directory counts", async () => {
     const zip = new JSZip().file("readme.txt", "hello");
     const bytes = await zip.generateAsync({ type: "uint8array" });
@@ -1581,6 +1632,48 @@ describe("large text preview recovery", () => {
     await userEvent.keyboard("{Shift>} {/Shift}");
     await vi.waitFor(() => expect(firstVisibleRow()?.dataset.previewRow).toBe("20"));
   });
+
+  it("ignores modified and defaultPrevented navigation keys", async () => {
+    await using screen = await render(
+      <div style={{ display: "flex", height: 580, width: 600 }}>
+        <VirtualTablePreview
+          name="big.txt"
+          count={200}
+          columns={1}
+          source
+          getRows={(page) => Array.from({ length: 32 }, (_, i) => [`line-${page * 32 + i + 1}`])}
+        />
+      </div>,
+    );
+    const viewport = () => screen.container.querySelector<HTMLElement>('[tabindex="0"]')!;
+    await vi.waitFor(() => expect(screen.container.textContent).toContain("line-1"));
+    viewport().focus();
+    expect(viewport().scrollTop).toBe(0);
+
+    const dispatchKey = async (init: KeyboardEventInit, preventBeforeDispatch = false) => {
+      const event = new KeyboardEvent("keydown", { bubbles: true, cancelable: true, ...init });
+      if (preventBeforeDispatch) event.preventDefault();
+      await act(() => viewport().dispatchEvent(event));
+      return event;
+    };
+
+    for (const init of [
+      { key: "PageDown", ctrlKey: true },
+      { key: "End", altKey: true },
+      { key: "ArrowDown", metaKey: true },
+      { key: "ArrowDown", shiftKey: true },
+    ]) {
+      expect((await dispatchKey(init)).defaultPrevented).toBe(false);
+    }
+    await dispatchKey({ key: "End" }, true);
+    expect(viewport().scrollTop).toBe(0);
+
+    expect((await dispatchKey({ key: "ArrowDown", altKey: true })).defaultPrevented).toBe(true);
+    const afterAltDown = viewport().scrollTop;
+    expect(afterAltDown).toBeGreaterThan(0);
+    expect((await dispatchKey({ key: "End", ctrlKey: true })).defaultPrevented).toBe(true);
+    expect(viewport().scrollTop).toBeGreaterThan(afterAltDown);
+  });
 });
 describe("standalone Mermaid previews", () => {
   it.each([
@@ -1688,6 +1781,29 @@ it("clears an Office metadata error when the same URL becomes previewable", asyn
   await vi.waitFor(() => expect(screen.container.textContent).toContain("not a readable ZIP"), {
     timeout: 10_000,
   });
+});
+
+it("keeps the rendered toggle under the pointer when source view adds word wrap", async () => {
+  const file = new Blob(["# Notes"], { type: "text/markdown" });
+  await using screen = await render(
+    <AttachmentFilePreview
+      name="notes.md"
+      mimeType="text/markdown"
+      sizeBytes={file.size}
+      file={file}
+    />,
+  );
+  const toggle = () =>
+    screen.container.querySelector<HTMLButtonElement>('button[aria-label^="Show "]');
+  await vi.waitFor(() =>
+    expect(screen.container.querySelector('button[aria-label="Copy contents"]')).not.toBeNull(),
+  );
+  const renderedLeft = toggle()!.getBoundingClientRect().left;
+  await act(async () => toggle()!.click());
+  await vi.waitFor(() =>
+    expect(screen.container.querySelector('button[aria-label$="word wrap"]')).not.toBeNull(),
+  );
+  expect(toggle()!.getBoundingClientRect().left).toBe(renderedLeft);
 });
 
 describe("attachment HTML preview recovery", () => {
@@ -1823,12 +1939,12 @@ describe("document output sanitization", () => {
   it("preserves table content and raster data while removing scripts and network resources", () => {
     const wrapped = "data:image/png;base64,iVBORw0K\nGgo=\n";
     const html = sanitizeDocumentHtml(
-      `<script>alert(1)</script><style>@import "https://example.com/style.css";</style><iframe src="https://example.com"></iframe><img src="https://example.com/tracker.png" onerror="alert(1)"><img src="data:image/svg+xml;base64,PHN2Zz4=\n"><img src="data:image/png;base64,iVBORw0KGgo\u00a0="><img src="data:image/png;base64,iVBORw0KGgo="><img src="${wrapped}"><table><tr><td>Research</td></tr></table><ol start="5" type="i"><li value="4">Step</li></ol><a href="https://example.com">Results</a>`,
+      `<script>alert(1)</script><style>@import "https://example.com/style.css";</style><iframe src="https://example.com"></iframe><img src="https://example.com/tracker.png" onerror="alert(1)"><img src="data:image/svg+xml;base64,PHN2Zz4=\n"><img src="data:image/png;base64,iVBORw0KGgo\u00a0="><img src="data:image/png;base64,iVBORw0KGgo="><img src="${wrapped}"><table><tr><td>Research</td></tr></table><ol start="5" reversed="" type="i"><li value="4">Step</li></ol><a href="https://example.com">Results</a>`,
     );
     const doc = new DOMParser().parseFromString(html, "text/html");
     expect(doc.querySelector("td")?.textContent).toBe("Research");
     expect(doc.querySelector("ol")?.outerHTML).toBe(
-      '<ol start="5" type="i"><li value="4">Step</li></ol>',
+      '<ol start="5" reversed="" type="i"><li value="4">Step</li></ol>',
     );
     expect([...doc.images].map((image) => image.getAttribute("src"))).toEqual([
       "data:image/png;base64,iVBORw0KGgo=",
@@ -2198,6 +2314,36 @@ it("toggles a Mermaid attachment between diagram and source through the lazy pre
     expect(screen.container.querySelector("[data-markdown-mermaid] svg path")).not.toBeNull(),
   );
   expect(screen.container.querySelector('[role="alert"]')).toBeNull();
+});
+
+it("finds text in a rendered Markdown attachment while focus is on the panel header", async () => {
+  const file = new Blob(
+    ["# Notes\n\nThe **quarter**master signs.\n\nA second quartermaster waits.\n"],
+    { type: "text/markdown" },
+  );
+  await using screen = await render(
+    <div data-preview-panel-mode="inline">
+      <AttachmentFilePreview
+        name="notes.md"
+        mimeType={file.type}
+        sizeBytes={file.size}
+        file={file}
+      />
+    </div>,
+  );
+  await expect.element(screen.getByText("A second quartermaster waits.")).toBeVisible();
+  // Where focus is after "Show rendered markdown": on the header, outside the rendered text.
+  (screen.getByRole("button", { name: "Show markdown source" }).element() as HTMLElement).focus();
+  await userEvent.keyboard("{ControlOrMeta>}f{/ControlOrMeta}");
+  const find = screen.getByRole("searchbox", { name: "Find in file" });
+  await expect.element(find).toHaveFocus();
+  // The first match starts in bold text and ends outside it.
+  await userEvent.keyboard("quartermaster");
+  await expect.element(screen.getByRole("status")).toHaveTextContent("1/2");
+  await userEvent.keyboard("{Enter}");
+  await expect.element(screen.getByRole("status")).toHaveTextContent("2/2");
+  await userEvent.keyboard("{Escape}");
+  await expect.element(find).not.toBeInTheDocument();
 });
 
 it("keeps a workspace PDF open across URL renewals and reloads it when the file changes", async () => {

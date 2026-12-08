@@ -812,6 +812,9 @@ const makeInstructionCompactionHarness = Effect.fnUntraced(function* (
     | undefined;
   let duringNextPreparation: Effect.Effect<void, EffectAcpErrors.AcpError> = Effect.void;
   let nextPromptStopReason: "cancelled" | "refusal" | "error" | undefined;
+  let duringNextPrompt: Effect.Effect<void, EffectAcpErrors.AcpError> = Effect.void;
+  let afterNextPromptCallback: Effect.Effect<void> = Effect.void;
+  let native: Runtime | undefined;
   const prepare = Effect.suspend(() => {
     const during = duringNextPreparation;
     duringNextPreparation = Effect.void;
@@ -844,6 +847,7 @@ const makeInstructionCompactionHarness = Effect.fnUntraced(function* (
           handleSessionUpdate: (next) =>
             Effect.sync(() => {
               sessionUpdate = next;
+              native = runtime;
             }).pipe(Effect.andThen(runtime.handleSessionUpdate(next))),
           handleExtNotification: (method, payload, next) =>
             Effect.sync(() => {
@@ -855,6 +859,11 @@ const makeInstructionCompactionHarness = Effect.fnUntraced(function* (
           prompt: (payload, options) =>
             runtime.prompt(payload, options).pipe(
               Effect.tap(() => runtime.drainEvents),
+              Effect.tap(() => {
+                const during = duringNextPrompt;
+                duringNextPrompt = Effect.void;
+                return during;
+              }),
               // Grok's local cancel reports `cancelled` even when the agent never saw the prompt.
               Effect.map((result) => {
                 if (nextPromptStopReason === undefined) return result;
@@ -867,6 +876,13 @@ const makeInstructionCompactionHarness = Effect.fnUntraced(function* (
       }),
     },
     selfInvocation,
+    testHooks: {
+      afterPromptCallback: () => {
+        const after = afterNextPromptCallback;
+        afterNextPromptCallback = Effect.void;
+        return after;
+      },
+    },
   });
   const runtimePolicy = ProviderAdapter.ProviderAdapterV2RuntimePolicy.make({
     runtimeMode: "full-access",
@@ -884,7 +900,9 @@ const makeInstructionCompactionHarness = Effect.fnUntraced(function* (
   const now = yield* DateTime.now;
   let ordinal = 0;
   const sessionId = "mock-session-1";
+  let lastTurnEvents: ReadonlyArray<Stream.Success<typeof runtime.events>> = [];
   return {
+    lastTurnEvents: () => lastTurnEvents,
     runTurn: Effect.fnUntraced(function* (messageText: string, expectedStatus = "completed") {
       yield* runtime.startTurn(
         makeTurnInput({
@@ -897,11 +915,17 @@ const makeInstructionCompactionHarness = Effect.fnUntraced(function* (
           messageText,
         }),
       );
-      const terminal = yield* runtime.events.pipe(
-        Stream.filter((event) => event.type === "turn.terminal"),
-        Stream.runHead,
+      lastTurnEvents = Array.from(
+        yield* runtime.events.pipe(
+          Stream.takeUntil((event) => event.type === "turn.terminal"),
+          Stream.runCollect,
+        ),
       );
-      assert.equal(Option.getOrThrow(terminal).status, expectedStatus);
+      const terminal = lastTurnEvents.at(-1);
+      assert.equal(
+        terminal?.type === "turn.terminal" ? terminal.status : undefined,
+        expectedStatus,
+      );
       while (true) {
         const event = yield* Queue.take(protocolEvents);
         if (event.direction === "outgoing" && rawProtocolMethod(event) === "session/prompt") {
@@ -916,6 +940,19 @@ const makeInstructionCompactionHarness = Effect.fnUntraced(function* (
     reportNextPromptStopped: (stopReason: "cancelled" | "refusal" | "error") =>
       Effect.sync(() => {
         nextPromptStopReason = stopReason;
+      }),
+    exitAgentAfterNextPrompt: Effect.sync(() => {
+      afterNextPromptCallback = Effect.suspend(() => {
+        assert.isDefined(native);
+        return native.notify("_test/exit", {});
+      }).pipe(Effect.orDie);
+    }),
+    sessionUpdateDuringNextPrompt: (update: EffectAcpSchema.SessionUpdate) =>
+      Effect.sync(() => {
+        duringNextPrompt = Effect.suspend(() => {
+          assert.isDefined(sessionUpdate);
+          return sessionUpdate({ sessionId, update });
+        });
       }),
     sessionUpdateDuringNextPreparation: (update: EffectAcpSchema.SessionUpdate) =>
       Effect.sync(() => {
@@ -3081,7 +3118,44 @@ describe("AcpAdapterV2", () => {
           yield* runTurn("Continue after the undelivered prompt."),
           "Continue after the undelivered prompt.",
         );
+        const fragment = '    if ready:\n        print("go")';
+        assert.deepEqual(yield* runTurn(`\n${fragment}\n`), [
+          { type: "text", text: stopReason === "error" ? fragment : `\n${fragment}\n` },
+        ]);
       }).pipe(Effect.provide(layerTest)),
+  );
+
+  it.live.each([
+    { ending: "agent stays alive", agentExits: false },
+    { ending: "agent exits", agentExits: true },
+  ])("settles a prompt the agent cancels when nobody stopped it ($ending)", ({ agentExits }) =>
+    Effect.gen(function* () {
+      const harness = yield* makeInstructionCompactionHarness({});
+      yield* harness.sessionUpdateDuringNextPrompt({
+        sessionUpdate: "tool_call",
+        toolCallId: "orphaned-tool",
+        title: "sleep 300",
+        kind: "execute",
+        status: "in_progress",
+      });
+      yield* harness.reportNextPromptStopped("cancelled");
+      if (agentExits) yield* harness.exitAgentAfterNextPrompt;
+      yield* harness.runTurn("Start a long command.", agentExits ? "failed" : "cancelled");
+      const events = harness.lastTurnEvents();
+      const terminal = events.at(-1);
+      assert.equal(
+        terminal?.type === "turn.terminal" ? terminal.failure?.class : undefined,
+        agentExits ? "transport_error" : undefined,
+      );
+      const statuses = events.flatMap((event) =>
+        event.type === "turn_item.updated" &&
+        event.turnItem.nativeItemRef?.nativeId === "orphaned-tool"
+          ? [event.turnItem.status]
+          : [],
+      );
+      assert.equal(statuses[0], "running");
+      assert.equal(statuses.at(-1), agentExits ? "failed" : "interrupted");
+    }).pipe(Effect.provide(layerTest)),
   );
 
   it.live(
@@ -5992,6 +6066,90 @@ describe("AcpAdapterV2", () => {
           }),
         );
       }).pipe(Effect.provide(layerTest)),
+  );
+
+  // The session manager releases an idle runtime after 2 minutes only when it can restore it.
+  it.live.each([
+    { restore: "session/load", agentCapabilities: { loadSession: true }, canResume: true },
+    {
+      restore: "session/resume",
+      agentCapabilities: { sessionCapabilities: { resume: {} } },
+      canResume: true,
+    },
+    { restore: "nothing", agentCapabilities: {}, canResume: false },
+  ])(
+    "reports whether a restarted agent can restore its session with $restore",
+    ({ agentCapabilities, canResume }) =>
+      Effect.gen(function* () {
+        const fileSystem = yield* FileSystem.FileSystem;
+        const directory = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "bettercode-acp-can-resume-",
+        });
+        const statusPath = NodePath.join(directory, "status.json");
+        const sessionId = "acp-can-resume-session";
+        const instanceId = ProviderInstanceId.make("acp-test-can-resume");
+        const transcript = yield* decodeAcpReplayTranscript(
+          {
+            provider: ACP_TEST_DRIVER,
+            protocol: "acp.ndjson-jsonrpc",
+            version: "1",
+            scenario: "can-resume-after-restart",
+            entries: [
+              {
+                type: "expect_outbound",
+                frame: { kind: "request", method: "initialize", params: "<any>" },
+              },
+              {
+                type: "emit_inbound",
+                frame: {
+                  kind: "response",
+                  method: "initialize",
+                  result: {
+                    protocolVersion: 1,
+                    agentCapabilities,
+                    authMethods: [],
+                  },
+                },
+              },
+              {
+                type: "expect_outbound",
+                frame: { kind: "request", method: "session/new", params: "<any>" },
+              },
+              {
+                type: "emit_inbound",
+                frame: { kind: "response", method: "session/new", result: { sessionId } },
+              },
+            ],
+          } as never,
+          ACP_TEST_DRIVER,
+        );
+        const adapter = yield* makeAcpAdapterV2({
+          instanceId,
+          selfInvocation: yield* resolveSelfInvocation(),
+          flavor: {
+            driver: ACP_TEST_DRIVER,
+            capabilities: AcpProviderCapabilitiesV2,
+            makeRuntime: makeAcpReplayRuntime({
+              transcript,
+              statusPath,
+              scriptPath: yield* bundledReplayAgentPath,
+              childProcessSpawner: yield* ChildProcessSpawner.ChildProcessSpawner,
+              fileSystem,
+            }),
+          },
+        });
+        const runtime = yield* adapter.openSession({
+          threadId: ThreadId.make("thread-acp-can-resume"),
+          providerSessionId: ProviderSessionId.make("provider-session-acp-can-resume"),
+          modelSelection: { instanceId, model: "default" },
+          runtimePolicy: ProviderAdapter.ProviderAdapterV2RuntimePolicy.make({
+            runtimeMode: "full-access",
+            interactionMode: "default",
+            cwd: directory,
+          }),
+        });
+        assert.strictEqual(runtime.canResumeAfterRestart, canResume);
+      }).pipe(Effect.provide(layerTest), Effect.scoped),
   );
 
   it.live("enables model switching when session/load answers with a model after replay idle", () =>

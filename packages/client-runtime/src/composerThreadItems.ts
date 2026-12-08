@@ -9,6 +9,7 @@ import {
   rankSearchItems,
   scoreThreadSearch,
 } from "@better-code/shared/paletteSearch";
+import { fileBasename } from "@better-code/shared/path";
 
 import type { EnvironmentProject, EnvironmentThreadShell } from "./state/models.ts";
 import { threadSearchSubject, type ThreadSearchShell } from "./state/threadSearch.ts";
@@ -35,8 +36,9 @@ export function matchComposerProjectItems(input: {
         project.environmentId === input.environmentId &&
         !project.archivedAt &&
         !project.isScratch &&
+        // Match the project's own folder; its parent folders are shared with every other project.
         (foldSearchQuery(project.title).includes(query) ||
-          foldSearchQuery(project.workspaceRoot).includes(query)),
+          foldSearchQuery(fileBasename(project.workspaceRoot)).includes(query)),
     )
     .slice(0, 5)
     .map((project) => ({

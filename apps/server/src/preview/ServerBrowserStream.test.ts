@@ -109,6 +109,7 @@ it.effect.each([
           attachments.push(input);
           return {
             output,
+            setPaused: () => Effect.void,
             input: (message) =>
               Effect.sync(() => {
                 if (inputs.push(message) > mutations.length) delivered.resolve();
@@ -202,7 +203,8 @@ it.effect("sends replies ahead of stale frames and only the newest frame after a
       profileReporter: Effect.succeed(() => Effect.void),
       openDownload: () => Effect.succeedNone,
       answerFileChooser: () => Effect.succeed(false),
-      attachViewer: () => Effect.succeed({ output, input: () => Effect.void }),
+      attachViewer: () =>
+        Effect.succeed({ output, setPaused: () => Effect.void, input: () => Effect.void }),
     });
     const services = yield* Layer.build(
       HttpRouter.serve(
@@ -398,7 +400,10 @@ it.effect("serves a tab's download only to an authorized session", () =>
 
 it.effect("passes uploaded files to the page's open picker and needs operate scope", () =>
   Effect.gen(function* () {
-    const answers: Array<{ chooserId: string; files: Array<{ name: string; text: string }> }> = [];
+    const answers: Array<{
+      chooserId: string;
+      files: Array<{ name: string; mimeType: string; text: string }>;
+    }> = [];
     const browser = ServerBrowser.ServerBrowser.of({
       clearProfile: () => Effect.void,
       profileReporter: Effect.succeed(() => Effect.void),
@@ -407,13 +412,21 @@ it.effect("passes uploaded files to the page's open picker and needs operate sco
         Effect.sync(() => {
           answers.push({
             chooserId: input.chooserId,
-            files: input.files.map((file) => ({ name: file.name, text: file.buffer.toString() })),
+            files: input.files.map((file) => ({
+              name: file.name,
+              mimeType: file.mimeType,
+              text: file.buffer.toString(),
+            })),
           });
           return input.chooserId === "chooser-1";
         }),
       attachViewer: () => Effect.die("unused"),
     });
-    const upload = (scopes: ReadonlyArray<AuthEnvironmentScope>, chooser: string) =>
+    const upload = (
+      scopes: ReadonlyArray<AuthEnvironmentScope>,
+      chooser: string,
+      files: ReadonlyArray<File> = [new File(["hello"], "notes.txt", { type: "text/plain" })],
+    ) =>
       Effect.gen(function* () {
         const handler = yield* Effect.acquireRelease(
           Effect.sync(() =>
@@ -429,7 +442,7 @@ it.effect("passes uploaded files to the page's open picker and needs operate sco
           ({ dispose }) => Effect.promise(dispose),
         );
         const body = new FormData();
-        body.append("file", new File(["hello"], "notes.txt", { type: "text/plain" }));
+        for (const file of files) body.append("file", file);
         return yield* Effect.promise(() =>
           handler.handler(
             new Request(
@@ -443,8 +456,20 @@ it.effect("passes uploaded files to the page's open picker and needs operate sco
     expect(answers).toEqual([]);
     expect((yield* upload([AuthOrchestrationOperateScope], "chooser-1")).status).toBe(403);
     expect((yield* upload([AuthPreviewOperateScope], "chooser-1")).status).toBe(204);
+    expect(
+      (yield* upload([AuthPreviewOperateScope], "chooser-1", [
+        new File(['{"ok":true}'], "config.json", { type: "application/json" }),
+      ])).status,
+    ).toBe(204);
     expect(answers).toEqual([
-      { chooserId: "chooser-1", files: [{ name: "notes.txt", text: "hello" }] },
+      {
+        chooserId: "chooser-1",
+        files: [{ name: "notes.txt", mimeType: "text/plain", text: "hello" }],
+      },
+      {
+        chooserId: "chooser-1",
+        files: [{ name: "config.json", mimeType: "application/json", text: '{"ok":true}' }],
+      },
     ]);
     expect((yield* upload([AuthPreviewOperateScope], "stale")).status).toBe(409);
   }),

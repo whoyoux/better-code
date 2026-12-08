@@ -29,7 +29,8 @@ interface RecoveredMarkdown {
   readonly source: string;
 }
 
-const INLINE_PARSE_PREFIX = "better-markdown-inline-prefix ";
+const INLINE_PARSE_PREFIX = "t3-markdown-inline-prefix ";
+export const recoveredListItemBlocks = new WeakMap<object, ReadonlySet<object>>();
 
 function isSameLineOverIndentedCode(
   node: MarkdownAstNode,
@@ -195,6 +196,8 @@ function attachListItemIndentationNormalizer(this: MarkdownParser) {
             this,
             definitionsFor(value),
           );
+          if (recovered.blocks[0]?.type === "paragraph" || recovered.blocks[0]?.type === "heading")
+            recoveredListItemBlocks.set(node, new Set(recovered.blocks));
           for (const block of recovered.blocks) {
             visit(block, recovered.source);
           }

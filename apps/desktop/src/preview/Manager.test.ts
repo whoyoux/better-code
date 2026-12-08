@@ -374,6 +374,7 @@ const makeTestPreviewWebContents = (
 
 const makeStillImage = (pixels = "fresh-png") => ({
   toPNG: () => Buffer.from(pixels),
+  toBitmap: () => Buffer.alloc(0),
   toJPEG: () => Buffer.from(pixels),
   getSize: () => ({ width: 100, height: 80 }),
 });
@@ -703,6 +704,7 @@ describe("PreviewManager", () => {
                 attach: () => {},
                 detach: () => {},
                 setShown: () => {},
+                isShown: () => true,
                 setCaptureDrawn: () => {},
                 loadFailed: () => {},
                 humanStartedDownload: () => true,
@@ -842,6 +844,7 @@ describe("PreviewManager", () => {
     "goForward",
     "refresh",
     "hardReload",
+    "keyboard refresh",
   ] as const)("%s stops a page script that never yields before it navigates", (operation) =>
     withManager((manager) =>
       Effect.gen(function* () {
@@ -850,9 +853,11 @@ describe("PreviewManager", () => {
         // while no navigation is pending.
         let stopped = false;
         const probed = yield* Deferred.make<void>();
+        const navigationFinished = yield* Deferred.make<void>();
         const navigatedAfterStop: Array<boolean> = [];
         const navigated = () => {
           navigatedAfterStop.push(stopped);
+          Deferred.doneUnsafe(navigationFinished, Effect.void);
         };
         const sendCommand = async (method: string) => {
           if (method === "Runtime.evaluate") {
@@ -889,7 +894,22 @@ describe("PreviewManager", () => {
             ? manager.navigate("tab_busy", "http://localhost:5173/next")
             : operation === "reload"
               ? manager.navigate("tab_busy", "http://localhost:5173/busy")
-              : manager[operation]("tab_busy")
+              : operation === "keyboard refresh"
+                ? Effect.gen(function* () {
+                    preview.listeners.get("before-input-event")!(
+                      { preventDefault() {} } as never,
+                      {
+                        type: "keyDown",
+                        key: "r",
+                        meta: true,
+                        control: false,
+                        shift: false,
+                        alt: false,
+                      } as never,
+                    );
+                    yield* Deferred.await(navigationFinished);
+                  })
+                : manager[operation]("tab_busy")
         ).pipe(Effect.forkChild);
         const probing = yield* Effect.raceFirst(
           Deferred.await(probed).pipe(Effect.as(true)),
@@ -2080,6 +2100,7 @@ describe("PreviewManager", () => {
         const secondPng = Buffer.from("second-preview-png");
         const pngImage = (png: Buffer) => ({
           toPNG: () => png,
+          toBitmap: () => Buffer.alloc(0),
           toJPEG: () => png,
           getSize: () => ({ width: 1280, height: 720 }),
         });
@@ -2548,6 +2569,7 @@ describe("PreviewManager", () => {
       );
       const capturePage = vi.fn(async () => ({
         toPNG: () => Buffer.from("png"),
+        toBitmap: () => Buffer.alloc(0),
         toJPEG: () => Buffer.from("jpeg"),
         getSize: () => ({ width: 100, height: 80 }),
       }));
@@ -2880,6 +2902,7 @@ describe("PreviewManager", () => {
       Effect.gen(function* () {
         const image = {
           toPNG: () => Buffer.from("stale-png"),
+          toBitmap: () => Buffer.alloc(0),
           toJPEG: () => Buffer.from("stale-jpeg"),
           getSize: () => ({ width: 100, height: 80 }),
         };
@@ -3598,6 +3621,7 @@ describe("PreviewManager", () => {
         const guest = {
           ...makeTestPreviewWebContents(async () => ({
             toPNG: () => Buffer.from("unused"),
+            toBitmap: () => Buffer.alloc(0),
             toJPEG: () => Buffer.from("unused"),
             getSize: () => ({ width: 1, height: 1 }),
           })),
@@ -3658,6 +3682,7 @@ describe("PreviewManager", () => {
       Effect.gen(function* () {
         const picked = new Map<number, (event: unknown, ...args: unknown[]) => void>();
         const capturePage = vi.fn(async () => ({
+          toBitmap: () => Buffer.alloc(0),
           toJPEG: () => Buffer.from("annotation"),
           toDataURL: () => "data:image/png;base64,YW5ub3RhdGlvbg==",
           getSize: () => ({ width: 10, height: 10 }),
@@ -3753,6 +3778,7 @@ describe("PreviewManager", () => {
             isEmpty: () => emptyImage === "viewport",
             getSize: () =>
               emptyImage === "viewport" ? { width: 0, height: 0 } : { width: 2000, height: 1200 },
+            toBitmap: () => Buffer.alloc(0),
             toJPEG: () => Buffer.from("unused"),
             toDataURL: () => (emptyImage === "viewport" ? "data:," : "data:image/png;base64,full"),
             crop,

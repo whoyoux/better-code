@@ -320,6 +320,7 @@ it("preserves keyboard activation of a file-options button", async () => {
   using _setup = setup();
   await using screen = await render(
     <MarkdownFileLink
+      spoken={false}
       environmentId={null}
       href="readme.md"
       targetPath="readme.md"

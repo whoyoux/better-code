@@ -995,14 +995,58 @@ it.effect("a tab the desktop does not draw is marked headless, so the desktop st
   ).pipe(Effect.provide(layer)),
 );
 
+it.effect(
+  "a tab the connected desktop never attaches warns that it lacks the desktop profile",
+  () =>
+    Effect.scoped(
+      Effect.gen(function* () {
+        const { broker, tabId } = yield* ready;
+        desktopRendersNext = true;
+        const desktopTab = yield* broker.invoke<PreviewAutomationStatus>({
+          scope,
+          operation: "open",
+          input: { reuseExistingTab: false, show: false },
+        });
+        const headlessTab = yield* broker.invoke<PreviewAutomationStatus>({
+          scope,
+          tabId,
+          operation: "status",
+          input: {},
+        });
+
+        expect(headlessTab.profileWarning).toContain("no Better Code window");
+        expect(desktopTab.profileWarning).toBeUndefined();
+
+        const events = yield* (yield* Manager.PreviewManager).subscribeEvents;
+        contexts[0]!.page.emit("popup", makeContext().page);
+        let event = yield* PubSub.take(events);
+        while (event.type !== "opened") event = yield* PubSub.take(events);
+        const popup = yield* broker.invoke<PreviewAutomationStatus>({
+          scope,
+          tabId: event.snapshot.tabId,
+          operation: "status",
+          input: {},
+        });
+        expect(popup.profileWarning).toContain("no Better Code window");
+      }),
+    ).pipe(Effect.provide(layer)),
+);
+
 it.effect("a server started without the desktop browser channel marks its tabs headless", () =>
   Effect.scoped(
     Effect.gen(function* () {
-      const { tabId } = yield* ready;
+      const { broker, tabId } = yield* ready;
       const manager = yield* Manager.PreviewManager;
       const { sessions } = yield* manager.list({ threadId: scope.thread.threadId });
+      const status = yield* broker.invoke<PreviewAutomationStatus>({
+        scope,
+        tabId,
+        operation: "status",
+        input: {},
+      });
 
       expect(sessions.find((session) => session.tabId === tabId)?.headless).toBe(true);
+      expect(status.profileWarning).toBeUndefined();
     }),
   ).pipe(
     // A WSL-only desktop starts its backend without the browser fds.
@@ -1891,11 +1935,32 @@ it.effect(
         finish.resolve({ result: { value: "finished" } });
         expect(yield* Fiber.join(running)).toBe("finished");
         yield* Fiber.join(takeover);
+        const status = yield* broker.invoke<PreviewAutomationStatus>({
+          scope,
+          tabId,
+          operation: "status",
+          input: {},
+        });
+        expect(status.control).toMatchObject({ owner: "human", ownedByCaller: true });
+        const observed = yield* broker.invoke<PreviewAutomationSnapshot>({
+          scope,
+          tabId,
+          operation: "snapshot",
+          input: {},
+        });
+        const observedRef = /\[ref=([^\]]+)\]/.exec(String(observed.accessibilityTree))![1]!;
         yield* viewer.input({ type: "releaseControl" });
-        const stale = yield* broker
-          .invoke<void>({ scope, tabId, operation: "click", input: { locator: `aria-ref=${ref}` } })
-          .pipe(Effect.flip);
-        expect(stale._tag).toBe("PreviewAutomationInvalidSelectorError");
+        for (const staleRef of [ref, observedRef]) {
+          const stale = yield* broker
+            .invoke<void>({
+              scope,
+              tabId,
+              operation: "click",
+              input: { locator: `aria-ref=${staleRef}` },
+            })
+            .pipe(Effect.flip);
+          expect(stale._tag).toBe("PreviewAutomationInvalidSelectorError");
+        }
         expect(contexts[0]!.page.locator).not.toHaveBeenCalled();
         expect(
           yield* broker.invoke({
@@ -4244,6 +4309,7 @@ it.effect("preview_open reports a hidden desktop tab it reveals as visible", () 
       });
       const tabId = PreviewTabId.make(created.tabId!);
       expect(created.visible).toBe(false);
+      expect(created.notVisibleReason).toContain("browser panel");
       // Like the desktop renderer, the docked panel reports the tab shown after the reveal arrives.
       yield* Effect.gen(function* () {
         let event;
@@ -4262,6 +4328,7 @@ it.effect("preview_open reports a hidden desktop tab it reveals as visible", () 
       });
 
       expect(opened.visible).toBe(true);
+      expect(opened.notVisibleReason).toBeUndefined();
       expect(opened.tabs).toEqual([expect.objectContaining({ tabId, visible: true })]);
     }),
   ).pipe(Effect.provide(layer)),

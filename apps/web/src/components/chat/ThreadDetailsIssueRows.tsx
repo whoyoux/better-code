@@ -3,15 +3,15 @@ import {
   type ScopedThreadRef,
   type ThreadIssueLink,
 } from "@better-code/contracts";
-import { scopedThreadKey } from "@better-code/client-runtime/environment";
 import { useGT, useLocale, plural, part } from "gt-react";
 import { MessageSquareIcon } from "lucide-react";
-import { useState, type MouseEvent } from "react";
+import type { MouseEvent } from "react";
 
 import { cn } from "~/lib/utils";
 import { useRightPanelStore } from "~/rightPanelStore";
 import { useServerConfigs } from "~/state/entities";
 import { useLinkedIssueDetail } from "~/state/issues";
+import { setThreadDetailsExpanded, useThreadDetailsExpanded } from "~/threadDetailsExpandedStore";
 
 import {
   IssueGlyph,
@@ -203,9 +203,7 @@ export function ThreadDetailsIssueRows({
   mountScope?: "thread-details" | "linked-items" | "sidebar-tooltip";
   onOpen?: () => void;
 }) {
-  const [expandedThread, setExpandedThread] = useState<string | null>(null);
-  const threadKey = scopedThreadKey(threadRef);
-  const expanded = expandedThread === threadKey;
+  const expanded = useThreadDetailsExpanded(compact ? threadRef : null, "issues");
   const row = (link: ThreadIssueLink) => (
     <LinkedIssueRow
       key={threadIssueKeyOf(link)}
@@ -229,7 +227,7 @@ export function ThreadDetailsIssueRows({
       <ThreadDetailsMoreButton
         expanded={expanded}
         remaining={rest.length}
-        onToggle={() => setExpandedThread(expanded ? null : threadKey)}
+        onToggle={() => setThreadDetailsExpanded(threadRef, "issues", !expanded)}
       />
     </>
   );
