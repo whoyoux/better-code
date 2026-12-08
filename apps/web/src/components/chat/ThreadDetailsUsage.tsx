@@ -238,8 +238,8 @@ export function ThreadDetailsContext({
       showHeading={false}
     >
       <div className="grid grid-cols-[auto_minmax(3rem,1fr)_auto] gap-x-3 text-xs">
-        {usage ? <ContextRow usage={usage} /> : null}
         {cost.length > 0 ? <CostRow cost={cost} /> : null}
+        {usage ? <ContextRow usage={usage} /> : null}
       </div>
     </ThreadDetailsSection>
   );
@@ -304,6 +304,7 @@ function CostRow({ cost }: { readonly cost: ReadonlyArray<ThreadProviderCost> })
       fill={null}
       tone={null}
       value={value}
+      emphasized
       tooltip={
         <>
           <span className="text-foreground">{gt`Cost of this chat: ${{ value }}`}</span>
@@ -432,6 +433,7 @@ export function UsageRow({
   description = [],
   tooltip,
   muted = false,
+  emphasized = false,
   opensUsage = false,
 }: {
   readonly label: string;
@@ -446,6 +448,8 @@ export function UsageRow({
   readonly description?: readonly string[];
   readonly tooltip: ReactNode;
   readonly muted?: boolean;
+  /** A text-only row whose value is the point of the row, such as what the chat cost. */
+  readonly emphasized?: boolean;
   readonly opensUsage?: boolean;
 }) {
   const gt = useGT();
@@ -505,9 +509,11 @@ export function UsageRow({
               ? "text-error-foreground"
               : tone === "warning"
                 ? "text-warning-foreground"
-                : fill === null
-                  ? "text-muted-foreground"
-                  : "text-foreground/80",
+                : emphasized
+                  ? "font-semibold text-foreground"
+                  : fill === null
+                    ? "text-muted-foreground"
+                    : "text-foreground/80",
           )}
         >
           {value}

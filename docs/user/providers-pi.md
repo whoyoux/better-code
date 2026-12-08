@@ -30,4 +30,4 @@ Run your existing [Pi](https://pi.dev) (**0.84.3+**, Node.js **22.19+**) install
 
 - **Untrusted project folder**: If Pi skips project extensions/skills/MCP, run `pi` in that folder on the server (with the same `PI_CODING_AGENT_DIR` if set), run `/trust`, and start a new thread in that worktree. Add `--no-approve` to launch arguments to keep project files disabled without the notice.
 - **Discovery fails**: Better Code keeps Pi usable with `Pi default` so an interactive session can handle startup prompts.
-- **Context window**: Enable **Settings → Appearance → Thread details → Context window and cost** (some model providers report usage only after the first reply completes).
+- **Context window**: Shown in thread details under **Context window and cost**, on by default (some model providers report usage only after the first reply completes).

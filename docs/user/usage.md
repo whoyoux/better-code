@@ -33,7 +33,7 @@ For **Kilo Code**, allow access to local session history in **Usage** or **Setti
 
 ## Chat cost
 
-When an agent reports what its session cost, such as Kilo Code, the **Context window and cost** item in thread details (**Settings → Appearance → Thread details**) shows the chat's cost. A chat that moved between sessions adds them up; a forked session already includes the history it copied.
+When an agent reports what its session cost, such as Kilo Code, thread details show the chat's cost at the top of **Context window and cost**. It is on by default; hide it in **Settings → Appearance → Thread details** (search for "cost"). A chat that moved between sessions adds them up; a forked session already includes the history it copied.
 
 ## Subscription limits
 
@@ -46,7 +46,7 @@ When an agent reports what its session cost, such as Kilo Code, the **Context wi
   - **Grok Build**: Reports monthly Auto + API quotas via `CURSOR_AUTH_TOKEN` or default-endpoint sign-in/`CURSOR_API_KEY`.
   - **Antigravity**: Google sign-ins report the Gemini and Claude/GPT 5-hour and weekly limits through `agy usage`, which needs Antigravity 1.5.22 or newer. The same Google account is not matched across environments, so it can appear once per environment.
   - **Muse Code**: Reports session/weekly limits after running in a thread (not persisted across restarts).
-  - **Kilo Code** (ACP Registry): Shows the credit left on your Kilo account, or your team's shared balance when you are signed in to a team, as **Credits**. Sign in once with your Kilo account (an API key alone reports no balance); nothing else to set up.
+  - **Kilo Code** (ACP Registry): Shows the credit left on your Kilo account, or your team's shared balance when you are signed in to a team, as **Credits**. Sign in once with your Kilo account (an API key alone reports no balance); nothing else to set up. The balance updates after each Kilo turn.
   - Pure API-key accounts generally do not report subscription limits.
 - **Mobile widget**: Add the **Subscription usage** widget on iOS or Android to monitor Codex and Claude quotas from your home screen.
 
