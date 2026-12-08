@@ -14,6 +14,7 @@ import {
   type OrchestrationV2ThreadProjection,
   type ProviderDriverKind,
   type ProviderInteractionMode,
+  type ThreadGroup,
   type ThreadToolOverrides,
   ProjectId,
   type RunId,
@@ -112,6 +113,8 @@ export interface ThreadLaunchInput {
   readonly runtimeMode: RuntimeMode;
   readonly interactionMode: ProviderInteractionMode;
   readonly toolOverrides?: ThreadToolOverrides;
+  /** The group a new thread starts in. */
+  readonly group?: ThreadGroup;
   readonly workspaceStrategy: ThreadLaunchWorkspaceStrategy;
   readonly initialMessage?: ThreadLaunchInitialMessage;
   readonly importedNativeThread?: {
@@ -1609,6 +1612,7 @@ const make = Effect.gen(function* () {
                 ...(input.toolOverrides === undefined
                   ? {}
                   : { toolOverrides: input.toolOverrides }),
+                ...(input.group === undefined ? {} : { group: input.group }),
                 ...(input.importedNativeThread === undefined
                   ? {}
                   : { importedNativeThread: input.importedNativeThread }),

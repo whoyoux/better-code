@@ -151,6 +151,8 @@ export const ExecutionEnvironmentCapabilities = Schema.Struct({
   commandOutputStreaming: Schema.optionalKey(Schema.Boolean),
   /** Hosts headless Chromium tabs streamed over /api/preview-stream for clients without a local runtime. */
   serverBrowser: Schema.optionalKey(Schema.Boolean),
+  /** Server has the Thread groups beta and its `threadGroupsEnabled` setting. */
+  threadGroups: Schema.optionalKey(Schema.Boolean),
   /** Server's `/mcp` narrows an MCP client's modes from `Better-Mode-Limit`. */
   mcpModeLimitHeader: Schema.optionalKey(Schema.Boolean),
   /** Server answers server.prepareTriage. */

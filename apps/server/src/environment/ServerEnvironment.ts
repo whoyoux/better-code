@@ -280,6 +280,7 @@ export const make = Effect.gen(function* () {
       ...(desktopAppUpdate ? { serverSelfUpdateProgress: true } : {}),
       ...(desktopAppUpdate ? { desktopAppUpdate: true, desktopAppChannelSwitch: true } : {}),
       serverBrowser: true,
+      threadGroups: true,
       mcpModeLimitHeader: true,
       shellThreadFamilies: true,
       shellOlderSettled: true,

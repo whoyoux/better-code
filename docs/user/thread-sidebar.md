@@ -44,6 +44,14 @@ Enabled by default (**Settings → General → Working section**, per device). U
 
 While enabled, Active is sorted by most recent return (manual reordering is paused until you turn it off).
 
+### Thread groups (beta)
+
+Enable **Thread groups** in **Settings ? Labs** to keep related threads together across your local projects. Use a thread?s **Add to group** menu or select several threads to move them together. In **Pinned** and **Active**, you can drag a thread into or out of a group and drag the group heading to move its threads together.
+
+The group menu can start a draft in the group, rename or dissolve it, and settle, snooze or reopen its threads. Forks and threads an agent launches from an existing thread can join that thread?s group. A group stays in Working while a member runs and returns to Active when its members finish or one needs your input. You can pin a member to keep the group pinned.
+
+Turning the setting off hides groups and keeps their membership. Archived threads and settled threads that have yet to load are outside the group menu?s rename and dissolve actions.
+
 ### Group threads by project (beta)
 
 Enable **Settings → Labs → Boring sidebar (group by project)** on web/desktop (per device) to group active threads into collapsible project folders. Pinned threads stay above; Snoozed and Settled stay below. In this mode, the Working section and sidebar drag-reordering are disabled (dragging a thread onto the composer still works).

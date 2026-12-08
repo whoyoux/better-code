@@ -646,6 +646,10 @@
     "./read-aloud": {
       "types": "./src/readAloud.ts",
       "import": "./src/readAloud.ts"
+    },
+    "./state/thread-groups": {
+      "types": "./src/state/threadGroups.ts",
+      "import": "./src/state/threadGroups.ts"
     }
   },
   "scripts": {
