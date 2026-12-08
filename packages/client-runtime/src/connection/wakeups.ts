@@ -22,7 +22,7 @@ export function resetsRetryBackoff(reason: ConnectionWakeup): boolean {
 }
 
 export function shouldResubscribeAfterWakeup(reason: ConnectionWakeup): boolean {
-  return isApplicationActiveWakeup(reason);
+  return reason === "application-active";
 }
 
 // Focus fires on every window switch; any wakeup would arm a running probe's silent-socket check.

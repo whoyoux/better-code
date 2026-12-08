@@ -52,6 +52,7 @@ import {
   checkoutFailureDescription,
   readPullRequestDetailSnapshot,
   resolveDisplayedPullRequestDetail,
+  pullRequestReferenceHostTarget,
   resolvePullRequestReferenceHost,
   resolvePullRequestPrimaryControl,
   allowsSinglePullRequestMerge,
@@ -1744,7 +1745,7 @@ describe("pull request panel context beside a thread", () => {
 
   it("recognizes an unsynced manual link, and matches host and repository case-insensitively", () => {
     const thread = { projectId: "proj-a", pullRequests: [link(7, { host: "GitHub.com" })] };
-    expect(pullRequestPanelContext(thread, surface(7, { repository: "AcmeCorp/BetterCode" }))).toBe(
+    expect(pullRequestPanelContext(thread, surface(7, { repository: "Whoyoux/Better-Code" }))).toBe(
       "thread",
     );
     expect(pullRequestPanelContext(thread, surface(7, { host: undefined }))).toBe("thread");
@@ -1768,7 +1769,7 @@ describe("pull request panel context beside a thread", () => {
     };
     const mixedCaseLegacy = {
       ...legacy,
-      repository: "AcmeCorp/BetterCode",
+      repository: "Whoyoux/Better-Code",
     };
     expect(
       pullRequestPanelContext({ projectId: "proj-a", linkedPullRequest: legacy }, surface(3)),
@@ -1779,7 +1780,7 @@ describe("pull request panel context beside a thread", () => {
     expect(
       pullRequestPanelContext(
         { projectId: "proj-a", linkedPullRequest: legacy },
-        surface(3, { repository: "AcmeCorp/BetterCode" }),
+        surface(3, { repository: "Whoyoux/Better-Code" }),
       ),
     ).toBe("thread");
     expect(
@@ -1813,18 +1814,15 @@ describe("pull request panel context beside a thread", () => {
       ).toEqual({ ...legacy(15046), host: "github.com" });
     });
 
-    it("reuses the legacy reference only for the same pull request on the same host", () => {
-      const linkedPullRequest = legacy(15046);
-      const onHost = (host: string) =>
+    it("names the linked pull request's host even when the legacy field names the same one", () => {
+      const url = "https://source.tanstack.com/@whoyoux/better-code/pull/49038";
+      expect(
         threadPullRequestPanelTarget({
           projectId: "proj-a",
-          pullRequests: [
-            link(15046, { host, url: `https://${host}/whoyoux/better-code/pull/15046` }),
-          ],
-          linkedPullRequest,
-        });
-      expect(onHost("github.com")).toBe(linkedPullRequest);
-      expect(onHost("github.example.com")).toMatchObject({ host: "github.example.com" });
+          pullRequests: [link(49038, { host: "source.tanstack.com", url })],
+          linkedPullRequest: { ...legacy(49038), url },
+        }),
+      ).toEqual({ ...legacy(49038), url, host: "source.tanstack.com" });
     });
 
     // regression: #15061 Pull request panel entry ignored the branch PR
@@ -2048,6 +2046,46 @@ describe("cached pull request detail", () => {
         },
       }),
     ).toBe(explicit);
+  });
+
+  it("opens a reference on its own host, not the project's", () => {
+    const github = {
+      canonicalKey: "github.com/whoyoux/better-code",
+      locator: {
+        source: "git-remote",
+        remoteName: "origin",
+        remoteUrl: "https://github.com/whoyoux/better-code.git",
+      },
+      provider: SourceControlProviderKind.make("github"),
+    } as const;
+    const pr = { projectId: reference.projectId, repository: "whoyoux/better-code", number: 49038 };
+    expect(pullRequestReferenceHostTarget({ ...pr, host: "source.tanstack.com" }, github)).toEqual({
+      provider: "tanstack-source",
+      url: "https://source.tanstack.com/@whoyoux/better-code/pull/49038",
+    });
+    expect(pullRequestReferenceHostTarget(pr, github)).toEqual({
+      provider: "github",
+      url: "https://github.com/whoyoux/better-code/pull/49038",
+    });
+    expect(pullRequestReferenceHostTarget({ ...pr, host: "github.com" }, github).provider).toBe(
+      "github",
+    );
+    // A self-hosted host has no public definition and stays the project's.
+    const gitlab = {
+      canonicalKey: "gitlab.acme.dev/team/web",
+      locator: {
+        source: "git-remote",
+        remoteName: "origin",
+        remoteUrl: "https://gitlab.acme.dev/team/web.git",
+      },
+      provider: SourceControlProviderKind.make("gitlab"),
+    } as const;
+    expect(
+      pullRequestReferenceHostTarget(
+        { ...pr, repository: "team/web", host: "gitlab.acme.dev" },
+        gitlab,
+      ).provider,
+    ).toBe("gitlab");
   });
 
   it("hydrates legacy hostless snapshots only for the matching host", () => {

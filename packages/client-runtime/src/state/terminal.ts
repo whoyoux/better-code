@@ -178,6 +178,7 @@ export function createTerminalEnvironmentAtoms<R, E>(
   const atoms = {
     observe: createEnvironmentSubscriptionAtomFamily(runtime, {
       label: "environment-data:terminal:observe",
+      idleTtlMs: 0,
       subscribe: (
         input: EnvironmentRpcInput<typeof WS_METHODS.terminalObserve>,
         environmentId: EnvironmentId,
