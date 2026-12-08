@@ -416,7 +416,7 @@ const prefersMountCandidate = (
  * btrfs subvolumes. Matches `betterDirs` before deduplicating so a bind mount such as
  * `~/.t3 -> /work/.t3` maps back to `/work`.
  */
-export function parseLinuxMounts(
+function parseLinuxMounts(
   mountInfo: string,
   betterDirs: ReadonlyArray<string>,
 ): ReadonlyArray<DiscoveredMount> {
@@ -507,7 +507,7 @@ const darwinMountDedupKey = (device: string, fsType: string) => {
  * Local storage mounts from macOS `/sbin/mount`. Excludes `nobrowse` system/simulator volumes
  * and read-only disk images, and collapses volumes that share an APFS container.
  */
-export function parseDarwinMounts(
+function parseDarwinMounts(
   output: string,
   betterDirs: ReadonlyArray<string>,
 ): ReadonlyArray<DiscoveredMount> {

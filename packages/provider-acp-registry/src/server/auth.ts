@@ -49,7 +49,7 @@ const appendDetail = (detail: string, reason: string): string => {
   return `${prefix}${message}`;
 };
 
-export const requestError = (cause: unknown) => {
+const requestError = (cause: unknown) => {
   const unwrapped = Cause.isCause(cause) ? Cause.squash(cause) : cause;
   return isAcpRequestError(unwrapped) ? unwrapped : undefined;
 };

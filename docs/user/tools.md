@@ -1,11 +1,13 @@
 # MCP servers and skills
 
 Better Code can add MCP servers to the agent sessions on an environment and hide skills from its
-agents. There's no settings page for this yet. Ask an agent to add a server: it asks you for any key
-in a private card, and Better Code keeps the key in its secret store, never in settings.json. You can also edit
-the environment's `<better-home>/userdata/settings.json` (`~/.bettercode/userdata/settings.json` by default)
-yourself. Better Code reads the file as soon as it's saved. Agent sessions get the change when they
-next start.
+agents. Turn on **MCP gateway** in **Settings ? Labs** to manage servers from **Settings ? Tools**.
+The Tools page can import configurations from your agents. Enter any saved secret values again to
+store them in Better Code's secret store. You can also ask an agent to add a server and enter the
+values in the private card it opens.
+
+If you edit `~/.bettercode/userdata/settings.json` directly, Better Code reads the file when it is
+saved. Agent sessions pick up the change when they next start.
 
 If the file isn't valid JSON or holds a value Better Code can't read, Better Code runs on default settings
 until the file is fixed. The server log says what it couldn't read.
@@ -58,7 +60,8 @@ saved by an agent like any other key:
 }
 ```
 
-Only Claude and Codex use `oauth`; other agents connect to the server without it.
+With the MCP gateway enabled, Better Code can handle OAuth sign-in for HTTP servers and share the
+sign-in across supported agents.
 
 Set `"enabled": false` on a server to switch it off without removing it. The names `better-code` and
 `better-code-direct` are taken by Better Code's own servers.

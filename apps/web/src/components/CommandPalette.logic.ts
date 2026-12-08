@@ -2,6 +2,7 @@ import { errorDisplayMessage } from "@better-code/client-runtime/errors";
 import {
   foldSearchQuery,
   isMessagePhraseMatch,
+  projectSearchPathTerm,
   isWholeNameMatch,
   PALETTE_SECONDARY_LIMIT,
   PALETTE_THREAD_LIMIT,
@@ -398,7 +399,7 @@ export function buildCommandPaletteProjectMetadata(
     const label =
       input.locationByEnvironmentId.get(project.environmentId)?.label ??
       resolve(msg({ context: "machine location" })`Remote`);
-    searchTerms.push(project.title, project.workspaceRoot, label);
+    searchTerms.push(project.title, projectSearchPathTerm(project.workspaceRoot), label);
     environmentLabels.add(label);
   }
 
@@ -423,7 +424,7 @@ export function buildProjectActionItems(input: {
       searchTerms: [
         project.displayName,
         project.title,
-        project.workspaceRoot,
+        projectSearchPathTerm(project.workspaceRoot),
         ...(input.searchTerms?.(project) ?? []),
       ],
       title: project.displayName,
