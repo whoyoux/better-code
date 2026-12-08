@@ -11,7 +11,6 @@
     "@better-code/contracts": "workspace:*",
     "@better-code/provider-testing": "workspace:*",
     "@better-code/shared": "workspace:*",
-    "@better-code/tailscale": "workspace:*",
     "@e2e-dev/mobile": "0.12.6",
     "@e2e-dev/web": "0.15.5",
     "@effect/platform-node": "catalog:",

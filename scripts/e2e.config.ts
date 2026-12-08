@@ -19,11 +19,6 @@ const resolved = await Effect.gen(function* () {
   const env = yield* HostProcess.Environment;
   const scripts = yield* path.fromFileUrl(new URL(".", import.meta.url));
   const home = path.resolve(scripts, "../.bettercode/scenarios");
-  // A pooled device reaches this machine over the tailnet, not localhost.
-  const host = yield* run("tailscale", ["ip", "-4"]).pipe(
-    Effect.map((result) => result.stdout.trim().split("\n")[0] ?? ""),
-    Effect.orElseSucceed(() => ""),
-  );
   return {
     node: yield* HostProcess.ExecutablePath,
     scripts,
@@ -38,7 +33,7 @@ const resolved = await Effect.gen(function* () {
       .map((name) => name.trim())
       .filter((name) => name !== ""),
     mobile: {
-      host: host || "127.0.0.1",
+      host: "127.0.0.1",
       // A mobile target has no `app.url`, so e2e cannot pick these ports.
       serverPort: Number(env.BETTER_SCENARIO_SERVER_PORT ?? 13_990),
       metroPort: Number(env.BETTER_SCENARIO_METRO_PORT ?? 8_190),
