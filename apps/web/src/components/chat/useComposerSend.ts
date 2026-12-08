@@ -172,9 +172,6 @@ import type { useTimelineFollow } from "./useTimelineFollow";
 import type { useUsageLimitsPanel } from "./useUsageLimitsPanel";
 import type { useWorktreeSetup } from "./useWorktreeSetup";
 
-// Better Code has no linked environments; code that reads them sees none.
-const NO_LINKED_ENVIRONMENTS: ReadonlyMap<EnvironmentId, string> = new Map();
-
 const ENVIRONMENT_UNAVAILABLE_SEND_TOAST_TRAIL_SIZE = 3;
 
 function readEnvironmentPresentation(environmentId: EnvironmentId) {
@@ -400,7 +397,6 @@ export function useComposerSend(input: ComposerSendInput) {
     persistThreadSettingsForNextTurn,
     linkCheckoutPullRequest,
   } = input;
-  const linkedEnvironments = NO_LINKED_ENVIRONMENTS;
   const handleNewThread = useNewThreadHandler();
   const navigate = useNavigate();
   const clientSettingsHydrated = useClientSettingsHydrated();
@@ -622,7 +618,6 @@ export function useComposerSend(input: ComposerSendInput) {
         text,
         records,
         environmentId,
-        linkedEnvironments,
       })[0];
       if (!strandedThread) return false;
       const owner =

@@ -51,10 +51,7 @@ import {
   updatePreviewServerSnapshot,
   useThreadPreviewState,
 } from "~/previewStateStore";
-import {
-  resolveDiscoveredServerUrl,
-  resolveExternalServerUrl,
-} from "~/browser/browserTargetResolver";
+import { resolveServerUrl } from "~/browser/browserTargetResolver";
 import { useEnvironmentSupportsServerBrowser } from "~/state/entities";
 import {
   useEnvironment,
@@ -92,11 +89,7 @@ import type { MessageResolver } from "~/i18n/messages";
 import { revealInFileExplorerLabel } from "./fileExplorerLabel";
 import { Badge } from "~/components/ui/badge";
 import { BrowserSurfaceSlot } from "~/browser/BrowserSurfaceSlot";
-import {
-  alternatePreviewRuntime,
-  useDesktopLoadsLoopback,
-  useRendersServerTabNatively,
-} from "~/browser/previewRuntime";
+import { alternatePreviewRuntime, useRendersServerTabNatively } from "~/browser/previewRuntime";
 import { ServerBrowserSurface, type ServerBrowserHandle } from "~/browser/ServerBrowserSurface";
 import { cn } from "~/lib/utils";
 import { useBrowserSurfaceStore } from "~/browser/browserSurfaceStore";
@@ -221,7 +214,6 @@ export function PreviewView({
   const environmentLabel = useEnvironment(threadRef.environmentId)?.label ?? null;
   const primaryEnvironmentId = usePrimaryEnvironmentId();
   const serverBrowser = useEnvironmentSupportsServerBrowser(threadRef.environmentId);
-  const desktopLoadsLoopback = useDesktopLoadsLoopback(threadRef.environmentId);
   const adjust = useAtomCommand(previewEnvironment.adjust, "preview appearance or zoom");
 
   usePreviewSession(threadRef);
@@ -337,9 +329,7 @@ export function PreviewView({
   const handleOpenServerUrl = async (next: string) => {
     try {
       const resolved =
-        isServerTab || !previewBridge
-          ? normalizePreviewUrl(next)
-          : resolveDiscoveredServerUrl(threadRef.environmentId, next);
+        isServerTab || !previewBridge ? normalizePreviewUrl(next) : resolveServerUrl(next);
       if (isHistoryProfile(await navigateToResolvedUrl(resolved))) {
         recordVisitForThread(threadRef, next);
       }
@@ -467,7 +457,7 @@ export function PreviewView({
   const handleOpenInBrowser = () => {
     if (!localApi || !url) return;
     // A desktop tab's localhost is the environment's; the system browser needs its own route there.
-    const externalUrl = isServerTab ? url : resolveExternalServerUrl(threadRef.environmentId, url);
+    const externalUrl = isServerTab ? url : resolveServerUrl(url);
     void localApi.shell.openExternal(externalUrl).catch(() => undefined);
   };
 
@@ -475,7 +465,6 @@ export function PreviewView({
     threadRef.environmentId,
     primaryEnvironmentId,
     serverBrowser,
-    desktopLoadsLoopback,
     snapshot,
   );
   const moveLabel =
@@ -491,10 +480,7 @@ export function PreviewView({
       threadRef,
       ...(url
         ? {
-            url:
-              moveTarget === "desktop"
-                ? resolveDiscoveredServerUrl(threadRef.environmentId, url)
-                : url,
+            url: moveTarget === "desktop" ? resolveServerUrl(url) : url,
           }
         : {}),
       viewport,

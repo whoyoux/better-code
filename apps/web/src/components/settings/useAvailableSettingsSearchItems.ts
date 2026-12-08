@@ -3,7 +3,6 @@ import { hasFeatureFlag } from "@better-code/client-runtime/state/server";
 import { AuthEnvironmentMaintainScope } from "@better-code/contracts";
 
 import { isElectron } from "~/env";
-import { isLocalEnvironmentDisabled } from "~/localEnvironment";
 import { desktopWslStateAtom } from "~/state/desktopWslState";
 import { useEnvironments, usePrimaryEnvironmentId } from "~/state/environments";
 import { useEnvironmentQuery } from "~/state/query";
@@ -59,29 +58,20 @@ export function useAvailableSettingsSearchItems() {
     getThreadAutoSettlementSearchAvailability(environments).eligibleEnvironmentIds.length > 0;
   const primaryEnvironmentId = usePrimaryEnvironmentId();
   const canMaintain = useEnvironmentScope(primaryEnvironmentId, AuthEnvironmentMaintainScope);
-  const hasPeerLinkHost = false;
-  // Better Code has no Better Connect tunnel.
-  const managedTunnelActive = false;
-  const localEnvironmentDisabled = isLocalEnvironmentDisabled() === true;
-  const canManageLocalBackend = !localEnvironmentDisabled && canMaintain;
+  const canManageLocalBackend = canMaintain;
   const desktopWsl = useEnvironmentQuery(
     isElectron && canManageLocalBackend ? desktopWslStateAtom : null,
     useMessages(),
   );
-  const cloudPublicConfig = false;
   const wslSettingsRowVisible =
     isWslSettingsRowVisible({ state: desktopWsl.data, error: desktopWsl.error }) === true;
 
   return filterAvailableSettingsSearchItems({
-    localEnvironmentDisabled,
-    hasCloudPublicConfig: cloudPublicConfig,
     hasEnvironment,
     hasProviderSettingsEnvironment,
     canManageLocalBackend,
     isWslSettingsRowVisible: wslSettingsRowVisible,
     hasThreadAutoSettlement,
-    managedTunnelActive,
-    hasPeerLinkHost,
     hasFastWorktreeCheckoutEnvironment,
     hasAgentFeedbackEnvironment,
     hasTextGeneratorsEnvironment,

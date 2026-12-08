@@ -48,8 +48,6 @@ export function V2EventTimelineRow({ row }: { row: Extract<TimelineRow, { kind: 
       />
     );
   }
-  // Better Code has no linked environments, so link and handoff requests have no card.
-  if (item.type === "handoff_request" || item.type === "link_request") return null;
   return (
     <V2LifecycleRow
       environmentId={ctx.activeThreadEnvironmentId}
@@ -133,7 +131,6 @@ const V2SubagentGroup = memo(function V2SubagentGroup({
                 environmentId={ctx.activeThreadEnvironmentId}
                 providerInstanceId={item.providerInstanceId}
                 driver={item.driver}
-                remote={item.remoteChild}
                 status={agents.length === 1 ? status : undefined}
               />
             ))}

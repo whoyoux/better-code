@@ -6,12 +6,7 @@ import {
   StoredOrchestrationShellSnapshot,
   StoredOrchestrationThreadSnapshot,
   decodeOrDiscardOrchestrationCache,
-  putRemoteDpopTokenInCatalog,
-  registerConnectionInCatalog,
   removeCatalogValue,
-  removeConnectionFromCatalog,
-  setConnectionEnabledInCatalog,
-  setRoutesInCatalog,
   replaceCatalogValue,
   Persistence,
   ThreadTriageOutboxStore,
@@ -19,13 +14,11 @@ import {
   makeStoredThreadSnapshotEncoder,
   makeThreadCacheWriteOrder,
 } from "@better-code/client-runtime/platform";
-import { TokenStore } from "@better-code/client-runtime/authorization";
 import { msg } from "gt-react";
 import {
   ConnectionTransientError,
   ConnectionBlockedError,
   CredentialStore,
-  ProfileStore,
   PullRequestRoutingPermissions,
   StoredPullRequestRoutingPermission,
   pullRequestRoutingConnectionKey,
@@ -126,17 +119,6 @@ function catalogError(operation: keyof typeof CATALOG_FAILURE, cause: unknown) {
 }
 
 const PERSISTENCE_FAILURE = {
-  "list-targets": ({ cause }: { cause: string }) => msg`Could not list targets: ${{ cause }}`,
-  "list-disabled-targets": ({ cause }: { cause: string }) =>
-    msg`Could not list disabled targets: ${{ cause }}`,
-  "register-connection": ({ cause }: { cause: string }) =>
-    msg`Could not register connection: ${{ cause }}`,
-  "set-connection-routes": ({ cause }: { cause: string }) =>
-    msg`Could not set connection routes: ${{ cause }}`,
-  "remove-connection": ({ cause }: { cause: string }) =>
-    msg`Could not remove connection: ${{ cause }}`,
-  "set-connection-enabled": ({ cause }: { cause: string }) =>
-    msg`Could not set connection enabled: ${{ cause }}`,
   "load-shell": ({ cause }: { cause: string }) => msg`Could not load shell: ${{ cause }}`,
   "save-shell": ({ cause }: { cause: string }) => msg`Could not save shell: ${{ cause }}`,
   "load-thread": ({ cause }: { cause: string }) => msg`Could not load thread: ${{ cause }}`,
@@ -527,10 +509,7 @@ const encodeCatalog = Effect.fn("web.connectionStorage.encodeCatalog")(function*
 
 export interface CatalogBackend {
   readonly read: Effect.Effect<string | null, ConnectionTransientError>;
-  readonly write: (
-    raw: string,
-    sshTunnelClaim?: string,
-  ) => Effect.Effect<void, ConnectionTransientError>;
+  readonly write: (raw: string) => Effect.Effect<void, ConnectionTransientError>;
   readonly quarantine?: (raw: string) => Effect.Effect<void, ConnectionTransientError>;
 }
 
@@ -542,9 +521,9 @@ export function makeCatalogBackend(database: DatabaseHandle): CatalogBackend {
         try: () => bridge.getConnectionCatalog(),
         catch: (cause) => catalogError("load", cause),
       }),
-      write: (raw, sshTunnelClaim) =>
+      write: (raw) =>
         Effect.tryPromise({
-          try: () => bridge.setConnectionCatalog(raw, sshTunnelClaim),
+          try: () => bridge.setConnectionCatalog(raw),
           catch: (cause) => catalogError("save", cause),
         }).pipe(
           Effect.flatMap((stored) =>
@@ -575,7 +554,6 @@ interface CatalogStore {
   readonly read: Effect.Effect<ConnectionCatalogDocumentType, ConnectionTransientError>;
   readonly update: (
     transform: (catalog: ConnectionCatalogDocumentType) => ConnectionCatalogDocumentType,
-    sshTunnelClaim?: string,
   ) => Effect.Effect<void, ConnectionTransientError>;
 }
 
@@ -627,11 +605,11 @@ export const makeCatalogStore = Effect.fn("web.connectionStorage.makeCatalogStor
 
   const read = lock.withPermits(1)(loadUnlocked());
   const update: CatalogStore["update"] = Effect.fn("web.connectionStorage.updateCatalog")(
-    function* (transform, sshTunnelClaim) {
+    function* (transform) {
       yield* lock.withPermits(1)(
         Effect.gen(function* () {
           const next = transform(yield* loadUnlocked());
-          yield* backend.write(yield* encodeCatalog(next), sshTunnelClaim);
+          yield* backend.write(yield* encodeCatalog(next));
           yield* Ref.set(state, Option.some(next));
         }),
       );
@@ -780,71 +758,6 @@ export const layer = Layer.effectContext(
     });
     const threadWriteOrder = makeThreadCacheWriteOrder();
 
-    const targetStore = Persistence.ConnectionTargetStore.of({
-      list: catalog.read.pipe(
-        Effect.map((document) => document.targets),
-        Effect.mapError((cause) => persistenceError("list-targets", cause)),
-      ),
-      listDisabled: catalog.read.pipe(
-        Effect.map((document) => document.disabledEnvironmentIds),
-        Effect.mapError((cause) => persistenceError("list-disabled-targets", cause)),
-      ),
-    });
-    const registrationStore = Persistence.ConnectionRegistrationStore.of({
-      register: Effect.fn("Persistence.ConnectionRegistrationStore.register")(
-        function (registration, routes, sshTunnelClaim) {
-          return catalog
-            .update(
-              (document) => registerConnectionInCatalog(document, registration, routes),
-              sshTunnelClaim,
-            )
-            .pipe(Effect.mapError((cause) => persistenceError("register-connection", cause)));
-        },
-      ),
-      setRoutes: Effect.fn("Persistence.ConnectionRegistrationStore.setRoutes")(
-        function (environmentId, routes) {
-          return catalog
-            .update((document) => setRoutesInCatalog(document, environmentId, routes))
-            .pipe(Effect.mapError((cause) => persistenceError("set-connection-routes", cause)));
-        },
-      ),
-      remove: Effect.fn("Persistence.ConnectionRegistrationStore.remove")(function (environmentId) {
-        return catalog
-          .update((document) => removeConnectionFromCatalog(document, environmentId))
-          .pipe(Effect.mapError((cause) => persistenceError("remove-connection", cause)));
-      }),
-      setEnabled: Effect.fn("Persistence.ConnectionRegistrationStore.setEnabled")(
-        function (environmentId, enabled) {
-          return catalog
-            .update((document) => setConnectionEnabledInCatalog(document, environmentId, enabled))
-            .pipe(Effect.mapError((cause) => persistenceError("set-connection-enabled", cause)));
-        },
-      ),
-    });
-    const profileStore = ProfileStore.make({
-      get: (connectionId) =>
-        catalog.read.pipe(
-          Effect.map((document) =>
-            Option.fromUndefinedOr(
-              document.profiles.find((profile) => profile.connectionId === connectionId),
-            ),
-          ),
-        ),
-      put: (profile) =>
-        catalog.update((document) => ({
-          ...document,
-          profiles: replaceCatalogValue(document.profiles, (value) => value.connectionId, profile),
-        })),
-      remove: (connectionId) =>
-        catalog.update((document) => ({
-          ...document,
-          profiles: removeCatalogValue(
-            document.profiles,
-            (value) => value.connectionId,
-            connectionId,
-          ),
-        })),
-    });
     const credentialStore = CredentialStore.make({
       get: (connectionId) =>
         catalog.read.pipe(
@@ -869,26 +782,6 @@ export const layer = Layer.effectContext(
             document.credentials,
             (value) => value.connectionId,
             connectionId,
-          ),
-        })),
-    });
-    const remoteTokenStore = TokenStore.make({
-      get: (environmentId) =>
-        catalog.read.pipe(
-          Effect.map((document) =>
-            Option.fromUndefinedOr(
-              document.remoteDpopTokens.find((token) => token.environmentId === environmentId),
-            ),
-          ),
-        ),
-      put: (token) => catalog.update((document) => putRemoteDpopTokenInCatalog(document, token)),
-      remove: (environmentId) =>
-        catalog.update((document) => ({
-          ...document,
-          remoteDpopTokens: removeCatalogValue(
-            document.remoteDpopTokens,
-            (value) => value.environmentId,
-            environmentId,
           ),
         })),
     });
@@ -1160,12 +1053,8 @@ export const layer = Layer.effectContext(
         ),
     };
 
-    return Context.make(Persistence.ConnectionTargetStore, targetStore).pipe(
-      Context.add(PullRequestRoutingPermissions, pullRequestRoutingPermissions),
-      Context.add(Persistence.ConnectionRegistrationStore, registrationStore),
-      Context.add(ProfileStore.ConnectionProfileStore, profileStore),
+    return Context.make(PullRequestRoutingPermissions, pullRequestRoutingPermissions).pipe(
       Context.add(CredentialStore.ConnectionCredentialStore, credentialStore),
-      Context.add(TokenStore.RemoteDpopAccessTokenStore, remoteTokenStore),
       Context.add(Persistence.EnvironmentCacheStore, cacheStore),
       Context.add(ThreadTriageOutboxStore, browserThreadTriageOutboxStore),
       Context.add(EnvironmentQueryStore, queryStore),

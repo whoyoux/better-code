@@ -155,24 +155,12 @@ export function platformSetupStatus(
             ),
     };
   }
-  const remoteHost = supportingHosts.every((host) => host.kind !== "local")
-    ? supportingHosts[0]
-    : undefined;
-  const host = remoteHost?.label;
   return {
     ready: true,
     message:
-      remoteHost?.kind === "eas"
-        ? platform === "ios"
-          ? resolve(msg`${{ host }} starts iOS Simulators in the cloud with Expo Simulators.`)
-          : resolve(msg`${{ host }} starts Android emulators in the cloud with Expo Simulators.`)
-        : platform === "ios"
-          ? host
-            ? resolve(msg`Xcode and iOS Simulator are available on ${{ host }}.`)
-            : resolve(msg("Xcode and iOS Simulator are available."))
-          : host
-            ? resolve(msg`The Android SDK and Emulator are available on ${{ host }}.`)
-            : resolve(msg("The Android SDK is available.")),
+      platform === "ios"
+        ? resolve(msg("Xcode and iOS Simulator are available."))
+        : resolve(msg("The Android SDK is available.")),
   };
 }
 

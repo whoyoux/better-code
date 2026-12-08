@@ -1,7 +1,6 @@
 import type {
   EnvironmentId,
   ServerConfig,
-  ServerInstallation,
   ServerSelfUpdateCapability,
 } from "@better-code/contracts";
 import type { ServerUpdateState } from "@better-code/client-runtime/state/server";
@@ -99,23 +98,6 @@ export function supportsDesktopAppUpdate(
   serverConfig: Pick<ServerConfig, "environment"> | null | undefined,
 ): boolean {
   return serverConfig?.environment.capabilities.desktopAppUpdate === true;
-}
-
-export function manualServerUpdateCommand(
-  targetVersion: string,
-  installation?: ServerInstallation,
-): string {
-  const quote = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
-  if (installation?.kind === "npm-global") {
-    return `npm install --global --prefix ${quote(installation.prefix)} better@${targetVersion}`;
-  }
-  if (installation?.kind === "better-launcher") {
-    // An inherited BETTERCODE_HOME would otherwise send the update to a home the launcher is not in.
-    return `${quote(installation.launcher)} update --base-dir ${quote(installation.baseDir)} ${targetVersion}`;
-  }
-  const runner =
-    installation?.kind === "pnpm-dlx" ? "pnpm dlx" : installation?.kind === "bunx" ? "bunx" : "npx";
-  return `${runner} better@${targetVersion}`;
 }
 
 export function buildVersionMismatchDismissalKey(

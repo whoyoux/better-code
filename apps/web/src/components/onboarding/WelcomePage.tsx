@@ -117,8 +117,8 @@ const SCAN_LIMIT_MESSAGE = msg(
 );
 
 /**
- * First-run page for one computer: its agents, the projects found in agent history, and the
- * phone app. Every part is optional except one ready agent to start chatting.
+ * First-run page for one computer: its agents and the projects found in agent history. Every part
+ * is optional except one ready agent to start chatting.
  */
 export function WelcomePage({
   environmentId,
@@ -135,7 +135,7 @@ export function WelcomePage({
     environments.find((environment) => environment.environmentId === environmentId)?.label ??
     gt`this computer`;
   const agentReady = useWelcomeAgents(environmentId).readyCount > 0;
-  // The phone and `better` on PATH belong to the primary computer, so only it offers them.
+  // `better` on PATH belongs to the primary computer, so only it offers it.
   const isPrimary = usePrimaryEnvironmentId() === environmentId;
   const [storedSelection, storeSelection] = useLocalStorage(
     welcomeImportSelectionKey(environmentId),

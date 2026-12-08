@@ -18,7 +18,6 @@ describe("shouldShowOpenInPicker", () => {
           activeThreadEnvironmentId,
           primaryEnvironmentId,
           hostEnvironmentId,
-          remoteOpenMode: "local-exec",
         }),
       ).toBe(visible);
     }

@@ -611,11 +611,10 @@ export const fakeDriver = {
           target: entry.target,
         },
         session,
-        refusedRouteIds: [],
       }),
     ),
   preflight: () => Effect.succeed(true),
-  checkHost: () => Effect.succeed<RouteCheck>("unchecked"),
+  checkHost: () => Effect.succeed<RouteCheck>("answered"),
 };
 export type FakeDriver = typeof fakeDriver;
 

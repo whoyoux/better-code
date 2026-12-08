@@ -4,12 +4,10 @@ import {
   type DeviceHubAccess,
   resolveDeviceHubAccess,
 } from "@better-code/client-runtime/state/deviceHubAccess";
-import { createEnvironmentRpcQueryAtomFamily } from "@better-code/client-runtime/state/runtime";
 import {
   type DeviceDetail,
   type DeviceServiceState,
   type EnvironmentId,
-  WS_METHODS,
 } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import { useMessages } from "gt-react";
@@ -157,15 +155,4 @@ export const deviceHostProbeAtom = Atom.family((environmentId: EnvironmentId) =>
 
 export const NO_DEVICE_PROBE_ATOM = Atom.make(AsyncResult.initial<void, never>()).pipe(
   Atom.withLabel("device-host-probe:none"),
-);
-
-/** Who a Simlock token is, checked as the host editor's URL and token fields change. */
-export const deviceSimlockIdentityCheck = createEnvironmentRpcQueryAtomFamily(
-  connectionAtomRuntime,
-  {
-    label: "environment-data:device:simlock-identity-check",
-    tag: WS_METHODS.deviceSimlockIdentity,
-    staleTimeMs: 0,
-    idleTtlMs: 0,
-  },
 );

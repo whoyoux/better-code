@@ -2,7 +2,7 @@ import type { DiscoveredLocalServer } from "@better-code/contracts";
 import { isLoopbackHost } from "@better-code/shared/preview";
 
 import type { EnvironmentId } from "@better-code/contracts";
-import { resolveDiscoveredServerUrl } from "~/browser/browserTargetResolver";
+import { resolveServerUrl } from "~/browser/browserTargetResolver";
 import { useDiscoveredPortsState } from "~/portDiscoveryState";
 
 export interface PreviewableServer extends DiscoveredLocalServer {
@@ -24,7 +24,7 @@ export function useDiscoveredLocalServers(
   return mergeServers({
     scanner: scannerState.servers.map((server) => ({
       ...server,
-      url: resolveDiscoveredServerUrl(input.environmentId, server.url),
+      url: resolveServerUrl(server.url),
       requestedUrl: server.url,
     })),
     configuredUrls: input.configuredUrls ?? [],

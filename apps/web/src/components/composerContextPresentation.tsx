@@ -64,9 +64,6 @@ import {
 } from "./contextChipParts";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
 
-// Better Code has no linked environments; code that reads them sees none.
-const NO_LINKED_ENVIRONMENTS: ReadonlyMap<EnvironmentId, string> = new Map();
-
 export interface ComposerImageContextAttachment extends Omit<ComposerImageAttachment, "file"> {
   readonly file: File | null;
   readonly uploadedAttachmentId?: string | undefined;
@@ -508,15 +505,10 @@ function ComposerPreviewAnnotationDetails({
 
 function ComposerThreadContextChip(props: { record: ThreadContextRecord }) {
   const { environmentId } = use(ComposerContextActionsContext);
-  const linkedEnvironments = NO_LINKED_ENVIRONMENTS;
   return (
     <ThreadContextChip
       record={props.record}
-      unreadable={
-        environmentId !== null &&
-        props.record.environmentId !== environmentId &&
-        !linkedEnvironments.has(props.record.environmentId)
-      }
+      unreadable={environmentId !== null && props.record.environmentId !== environmentId}
     />
   );
 }

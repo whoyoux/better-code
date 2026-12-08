@@ -86,9 +86,6 @@ import {
 } from "./TimelineWorkEntryRow.logic";
 import { inspectorHasDetail, inspectorRepeatsLabel } from "./V2ItemInspector.logic";
 
-// Better Code has no linked environments; code that reads them sees none.
-const NO_LINKED_ENVIRONMENTS: ReadonlyMap<EnvironmentId, string> = new Map();
-
 const NO_TARGET_ENVIRONMENT = Atom.make(null);
 const readThreadTitles = (result: AsyncResult.AsyncResult<Record<ThreadId, string>, unknown>) =>
   AsyncResult.getOrElse(result, () => null);
@@ -195,7 +192,6 @@ export function ThreadReadLabel({
   label: NonNullable<ReturnType<typeof threadReadLabel>>;
   linked: boolean;
 }) {
-  const links = NO_LINKED_ENVIRONMENTS;
   const linkProps = {
     className:
       "min-w-0 truncate rounded-sm text-foreground underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-ring",
@@ -205,7 +201,7 @@ export function ThreadReadLabel({
   };
   const title = !linked ? (
     <span className="min-w-0 truncate">{label.title}</span>
-  ) : label.useLinkedRoute || links.has(label.environmentId) ? (
+  ) : label.useLinkedRoute ? (
     <span className="min-w-0 truncate">{label.title}</span>
   ) : (
     <Link

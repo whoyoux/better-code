@@ -1,4 +1,4 @@
-import type { DeviceHostSummary, DevicePlatform } from "@better-code/contracts";
+import type { DevicePlatform } from "@better-code/contracts";
 import {
   Camera,
   ChevronLeft,
@@ -37,7 +37,6 @@ import type { DeviceControls } from "./useDeviceControls";
 
 export function DeviceControlsRail(props: {
   platform: DevicePlatform;
-  hostKind: DeviceHostSummary["kind"] | undefined;
   handle: DeviceStreamHandle | null;
   view: DeviceViewControls;
   controls: DeviceControls;
@@ -53,7 +52,6 @@ export function DeviceControlsRail(props: {
   const popupSide = "left";
   const settings = controls.detail?.settings;
   const inputDisabled = !handle?.inputConnected;
-  const runsHostCommands = props.hostKind === "local" || props.hostKind === "ssh";
   const nextAppearance = settings?.appearance === "dark" ? "light" : "dark";
   const gt = useGT();
   const m = useMessages();
@@ -90,38 +88,36 @@ export function DeviceControlsRail(props: {
             >
               <Square />
             </RailButton>
-            {runsHostCommands ? (
-              <Menu>
-                <MenuTrigger
-                  render={
-                    <Button
-                      size="icon-sm"
-                      variant="ghost"
-                      aria-label={gt`Rotate device`}
-                      disabled={controls.disabled}
-                    />
+            <Menu>
+              <MenuTrigger
+                render={
+                  <Button
+                    size="icon-sm"
+                    variant="ghost"
+                    aria-label={gt`Rotate device`}
+                    disabled={controls.disabled}
+                  />
+                }
+              >
+                <RotateCcw />
+              </MenuTrigger>
+              <MenuPopup side={popupSide}>
+                <MenuItem
+                  onClick={() => void controls.act({ type: "setOrientation", value: "portrait" })}
+                >
+                  <T>Portrait</T>
+                </MenuItem>
+                <MenuItem
+                  onClick={() =>
+                    void controls.act({ type: "setOrientation", value: "landscape_left" })
                   }
                 >
-                  <RotateCcw />
-                </MenuTrigger>
-                <MenuPopup side={popupSide}>
-                  <MenuItem
-                    onClick={() => void controls.act({ type: "setOrientation", value: "portrait" })}
-                  >
-                    <T>Portrait</T>
-                  </MenuItem>
-                  <MenuItem
-                    onClick={() =>
-                      void controls.act({ type: "setOrientation", value: "landscape_left" })
-                    }
-                  >
-                    <T>Landscape</T>
-                  </MenuItem>
-                </MenuPopup>
-              </Menu>
-            ) : null}
+                  <T>Landscape</T>
+                </MenuItem>
+              </MenuPopup>
+            </Menu>
           </>
-        ) : props.hostKind === "simlock" ? null : (
+        ) : (
           <RailButton
             tooltipSide={popupSide}
             label={gt`Rotate device`}
@@ -131,77 +127,73 @@ export function DeviceControlsRail(props: {
             <RotateCcw />
           </RailButton>
         )}
-        {runsHostCommands ? (
-          <>
-            <RailDivider />
-            <RailButton
-              tooltipSide={popupSide}
-              label={
-                nextAppearance === "light"
-                  ? gt`Switch device to light mode`
-                  : gt`Switch device to dark mode`
+        <>
+          <RailDivider />
+          <RailButton
+            tooltipSide={popupSide}
+            label={
+              nextAppearance === "light"
+                ? gt`Switch device to light mode`
+                : gt`Switch device to dark mode`
+            }
+            disabled={controls.disabled || !settings?.appearance}
+            onClick={() => void controls.act({ type: "setAppearance", value: nextAppearance })}
+          >
+            {settings?.appearance === "dark" ? <SunIcon /> : <MoonIcon />}
+          </RailButton>
+          <Menu>
+            <MenuTrigger
+              render={
+                <Button
+                  size="icon-sm"
+                  variant="ghost"
+                  aria-label={gt`Device text size`}
+                  title={gt`Device text size`}
+                  disabled={controls.disabled || !settings?.textSize}
+                />
               }
-              disabled={controls.disabled || !settings?.appearance}
-              onClick={() => void controls.act({ type: "setAppearance", value: nextAppearance })}
             >
-              {settings?.appearance === "dark" ? <SunIcon /> : <MoonIcon />}
-            </RailButton>
-            <Menu>
-              <MenuTrigger
-                render={
-                  <Button
-                    size="icon-sm"
-                    variant="ghost"
-                    aria-label={gt`Device text size`}
-                    title={gt`Device text size`}
-                    disabled={controls.disabled || !settings?.textSize}
-                  />
-                }
+              <Type />
+            </MenuTrigger>
+            <MenuPopup side={popupSide} className="min-w-40">
+              <MenuRadioGroup
+                value={settings?.textSize ?? ""}
+                onValueChange={(value) => {
+                  if (
+                    value === "small" ||
+                    value === "default" ||
+                    value === "large" ||
+                    value === "extra-large"
+                  )
+                    void controls.act({ type: "setTextSize", value });
+                }}
               >
-                <Type />
-              </MenuTrigger>
-              <MenuPopup side={popupSide} className="min-w-40">
-                <MenuRadioGroup
-                  value={settings?.textSize ?? ""}
-                  onValueChange={(value) => {
-                    if (
-                      value === "small" ||
-                      value === "default" ||
-                      value === "large" ||
-                      value === "extra-large"
-                    )
-                      void controls.act({ type: "setTextSize", value });
-                  }}
-                >
-                  {(
-                    [
-                      ["small", msg("Small")],
-                      ["default", msg("Default")],
-                      ["large", msg("Large")],
-                      ["extra-large", msg("Extra large")],
-                    ] as const
-                  ).map(([value, label]) => (
-                    <MenuRadioItem key={value} value={value}>
-                      <span className="flex items-center gap-2">
-                        <span className="flex-1">{m(label)}</span>
-                        <MenuRadioItemIndicator />
-                      </span>
-                    </MenuRadioItem>
-                  ))}
-                </MenuRadioGroup>
-              </MenuPopup>
-            </Menu>
-            <RailButton
-              tooltipSide={popupSide}
-              label={gt`Device tools`}
-              pressed={props.toolsOpen}
-              onClick={props.onTools}
-            >
-              <SlidersHorizontal />
-            </RailButton>
-          </>
-        ) : null}
-        {props.hostKind === "simlock" ? null : (
+                {(
+                  [
+                    ["small", msg("Small")],
+                    ["default", msg("Default")],
+                    ["large", msg("Large")],
+                    ["extra-large", msg("Extra large")],
+                  ] as const
+                ).map(([value, label]) => (
+                  <MenuRadioItem key={value} value={value}>
+                    <span className="flex items-center gap-2">
+                      <span className="flex-1">{m(label)}</span>
+                      <MenuRadioItemIndicator />
+                    </span>
+                  </MenuRadioItem>
+                ))}
+              </MenuRadioGroup>
+            </MenuPopup>
+          </Menu>
+          <RailButton
+            tooltipSide={popupSide}
+            label={gt`Device tools`}
+            pressed={props.toolsOpen}
+            onClick={props.onTools}
+          >
+            <SlidersHorizontal />
+          </RailButton>
           <RailButton
             tooltipSide={popupSide}
             label={props.screenshotPending ? gt`Capturing screenshot` : gt`Save screenshot`}
@@ -210,7 +202,7 @@ export function DeviceControlsRail(props: {
           >
             <Camera />
           </RailButton>
-        )}
+        </>
         <Menu>
           <MenuTrigger
             render={
@@ -236,7 +228,7 @@ export function DeviceControlsRail(props: {
             <MenuSeparator />
             <MenuItem variant="destructive" onClick={props.onPowerOff}>
               <Power />
-              {props.hostKind === "simlock" ? gt`Return device to the pool` : gt`Power off device`}
+              {gt`Power off device`}
             </MenuItem>
           </MenuPopup>
         </Menu>

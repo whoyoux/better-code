@@ -1,8 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import { AVAILABLE_CONNECTION_STATE } from "@better-code/client-runtime/connection";
-import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import {
-  ServerUpdateTerminalError,
   nudgeReconnectDuringUpdateRestart,
   serverUpdateStateAtom,
 } from "@better-code/client-runtime/state/server";
@@ -214,7 +212,6 @@ const HandedOffServer = Schema.Struct({
   label: Schema.String,
   targetVersion: Schema.String,
   startedAt: Schema.Number,
-  updateId: Schema.optionalKey(Schema.String),
 });
 type HandedOffServer = typeof HandedOffServer.Type;
 
@@ -240,14 +237,12 @@ export function saveUpdateEverythingResult(result: UpdateEverythingResult): void
       machine.handedOffVersion ??
       (state.status === "running" ? state.targetVersion : machine.server?.targetVersion);
     if (targetVersion === undefined) return [];
-    const updateId = state.status === "running" ? state.updateId : undefined;
     return [
       {
         environmentId: machine.environmentId,
         label: machine.label,
         targetVersion,
         startedAt: machine.startedAt,
-        ...(updateId === undefined ? {} : { updateId }),
       },
     ];
   });
@@ -338,7 +333,6 @@ function followHandedOffServers(
         appAtomRegistry.get(serverEnvironment.configValueAtom(server.environmentId))?.environment
           .serverVersion ?? server.targetVersion,
       targetVersion: server.targetVersion,
-      ...(server.updateId === undefined ? {} : { updateId: server.updateId }),
     });
     // Nothing observes the atom until the UI mounts, and the registry drops unobserved atoms.
     const releaseState = appAtomRegistry.mount(stateAtom);
@@ -350,7 +344,6 @@ function followHandedOffServers(
       stopReconnectNudge();
       queueMicrotask(() => {
         unsubscribe();
-        unsubscribeOutcome();
       });
       appAtomRegistry.set(stateAtom, { status: "idle" });
       releaseState();
@@ -392,30 +385,6 @@ function followHandedOffServers(
       },
       { immediate: true },
     );
-    // A rollback restarts the old version, which the version check above never accepts.
-    const unsubscribeOutcome =
-      server.updateId === undefined
-        ? () => {}
-        : appAtomRegistry.subscribe(
-            serverEnvironment.updateOutcome({ environmentId: server.environmentId, input: {} }),
-            (result) => {
-              const outcome = AsyncResult.getOrElse(result, () => null);
-              if (
-                outcome === null ||
-                outcome.id !== server.updateId ||
-                outcome.status === "committed"
-              ) {
-                return;
-              }
-              const error = new ServerUpdateTerminalError({
-                targetVersion: server.targetVersion,
-                status: outcome.status,
-                ...(outcome.reason === undefined ? {} : { reason: outcome.reason }),
-              });
-              settle(thrownErrorMessage(error, m) ?? error.message);
-            },
-            { immediate: true },
-          );
   }
 }
 

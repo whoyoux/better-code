@@ -11,7 +11,6 @@ import { desktopWslAccessStateAtom, refreshDesktopWslState } from "~/state/deskt
 import { useEnvironments, usePrimaryEnvironment } from "~/state/environments";
 import { useEnvironmentQuery } from "~/state/query";
 import { readEnvironmentScope, useEnvironmentScope } from "~/state/session";
-import { isLocalEnvironmentDisabled } from "../../localEnvironment";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -58,8 +57,7 @@ function WslBackendSettings() {
   const { environments } = useEnvironments();
   const primaryEnvironmentId = usePrimaryEnvironment()?.environmentId ?? null;
   const canMaintain = useEnvironmentScope(primaryEnvironmentId, AuthEnvironmentMaintainScope);
-  const canManageLocalBackend =
-    primaryEnvironmentId !== null && !isLocalEnvironmentDisabled() && canMaintain;
+  const canManageLocalBackend = primaryEnvironmentId !== null && canMaintain;
   const [isUpdatingWslBackend, setIsUpdatingWslBackend] = useState(false);
   const [desktopWslMutationError, setDesktopWslMutationError] = useState<string | null>(null);
   type PendingWslChange =

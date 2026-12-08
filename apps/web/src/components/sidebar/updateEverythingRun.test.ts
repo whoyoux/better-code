@@ -1,9 +1,5 @@
 import { AVAILABLE_CONNECTION_STATE } from "@better-code/client-runtime/connection";
-import {
-  EnvironmentId,
-  type ServerConfig,
-  type ServerSelfUpdateOutcome,
-} from "@better-code/contracts";
+import { EnvironmentId, type ServerConfig } from "@better-code/contracts";
 import * as Effect from "effect/Effect";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
@@ -11,7 +7,6 @@ import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { environmentCatalog } from "~/connection/catalog";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { serverEnvironment } from "~/state/server";
-import { toastManager } from "../ui/toast";
 import type { ServerUpdateOutcome, ServerUpdateTarget } from "../ServerUpdateAction";
 import type { RestoredRetry, UpdateEverythingRun } from "./updateEverything.logic";
 import {
@@ -21,7 +16,7 @@ import {
   startDesktopUpdateLaunchNotice,
 } from "./updateEverythingRun";
 
-function relaunchWhileRestarting(environmentId: EnvironmentId, updateId?: string) {
+function relaunchWhileRestarting(environmentId: EnvironmentId) {
   const now = 1_800_000_000_000;
   vi.useFakeTimers({ now });
   const store = new Map([
@@ -39,7 +34,6 @@ function relaunchWhileRestarting(environmentId: EnvironmentId, updateId?: string
             label: "Slow",
             targetVersion: "9.9.9",
             startedAt: now,
-            ...(updateId === undefined ? {} : { updateId }),
           },
         ],
       }),
@@ -164,50 +158,6 @@ describe("startDesktopUpdateLaunchNotice", () => {
     }
   });
 
-  it("reports this update's rollback instead of restarting until the timeout", async () => {
-    const environmentId = EnvironmentId.make("rolled-back-machine");
-    const stateAtom = serverEnvironment.updateStateAtom(environmentId);
-    const outcomeAtom = Atom.make<AsyncResult.AsyncResult<ServerSelfUpdateOutcome>>(
-      AsyncResult.initial(),
-    );
-    using _outcome = vi.spyOn(serverEnvironment, "updateOutcome").mockReturnValue(outcomeAtom);
-    using addToast = vi.spyOn(toastManager, "add");
-    const stop = relaunchWhileRestarting(environmentId, "update-2");
-    const release = appAtomRegistry.mount(stateAtom);
-    const outcome = (id: string, reason: string) =>
-      AsyncResult.success<ServerSelfUpdateOutcome>({
-        id,
-        fromVersion: "9.9.8",
-        targetVersion: "9.9.9",
-        status: "rolled-back",
-        reason,
-      });
-    try {
-      expect(appAtomRegistry.get(stateAtom)).toMatchObject({
-        status: "running",
-        updateId: "update-2",
-      });
-      appAtomRegistry.set(outcomeAtom, outcome("update-1", "an earlier attempt"));
-      expect(appAtomRegistry.get(stateAtom)).toMatchObject({ status: "running" });
-
-      appAtomRegistry.set(outcomeAtom, outcome("update-2", "candidate-exited:1"));
-      expect(appAtomRegistry.get(stateAtom)).toEqual({ status: "idle" });
-      expect(addToast).toHaveBeenCalledWith(
-        expect.objectContaining({
-          type: "error",
-          description: expect.objectContaining({
-            props: expect.objectContaining({ children: "Slow: candidate-exited:1" }),
-          }),
-        }),
-      );
-    } finally {
-      release();
-      stop();
-    }
-  });
-});
-
-describe("retryFailedUpdateRunServers", () => {
   it("settles a failed server that already restarted on the target and retries only the others", () => {
     const targetVersion = "9.9.9";
     const serverVersions = new Map([
@@ -229,7 +179,7 @@ describe("retryFailedUpdateRunServers", () => {
       server: {
         environmentId,
         serverLabel: environmentId,
-        selfUpdate: "boot-service" as const,
+        selfUpdate: "desktop-managed" as const,
         targetVersion,
       },
       handedOffVersion: null,
@@ -321,7 +271,7 @@ describe("retryFailedUpdateRunServers", () => {
     const target: ServerUpdateTarget = {
       environmentId,
       serverLabel: "restored",
-      selfUpdate: "boot-service",
+      selfUpdate: "desktop-managed",
       targetVersion: "9.9.9",
     };
     const update = vi.fn(

@@ -1,9 +1,8 @@
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { isListedThreadLineage, isWebhookDedupeTemplate } from "@better-code/contracts";
+import { isListedThreadLineage } from "@better-code/contracts";
 import {
   EnvironmentId,
-  MAX_WEBHOOK_DELIVERY_AGE_MINUTES,
   type ProjectId,
   ScheduledTaskId,
   type ScheduledTask,
@@ -18,16 +17,9 @@ import {
   type ThreadId,
 } from "@better-code/contracts";
 import type { EnvironmentThreadShell } from "@better-code/client-runtime/state/models";
-import {
-  parseMaxDeliveryAge,
-  parseWebhookFilterDrafts,
-  webhookFilterDrafts,
-  webhookFilterDraftsChanged,
-  type WebhookFilterDraft,
-} from "@better-code/client-runtime/scheduled-task-webhook";
 import { scheduleTimeZoneLabel } from "@better-code/client-runtime/scheduled-task-time-zone";
 import type { TimestampFormat } from "@better-code/contracts/settings";
-import { msg, type Msg } from "gt-react";
+import { msg } from "gt-react";
 
 import {
   resolveProjectSettings,
@@ -55,7 +47,6 @@ export function scheduleLabel(
   resolve: MessageResolver = m,
   locale: string = getActiveLocale(),
 ): string {
-  if (schedule.type === "webhook") return resolve(msg("On webhook"));
   if (schedule.type === "once") {
     return resolve(
       msg`Once, ${{ time: formatDateTimeTimestamp(schedule.runAt, timestampFormat) }}`,
@@ -121,7 +112,7 @@ export function validateScheduledTasksSearch(raw: Record<string, unknown>): {
   };
 }
 
-export type ScheduleMode = "fixed" | "once" | "interval" | "webhook";
+export type ScheduleMode = "fixed" | "once" | "interval";
 export type WorkspaceMode = "root" | "worktree" | "existing_worktree";
 
 export interface DraftState {
@@ -149,26 +140,7 @@ export interface DraftState {
   readonly modelSelection: ModelSelection | null;
   readonly runtimeMode: RuntimeMode;
   readonly interactionMode: ProviderInteractionMode;
-  readonly signatureEnabled: boolean;
-  readonly signatureHeader: string;
-  readonly signatureEncoding: "hex" | "base64";
-  readonly signaturePrefix: string;
-  /** Write-only: empty keeps the secret already stored on the server. */
-  readonly signatureSecret: string;
-  readonly maxDeliveryAgeMinutes: string;
-  readonly replayKey: string;
-  readonly coalesceKey: string;
-  readonly coalesceWindowSeconds: string;
-  readonly filters: ReadonlyArray<WebhookFilterDraft>;
-  /** The filter rows the form opened with. */
-  readonly savedFilters: ReadonlyArray<WebhookFilterDraft>;
 }
-
-export const WEBHOOK_SIGNATURE_DEFAULTS = {
-  signatureHeader: "x-hub-signature-256",
-  signatureEncoding: "hex",
-  signaturePrefix: "sha256=",
-} as const;
 
 /** Formats a date as a `datetime-local` input value in the browser's time zone. */
 export function toDateTimeLocalValue(date: Date): string {
@@ -190,61 +162,7 @@ export function scheduleDraftErrors(draft: DraftState, resolve: MessageResolver 
   }
   if (draft.scheduleMode === "fixed" && !draft.timeOfDay)
     return invalidRunTime(resolve(msg("Pick a time.")));
-  if (draft.scheduleMode !== "webhook") return [];
-  if (parseMaxDeliveryAge(draft.maxDeliveryAgeMinutes) === undefined)
-    return [
-      {
-        title: resolve(msg("Invalid age limit")),
-        description: resolve(
-          msg`Enter whole minutes from 1 to ${{ max: MAX_WEBHOOK_DELIVERY_AGE_MINUTES }}, or leave it blank.`,
-        ),
-      },
-    ];
-  const errors: Array<{ title: string; description: string }> = [];
-  for (const [description, value] of [
-    [msg("Duplicate request key must contain a valid request placeholder."), draft.replayKey],
-    [msg("Coalesce key must contain a valid request placeholder."), draft.coalesceKey],
-  ] as const) {
-    if (value.trim() && !isWebhookDedupeTemplate(value.trim()))
-      errors.push({
-        title: resolve(msg("Invalid webhook settings")),
-        description: resolve(description),
-      });
-  }
-  const window = draft.coalesceWindowSeconds.trim();
-  if (window && (!Number.isInteger(Number(window)) || Number(window) < 10 || Number(window) > 3600))
-    errors.push({
-      title: resolve(msg("Invalid webhook settings")),
-      description: resolve(msg("Coalesce window must be whole seconds from 10 to 3600.")),
-    });
-  return errors;
-}
-
-const WEBHOOK_DELIVERY_LABELS: Record<string, string | Msg> = {
-  dispatch_failed: msg("Run failed"),
-  duplicate: msg({ context: "webhook delivery outcome" })`Duplicate`,
-  coalesced: msg("Coalesced"),
-  filtered: msg({ context: "webhook delivery outcome" })`Filtered`,
-  rejected_signature: msg("Bad signature"),
-  disabled: msg("Task paused"),
-  rate_limited: msg("Rate limited"),
-  expired: msg("Too old"),
-};
-
-export function webhookDeliveryLabel(
-  delivery: {
-    readonly outcome: string;
-    readonly pendingWindow?: boolean | undefined;
-  },
-  resolve: MessageResolver = m,
-) {
-  if (delivery.outcome === "accepted") {
-    return delivery.pendingWindow
-      ? resolve(msg("Opened window"))
-      : resolve(msg({ context: "webhook delivery outcome" })`Ran`);
-  }
-  const label = WEBHOOK_DELIVERY_LABELS[delivery.outcome];
-  return label ? resolve(label) : delivery.outcome.replaceAll("_", " ");
+  return [];
 }
 
 export function scheduleFromDraft(draft: DraftState): ScheduledTaskUpsertSchedule | null {
@@ -267,43 +185,6 @@ export function scheduleFromDraft(draft: DraftState): ScheduledTaskUpsertSchedul
           : new Date(draft.runAt).toISOString(),
     };
   }
-  if (draft.scheduleMode === "webhook") {
-    const maxDeliveryAgeMinutes = parseMaxDeliveryAge(draft.maxDeliveryAgeMinutes);
-    const replayKey = draft.replayKey.trim();
-    const coalesceKey = draft.coalesceKey.trim();
-    const coalesceWindowSeconds = draft.coalesceWindowSeconds.trim()
-      ? Number(draft.coalesceWindowSeconds)
-      : undefined;
-    if (maxDeliveryAgeMinutes === undefined) return null;
-    const parsedFilters = parseWebhookFilterDrafts(draft.filters);
-    if (!("filters" in parsedFilters)) return null;
-    const secret = draft.signatureSecret.trim();
-    return {
-      type: "webhook",
-      signature: draft.signatureEnabled
-        ? {
-            header: draft.signatureHeader.trim(),
-            encoding: draft.signatureEncoding,
-            prefix: draft.signaturePrefix,
-            ...(secret ? { secret } : {}),
-          }
-        : null,
-      maxDeliveryAgeMinutes,
-      ...(replayKey || coalesceKey || coalesceWindowSeconds !== undefined
-        ? {
-            dedupe: {
-              ...(replayKey ? { replayKey } : {}),
-              ...(coalesceKey ? { coalesceKey } : {}),
-              ...(coalesceWindowSeconds === undefined ? {} : { coalesceWindowSeconds }),
-            },
-          }
-        : { dedupe: {} }),
-      // Only edited filters are sent; the server keeps the stored ones otherwise.
-      ...(webhookFilterDraftsChanged(draft.savedFilters, draft.filters)
-        ? { filters: parsedFilters.filters }
-        : {}),
-    };
-  }
   if (draft.scheduleMode === "interval") {
     const everyMs = Math.round(Number(draft.intervalMinutes) * 60_000);
     return { type: "interval", everyMs };
@@ -318,7 +199,6 @@ export function scheduleFromDraft(draft: DraftState): ScheduledTaskUpsertSchedul
 
 export function taskToDraft(task: ScheduledTask): DraftState {
   const schedule = task.schedule;
-  const filters = webhookFilterDrafts(schedule.type === "webhook" ? schedule.filters : undefined);
   const weekdays =
     schedule.type === "fixed_time" && schedule.weekdays && schedule.weekdays.length > 0
       ? new Set(schedule.weekdays)
@@ -353,27 +233,6 @@ export function taskToDraft(task: ScheduledTask): DraftState {
     modelSelection: task.modelSelection,
     runtimeMode: task.runtimeMode,
     interactionMode: task.interactionMode,
-    ...(schedule.type === "webhook" && schedule.signature !== null
-      ? {
-          signatureEnabled: true,
-          signatureHeader: schedule.signature.header,
-          signatureEncoding: schedule.signature.encoding,
-          signaturePrefix: schedule.signature.prefix,
-        }
-      : { signatureEnabled: false, ...WEBHOOK_SIGNATURE_DEFAULTS }),
-    signatureSecret: "",
-    replayKey: schedule.type === "webhook" ? (schedule.dedupe?.replayKey ?? "") : "",
-    coalesceKey: schedule.type === "webhook" ? (schedule.dedupe?.coalesceKey ?? "") : "",
-    coalesceWindowSeconds:
-      schedule.type === "webhook" && schedule.dedupe?.coalesceWindowSeconds !== undefined
-        ? String(schedule.dedupe.coalesceWindowSeconds)
-        : "",
-    maxDeliveryAgeMinutes:
-      schedule.type === "webhook" && schedule.maxDeliveryAgeMinutes != null
-        ? String(schedule.maxDeliveryAgeMinutes)
-        : "",
-    filters,
-    savedFilters: filters,
   };
 }
 

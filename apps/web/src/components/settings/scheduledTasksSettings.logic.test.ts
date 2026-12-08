@@ -271,113 +271,6 @@ describe("one-time scheduled tasks", () => {
   });
 });
 
-describe("webhook scheduled tasks", () => {
-  const signature = { header: "x-signature", encoding: "base64", prefix: "" } as const;
-  const webhookTask: ScheduledTask = {
-    ...legacyTask,
-    schedule: { type: "webhook", signature },
-    webhook: { path: "/api/hooks/legacy-task/token", url: null, hasSecret: true },
-  };
-
-  it("round-trips dedupe settings, clears them, and rejects invalid windows", () => {
-    const dedupe = {
-      replayKey: "{{headers.delivery-id}}",
-      coalesceKey: "{{body.id}}",
-      coalesceWindowSeconds: 10,
-    };
-    const draft = taskToDraft({
-      ...webhookTask,
-      schedule: { type: "webhook", signature: null, dedupe },
-    });
-    expect(scheduleFromDraft(draft)).toMatchObject({ dedupe });
-    expect(
-      scheduleFromDraft({
-        ...draft,
-        replayKey: " \n ",
-        coalesceKey: " \t ",
-        coalesceWindowSeconds: "",
-      }),
-    ).toMatchObject({ dedupe: {} });
-    expect(
-      scheduleFromDraft({
-        ...draft,
-        replayKey: `  ${dedupe.replayKey}  `,
-        coalesceKey: `\t${dedupe.coalesceKey}\n`,
-      }),
-    ).toMatchObject({ dedupe });
-    expect(
-      scheduleFromDraft({ ...draft, replayKey: "", coalesceKey: "", coalesceWindowSeconds: "" }),
-    ).toMatchObject({ dedupe: {} });
-    expect(scheduleFromDraft({ ...draft, coalesceWindowSeconds: "" })).toMatchObject({
-      dedupe: { replayKey: dedupe.replayKey, coalesceKey: dedupe.coalesceKey },
-    });
-    for (const coalesceWindowSeconds of ["9", "3601", "1.5", "abc"]) {
-      expect(scheduleFromDraft({ ...draft, coalesceWindowSeconds })).toBeNull();
-    }
-  });
-
-  it("keeps a stored secret when the secret field is left blank", () => {
-    const draft = taskToDraft(webhookTask);
-    expect(draft.scheduleMode).toBe("webhook");
-    expect(draft.signatureSecret).toBe("");
-    expect(scheduleFromDraft(draft)).toEqual({
-      type: "webhook",
-      signature,
-      maxDeliveryAgeMinutes: null,
-      dedupe: {},
-    });
-    expect(scheduleFromDraft({ ...draft, signatureSecret: " new " })).toEqual({
-      type: "webhook",
-      signature: { ...signature, secret: "new" },
-      maxDeliveryAgeMinutes: null,
-      dedupe: {},
-    });
-  });
-
-  it("round-trips the max age, treats blank as no limit, and rejects an invalid limit", () => {
-    const draft = taskToDraft({
-      ...webhookTask,
-      schedule: { type: "webhook", signature: null, maxDeliveryAgeMinutes: 90 },
-    });
-    expect(draft.maxDeliveryAgeMinutes).toBe("90");
-    expect(scheduleFromDraft(draft)).toMatchObject({ maxDeliveryAgeMinutes: 90 });
-    for (const blank of ["", "  "]) {
-      expect(scheduleFromDraft({ ...draft, maxDeliveryAgeMinutes: blank })).toMatchObject({
-        maxDeliveryAgeMinutes: null,
-        dedupe: {},
-      });
-    }
-    for (const invalid of ["0", "-5", "1.5", "abc", "1441"]) {
-      expect(scheduleFromDraft({ ...draft, maxDeliveryAgeMinutes: invalid })).toBeNull();
-    }
-  });
-
-  it("sends filters only when the form changed them", () => {
-    const filters = [
-      { path: "headers.x-github-event", op: "equals", value: "pull_request" },
-      { path: "body.action", op: "in", value: ["opened", "reopened"] },
-    ] as const;
-    const draft = taskToDraft({
-      ...webhookTask,
-      schedule: { type: "webhook", signature, filters },
-    });
-    expect(draft.filters.map((filter) => filter.op)).toEqual(["equals", "in"]);
-    // A title-only save leaves the key out, so the server keeps whatever is stored now.
-    expect(scheduleFromDraft({ ...draft, title: "Renamed" })).not.toHaveProperty("filters");
-    expect(scheduleFromDraft({ ...draft, filters: draft.filters.slice(0, 1) })).toMatchObject({
-      filters: filters.slice(0, 1),
-    });
-    // Removing every row is a change, so it clears the stored filters.
-    expect(scheduleFromDraft({ ...draft, filters: [] })).toMatchObject({ filters: [] });
-    expect(
-      scheduleFromDraft({
-        ...draft,
-        filters: [{ id: "f1", path: "body.action", op: "in", value: " , " }],
-      }),
-    ).toBeNull();
-  });
-});
-
 describe("scheduled task model defaults", () => {
   const instanceId = ProviderInstanceId.make("codex");
   const projectId = ProjectId.make("project");
@@ -440,12 +333,6 @@ describe("scheduled task model defaults", () => {
   });
 });
 
-it("rejects dedupe templates without a request placeholder", () => {
-  const draft = taskToDraft({ ...legacyTask, schedule: { type: "webhook", signature: null } });
-  expect(scheduleFromDraft({ ...draft, replayKey: "literal" })).toBeNull();
-  expect(scheduleFromDraft({ ...draft, coalesceKey: "{{body.bad" })).toBeNull();
-});
-
 // The host locale's clock for a wall time, so these pass in any locale (digits, day period, zero padding).
 function clock(hour12: boolean, hour: number, minute: number) {
   return new Intl.DateTimeFormat(undefined, {
@@ -465,9 +352,6 @@ it("appends the server zone only to fixed-time schedule labels", () => {
   );
   expect(scheduleLabel({ type: "interval", everyMs: 60_000 }, "24-hour", "Etc/UTC")).toBe(
     "Every 1 min",
-  );
-  expect(scheduleLabel({ type: "webhook", signature: null }, "24-hour", "Etc/UTC")).toBe(
-    "On webhook",
   );
 });
 

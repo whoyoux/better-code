@@ -11,7 +11,7 @@ export function requireLocalServerAuth(authGateState: {
   readonly status: string;
   readonly errorMessage?: string;
 }): void {
-  if (authGateState.status === "authenticated" || authGateState.status === "hosted-static") return;
+  if (authGateState.status === "authenticated") return;
   throw new LocalServerAuthError({
     message: authGateState.errorMessage
       ? `Better Code could not sign in to its local server: ${authGateState.errorMessage}`

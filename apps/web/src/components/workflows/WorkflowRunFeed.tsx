@@ -6,7 +6,7 @@ import {
   type AtomCommandResult,
 } from "@better-code/client-runtime/state/runtime";
 import {
-  EnvironmentId,
+  type EnvironmentId,
   ThreadId,
   type WorkflowQuestion,
   type WorkflowRun,
@@ -81,12 +81,10 @@ import {
 } from "@better-code/client-runtime/workflows";
 import type { WorkflowPaneTab } from "./workflowPane.logic";
 import { WorkflowReferenceChip } from "./WorkflowReferences";
-import { useWorkflowThreadOpen } from "./useWorkflowThreadOpen";
 
-/** An agent's thread, as a step names it: the linked environment it is in, or null for this one. */
+/** An agent's thread, as a step names it. */
 export interface WorkflowThreadTarget {
   readonly threadId: string;
-  readonly environmentId: string | null;
 }
 
 // An agent that wrote a page gets a few lines of it; the rest is a click away.
@@ -381,10 +379,7 @@ export function WorkflowRunFeed({
       child={node.children.find((child) => child.run.runId === beat.childRun?.runId) ?? null}
       nowMs={nowMs}
       open={
-        beat.thread !== null &&
-        openThread !== null &&
-        beat.thread.threadId === openThread.thread &&
-        (beat.thread.environmentId ?? undefined) === openThread.env
+        beat.thread !== null && openThread !== null && beat.thread.threadId === openThread.thread
       }
       onSelect={onSelect}
       onOpenThread={onOpenThread}
@@ -1257,17 +1252,13 @@ function WorkflowBeatRow({
   const gt = useGT();
   const m = useMessages();
   const locale = useFormattingLocale();
-  const threadEnvironmentId =
-    beat.thread?.environmentId == null
-      ? environmentId
-      : EnvironmentId.make(beat.thread.environmentId);
   const shell = useQuietThreadShell(
     beat.thread === null
       ? null
-      : scopeThreadRef(threadEnvironmentId, ThreadId.make(beat.thread.threadId)),
+      : scopeThreadRef(environmentId, ThreadId.make(beat.thread.threadId)),
   );
   const provider = useEnvironmentProviders()
-    .get(threadEnvironmentId)
+    .get(environmentId)
     ?.find((candidate) => candidate.instanceId === shell?.modelSelection.instanceId);
   const under = beat.status === "running";
   const failed = beat.status === "failed";
@@ -1735,19 +1726,13 @@ function WorkflowAgentCard({
   const gt = useGT();
   const m = useMessages();
   const [all, setAll] = useState(false);
-  const elsewhere = beat.thread !== null && beat.thread.environmentId !== null;
-  const threadEnvironmentId =
-    beat.thread?.environmentId == null
-      ? environmentId
-      : EnvironmentId.make(beat.thread.environmentId);
-  const threadOpen = useWorkflowThreadOpen(environmentId, threadEnvironmentId);
   const shell = useQuietThreadShell(
     beat.thread === null
       ? null
-      : scopeThreadRef(threadEnvironmentId, ThreadId.make(beat.thread.threadId)),
+      : scopeThreadRef(environmentId, ThreadId.make(beat.thread.threadId)),
   );
   const provider = useEnvironmentProviders()
-    .get(threadEnvironmentId)
+    .get(environmentId)
     ?.find((candidate) => candidate.instanceId === shell?.modelSelection.instanceId);
   const under = beat.status === "running";
   const length = formatDuration(elapsedOf(beat), m);
@@ -1767,7 +1752,6 @@ function WorkflowAgentCard({
     liveWord,
     length,
     beat.attempts > 1 ? nthTry(beat.attempts, m) : null,
-    elsewhere ? gt`on ${{ environment: threadOpen.label ?? threadEnvironmentId }}` : null,
   ]
     .filter((part) => part !== null)
     .join(" · ");
@@ -1792,13 +1776,7 @@ function WorkflowAgentCard({
         name={beat.name}
         sub={sub}
         action={
-          beat.thread === null ? null : threadOpen.open === "unavailable" ? (
-            <span className="text-xs text-muted-foreground">
-              <T>
-                Thread on <Var>{threadEnvironmentId}</Var>
-              </T>
-            </span>
-          ) : (
+          beat.thread === null ? null : (
             <Button
               size="compact"
               variant={open ? "secondary" : "ghost-muted"}
@@ -1955,12 +1933,6 @@ function WorkflowQuestionCard({
   const answer = useAtomCommand(serverEnvironment.answerWorkflowQuestion, {
     label: "workflow answer",
   });
-  const threadEnvironmentId =
-    question.thread?.environmentId == null
-      ? environmentId
-      : EnvironmentId.make(question.thread.environmentId);
-  const reachable =
-    useWorkflowThreadOpen(environmentId, threadEnvironmentId).open !== "unavailable";
   const [reasonFor, setReasonFor] = useState<string | null>(null);
   const choose = async (choice: WorkflowQuestionChoice) => {
     if (busy) return;
@@ -2036,7 +2008,7 @@ function WorkflowQuestionCard({
           </div>
         ))}
       </div>
-      {reason === null || (question.thread !== null && reachable) ? (
+      {reason === null || question.thread !== null ? (
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
           {reason === null ? (
             <button
@@ -2048,7 +2020,7 @@ function WorkflowQuestionCard({
               <T>Add a reason</T>
             </button>
           ) : null}
-          {question.thread === null || !reachable ? null : (
+          {question.thread === null ? null : (
             <button
               type="button"
               className="cursor-pointer hover:text-foreground"

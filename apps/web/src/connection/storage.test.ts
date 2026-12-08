@@ -14,14 +14,7 @@ import { afterEach, vi } from "vite-plus/test";
 
 import * as ConnectionStorage from "./storage";
 
-const emptyCatalog = {
-  schemaVersion: 1,
-  targets: [],
-  profiles: [],
-  credentials: [],
-  remoteDpopTokens: [],
-  disabledEnvironmentIds: [],
-} as const;
+const emptyCatalog = { schemaVersion: 1, credentials: [] } as const;
 const decodeCatalog = Schema.decodeUnknownSync(Schema.fromJsonString(ConnectionCatalogDocument));
 const encodeCatalog = Schema.encodeSync(Schema.fromJsonString(ConnectionCatalogDocument));
 

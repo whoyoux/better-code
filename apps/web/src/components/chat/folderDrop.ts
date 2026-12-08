@@ -1,45 +1,21 @@
 import type { PreparedConnection } from "@better-code/client-runtime/connection";
 import { PRIMARY_LOCAL_ENVIRONMENT_ID, type EnvironmentId } from "@better-code/contracts";
 
-import { desktopLocalBackendId, isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";
-import { isLoopbackHostname } from "~/environments/primary/target";
+import { desktopLocalBackendId } from "~/connection/desktopLocal";
 
-export type FolderDropTarget = "local" | "remote" | { readonly wslBackendId: string };
+export type FolderDropTarget = "local" | { readonly wslBackendId: string };
 
 export function folderDropTarget(input: {
-  localEnvironmentDisabled: boolean;
   environmentId: EnvironmentId;
   primaryEnvironmentId: EnvironmentId | null;
-  connection: Pick<PreparedConnection, "target" | "httpBaseUrl"> | null;
-  isDesktopRenderer: boolean;
+  connection: Pick<PreparedConnection, "target"> | null;
   primaryRunsInWsl: boolean;
 }): FolderDropTarget {
-  if (
-    !input.localEnvironmentDisabled &&
-    input.primaryEnvironmentId !== null &&
-    input.environmentId === input.primaryEnvironmentId
-  ) {
+  if (input.primaryEnvironmentId !== null && input.environmentId === input.primaryEnvironmentId) {
     return input.primaryRunsInWsl ? { wslBackendId: PRIMARY_LOCAL_ENVIRONMENT_ID } : "local";
   }
-  if (!input.isDesktopRenderer || input.connection === null) return "remote";
-  const backendId = desktopLocalBackendId(input.connection.target);
-  if (backendId?.startsWith("wsl:")) return { wslBackendId: backendId };
-  return isSavedLoopbackConnection(input.connection) ? "local" : "remote";
-}
-
-// A direct saved connection to loopback shares the desktop's filesystem; SSH forwards do not.
-function isSavedLoopbackConnection({
-  target,
-  httpBaseUrl,
-}: Pick<PreparedConnection, "target" | "httpBaseUrl">): boolean {
-  if (target._tag !== "BearerConnectionTarget" || isDesktopLocalConnectionTarget(target)) {
-    return false;
-  }
-  try {
-    return isLoopbackHostname(new URL(httpBaseUrl).hostname);
-  } catch {
-    return false;
-  }
+  const backendId = input.connection ? desktopLocalBackendId(input.connection.target) : null;
+  return backendId?.startsWith("wsl:") ? { wslBackendId: backendId } : "local";
 }
 
 export function resolveDroppedFolderPath(

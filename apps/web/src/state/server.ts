@@ -15,7 +15,6 @@ import {
   type EnvironmentPresentation,
 } from "@better-code/client-runtime/connection";
 import { createServerEnvironmentAtoms } from "@better-code/client-runtime/state/server";
-import { createOutdatedServerUpdateCommand } from "@better-code/client-runtime/state/outdatedServerUpdate";
 import { createEnvironmentServerConfigsAtom } from "@better-code/client-runtime/state/shell";
 import { mergeWithDefaultKeybindings } from "@better-code/shared/keybindings";
 import * as Option from "effect/Option";
@@ -41,7 +40,6 @@ export const environmentUpdateStatesAtom = environmentAtomList(
   "web-environment-update-states",
   serverEnvironment.updateStateAtom,
 );
-export const updateOutdatedServer = createOutdatedServerUpdateCommand(connectionAtomRuntime);
 export const environmentServerConfigsAtom = createEnvironmentServerConfigsAtom({
   catalogValueAtom: environmentCatalog.catalogValueAtom,
   serverConfigValueAtom: serverEnvironment.configValueAtom,
@@ -84,14 +82,6 @@ const primaryServerStateAtom = Atom.make((get): PrimaryServerState => {
 export const primaryServerConfigAtom = Atom.make(
   (get): ServerConfig | null => get(primaryServerStateAtom).config,
 ).pipe(Atom.withLabel("web-primary-server-config"));
-
-// The config cache can outlive the session and predate an opt-out.
-export const primaryRelayTracingAllowedAtom = Atom.make((get): boolean | null => {
-  const environmentId = get(primaryEnvironmentIdAtom);
-  const config =
-    environmentId === null ? null : get(environmentSession.initialConfigValueAtom(environmentId));
-  return config === null ? null : config.observability.relayTracingAllowed !== false;
-}).pipe(Atom.withLabel("web-primary-relay-tracing-allowed"));
 
 export const primaryServerConfigEventAtom = Atom.make(
   (get): ServerConfigStreamEvent | null => get(primaryServerStateAtom).latestEvent,

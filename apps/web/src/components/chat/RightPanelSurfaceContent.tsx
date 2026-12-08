@@ -244,8 +244,6 @@ export function RightPanelSurfaceContent(props: {
           onClose={() => onCloseSurface(surface)}
         />
       );
-    case "linked-thread":
-      return null;
     case "device":
       return (
         <Suspense fallback={null}>

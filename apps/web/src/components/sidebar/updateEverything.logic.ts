@@ -153,7 +153,6 @@ export function collectServerUpdateTargets(
       environmentId: machine.environmentId,
       serverLabel: machine.label,
       selfUpdate,
-      installation: config.environment.capabilities.serverInstallation,
       desktopAppUpdate,
       targetVersion,
     };
@@ -267,8 +266,7 @@ function localChannelSwitchBlockReason(
 
 /** This app's reinstall restarts every server it hosts, so each of their databases must allow the
  * switch. `backendCount` is the desktop's own inventory: a backend still starting has no client
- * entry yet. A cached config can outlive its connection, so only a connected server's head counts.
- * With Local environment off this app runs no server, so its reinstall restarts none. */
+ * entry yet. A cached config can outlive its connection, so only a connected server's head counts. */
 export function localSwitchBlockReason(
   appVersion: string,
   release: ChannelSwitchRelease,
@@ -277,10 +275,9 @@ export function localSwitchBlockReason(
     readonly databaseMigration: number | undefined;
   }>,
   backendCount: number,
-  localEnvironmentEnabled: boolean,
   resolve: MessageResolver = m,
 ): string | null {
-  if (!localEnvironmentEnabled || !crossesTrack(appVersion, release)) return null;
+  if (!crossesTrack(appVersion, release)) return null;
   if (
     hosted.length === 0 ||
     hosted.length < backendCount ||
@@ -342,7 +339,6 @@ export function collectChannelSwitchTargets(
       environmentId: machine.environmentId,
       serverLabel: machine.label,
       selfUpdate,
-      installation: config?.environment.capabilities.serverInstallation,
       desktopAppUpdate: config !== null && supportsDesktopAppUpdate(config),
       targetVersion,
       ...(selfUpdate === "desktop-managed" ? { channel: release.channel } : {}),
@@ -393,18 +389,6 @@ export function collectChannelSwitchTargets(
       skip(blocked);
       continue;
     }
-    // Service launchers only accept newer versions, so leaving for an older release is manual.
-    if (
-      move.selfUpdate === "boot-service" &&
-      compareSemverVersions(release.version, serverVersion) <= 0
-    ) {
-      skip(
-        resolve(
-          msg`run \`${{ command: `better update --channel ${release.channel === "nightly" ? "nightly" : "stable"} --allow-downgrade` }}\` there`,
-        ),
-      );
-      continue;
-    }
     targets.push(target(move.selfUpdate, release.version));
   }
   return { targets, skipped };
@@ -443,15 +427,11 @@ function trackSwitchMove(
 export interface UpdateEverythingSteps<Providers, Servers> {
   readonly downloadLocal?: () => Promise<boolean>;
   readonly updateProviders: () => Promise<Providers>;
-  readonly stageServers?: () => ReadonlyMap<EnvironmentId, Promise<unknown>>;
-  readonly updateServers: (
-    staged: ReadonlyMap<EnvironmentId, Promise<unknown>>,
-  ) => Promise<Servers>;
+  readonly updateServers: () => Promise<Servers>;
 }
 
-/** Finish provider installs before server restarts; servers stage meanwhile and each server's
- * update waits only on its own stage. Install this app last when localReady; failed downloads skip
- * only that install. */
+/** Finish provider installs before server restarts. Install this app last when localReady; failed
+ * downloads skip only that install. */
 export async function runUpdateEverything<Providers, Servers>(
   steps: UpdateEverythingSteps<Providers, Servers>,
 ): Promise<{
@@ -459,14 +439,11 @@ export async function runUpdateEverything<Providers, Servers>(
   readonly providers: Providers;
   readonly servers: Servers;
 }> {
-  const staged = new Map(
-    Array.from(steps.stageServers?.() ?? [], ([id, stage]) => [id, stage.catch(() => undefined)]),
-  );
   const [localReady, remote] = await Promise.all([
     steps.downloadLocal?.() ?? Promise.resolve(true),
     steps
       .updateProviders()
-      .then(async (providers) => ({ providers, servers: await steps.updateServers(staged) })),
+      .then(async (providers) => ({ providers, servers: await steps.updateServers() })),
   ]);
   return { localReady, ...remote };
 }

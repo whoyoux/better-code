@@ -51,7 +51,6 @@ const environments: EnvironmentPresentation[] = [
     environmentId,
     label: "Desk",
     displayUrl: "http://localhost:12345",
-    relayManaged: false,
     entry: {
       target: new PrimaryConnectionTarget({
         environmentId,
@@ -63,7 +62,6 @@ const environments: EnvironmentPresentation[] = [
       enabled: true,
     },
     connection: { phase: "connected", error: null, traceId: null },
-    refusedRouteIds: [],
     serverConfig: config,
   },
 ];

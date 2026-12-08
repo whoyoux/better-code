@@ -666,9 +666,9 @@ it.each([
 
     const editor = page.getByTestId("composer-editor");
     await userEvent.click(editor);
-    const url = `https://app.bettercode.invalid/threads/${ENVIRONMENT_ID}/${linked.id}`;
+    const url = `better-thread://v2/${ENVIRONMENT_ID}/${linked.id}`;
     const clipboardData = new DataTransfer();
-    clipboardData.setData("text/plain", `See ${url}`);
+    clipboardData.setData("text/plain", `See <${url}>`);
     clipboardData.setData(
       "text/html",
       html === "picture"
@@ -1830,7 +1830,6 @@ it("a folder dropped with the caret inside the prompt keeps its path", async () 
   {
     // Only what a drop reads; a fuller bridge would switch the whole app into desktop mode.
     using _bridge = stubGlobal("desktopBridge", {
-      getLocalEnvironmentEnabled: () => true,
       getLocalEnvironmentBootstraps: () => [],
       getPathForFile: (file: File) => `/tmp/${file.name}`,
       getWindowZoomFactor: () => 1,
