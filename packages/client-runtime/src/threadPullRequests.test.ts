@@ -454,7 +454,7 @@ describe("chain selection and badge state", () => {
 
   it("keeps branch matching case-sensitive while ignoring repository case", () => {
     const bottom = link(1, {
-      repository: "AcmeCorp/Bettercode",
+      repository: "whoyoux/better-code",
       snapshot: snapshot({ headBranch: "Base" }),
     });
     const top = link(2, { snapshot: snapshot({ headBranch: "top", baseBranch: "base" }) });
@@ -512,7 +512,7 @@ describe("chain selection and badge state", () => {
 describe("threadSearchPullRequests", () => {
   const branchPullRequest = {
     projectId: ProjectId.make("project"),
-    repository: "AcmeCorp/BetterCode",
+    repository: "whoyoux/better-code",
     number: 42,
     url: "https://github.com/whoyoux/better-code/pull/42",
   };

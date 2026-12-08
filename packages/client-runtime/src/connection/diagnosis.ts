@@ -1,16 +1,6 @@
-import {
-  betterConnectTroubleshootingUrl,
-  type BetterConnectTroubleshootingSection,
-} from "@better-code/contracts";
-import type { RelayEnvironmentStatusResponse } from "@better-code/contracts/relay";
 import * as DateTime from "effect/DateTime";
 
-import type {
-  ConnectionAttemptError,
-  ConnectionFailureCause,
-  ConnectionHop,
-  SupervisorConnectionState,
-} from "./model.ts";
+import type { ConnectionAttemptError, ConnectionHop, SupervisorConnectionState } from "./model.ts";
 import { mFallback, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
@@ -23,46 +13,26 @@ export interface ConnectionDiagnosisHop {
 }
 
 export interface ConnectionDiagnosis {
-  /** Names the part that failed, e.g. "Mac mini's tunnel is offline". */
+  /** Names the part that failed, e.g. "Better Code on Mac mini did not answer". */
   readonly headline: string;
   readonly hops: ReadonlyArray<ConnectionDiagnosisHop>;
   readonly steps: ReadonlyArray<string>;
   readonly facts: ReadonlyArray<readonly [label: string, value: string]>;
-  /** The troubleshooting guide section for this failure. Null for direct routes, except a pending Better Connect sign-in. */
-  readonly moreInfoUrl: string | null;
 }
 
 export interface ConnectionDiagnosisInput {
   readonly hostLabel: string;
   readonly state: SupervisorConnectionState;
-  /** The environment's usual route, used when the failure does not name one. */
-  readonly via: "relay" | "direct";
-  /** The relay's last health check, which can name a cause before any connect attempt. */
-  readonly relayStatus?: Pick<
-    RelayEnvironmentStatusResponse,
-    "status" | "endpointFailure" | "endpointStatus" | "offlineReason"
-  > | null;
   readonly clientVersion?: string | undefined;
   readonly serverVersion?: string | null | undefined;
 }
 
 interface Located {
   readonly hop: ConnectionHop;
-  readonly cause:
-    | ConnectionFailureCause
-    | "offline"
-    | "outdated"
-    | "released"
-    | "session_pending"
-    | null;
+  readonly cause: "offline" | "outdated" | null;
   /** The failure named no hop, so the hops before this one were never probed. */
   readonly guessed?: true;
 }
-
-const NOT_ANSWERING: ReadonlySet<ConnectionFailureCause> = new Set([
-  "origin_unreachable",
-  "invalid_response",
-]);
 
 function locate(input: ConnectionDiagnosisInput): Located | null {
   const failure = input.state.lastFailure;
@@ -72,29 +42,9 @@ function locate(input: ConnectionDiagnosisInput): Located | null {
   if (failure?._tag === "ConnectionBlockedError" && failure.serverUpdateRequired) {
     return { hop: "server", cause: "outdated" };
   }
-  if (failure?.reason === "session-pending") {
-    return { hop: "device", cause: "session_pending" };
-  }
-  if (failure?.hop !== undefined) {
-    return { hop: failure.hop, cause: failure.failureCause ?? null };
-  }
-  if (failure !== null) {
-    const unreachable =
-      failure.reason === "network" ||
-      failure.reason === "timeout" ||
-      failure.reason === "transport";
-    const via = failure.via ?? input.via;
-    return {
-      hop: unreachable && via === "relay" ? "tunnel" : "server",
-      cause: null,
-      guessed: true,
-    };
-  }
-  const status = input.relayStatus;
-  if (status?.status !== "offline") return null;
-  if (status.offlineReason === "tunnel_released") return { hop: "tunnel", cause: "released" };
-  const cause = status.endpointFailure ?? null;
-  return { hop: cause !== null && NOT_ANSWERING.has(cause) ? "server" : "tunnel", cause };
+  if (failure === null) return null;
+  if (failure.hop !== undefined) return { hop: failure.hop, cause: null };
+  return { hop: "server", cause: null, guessed: true };
 }
 
 function headline(
@@ -106,55 +56,14 @@ function headline(
   switch (located.cause) {
     case "offline":
       return resolve(msg("This device is offline"));
-    case "session_pending":
-      return resolve(msg("This device is still loading its Better Connect sign-in"));
-    case "approval_pending":
-      return resolve(msg`${{ host }} is waiting for someone to approve this device`);
     case "outdated":
       return resolve(msg`${{ host }} runs an older Better Code`);
-    case "clock_skew":
-      return resolve(msg("This device's clock is off"));
-    case "not_linked":
-      return resolve(msg`${{ host }} is not linked to your Better Connect account`);
-    case "relay_error":
-      return resolve(msg("Better Connect returned an error"));
-    case "tunnel_pending":
-      return resolve(msg`${{ host }}'s tunnel is still being set up`);
-    case "tunnel_not_enabled":
-      return resolve(msg`Better Connect is not turned on for ${{ host }}`);
-    case "released":
-    case "tunnel_down":
-      return resolve(msg`${{ host }}'s tunnel is offline`);
-    case "origin_unreachable":
-      return resolve(msg`Tunnel works, but Better Code on ${{ host }} did not answer`);
-    case "invalid_response":
-      return resolve(msg`Better Code on ${{ host }} sent an unexpected answer`);
-    case "dns":
-      return resolve(msg`${{ host }}'s tunnel address did not resolve`);
-    case "tls":
-      return resolve(msg`Secure connection to ${{ host }}'s tunnel failed`);
-    case "refused":
-      return resolve(msg`${{ host }}'s tunnel refused the connection`);
-    case "timeout":
-      return resolve(msg`${{ host }} did not answer in time`);
-    case "unknown":
     case null:
       break;
   }
   switch (located.hop) {
     case "device":
       return resolve(msg("This device could not prepare the connection"));
-    case "relay":
-      return failure?.reason === "authentication"
-        ? resolve(msg("Better Connect did not accept this device's sign-in"))
-        : resolve(msg("This device can't reach Better Connect"));
-    case "tunnel":
-      // The relay already reached the host when this device fails on its own.
-      return failure?.reason === "network" ||
-        failure?.reason === "transport" ||
-        failure?.reason === "timeout"
-        ? resolve(msg`This device can't reach ${{ host }}'s tunnel`)
-        : resolve(msg`Better Connect could not reach ${{ host }}'s tunnel`);
     case "server":
       return failure?.reason === "authentication" || failure?.reason === "permission"
         ? resolve(msg`Better Code on ${{ host }} did not accept this device`)
@@ -168,114 +77,22 @@ function steps(
   failure: ConnectionAttemptError | null,
   resolve: M,
 ): string[] {
-  const checkHost = resolve(
-    msg`On ${{ host }}, check Settings > Sharing & access or run \`better connect status\`.`,
-  );
   switch (located.cause) {
     case "offline":
       return [
         resolve(msg("Connect this device to the internet. Better Code reconnects on its own.")),
       ];
-    case "session_pending":
-      return [
-        resolve(msg("Wait a moment. Better Code retries on its own.")),
-        resolve(msg("If it keeps waiting, reload or restart Better Code on this device.")),
-      ];
-    case "approval_pending": {
-      const code =
-        failure?._tag === "ConnectionTransientError" ? failure.verificationCode : undefined;
-      return [
-        code
-          ? resolve(
-              msg`On a device already connected to ${{ host }}, open Settings > Sharing & access and approve the device showing ${{ code }}.`,
-            )
-          : resolve(
-              msg`On a device already connected to ${{ host }}, open Settings > Sharing & access and approve this device.`,
-            ),
-        resolve(
-          msg`Or run \`better auth connect-device approve ${{ code: code ?? "<code>" }}\` on ${{ host }}.`,
-        ),
-      ];
-    }
     case "outdated":
       return [resolve(msg`Update Better Code on ${{ host }}.`)];
-    case "clock_skew":
-      return [
-        resolve(
-          msg`Turn on automatic date and time on this device and on ${{ host }}, then retry.`,
-        ),
-      ];
-    case "not_linked":
-      return [
-        resolve(
-          msg(
-            "Check that this device is signed in to the same Better Connect account as the host.",
-          ),
-        ),
-        resolve(msg`On ${{ host }}, open Settings > Sharing & access and turn Better Connect on.`),
-      ];
-    case "tunnel_pending":
-      return [resolve(msg("Wait a minute. Better Code retries on its own.")), checkHost];
-    case "relay_error":
-      return [
-        resolve(msg("Wait a few minutes. Better Code retries on its own.")),
-        resolve(msg("If it keeps failing, copy the diagnostics and report it.")),
-      ];
-    case "tunnel_not_enabled":
-      return [
-        resolve(msg`On ${{ host }}, open Settings > Sharing & access and turn Better Connect on.`),
-      ];
-    case "released":
-    case "tunnel_down":
-      return [
-        resolve(msg`Make sure ${{ host }} is awake and Better Code is running on it.`),
-        checkHost,
-        resolve(
-          msg`A VPN or Tailscale exit node on ${{ host }} can block the tunnel (port 7844). Turn it off or allow the tunnel.`,
-        ),
-      ];
-    case "origin_unreachable":
-    case "invalid_response":
-      return [resolve(msg`Open or restart Better Code on ${{ host }}.`), checkHost];
-    // The relay saw these on its way to the host, so the fix is on the host.
-    case "dns":
-    case "tls":
-    case "refused":
-    case "timeout":
-    case "unknown":
-      return [resolve(msg`Make sure ${{ host }} is awake and online.`), checkHost];
     case null:
       break;
   }
   switch (located.hop) {
     case "device":
-      return [
-        resolve(msg("Restart Better Code on this device.")),
-        resolve(msg`If it keeps failing, remove ${{ host }} from this device and add it again.`),
-      ];
-    case "relay":
-      return failure?.reason === "authentication"
-        ? [resolve(msg("Sign out of Better Connect and sign in again."))]
-        : [
-            resolve(msg("Check this device's internet connection.")),
-            resolve(msg("A VPN, firewall, or ad blocker on this device can block Better Connect.")),
-          ];
-    case "tunnel":
-      return failure?.reason === "network" ||
-        failure?.reason === "transport" ||
-        failure?.reason === "timeout"
-        ? [
-            resolve(msg("A VPN, firewall, or DNS filter on this device can block the tunnel.")),
-            resolve(msg("Try another network, or add a direct route such as a Tailscale address.")),
-          ]
-        : [resolve(msg`Make sure ${{ host }} is awake and online.`), checkHost];
+      return [resolve(msg("Restart Better Code on this device."))];
     case "server":
       return failure?.reason === "authentication"
-        ? [
-            resolve(
-              msg`This device's sign-in to ${{ host }} expired or was revoked. Pair it again with a new pairing link from ${{ host }}.`,
-            ),
-          ]
+        ? [resolve(msg("Restart Better Code on this device."))]
         : [
             resolve(msg`Make sure Better Code is running on ${{ host }}.`),
             resolve(msg("Retry. If it keeps failing, copy the diagnostics.")),
@@ -283,75 +100,12 @@ function steps(
   }
 }
 
-function helpSection(
-  located: Located,
-  failure: ConnectionAttemptError | null,
-): BetterConnectTroubleshootingSection {
-  switch (located.cause) {
-    case "offline":
-      return "this-device-cant-reach-better-connect";
-    case "outdated":
-      return "the-host-runs-an-older-better-code";
-    case "clock_skew":
-      return "the-clock-is-off";
-    case "session_pending":
-    case "approval_pending":
-    case "not_linked":
-    case "tunnel_not_enabled":
-      return "sign-in-account-or-link-problems";
-    case "relay_error":
-      return "better-connect-returned-an-error";
-    case "released":
-    case "tunnel_down":
-    case "tunnel_pending":
-      return "the-hosts-tunnel-is-offline";
-    case "origin_unreachable":
-    case "invalid_response":
-      return "the-tunnel-works-but-better-code-does-not-answer";
-    case "dns":
-    case "tls":
-    case "refused":
-    case "timeout":
-    case "unknown":
-      return "the-better-connect-address-does-not-resolve-or-answer";
-    case null:
-      break;
-  }
-  const onThisDevice =
-    failure?.reason === "network" ||
-    failure?.reason === "transport" ||
-    failure?.reason === "timeout";
-  switch (located.hop) {
-    case "device":
-      return "this-device-cant-reach-better-connect";
-    case "relay":
-      return failure?.reason === "authentication"
-        ? "sign-in-account-or-link-problems"
-        : "this-device-cant-reach-better-connect";
-    case "tunnel":
-      return onThisDevice ? "this-device-cant-reach-better-connect" : "the-hosts-tunnel-is-offline";
-    case "server":
-      return failure?.reason === "authentication" || failure?.reason === "permission"
-        ? "sign-in-account-or-link-problems"
-        : "the-tunnel-works-but-better-code-does-not-answer";
-  }
-}
-
-const BETTER_CONNECT_NAME = "Better Connect";
-
-const HOP_ORDER = {
-  relay: ["device", "relay", "tunnel", "server"],
-  direct: ["device", "server"],
-} as const;
+const HOP_ORDER: ReadonlyArray<ConnectionHop> = ["device", "server"];
 
 function hopLabel(hop: ConnectionHop, host: string, resolve: M): string {
   switch (hop) {
     case "device":
       return resolve(msg("This device"));
-    case "relay":
-      return BETTER_CONNECT_NAME;
-    case "tunnel":
-      return resolve(msg`${{ host }} tunnel`);
     case "server":
       return resolve(msg`Better Code on ${{ host }}`);
   }
@@ -359,7 +113,7 @@ function hopLabel(hop: ConnectionHop, host: string, resolve: M): string {
 
 /**
  * Turns a connection state into what failed, in order, and what to try. Returns
- * null when nothing has failed. Web and mobile render this same model.
+ * null when nothing has failed.
  */
 export function presentConnectionDiagnosis(
   input: ConnectionDiagnosisInput,
@@ -369,14 +123,8 @@ export function presentConnectionDiagnosis(
   if (located === null) return null;
   const host = input.hostLabel;
   const failure = input.state.lastFailure;
-  const relayPath =
-    located.hop === "relay" ||
-    located.hop === "tunnel" ||
-    (failure === null && input.relayStatus?.status === "offline") ||
-    (failure?.via ?? input.via) === "relay";
-  const order: ReadonlyArray<ConnectionHop> = HOP_ORDER[relayPath ? "relay" : "direct"];
-  const failedIndex = order.indexOf(located.hop);
-  const hops = order.map((hop, index): ConnectionDiagnosisHop => ({
+  const failedIndex = HOP_ORDER.indexOf(located.hop);
+  const hops = HOP_ORDER.map((hop, index): ConnectionDiagnosisHop => ({
     hop,
     label: hopLabel(hop, host, resolve),
     result:
@@ -387,8 +135,6 @@ export function presentConnectionDiagnosis(
           : "unchecked",
   }));
 
-  // The relay health check only explains the state when no attempt has failed yet.
-  const httpStatus = failure !== null ? failure.httpStatus : input.relayStatus?.endpointStatus;
   const facts: Array<readonly [string, string]> = [];
   const add = (label: string, value: string | number | null | undefined) => {
     if (value !== null && value !== undefined && value !== "") facts.push([label, String(value)]);
@@ -397,7 +143,7 @@ export function presentConnectionDiagnosis(
     resolve(msg({ context: "diagnostics field label" })`Cause`),
     located.cause ?? failure?.reason,
   );
-  add(resolve(msg("HTTP status")), httpStatus);
+  add(resolve(msg("HTTP status")), failure?.httpStatus);
   add(
     resolve(msg({ context: "diagnostics field label" })`Attempts`),
     input.state.attempt > 0 ? input.state.attempt : null,
@@ -407,10 +153,6 @@ export function presentConnectionDiagnosis(
     input.state.retryAt === null
       ? null
       : DateTime.formatIso(DateTime.makeUnsafe(input.state.retryAt)),
-  );
-  add(
-    resolve(msg({ context: "diagnostics field label" })`Route`),
-    relayPath ? "Better Connect" : resolve(msg({ context: "connection route" })`Direct`),
   );
   add(resolve(msg("App version")), input.clientVersion);
   add(resolve(msg("Host version")), input.serverVersion);
@@ -422,9 +164,5 @@ export function presentConnectionDiagnosis(
     hops,
     steps: steps(host, located, failure, resolve),
     facts,
-    moreInfoUrl:
-      relayPath || located.cause === "session_pending"
-        ? betterConnectTroubleshootingUrl(helpSection(located, failure))
-        : null,
   };
 }

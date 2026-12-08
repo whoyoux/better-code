@@ -146,13 +146,7 @@ export function providerRuntimeModeLimitMessage(
   }
 }
 
-export type ManagedCapability =
-  | "remoteClients"
-  | "connect"
-  | "webhookTasks"
-  | "browserCookieImport"
-  | "previewTunnel"
-  | "worktreeLayoutCommands";
+export type ManagedCapability = "browserCookieImport" | "worktreeLayoutCommands";
 
 function managedCapabilityDeniedMessage(
   organization: string,
@@ -160,20 +154,8 @@ function managedCapabilityDeniedMessage(
   resolve: M,
 ): string {
   switch (capability) {
-    case "remoteClients":
-      return resolve(
-        msg`${{ organization }}'s policy does not allow connecting from other devices.`,
-      );
-    case "connect":
-      return resolve(msg`${{ organization }}'s policy does not allow Better Connect.`);
-    case "webhookTasks":
-      return resolve(msg`${{ organization }}'s policy does not allow webhook tasks.`);
     case "browserCookieImport":
       return resolve(msg`${{ organization }}'s policy does not allow importing browser cookies.`);
-    case "previewTunnel":
-      return resolve(
-        msg`${{ organization }}'s policy does not allow opening this machine's local servers on other devices.`,
-      );
     case "worktreeLayoutCommands":
       return resolve(
         msg`${{ organization }}'s policy does not allow project worktree layout commands.`,

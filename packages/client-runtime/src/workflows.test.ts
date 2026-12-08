@@ -77,7 +77,6 @@ const step = (
   attempts: 1,
   detail: null,
   threadId: null,
-  environmentId: null,
   result: null,
   said: null,
   startedAt: from,
@@ -94,7 +93,7 @@ const question = (runId: string, request: unknown = { title: "Ship?" }): Workflo
 
 describe("groupWorkflowRuns", () => {
   const registered = [
-    { name: "release", version: 1, triggers: ["webhook tags"] },
+    { name: "release", version: 1, triggers: ["every 1h"] },
     { name: "check", version: 1, triggers: [] },
     { name: "report", version: 2, triggers: ["daily at 09:00"] },
   ];
@@ -128,7 +127,7 @@ describe("groupWorkflowRuns", () => {
       ]),
     ).toEqual([
       // What is under way comes first, then what has run, then what only exists.
-      ["release", "Starts on webhook tags", ["busy", "done"]],
+      ["release", "Starts on every 1h", ["busy", "done"]],
       ["old", "No longer registered on this server", ["orphan"]],
       ["check", "Runs as part of other workflows", []],
       ["report", "Starts on daily at 09:00", []],

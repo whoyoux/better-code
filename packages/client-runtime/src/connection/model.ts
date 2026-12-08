@@ -1,5 +1,4 @@
 import { EnvironmentId, type ExecutionEnvironmentDescriptor } from "@better-code/contracts";
-import { RelayEnvironmentEndpointFailure } from "@better-code/contracts/relay";
 import * as Schema from "effect/Schema";
 
 import { MarkedText } from "../errors/translatable.ts";
@@ -26,35 +25,8 @@ export class BearerConnectionTarget extends Schema.TaggedClass<BearerConnectionT
   },
 ) {}
 
-export class RelayConnectionTarget extends Schema.TaggedClass<RelayConnectionTarget>()(
-  "RelayConnectionTarget",
-  {
-    ...ConnectionTargetBase,
-  },
-) {}
-
-export class SshConnectionTarget extends Schema.TaggedClass<SshConnectionTarget>()(
-  "SshConnectionTarget",
-  {
-    ...ConnectionTargetBase,
-    connectionId: Schema.String,
-  },
-) {}
-
-export const ConnectionTarget = Schema.Union([
-  PrimaryConnectionTarget,
-  BearerConnectionTarget,
-  RelayConnectionTarget,
-  SshConnectionTarget,
-]);
+export const ConnectionTarget = Schema.Union([PrimaryConnectionTarget, BearerConnectionTarget]);
 export type ConnectionTarget = typeof ConnectionTarget.Type;
-
-export const PersistedConnectionTarget = Schema.Union([
-  BearerConnectionTarget,
-  RelayConnectionTarget,
-  SshConnectionTarget,
-]);
-export type PersistedConnectionTarget = typeof PersistedConnectionTarget.Type;
 
 export type NetworkStatus = "unknown" | "offline" | "online";
 
@@ -63,10 +35,7 @@ export const ConnectionTransientReason = Schema.Literals([
   "timeout",
   "transport",
   "endpoint-unavailable",
-  "relay-unavailable",
   "remote-unavailable",
-  "session-pending",
-  "approval-pending",
 ]);
 export type ConnectionTransientReason = typeof ConnectionTransientReason.Type;
 
@@ -78,31 +47,16 @@ export const ConnectionBlockedReason = Schema.Literals([
 ]);
 export type ConnectionBlockedReason = typeof ConnectionBlockedReason.Type;
 
-/** A part of the path to an environment: this device, Better Connect, the host's tunnel, or Better Code on the host. */
-export const ConnectionHop = Schema.Literals(["device", "relay", "tunnel", "server"]);
+/** A part of the path to an environment: this device or Better Code on the host. */
+export const ConnectionHop = Schema.Literals(["device", "server"]);
 export type ConnectionHop = typeof ConnectionHop.Type;
 
-/** The relay's endpoint failures plus the causes the client can name from other errors. */
-export const ConnectionFailureCause = Schema.Literals([
-  ...RelayEnvironmentEndpointFailure.literals,
-  "clock_skew",
-  "not_linked",
-  "relay_error",
-  "tunnel_pending",
-  "tunnel_not_enabled",
-  "approval_pending",
-]);
-export type ConnectionFailureCause = typeof ConnectionFailureCause.Type;
-
 /**
- * Where and why a failure happened, when the code that saw it knows. See
- * `presentConnectionDiagnosis`. `via` names the route when the hop alone does
- * not: Better Code on the host can fail behind the tunnel or on a direct route.
+ * Where a failure happened, when the code that saw it knows. See
+ * `presentConnectionDiagnosis`.
  */
 const ConnectionFailureFields = {
   hop: Schema.optionalKey(ConnectionHop),
-  via: Schema.optionalKey(Schema.Literals(["relay", "direct"])),
-  failureCause: Schema.optionalKey(ConnectionFailureCause),
   httpStatus: Schema.optionalKey(Schema.Number),
 };
 
@@ -113,8 +67,6 @@ export class ConnectionTransientError extends Schema.TaggedError<ConnectionTrans
     detail: Schema.String,
     i18nMessage: Schema.optionalKey(MarkedText),
     traceId: Schema.optionalKey(Schema.String),
-    /** The code this device shows while the host decides whether to trust it. */
-    verificationCode: Schema.optionalKey(Schema.String),
     ...ConnectionFailureFields,
   },
 ) {
@@ -142,25 +94,9 @@ export class ConnectionBlockedError extends Schema.TaggedError<ConnectionBlocked
 
 export type ConnectionAttemptError = ConnectionTransientError | ConnectionBlockedError;
 
-export const DPOP_ACCESS_TOKEN_REFRESH_SKEW_MS = 60_000;
-
-export type PreparedHttpAuthorization =
-  | {
-      readonly _tag: "Bearer";
-      readonly token: string;
-    }
-  | {
-      readonly _tag: "Dpop";
-      readonly accessToken: string;
-      readonly expiresAtEpochMs: number;
-      /** Set when the token renews directly with the host instead of through Better Connect. */
-      readonly directConnection?: DirectDpopConnection;
-    };
-
-export interface DirectDpopConnection {
-  /** The credential store key. */
-  readonly connectionId: string;
-  readonly httpBaseUrl: string;
+export interface PreparedHttpAuthorization {
+  readonly _tag: "Bearer";
+  readonly token: string;
 }
 
 export interface PreparedConnection {
@@ -194,11 +130,7 @@ export interface SupervisorConnectionState {
   readonly generation: number;
   readonly lastFailure: ConnectionAttemptError | null;
   readonly retryAt: number | null;
-  /** While connected: saved routes whose host refused this device's credential on the way. */
-  readonly refusedRouteIds: ReadonlyArray<string>;
 }
-
-export const NO_REFUSED_ROUTES: ReadonlyArray<string> = Object.freeze([]);
 
 export type ConnectionProjectionPhase = "disconnected" | "synchronizing" | "ready";
 
@@ -227,5 +159,4 @@ export const AVAILABLE_CONNECTION_STATE: SupervisorConnectionState = Object.free
   generation: 0,
   lastFailure: null,
   retryAt: null,
-  refusedRouteIds: NO_REFUSED_ROUTES,
 });

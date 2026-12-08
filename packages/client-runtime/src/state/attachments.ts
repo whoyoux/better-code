@@ -14,7 +14,6 @@ import type { M } from "gt-i18n";
 import type { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 
 import type { EnvironmentRegistry } from "../connection/registry.ts";
-import { createCheckHttpOriginCommand } from "./connections.ts";
 import {
   createEnvironmentRpcCommand,
   awaitAtomResult,
@@ -34,7 +33,6 @@ export function createAttachmentEnvironmentAtoms<R, E>(
       label: "environment-command:attachments:delete",
       tag: WS_METHODS.attachmentsDelete,
     }),
-    checkHttpOrigin: createCheckHttpOriginCommand(runtime),
   };
 }
 

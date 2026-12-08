@@ -1,9 +1,16 @@
 import * as Effect from "effect/Effect";
 
-import { environmentEndpointUrl } from "./endpoint.ts";
 import { executeEnvironmentHttpRequest, makeEnvironmentHttpApiGroupClient } from "../rpc/http.ts";
 
 const DEFAULT_REMOTE_REQUEST_TIMEOUT_MS = 10_000;
+
+export const environmentEndpointUrl = (httpBaseUrl: string, pathname: string): string => {
+  const url = new URL(httpBaseUrl);
+  url.pathname = pathname;
+  url.search = "";
+  url.hash = "";
+  return url.toString();
+};
 
 export const fetchRemoteEnvironmentDescriptor = Effect.fn(
   "clientRuntime.environment.fetchRemoteEnvironmentDescriptor",

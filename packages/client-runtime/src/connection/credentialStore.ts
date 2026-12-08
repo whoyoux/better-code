@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 
-import type { ConnectionCredential } from "./catalog.ts";
+import type { BearerConnectionCredential } from "./catalog.ts";
 import type { ConnectionAttemptError } from "./model.ts";
 
 export class ConnectionCredentialStore extends Context.Service<
@@ -11,10 +11,10 @@ export class ConnectionCredentialStore extends Context.Service<
   {
     readonly get: (
       connectionId: string,
-    ) => Effect.Effect<Option.Option<ConnectionCredential>, ConnectionAttemptError>;
+    ) => Effect.Effect<Option.Option<BearerConnectionCredential>, ConnectionAttemptError>;
     readonly put: (
       connectionId: string,
-      credential: ConnectionCredential,
+      credential: BearerConnectionCredential,
     ) => Effect.Effect<void, ConnectionAttemptError>;
     readonly remove: (connectionId: string) => Effect.Effect<void, ConnectionAttemptError>;
   }
@@ -24,7 +24,9 @@ export const make = (service: ConnectionCredentialStore["Service"]) =>
   ConnectionCredentialStore.of(service);
 
 /** A store that lives only as long as its layer, for tests and other throwaway runtimes. */
-export const layerMemory = (initial: Iterable<readonly [string, ConnectionCredential]> = []) =>
+export const layerMemory = (
+  initial: Iterable<readonly [string, BearerConnectionCredential]> = [],
+) =>
   Layer.sync(ConnectionCredentialStore, () => {
     const stored = new Map(initial);
     return make({

@@ -2,29 +2,23 @@ import { EnvironmentId } from "@better-code/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Option from "effect/Option";
 
-import {
-  BearerConnectionProfile,
-  type ConnectionCatalogEntry,
-  type ConnectionRoute,
-} from "./catalog.ts";
+import { BearerConnectionProfile, type ConnectionCatalogEntry } from "./catalog.ts";
 import {
   BearerConnectionTarget,
   ConnectionTransientError,
   PrimaryConnectionTarget,
-  RelayConnectionTarget,
   type SupervisorConnectionState,
 } from "./model.ts";
 import {
   connectionStatusText,
   connectionStatusTitle,
-  environmentMcpUrl,
   localEnvironmentMcpUrl,
   presentConnectionState,
 } from "./presentation.ts";
 
 const TARGET = new BearerConnectionTarget({
   environmentId: EnvironmentId.make("environment-1"),
-  label: "Remote environment",
+  label: "WSL",
   connectionId: "connection-1",
 });
 
@@ -35,8 +29,8 @@ const ENTRY: ConnectionCatalogEntry = {
       connectionId: TARGET.connectionId,
       environmentId: TARGET.environmentId,
       label: TARGET.label,
-      httpBaseUrl: "https://environment.example.test",
-      wsBaseUrl: "wss://environment.example.test",
+      httpBaseUrl: "http://127.0.0.1:4000",
+      wsBaseUrl: "ws://127.0.0.1:4000",
     }),
   ),
   enabled: true,
@@ -52,74 +46,13 @@ function supervisorState(overrides: Partial<SupervisorConnectionState>): Supervi
     generation: 0,
     lastFailure: null,
     retryAt: null,
-    refusedRouteIds: [],
     ...overrides,
   };
 }
 
 describe("connection presentation", () => {
-  it("copies the Better Connect MCP address first, then the route this device is connected over", () => {
-    const route = (connectionId: string, httpBaseUrl: string): ConnectionRoute => {
-      const target = new BearerConnectionTarget({ ...TARGET, connectionId });
-      return {
-        target,
-        profile: Option.some(
-          new BearerConnectionProfile({
-            connectionId,
-            environmentId: TARGET.environmentId,
-            label: TARGET.label,
-            httpBaseUrl,
-            wsBaseUrl: httpBaseUrl.replace(/^http/, "ws"),
-          }),
-        ),
-      };
-    };
-    const lan = route("lan", "http://192.168.4.53:3773/");
-    const tailnet = route("tailnet", "http://100.115.1.44:3773/");
-    const serve = route("serve", "https://machine.tailnet.ts.net/");
-    const entry: ConnectionCatalogEntry = {
-      ...ENTRY,
-      target: lan.target,
-      profile: lan.profile,
-      alternateRoutes: [tailnet, serve],
-    };
-
-    expect(environmentMcpUrl({ entry, connectedTarget: tailnet.target })).toBe(
-      "http://100.115.1.44:3773/mcp",
-    );
-    expect(environmentMcpUrl({ entry })).toBe("http://192.168.4.53:3773/mcp");
-    expect(
-      environmentMcpUrl({
-        entry,
-        connectedTarget: lan.target,
-        relayHttpBaseUrl: "https://tunnel.example.test",
-      }),
-    ).toBe("https://tunnel.example.test/mcp");
-  });
-
-  // regression: #16909 Copy MCP URL falls back to an alternate route when the relay route has no address
-  it("passes over routes without an address of their own", () => {
-    const relay = new RelayConnectionTarget({
-      environmentId: TARGET.environmentId,
-      label: TARGET.label,
-    });
-    const entry: ConnectionCatalogEntry = {
-      ...ENTRY,
-      target: relay,
-      profile: Option.none(),
-      alternateRoutes: [{ target: ENTRY.target, profile: ENTRY.profile }],
-    };
-
-    expect(environmentMcpUrl({ entry, connectedTarget: relay })).toBe(
-      "https://environment.example.test/mcp",
-    );
-    expect(
-      environmentMcpUrl({
-        entry,
-        connectedTarget: relay,
-        relayHttpBaseUrl: "https://tunnel.example.test",
-      }),
-    ).toBe("https://tunnel.example.test/mcp");
+  it("offers a platform bearer environment's own loopback address", () => {
+    expect(localEnvironmentMcpUrl({ entry: ENTRY })).toBe("http://127.0.0.1:4000/mcp");
   });
 
   it("offers loopback and https, but never a plain-http LAN address", () => {
@@ -190,28 +123,18 @@ describe("connection presentation", () => {
       error: "Disconnected.",
       traceId: "trace-1",
     });
-    const awaitingApproval = presentConnectionState(
+    const failedReconnect = presentConnectionState(
       supervisorState({
         phase: "backoff",
-        attempt: 1,
+        attempt: 2,
         retryAt: 1,
-        lastFailure: new ConnectionTransientError({
-          reason: "approval-pending",
-          detail: "Approve this device on Mac mini. It shows code K7QM-2XFD.",
-          traceId: "trace-2",
-        }),
+        lastFailure: new ConnectionTransientError({ reason: "transport", detail: "Closed." }),
       }),
     );
-    expect(awaitingApproval).toEqual({
-      phase: "reconnecting",
-      error: "Approve this device on Mac mini. It shows code K7QM-2XFD.",
-      traceId: "trace-2",
-      awaitingApproval: true,
-    });
-    expect(connectionStatusText(awaitingApproval)).toBe(
-      "Approve this device on Mac mini. It shows code K7QM-2XFD.",
+    expect(connectionStatusText(failedReconnect)).toBe(
+      "Failed to connect. Reconnecting... Reason: Closed.",
     );
-    expect(connectionStatusTitle(awaitingApproval)).toBe("Waiting for approval");
+    expect(connectionStatusTitle(failedReconnect)).toBe("Failed to connect. Reconnecting...");
   });
 
   it("preserves an explicitly available environment while offline", () => {

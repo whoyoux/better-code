@@ -56,9 +56,7 @@ const INTERACTIVE_REQUEST_TYPES: ReadonlySet<OrchestrationV2TurnItem["type"]> = 
   "user_input_request",
   "approval_request",
   "secret_request",
-  "link_request",
   "feedback_request",
-  "handoff_request",
 ]);
 
 /** How a non-reply turn item counts between two replies. Anything unlisted is work. */

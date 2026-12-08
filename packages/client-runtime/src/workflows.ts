@@ -551,7 +551,7 @@ export interface WorkflowBeat {
   readonly startMs: number;
   /** When it ended, or `nowMs` while it is under way. */
   readonly endMs: number;
-  readonly thread: { readonly threadId: string; readonly environmentId: string | null } | null;
+  readonly thread: { readonly threadId: string } | null;
   /** The run this step invoked and waited for. */
   readonly childRun: WorkflowRun | null;
   /** Another beat was under way at the same time. */
@@ -640,10 +640,7 @@ export function buildWorkflowTimeline(input: {
       ahead: step.ahead,
       startMs: stepStart,
       endMs: Math.max(stepStart, stepEnd),
-      thread:
-        step.threadId === null
-          ? null
-          : { threadId: step.threadId, environmentId: step.environmentId },
+      thread: step.threadId === null ? null : { threadId: step.threadId },
       childRun,
       parallel: false,
     };
