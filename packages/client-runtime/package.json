@@ -642,6 +642,10 @@
     "./navigation-entries": {
       "types": "./src/navigationEntries.ts",
       "import": "./src/navigationEntries.ts"
+    },
+    "./read-aloud": {
+      "types": "./src/readAloud.ts",
+      "import": "./src/readAloud.ts"
     }
   },
   "scripts": {
@@ -666,6 +670,7 @@
     "@pierre/diffs": "catalog:",
     "@zip.js/zip.js": "2.25.0",
     "effect": "catalog:",
+    "emojibase-data": "18.0.0",
     "gt-i18n": "2.0.0-samsara.15",
     "jszip": "3.10.1",
     "three": "0.180.0",

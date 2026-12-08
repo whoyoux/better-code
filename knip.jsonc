@@ -63,6 +63,8 @@
         "@effect/platform-node-shared",
         "@better-code/web",
         "ffi-rs",
+        "koffi",
+        "speech-rule-engine",
         "transcribe-cpp",
       ],
     },

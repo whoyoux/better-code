@@ -670,6 +670,10 @@
     "./reviewCommentFormat": {
       "types": "./src/reviewCommentFormat.ts",
       "import": "./src/reviewCommentFormat.ts"
+    },
+    "./read-aloud": {
+      "types": "./src/readAloud.ts",
+      "import": "./src/readAloud.ts"
     }
   },
   "scripts": {
