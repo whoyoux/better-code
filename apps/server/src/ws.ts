@@ -349,6 +349,7 @@ export const withLateConfigDiscovery = <E, R>(
   config: ClientServerConfig,
   liveUpdates: Stream.Stream<ServerConfigStreamEvent, E, R>,
   launcher: EditorDiscovery,
+  scratchRoot: Effect.Effect<Option.Option<string>> = Effect.succeedNone,
 ) => {
   const lateEditorConfig = Stream.fromEffect(launcher.resolveAvailableEditors()).pipe(
     Stream.filter(
@@ -369,7 +370,16 @@ export const withLateConfigDiscovery = <E, R>(
     Stream.map((editorConfig) => ({ type: "editorsResolved" as const, editorConfig })),
   );
 
-  return Stream.merge(liveUpdates, lateEditorConfig).pipe(
+  const lateScratchRoot =
+    config.scratchWorkspaceRoot === undefined
+      ? Stream.fromEffect(scratchRoot).pipe(
+          Stream.catchCause(() => Stream.empty),
+          Stream.filter(Option.isSome),
+          Stream.map((root) => ({ type: "scratchRootResolved" as const, root: root.value })),
+        )
+      : Stream.empty;
+
+  return Stream.merge(liveUpdates, Stream.merge(lateEditorConfig, lateScratchRoot)).pipe(
     Stream.mapAccum(
       (): ClientServerConfig => config,
       (current, event): readonly [ClientServerConfig, ReadonlyArray<ServerConfigStreamEvent>] => {
@@ -382,6 +392,10 @@ export const withLateConfigDiscovery = <E, R>(
               ...rest
             } = current;
             const next = { ...rest, ...event.editorConfig };
+            return [next, [{ version: 1, type: "snapshot", config: next }]];
+          }
+          case "scratchRootResolved": {
+            const next = { ...current, scratchWorkspaceRoot: event.root };
             return [next, [{ version: 1, type: "snapshot", config: next }]];
           }
           case "keybindingsUpdated":
@@ -3716,12 +3730,17 @@ export const layerWsRpc = (
                 ...config,
                 ...(editors?._tag === "Success" ? editors.value : {}),
               };
-              const updates = withLateConfigDiscovery(initialConfig, liveUpdates, {
-                // The snapshot may hold stale editors from an expired cache; deliver its refresh.
-                resolveAvailableEditors: () => externalLauncher.resolveSettledAvailableEditors(),
-                resolveFileManagerRevealKind: () =>
-                  externalLauncher.resolveSettledFileManagerRevealKind(),
-              });
+              const updates = withLateConfigDiscovery(
+                initialConfig,
+                liveUpdates,
+                {
+                  // The snapshot may hold stale editors from an expired cache; deliver its refresh.
+                  resolveAvailableEditors: () => externalLauncher.resolveSettledAvailableEditors(),
+                  resolveFileManagerRevealKind: () =>
+                    externalLauncher.resolveSettledFileManagerRevealKind(),
+                },
+                managedFolders.settledScratchRoot,
+              );
               const events = Stream.concat(
                 rpcInitialItems([
                   { version: 1 as const, type: "snapshot" as const, config: initialConfig },

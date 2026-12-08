@@ -44,7 +44,7 @@ import {
 } from "@better-code/contracts";
 import { splitsSurrogatePair } from "@better-code/shared/assistantCitations";
 import { createLegacyTextEncodingDetector } from "@better-code/shared/filePreview";
-import { dedupeRemoteBranchesWithLocalMatches, foldRefSearchText } from "@better-code/shared/git";
+import { dedupeRemoteBranchesWithLocalMatches, refSearchMatches } from "@better-code/shared/git";
 import * as HostProcess from "@better-code/shared/HostProcess";
 import { compactTraceAttributes } from "@better-code/shared/observability";
 import { decodeJsonResult } from "@better-code/shared/schemaJson";
@@ -373,8 +373,7 @@ function filterBranchesForListQuery(
     return refs;
   }
 
-  const normalizedQuery = foldRefSearchText(query);
-  return refs.filter((refName) => foldRefSearchText(refName.name).includes(normalizedQuery));
+  return refs.filter((refName) => refSearchMatches(refName.name, query));
 }
 
 function paginateBranches(input: {

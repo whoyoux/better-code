@@ -10,7 +10,7 @@ import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import type { ThreadStructureRuntime } from "@better-code/client-runtime/state/shell";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
-import { foldRefSearchText, sanitizeNewRefName } from "@better-code/shared/git";
+import { refSearchMatches, sanitizeNewRefName } from "@better-code/shared/git";
 import { workspaceRelativeFilePath } from "@better-code/shared/path";
 import { toSortableTimestamp } from "@better-code/client-runtime/state/thread-sort";
 import { m, type MessageResolver } from "../i18n/messages";
@@ -405,8 +405,7 @@ export function shouldIncludeBranchPickerItem(input: {
   createBranchItemValue: string | null;
   checkoutPullRequestItemValue: string | null;
 }): boolean {
-  const { itemValue, createBranchItemValue, checkoutPullRequestItemValue } = input;
-  const normalizedQuery = foldRefSearchText(input.normalizedQuery);
+  const { itemValue, normalizedQuery, createBranchItemValue, checkoutPullRequestItemValue } = input;
 
   if (normalizedQuery.length === 0) {
     return true;
@@ -420,8 +419,7 @@ export function shouldIncludeBranchPickerItem(input: {
     return true;
   }
 
-  const lowerItemValue = foldRefSearchText(itemValue);
-  if (lowerItemValue.includes(normalizedQuery)) {
+  if (refSearchMatches(itemValue, normalizedQuery)) {
     return true;
   }
 
@@ -429,6 +427,6 @@ export function shouldIncludeBranchPickerItem(input: {
   return (
     sanitizedQuery.length > 0 &&
     sanitizedQuery !== normalizedQuery &&
-    lowerItemValue.includes(sanitizedQuery)
+    refSearchMatches(itemValue, sanitizedQuery)
   );
 }

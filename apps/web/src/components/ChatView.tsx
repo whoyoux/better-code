@@ -387,6 +387,7 @@ import {
   deriveLatestContextWindowSnapshot,
   deriveThreadProviderCost,
   hasDismissedResumeCompaction,
+  keptProviderTurns,
   latestProviderTurnTokenUsage,
   shouldOfferResumeCompaction,
 } from "@better-code/client-runtime/state/context-window";
@@ -673,7 +674,7 @@ export default function ChatView(props: ChatViewProps) {
     (thread) => thread.id === serverProjection.thread.activeProviderThreadId,
   );
   const activeThreadLiveTokenUsage = latestProviderTurnTokenUsage(
-    serverProjection?.providerTurns ?? [],
+    serverProjection ? keptProviderTurns(serverProjection) : [],
     serverProjection,
     activeProviderThread,
   );

@@ -44,7 +44,7 @@ export default workflow(
 
 ```sh
 better workflow start <name> --input '<json>' --key <key>
-better workflow list [--status paused] [--tag <tag>] [--subject <url or id>]
+better workflow list [--status paused] [--tag <tag>] [--subject <url or id>] [--limit <n>] [--before <run>]
 better workflow show <run>
 better workflow resume <run>
 better workflow cancel <run> [--reason '<why>']
@@ -57,6 +57,7 @@ better workflow store set <key> '<json>'
 ```
 
 - `--key` deduplicates starts across retries and version bumps.
+- To page through older runs, pass the last run ID as `--before` and choose a page size with `--limit`.
 - `signal` answers an open question or wakes a channel wait (signals sent before a channel wait are buffered for 7 days by default).
 - `withdraw` cancels an open question so `ask` returns `None`.
 - `store` reads/writes shared state persisted between runs.
