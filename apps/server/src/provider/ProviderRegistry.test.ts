@@ -2699,7 +2699,7 @@ it.layer(
           yield* registry.refreshUsageLimits();
           assert.deepStrictEqual(yield* first.takeUsageReads, []);
           yield* TestClock.adjust("30 seconds");
-          yield* registry.refreshUsageLimits(first.instance.instanceId);
+          yield* registry.refreshUsageLimits(first.instance.instanceId, { fresh: true });
           assert.deepStrictEqual(yield* first.takeUsageReads, [true]);
 
           yield* first.takeMaintenanceReads;
