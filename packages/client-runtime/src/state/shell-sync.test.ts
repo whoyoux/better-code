@@ -1801,6 +1801,21 @@ describe("environment shell cold start", () => {
     }),
   );
 
+  it.effect("keeps the replay cursor when every missing event was filtered", () =>
+    Effect.gen(function* () {
+      const h = yield* makeColdStart(RECENT_ORIGIN);
+      const resume = yield* Queue.take(h.subscriptions);
+      expect(resume.input).toMatchObject({ afterSequence: CACHED_SEQUENCE });
+      const throughSequence = CACHED_SEQUENCE + 7;
+      yield* Queue.offer(resume.events, { kind: "synchronized", throughSequence });
+      yield* h.liveAt(throughSequence);
+      yield* h.reconnect;
+      const retried = yield* Queue.take(h.subscriptions);
+      expect(retried.input).toMatchObject({ afterSequence: throughSequence });
+      expect(yield* Ref.get(h.httpLoads)).toBe(0);
+    }),
+  );
+
   it.effect("reloads over HTTP when the server answers a resume with snapshot-required", () =>
     Effect.gen(function* () {
       const h = yield* makeColdStart(RECENT_ORIGIN);

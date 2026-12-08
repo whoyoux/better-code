@@ -160,6 +160,7 @@ interface ShellSubscription {
   readonly identity: ShellOriginIdentity | null;
   /** Set on pipelined opening sessions until initialConfig validates environmentId and flags. */
   readonly verification?: Deferred.Deferred<OpeningVerification>;
+  readonly receivedAuthoritativeSnapshot?: boolean;
 }
 
 function shellIdentity(
@@ -372,6 +373,7 @@ export const makeEnvironmentShellState = Effect.fn("EnvironmentShellState.make")
     /** Set for an HTTP snapshot: the rows that still wait for their pull request links. */
     pendingLinkIds?: ReadonlySet<ThreadId>,
     session?: RpcSession,
+    allowThroughSequence = false,
   ) {
     const initial = yield* SubscriptionRef.get(state);
     // No socket has confirmed an HTTP snapshot, so it never makes the shell live.
@@ -434,10 +436,21 @@ export const makeEnvironmentShellState = Effect.fn("EnvironmentShellState.make")
       // Snapshots can reset the cursor; completion markers change the sync status.
       flushDeltas();
       if (item.kind === "synchronized") {
+        const wasWaiting = waiting;
         waiting = false;
         if (Option.isSome(next.snapshot)) {
+          const currentSnapshot = next.snapshot.value;
+          const snapshot =
+            wasWaiting &&
+            allowThroughSequence &&
+            !receivedAuthoritativeSnapshot &&
+            item.throughSequence !== undefined &&
+            item.throughSequence > currentSnapshot.snapshotSequence
+              ? Option.some({ ...currentSnapshot, snapshotSequence: item.throughSequence })
+              : next.snapshot;
           next = {
             ...next,
+            snapshot,
             status: "live",
             error: Option.none(),
             // A cache resume that caught up is as current as a snapshot for generation readers.
@@ -547,12 +560,29 @@ export const makeEnvironmentShellState = Effect.fn("EnvironmentShellState.make")
           const settled = yield* pollOpeningVerification(subscription.verification);
           if (Option.isNone(settled) || settled.value.kind !== "matched") return;
         }
-        yield* applyLocked(
-          entries.flatMap(([session, item]) => (session === subscription?.session ? [item] : [])),
-          subscription?.identity ?? null,
-          undefined,
-          subscription?.session,
+        if (subscription === null) return;
+        const items = entries.flatMap(([session, item]) =>
+          session === subscription.session ? [item] : [],
         );
+        yield* applyLocked(
+          items,
+          subscription.identity,
+          undefined,
+          subscription.session,
+          subscription.receivedAuthoritativeSnapshot !== true,
+        );
+        if (
+          items.some(
+            (item) =>
+              item.kind === "snapshot" && item.resolvedRepositoryIdentityRoots === undefined,
+          )
+        ) {
+          yield* Ref.update(activeSubscription, (current) =>
+            current === subscription
+              ? { ...subscription, receivedAuthoritativeSnapshot: true }
+              : current,
+          );
+        }
       }),
     );
   });
