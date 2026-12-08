@@ -341,7 +341,6 @@ function Panel({
           providers: [],
           sources: [],
           contextWindow: null,
-          cost: [],
         }}
         taskList={null}
       />

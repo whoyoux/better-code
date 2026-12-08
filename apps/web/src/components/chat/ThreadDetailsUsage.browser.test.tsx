@@ -4,41 +4,12 @@ import {
   ProviderInstanceId,
   type ServerProvider,
 } from "@better-code/contracts";
-import { Atom } from "effect/reactivity";
-import { page } from "vite-plus/test/browser";
-import { expect, it, vi } from "vite-plus/test";
-
-const refreshes = vi.hoisted(() => [] as unknown[]);
-vi.mock(import("../../state/server"), async (original) => {
-  const actual = await original();
-  return {
-    ...actual,
-    serverEnvironment: {
-      ...actual.serverEnvironment,
-      refreshProviders: { permissionAtom: () => Atom.make(true) } as never,
-    },
-  };
-});
-vi.mock(import("../../state/use-atom-command"), () => ({
-  useAtomCommand: (() => async (request: unknown) => {
-    refreshes.push(request);
-  }) as never,
-}));
+import { expect, it } from "vite-plus/test";
 
 import { render } from "../../../test/render";
-import { ThreadDetailsContext, ThreadDetailsUsage } from "./ThreadDetailsUsage";
+import { ThreadDetailsUsage } from "./ThreadDetailsUsage";
 
-it("shows what the chat cost without a context report", async () => {
-  await using screen = await render(
-    <ThreadDetailsContext usage={null} cost={[{ amount: 0.0123, currency: "USD" }]} />,
-  );
-
-  const row = screen.container.querySelector('[aria-label^="Cost:"]');
-  expect(row?.getAttribute("aria-label")).toBe("Cost: $0.0123");
-  expect(screen.container.querySelector('[aria-label^="Context:"]')).toBeNull();
-});
-
-it("shows the credit an agent's account has left when it reports no windows", async () => {
+it("leaves an account with only credit to the composer's spend chip", async () => {
   const instanceId = ProviderInstanceId.make("acpRegistry_kilo");
   const kilo: ServerProvider = {
     instanceId,
@@ -69,12 +40,6 @@ it("shows the credit an agent's account has left when it reports no windows", as
     />,
   );
 
-  const row = screen.container.querySelector('[aria-label^="Credits:"]');
-  expect(row?.getAttribute("aria-label")).toBe("Credits: $1,234.50");
-  expect(screen.container.textContent).not.toContain("Unavailable");
-
-  await page.getByRole("button", { name: "Refresh credits" }).click();
-  expect(refreshes).toEqual([
-    { environmentId: "environment", input: { instanceId, limitsOnly: true } },
-  ]);
+  expect(screen.container.querySelector('[aria-label^="Credits:"]')).toBeNull();
+  expect(screen.container.textContent).toBe("");
 });

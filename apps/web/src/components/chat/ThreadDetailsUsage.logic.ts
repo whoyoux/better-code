@@ -45,6 +45,20 @@ export function resolveThreadDetailsLimits(
   return hubPool(provider.driver, model, providers, hubs, now) ?? { kind: "instance", limits: own };
 }
 
+/** The selected instance's prepaid credit and when it was read; a hub pool carries none. */
+export function resolveThreadCreditBalance(
+  providerInstanceId: ProviderInstanceId | null,
+  model: string | null,
+  providers: readonly ServerProvider[],
+  sources: UsageLimitSourceSnapshots,
+  now: number,
+) {
+  const resolved = resolveThreadDetailsLimits(providerInstanceId, model, providers, sources, now);
+  if (resolved?.kind !== "instance" || limitsNotice(resolved.limits) !== null) return null;
+  const { balance, checkedAt } = resolved.limits;
+  return balance ? { balance, checkedAt } : null;
+}
+
 export function resolveThreadHttpQuotas(
   providerInstanceId: ProviderInstanceId | null,
   sources: UsageLimitSourceSnapshots,
