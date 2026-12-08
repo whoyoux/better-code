@@ -25,7 +25,7 @@ import {
   toComposerContextId,
   toKindScopedComposerContextId,
 } from "./composerContextReferences.ts";
-import { hostedThreadLink } from "./threadLinks.ts";
+import { formatThreadLink } from "./threadLinks.ts";
 
 const ctx = (value: string) => value as ComposerContextId;
 
@@ -396,11 +396,7 @@ describe("provider projection", () => {
           itemId: "item-1" as never,
           subagents: [
             { threadId: "review-search" as never, title: "review pr 412 (search)" },
-            {
-              threadId: "review-remote" as never,
-              title: "review pr 413",
-              environmentId: "env-2" as never,
-            },
+            { threadId: "review-remote" as never, title: "review pr 413" },
           ],
         },
       ],
@@ -410,7 +406,7 @@ describe("provider projection", () => {
     );
     expect(projected).toContain('<context kind="response" id="response_m1">');
     expect(projected).toContain(
-      "about subagent: review pr 412 (search)\nsubagent threadId: review-search\nabout subagent: review pr 413\nsubagent threadId: review-remote\nsubagent environmentId: env-2\nstarts:",
+      "about subagent: review pr 412 (search)\nsubagent threadId: review-search\nabout subagent: review pr 413\nsubagent threadId: review-remote\nstarts:",
     );
     expect(projected).toContain(
       "starts: Reviewer (search) finished and returned blocked.\nRead it in full: ",
@@ -594,7 +590,6 @@ describe("threadContextsOutsideEnvironment", () => {
         text: `${localReference} [Foreign](better-context://v1/thread/thread_foreign)`,
         records,
         environmentId: local.environmentId,
-        linkedEnvironments: new Map(),
       }),
     ).toEqual([foreign]);
     expect(
@@ -602,38 +597,8 @@ describe("threadContextsOutsideEnvironment", () => {
         text: localReference,
         records,
         environmentId: local.environmentId,
-        linkedEnvironments: new Map(),
       }),
     ).toEqual([]);
-  });
-
-  it("lets a thread on a linked machine through, since the agent reads it there", () => {
-    const thread = {
-      version: 1 as const,
-      kind: "thread" as const,
-      label: "Thread",
-      threadId: ThreadId.make("thread"),
-      title: "Thread",
-    };
-    const linked = {
-      ...thread,
-      contextId: ctx("thread_linked"),
-      environmentId: EnvironmentId.make("env-linked"),
-    };
-    const unlinked = {
-      ...thread,
-      contextId: ctx("thread_unlinked"),
-      environmentId: EnvironmentId.make("env-unlinked"),
-    };
-
-    expect(
-      threadContextsOutsideEnvironment({
-        text: "[A](better-context://v1/thread/thread_linked) [B](better-context://v1/thread/thread_unlinked)",
-        records: [linked, unlinked],
-        environmentId: EnvironmentId.make("env-local"),
-        linkedEnvironments: new Map([[linked.environmentId, "VPS"]]),
-      }),
-    ).toEqual([unlinked]);
   });
 });
 
@@ -692,10 +657,7 @@ describe("threadLinkContextReferences", () => {
     `[${label}](better-context://v1/thread/${threadContextRecord(thread(environmentId, threadId), label).contextId})`;
 
   it.each([
-    [
-      '<span title="https://app.bettercode.invalid/threads/env/id">Reference</span>',
-      "https://app.bettercode.invalid/threads/env/id",
-    ],
+    ['<span title="better-thread://v2/env/id">Reference</span>', "<better-thread://v2/env/id>"],
     ['<span title="<better-thread://v2/env/id>">Reference</span>', "<better-thread://v2/env/id>"],
   ])("keeps pasted thread URLs in HTML attributes literal (%s)", (html, url) => {
     const pasted = threadLinkContextReferences(
@@ -710,7 +672,7 @@ describe("threadLinkContextReferences", () => {
   });
 
   it("still converts bare thread URLs immediately adjacent to a masked HTML tag", () => {
-    const url = "https://app.bettercode.invalid/threads/env/id";
+    const url = "<better-thread://v2/env/id>";
     const tag = `<span title="${url}">`;
     const chip = reference("env", "id", "Target");
     const pasted = threadLinkContextReferences(`${url}${tag}${url}</span>`, [], () => "Target");
@@ -723,9 +685,9 @@ describe("threadLinkContextReferences", () => {
   it("makes a chip of a copied link, a v2 link, and a labeled link, titled here", () => {
     const pasted = threadLinkContextReferences(
       [
-        "https://app.bettercode.invalid/threads/env-1/t1",
+        "<better-thread://v2/env-1/t1>",
         "<better-thread://v2/env-1/t2>",
-        "[Written](https://app.bettercode.invalid/threads/env-2/better)",
+        "[Written](better-thread://v2/env-2/better)",
       ].join(" "),
       [],
       ({ threadId }) => (threadId === "better" ? undefined : `Title ${threadId}`),
@@ -746,13 +708,12 @@ describe("threadLinkContextReferences", () => {
 
   it("makes only a chip from a padded Markdown thread link", () => {
     const paste = (text: string) => threadLinkContextReferences(text, [], () => "Target");
-    const href = hostedThreadLink(thread("env", "id"));
     const expected = {
       text: reference("env", "id", "Target"),
       records: [threadContextRecord(thread("env", "id"), "Target")],
     };
     const custom = "better-thread://v2/env/id";
-    for (const destination of [href, `<${href}>`, custom, `<${custom}>`]) {
+    for (const destination of [custom, `<${custom}>`]) {
       expect(paste(`[Target](${destination})`)).toEqual(expected);
       for (const padding of [" ", "\t", "\n", "\r\n"]) {
         const markdown = `[Target](${padding}${destination}${padding})`;
@@ -761,38 +722,16 @@ describe("threadLinkContextReferences", () => {
     }
   });
 
-  it("does not consume labeled link markup across a blank line", () => {
-    const href = hostedThreadLink(thread("env", "id"));
-    const padding = "\n \t\n";
-    for (const destination of [href, `<${href}>`]) {
-      for (const [before, after] of [
-        [padding, ""],
-        ["", padding],
-      ]) {
-        const result = threadLinkContextReferences(
-          `[Target](${before}${destination}${after})`,
-          [],
-          () => "Target",
-        );
-        expect(result.text).toBe(`[Target](${before}${reference("env", "id", "Target")}${after})`);
-      }
-    }
-  });
-
   it("prefers the record the copy carried, and names an unknown thread plainly", () => {
     const copied = threadContextRecord(thread("env-1", "t1"), "Copied title");
     const pasted = threadLinkContextReferences(
-      "https://app.bettercode.invalid/threads/env-1/t1 https://app.bettercode.invalid/threads/env-9/t9",
+      "<better-thread://v2/env-1/t1> <better-thread://v2/env-9/t9>",
       [copied],
       () => "Here",
     );
     expect(pasted.records).toEqual([copied, threadContextRecord(thread("env-9", "t9"), "Here")]);
     expect(
-      threadLinkContextReferences(
-        "https://app.bettercode.invalid/threads/env-9/t9",
-        [],
-        () => undefined,
-      ).records,
+      threadLinkContextReferences("<better-thread://v2/env-9/t9>", [], () => undefined).records,
     ).toEqual([threadContextRecord(thread("env-9", "t9"), "Thread")]);
   });
 
@@ -800,7 +739,7 @@ describe("threadLinkContextReferences", () => {
     const first = thread("env-1", "import:codex:session-1");
     const second = thread("env-2", first.threadId);
     const pasted = threadLinkContextReferences(
-      [hostedThreadLink(first), hostedThreadLink(second)].join("\n"),
+      [formatThreadLink(first), formatThreadLink(second)].join("\n"),
       [],
       ({ environmentId }) => (environmentId === first.environmentId ? "First copy" : "Second copy"),
     );
@@ -815,7 +754,7 @@ describe("threadLinkContextReferences", () => {
 
   it("keeps a chip whose own id is another pasted thread's fallback id", () => {
     const paste = (refs: ReadonlyArray<ReturnType<typeof thread>>) => {
-      const links = refs.map((ref) => hostedThreadLink(ref)).join("\n");
+      const links = refs.map((ref) => formatThreadLink(ref)).join("\n");
       const { text, records } = threadLinkContextReferences(links, [], () => "Title");
       return collectComposerContextReferences(text).map(({ contextId }) => {
         const record = records.find((record) => record.contextId === contextId)!;
@@ -849,9 +788,9 @@ describe("threadLinkContextReferences", () => {
 
   it("keeps links it may not chip, v1 links, and links in code as written", () => {
     const text = [
-      "https://app.bettercode.invalid/threads/elsewhere/t1",
+      "<better-thread://v2/elsewhere/t1>",
       "[Old](better-thread://v1/t2)",
-      "`https://app.bettercode.invalid/threads/env-1/better`",
+      "`better-thread://v2/env-1/better`",
     ].join(" ");
     const pasted = threadLinkContextReferences(
       text,

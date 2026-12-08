@@ -6,7 +6,7 @@ import type {
   ThreadId,
 } from "@better-code/contracts";
 import type { HtmlRenderReference } from "@better-code/shared/htmlRender";
-import { stableStringify } from "@better-code/shared/relaySigning";
+import { stableStringify } from "@better-code/shared/stableStringify";
 import { resolveBetterMcpToolId } from "@better-code/shared/betterMcpToolPresentation";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

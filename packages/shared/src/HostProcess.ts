@@ -46,19 +46,6 @@ export const Hostname = Context.Reference<string>("@better-code/shared/HostProce
   defaultValue: () => NodeOS.hostname(),
 });
 
-export const Username = Context.Reference<string | null>(
-  "@better-code/shared/HostProcess/Username",
-  {
-    defaultValue: () => {
-      try {
-        return NodeOS.userInfo().username.trim() || null;
-      } catch {
-        return null;
-      }
-    },
-  },
-);
-
 export const HomeDirectory = Context.Reference<string>(
   "@better-code/shared/HostProcess/HomeDirectory",
   {

@@ -426,9 +426,6 @@ function formatComposerContextProviderPayload(record: KnownComposerContextRecord
       ];
       for (const subagent of record.subagents ?? []) {
         lines.push(`about subagent: ${subagent.title}`, `subagent threadId: ${subagent.threadId}`);
-        if (subagent.environmentId !== undefined) {
-          lines.push(`subagent environmentId: ${subagent.environmentId}`);
-        }
       }
       // The opening stays: without it an agent rereads a response it already has, to be sure.
       lines.push(
@@ -531,13 +528,11 @@ export function composerContextProviderTextForDisplay(text: string): string {
   return result + text.slice(cursor);
 }
 
-// An agent reads threads on its own machine and on those it links to, even when a draft
-// moves between machines.
+// An agent reads threads on its own environment, even when a draft moves between environments.
 export function threadContextsOutsideEnvironment(input: {
   text: string;
   records: ReadonlyArray<ComposerContextRecord>;
   environmentId: EnvironmentId;
-  linkedEnvironments: ReadonlyMap<EnvironmentId, string>;
 }): ThreadContextRecord[] {
   const referenced = new Set(
     collectComposerContextReferences(input.text).map((occurrence) => occurrence.contextId),
@@ -547,8 +542,7 @@ export function threadContextsOutsideEnvironment(input: {
       record.kind === "thread" &&
       "threadId" in record &&
       referenced.has(record.contextId) &&
-      record.environmentId !== input.environmentId &&
-      !input.linkedEnvironments.has(record.environmentId),
+      record.environmentId !== input.environmentId,
   );
 }
 
