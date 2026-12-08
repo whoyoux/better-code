@@ -5,6 +5,7 @@ import {
   type ExecutionEnvironmentDescriptor,
 } from "@better-code/contracts";
 import * as HostProcess from "@better-code/shared/HostProcess";
+import { MAX_SOCKET_ACK_WINDOW } from "@better-code/shared/socketFrameParts";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -283,6 +284,7 @@ export const make = Effect.gen(function* () {
       shellThreadFamilies: true,
       shellOlderSettled: true,
       htmlPreviewTheme: true,
+      wsAckWindow: MAX_SOCKET_ACK_WINDOW,
     },
   };
 

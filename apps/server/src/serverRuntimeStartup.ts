@@ -606,11 +606,7 @@ const make = Effect.fn("serverRuntimeStartup.make")(function* (options?: Startup
           Effect.ignoreCause({ log: true }),
         );
         yield* Effect.logDebug("startup phase: browser open check");
-        const startupBrowserTarget = yield* resolveStartupBrowserTarget;
-        if (serverConfig.mode !== "desktop") {
-          yield* announceStartupPairingUrl(startupBrowserTarget);
-        }
-        yield* runStartupPhase("browser.open", maybeOpenBrowser(startupBrowserTarget));
+        yield* openStartupBrowser;
       }),
     );
 
