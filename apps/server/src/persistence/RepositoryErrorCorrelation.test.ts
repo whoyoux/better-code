@@ -30,7 +30,6 @@ describe("persistence error correlation", () => {
       const sessions = yield* AuthSessions.AuthSessionRepository;
       const sql = yield* SqlClient.SqlClient;
       const sessionId = AuthSessionId.make("session-correlation");
-      const currentSessionId = AuthSessionId.make("current-session-correlation");
       const subject = "session-subject-secret-sentinel";
 
       yield* sessions.create({
@@ -91,20 +90,15 @@ describe("persistence error correlation", () => {
       assert.notInclude(createError.message, subject);
       assert.notInclude(createError.message, DateTime.formatIso(issuedAt));
 
-      const revokeOtherError = yield* Effect.flip(
-        sessions.revokeAllExcept({ currentSessionId, revokedAt: now }),
-      );
-      assert.instanceOf(revokeOtherError, PersistenceErrors.PersistenceSqlError);
-      assert.deepStrictEqual(revokeOtherError.correlation, { currentSessionId });
-      assert.equal(
-        revokeOtherError.message,
-        "SQL error in AuthSessionRepository.revokeAllExcept:query",
-      );
-      assert.notInclude(revokeOtherError.message, DateTime.formatIso(now));
+      const revokeError = yield* Effect.flip(sessions.revoke({ sessionId, revokedAt: now }));
+      assert.instanceOf(revokeError, PersistenceErrors.PersistenceSqlError);
+      assert.deepStrictEqual(revokeError.correlation, { sessionId });
+      assert.equal(revokeError.message, "SQL error in AuthSessionRepository.revoke:query");
+      assert.notInclude(revokeError.message, DateTime.formatIso(now));
     }).pipe(Effect.provide(layerAuthSession)),
   );
 
-  it.effect("correlates pairing-link create and revoke failures by id only", () =>
+  it.effect("correlates pairing-link create failures by id only", () =>
     Effect.gen(function* () {
       const pairingLinks = yield* AuthPairingLinks.AuthPairingLinkRepository;
       const sql = yield* SqlClient.SqlClient;
@@ -163,7 +157,6 @@ describe("persistence error correlation", () => {
           scopes,
           subject,
           label: null,
-          proofKeyThumbprint: null,
           createdAt: issuedAt,
           expiresAt,
         }),
@@ -173,12 +166,6 @@ describe("persistence error correlation", () => {
       assert.notInclude(createError.message, credential);
       assert.notInclude(createError.message, subject);
       assert.notInclude(createError.message, DateTime.formatIso(issuedAt));
-
-      const revokeError = yield* Effect.flip(pairingLinks.revoke({ id, revokedAt: now }));
-      assert.instanceOf(revokeError, PersistenceErrors.PersistenceSqlError);
-      assert.deepStrictEqual(revokeError.correlation, { pairingLinkId: id });
-      assert.notInclude(revokeError.message, credential);
-      assert.notInclude(revokeError.message, DateTime.formatIso(now));
     }).pipe(Effect.provide(layerAuthPairingLink)),
   );
 

@@ -25,7 +25,7 @@ revocation and ceilings hold, not what a full-scope session can do once issued.
 | Anyone who reaches the port                                              | Network                                     | Read the environment descriptor, pair with a valid one-time credential                            |
 | Full-scope client (desktop, paired browser, `better auth session issue`) | Pairing, token exchange                     | Everything the server's OS user can do. This is the default grant.                                |
 | Narrow client                                                            | Pairing link with explicit scopes           | Only the RPCs and routes its scopes allow. Can never widen its own grant.                         |
-| MCP client (outside agent, subject `mcp-client`)                         | OAuth on `/mcp`                             | Only `/mcp`, within a read-only grant or a runtime-mode ceiling. Never a session on other routes. |
+| MCP client (`better thread`, subject `mcp-client`)                       | Short-lived bearer on `/mcp`                | Only `/mcp`, within a read-only grant or a runtime-mode ceiling. Never a session on other routes. |
 | Agent run by Better                                                      | Thread's runtime mode and thread credential | Within its runtime mode, managed policy, and the MCP access declared for its tools.               |
 | Signed asset URL                                                         | Minted with `filesystem:read`               | One file, by device and inode identity, until it expires.                                         |
 | Managed policy                                                           | Admin-deployed file, read at startup        | Ceilings and locks the server enforces for every client.                                          |
@@ -41,7 +41,7 @@ revocation and ceilings hold, not what a full-scope session can do once issued.
    calling a write tool.
 3. **Mode or policy escalation.** An agent or MCP client acting above its
    runtime-mode ceiling, `Better-Mode-Limit`, or managed policy.
-4. **Revocation that doesn't take effect.** A revoked session, device key, or
+4. **Revocation that doesn't take effect.** A revoked session or
    pairing link that still works. Documented exception: signed asset URLs last
    until they expire.
 5. **Credential exposure.** Tokens or secrets reaching logs, traces, telemetry,
@@ -68,7 +68,7 @@ revocation and ceilings hold, not what a full-scope session can do once issued.
   can obtain that shell, file contents are within its reach, so reading a file
   via a route that does not check `filesystem:read` crosses no boundary.
 - The default grant includes `access:write`, so a full-scope session can mint
-  more pairing links and sessions. "Revoke all others" removes them.
+  more pairing links and sessions, and can revoke them.
 - `filesystem:read` reads anything the server's OS user can read, including
   paths outside projects.
 - `access-control-allow-origin: *` on the environment API. Auth is a bearer
@@ -103,9 +103,9 @@ revocation and ceilings hold, not what a full-scope session can do once issued.
 
 ## Where enforcement lives
 
-- Session issuance, pairing, token exchange: [`auth/http.ts`](apps/server/src/auth/http.ts), [`auth/EnvironmentAuth.ts`](apps/server/src/auth/EnvironmentAuth.ts), [`auth/dpop.ts`](apps/server/src/auth/dpop.ts)
+- Session issuance, pairing, token exchange: [`auth/http.ts`](apps/server/src/auth/http.ts), [`auth/EnvironmentAuth.ts`](apps/server/src/auth/EnvironmentAuth.ts)
 - Per-RPC scopes: [`auth/RpcAuthorization.ts`](apps/server/src/auth/RpcAuthorization.ts). It also enforces the scopes [`clientRpcPermissions.ts`](packages/contracts/src/clientRpcPermissions.ts) declares for client UI.
-- MCP: [`auth/McpOAuth.ts`](apps/server/src/auth/McpOAuth.ts), [`mcp/McpToolAccess.ts`](apps/server/src/mcp/McpToolAccess.ts), [`mcp/threadAccess.ts`](apps/server/src/mcp/threadAccess.ts), [`mcp/linkOrigin.ts`](apps/server/src/mcp/linkOrigin.ts)
+- MCP: [`auth/mcpClientAuthenticator.ts`](apps/server/src/auth/mcpClientAuthenticator.ts), [`mcp/McpToolAccess.ts`](apps/server/src/mcp/McpToolAccess.ts), [`mcp/threadAccess.ts`](apps/server/src/mcp/threadAccess.ts), [`mcp/linkOrigin.ts`](apps/server/src/mcp/linkOrigin.ts)
 - Files and assets: [`workspace/WorkspaceFileSystem.ts`](apps/server/src/workspace/WorkspaceFileSystem.ts), [`assets/AssetAccess.ts`](apps/server/src/assets/AssetAccess.ts)
 - Managed policy: [`apps/server/src/policy`](apps/server/src/policy)
 - Desktop preview isolation: [`preview/WebviewPreferences.ts`](apps/desktop/src/preview/WebviewPreferences.ts)

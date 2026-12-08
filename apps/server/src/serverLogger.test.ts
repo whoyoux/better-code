@@ -184,15 +184,14 @@ describe("ServerLoggerLive", () => {
         { otlpLogsUrl: "https://collector.example.com/v1/logs" },
         Effect.logError(
           Cause.die(
-            new Error("RequestParseError (GET /ws?wsTicket=ticket-secret&dpop=proof-secret)"),
+            new Error("RequestParseError (GET /ws?wsTicket=ticket-secret&clientSurface=web)"),
           ),
         ),
       );
 
       const body = requests.map((request) => request.body).join("\n");
-      assert.include(body, "wsTicket=<redacted>&dpop=<redacted>");
+      assert.include(body, "wsTicket=<redacted>&clientSurface=web");
       assert.notInclude(body, "ticket-secret");
-      assert.notInclude(body, "proof-secret");
     }),
   );
 

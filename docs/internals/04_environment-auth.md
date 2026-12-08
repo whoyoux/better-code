@@ -9,20 +9,18 @@ The environment issues its own sessions and enforces their capabilities. See
   narrow a grant, never widen it. Client labels and device metadata have no authorization role.
 - **`access:write` hands out what the session holds and revokes anything.** Every route that
   returns a credential to the caller requires `access:write` and every scope that credential
-  carries: a pairing link and an MCP sign-in approval. Revoking is not capped by the caller's scopes.
+  carries. Revoking is not capped by the caller's scopes.
 - **Why the default grant includes management scopes.** `terminal:operate` and
   `orchestration:operate` already grant OS-user execution (which can invoke `better auth session issue`),
   so withholding access management from the default grant would not be a real boundary.
   Narrower clients receive explicit scopes.
 - **No recoverable secrets in read models.** Only the creation response returns a raw pairing
   credential; access listings expose metadata only.
-- **DPoP binding.** Browser cookies, bearer tokens, and DPoP tokens share the scoped session model.
-  DPoP binds tokens to a client proof key; an invalid proof must fail rather than fall back to
-  bearer auth. Plain paired DPoP sessions renew in place so live sockets and access rows stay
-  stable; CLI and desktop sessions never self-renew so revoking cuts them off.
-- **WebSocket tickets and per-RPC authorization.** Bearer and DPoP clients mint short-lived tickets
-  over authenticated HTTP so long-lived tokens never appear in socket URLs. DPoP RPC tickets stay
-  proof-key bound at upgrade. A successful handshake grants no extra authority: every RPC declares
+- **One session model.** Browser cookies and bearer tokens share the scoped session model. Sessions
+  never self-renew, so revoking one cuts it off.
+- **WebSocket tickets and per-RPC authorization.** Bearer clients mint short-lived tickets over
+  authenticated HTTP so long-lived tokens never appear in socket URLs. A successful handshake grants
+  no extra authority: every RPC declares
   and checks its required scope in [`RpcAuthorization.ts`](../../apps/server/src/auth/RpcAuthorization.ts).
 - **Secret references need `providers:manage`.** A request that names a secret for the server to
   read needs `providers:manage` on top of its method's scope, whether the reference is saved in

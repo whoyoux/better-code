@@ -2,14 +2,11 @@ import * as NodePlatformCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { authScopeResponse, AuthStandardClientScopes } from "@better-code/contracts";
 import { expect, it } from "@effect/vitest";
-import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import * as TestClock from "effect/testing/TestClock";
 
 import * as ServerConfig from "../config.ts";
-import { makeDpopKey } from "./dpop.testkit.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as EnvironmentAuth from "./EnvironmentAuth.ts";
@@ -201,17 +198,6 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
 
         expect(exchanged.access_token).not.toBe(token);
         expect(exchanged.scope).toBe("orchestration:read");
-        const dpop = yield* serverAuth.exchangeBootstrapCredentialForAccessToken(
-          token,
-          ["orchestration:read"],
-          requestMetadata,
-          { proofKeyThumbprint: "test-proof-key" },
-        );
-        expect(dpop.access_token).not.toBe(token);
-        expect(dpop.access_token).not.toBe(exchanged.access_token);
-        expect(dpop.token_type).toBe("DPoP");
-        expect(dpop.scope).toBe("orchestration:read");
-
         const secondBearer = yield* serverAuth.exchangeBootstrapCredentialForAccessToken(
           token,
           ["orchestration:read"],
@@ -303,99 +289,6 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
         } as never);
 
         expect(verified.sessionId).toBe(bearer.sessionId);
-      }).pipe(Effect.provide(layerEnvironmentAuth({ mode: "web", host: "192.168.1.50" }))),
-    );
-
-    it.effect("renews a pairing-link DPoP session in place while its device keeps using it", () =>
-      Effect.gen(function* () {
-        const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
-        const sessions = yield* SessionStore.SessionStore;
-        const admin = yield* serverAuth.issueSession({ label: "Owner" });
-        const key = makeDpopKey();
-        const other = makeDpopKey();
-        const pair = (proofKeyThumbprint?: string) =>
-          serverAuth
-            .createPairingLink({ scopes: ["orchestration:read"] })
-            .pipe(
-              Effect.flatMap((pairing) =>
-                serverAuth.exchangeBootstrapCredentialForAccessToken(
-                  pairing.credential,
-                  undefined,
-                  requestMetadata,
-                  proofKeyThumbprint ? { proofKeyThumbprint } : undefined,
-                ),
-              ),
-            );
-        const sessionExpiry = (sessionId: string) =>
-          serverAuth
-            .listClientSessions(admin.sessionId)
-            .pipe(
-              Effect.map(
-                (sessions) =>
-                  sessions.find((session) => session.sessionId === sessionId)?.expiresAt
-                    .epochMilliseconds,
-              ),
-            );
-
-        const paired = yield* pair(key.thumbprint);
-        expect(paired.expires_in).toBe(60 * 60);
-        const { sessionId } = yield* sessions.verify(paired.access_token);
-        const pairedAt = (yield* DateTime.now).epochMilliseconds;
-        // Listed for the whole renewal window, so an idle device can still be revoked.
-        expect(yield* sessionExpiry(sessionId)).toBe(pairedAt + 30 * 24 * 60 * 60 * 1000);
-
-        yield* TestClock.adjust("20 days");
-        const replay = new EnvironmentAuth.ServerAuthInvalidCredentialError({
-          dpopFailureReason: "replay",
-        });
-        const rejected = yield* serverAuth
-          .renewAccessToken(paired.access_token, key.thumbprint, Effect.fail(replay))
-          .pipe(Effect.flip);
-        expect(rejected).toBe(replay);
-        expect(yield* sessionExpiry(sessionId)).toBe(pairedAt + 30 * 24 * 60 * 60 * 1000);
-
-        const renewed = yield* serverAuth.renewAccessToken(
-          paired.access_token,
-          key.thumbprint,
-          Effect.void,
-        );
-        expect(renewed.scope).toBe("orchestration:read");
-        const verified = yield* sessions.verify(renewed.access_token);
-        expect(verified.sessionId).toBe(sessionId);
-        expect(yield* sessionExpiry(sessionId)).toBe(pairedAt + 50 * 24 * 60 * 60 * 1000);
-
-        const refused = (token: string, thumbprint: string) =>
-          serverAuth
-            .renewAccessToken(
-              token,
-              thumbprint,
-              Effect.die("Invalid credentials cannot consume a proof."),
-            )
-            .pipe(
-              Effect.flip,
-              Effect.map((error) => error._tag),
-            );
-        expect(yield* refused(renewed.access_token, other.thumbprint)).toBe(
-          "ServerAuthInvalidCredentialError",
-        );
-        // Bearer sessions keep their fixed lifetimes.
-        const bearer = yield* pair();
-        expect(yield* refused(bearer.access_token, key.thumbprint)).toBe(
-          "ServerAuthInvalidCredentialError",
-        );
-
-        // Inside the renewed window, so only the revocation can refuse it.
-        expect(yield* serverAuth.revokeClientSession(admin.sessionId, sessionId)).toBe(true);
-        expect(yield* refused(renewed.access_token, key.thumbprint)).toBe(
-          "ServerAuthInvalidCredentialError",
-        );
-
-        // Idle past the window, the device pairs again.
-        const idle = yield* pair(key.thumbprint);
-        yield* TestClock.adjust("31 days");
-        expect(yield* refused(idle.access_token, key.thumbprint)).toBe(
-          "ServerAuthInvalidCredentialError",
-        );
       }).pipe(Effect.provide(layerEnvironmentAuth({ mode: "web", host: "192.168.1.50" }))),
     );
 
@@ -665,154 +558,6 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
             bearer.sessionId,
           );
         }).pipe(Effect.provide(layerEnvironmentAuth({ mode: "web", host: "192.168.1.50" }))),
-    );
-
-    it.effect("binds a DPoP session's RPC socket ticket to its proof key", () =>
-      Effect.gen(function* () {
-        const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
-        const sessions = yield* SessionStore.SessionStore;
-        const key = makeDpopKey();
-        const other = makeDpopKey();
-        const exchanged = yield* serverAuth.exchangeBootstrapCredentialForAccessToken(
-          "desktop-bootstrap-token",
-          ["orchestration:read"],
-          requestMetadata,
-          { proofKeyThumbprint: key.thumbprint },
-        );
-        const session = yield* sessions.verify(exchanged.access_token);
-        const host = "192.168.1.50:3773";
-        const socketUrl = `http://${host}/ws`;
-        const iat = Math.floor((yield* DateTime.now).epochMilliseconds / 1_000);
-        const upgrade = (ticket: string, use: "rpc" | "media", proof?: string) =>
-          serverAuth.authenticateWebSocketUpgrade(
-            {
-              method: "GET",
-              url: `/ws?orchestrationProtocol=2&wsTicket=${ticket}${proof ? `&dpop=${proof}` : ""}`,
-              cookies: {},
-              headers: { host },
-            } as never,
-            use,
-          );
-
-        const rpc = yield* serverAuth.issueWebSocketTicket(session, { use: "rpc" });
-        const bare = yield* Effect.flip(upgrade(Redacted.value(rpc.ticket), "rpc"));
-        expect(bare._tag).toBe("ServerAuthInvalidCredentialError");
-        const signed = yield* upgrade(
-          Redacted.value(rpc.ticket),
-          "rpc",
-          key.sign({ method: "GET", url: socketUrl, token: Redacted.value(rpc.ticket), iat }),
-        );
-        expect(signed.sessionId).toBe(session.sessionId);
-
-        const wrongKey = yield* Effect.flip(
-          upgrade(
-            Redacted.value(rpc.ticket),
-            "rpc",
-            other.sign({ method: "GET", url: socketUrl, token: Redacted.value(rpc.ticket), iat }),
-          ),
-        );
-        expect(wrongKey._tag).toBe("ServerAuthInvalidCredentialError");
-        const onMedia = yield* Effect.flip(
-          upgrade(
-            Redacted.value(rpc.ticket),
-            "media",
-            key.sign({ method: "GET", url: socketUrl, token: Redacted.value(rpc.ticket), iat }),
-          ),
-        );
-        expect(onMedia._tag).toBe("ServerAuthInvalidCredentialError");
-
-        const media = yield* serverAuth.issueWebSocketTicket(session, { use: "media" });
-        expect((yield* upgrade(Redacted.value(media.ticket), "media")).sessionId).toBe(
-          session.sessionId,
-        );
-        const mediaOnRpc = yield* Effect.flip(upgrade(Redacted.value(media.ticket), "rpc"));
-        expect(mediaOnRpc._tag).toBe("ServerAuthInvalidCredentialError");
-
-        // Clients that predate ticket binding still connect with the unbound ticket they mint.
-        const legacy = yield* serverAuth.issueWebSocketTicket(session);
-        expect((yield* upgrade(Redacted.value(legacy.ticket), "rpc")).sessionId).toBe(
-          session.sessionId,
-        );
-      }).pipe(
-        Effect.provide(layerEnvironmentAuth({ desktopBootstrapToken: "desktop-bootstrap-token" })),
-      ),
-    );
-
-    it.effect.each(["DPoP", "dpop", "dPoP"])(
-      "accepts %s for a proof-bound HTTP request",
-      (scheme) =>
-        Effect.gen(function* () {
-          const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
-          const key = makeDpopKey();
-          const { access_token: token } =
-            yield* serverAuth.exchangeBootstrapCredentialForAccessToken(
-              "desktop-bootstrap-token",
-              ["orchestration:read"],
-              requestMetadata,
-              { proofKeyThumbprint: key.thumbprint },
-            );
-          const iat = Math.floor((yield* DateTime.now).epochMilliseconds / 1_000);
-          const request = {
-            method: "GET",
-            url: "/api/auth/session",
-            cookies: {},
-            headers: {
-              host: "192.168.1.50:3773",
-              authorization: `${scheme} ${token}`,
-              dpop: key.sign({
-                method: "GET",
-                url: "http://192.168.1.50:3773/api/auth/session",
-                token,
-                iat,
-              }),
-            },
-          } as never;
-          expect((yield* serverAuth.authenticateHttpRequest(request)).sessionId).toBeTypeOf(
-            "string",
-          );
-        }).pipe(
-          Effect.provide(
-            layerEnvironmentAuth({ desktopBootstrapToken: "desktop-bootstrap-token" }),
-          ),
-        ),
-    );
-
-    it.effect("rejects a replayed proof on a bound RPC socket ticket", () =>
-      Effect.gen(function* () {
-        const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
-        const sessions = yield* SessionStore.SessionStore;
-        const key = makeDpopKey();
-        const exchanged = yield* serverAuth.exchangeBootstrapCredentialForAccessToken(
-          "desktop-bootstrap-token",
-          ["orchestration:read"],
-          requestMetadata,
-          { proofKeyThumbprint: key.thumbprint },
-        );
-        const session = yield* sessions.verify(exchanged.access_token);
-        const rpc = yield* serverAuth.issueWebSocketTicket(session, { use: "rpc" });
-        const request = {
-          method: "GET",
-          url: `/ws?wsTicket=${Redacted.value(rpc.ticket)}&dpop=${key.sign({
-            method: "GET",
-            url: "http://192.168.1.50:3773/ws",
-            token: Redacted.value(rpc.ticket),
-            iat: Math.floor((yield* DateTime.now).epochMilliseconds / 1_000),
-          })}`,
-          cookies: {},
-          headers: { host: "192.168.1.50:3773" },
-        } as never;
-
-        yield* serverAuth.authenticateWebSocketUpgrade(request, "rpc");
-        const replayed = yield* Effect.flip(
-          serverAuth.authenticateWebSocketUpgrade(request, "rpc"),
-        );
-        expect(replayed._tag).toBe("ServerAuthInvalidCredentialError");
-        if (replayed._tag === "ServerAuthInvalidCredentialError") {
-          expect(replayed.dpopFailureReason).toBe("replay");
-        }
-      }).pipe(
-        Effect.provide(layerEnvironmentAuth({ desktopBootstrapToken: "desktop-bootstrap-token" })),
-      ),
     );
   },
 );

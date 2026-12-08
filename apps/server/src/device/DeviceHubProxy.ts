@@ -63,7 +63,6 @@ const DROPPED_REQUEST_HEADERS = new Set([
   "sec-websocket-protocol",
   "cookie",
   "authorization",
-  "dpop",
   "content-length",
   "accept-encoding",
   // A forwarded HTTPS hop makes the hub reject our loopback Origin.

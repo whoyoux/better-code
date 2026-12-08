@@ -21,9 +21,7 @@ consume the runtime. Keeping retry and session ownership here prevents competing
 
 RPC sockets authenticate at upgrade, while HTTP requests pull current credentials from the
 [authorization service](../../packages/client-runtime/src/authorization/service.ts). Never tear down
-a healthy socket because an HTTP refresh failed—renewal failure belongs to the HTTP operation. Live
-sockets whose access token nears expiry renew in place on the same session so open conversations are
-not interrupted. Session listings retain unrevoked connected sessions after credential expiry so
+a healthy socket because an HTTP refresh failed—renewal failure belongs to the HTTP operation. Session listings retain unrevoked connected sessions after credential expiry so
 active connections stay manageable without extending the credential's lifetime.
 
 ## Transport health and data freshness are separate
