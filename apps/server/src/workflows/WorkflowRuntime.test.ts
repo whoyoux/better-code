@@ -1056,9 +1056,9 @@ it.effect("cleanup waits for the first recovery stop after cancellation is inter
       Effect.map(WorkflowStore.make, (real) =>
         WorkflowStore.WorkflowStore.of({
           ...real,
-          stepEnded: (runId, name, status, detail, output) =>
+          stepEnded: (runId, name, status, detail) =>
             real
-              .stepEnded(runId, name, status, detail, output)
+              .stepEnded(runId, name, status, detail)
               .pipe(
                 Effect.tap(() =>
                   name === "onEnd" && status === "completed"
