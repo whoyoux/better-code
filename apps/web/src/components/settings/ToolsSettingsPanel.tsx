@@ -540,7 +540,7 @@ function AgentMcpServerRows({
   const names = new Set(Object.keys(configs));
   // Added when T3 has it at the same address under the agent's name, or the suffixed name an
   // import picks when that one is taken; another server sharing the name is offered.
-  const inT3 = (server: AgentMcpServer) => {
+  const alreadyAdded = (server: AgentMcpServer) => {
     if (server.transport === undefined) return false;
     const base = suggestMcpServerName(server.name, new Set());
     const summary = mcpServerTransportSummary(server.transport);
@@ -562,7 +562,7 @@ function AgentMcpServerRows({
   const shown = agents.some((source) => source.driver === agentFilter) ? agentFilter : "all";
   const servers = query.data.servers
     .filter((server) => shown === "all" || server.sources.some((source) => source.driver === shown))
-    .toSorted((left, right) => Number(inT3(left)) - Number(inT3(right)));
+    .toSorted((left, right) => Number(alreadyAdded(left)) - Number(alreadyAdded(right)));
   if (servers.length === 0) {
     return section(
       <SettingsRow
@@ -608,7 +608,7 @@ function AgentMcpServerRows({
         source.project === undefined ? source.agent : `${source.agent} · ${source.project}`,
       )
       .join(", ");
-    const added = inT3(server);
+    const added = alreadyAdded(server);
     return (
       <SettingsRow
         key={`${server.name}\n${server.sources.map((source) => `${source.file}:${source.project ?? ""}`).join("\n")}`}
@@ -620,7 +620,11 @@ function AgentMcpServerRows({
           />
         }
         description={
-          server.transport === undefined ? undefined : mcpServerTransportSummary(server.transport)
+          server.transport === undefined ? undefined : (
+            <span className="[overflow-wrap:anywhere]">
+              {mcpServerTransportSummary(server.transport)}
+            </span>
+          )
         }
         status={
           <span className="inline-flex flex-wrap items-center gap-1.5">

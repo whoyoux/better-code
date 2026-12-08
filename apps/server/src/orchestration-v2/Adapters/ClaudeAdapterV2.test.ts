@@ -4829,7 +4829,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
     ),
   );
 
-  it.effect("reports launch and connecting only while a process starts", () =>
+  it.effect("reports launch only while a process starts", () =>
     Effect.gen(function* () {
       const harness = yield* makeWakeHarnessWithOptions({
         freshQueueOnReopen: true,
@@ -4880,12 +4880,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       yield* harness.offerAndWait(status("00000000-0000-4000-8000-000000000903"));
       yield* harness.offerAndWait(turnOneResult);
       yield* Queue.take(harness.terminalReceipts);
-      const turnOne = [
-        "session:launch",
-        "session:connecting",
-        "session:null",
-        "terminal:completed",
-      ];
+      const turnOne = ["session:launch", "session:null", "terminal:completed"];
       assert.deepEqual(trace(), turnOne);
       // The next turn reuses the running process, so neither its start nor its request is startup.
       assert.isUndefined(harness.runtime.providerSession.startupPhase);
@@ -4898,7 +4893,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         providerTurnId: lastProviderTurn(harness.events).id,
       });
       yield* Queue.take(harness.terminalReceipts);
-      yield* harness.until(() => trace().length >= 6);
+      yield* harness.until(() => trace().length >= turnOne.length + 2);
       assert.deepEqual(trace(), [...turnOne, "terminal:interrupted", "session:launch"]);
       yield* harness.runtime.startTurn(turn(3));
       assert.equal(harness.processQueues.length, 2);
@@ -4920,7 +4915,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         ...turnOne,
         "terminal:interrupted",
         "session:launch",
-        "session:connecting",
+        "session:resume",
         "session:null",
         "terminal:completed",
       ]);
@@ -14532,11 +14527,17 @@ describe("ClaudeAdapterV2 background wake turns", () => {
     },
   ] as const)(
     "recovers persisted tasks from the $store store on the first $tool.name after restart",
-    ({ tool, listId, store, status }) =>
+    ({ tool, listId, store, status, ...fixture }) =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const harness = yield* makeTaskToolHarnessWithOptions({ CLAUDE_CODE_TASK_LIST_ID: listId });
-        const tasksDir = `${harness.configDir}/tasks/${store === "thread" ? harness.threadId : WAKE_NATIVE_SESSION}`;
+        const directory =
+          "directory" in fixture
+            ? fixture.directory
+            : store === "thread"
+              ? harness.threadId
+              : WAKE_NATIVE_SESSION;
+        const tasksDir = `${harness.configDir}/tasks/${directory}`;
         yield* fs.makeDirectory(tasksDir, { recursive: true });
         // The native tool has already written its result before emitting the SDK frame.
         for (const task of [
@@ -14583,7 +14584,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const harness = yield* makeTaskToolHarness;
-        const tasksDir = `${harness.configDir}/tasks/${WAKE_NATIVE_SESSION}`;
+        const tasksDir = `${harness.configDir}/tasks/${harness.threadId}`;
         // Claude has removed the task file before emitting the SDK frame.
         yield* fs.makeDirectory(tasksDir, { recursive: true });
         yield* fs.writeFileString(`${tasksDir}/.highwatermark`, "1");
@@ -14711,7 +14712,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const harness = yield* makeTaskToolHarness;
-      const tasksDir = `${harness.configDir}/tasks/${WAKE_NATIVE_SESSION}`;
+      const tasksDir = `${harness.configDir}/tasks/${harness.threadId}`;
       yield* fs.makeDirectory(tasksDir, { recursive: true });
       yield* fs.writeFileString(
         `${tasksDir}/1.json`,
@@ -15560,7 +15561,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         }
       });
       const marks = (tasks: ReadonlyArray<OrchestrationV2PendingBackgroundTask>) =>
-        tasks.map((task) => [task.taskId, task.awaited === true]);
+        tasks.map((task) => [task.taskId, task.awaited === true, task.needsUserAction === true]);
 
       yield* harness.runtime.startTurn(
         makeClaudeTestTurnInput({
@@ -15582,13 +15583,14 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         providerThread: harness.providerThread,
         taskIds: [WAKE_TASK_ID, "already-finished"],
         awaited: true,
+        needsUserAction: true,
       });
       assert.deepStrictEqual(marked.matched, [WAKE_TASK_ID]);
       assert.deepStrictEqual(
         marks(yield* nextRoster((tasks) => tasks.some((task) => task.awaited === true))),
         [
-          [WAKE_TASK_ID, true],
-          ["dev-server", false],
+          [WAKE_TASK_ID, true, true],
+          ["dev-server", false, false],
         ],
       );
       // A replacing level rebuilds every entry; the mark must survive it.
@@ -15599,36 +15601,58 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       assert.deepStrictEqual(
         marks(yield* nextRoster((tasks) => tasks[0]?.taskId === "dev-server")),
         [
-          ["dev-server", false],
-          [WAKE_TASK_ID, true],
+          ["dev-server", false, false],
+          [WAKE_TASK_ID, true, true],
         ],
       );
+      // Off the live roster, it still holds for its wake but no longer asks the user to act.
+      yield* Queue.offer(
+        harness.sdkMessages,
+        roster(["dev-server"], "00000000-0000-4000-8000-000000000305"),
+      );
+      assert.deepStrictEqual(marks(yield* nextRoster((tasks) => tasks.length === 2)), [
+        ["dev-server", false, false],
+        [WAKE_TASK_ID, true, false],
+      ]);
 
       // Once the task ends, a reused id starts unmarked.
       yield* Queue.offer(
         harness.sdkMessages,
         claudeSdkFrame({ ...wakeNotification, uuid: "00000000-0000-4000-8000-000000000303" }),
       );
-      yield* nextRoster((tasks) => tasks.length === 1);
       yield* Queue.offer(
         harness.sdkMessages,
         roster(["dev-server", WAKE_TASK_ID], "00000000-0000-4000-8000-000000000304"),
       );
       assert.deepStrictEqual(marks(yield* nextRoster((tasks) => tasks.length === 2)), [
-        ["dev-server", false],
-        [WAKE_TASK_ID, false],
+        ["dev-server", false, false],
+        [WAKE_TASK_ID, false, false],
       ]);
 
       yield* awaitBackgroundTasks({
         providerThread: harness.providerThread,
         taskIds: ["dev-server"],
         awaited: true,
+        needsUserAction: true,
+      });
+      yield* nextRoster((tasks) => tasks.some((task) => task.needsUserAction === true));
+      // A plain mark replaces the last one, so the task keeps waiting without asking the user.
+      yield* awaitBackgroundTasks({
+        providerThread: harness.providerThread,
+        taskIds: ["dev-server"],
+        awaited: true,
       });
       assert.deepStrictEqual(
-        marks(yield* nextRoster((tasks) => tasks.some((task) => task.awaited === true))),
+        marks(
+          yield* nextRoster(
+            (tasks) =>
+              tasks.some((task) => task.awaited === true) &&
+              !tasks.some((task) => task.needsUserAction === true),
+          ),
+        ),
         [
-          ["dev-server", true],
-          [WAKE_TASK_ID, false],
+          ["dev-server", true, false],
+          [WAKE_TASK_ID, false, false],
         ],
       );
       const released = yield* awaitBackgroundTasks({
@@ -15640,8 +15664,8 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       assert.deepStrictEqual(
         marks(yield* nextRoster((tasks) => !tasks.some((task) => task.awaited === true))),
         [
-          ["dev-server", false],
-          [WAKE_TASK_ID, false],
+          ["dev-server", false, false],
+          [WAKE_TASK_ID, false, false],
         ],
       );
       yield* Queue.offer(harness.sdkMessages, turnOneResult);

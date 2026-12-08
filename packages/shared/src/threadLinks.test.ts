@@ -12,6 +12,7 @@ import {
   parseThreadLinkHref,
   replaceThreadLinks,
   threadLinkCandidates,
+  threadLinkLabelText,
   threadLinkRefs,
 } from "./threadLinks.ts";
 import { relabelThreadLinks } from "./threadLinksCopy.ts";
@@ -434,7 +435,7 @@ describe("thread links", () => {
 
   it("shows a title with square brackets as written", () => {
     const relabeled = relabelThreadLinks(
-      "See <t3-thread://v2/local/t1>",
+      "See <better-thread://v2/local/t1>",
       local,
       () => "[Project] Set up API key",
     );
@@ -621,6 +622,46 @@ describe("thread links", () => {
     ).toEqual([ref("local", "t1"), ref("there", "t2")]);
   });
 
+  it("keeps a title's backslashes and markup characters as written", () => {
+    const title = String.raw`C:\*draft [x] snake\_case *em* C:\draft*notes*&copy;[x]`;
+    const link = String.raw`[C:&#92;&#42;draft \[x\] snake\\\_case \*em\* C:&#92;draft&#42;notes&#42;&#38;copy;&#91;x&#93;](better-thread://v2/there/t1)`;
+    expect(formatThreadLink(ref("there", "t1"), title)).toBe(link);
+    expect(threadLinkLabelText(link.slice(1, link.indexOf("](")))).toBe(title);
+    expect(threadLinkRefs(link, local)).toEqual([ref("there", "t1")]);
+    expect(relabelThreadLinks("<better-thread://v2/there/t1>", local, () => title)).toBe(link);
+    expect(relabelThreadLinks(link, local, () => title)).toBe(link);
+  });
+
+  it("keeps a link whose title ends a drive path with a backslash", () => {
+    for (const title of ["C:\\draft\\", "C:\\", "C:\\*draft\\"]) {
+      const link = relabelThreadLinks("<better-thread://v2/there/t1>", local, () => title);
+      expect(threadLinkRefs(link, local)).toEqual([ref("there", "t1")]);
+      expect(threadLinkLabelText(link.slice(1, link.lastIndexOf("](")))).toBe(title);
+    }
+  });
+
+  it("escapes a written label once when it stands in for the title", () => {
+    const written = String.raw`[\*draft\* \[Data\] back\\slash](better-thread://v2/there/t1)`;
+    expect(relabelThreadLinks(written, local, (_ref, label) => label)).toBe(written);
+    expect(relabelThreadLinks(written, local, () => "")).toBe(written);
+  });
+
+  it("reads a written label as the text it shows when it stands in for the title", () => {
+    const title = (_ref: ScopedThreadRef, label: string | undefined) => label;
+    expect(
+      relabelThreadLinks("[R&amp;D *notes* `v2`](better-thread://v2/there/t1)", local, title),
+    ).toBe("[R\\&D notes v2](better-thread://v2/there/t1)");
+    expect(relabelThreadLinks("[# Plan](better-thread://v2/there/t1)", local, title)).toBe(
+      "[# Plan](better-thread://v2/there/t1)",
+    );
+    expect(relabelThreadLinks("[first\\\nsecond](better-thread://v2/there/t1)", local, title)).toBe(
+      "[first second](better-thread://v2/there/t1)",
+    );
+    expect(
+      relabelThreadLinks("[![Logo](logo.png)](better-thread://v2/there/t1)", local, title),
+    ).toBe("[Logo](better-thread://v2/there/t1)");
+  });
+
   it("writes a titleless autolink that opens that exact thread", () => {
     const link = formatThreadLink(ref("env-1", "thread:delegated-task:mcp%3A1"));
     expect(link).toBe("<better-thread://v2/env-1/thread:delegated-task:mcp%3A1>");
@@ -631,8 +672,8 @@ describe("thread links", () => {
 
   it("formats a label that would otherwise break the Markdown link", () => {
     expect(formatThreadLink(ref("e", "t1"), "Fix [ci] \\ build")).toBe(
-      "[Fix ci build](better-thread://v2/e/t1)",
+      String.raw`[Fix \[ci\] \\ build](better-thread://v2/e/t1)`,
     );
-    expect(formatThreadLink(ref("e", "t1"), " ] ")).toBe("<better-thread://v2/e/t1>");
+    expect(formatThreadLink(ref("e", "t1"), " ] ")).toBe(String.raw`[\]](better-thread://v2/e/t1)`);
   });
 });

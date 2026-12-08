@@ -33,6 +33,7 @@ import type {
   OrchestrationV2CheckpointScope,
   OrchestrationV2ExecutionNode,
   OrchestrationV2PlanArtifact,
+  OrchestrationV2PendingBackgroundTask,
   OrchestrationV2PendingRuntimeRequestSummary,
   PlanId,
   OrchestrationV2ConversationMessage,
@@ -330,6 +331,7 @@ export interface ProjectionCheckpointRollbackContext {
   readonly rolledBackAttemptIds: ReadonlyArray<RunAttemptId>;
   readonly runsToRollback: ReadonlyArray<OrchestrationV2Run>;
   readonly rootNodes: ReadonlyArray<OrchestrationV2ExecutionNode>;
+  readonly discardedPlans?: ReadonlyArray<OrchestrationV2PlanArtifact>;
   /** Ready checkpoints of the target scope and of repository scopes that the rollback discards. */
   readonly staleCheckpoints: ReadonlyArray<OrchestrationV2Checkpoint>;
 }
@@ -975,22 +977,46 @@ function upsertById<T extends { readonly id: string }>(items: ReadonlyArray<T>, 
   return updated;
 }
 
-/** Adapters resend whole rosters without runs, so a task keeps the run it first appeared under. */
+/** The projection stamps what adapters leave out of the tasks it stores. */
+const pendingBackgroundTasksNeedStamps = (
+  tasks: ReadonlyArray<OrchestrationV2PendingBackgroundTask>,
+) =>
+  tasks.some(
+    (task) =>
+      task.runId === undefined ||
+      (task.needsUserAction === true && task.needsUserActionAt === undefined),
+  );
+
+/**
+ * Adapters resend whole rosters without runs, so a task keeps the run it first appeared under.
+ * A wait that needs the user keeps the time it was marked, so a snooze outlasts later runs.
+ */
 function attributePendingBackgroundTasks(
   next: OrchestrationV2ProviderThread,
   previous: Pick<OrchestrationV2ProviderThread, "pendingBackgroundTasks"> | undefined,
-  runId: OrchestrationV2DomainEvent["runId"],
+  event: Pick<OrchestrationV2DomainEvent, "runId" | "occurredAt">,
 ): OrchestrationV2ProviderThread {
   const tasks = next.pendingBackgroundTasks ?? [];
-  if (tasks.every((task) => task.runId !== undefined)) return next;
+  if (!pendingBackgroundTasksNeedStamps(tasks)) return next;
   const known = new Map(
-    (previous?.pendingBackgroundTasks ?? []).map((task) => [task.taskId, task.runId]),
+    (previous?.pendingBackgroundTasks ?? []).map((task) => [task.taskId, task]),
   );
   return {
     ...next,
     pendingBackgroundTasks: tasks.map((task) => {
-      const owner = task.runId ?? (known.has(task.taskId) ? known.get(task.taskId) : runId);
-      return owner === undefined ? task : { ...task, runId: owner };
+      const prior = known.get(task.taskId);
+      const owner = task.runId ?? (prior === undefined ? event.runId : prior.runId);
+      const markedAt =
+        task.needsUserAction !== true
+          ? undefined
+          : (task.needsUserActionAt ??
+            (prior?.needsUserAction === true ? prior.needsUserActionAt : undefined) ??
+            DateTime.formatIso(event.occurredAt));
+      return {
+        ...task,
+        ...(owner === undefined ? {} : { runId: owner }),
+        ...(markedAt === undefined ? {} : { needsUserActionAt: markedAt }),
+      };
     }),
   };
 }
@@ -1212,7 +1238,7 @@ export function applyToProjection(
           attributePendingBackgroundTasks(
             event.payload,
             base.providerThreads.find((thread) => thread.id === event.payload.id),
-            event.runId,
+            event,
           ),
         ),
       };
@@ -2128,7 +2154,7 @@ function isBackgroundWakeRunForShell(
   const message = projection.messages.find((candidate) => candidate.id === run.userMessageId);
   return (
     message?.delegatedCompletion === undefined &&
-    // Only progress wakes; a terminal one ("Command … finished") is the work reporting its end.
+    // Only progress wakes; a terminal one ("Command â€¦ finished") is the work reporting its end.
     message?.notification?.outcome === "updated" &&
     BACKGROUND_WAKE_SOURCE_KINDS.has(message.notification.source.kind) &&
     // A follow-up the user steered into the wake makes the run theirs.
@@ -2980,8 +3006,8 @@ export const layer: Layer.Layer<ProjectionStoreV2, never, ProjectionStoreService
               break;
             }
             case "provider-thread.updated": {
-              const existingRows = (event.payload.pendingBackgroundTasks ?? []).some(
-                (task) => task.runId === undefined,
+              const existingRows = pendingBackgroundTasksNeedStamps(
+                event.payload.pendingBackgroundTasks ?? [],
               )
                 ? yield* sql<PayloadRow>`
                     SELECT payload_json
@@ -2997,7 +3023,7 @@ export const layer: Layer.Layer<ProjectionStoreV2, never, ProjectionStoreService
                   existing === undefined
                     ? undefined
                     : yield* decodeProviderThreadPayload(existing.payload_json),
-                  event.runId,
+                  event,
                 ),
               );
               const payload = parseEncodedPayload(payloadJson);
@@ -6872,7 +6898,8 @@ export const layer: Layer.Layer<ProjectionStoreV2, never, ProjectionStoreService
               ]);
             const targetAttempt = (yield* decodeRollbackTargetAttempts(attemptRows))[0];
             const runsToRollback = yield* decodeRows(decodeRunPayload, threadId)(runRows);
-            const [nodeRows, turnRows] = yield* Effect.all([
+            const rolledBackRunIds = runsToRollback.map((run) => run.id);
+            const [nodeRows, turnRows, discardedPlanRows] = yield* Effect.all([
               sql<PayloadRow>`SELECT payload_json FROM orchestration_v2_projection_nodes
             WHERE thread_id = ${threadId} AND ${sql.in(
               "node_id",
@@ -6885,9 +6912,16 @@ export const layer: Layer.Layer<ProjectionStoreV2, never, ProjectionStoreService
               OR provider_turn_id = ${targetAttempt?.providerTurnId ?? null}
               OR run_attempt_id = ${targetAttempt?.id ?? null})
             ORDER BY provider_thread_id ASC, ordinal ASC`,
+              rolledBackRunIds.length === 0
+                ? Effect.succeed<ReadonlyArray<PayloadRow>>([])
+                : sql<PayloadRow>`SELECT payload_json FROM orchestration_v2_projection_plans
+            WHERE thread_id = ${threadId} AND status <> 'superseded'
+              AND run_id IN ${sql.in(rolledBackRunIds)}
+            ORDER BY plan_id ASC`,
             ]);
             return {
               ...context,
+              discardedPlans: yield* decodeRows(decodePlanJson, threadId)(discardedPlanRows),
               targetAttempt,
               runsToRollback,
               providerSession:

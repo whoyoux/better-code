@@ -337,8 +337,9 @@ it.layer(NodeServices.layer)("WorkspaceFolders", (it) => {
         for (const folder of ["api/.git", "src/web/.git", "notes"]) {
           yield* fileSystem.makeDirectory(path.join(workspaceRoot, folder), { recursive: true });
         }
+        const configPath = path.join(workspaceRoot, "bettercode.json");
         yield* fileSystem.writeFileString(
-          path.join(workspaceRoot, "bettercode.json"),
+          configPath,
           JSON.stringify({ ignoreRepositories: ["."] }),
         );
         const probed: Array<string> = [];
@@ -360,7 +361,7 @@ it.layer(NodeServices.layer)("WorkspaceFolders", (it) => {
 
         assert.deepEqual(found, []);
         assert.deepEqual(
-          probed.filter((target) => target !== workspaceRoot),
+          probed.filter((target) => target !== workspaceRoot && target !== configPath),
           [],
         );
       }),

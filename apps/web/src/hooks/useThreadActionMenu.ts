@@ -1,6 +1,6 @@
 import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { scopeProjectRef } from "@better-code/client-runtime/environment";
-import { requestCustomSnooze } from "../components/CustomSnoozeDialog";
+import { requestCustomSnooze } from "../components/customSnoozeDialogStore";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,

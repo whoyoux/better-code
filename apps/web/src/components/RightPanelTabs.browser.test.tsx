@@ -561,3 +561,45 @@ describe("add surface launcher", () => {
     await expect.element(menu).not.toBeInTheDocument();
   });
 });
+
+describe("preview file tab context menu", () => {
+  it("offers Keep open on preview file tabs and omits it on kept file tabs", async () => {
+    const previewFile: RightPanelSurface = {
+      id: "file:src/preview.ts",
+      kind: "file",
+      relativePath: "src/preview.ts",
+      revealLine: null,
+      revealRequestId: 1,
+      tabMode: "preview",
+    };
+    const keptFile: RightPanelSurface = {
+      id: "file:src/kept.ts",
+      kind: "file",
+      relativePath: "src/kept.ts",
+      revealLine: null,
+      revealRequestId: 2,
+    };
+    const onKeepFile = vi.fn();
+    await using screen = await render(
+      <RightPanelTabs
+        {...(panel(previewFile).props as RightPanelTabsProps)}
+        surfaces={[previewFile, keptFile]}
+        activeSurfaceId={previewFile.id}
+        onKeepFile={onKeepFile}
+      >
+        {null}
+      </RightPanelTabs>,
+    );
+
+    await userEvent.click(screen.getByRole("button", { name: "preview.ts" }), { button: "right" });
+    await userEvent.click(page.getByRole("menuitem", { name: "Keep open", exact: true }));
+    expect(onKeepFile).toHaveBeenCalledExactlyOnceWith("src/preview.ts");
+
+    await userEvent.click(screen.getByRole("button", { name: "kept.ts" }), { button: "right" });
+    await expect.element(page.getByRole("menuitem", { name: "Close", exact: true })).toBeVisible();
+    await expect
+      .element(page.getByRole("menuitem", { name: "Keep open", exact: true }))
+      .not.toBeInTheDocument();
+    await userEvent.keyboard("{Escape}");
+  });
+});

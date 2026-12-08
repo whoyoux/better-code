@@ -673,21 +673,21 @@ describe("resolveProjectDisplayTitle", () => {
         repositoryIdentity: { ...repositoryIdentity, rootPath: root },
         ...overrides,
       });
-    const renamed = checkout("renamed", "/work/bettercode", { title: "T3", hasCustomTitle: true });
-    const otherRename = checkout("other-rename", "/work/bettercode-other", {
+    const renamed = checkout("renamed", "/work/better-code", { title: "T3", hasCustomTitle: true });
+    const otherRename = checkout("other-rename", "/work/better-code-other", {
       title: "Other",
       hasCustomTitle: true,
     });
-    const joined = checkout("joined", "/remote/bettercode", { environmentId: remote });
+    const joined = checkout("joined", "/remote/better-code", { environmentId: remote });
     const renamedSubfolder = makeProject("web", "/remote/better-code/apps/web", {
       environmentId: remote,
       title: "Web",
       hasCustomTitle: true,
-      repositoryIdentity: { ...repositoryIdentity, rootPath: "/remote/bettercode" },
+      repositoryIdentity: { ...repositoryIdentity, rootPath: "/remote/better-code" },
     });
     const joinedSubfolder = makeProject("web", "/work/better-code/apps/web", {
       title: "web",
-      repositoryIdentity: { ...repositoryIdentity, rootPath: "/work/bettercode" },
+      repositoryIdentity: { ...repositoryIdentity, rootPath: "/work/better-code" },
     });
 
     expect(resolveProjectDisplayTitle(joined, [renamed, joined], settings("repository"))).toBe(
@@ -737,7 +737,7 @@ describe("resolveProjectDisplayTitle", () => {
         settings: settings("repository"),
       })[0]?.label,
     ).toBe("Better Code");
-    const staleDuplicate = checkout("stale", "/work/bettercode", {
+    const staleDuplicate = checkout("stale", "/work/better-code", {
       title: "bettercode",
       updatedAt: "2025-12-31T00:00:00.000Z",
     });
