@@ -40,12 +40,18 @@ const RPC_AGGREGATES = {
   [WS_METHODS.serverGetConfig]: "server",
   [WS_METHODS.serverRefreshProviders]: "server",
   [WS_METHODS.toolsList]: "server",
+  [WS_METHODS.toolsAgentMcpServers]: null,
   [WS_METHODS.serverUpdateProvider]: "server",
   [WS_METHODS.providerAuthStart]: "provider",
   [WS_METHODS.providerConsumeResetCredit]: "provider",
   [WS_METHODS.providerAuthComplete]: "provider",
   [WS_METHODS.providerMcpSignInStart]: "provider",
   [WS_METHODS.providerMcpSignInComplete]: "provider",
+  [WS_METHODS.mcpGatewayServers]: null,
+  [WS_METHODS.mcpServerIcons]: null,
+  [WS_METHODS.mcpGatewaySignInStart]: null,
+  [WS_METHODS.mcpGatewaySignInComplete]: null,
+  [WS_METHODS.mcpGatewaySignOut]: null,
   [WS_METHODS.chatGptReconnectProfile]: "provider",
   [WS_METHODS.chatGptImportProfile]: "provider",
   [WS_METHODS.chatGptHandoffSubscribe]: "provider",
@@ -255,7 +261,7 @@ const RPC_AGGREGATES = {
   [WS_METHODS.subscribeDeviceState]: "device",
   [WS_METHODS.subscribeServerConfig]: "server",
   [WS_METHODS.subscribeServerLifecycle]: "server",
-} as const satisfies Readonly<Record<WsRpcMethod, string>>;
+} as const satisfies Readonly<Record<WsRpcMethod, string | null>>;
 
 const RPC_SPAN_PREFIX = "ws.rpc";
 const DEFAULT_RPC_SPAN_ATTRIBUTES = {
@@ -276,6 +282,10 @@ export class RpcInstrumentation extends RpcMiddleware.Service<RpcInstrumentation
 
 export const rpcInstrumentationLayer = Layer.succeed(RpcInstrumentation)((effect, { rpc }) => {
   const method = rpc._tag;
+  const aggregate = RPC_AGGREGATES[method as WsRpcMethod];
+  if (aggregate === null) {
+    return effect.pipe(Effect.provideService(References.TracerEnabled, false));
+  }
   const measured = effect.pipe(
     withMetrics({ counter: rpcRequestsTotal, timer: rpcRequestDuration, attributes: { method } }),
   );
@@ -298,7 +308,7 @@ export const rpcInstrumentationLayer = Layer.succeed(RpcInstrumentation)((effect
           attributes: {
             ...DEFAULT_RPC_SPAN_ATTRIBUTES,
             "rpc.method": method,
-            "rpc.aggregate": RPC_AGGREGATES[method as WsRpcMethod],
+            "rpc.aggregate": aggregate,
           },
         }),
       ),
