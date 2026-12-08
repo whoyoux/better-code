@@ -1,11 +1,8 @@
 import {
   AuthStandardClientScopes,
   type AuthEnvironmentScope,
-  type AuthMcpClientAccess,
-  mcpApprovalCode,
   PAIRING_CODE_ALPHABET,
   PAIRING_CODE_LENGTH,
-  parseMcpApprovalCode,
   type ServerAuthBootstrapMethod,
 } from "@better-code/contracts";
 import {
@@ -182,17 +179,12 @@ export class PairingGrantStore extends Context.Service<
       readonly label?: string;
       readonly proofKeyThumbprint?: string;
       readonly purpose?: "startup";
-      /** Issues a hidden `<LEVEL>-` code that only an agent sign-in at this level can spend. */
-      readonly mcpApproval?: AuthMcpClientAccess;
     }) => Effect.Effect<IssuedBootstrapCredential, BootstrapCredentialInternalError>;
     readonly consume: (
       credential: string,
       input?: {
         readonly proofKeyThumbprint?: string;
         readonly requestedScopes?: ReadonlyArray<AuthEnvironmentScope>;
-        /** All scopes must be granted; requestedScopes only requires an overlap for OAuth. */
-        readonly requiredScopes?: ReadonlyArray<AuthEnvironmentScope>;
-        readonly allowedSubject?: string;
       },
     ) => Effect.Effect<BootstrapGrant, BootstrapCredentialError>;
   }
@@ -296,9 +288,7 @@ const make = Effect.gen(function* () {
             new PairingCredentialRandomGenerationError({ operation: "generate-id", cause }),
         ),
       );
-    const token = yield* generatePairingToken;
-    const mcpApproval = input?.mcpApproval;
-    const credential = mcpApproval ? mcpApprovalCode(mcpApproval, token) : token;
+    const credential = yield* generatePairingToken;
     const isDevStartupToken = config.devUrl !== undefined && input?.purpose === "startup";
     const ttl =
       input?.ttl ??
@@ -312,9 +302,7 @@ const make = Effect.gen(function* () {
       ...(input?.proofKeyThumbprint ? { proofKeyThumbprint: input.proofKeyThumbprint } : {}),
       expiresAt,
     };
-    const subject = mcpApproval
-      ? `${AuthPairingLinks.MCP_APPROVAL_SUBJECT_PREFIX}${mcpApproval}`
-      : (input?.subject ?? "one-time-token");
+    const subject = input?.subject ?? "one-time-token";
     yield* pairingLinks
       .create({
         id,
@@ -394,10 +382,8 @@ const make = Effect.gen(function* () {
           }
 
           if (
-            (input?.requestedScopes !== undefined &&
-              !input.requestedScopes.some((scope) => grant.scopes.includes(scope))) ||
-            (input?.requiredScopes !== undefined &&
-              !input.requiredScopes.every((scope) => grant.scopes.includes(scope)))
+            input?.requestedScopes !== undefined &&
+            !input.requestedScopes.some((scope) => grant.scopes.includes(scope))
           ) {
             return [
               {
@@ -452,7 +438,7 @@ const make = Effect.gen(function* () {
       const compactCredential = credential.replace(/[\s-]/g, "");
       const pairingCredential = PAIRING_TOKEN_PATTERN.test(compactCredential)
         ? compactCredential.toUpperCase()
-        : (parseMcpApprovalCode(credential)?.code ?? credential);
+        : credential;
 
       // Check scopes in the UPDATE so rejected requests cannot spend one-time links.
       const consumed = yield* pairingLinks
@@ -462,8 +448,6 @@ const make = Effect.gen(function* () {
           ...(input?.requestedScopes !== undefined
             ? { requestedScopes: input.requestedScopes }
             : {}),
-          ...(input?.requiredScopes !== undefined ? { requiredScopes: input.requiredScopes } : {}),
-          ...(input?.allowedSubject ? { allowedSubject: input.allowedSubject } : {}),
           consumedAt: now,
           now,
         })
@@ -509,10 +493,8 @@ const make = Effect.gen(function* () {
       }
 
       if (
-        (input?.requestedScopes !== undefined &&
-          !input.requestedScopes.some((scope) => matching.value.scopes.includes(scope))) ||
-        (input?.requiredScopes !== undefined &&
-          !input.requiredScopes.every((scope) => matching.value.scopes.includes(scope)))
+        input?.requestedScopes !== undefined &&
+        !input.requestedScopes.some((scope) => matching.value.scopes.includes(scope))
       ) {
         return yield* new BootstrapCredentialScopeNotGrantedError({});
       }

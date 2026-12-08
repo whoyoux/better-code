@@ -38,10 +38,9 @@ The environment issues its own sessions and enforces their capabilities. See
 
 ## Non-standard principals
 
-- **MCP clients (`mcp-client`) are a separate audience.** Outside agents authenticate on `/mcp` via
-  PKCE OAuth ([McpOAuth](../../apps/server/src/auth/McpOAuth.ts)), with stateless client
-  registration so unauthenticated callers cannot grow server state. Users grant read-only access or
-  a runtime-mode ceiling rather than raw scopes. Every non-`/mcp` HTTP and WebSocket route rejects
+- **MCP clients (`mcp-client`) are a separate audience.** Only `better thread` mints them: a
+  short-lived bearer session on `/mcp` that carries an access level (read-only or a runtime-mode
+  ceiling) rather than raw scopes. Every non-`/mcp` HTTP and WebSocket route rejects
   `mcp-client` sessions. Every MCP tool must statically declare its access level in
   [`McpToolAccess.ts`](../../apps/server/src/mcp/McpToolAccess.ts), and thread-only tools must still
   refuse outside callers in handlers—hiding from tool listings is only discovery. A workflow run

@@ -17,7 +17,6 @@ import * as EnvironmentAuth from "./EnvironmentAuth.ts";
 import * as ServerSecretStore from "./ServerSecretStore.ts";
 import * as SessionStore from "./SessionStore.ts";
 import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
-import { issuePairingCode } from "./pairingCode.testkit.ts";
 
 const TEST_SERVER_PORT = 13_773;
 
@@ -86,7 +85,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
         const sessions = yield* SessionStore.SessionStore;
         const token = "reusable-dev-auth-token-that-is-long-enough";
         const devExchange = yield* serverAuth.createBrowserSession(token, requestMetadata);
-        const pairing = yield* issuePairingCode(serverAuth, {
+        const pairing = yield* serverAuth.createPairingLink({
           scopes: ["orchestration:read"],
         });
         const scopedExchange = yield* serverAuth.createBrowserSession(
@@ -125,7 +124,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
         const sessions = yield* SessionStore.SessionStore;
         const token = "reusable-dev-auth-token-that-is-long-enough";
         const devExchange = yield* serverAuth.createBrowserSession(token, requestMetadata);
-        const pairing = yield* issuePairingCode(serverAuth, {
+        const pairing = yield* serverAuth.createPairingLink({
           scopes: ["orchestration:read"],
         });
         const scopedExchange = yield* serverAuth.createBrowserSession(
@@ -315,16 +314,18 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
         const key = makeDpopKey();
         const other = makeDpopKey();
         const pair = (proofKeyThumbprint?: string) =>
-          issuePairingCode(serverAuth, { scopes: ["orchestration:read"] }).pipe(
-            Effect.flatMap((pairing) =>
-              serverAuth.exchangeBootstrapCredentialForAccessToken(
-                pairing.credential,
-                undefined,
-                requestMetadata,
-                proofKeyThumbprint ? { proofKeyThumbprint } : undefined,
+          serverAuth
+            .createPairingLink({ scopes: ["orchestration:read"] })
+            .pipe(
+              Effect.flatMap((pairing) =>
+                serverAuth.exchangeBootstrapCredentialForAccessToken(
+                  pairing.credential,
+                  undefined,
+                  requestMetadata,
+                  proofKeyThumbprint ? { proofKeyThumbprint } : undefined,
+                ),
               ),
-            ),
-          );
+            );
         const sessionExpiry = (sessionId: string) =>
           serverAuth
             .listClientSessions(admin.sessionId)
@@ -401,7 +402,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
     it.effect("preserves pairing grants after rejecting scopes they do not grant", () =>
       Effect.gen(function* () {
         const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
-        const pairingCredential = yield* issuePairingCode(serverAuth, {
+        const pairingCredential = yield* serverAuth.createPairingLink({
           scopes: ["orchestration:read", "orchestration:operate"],
         });
 
@@ -447,7 +448,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
     ])("inherits a constrained pairing grant when token exchange $label", ({ requestedScopes }) =>
       Effect.gen(function* () {
         const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
-        const pairingCredential = yield* issuePairingCode(serverAuth, {
+        const pairingCredential = yield* serverAuth.createPairingLink({
           scopes: ["orchestration:read"],
         });
 
@@ -459,35 +460,6 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
 
         expect(token.scope).toBe("orchestration:read");
       }).pipe(Effect.provide(layerEnvironmentAuth())),
-    );
-
-    it.effect(
-      "preserves a rejected MCP pairing code for exactly one concurrent lower-access retry",
-      () =>
-        Effect.gen(function* () {
-          const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
-          const pairing = yield* issuePairingCode(serverAuth, {
-            scopes: ["orchestration:read"],
-          });
-
-          const rejected = yield* Effect.flip(
-            serverAuth.consumeMcpApprovalCode(pairing.credential, "full-access"),
-          );
-          expect(rejected).toMatchObject({
-            _tag: "ServerAuthMcpApprovalCodeError",
-            reason: "insufficient_scope",
-          });
-
-          const retry = Effect.result(
-            serverAuth.consumeMcpApprovalCode(pairing.credential, "read-only"),
-          );
-          const results = yield* Effect.all([retry, retry], { concurrency: "unbounded" });
-
-          expect(results.filter((result) => result._tag === "Success")).toHaveLength(1);
-          expect(results.filter((result) => result._tag === "Failure")).toMatchObject([
-            { failure: { _tag: "ServerAuthMcpApprovalCodeError", reason: "unknown_or_used" } },
-          ]);
-        }).pipe(Effect.provide(layerEnvironmentAuth())),
     );
 
     it.effect("narrows seeded desktop grants to the requested scopes", () =>
@@ -523,7 +495,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
         const staleSessions = yield* Effect.forEach([1, 2, 3], () =>
           sessions.issue({ subject: "desktop-bootstrap", method: "bearer-access-token" }),
         );
-        const pairing = yield* issuePairingCode(serverAuth);
+        const pairing = yield* serverAuth.createPairingLink();
         const paired = yield* serverAuth.exchangeBootstrapCredentialForAccessToken(
           pairing.credential,
           undefined,
@@ -597,7 +569,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
       Effect.gen(function* () {
         const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
         const sessions = yield* SessionStore.SessionStore;
-        const pairing = yield* issuePairingCode(serverAuth);
+        const pairing = yield* serverAuth.createPairingLink();
         const exchanged = yield* serverAuth.createBrowserSession(
           pairing.credential,
           requestMetadata,
@@ -640,7 +612,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
       Effect.gen(function* () {
         const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
         const sessions = yield* SessionStore.SessionStore;
-        const pairing = yield* issuePairingCode(serverAuth);
+        const pairing = yield* serverAuth.createPairingLink();
         const exchanged = yield* serverAuth.createBrowserSession(
           pairing.credential,
           requestMetadata,

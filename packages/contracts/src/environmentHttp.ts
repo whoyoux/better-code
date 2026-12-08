@@ -13,20 +13,6 @@ import {
   AuthAccessTokenResult,
   AuthBrowserSessionRequest,
   AuthBrowserSessionResult,
-  AuthMcpApprovalDecisionRequest,
-  AuthMcpApprovalDetails,
-  AuthMcpApprovalError,
-  AuthMcpApprovalRedirect,
-  AuthMcpAuthorizationRequest,
-  AuthMcpAuthorizationServerMetadata,
-  AuthMcpClientRegistration,
-  AuthMcpProtectedResourceMetadata,
-  AuthMcpRegisteredClient,
-  AuthMcpRegistrationError,
-  AuthMcpTokenError,
-  AuthMcpRevokeRequest,
-  AuthMcpTokenRequest,
-  AuthMcpTokenResult,
   AuthRevokeClientSessionInput,
   AuthEnvironmentScope,
   AuthTokenExchangeRequest,
@@ -436,60 +422,6 @@ class EnvironmentAuthHttpApi extends HttpApiGroup.make("auth")
     }).middleware(EnvironmentAuthenticatedAuth),
   ) {}
 
-class EnvironmentMcpOAuthHttpApi extends HttpApiGroup.make("mcpOAuth")
-  .add(
-    HttpApiEndpoint.get("protectedResource", "/.well-known/oauth-protected-resource", {
-      success: AuthMcpProtectedResourceMetadata,
-    }),
-  )
-  .add(
-    HttpApiEndpoint.get("mcpProtectedResource", "/.well-known/oauth-protected-resource/mcp", {
-      success: AuthMcpProtectedResourceMetadata,
-    }),
-  )
-  .add(
-    HttpApiEndpoint.get("authorizationServer", "/.well-known/oauth-authorization-server", {
-      success: AuthMcpAuthorizationServerMetadata,
-    }),
-  )
-  .add(
-    HttpApiEndpoint.post("register", "/oauth/mcp/register", {
-      payload: AuthMcpClientRegistration,
-      success: AuthMcpRegisteredClient,
-      error: AuthMcpRegistrationError,
-    }),
-  )
-  .add(HttpApiEndpoint.get("authorize", "/oauth/mcp/authorize"))
-  .add(
-    HttpApiEndpoint.post("approval", "/oauth/mcp/approval", {
-      headers: OptionalBearerHeaders,
-      payload: AuthMcpAuthorizationRequest,
-      success: [AuthMcpApprovalDetails, AuthMcpApprovalRedirect],
-      error: AuthMcpApprovalError,
-    }),
-  )
-  .add(
-    HttpApiEndpoint.post("decision", "/oauth/mcp/decision", {
-      headers: OptionalBearerHeaders,
-      payload: AuthMcpApprovalDecisionRequest,
-      success: AuthMcpApprovalRedirect,
-      error: AuthMcpApprovalError,
-    }),
-  )
-  .add(
-    HttpApiEndpoint.post("token", "/oauth/mcp/token", {
-      payload: AuthMcpTokenRequest,
-      success: AuthMcpTokenResult,
-      error: AuthMcpTokenError,
-    }),
-  )
-  .add(
-    HttpApiEndpoint.post("revoke", "/oauth/mcp/revoke", {
-      payload: AuthMcpRevokeRequest,
-      success: HttpApiSchema.Empty(200),
-    }),
-  ) {}
-
 const EnvironmentOrchestrationThreadSnapshotParams = Schema.Struct({
   threadId: ThreadId,
 });
@@ -764,7 +696,6 @@ export class EnvironmentVoiceHttpApi extends HttpApiGroup.make("voice")
 export class EnvironmentHttpApi extends HttpApi.make("environment")
   .add(EnvironmentMetadataHttpApi)
   .add(EnvironmentAuthHttpApi)
-  .add(EnvironmentMcpOAuthHttpApi)
   .add(EnvironmentOrchestrationHttpApi)
   .add(EnvironmentPullRequestsHttpApi)
   .add(EnvironmentProjectsHttpApi)

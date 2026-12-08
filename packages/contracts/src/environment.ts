@@ -153,10 +153,8 @@ export const ExecutionEnvironmentCapabilities = Schema.Struct({
   commandOutputStreaming: Schema.optionalKey(Schema.Boolean),
   /** Hosts headless Chromium tabs streamed over /api/preview-stream for clients without a local runtime. */
   serverBrowser: Schema.optionalKey(Schema.Boolean),
-  /** Server's `/mcp` narrows an OAuth client's modes from `Better-Mode-Limit`. */
+  /** Server's `/mcp` narrows an MCP client's modes from `Better-Mode-Limit`. */
   mcpModeLimitHeader: Schema.optionalKey(Schema.Boolean),
-  /** Mints pairing codes that approve one agent sign-in at a set level (`AUTO-…`). */
-  mcpApprovalCodes: Schema.optionalKey(Schema.Boolean),
   /** Server answers server.prepareTriage. */
   triage: Schema.optionalKey(Schema.Boolean),
   /** Server accepts `{ type: "once" }` scheduled tasks; older servers reject them on save. */

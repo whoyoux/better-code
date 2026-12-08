@@ -16,9 +16,6 @@ import {
   PersistenceSqlError,
 } from "./Errors.ts";
 
-/** These subjects are reserved for one kind and level of MCP authorization. */
-export const MCP_APPROVAL_SUBJECT_PREFIX = "mcp-approval:";
-
 export const AuthPairingLinkRecord = Schema.Struct({
   id: Schema.String,
   credential: Schema.String,
@@ -51,9 +48,6 @@ export const ConsumeAuthPairingLinkInput = Schema.Struct({
   credential: Schema.String,
   proofKeyThumbprint: Schema.NullOr(Schema.String),
   requestedScopes: Schema.optionalKey(AuthEnvironmentScopes),
-  requiredScopes: Schema.optionalKey(AuthEnvironmentScopes),
-  /** Allow a purpose-bound code only when its subject matches the request. */
-  allowedSubject: Schema.optionalKey(Schema.String),
   consumedAt: Schema.DateTimeUtcFromString,
   now: Schema.DateTimeUtcFromString,
 });
@@ -83,7 +77,7 @@ export type GetActiveAuthPairingLinkByIdInput = typeof GetActiveAuthPairingLinkB
 
 /**
  * Unspent links bound to `proofKeyThumbprint`, or with `keepProofKeyThumbprint` every other bound
- * one. `includeUnbound` adds the links no key is bound to: pairing and approval codes.
+ * one. `includeUnbound` adds the links no key is bound to: pairing codes.
  */
 export const RevokeUnspentByProofKeyInput = Schema.Struct({
   proofKeyThumbprint: Schema.NullOr(Schema.String),
@@ -191,15 +185,7 @@ export const make = Effect.gen(function* () {
   const consumeAvailablePairingLinkRow = SqlSchema.findOneOption({
     Request: ConsumeAuthPairingLinkInput,
     Result: AuthPairingLinkRawDbRow,
-    execute: ({
-      credential,
-      proofKeyThumbprint,
-      requestedScopes,
-      requiredScopes,
-      allowedSubject,
-      consumedAt,
-      now,
-    }) =>
+    execute: ({ credential, proofKeyThumbprint, requestedScopes, consumedAt, now }) =>
       sql`
         UPDATE auth_pairing_links
         SET consumed_at = ${consumedAt}
@@ -207,10 +193,6 @@ export const make = Effect.gen(function* () {
           AND revoked_at IS NULL
           AND consumed_at IS NULL
           AND expires_at > ${now}
-          AND (
-            subject NOT LIKE ${`${MCP_APPROVAL_SUBJECT_PREFIX}%`}
-            OR subject = ${allowedSubject ?? null}
-          )
           AND (
             proof_key_thumbprint IS NULL
             OR proof_key_thumbprint = ${proofKeyThumbprint}
@@ -222,13 +204,6 @@ export const make = Effect.gen(function* () {
               SELECT value FROM json_each(auth_pairing_links.scopes)
             )
           ))
-          AND NOT EXISTS (
-            SELECT 1
-            FROM json_each(${JSON.stringify(requiredScopes ?? [])}) AS required
-            WHERE required.value NOT IN (
-              SELECT value FROM json_each(auth_pairing_links.scopes)
-            )
-          )
         RETURNING
           id AS "id",
           credential AS "credential",

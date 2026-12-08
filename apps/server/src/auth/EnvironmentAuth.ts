@@ -46,7 +46,6 @@ import { verifyRequestDpopProof } from "./dpop.ts";
 import { DESKTOP_RENDERER_ORIGINS } from "../httpCors.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
-import { MCP_APPROVAL_SUBJECT_PREFIX } from "../persistence/AuthPairingLinks.ts";
 import { requestUrl } from "../requestUrl.ts";
 
 const DEFAULT_SESSION_SUBJECT = "cli-issued-session";
@@ -311,19 +310,6 @@ export const serverAuthInvalidRequestReason = (
 ): "invalid_scope" | "scope_not_granted" =>
   error._tag === "ServerAuthInvalidScopeError" ? "invalid_scope" : "scope_not_granted";
 
-export class ServerAuthMcpApprovalCodeError extends Schema.TaggedError<ServerAuthMcpApprovalCodeError>()(
-  "ServerAuthMcpApprovalCodeError",
-  { reason: Schema.Literals(["unknown_or_used", "not_a_pairing_code", "insufficient_scope"]) },
-) {
-  override get message(): string {
-    return this.reason === "insufficient_scope"
-      ? "That pairing code cannot grant this access. It has not been used, so choose an access level it grants, or create a code with the standard scopes."
-      : this.reason === "not_a_pairing_code"
-        ? "That is not a one-time pairing code."
-        : "That pairing code is unknown, expired, or already used.";
-  }
-}
-
 export class ServerAuthForbiddenOperationError extends Schema.TaggedError<ServerAuthForbiddenOperationError>()(
   "ServerAuthForbiddenOperationError",
   {},
@@ -379,7 +365,6 @@ export class EnvironmentAuth extends Context.Service<
       readonly subject?: string;
       readonly proofKeyThumbprint?: string;
       readonly purpose?: "startup";
-      readonly mcpApproval?: AuthMcpClientAccess;
     }) => Effect.Effect<IssuedPairingLink, ServerAuthInternalError>;
     readonly issueStartupPairingCredential: () => Effect.Effect<
       AuthPairingCredentialResult,
@@ -426,21 +411,10 @@ export class EnvironmentAuth extends Context.Service<
     readonly authenticateMcpClient: (
       request: HttpServerRequest.HttpServerRequest,
     ) => Effect.Effect<McpClientSession, ServerAuthCredentialError | ServerAuthInternalError>;
-    /** Ends the MCP client session `token` belongs to. False when it is no live MCP client token. */
-    readonly revokeMcpClientToken: (
-      token: string,
-    ) => Effect.Effect<boolean, ServerAuthInternalError>;
-    /** How many times "revoke all others" has run since this server started. */
-    readonly otherSessionRevocationCount: Effect.Effect<number>;
     readonly issueMcpClientSession: (input: {
       readonly label: string;
       readonly access: AuthMcpClientAccess;
       readonly client: AuthClientMetadata;
-      /**
-       * `otherSessionRevocationCount` read before the sign-in was approved. The session is
-       * refused when "revoke all others" has run since.
-       */
-      readonly approvedAtRevocationCount?: number;
     }) => Effect.Effect<
       {
         readonly sessionId: AuthSessionId;
@@ -448,17 +422,6 @@ export class EnvironmentAuth extends Context.Service<
         readonly expiresAt: DateTime.DateTime;
       },
       ServerAuthInvalidCredentialError | ServerAuthInternalError
-    >;
-    /**
-     * Spends a code covering all granted scopes and returns the level it approves. A level-bound
-     * code must name `access`. Rejects desktop grants and leaves refused codes unspent.
-     */
-    readonly consumeMcpApprovalCode: (
-      code: string,
-      access: AuthMcpClientAccess,
-    ) => Effect.Effect<
-      AuthMcpClientAccess,
-      ServerAuthMcpApprovalCodeError | ServerAuthInternalError
     >;
   }
 >()("better-code/auth/EnvironmentAuth") {}
@@ -833,8 +796,6 @@ export const make = Effect.gen(function* () {
     input?: {
       readonly proofKeyThumbprint?: string;
       readonly requestedScopes?: ReadonlyArray<AuthEnvironmentScope>;
-      readonly requiredScopes?: ReadonlyArray<AuthEnvironmentScope>;
-      readonly allowedSubject?: string;
     },
   ): Effect.Effect<
     ResolvedBootstrapGrant,
@@ -853,12 +814,6 @@ export const make = Effect.gen(function* () {
     }
     return sessions.verify(credential).pipe(
       mapSessionVerificationErrors,
-      Effect.filterOrFail(
-        (session) =>
-          input?.requiredScopes === undefined ||
-          input.requiredScopes.every((scope) => session.scopes.includes(scope)),
-        () => new ServerAuthScopeNotGrantedError({}),
-      ),
       Effect.map(
         (session) =>
           ({
@@ -985,7 +940,6 @@ export const make = Effect.gen(function* () {
         ...(input?.label ? { label: input.label } : {}),
         ...(input?.proofKeyThumbprint ? { proofKeyThumbprint: input.proofKeyThumbprint } : {}),
         ...(input?.purpose ? { purpose: input.purpose } : {}),
-        ...(input?.mcpApproval ? { mcpApproval: input.mcpApproval } : {}),
       });
       return {
         id: issued.id,
@@ -1218,26 +1172,8 @@ export const make = Effect.gen(function* () {
     );
   };
 
-  const revokeMcpClientToken: EnvironmentAuth["Service"]["revokeMcpClientToken"] = Effect.fn(
-    "EnvironmentAuth.revokeMcpClientToken",
-  )(function* (token) {
-    const session = yield* sessions.verify(token).pipe(
-      Effect.asSome,
-      Effect.catchIf(SessionStore.isSessionCredentialInvalidError, () => Effect.succeedNone),
-      Effect.mapError((cause) => new ServerAuthSessionCredentialValidationError({ cause })),
-    );
-    if (
-      Option.isNone(session) ||
-      session.value.subject !== MCP_CLIENT_SUBJECT ||
-      session.value.method !== "bearer-access-token"
-    ) {
-      return false;
-    }
-    return yield* revokeSession(session.value.sessionId);
-  });
-
-  const issueMcpClientSession: EnvironmentAuth["Service"]["issueMcpClientSession"] = (input) => {
-    const issue = sessions
+  const issueMcpClientSession: EnvironmentAuth["Service"]["issueMcpClientSession"] = (input) =>
+    sessions
       .issue({
         subject: MCP_CLIENT_SUBJECT,
         method: "bearer-access-token",
@@ -1253,35 +1189,8 @@ export const make = Effect.gen(function* () {
           expiresAt: issued.expiresAt,
         })),
         Effect.mapError((cause) => new ServerAuthSessionTokenIssueError({ cause })),
+        Effect.withSpan("EnvironmentAuth.issueMcpClientSession"),
       );
-    return (
-      input.approvedAtRevocationCount === undefined
-        ? issue
-        : issueUnlessOthersRevokedSince(input.approvedAtRevocationCount, issue)
-    ).pipe(Effect.withSpan("EnvironmentAuth.issueMcpClientSession"));
-  };
-
-  const consumeMcpApprovalCode: EnvironmentAuth["Service"]["consumeMcpApprovalCode"] = (
-    code,
-    access,
-  ) =>
-    resolveBootstrapGrant(code.trim(), {
-      requiredScopes: mcpClientScopes(access),
-      allowedSubject: `${MCP_APPROVAL_SUBJECT_PREFIX}${access}`,
-    }).pipe(
-      Effect.catchTags({
-        ServerAuthInvalidCredentialError: () =>
-          Effect.fail(new ServerAuthMcpApprovalCodeError({ reason: "unknown_or_used" })),
-        ServerAuthScopeNotGrantedError: () =>
-          Effect.fail(new ServerAuthMcpApprovalCodeError({ reason: "insufficient_scope" })),
-      }),
-      Effect.flatMap((grant) =>
-        grant.method !== "one-time-token" && grant.method !== "reusable-dev-token"
-          ? Effect.fail(new ServerAuthMcpApprovalCodeError({ reason: "not_a_pairing_code" }))
-          : Effect.succeed(mcpApprovalLevel(grant.subject) ?? access),
-      ),
-      Effect.withSpan("EnvironmentAuth.consumeMcpApprovalCode"),
-    );
 
   return EnvironmentAuth.of({
     getDescriptor: Effect.fn("EnvironmentAuth.getDescriptor")(function () {
@@ -1304,22 +1213,9 @@ export const make = Effect.gen(function* () {
     issueWebSocketTicket,
     issueStartupPairingUrl,
     authenticateMcpClient,
-    revokeMcpClientToken,
-    otherSessionRevocationCount: Ref.get(otherSessionRevocations),
     issueMcpClientSession,
-    consumeMcpApprovalCode,
   });
 });
-
-const isMcpClientAccess = Schema.is(AuthMcpClientAccess);
-
-/** The level an approval code's subject names, or undefined for any other code. */
-const mcpApprovalLevel = (subject: string): AuthMcpClientAccess | undefined => {
-  const level = subject.startsWith(MCP_APPROVAL_SUBJECT_PREFIX)
-    ? subject.slice(MCP_APPROVAL_SUBJECT_PREFIX.length)
-    : undefined;
-  return isMcpClientAccess(level) ? level : undefined;
-};
 
 export const layer = Layer.effect(EnvironmentAuth, make).pipe(
   Layer.provideMerge(PairingGrantStore.layer),
