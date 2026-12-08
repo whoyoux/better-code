@@ -529,7 +529,7 @@ describe("LinearIssueTracker", () => {
       const updates: Array<unknown> = [];
       const { tracker } = fakeLinear({
         BetterViewer: () => ({
-          viewer: JULIUS,
+          viewer: JORDAN,
           organization: { urlKey: "acme" },
           teams: { nodes: [] },
         }),

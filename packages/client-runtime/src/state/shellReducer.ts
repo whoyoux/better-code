@@ -121,7 +121,7 @@ export function mergeShellSnapshotProjects(
   return { ...next, projects: unchanged ? previous.projects : projects };
 }
 
-export function applyShellStreamThreadPatch(
+function applyShellStreamThreadPatch(
   existing: OrchestrationV2ThreadShell,
   patch: OrchestrationV2ThreadShellPatch,
 ): OrchestrationV2ThreadShell {
