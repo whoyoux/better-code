@@ -1,10 +1,9 @@
 # Welcome page
 
-The Welcome page runs on a fresh local installation to help you verify an agent, optionally import existing projects and conversations, and connect the mobile app. Only one ready agent is required to start.
+The Welcome page runs on a fresh local installation to help you verify an agent and optionally import existing projects and conversations. Only one ready agent is required to start.
 
 - Reopen it anytime from **Settings → About → Welcome page → Open**.
-- To import more projects later, open **Settings → Projects → Import projects and their threads**. It scans the environment shown there and opens the full project list; pick another environment in Settings to import from it.
-- Hosted `app.bettercode.invalid` skips this page and prompts you to sign in to Better Connect and run `better connect` on your computer instead.
+- To import more projects later, open **Settings → Projects → Import projects and their threads**. It scans the environment shown there and opens the full project list.
 
 ## Agents
 
@@ -17,10 +16,6 @@ Better Code lists detected agents first (ready ones on top), followed by **Add m
 - **Desktop CLI**: Click **Add to PATH** if the `better` command isn't yet on your shell `PATH`.
 
 Click **Start** once at least one agent is ready, or **Start without an agent** to enter the app immediately (checked projects still import).
-
-## Phone
-
-Select **Set up** to scan the QR code for iOS or Android, then sign in to Better Connect on both devices. If Better Connect is unavailable or disabled by policy, pair with a code from **Settings → Sharing & access**.
 
 ## Projects and conversation import
 

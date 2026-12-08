@@ -1,9 +1,7 @@
 # Environment authentication
 
-The environment issues its own sessions and enforces their capabilities. Cloud identity and relay
-credentials belong to a separate trust boundary, described in Better Connect. A relay
-token is never an environment login. See [SECURITY.md](../../SECURITY.md) for the overall threat
-model.
+The environment issues its own sessions and enforces their capabilities. See
+[SECURITY.md](../../SECURITY.md) for the overall threat model.
 
 ## Scoped sessions and delegation
 
@@ -11,20 +9,17 @@ model.
   narrow a grant, never widen it. Client labels and device metadata have no authorization role.
 - **`access:write` hands out what the session holds and revokes anything.** Every route that
   returns a credential to the caller requires `access:write` and every scope that credential
-  carries: a pairing link, an MCP sign-in approval, a link code from a linked environment, and a
-  guest link (which reads a thread). Revoking is not capped by the caller's scopes. Admitting a
-  Better Connect device is not delegation; see Better Connect.
+  carries: a pairing link and an MCP sign-in approval. Revoking is not capped by the caller's scopes.
 - **Why the default grant includes management scopes.** `terminal:operate` and
   `orchestration:operate` already grant OS-user execution (which can invoke `better auth session issue`),
-  so withholding access or relay management from the default grant would not be a real boundary.
+  so withholding access management from the default grant would not be a real boundary.
   Narrower clients receive explicit scopes.
 - **No recoverable secrets in read models.** Only the creation response returns a raw pairing
   credential; access listings expose metadata only.
 - **DPoP binding.** Browser cookies, bearer tokens, and DPoP tokens share the scoped session model.
   DPoP binds tokens to a client proof key; an invalid proof must fail rather than fall back to
-  bearer auth. Plain paired DPoP sessions renew in place so live sockets and Sharing & access rows
-  stay stable; Better Connect, CLI, and desktop sessions never self-renew so revoking/unlinking cuts
-  them off.
+  bearer auth. Plain paired DPoP sessions renew in place so live sockets and access rows stay
+  stable; CLI and desktop sessions never self-renew so revoking cuts them off.
 - **WebSocket tickets and per-RPC authorization.** Bearer and DPoP clients mint short-lived tickets
   over authenticated HTTP so long-lived tokens never appear in socket URLs. DPoP RPC tickets stay
   proof-key bound at upgrade. A successful handshake grants no extra authority: every RPC declares
@@ -43,22 +38,16 @@ model.
 
 ## Non-standard principals
 
-- **Guest links are not sessions.** [GuestShareService](../../apps/server/src/guest/GuestShareService.ts)
-  issues HMAC tokens bound to one share in the thread projection—never `SessionStore` rows—so no
-  RPC, WebSocket, or MCP route can accept one. Closing, replacing, or archiving the share revokes
-  every token. Guest routes also require Better Connect to still serve the link's hostname (never rely
-  on the request `Host` header alone).
 - **MCP clients (`mcp-client`) are a separate audience.** Outside agents authenticate on `/mcp` via
   PKCE OAuth ([McpOAuth](../../apps/server/src/auth/McpOAuth.ts)), with stateless client
   registration so unauthenticated callers cannot grow server state. Users grant read-only access or
   a runtime-mode ceiling rather than raw scopes. Every non-`/mcp` HTTP and WebSocket route rejects
-  `mcp-client` sessions (except the read-only thread relay and client-pairing routes restricted to
-  peer links). Every MCP tool must statically declare its access level in
+  `mcp-client` sessions. Every MCP tool must statically declare its access level in
   [`McpToolAccess.ts`](../../apps/server/src/mcp/McpToolAccess.ts), and thread-only tools must still
   refuse outside callers in handlers—hiding from tool listings is only discovery. A workflow run
   picks its own modes, so only a caller at the broadest mode a thread may run in here (full access,
-  or an administrator's ceiling below it) can start or change runs, change what workflows store, or
-  read webhook paths. Narrower callers can still read runs.
+  or an administrator's ceiling below it) can start or change runs, or change what workflows store. Narrower
+  callers can still read runs.
 - **A project's worktree layout commands run only as a person approved them.** The commands come
   from the project folder's `bettercode.json` and run as the server's OS user, so each runs only after a
   client session holding `terminal:operate` approved its exact text for that project.
@@ -126,11 +115,6 @@ model.
   there is and is taken as the person's answer.
   What those files go on to run, such as a package script or a file they source, is not part of
   the digest, so an approval is for the named files and not for everything the push executes.
-- **Peer-link client pairing.** Only a full-access peer link may mint a one-time client pairing on
-  the linked environment (since full-access agents can already run `better auth pairing create`). The
-  linked side enforces this itself, and the operation stays a human-triggered RPC/HTTP route rather
-  than an MCP tool. The same route mints a code that links another environment at a chosen access
-  level, and the linking side's RPC requires the caller to hold that level's scopes.
 
 ### Reusable dev credential
 

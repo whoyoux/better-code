@@ -1,6 +1,6 @@
 # Install Better Code
 
-Better Code runs coding agents on your computer (or server) and lets you control them from the desktop app, web app, or mobile app. Install Better Code on the machine where your agents will run first.
+Better Code runs coding agents on your computer (or server) and lets you control them from the desktop app or web app. Install Better Code on the machine where your agents will run first.
 
 ## Requirements
 
@@ -22,15 +22,13 @@ irm https://raw.githubusercontent.com/whoyoux/better-code/main/scripts/install.p
 
 Set `BETTERCODE_CHANNEL=nightly` for nightly builds or `BETTERCODE_VERSION=<ver>` to pin a version. To try once without installing, run `npx better@latest` (requires Node.js; always runs the latest stable release).
 
-| Task                          | Command                                                                     |
-| ----------------------------- | --------------------------------------------------------------------------- |
-| Start server and open web app | `better` (or `better ./my-project`)                                         |
-| Start server without browser  | `better serve`                                                              |
-| Set up remote access          | `better up` ([Remote access](./remote-access.md))                           |
-| Run in the background         | `better service install` ([Background service](./background-service.md))    |
-| Update                        | `better update`                                                             |
-| Reclaim database space        | `better doctor` ([Details](./background-service.md#reclaim-database-space)) |
-| Uninstall                     | `better uninstall`                                                          |
+| Task                          | Command                             |
+| ----------------------------- | ----------------------------------- |
+| Start server and open web app | `better` (or `better ./my-project`) |
+| Start server without browser  | `better serve`                      |
+| Update                        | `better update`                     |
+| Reclaim database space        | `better doctor`                     |
+| Uninstall                     | `better uninstall`                  |
 
 If `better` reports a server is already running, connect with `better pair` or pass a separate `--base-dir`. Run `better --help` for all commands.
 
@@ -69,13 +67,6 @@ The desktop app bundles `better` and sets it up on first launch (manage anytime 
 
 Select a WSL distro in **Settings → Sharing & access** to run agents and projects inside WSL (install provider CLIs inside that distro). Better Code manages its own server runtime inside WSL automatically.
 
-## Mobile app
-
-Install from the [App Store](https://apps.apple.com/us/app/better-code-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=dev.whxx.bettercode) (QR codes are also in **Settings → About → Mobile app**). The mobile app connects to a server on another machine via [remote access](./remote-access.md).
-
-- Store builds work with both Stable and Nightly servers. Optional Android beta APKs are under [Android beta releases](https://github.com/whoyoux/better-code/releases?q=android-beta-).
-- If the mobile app crashes on launch, open **Settings → Diagnostics** on the next launch to copy recent startup crash reports.
-
 ## Providers
 
 Open **Settings → Providers** (web or desktop), select the environment, and enable the providers you use. Installation and sign-in always happen on the **environment's machine**.
@@ -99,7 +90,7 @@ Open **Settings → Providers** (web or desktop), select the environment, and en
 
 ### Provider check timeouts
 
-If a working CLI times out during Better Code's readiness check, increase its probe deadline (in milliseconds) in the server's environment (or systemd override / `service.env`) and restart:
+If a working CLI times out during Better Code's readiness check, increase its probe deadline (in milliseconds) in the server's environment and restart:
 
 ```bash
 BETTERCODE_CODEX_PROBE_TIMEOUT_MS=60000 BETTERCODE_CLAUDE_PROBE_TIMEOUT_MS=60000 better serve
@@ -123,5 +114,4 @@ BETTERCODE_CODEX_PROBE_TIMEOUT_MS=60000 BETTERCODE_CLAUDE_PROBE_TIMEOUT_MS=60000
 - [User guide index](./README.md): overview of how Better Code works.
 - [Working with threads](./thread-sidebar.md): start tasks and organize parallel work.
 - [Permission modes](./permission-modes.md): control when agents ask before acting.
-- [Remote access](./remote-access.md): connect from another device.
 - [Updating Better Code](./updating.md): keep apps, servers, and providers up to date.

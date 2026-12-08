@@ -1,6 +1,6 @@
 # Managed policy
 
-A managed policy lets an administrator set defaults, lock settings, and restrict capabilities (such as maximum permission mode, allowed providers, or remote access) for every user on a machine. The Better Code server enforces the policy for all connected clients (desktop, web, and mobile).
+A managed policy lets an administrator set defaults, lock settings, and restrict capabilities (such as maximum permission mode, allowed providers) for every user on a machine. The Better Code server enforces the policy for all connected clients (desktop, web, and mobile).
 
 ## Roll out a policy
 
@@ -23,7 +23,6 @@ A managed policy lets an administrator set defaults, lock settings, and restrict
   },
   "limits": {
     "maxRuntimeMode": "auto-accept-edits",
-    "clients": ["desktop", "local-browser"],
     "telemetry": false
   }
 }
@@ -73,11 +72,7 @@ Key constraints:
   "organization": "Example Corp",
   "limits": {
     "maxRuntimeMode": "auto-accept-edits",
-    "clients": ["desktop"],
-    "connect": false,
-    "webhookTasks": false,
     "browserCookieImport": false,
-    "previewTunnel": false,
     "worktreeLayoutCommands": false,
     "telemetry": false,
     "providers": {
@@ -100,20 +95,11 @@ Key constraints:
 
 When `maxRuntimeMode` is set, users cannot modify provider launch settings (`binaryPath`, `launchArgs`, config home, or env vars)—pin required values (including absolute `binaryPath`s so user `PATH` entries can't shadow them) in `providers.instances`. Leave `acpRegistry` out of `allowedDrivers` if you don't want users adding arbitrary ACP Registry agents.
 
-### Clients and Better Connect
-
-`clients` allows any subset of `desktop`, `local-browser`, and `remote` (keep `desktop` on desktop machines).
-
-- Omitting `remote` restricts the server to loopback, revokes paired devices, disables LAN/Tailscale Serve/Better Connect, and refuses startup if a Tailscale Serve route still forwards to Better Code (or if a legacy service has LAN enabled—run `better up --no-lan`).
-- Set `"connect": false` to disable Better Connect while allowing LAN/Tailscale remote access.
-
 ### Other capabilities
 
-- `webhookTasks: false`: Disables scheduled-task and workflow webhooks.
 - `browserCookieImport: false`: Disables importing cookies from other browsers.
-- `previewTunnel: false`: Disables remote `localhost` tunneling and port forwarding (streams tabs instead).
 - `worktreeLayoutCommands: false`: Disables `bettercode.json` `worktreeLayout` `create`/`remove` commands.
-- `telemetry: false`: Disables product usage data and relay tracing for the server, desktop app, and server-opened browsers (does not control `app.bettercode.invalid` or mobile).
+- `telemetry: false`: Disables product usage data for the server, desktop app, and server-opened browsers.
 
 ### Providers
 

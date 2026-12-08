@@ -42,7 +42,6 @@ With `origin` on the mirror, use `src` instead of `gh`. PRs into `main` still me
 - Pass flags directly after the task name (e.g. `vp run dev --home-dir /tmp/bettercode-dev`, `--browser`).
 - **State and ports:** Linked worktrees default to `<worktree>/.bettercode/userdata` (outranking `BETTERCODE_HOME`) and seed on first start from a read-only snapshot of `~/.bettercode/userdata/statev2.sqlite` when it is at most 500 MiB (`--no-seed` or `BETTERCODE_DEV_SEED=0` skips; `vp run migrate-dev-db` refreshes manually). Plain clones and the main checkout default to `~/.bettercode/dev`. Never point a dev server at `~/.bettercode/userdata`. Read actual ports from `[dev-runner]` output (`BETTERCODE_PORT_OFFSET` / `BETTERCODE_DEV_INSTANCE` override).
 - **Resource monitor:** First start builds `native/resource-monitor` via Cargo when missing; without Rust, dev starts without process telemetry.
-- **Sharing:** `vp run dev --share` exposes the web port over Tailscale and prints a pairing URL. Add `--built` to serve `apps/web/dist` via `vp build --watch` (no HMR, faster over slow links). Never set `VITE_HTTP_URL` or `VITE_WS_URL` in dev—Vite proxies `/api` and `/ws` single-origin.
 - **Startup profiling:** `vp run profile:startup` captures the first 20 s of Node processes under `.bettercode/startup-profiles/<timestamp>`.
 
 ### Replay provider
@@ -58,12 +57,12 @@ openssl rand -hex 32
 # Add to .env: BETTERCODE_DEV_AUTH_TOKEN=<value>
 ```
 
-Restart `vp run dev --share` and open its printed pairing URL once per browser profile. Never commit or publish the token or startup URLs. Desktop and non-dev servers ignore it; see [environment auth](../internals/04_environment-auth.md#reusable-dev-credential).
+Restart `vp run dev` and open its printed pairing URL once per browser profile. Never commit or publish the token or startup URLs. Desktop and non-dev servers ignore it; see [environment auth](../internals/04_environment-auth.md#reusable-dev-credential).
 
 ## Checks
 
 - `vp run check:changed` — CI's fast checks for your branch (format, lint, knip, affected typechecks, nearby tests, and React Compiler coverage).
-- Focused iteration: `vp test run <files>`, `vp lint <files>`, `vp run --filter <pkg> typecheck`, `vp run knip:check`, `vp run lint:mobile`.
+- Focused iteration: `vp test run <files>`, `vp lint <files>`, `vp run --filter <pkg> typecheck`, `vp run knip:check`.
 - `apps/web` uses real Chromium (`*.browser.test.{ts,tsx}`) for DOM/React tests (no jsdom) and Node for `*.test.ts`.
 - Typechecking uses `effect-tsgo tsrs --noEmit` (`@effect/tsgo`), not `typescript` (except `apps/marketing` for Astro). On Windows, open the workspace through WSL for VS Code's `.vscode/tsdk/tsgo`.
 

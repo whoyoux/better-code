@@ -43,7 +43,7 @@ No. Better Code focuses on frontier coding agents.
 
 ## Does my code go to Better servers?
 
-No. Code and prompts go directly from your machine to your chosen provider. With Better Connect, traffic travels over a Cloudflare tunnel (`cloudflared` on your machine); Better's relay coordinates the link without proxying your HTTP/WebSocket sessions.
+No. Code and prompts go directly from your machine to your chosen provider.
 
 Better Code sends basic product usage events (provider, model, token totals—no prompts or file contents). Disable with `BETTERCODE_TELEMETRY_ENABLED=false` or `DO_NOT_TRACK=1`. See [Product usage data](./telemetry.md).
 
