@@ -1,11 +1,6 @@
-import {
-  type ClientSettings,
-  type EnvironmentId,
-  resolveEnvironmentMachineKind,
-} from "@better-code/contracts";
+import { type ClientSettings, type EnvironmentId } from "@better-code/contracts";
 import { useGT } from "gt-react";
 
-import { isDesktopLocalConnectionTarget } from "../connection/desktopLocal";
 import { useClientSettings } from "../hooks/useSettings";
 import { getProjectOrderKey } from "@better-code/client-runtime/state/project-grouping";
 import { useProjects, useVisibleThreadShells } from "../state/entities";
@@ -26,17 +21,12 @@ export function useEnvironmentLookups() {
   const projectEnvironmentLocationById = new Map(
     environments.map((environment) => {
       const isPrimary = environment.entry.target._tag === "PrimaryConnectionTarget";
-      const isLocal = isPrimary || isDesktopLocalConnectionTarget(environment.entry.target);
       return [
         environment.environmentId,
         {
-          kind: isLocal ? "local" : "remote",
           label: isPrimary
             ? gt({ context: "machine location" })`Local`
-            : isLocal
-              ? gt`${{ label: environment.label }} (Local)`
-              : environment.label,
-          machine: resolveEnvironmentMachineKind(environment.serverConfig),
+            : gt`${{ label: environment.label }} (Local)`,
         },
       ] as const;
     }),
