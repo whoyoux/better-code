@@ -239,7 +239,7 @@ const makePackagedAppFixture = Effect.fn("test.makePackagedAppFixture")(function
   yield* Effect.promise(() =>
     createPackageWithOptions(sourceDir, path.join(resourcesDir, "app.asar"), {}),
   );
-  return { stageDistDir } as const;
+  return { stageDistDir, resourcesDir } as const;
 });
 
 it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
@@ -1548,10 +1548,24 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     Effect.scoped(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
+        const path = yield* Path.Path;
         const fixture = yield* makePackagedAppFixture({
-          resourcesPath: "linux-arm64-unpacked/resources",
+          resourcesPath: "linux-unpacked/resources",
           serverEntrySource: 'import "bettercode-deliberately-missing-package";\n',
         });
+        const elfHeader = new Uint8Array(20);
+        elfHeader.set([0x7f, 0x45, 0x4c, 0x46, 2, 1]);
+        new DataView(elfHeader.buffer).setUint16(18, 0x3e, true);
+        for (const helper of [
+          "resource-monitor/better-resource-monitor",
+          "kde-capture/better-kde-snap-shot",
+          "hyprland-capture/better-hyprland-snap-shot",
+          "browser-secret/better-browser-secret",
+        ]) {
+          const executable = path.join(fixture.resourcesDir, helper);
+          yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
+          yield* fs.writeFile(executable, elfHeader);
+        }
         const error = yield* validateLinuxPackagedPayload({
           stageDistDir: fixture.stageDistDir,
         }).pipe(Effect.flip);
@@ -1566,7 +1580,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
         );
         assert.instanceOf(missing, LinuxPackagedAppMissingError);
       }),
-    ),
+    ).pipe(Effect.provideService(HostProcess.Architecture, "x64")),
   );
 
   it.effect("leaves the bundle self-check of a cross-built payload to the verify job", () =>
