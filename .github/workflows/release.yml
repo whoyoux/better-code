@@ -31,7 +31,6 @@ jobs:
         include:
           # The Apple Speech helper requires the macOS 26 SDK.
           - { os: macos-26, platform: mac, target: dmg, arch: arm64, rust: aarch64-apple-darwin }
-          - { os: macos-26-intel, platform: mac, target: dmg, arch: x64, rust: x86_64-apple-darwin }
           - {
               os: windows-latest,
               platform: win,
@@ -110,12 +109,6 @@ jobs:
           --build-version ${{ steps.version.outputs.value }}
           --output-dir release
 
-      # The arm64 and x64 macOS builds each write latest-mac.yml; keep both apart until merged.
-      - name: Name macOS updater manifest by arch
-        if: matrix.platform == 'mac'
-        shell: bash
-        run: mv release/latest-mac.yml "release/latest-mac-${{ matrix.arch }}.yml"
-
       - uses: actions/upload-artifact@v4
         with:
           name: desktop-${{ matrix.platform }}-${{ matrix.arch }}
@@ -134,26 +127,10 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: voidzero-dev/setup-vp@v1
-        with:
-          node-version-file: package.json
-
-      - name: Install dependencies
-        run: vp i
-
       - uses: actions/download-artifact@v4
         with:
           path: release-assets
           merge-multiple: true
-
-      # electron-updater reads one latest-mac.yml and picks the file for the running arch.
-      - name: Merge macOS updater manifests
-        run: |
-          node scripts/merge-update-manifests.ts --platform mac \
-            release-assets/latest-mac-arm64.yml release-assets/latest-mac-x64.yml release-assets/latest-mac.yml
-          rm release-assets/latest-mac-arm64.yml release-assets/latest-mac-x64.yml
 
       - name: Create GitHub Release
         env:

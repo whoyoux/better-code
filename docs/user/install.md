@@ -34,7 +34,7 @@ If `better` reports a server is already running, connect with `better pair` or p
 
 ### Intel Macs
 
-There is no standalone `better` binary for Intel Macs—use the desktop app, or build a server from source with `vp` ([development runbook](https://github.com/whoyoux/better-code/blob/main/docs/operations/00_development.md#first-checkout)):
+Better Code no longer ships builds for Intel Macs (neither the `better` binary nor the desktop app). Build a server from source with `vp` ([development runbook](https://github.com/whoyoux/better-code/blob/main/docs/operations/00_development.md#first-checkout)):
 
 ```bash
 git clone https://github.com/whoyoux/better-code
@@ -44,7 +44,7 @@ node apps/server/dist/bin.mjs
 
 ## Desktop app
 
-Download from [GitHub Releases](https://github.com/whoyoux/better-code/releases) or install via a package manager:
+The macOS desktop app requires Apple Silicon. Download from [GitHub Releases](https://github.com/whoyoux/better-code/releases) or install via a package manager:
 
 | Platform                | Command                                                                     |
 | ----------------------- | --------------------------------------------------------------------------- |
