@@ -10,8 +10,6 @@ import {
   Sharding,
   SingleRunner,
 } from "effect/cluster";
-import * as Digest from "effect/crypto/Digest";
-import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -44,7 +42,6 @@ import {
   nextScheduledRunAt,
 } from "../scheduledTasks/Schedule.ts";
 import { currentScheduleId } from "./triggers.ts";
-import { constantTimeEquals } from "../scheduledTasks/webhookVerification.ts";
 import {
   answerStamped,
   END_STEP,
@@ -74,8 +71,6 @@ import {
   WorkflowForge,
 } from "./WorkflowForge.ts";
 import {
-  hookId as hookIdOf,
-  WorkflowHookBusyError,
   WorkflowInputError,
   WorkflowNotRegisteredError,
   WorkflowRunNotFoundError,
@@ -108,17 +103,6 @@ const PRUNE_AFTER = Duration.hours(1);
 const PRUNE_BATCH = 100;
 // Skipped runs deleted per sweep, small enough that the writer lock is never held for long.
 const SKIPPED_PRUNE_BATCH = 500;
-// Delivery ids that common senders put on a request and keep when they send it again.
-const DELIVERY_HEADERS = [
-  "x-github-delivery",
-  "x-gitea-delivery",
-  "x-gitlab-event-uuid",
-  "linear-delivery",
-  "webhook-id",
-  "idempotency-key",
-];
-// The relay's limit for one hook, kept here too: a hook's URL can be called without the relay.
-const HOOK_RUNS_PER_MINUTE = 60;
 const CANCEL_WAITS = Duration.seconds(30);
 const decodeTurnWatch = Schema.decodeUnknownEffect(Schema.toCodecJson(TurnWatch));
 const encodeTurnEnd = Schema.encodeEffect(Schema.toCodecJson(TurnEnd));
@@ -159,8 +143,6 @@ const make = Effect.fn("WorkflowEngine.make")(function* (
   const scope = yield* Scope.Scope;
   const agents = yield* WorkflowAgents;
   const stopTurn = plain(agents.interrupt);
-  const random = yield* SecureRandom.SecureRandom;
-  const digest = yield* Digest.Digest;
   const context = yield* Effect.context<WorkflowEngine.WorkflowEngine>();
   // The engine keeps 64-bit ids, which this SQLite client only reads when asked for BigInts.
   // Callers keep their own span annotations, so a user's start or cancel is not marked routine.
@@ -397,7 +379,7 @@ const make = Effect.fn("WorkflowEngine.make")(function* (
   const savedIds = yield* store.triggerIds;
   const stateId = (
     definition: WorkflowDefinition,
-    trigger: Exclude<WorkflowDefinition["triggers"][number], { readonly kind: "webhook" }>,
+    trigger: WorkflowDefinition["triggers"][number],
   ) => {
     const prefix = `${definition.name}/`;
     const id = `${prefix}${trigger.id}`;
@@ -413,9 +395,7 @@ const make = Effect.fn("WorkflowEngine.make")(function* (
   // A schedule taken out and put back is new again: its first run is one interval away.
   yield* store.triggersKeep(
     latestDefinitions.flatMap((definition) =>
-      definition.triggers.flatMap((trigger) =>
-        trigger.kind === "webhook" ? [] : [stateId(definition, trigger)],
-      ),
+      definition.triggers.map((trigger) => stateId(definition, trigger)),
     ),
   );
   const unrepresentableSchedules = new Set<string>();
@@ -645,65 +625,6 @@ const make = Effect.fn("WorkflowEngine.make")(function* (
       );
     }
   }).pipe(Effect.withSpan("Workflows.fireWatches"));
-
-  const hooks = yield* Effect.forEach(
-    latestDefinitions.flatMap((definition) =>
-      definition.triggers.flatMap((trigger) =>
-        trigger.kind === "webhook" ? [{ definition, trigger }] : [],
-      ),
-    ),
-    Effect.fnUntraced(function* ({ definition, trigger }) {
-      const hookId = hookIdOf(definition.name, trigger.name);
-      const token = yield* store.hookToken(hookId, yield* random.uuidV4());
-      return {
-        hookId,
-        token,
-        trigger,
-        workflow: definition.name,
-        name: trigger.name,
-        path: `/api/hooks/${encodeURIComponent(hookId)}/${token}`,
-      };
-    }),
-  );
-  const hookStarts = new Map<string, ReadonlyArray<number>>();
-  const deliver: Workflows["Service"]["deliver"] = Effect.fn("Workflows.deliver")(
-    function* (delivery) {
-      const hook = hooks.find((candidate) => candidate.hookId === delivery.hookId);
-      // A wrong token reads the same as an unknown hook, so the URL does not say which exist.
-      const known =
-        hook !== undefined &&
-        (yield* constantTimeEquals(delivery.token, hook.token).pipe(
-          Effect.provideService(Digest.Digest, digest),
-          Effect.orElseSucceed(() => false),
-        ));
-      if (!known) return Option.none();
-      const authored = yield* Effect.try({
-        try: () => hook.trigger.key?.(delivery.request),
-        catch: (error) =>
-          new WorkflowInputError({
-            problem: `The key of hook ${hook.name} could not be read from the request: ${text(error)}`,
-          }),
-      });
-      // A sender's own delivery id is kept on its retry, so the retry is the same run.
-      const sent = DELIVERY_HEADERS.find((header) => delivery.request.headers[header]);
-      const key =
-        authored ??
-        (sent === undefined ? undefined : `${sent}:${delivery.request.headers[sent]}`) ??
-        delivery.deliveryId ??
-        (yield* random.uuidV4());
-      const idempotencyKey = `hook:${hook.hookId}:${key}`;
-      // A retry of a run that exists starts nothing, so it takes none of the minute.
-      if (!(yield* store.runSeen(hook.workflow, idempotencyKey))) {
-        const now = DateTime.toEpochMillis(yield* DateTime.now);
-        const recent = (hookStarts.get(hook.hookId) ?? []).filter((at) => now - at < 60_000);
-        if (recent.length >= HOOK_RUNS_PER_MINUTE) {
-          return yield* new WorkflowHookBusyError({ hook: hook.name });
-        }
-        hookStarts.set(hook.hookId, [...recent, now]);
-      }
-      return Option.some(yield* start(hook.workflow, delivery.request, { idempotencyKey }));
-    },
-  );
 
   // A place given to a queued step wakes its wait. A place given back to a resumed run, once it
   // has all it gave up, resumes it, apart from whatever handed the place out.
@@ -946,7 +867,6 @@ const make = Effect.fn("WorkflowEngine.make")(function* (
   });
   const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const triggerText = (trigger: WorkflowDefinition["triggers"][number]) => {
-    if (trigger.kind === "webhook") return `webhook ${trigger.name}`;
     if (trigger.kind !== "schedule") {
       return `new ${trigger.kind === "issues" ? "issues" : "pull requests"} in ${trigger.project}`;
     }
@@ -1406,7 +1326,6 @@ const make = Effect.fn("WorkflowEngine.make")(function* (
 
   return Workflows.of({
     start,
-    hooks: Effect.succeed(hooks.map(({ workflow, name, path }) => ({ workflow, name, path }))),
     // A cancelled run whose cleanup has not worked yet still needs its version to run it.
     unfinished: Effect.map(
       Effect.all([store.unfinished, store.runsToEnd(END_STEP, END_TRIES)]),
@@ -1417,7 +1336,6 @@ const make = Effect.fn("WorkflowEngine.make")(function* (
           .map((row) => ({ workflow: row.workflow, version: Number(row.version) })),
       ],
     ),
-    deliver,
     signal,
     answer,
     resume,
@@ -1436,7 +1354,6 @@ const make = Effect.fn("WorkflowEngine.make")(function* (
           attempts: Number(step.attempts),
           detail: step.detail,
           threadId: step.thread_id,
-          environmentId: step.environment_id,
           result: step.result_json === null ? null : WorkflowStore.jsonValue(step.result_json),
           said: step.said,
           ...(step.ahead === null ? {} : { ahead: Number(step.ahead) }),

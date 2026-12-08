@@ -96,9 +96,6 @@ export const RPC_REQUIRED_SCOPES = {
   [WS_METHODS.serverGetDatabaseStorage]: AuthOrchestrationReadScope,
   [WS_METHODS.serverGetSettings]: AuthOrchestrationReadScope,
   [WS_METHODS.toolsList]: AuthOrchestrationReadScope,
-  // Names only, so a client that reads threads can open a linked environment's.
-  // A linked environment's thread is read as this one's own are.
-  // Moving a thread drives the linked environment through this one's link.
   [WS_METHODS.serverUpdateSettings]: AuthSettingsWriteScope,
   [WS_METHODS.serverSearchAcpRegistry]: AuthOrchestrationReadScope,
   [WS_METHODS.serverPrepareAcpRegistryAgent]: AuthProvidersManageScope,
@@ -133,8 +130,6 @@ export const RPC_REQUIRED_SCOPES = {
   [WS_METHODS.secretsAnswerRequest]: AuthOrchestrationOperateScope,
   [WS_METHODS.agentFeedbackAnswerRequest]: AuthOrchestrationOperateScope,
   // Delivery logs hold request bodies, so they need the same scope as the URL.
-  [WS_METHODS.scheduledTasksListWebhookDeliveries]: AuthOrchestrationOperateScope,
-  [WS_METHODS.scheduledTasksGetWebhookDelivery]: AuthOrchestrationOperateScope,
   [WS_METHODS.pullRequestsList]: AuthOrchestrationReadScope,
   [WS_METHODS.pullRequestsListStats]: AuthOrchestrationReadScope,
   [WS_METHODS.pullRequestsFilterOptions]: AuthOrchestrationReadScope,
@@ -231,8 +226,6 @@ export const RPC_REQUIRED_SCOPES = {
   [WS_METHODS.subscribeHtmlPreviewTheme]: AuthOrchestrationReadScope,
   [WS_METHODS.subscribeDiscoveredLocalServers]: AuthOrchestrationReadScope,
   [WS_METHODS.deviceConfigure]: AuthSettingsWriteScope,
-  [WS_METHODS.deviceTestHost]: AuthSettingsWriteScope,
-  [WS_METHODS.deviceSimlockIdentity]: AuthSettingsWriteScope,
   [WS_METHODS.deviceList]: AuthOrchestrationReadScope,
   [WS_METHODS.deviceOpen]: AuthOrchestrationOperateScope,
   [WS_METHODS.deviceClose]: AuthOrchestrationOperateScope,
@@ -328,11 +321,7 @@ const requiredScopesForRpcCall = (
   }
   if (method === WS_METHODS.serverUpdateSettings) return requiredScopesForSettingsUpdate(payload);
   // These send the credential they are given to a URL the caller names, as a saved setting would.
-  if (
-    (method === WS_METHODS.deviceSimlockIdentity ||
-      method === WS_METHODS.serverListTextGeneratorModels) &&
-    containsSecretReference(payload)
-  ) {
+  if (method === WS_METHODS.serverListTextGeneratorModels && containsSecretReference(payload)) {
     return [AuthSettingsWriteScope, AuthProvidersManageScope];
   }
   // A reference answer has the server read a secret the caller names, as a saved reference does.

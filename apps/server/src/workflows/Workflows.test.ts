@@ -22,7 +22,7 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import { expect } from "vite-plus/test";
 
-import { checkTriggers, daily, every, Tick, webhook, WebhookRequest } from "./triggers.ts";
+import { checkTriggers, daily, every, Tick } from "./triggers.ts";
 import { issues, pullRequests } from "./forgeApi.ts";
 import { cancel, runs, signalAll, start, withdraw } from "./stepServices.ts";
 import {
@@ -371,7 +371,6 @@ const fix = workflow(
     version: 1,
     payload: Schema.Struct({
       project: Schema.String,
-      environment: Schema.optional(Schema.String),
       // Lands with a model of its own, which a continued thread cannot take.
       reshape: Schema.optional(Schema.Boolean),
       /** The address of the issue the fix is for. */
@@ -384,7 +383,6 @@ const fix = workflow(
       const written = yield* agent("write", {
         brief: "Write the fix.",
         project: payload.project,
-        ...(payload.environment === undefined ? {} : { environment: payload.environment }),
         ...(payload.issue === undefined
           ? {}
           : { issue: { project: payload.project, url: payload.issue } }),
@@ -629,7 +627,6 @@ const fakeAgents = () => {
   >();
   const interrupted: Array<{
     readonly threadId: string;
-    readonly environment?: string | undefined;
     readonly turnId?: string | undefined;
   }> = [];
   let threads = 0;
@@ -671,7 +668,6 @@ const fakeAgents = () => {
           return {
             threadId: input.thread ?? `thread-${++threads}`,
             turnId: input.key,
-            ...(input.environment === undefined ? {} : { environment: input.environment }),
           };
         }),
       result: (started) => {
@@ -744,20 +740,8 @@ const triggered = [
     { version: 1, payload: Tick, triggers: [daily("09:00", { weekdays: [1, 2, 3, 4, 5] })] },
     () => Effect.void,
   ),
-  workflow(
-    "inbound",
-    {
-      version: 1,
-      payload: WebhookRequest,
-      triggers: [
-        webhook("push", {
-          key: (request) =>
-            request.headers["x-delivery"] ??
-            (JSON.parse(request.body) as { readonly delivery?: string }).delivery,
-        }),
-      ],
-    },
-    (request) => (request.body === "ping" ? skip("only a ping") : Effect.succeed(request.body)),
+  workflow("inbound", { version: 1, payload: Schema.String }, (body) =>
+    body === "ping" ? skip("only a ping") : Effect.succeed(body),
   ),
 ];
 
@@ -1746,7 +1730,7 @@ it.effect(
           );
           const [question] = yield* workflows.questions;
           // The agent whose work raised the question is one click from it.
-          assert.deepStrictEqual(question?.thread, { threadId: "thread-1", environmentId: null });
+          assert.deepStrictEqual(question?.thread, { threadId: "thread-1" });
           assert.deepStrictEqual(question?.request, {
             title: "Merge fix/1?",
             choices: ["Merge", "Leave"],
@@ -2306,50 +2290,9 @@ it.effect("a continued thread keeps how it started", () =>
   }).pipe(Effect.provide(NodeServices.layer), Effect.scoped),
 );
 
-it.effect("an agent step in a linked environment keeps its thread there", () =>
+it.effect("stops a cancelled workflow's agent once a failed stop gets through", () =>
   Effect.gen(function* () {
-    const { boot, agents } = yield* harness();
-    yield* boot(
-      Effect.gen(function* () {
-        const workflows = yield* Workflows.Workflows;
-        const run = yield* workflows.start(
-          "fix",
-          { project: "/work/app", environment: "env-b" },
-          { idempotencyKey: "e1" },
-        );
-        const write = yield* agents.started(run.runId, "write/0");
-        assert.equal(write.environment, "env-b");
-        yield* agents.end(run.runId, "write/0", { output: { branch: "fix/1" } });
-        yield* workflows.waitFor(run.runId, status("waiting"));
-        yield* workflows.signal(
-          { runId: run.runId, wait: "merge" },
-          { choice: "Merge" },
-          { id: "m1" },
-        );
-
-        // The step that continues the thread names no environment: the thread carries it.
-        const land = yield* agents.started(run.runId, "land/0");
-        assert.equal(land.environment, "env-b");
-        assert.equal(land.thread, "thread-1");
-        yield* workflows.waitFor(run.runId, (current) => current.detail === "agent land");
-        const { steps } = yield* workflows.get(run.runId);
-        assert.deepStrictEqual(
-          steps.filter((step) => step.kind === "agent").map((step) => step.environmentId),
-          ["env-b", "env-b"],
-        );
-        yield* workflows.cancel(run.runId, "not needed");
-        // Only the step's own turn: someone else's turn on that thread is left alone.
-        assert.deepStrictEqual(agents.interrupted, [
-          { threadId: "thread-1", environment: "env-b", turnId: `${run.runId}/land/0` },
-        ]);
-      }),
-    );
-  }).pipe(Effect.provide(NodeServices.layer), Effect.scoped),
-);
-
-it.effect("stops a cancelled workflow's agent when its linked environment returns", () =>
-  Effect.gen(function* () {
-    let online = true;
+    let stopsGetThrough = true;
     let workerStatus = "idle";
     let deliveredStops = 0;
     const { boot, agents } = yield* harness(undefined, ({ service }) => ({
@@ -2358,8 +2301,9 @@ it.effect("stops a cancelled workflow's agent when its linked environment return
         Effect.tap(service.start(input), () => Effect.sync(() => (workerStatus = "working"))),
       interrupt: (turn) =>
         Effect.suspend(() => {
-          if (!online) return Effect.fail(new WorkflowAgentError({ reason: "the link is down" }));
-          if (turn.environment !== "env-b" || !turn.turnId?.endsWith("/write/0")) {
+          if (!stopsGetThrough)
+            return Effect.fail(new WorkflowAgentError({ reason: "the stop failed" }));
+          if (!turn.turnId?.endsWith("/write/0")) {
             return Effect.succeed("ended" as const);
           }
           workerStatus = "stopped";
@@ -2372,17 +2316,17 @@ it.effect("stops a cancelled workflow's agent when its linked environment return
         const workflows = yield* Workflows.Workflows;
         const { runId } = yield* workflows.start(
           "fix",
-          { project: "p1", environment: "env-b" },
+          { project: "p1" },
           { idempotencyKey: "offline-cancel" },
         );
         yield* agents.started(runId, "write/0");
         yield* workflows.waitFor(runId, (run) => run.detail === "agent write");
-        online = false;
+        stopsGetThrough = false;
         yield* workflows.cancel(runId);
         assert.equal((yield* workflows.get(runId)).run.status, "cancelled");
         yield* workflows.sweep;
         yield* TestClock.adjust("20 minutes");
-        online = true;
+        stopsGetThrough = true;
         yield* workflows.sweep;
         assert.equal(workerStatus, "stopped");
         yield* workflows.sweep;
@@ -2440,9 +2384,9 @@ it.effect("a watcher is sent the runs again when one changes", () =>
         assert.deepStrictEqual([first.runs, first.questions], [[], []]);
         // What exists is listed before anything has run, with what starts it.
         assert.deepInclude(first.workflows, {
-          name: "inbound",
+          name: "morning",
           version: 1,
-          triggers: ["webhook push"],
+          triggers: ["daily at 09:00 on Mon, Tue, Wed, Thu, Fri"],
         });
         const { runId } = yield* workflows.start(
           "review",
@@ -2712,11 +2656,6 @@ it.effect("a step or sleep with an option it cannot use says which and what it t
   }),
 );
 
-it("hooks of different workflows never share an id", () => {
-  assert.notEqual(Workflows.hookId("a.b", "c"), Workflows.hookId("a", "b.c"));
-  assert.equal(Workflows.hookId("inbound", "push"), "wf-inbound.push");
-});
-
 it("every accepts bigint nanoseconds and rejects short or infinite workflow intervals", () => {
   assert.deepStrictEqual(every(60_000_000_000n), every("1 minute"));
   assert.throws(() => every(1_000n), /^every\(1000n\) is shorter than the shortest, one minute\.$/);
@@ -2840,17 +2779,8 @@ it.effect("the sweep deletes skipped runs past the number the settings keep", ()
       Effect.gen(function* () {
         const workflows = yield* Workflows.Workflows;
         const store = yield* exposed.store;
-        const [hook] = yield* workflows.hooks;
-        const [hookId, token] = hook!.path.split("/").slice(-2).map(decodeURIComponent);
         const deliver = (body: string, delivery: string) =>
-          Effect.map(
-            workflows.deliver({
-              hookId: hookId!,
-              token: token!,
-              request: { method: "POST", headers: { "x-delivery": delivery }, query: "", body },
-            }),
-            Option.getOrThrow,
-          );
+          workflows.start("inbound", body, { idempotencyKey: delivery });
         const ping = yield* deliver("ping", "d1");
         yield* workflows.waitFor(ping.runId, status("skipped"));
         const hello = yield* deliver("hello", "d2");
@@ -2866,13 +2796,7 @@ it.effect("the sweep deletes skipped runs past the number the settings keep", ()
         assert.isDefined(yield* store.run(hello.runId));
         // A retry of the deleted run says so and starts nothing.
         const before = (yield* store.runs(undefined)).length;
-        const retried = yield* workflows
-          .deliver({
-            hookId: hookId!,
-            token: token!,
-            request: { method: "POST", headers: { "x-delivery": "d1" }, query: "", body: "ping" },
-          })
-          .pipe(Effect.flip);
+        const retried = yield* deliver("ping", "d1").pipe(Effect.flip);
         assert.equal(retried._tag, "WorkflowInputError");
         assert.lengthOf(yield* store.runs(undefined), before);
       }),
@@ -2930,93 +2854,6 @@ it.effect("does not run an issue trigger again after its skipped run is pruned",
       Effect.provide(
         ServerSettings.ServerSettingsService.layerTest({ workflowSkippedRunsKept: 0 }),
       ),
-    );
-  }).pipe(Effect.provide(NodeServices.layer), Effect.scoped),
-);
-
-it.effect("a request to a hook starts a run, its retry is the same run, and a bad token none", () =>
-  Effect.gen(function* () {
-    const { boot } = yield* harness();
-    const request = (body: string, delivery: string) => ({
-      method: "POST",
-      headers: { "x-delivery": delivery },
-      query: "",
-      body,
-    });
-    const token = yield* boot(
-      Effect.gen(function* () {
-        const workflows = yield* Workflows.Workflows;
-        const [hook] = yield* workflows.hooks;
-        assert.equal(hook?.workflow, "inbound");
-        const [hookId, token] = hook!.path.split("/").slice(-2).map(decodeURIComponent);
-        const deliver = (body: string, delivery: string, withToken = token!) =>
-          workflows.deliver({
-            hookId: hookId!,
-            token: withToken,
-            request: request(body, delivery),
-          });
-
-        assert.isTrue(Option.isNone(yield* deliver("hello", "d1", "not the token")));
-        const first = Option.getOrThrow(yield* deliver("hello", "d1"));
-        assert.deepStrictEqual(Option.getOrThrow(yield* deliver("hello", "d1")), first);
-        const done = yield* workflows.waitFor(first.runId, status("completed"));
-        assert.equal(done.result, "hello");
-
-        const ping = Option.getOrThrow(yield* deliver("ping", "d2"));
-        const skipped = yield* workflows.waitFor(ping.runId, status("skipped"));
-        assert.equal(skipped.detail, "only a ping");
-
-        const send = (headers: Record<string, string>, body: string) =>
-          workflows.deliver({
-            hookId: hookId!,
-            token: token!,
-            request: { method: "POST", headers, query: "", body },
-          });
-        // With no key from the workflow, the id the sender keeps on its retry makes it one run.
-        const github = { "x-github-delivery": "g1" };
-        const sent = Option.getOrThrow(yield* send(github, "{}"));
-        assert.deepStrictEqual(Option.getOrThrow(yield* send(github, "{}")), sent);
-        // A key the workflow cannot read off the request turns the request down.
-        const unreadable = yield* send({}, "not json").pipe(Effect.flip);
-        assert.equal(unreadable._tag, "WorkflowInputError");
-        return token;
-      }),
-    );
-    // The URL a sender was given still works after a restart.
-    yield* boot(
-      Effect.gen(function* () {
-        const workflows = yield* Workflows.Workflows;
-        assert.isTrue((yield* workflows.hooks)[0]?.path.endsWith(`/${token}`));
-      }),
-    );
-  }).pipe(Effect.provide(NodeServices.layer), Effect.scoped),
-);
-
-it.effect("a hook starts sixty runs a minute; a retry of one it started still answers", () =>
-  Effect.gen(function* () {
-    const { boot, clock } = yield* harness();
-    yield* boot(
-      Effect.gen(function* () {
-        const workflows = yield* Workflows.Workflows;
-        const [hook] = yield* workflows.hooks;
-        const [hookId, token] = hook!.path.split("/").slice(-2).map(decodeURIComponent);
-        const deliver = (delivery: string) =>
-          workflows.deliver({
-            hookId: hookId!,
-            token: token!,
-            request: { method: "POST", headers: { "x-delivery": delivery }, query: "", body: "hi" },
-          });
-        // Time stands still, so every request falls in the same minute.
-        yield* clock.close;
-        const first = Option.getOrThrow(yield* deliver("d0"));
-        for (let sent = 1; sent < 60; sent++) yield* deliver(`d${sent}`);
-        const refused = yield* deliver("d60").pipe(Effect.flip);
-        assert.equal(refused._tag, "WorkflowHookBusyError");
-        assert.deepStrictEqual(Option.getOrThrow(yield* deliver("d0")), first);
-        yield* TestClock.adjust("1 minute");
-        assert.isTrue(Option.isSome(yield* deliver("d60")));
-        yield* clock.open;
-      }),
     );
   }).pipe(Effect.provide(NodeServices.layer), Effect.scoped),
 );

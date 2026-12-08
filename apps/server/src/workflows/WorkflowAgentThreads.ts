@@ -114,16 +114,6 @@ const make = Effect.gen(function* () {
   const here = yield* ServerEnvironment.ServerEnvironment.pipe(
     Effect.flatMap((environment) => environment.getEnvironmentId),
   );
-  /** Steps run only in this environment. */
-  const refuseElsewhere = (environment: string | undefined) =>
-    environment === undefined || environment === here
-      ? Effect.void
-      : Effect.fail(
-          new WorkflowAgentError({
-            reason: `Environment ${environment} is not this one; Better Code runs workflow agents only locally.`,
-          }),
-        );
-
   // Thread, message and command ids all derive from the step's key, so a start that is asked for
   // again after a crash finds the turn it already started.
   const idOf = Effect.fn("WorkflowAgentThreads.idOf")(function* (key: string) {
@@ -164,7 +154,6 @@ const make = Effect.gen(function* () {
   const agents = WorkflowAgents.of({
     start: Effect.fn("WorkflowAgentThreads.start")(function* (input) {
       const id = yield* idOf(input.key);
-      yield* refuseElsewhere(input.environment);
       const commandId = CommandId.make(id);
       const messageId = MessageId.make(id);
       const outputSchema =
@@ -255,7 +244,6 @@ const make = Effect.gen(function* () {
       return { threadId: launched.threadId, turnId: run.id };
     }),
     result: Effect.fn("WorkflowAgentThreads.result")(function* (turn, options) {
-      yield* refuseElsewhere(turn.environment);
       const threadId = ThreadId.make(turn.threadId);
       const shell = yield* threads
         .getThreadShell(threadId)
@@ -334,7 +322,6 @@ const make = Effect.gen(function* () {
       }
     }),
     interrupt: Effect.fn("WorkflowAgentThreads.interrupt")(function* (target) {
-      yield* refuseElsewhere(target.environment);
       const thread = target.threadId;
       const threadId = ThreadId.make(thread);
       const shell = yield* threads

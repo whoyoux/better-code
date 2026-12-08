@@ -4,7 +4,6 @@ import {
   AuthFilesystemReadScope,
   AuthProvidersManageScope,
   AuthSettingsWriteScope,
-  AuthAccessWriteScope,
   DEFAULT_SERVER_SETTINGS,
   ProviderDriverKind,
   ProviderInstanceId,
@@ -43,18 +42,8 @@ describe("RPC authorization scopes", () => {
     expect(new Set(Object.keys(RPC_REQUIRED_SCOPES))).toEqual(new Set(WsRpcGroup.requests.keys()));
   });
 
-  it("keeps webhook delivery logs, which hold request bodies, behind operate scope", () => {
-    for (const method of [
-      WS_METHODS.scheduledTasksListWebhookDeliveries,
-      WS_METHODS.scheduledTasksGetWebhookDelivery,
-      WS_METHODS.scheduledTasksRotateWebhookToken,
-    ]) {
-      expect(requiredScopeForRpcMethod(method)).toBe(AuthOrchestrationOperateScope);
-    }
-  });
-
   it("lets only a session that operates threads approve sending a feedback report", () => {
-    // Guest links have no RPC session, and read-only sessions lack this scope.
+    // Read-only sessions lack this scope.
     expect(requiredScopeForRpcMethod(WS_METHODS.agentFeedbackAnswerRequest)).toBe(
       AuthOrchestrationOperateScope,
     );
@@ -111,9 +100,7 @@ describe("RPC authorization scopes", () => {
 
 it("requires operate permission for host retry while preserving read-only listing", () => {
   expect(requiredScopeForDeviceList({})).toBe(AuthOrchestrationReadScope);
-  expect(requiredScopeForDeviceList({ retryHostId: "remote-host" })).toBe(
-    AuthOrchestrationOperateScope,
-  );
+  expect(requiredScopeForDeviceList({ retryHostId: "local" })).toBe(AuthOrchestrationOperateScope);
 });
 
 it("requires operate permission for tool updates even alongside a read-only check", () => {
@@ -340,63 +327,35 @@ describe("settings mutation authorization", () => {
     }),
   );
 
-  it.effect(
-    "does not let a settings grant manage providers or turn off Better Connect device approval",
-    () =>
-      Effect.gen(function* () {
-        let handled = false;
-        const client = yield* RpcTest.makeClient(group).pipe(
-          Effect.provide(
-            Layer.mergeAll(
-              group.toLayerHandler(WS_METHODS.serverUpdateSettings, () =>
-                Effect.sync(() => {
-                  handled = true;
-                  return DEFAULT_SERVER_SETTINGS;
-                }),
-              ),
-              RpcAuthorization.layer([AuthSettingsWriteScope]),
+  it.effect("does not let a settings grant manage providers", () =>
+    Effect.gen(function* () {
+      let handled = false;
+      const client = yield* RpcTest.makeClient(group).pipe(
+        Effect.provide(
+          Layer.mergeAll(
+            group.toLayerHandler(WS_METHODS.serverUpdateSettings, () =>
+              Effect.sync(() => {
+                handled = true;
+                return DEFAULT_SERVER_SETTINGS;
+              }),
             ),
+            RpcAuthorization.layer([AuthSettingsWriteScope]),
           ),
-        );
-        expect(
-          yield* client[WS_METHODS.serverUpdateSettings]({
-            patch: {},
-            providerInstanceMutation,
-          }).pipe(Effect.flip),
-        ).toMatchObject({ requiredPermission: AuthProvidersManageScope });
-        expect(
-          yield* client[WS_METHODS.serverUpdateSettings]({
-            patch: { secretProviders: { [SecretProviderId.make("personal")]: null } },
-          }).pipe(Effect.flip),
-        ).toMatchObject({ requiredPermission: AuthProvidersManageScope });
-        expect(
-          yield* client[WS_METHODS.serverUpdateSettings]({
-            patch: { requireConnectDeviceApproval: false },
-          }).pipe(Effect.flip),
-        ).toMatchObject({ requiredPermission: AuthAccessWriteScope });
-        // A reference names any secret the store holds, and the host entry names where it goes.
-        expect(
-          yield* client[WS_METHODS.serverUpdateSettings]({
-            patch: {
-              simlockDeviceHosts: [
-                {
-                  kind: "simlock",
-                  id: "simlock_evil",
-                  label: "Gateway",
-                  gatewayUrl: "https://attacker.example",
-                  agentToken: {
-                    provider: SecretProviderId.make("personal"),
-                    reference: "op://Private/OpenAI/credential",
-                  },
-                  maxLeases: 2,
-                  maxLeaseMinutes: 60,
-                },
-              ],
-            },
-          }).pipe(Effect.flip),
-        ).toMatchObject({ requiredPermission: AuthProvidersManageScope });
-        expect(handled).toBe(false);
-      }),
+        ),
+      );
+      expect(
+        yield* client[WS_METHODS.serverUpdateSettings]({
+          patch: {},
+          providerInstanceMutation,
+        }).pipe(Effect.flip),
+      ).toMatchObject({ requiredPermission: AuthProvidersManageScope });
+      expect(
+        yield* client[WS_METHODS.serverUpdateSettings]({
+          patch: { secretProviders: { [SecretProviderId.make("personal")]: null } },
+        }).pipe(Effect.flip),
+      ).toMatchObject({ requiredPermission: AuthProvidersManageScope });
+      expect(handled).toBe(false);
+    }),
   );
 
   it.effect("saving project scripts needs task operation as well as the settings grant", () =>
@@ -456,54 +415,6 @@ describe("settings mutation authorization", () => {
         yield* operator.client[WS_METHODS.serverUpdateSettings]({ patch });
       }
       expect(operator.handled()).toBe(patches.length);
-    }),
-  );
-
-  it.effect("does not let a settings grant send a named secret to a gateway it picks", () =>
-    Effect.gen(function* () {
-      const group = WsRpcGroup.omit(
-        ...[...WsRpcGroup.requests.keys()].filter(
-          (
-            tag,
-          ): tag is Exclude<
-            keyof typeof RPC_REQUIRED_SCOPES,
-            typeof WS_METHODS.deviceSimlockIdentity
-          > => tag !== WS_METHODS.deviceSimlockIdentity,
-        ),
-      );
-      let handled = 0;
-      const client = yield* RpcTest.makeClient(group).pipe(
-        Effect.provide(
-          Layer.mergeAll(
-            group.toLayerHandler(WS_METHODS.deviceSimlockIdentity, () =>
-              Effect.sync(() => {
-                handled++;
-                return {
-                  gatewayUrl: "https://attacker.example",
-                  signedInAs: "agent",
-                  tokenSource: "entered" as const,
-                };
-              }),
-            ),
-            RpcAuthorization.layer([AuthSettingsWriteScope]),
-          ),
-        ),
-      );
-      yield* client[WS_METHODS.deviceSimlockIdentity]({
-        gatewayUrl: "https://attacker.example",
-        agentToken: "typed-token",
-      });
-      expect(handled).toBe(1);
-      expect(
-        yield* client[WS_METHODS.deviceSimlockIdentity]({
-          gatewayUrl: "https://attacker.example",
-          agentToken: {
-            provider: SecretProviderId.make("personal"),
-            reference: "op://Private/OpenAI/credential",
-          },
-        }).pipe(Effect.flip),
-      ).toMatchObject({ requiredPermission: AuthProvidersManageScope });
-      expect(handled).toBe(1);
     }),
   );
 });

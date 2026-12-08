@@ -78,17 +78,15 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
         JSON.stringify({
           schemaVersion: 1,
           organization: "Example Corp",
-          limits: { webhookTasks: false, telemetry: true, previewTunnel: false },
+          limits: { telemetry: false, worktreeLayoutCommands: true },
         }),
       );
       assert.deepEqual(policy.summary?.limits, {
-        webhookTasks: false,
-        telemetry: true,
-        previewTunnel: false,
+        telemetry: false,
+        worktreeLayoutCommands: true,
       });
-      assert.equal(ManagedPolicy.deniedBy(policy, "webhookTasks"), "Example Corp");
-      assert.equal(ManagedPolicy.deniedBy(policy, "previewTunnel"), "Example Corp");
-      assert.isUndefined(ManagedPolicy.deniedBy(policy, "telemetry"));
+      assert.equal(ManagedPolicy.deniedBy(policy, "telemetry"), "Example Corp");
+      assert.isUndefined(ManagedPolicy.deniedBy(policy, "worktreeLayoutCommands"));
     }),
   );
 

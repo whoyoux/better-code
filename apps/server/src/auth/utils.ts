@@ -58,7 +58,7 @@ export function resolveLegacySessionCookieName(input: {
  * this machine. Unset means 127.0.0.1. Only a loopback literal or `localhost` counts: Node listens
  * on every interface for an empty host, and any other name resolves through DNS.
  */
-export function loopbackBindAddress(host: string | undefined): string | undefined {
+function loopbackBindAddress(host: string | undefined): string | undefined {
   if (host === undefined) return "127.0.0.1";
   const address = normalizeHostname(host);
   if (address === "localhost") return "127.0.0.1";
@@ -169,7 +169,7 @@ function readRemoteAddressFromSource(source: unknown): string | undefined {
 const isLoopbackIpAddress = (address: string): boolean =>
   (NodeNet.isIPv4(address) && address.startsWith("127.")) || address === "::1";
 
-// A loopback peer is a local reverse proxy (Tailscale Serve); trust only the entry it appended.
+// A loopback peer is a local reverse proxy; trust only the entry it appended.
 function resolveClientIpAddress(request: HttpServerRequest.HttpServerRequest): string | undefined {
   const peer = readRemoteAddressFromSource(request.source);
   if (!peer || !isLoopbackIpAddress(peer)) {

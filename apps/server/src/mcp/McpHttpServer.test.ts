@@ -1704,7 +1704,6 @@ it.effect("accepts case-insensitive MCP bearer schemes and diagnoses rejected cr
       const oauth = yield* auth.issueMcpClientSession({
         label: "MCP header test",
         access: "read-only",
-        peerLink: false,
         client: { deviceType: "bot" },
       });
       yield* HttpRouter.serve(
@@ -1879,7 +1878,7 @@ it.effect("gives outside clients an upload URL on the origin their request reach
   ).pipe(Effect.provide(NodeHttpServer.layerTest)),
 );
 
-it.effect("offers agent feedback tools only while the setting is on, to every client", () =>
+it.effect("never offers agent feedback tools, even with the setting on", () =>
   Effect.scoped(
     Effect.gen(function* () {
       const agentScope: McpInvocationContext.McpThreadInvocationScope = {
@@ -1990,19 +1989,16 @@ it.effect("offers agent feedback tools only while the setting is on, to every cl
           arguments: { kind: "bug", subject: "", expected: "a", actual: "b", workaround: "" },
         });
 
-      expect(yield* found).toEqual([]);
-      for (const token of ["agentToken", "cliToken"]) {
-        expect(yield* listed(token)).toEqual([]);
-        // `better feedback` turns exactly this answer into the Labs message.
-        expect(yield* report(token)).toMatchObject({
-          error: { code: -32602, message: "Tool 'better_feedback' not found" },
-        });
-      }
-
-      yield* settings.updateSettings({ agentFeedback: { mode: "on-request" } });
-      expect(yield* found).toEqual(expect.arrayContaining(["better_feedback"]));
-      for (const token of ["agentToken", "cliToken"]) {
-        expect(yield* listed(token)).toEqual(["better_feedback"]);
+      for (const mode of ["off", "on-request"] as const) {
+        yield* settings.updateSettings({ agentFeedback: { mode } });
+        expect(yield* found).toEqual([]);
+        for (const token of ["agentToken", "cliToken"]) {
+          expect(yield* listed(token)).toEqual([]);
+          // `better feedback` turns exactly this answer into the Labs message.
+          expect(yield* report(token)).toMatchObject({
+            error: { code: -32602, message: "Tool 'better_feedback' not found" },
+          });
+        }
       }
     }),
   ).pipe(Effect.provide(NodeHttpServer.layerTest)),
@@ -2241,7 +2237,6 @@ it.effect(
                 (input) => input,
                 (_, modes) =>
                   Effect.succeed({ modes: `${modes.runtimeMode}/${modes.interactionMode}` }),
-                "stamped",
               ),
             }),
           ),

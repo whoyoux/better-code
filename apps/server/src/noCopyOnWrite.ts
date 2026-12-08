@@ -1,12 +1,11 @@
 // @effect-diagnostics nodeBuiltinImport:off
-// The service launcher shares this and runs without an Effect runtime.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFSP from "node:fs/promises";
 
 const BTRFS_SUPER_MAGIC = 0x9123683e;
 
 async function onBtrfs(target: string): Promise<boolean> {
-  // oxlint-disable-next-line bettercode/no-global-process-runtime -- Shared with the standalone launcher.
+  // oxlint-disable-next-line bettercode/no-global-process-runtime -- Runs without an Effect runtime.
   if (process.platform !== "linux") return false;
   const stats = await NodeFSP.statfs(target).catch(() => undefined);
   return stats?.type === BTRFS_SUPER_MAGIC;
@@ -26,11 +25,4 @@ const run = (command: string, args: ReadonlyArray<string>) =>
  */
 export async function markNoCopyOnWrite(directory: string): Promise<void> {
   if (await onBtrfs(directory)) await run("chattr", ["+C", directory]);
-}
-
-export async function isNoCopyOnWrite(file: string): Promise<boolean> {
-  if (!(await onBtrfs(file))) return false;
-  // lsattr skips symlinks; its first field is the flag string, e.g. "---------------C------".
-  const output = await run("lsattr", ["-d", await NodeFSP.realpath(file).catch(() => file)]);
-  return output?.trimStart().split(/\s/, 1)[0]?.includes("C") ?? false;
 }

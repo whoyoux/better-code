@@ -24,12 +24,12 @@ describe("deriveAuthClientMetadata", () => {
     });
   });
 
-  it("records the forwarded client address of a request proxied by Tailscale Serve", () => {
+  it("records the forwarded client address of a request from a local reverse proxy", () => {
     const metadata = deriveAuthClientMetadata({
       request: {
         headers: {
           "x-forwarded-for": "100.64.0.2",
-          "x-forwarded-host": "host-a.tailnet-name.ts.net",
+          "x-forwarded-host": "better.localhost",
           "x-forwarded-proto": "https",
         },
         source: { remoteAddress: "127.0.0.1" },

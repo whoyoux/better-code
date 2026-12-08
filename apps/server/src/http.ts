@@ -55,7 +55,6 @@ import {
 } from "./assets/AttachmentUpload.ts";
 import * as BrowserTraceCollector from "./observability/BrowserTraceCollector.ts";
 import * as EnvironmentAuth from "./auth/EnvironmentAuth.ts";
-import { traceRelayRequest } from "./cloud/traceRelayRequest.ts";
 import {
   annotateEnvironmentRequest,
   failEnvironmentScopeRequired,
@@ -402,7 +401,7 @@ export const layerServerEnvironmentHttpApi = HttpApiBuilder.group(
       Effect.fn("environment.metadata.descriptor")(function* (args) {
         yield* annotateEnvironmentRequest(args.endpoint.name);
         return yield* serverEnvironment.getDescriptor;
-      }, traceRelayRequest),
+      }),
     );
   }),
 );
@@ -709,8 +708,8 @@ const handleStaticAndDevRequest = Effect.fn("handleStaticAndDevRequest")(
     const staticDir =
       config.staticDir ?? (config.devUrl ? yield* ServerConfig.resolveStaticDir() : undefined);
     if (!staticDir && config.devUrl) {
-      // `vp run dev --share --built` prints the pairing URL before its first
-      // web build lands in apps/web/dist. Reload until it does.
+      // A dev server can be asked for pages before its first web build lands
+      // in apps/web/dist. Reload until it does.
       return HttpServerResponse.text(
         '<!doctype html><meta http-equiv="refresh" content="2"><p>Waiting for the first web build. This page reloads by itself.</p>',
         { status: 503, contentType: "text/html", headers: { "Retry-After": "2" } },

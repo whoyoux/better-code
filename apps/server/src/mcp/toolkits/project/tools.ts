@@ -6,8 +6,6 @@ import {
   TrimmedNonEmptyString,
   ThreadId,
   RunId,
-  OrchestrationV2DelegatedFrom,
-  OrchestrationV2WorkflowOrigin,
   OrchestrationV2RunStatus,
   OrchestrationV2ThreadLaunchWorkspaceStrategy,
   RuntimeMode,
@@ -109,7 +107,7 @@ const ProjectDeleteTool = Tool.make("better_project_delete", {
 const ProjectCloneTool = Tool.make("better_project_clone", {
   ...shared,
   description:
-    "Clone a repository (`destinationPath` new or empty). Register after with `better_project_create`, with the same `environmentId`.",
+    "Clone a repository (`destinationPath` new or empty). Register it after with `better_project_create`.",
   parameters: Schema.Struct({
     ...SourceControlCloneRepositoryInput.fields,
   }),
@@ -156,10 +154,6 @@ const ThreadLaunchTool = Tool.make("better_thread_launch", {
       }),
     ),
     clientRequestId: Schema.optional(OrchestratorMcpClientRequestId),
-    /** Set by a linked environment launching its agent's delegated task here; ignored otherwise. */
-    delegatedFrom: Schema.optional(OrchestrationV2DelegatedFrom),
-    /** Set by a linked environment whose workflow run this thread is a step of; ignored otherwise. */
-    workflowRun: Schema.optional(OrchestrationV2WorkflowOrigin),
   }),
   success: Schema.Struct({
     threadId: ThreadId,

@@ -216,10 +216,10 @@ describe("device hub proxy", () => {
     const { handler, headers } = fixture([AuthOrchestrationOperateScope]);
     const response = await handler(
       new Request(
-        "https://relay.test/api/device-hub/vendor/serve-emu/api/fold?device=emulator-5554",
+        "https://proxy.test/api/device-hub/vendor/serve-emu/api/fold?device=emulator-5554",
         {
           method: "POST",
-          headers: { origin: "https://relay.test", "x-forwarded-proto": "https" },
+          headers: { origin: "https://proxy.test", "x-forwarded-proto": "https" },
           body: '{"posture":"opened"}',
         },
       ),

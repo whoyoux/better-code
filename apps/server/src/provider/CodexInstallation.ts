@@ -870,7 +870,7 @@ export const makeCodexInstallation = Effect.fn("makeCodexInstallation")(function
         if (!release && installedVersion === null) {
           return yield* installationError(
             "start",
-            `OpenAI does not publish a Codex runtime for ${platform}-${arch}. Use a supported remote environment or a custom executable.`,
+            `OpenAI does not publish a Codex runtime for ${platform}-${arch}. Use a custom executable.`,
           );
         }
         const operationId = yield* random.uuidV4();

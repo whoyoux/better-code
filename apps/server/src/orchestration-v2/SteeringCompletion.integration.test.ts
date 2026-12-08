@@ -15,6 +15,7 @@ import {
   ProviderInstanceId,
   ProviderThreadId,
   ProviderTurnId,
+  RunId,
   RuntimeRequestId,
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
   ScheduledTaskId,
@@ -2414,44 +2415,93 @@ const restartCompletionWake = Effect.fn("restartCompletionWake")(function* (
   const origin = harness.started[0]!;
   const firstTaskId = NodeId.make("task:steered-wake-first");
   const siblingTaskId = NodeId.make("task:steered-wake-sibling");
+  const childThreadOf = (taskId: NodeId) => ThreadId.make(`thread:child:${taskId}`);
+  const childRunOf = (taskId: NodeId) => RunId.make(`run:child:${taskId}`);
+  const { thread: parent } = yield* orchestrator.getThreadProjection(threadId);
   const now = yield* DateTime.now;
+  const childRun = (taskId: NodeId, status: "running" | "completed", at: DateTime.Utc) => ({
+    id: EventId.make(`event:child-run:${taskId}:${status}`),
+    type: "run.updated" as const,
+    threadId: childThreadOf(taskId),
+    runId: childRunOf(taskId),
+    providerInstanceId: instanceId,
+    occurredAt: at,
+    payload: {
+      id: childRunOf(taskId),
+      threadId: childThreadOf(taskId),
+      ordinal: 1,
+      providerInstanceId: instanceId,
+      modelSelection: runSelection,
+      providerThreadId: null,
+      userMessageId: MessageId.make(`message:child:${taskId}`),
+      rootNodeId: null,
+      activeAttemptId: null,
+      status,
+      requestedAt: now,
+      startedAt: now,
+      completedAt: status === "running" ? null : at,
+      checkpointId: null,
+      contextHandoffId: null,
+    },
+  });
+  // Each task runs in a local child thread, so its result arrives when that thread's run ends.
   yield* sink.write({
-    events: [firstTaskId, siblingTaskId].map((taskId) => ({
-      id: EventId.make(`event:seed:${taskId}`),
-      type: "subagent.updated" as const,
-      threadId,
-      runId: origin.runId,
-      nodeId: taskId,
-      occurredAt: now,
-      payload: {
-        id: taskId,
+    events: [firstTaskId, siblingTaskId].flatMap((taskId) => [
+      {
+        id: EventId.make(`event:seed-child:${taskId}`),
+        type: "thread.created" as const,
+        threadId: childThreadOf(taskId),
+        occurredAt: now,
+        payload: {
+          ...parent,
+          id: childThreadOf(taskId),
+          title: `Child ${taskId}`,
+          createdBy: "agent" as const,
+          creationSource: "server" as const,
+          activeProviderThreadId: null,
+          lineage: {
+            parentThreadId: threadId,
+            relationshipToParent: "subagent" as const,
+            rootThreadId: threadId,
+          },
+          forkedFrom: { type: "node" as const, nodeId: taskId },
+          createdAt: now,
+          updatedAt: now,
+        },
+      },
+      {
+        id: EventId.make(`event:seed:${taskId}`),
+        type: "subagent.updated" as const,
         threadId,
         runId: origin.runId,
-        parentNodeId: origin.rootNodeId,
-        origin: "app_owned" as const,
-        createdBy: "agent" as const,
-        driver,
-        providerInstanceId: instanceId,
-        providerThreadId: null,
-        childThreadId: null,
-        remoteChild: {
-          environmentId: EnvironmentId.make("environment:box"),
-          threadId: ThreadId.make(`thread:remote:${taskId}`),
-          label: "box",
+        nodeId: taskId,
+        occurredAt: now,
+        payload: {
+          id: taskId,
+          threadId,
+          runId: origin.runId,
+          parentNodeId: origin.rootNodeId,
+          origin: "app_owned" as const,
+          createdBy: "agent" as const,
+          driver,
+          providerInstanceId: instanceId,
+          providerThreadId: null,
+          childThreadId: childThreadOf(taskId),
+          nativeTaskRef: null,
+          prompt: "Do background work",
+          title: null,
+          model: null,
+          completionWake: "always" as const,
+          completionDelivery: { state: "pending" as const, observedByRunId: null },
+          status: "running" as const,
+          result: null,
+          startedAt: now,
+          completedAt: null,
+          updatedAt: now,
         },
-        nativeTaskRef: null,
-        prompt: "Do background work",
-        title: null,
-        model: null,
-        completionWake: "always" as const,
-        completionDelivery: { state: "pending" as const, observedByRunId: null },
-        status: "running" as const,
-        result: null,
-        startedAt: now,
-        completedAt: null,
-        updatedAt: now,
       },
-    })),
+      childRun(taskId, "running", now),
+    ]),
   });
   yield* finishTurn(origin);
   // The wake queues behind a user run that started after the origin run finished.
@@ -2474,14 +2524,22 @@ const restartCompletionWake = Effect.fn("restartCompletionWake")(function* (
   }
 
   const completeTask = (taskId: NodeId) =>
-    orchestrator.dispatch({
-      type: "delegated_task.remote.complete",
-      commandId: CommandId.make(`command:remote-complete:${taskId}`),
-      parentThreadId: threadId,
-      taskId,
-      status: "completed",
-      result: `${taskId} finished`,
-      stoppedThere: "ran-out",
+    Effect.gen(function* () {
+      const afterSequence = yield* sink.latestSequence();
+      yield* sink.write({ events: [childRun(taskId, "completed", yield* DateTime.now)] });
+      yield* sink.stream({ afterSequence, eventType: "subagent.updated" }).pipe(
+        Stream.filter(
+          (stored) =>
+            stored.event.type === "subagent.updated" &&
+            stored.event.payload.id === taskId &&
+            stored.event.payload.status === "completed",
+        ),
+        Stream.take(1),
+        Stream.runDrain,
+      );
+      // The result and the parent's delivery commit under the parent's lock.
+      yield* (yield* ThreadCommandExecutor.ThreadCommandExecutor).withLock(threadId, Effect.void);
+      yield* worker.drain();
     });
   yield* completeTask(firstTaskId);
   const firstDelivery = (yield* orchestrator.getThreadProjection(threadId)).runs.find(

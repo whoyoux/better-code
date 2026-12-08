@@ -79,7 +79,6 @@ interface RunningThread {
   readonly name: string;
   readonly turn: {
     readonly threadId: string;
-    readonly environment?: string;
     readonly turnId?: string;
   };
 }
@@ -91,7 +90,6 @@ export interface StepRow {
   readonly attempts: number | bigint;
   readonly detail: string | null;
   readonly thread_id: string | null;
-  readonly environment_id: string | null;
   readonly result_json: string | null;
   readonly said: string | null;
   readonly started_at: string;
@@ -373,7 +371,6 @@ export class WorkflowStore extends Context.Service<
       runId: string,
       name: string,
       threadId: string,
-      environment: string | null,
       turnId: string,
     ) => Effect.Effect<void>;
     /** The threads of agent steps still running in this run, with each step's own turn. */
@@ -391,9 +388,7 @@ export class WorkflowStore extends Context.Service<
     /** The thread of each run's latest agent step, for the runs that have had one. */
     readonly latestThreads: (
       runIds: ReadonlyArray<string>,
-    ) => Effect.Effect<
-      ReadonlyMap<string, { readonly threadId: string; readonly environmentId: string | null }>
-    >;
+    ) => Effect.Effect<ReadonlyMap<string, { readonly threadId: string }>>;
     readonly counts: Effect.Effect<WorkflowCounts>;
     /** Each run's progress, by run, for the runs a list holds. One query for all of them. */
     readonly progress: (
@@ -464,8 +459,6 @@ export class WorkflowStore extends Context.Service<
     /** Forgets every trigger but these, so one that comes back starts over. */
     readonly triggerIds: Effect.Effect<ReadonlyArray<string>>;
     readonly triggersKeep: (triggerIds: ReadonlyArray<string>) => Effect.Effect<void>;
-    /** The hook's token: the one kept for it, or `fresh` from now on. */
-    readonly hookToken: (hookId: string, fresh: string) => Effect.Effect<string>;
     readonly steps: (runId: string) => Effect.Effect<ReadonlyArray<StepRow>>;
     /** Whether the run's step of that name waits for a place in a pool. */
     readonly queuesForPlace: (runId: string, name: string) => Effect.Effect<boolean>;
@@ -1262,12 +1255,7 @@ export const make = Effect.gen(function* () {
       function* (runId, except, stopped, closeAgentSteps) {
         const at = yield* now;
         const targets = jsonText(
-          stopped.map(({ name, turn }) => [
-            name,
-            turn.threadId,
-            turn.environment ?? null,
-            turn.turnId ?? null,
-          ]),
+          stopped.map(({ name, turn }) => [name, turn.threadId, turn.turnId ?? null]),
         );
         yield* sql
           .withTransaction(
@@ -1281,8 +1269,7 @@ export const make = Effect.gen(function* () {
                     SELECT 1 FROM json_each(${targets}) AS target
                     WHERE workflow_steps.name = json_extract(target.value, '$[0]')
                       AND thread_id = json_extract(target.value, '$[1]')
-                      AND environment_id IS json_extract(target.value, '$[2]')
-                      AND turn_id IS json_extract(target.value, '$[3]')
+                      AND turn_id IS json_extract(target.value, '$[2]')
                   ))
                 )
               RETURNING name
@@ -1344,33 +1331,29 @@ export const make = Effect.gen(function* () {
       CROSS JOIN workflow_runs c ON c.parent_run_id = w.run_id AND c.parent_wait = w.name
       WHERE w.signalled_at IS NULL AND c.ended_at IS NOT NULL
     `.pipe(Effect.orDie),
-    stepThread: Effect.fn("WorkflowStore.stepThread")(
-      function* (runId, name, threadId, environment, turnId) {
-        yield* write(
-          runId,
-          sql`
+    stepThread: Effect.fn("WorkflowStore.stepThread")(function* (runId, name, threadId, turnId) {
+      yield* write(
+        runId,
+        sql`
           UPDATE workflow_steps
-          SET thread_id = ${threadId}, environment_id = ${environment}, turn_id = ${turnId}
+          SET thread_id = ${threadId}, turn_id = ${turnId}
           WHERE run_id = ${runId} AND name = ${name}
         `,
-        );
-      },
-    ),
+      );
+    }),
     runningThreads: Effect.fn("WorkflowStore.runningThreads")(function* (runId) {
       const rows = yield* sql<{
         name: string;
         thread_id: string;
-        environment_id: string | null;
         turn_id: string | null;
       }>`
-        SELECT name, thread_id, environment_id, turn_id FROM workflow_steps
+        SELECT name, thread_id, turn_id FROM workflow_steps
         WHERE run_id = ${runId} AND status = 'running' AND thread_id IS NOT NULL
       `.pipe(Effect.orDie);
       return rows.map((row) => ({
         name: row.name,
         turn: {
           threadId: row.thread_id,
-          ...(row.environment_id === null ? {} : { environment: row.environment_id }),
           ...(row.turn_id === null ? {} : { turnId: row.turn_id }),
         },
       }));
@@ -1406,12 +1389,8 @@ export const make = Effect.gen(function* () {
     ),
     latestThreads: Effect.fn("WorkflowStore.latestThreads")(function* (runIds) {
       if (runIds.length === 0) return new Map();
-      const rows = yield* sql<{
-        run_id: string;
-        thread_id: string;
-        environment_id: string | null;
-      }>`
-        SELECT wanted.value AS run_id, step.thread_id, step.environment_id
+      const rows = yield* sql<{ run_id: string; thread_id: string }>`
+        SELECT wanted.value AS run_id, step.thread_id
         FROM json_each(${jsonText([...new Set(runIds)])}) AS wanted
         JOIN workflow_steps AS step ON step.rowid = (
           SELECT rowid FROM workflow_steps
@@ -1419,12 +1398,7 @@ export const make = Effect.gen(function* () {
           ORDER BY started_at DESC, rowid DESC LIMIT 1
         )
       `.pipe(Effect.orDie);
-      return new Map(
-        rows.map((row) => [
-          row.run_id,
-          { threadId: row.thread_id, environmentId: row.environment_id },
-        ]),
-      );
+      return new Map(rows.map((row) => [row.run_id, { threadId: row.thread_id }]));
     }),
     progress: Effect.fn("WorkflowStore.progress")(function* (runIds) {
       if (runIds.length === 0) return new Map<string, WorkflowRunProgress>();
@@ -1700,16 +1674,6 @@ export const make = Effect.gen(function* () {
         yield* sql`DELETE FROM workflow_triggers WHERE trigger_id = ${trigger_id}`;
       }
     }, Effect.orDie),
-    hookToken: Effect.fn("WorkflowStore.hookToken")(function* (hookId, fresh) {
-      yield* sql`
-        INSERT INTO workflow_hooks (hook_id, token) VALUES (${hookId}, ${fresh})
-        ON CONFLICT (hook_id) DO NOTHING
-      `;
-      const rows = yield* sql<{ token: string }>`
-        SELECT token FROM workflow_hooks WHERE hook_id = ${hookId}
-      `;
-      return rows[0]?.token ?? fresh;
-    }, Effect.orDie),
     queuesForPlace: Effect.fn("WorkflowStore.queuesForPlace")(function* (runId, name) {
       const rows = yield* sql`
         SELECT 1 FROM workflow_steps WHERE run_id = ${runId} AND name = ${name} AND kind = 'queue'
@@ -1723,7 +1687,7 @@ export const make = Effect.gen(function* () {
       return yield* sql<StepRow>`
         SELECT s.name, s.kind,
                CASE WHEN back.seq IS NULL THEN s.status ELSE 'running' END AS status,
-               s.attempts, s.detail, s.thread_id, s.environment_id, s.result_json, s.said,
+               s.attempts, s.detail, s.thread_id, s.result_json, s.said,
                s.started_at, CASE WHEN back.seq IS NULL THEN s.ended_at END AS ended_at,
                CASE WHEN s.kind = 'queue' AND (s.status = 'running' OR back.seq IS NOT NULL) THEN (
                  SELECT COUNT(*) FROM workflow_pool_places me

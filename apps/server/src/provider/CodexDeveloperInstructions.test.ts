@@ -71,7 +71,7 @@ describe("Codex device context", () => {
   it("adds the shared device block only when the session holds device access", () => {
     const tools = (device: boolean) =>
       buildCodexAdditionalContext({ model: "gpt-6.1-sol" }, { browser: true, device })
-        .bettercode_code_tools?.value ?? "";
+        .better_code_tools?.value ?? "";
 
     NodeAssert.ok(tools(true).includes(BETTER_CODE_DEVICE_TOOL_INSTRUCTIONS));
     NodeAssert.ok(!tools(true).includes("ToolSearch"));
@@ -80,5 +80,5 @@ describe("Codex device context", () => {
 });
 
 function runtimeInstructions(runtime: Parameters<typeof buildCodexAdditionalContext>[0]) {
-  return buildCodexAdditionalContext(runtime).bettercode_code_runtime!.value;
+  return buildCodexAdditionalContext(runtime).better_code_runtime!.value;
 }

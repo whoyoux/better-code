@@ -125,15 +125,16 @@ it.effect("a command id reused concurrently for two threads succeeds for only on
         return yield* getThreadRecords(...args);
       }),
     );
-    const closeShare = (threadId: ThreadId) =>
+    // A thread with no pull request watches has nothing for this to reopen.
+    const reopenChecks = (threadId: ThreadId) =>
       orchestrator.dispatch({
-        type: "thread.guest-share.close",
+        type: "thread.pull-request-watch.checks-reopen",
         commandId: CommandId.make("command:shared-noop"),
         threadId,
       });
     const noOpExits = yield* Effect.forEach(
       threadIds,
-      (threadId) => Effect.exit(closeShare(threadId)),
+      (threadId) => Effect.exit(reopenChecks(threadId)),
       {
         concurrency: "unbounded",
       },
@@ -150,7 +151,7 @@ it.effect("a command id reused concurrently for two threads succeeds for only on
         assert.equal(error.value._tag, "OrchestratorCommandIdConflictError");
       }
     }
-    const noOpReplay = yield* closeShare(threadIds[noOpWinner]!);
+    const noOpReplay = yield* reopenChecks(threadIds[noOpWinner]!);
     const noOpSuccess = noOpExits[noOpWinner]!;
     if (Exit.isSuccess(noOpSuccess)) {
       assert.equal(noOpReplay.sequence, noOpSuccess.value.sequence);

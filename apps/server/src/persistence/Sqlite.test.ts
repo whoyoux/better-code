@@ -10,7 +10,6 @@ import { assert, it } from "@effect/vitest";
 import * as HostProcess from "@better-code/shared/HostProcess";
 import * as NodeSqliteClient from "@better-code/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
-import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlError from "effect/sql/SqlError";
@@ -183,11 +182,8 @@ it.effect("names a database file that is not SQLite", () => {
 
 const ownBetterHome = Effect.fn(function* () {
   const { serverRuntimeStatePath } = yield* ServerConfig.ServerConfig;
-  // An empty home, so no boot service installed on this machine is read.
-  const home = yield* (yield* FileSystem.FileSystem).makeTempDirectoryScoped();
   yield* ServerOwnership.acquireServerOwnership(serverRuntimeStatePath).pipe(
     Effect.provide(ProcessRunner.layer),
-    Effect.provideService(HostProcess.HomeDirectory, home),
     Effect.provideService(HostProcess.Environment, {}),
   );
 });

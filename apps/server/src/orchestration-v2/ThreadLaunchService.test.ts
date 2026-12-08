@@ -531,7 +531,7 @@ it.effect(
   },
 );
 
-it.effect("leaves delegated tasks and workflow agent steps out of the top-level list", () => {
+it.effect("leaves workflow agent steps out of the top-level list", () => {
   const harness = makeHarness();
   return Effect.gen(function* () {
     const launches = yield* ThreadLaunch.ThreadLaunchService;
@@ -539,17 +539,6 @@ it.effect("leaves delegated tasks and workflow agent steps out of the top-level 
     yield* launches.launch(
       launchInput({ command: "command:top-level", thread: "thread:top-level" }),
     );
-    const delegated = yield* launches.launch({
-      ...launchInput({ command: "command:delegated", thread: "thread:delegated" }),
-      createdBy: "agent",
-      creationSource: "mcp",
-      linkOrigin: { sessionId: "mcp-session:linked", label: "Linked laptop" },
-      delegatedFrom: {
-        environmentId: EnvironmentId.make("environment:linked"),
-        threadId: ThreadId.make("thread:remote-parent"),
-        title: "Remote parent",
-      },
-    });
     const workflowStep = yield* launches.launch({
       ...launchInput({ command: "command:workflow-step", thread: "thread:workflow-step" }),
       createdBy: "system",
@@ -569,7 +558,7 @@ it.effect("leaves delegated tasks and workflow agent steps out of the top-level 
     const all = yield* threads.listProjectThreads({ projectId, includeSubagents: true });
     assert.includeMembers(
       all.map((thread) => thread.id),
-      [delegated.threadId, workflowStep.threadId],
+      [workflowStep.threadId],
     );
   }).pipe(Effect.provide(harness.layer));
 });
@@ -2070,61 +2059,6 @@ it.effect.each(["fails", "is interrupted", "is stopped again during retry"] as c
     }),
 );
 
-it.effect.each(["departing", "departed"] as const)("keeps setup stopped when %s", (state) =>
-  Effect.gen(function* () {
-    const fetchEntered = yield* Deferred.make<void>();
-    const harness = makeHarness({
-      fetchWorktreeBaseCommit: () =>
-        Deferred.succeed(fetchEntered, undefined).pipe(Effect.andThen(Effect.never)),
-    });
-    yield* Effect.gen(function* () {
-      const launches = yield* ThreadLaunch.ThreadLaunchService;
-      const threads = yield* ThreadManagement.ThreadManagementService;
-      const { threadId, projection } = yield* launches.launch(
-        launchInput({
-          command: "command:launch:moved-setup",
-          thread: "thread:launch:moved-setup",
-          message: "First message",
-          workspace: { type: "worktree", baseRef: "main", startFromOrigin: true },
-        }),
-      );
-      const runId = projection.runs[0]!.id;
-      yield* Deferred.await(fetchEntered);
-      yield* threads.dispatch({
-        type: "thread.stop",
-        commandId: CommandId.make("command:moved-setup:stop"),
-        threadId,
-      });
-      yield* threads.dispatch({
-        type: "thread.handoff.update",
-        threadId,
-        commandId: CommandId.make("command:moved-setup:handoff"),
-        expected: null,
-        handoff: {
-          handoffId: "test-move",
-          environmentId: EnvironmentId.make("box"),
-          label: "Box",
-          ...(state === "departed"
-            ? { state, threadId: ThreadId.make("thread:destination") }
-            : { state, projectId }),
-        },
-      });
-
-      const error = yield* launches
-        .retryPreparation({
-          commandId: CommandId.make("command:moved-setup:retry"),
-          threadId,
-          runId,
-        })
-        .pipe(Effect.flip);
-      const { runs } = yield* threads.getThreadRecords(threadId, ["runs"]);
-      assert.equal(runs[0]?.status, "interrupted");
-      assert.equal(error._tag, "OrchestratorThreadMovedError");
-      assert.include(error, { state, label: "Box" });
-    }).pipe(Effect.provide(harness.layer));
-  }),
-);
-
 it.effect("returns from prepareRun without retrying a scheduling failure", () =>
   Effect.gen(function* () {
     const rejected = yield* Deferred.make<void>();
@@ -3383,97 +3317,6 @@ const withLayoutProject = <A, E>(
     }).pipe(Effect.provide(layerTaskFolders));
   }).pipe(Effect.provide(Layer.mergeAll(NodeServices.layer, layerGit)), Effect.scoped);
 };
-
-it.live(
-  "a thread started through a link below full access gets no worktree from a project's layout command",
-  () =>
-    withLayoutProject(({ ran }) =>
-      Effect.gen(function* () {
-        const launches = yield* ThreadLaunch.ThreadLaunchService;
-        const launch = Effect.fnUntraced(function* (
-          name: string,
-          access: "full-access" | "auto-accept-edits",
-        ) {
-          const launched = yield* launches.launch({
-            ...launchInput({
-              command: `launch:${name}`,
-              thread: `thread:${name}`,
-              message: "Start",
-              workspace: { type: "worktree", baseRef: "main", branch: `feature/${name}` },
-            }),
-            createdBy: "agent",
-            creationSource: "mcp",
-            linkOrigin: { sessionId: "mcp-session:linked", label: "Linked laptop", access },
-          });
-          return yield* preparationSettled(launched.threadId);
-        });
-
-        const limited = yield* launch("limited", "auto-accept-edits");
-        assert.equal(limited.runs[0]?.status, "failed");
-        assert.isNull(limited.thread.worktreePath);
-        assert.equal(yield* ran, "");
-
-        // Preparing the same run again reads the link from the thread, not from a request.
-        const threads = yield* ThreadManagement.ThreadManagementService;
-        yield* launches.retryPreparation({
-          commandId: CommandId.make("launch:limited:retry"),
-          threadId: limited.thread.id,
-          runId: limited.runs[0]!.id,
-        });
-        yield* threads.streamStoredEventsFrom({ threadId: limited.thread.id }).pipe(
-          Stream.filter(
-            (stored) =>
-              stored.event.type === "run.updated" &&
-              (stored.commandId?.endsWith(":release") === true ||
-                stored.event.payload.status === "failed"),
-          ),
-          Stream.take(2),
-          Stream.runDrain,
-        );
-        assert.equal(yield* ran, "");
-
-        // A first message sent into an empty thread the link started names no link; the
-        // thread's own link still decides.
-        const emptyThreadId = ThreadId.make("thread:limited-empty");
-        yield* threads.dispatch({
-          type: "thread.create",
-          commandId: CommandId.make("launch:limited-empty:create"),
-          threadId: emptyThreadId,
-          projectId,
-          title: "Linked",
-          modelSelection,
-          runtimeMode: "full-access",
-          interactionMode: "default",
-          branch: null,
-          worktreePath: null,
-          createdBy: "agent",
-          creationSource: "mcp",
-          linkOrigin: {
-            sessionId: "mcp-session:linked",
-            label: "Linked laptop",
-            access: "auto-accept-edits",
-          },
-        });
-        yield* launches.launch({
-          ...launchInput({
-            command: "launch:limited-empty",
-            thread: emptyThreadId,
-            message: "Start",
-            workspace: { type: "worktree", baseRef: "main", branch: "feature/limited-empty" },
-          }),
-          reuseExistingThread: true,
-        });
-        const reused = yield* preparationSettled(emptyThreadId);
-        assert.equal(reused.runs[0]?.status, "failed");
-        assert.isNull(reused.thread.worktreePath);
-        assert.equal(yield* ran, "");
-
-        const full = yield* launch("full", "full-access");
-        assert.equal(full.runs[0]?.status, "starting");
-        assert.equal(yield* ran, "create\n");
-      }),
-    ),
-);
 
 it.live(
   "an agent's launch runs a project's approved layout command only when the thread that asked is in Full access",

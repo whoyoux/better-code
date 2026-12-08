@@ -1,5 +1,5 @@
 // What starts a run by itself. A trigger hands its workflow one value, so a workflow that lists
-// a trigger takes that value as its payload: `Tick` for a schedule, `WebhookRequest` for a hook.
+// a trigger takes that value as its payload: `Tick` for a schedule.
 import * as Duration from "effect/Duration";
 import * as Schema from "effect/Schema";
 
@@ -10,15 +10,6 @@ import type { Issue, PullRequest } from "./WorkflowForge.ts";
 /** The time a scheduled run was due, which is not the time it started. */
 export const Tick = Schema.Struct({ scheduledAt: Schema.String });
 export type Tick = typeof Tick.Type;
-
-/** A request to a workflow's hook URL, as it arrived. Header names are lower case. */
-export const WebhookRequest = Schema.Struct({
-  method: Schema.String,
-  headers: Schema.Record(Schema.String, Schema.String),
-  query: Schema.String,
-  body: Schema.String,
-});
-export type WebhookRequest = typeof WebhookRequest.Type;
 
 export interface ScheduleTrigger {
   readonly kind: "schedule";
@@ -32,11 +23,6 @@ export interface ScheduleTrigger {
         readonly weekdays?: ReadonlyArray<number>;
       };
 }
-export interface WebhookTrigger {
-  readonly kind: "webhook";
-  readonly name: string;
-  readonly key: ((request: WebhookRequest) => string | undefined) | undefined;
-}
 /** New issues or pull requests of a project, which the engine looks for by itself. */
 export interface OpenedTrigger {
   readonly kind: "issues" | "pullRequests";
@@ -47,7 +33,7 @@ export interface OpenedTrigger {
   readonly query?: string | undefined;
 }
 /** `Fires` is what the trigger gives the run it starts. */
-export type Trigger<Fires> = (ScheduleTrigger | WebhookTrigger | OpenedTrigger) & {
+export type Trigger<Fires> = (ScheduleTrigger | OpenedTrigger) & {
   readonly fires?: (value: Fires) => void;
 };
 
@@ -117,38 +103,21 @@ export const daily = (
   };
 };
 
-/**
- * A run for each request to this workflow's hook URL (`better workflow hooks` prints it). The run
- * decides what the request means, `stop` included. Two requests for which `key` gives the same
- * text are one run, which is how a sender's retries are told from new deliveries.
- */
-export const webhook = (
-  name: string,
-  options?: { readonly key?: (request: WebhookRequest) => string | undefined },
-): Trigger<WebhookRequest> => {
-  checkOptions(`webhook("${name}")`, options, ["key"]);
-  return { kind: "webhook", name, key: options?.key };
-};
-
-/** Refuses two hooks of one name, or two triggers that would fire on the same thing. */
+/** Refuses two triggers that would fire on the same thing. */
 export const checkTriggers = (
   workflow: string,
-  triggers: ReadonlyArray<ScheduleTrigger | WebhookTrigger | OpenedTrigger>,
+  triggers: ReadonlyArray<ScheduleTrigger | OpenedTrigger>,
 ) => {
   const seen = new Set<string>();
   for (const trigger of triggers) {
     // Labels are all-of, so repeats match the same issues; saved ids keep them to keep cursors.
     const id =
-      trigger.kind === "webhook"
-        ? `webhook:${trigger.name}`
-        : trigger.kind === "issues"
-          ? openedId("issues", { ...trigger, labels: [...new Set(trigger.labels)] })
-          : trigger.id;
+      trigger.kind === "issues"
+        ? openedId("issues", { ...trigger, labels: [...new Set(trigger.labels)] })
+        : trigger.id;
     if (seen.has(id)) {
       throw new Error(
-        trigger.kind === "webhook"
-          ? `workflow("${workflow}") has two hooks named "${trigger.name}". Give each its own name.`
-          : `workflow("${workflow}") lists the same ${trigger.kind === "schedule" ? "schedule" : "trigger"} twice. List it once.`,
+        `workflow("${workflow}") lists the same ${trigger.kind === "schedule" ? "schedule" : "trigger"} twice. List it once.`,
       );
     }
     seen.add(id);

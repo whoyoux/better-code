@@ -15,7 +15,6 @@ import {
   ProviderInstanceId,
   RunId,
   ScheduledTaskError,
-  ScheduledTask,
   RuntimeRequestId,
   ThreadId,
   TurnItemId,
@@ -64,7 +63,6 @@ import * as AnalyticsService from "../../telemetry/AnalyticsService.ts";
 import { dispatchFailure } from "../threadAccess.ts";
 import * as EnvironmentHandlers from "./environment/handlers.ts";
 import * as AttachmentHandlers from "./attachment/handlers.ts";
-import { ThreadToolkit } from "./thread/tools.ts";
 
 const layerOrchestratorToolkit = McpHttpServer.layerOrchestratorToolkit.pipe(
   Layer.provide(Layer.mock(ThreadLaunchService.ThreadLaunchService)({})),
@@ -79,9 +77,6 @@ import { htmlRenderFromToolItem } from "@better-code/shared/toolOutput";
 
 const decodeMcpAttachmentInput = Schema.decodeUnknownEffect(McpAttachmentInput);
 const decodeThreadReadResult = Schema.decodeUnknownEffect(OrchestratorMcpThreadReadResult);
-const decodeThreadSearchResult = Schema.decodeUnknownEffect(
-  ThreadToolkit.tools.better_thread_search.successSchema,
-);
 
 const layerThreadToolkit = McpHttpServer.layerThreadToolkit.pipe(
   Layer.provide(Layer.mock(ThreadSearch.ThreadSearch)({})),
@@ -853,7 +848,6 @@ it.effect("an MCP pin lands above every existing pin, as a client pin does", () 
     pinnedAt: pinned ? pinnedAt : null,
     pinOrderKey,
     mayBeLive: false,
-    hasRemoteTasks: false,
   });
   return Effect.gen(function* () {
     const server = yield* McpServer.McpServer;
@@ -935,10 +929,6 @@ it.effect("search names the calling thread, so an agent can tell its own match a
 
     const fromClient = yield* search(clientScope("auto"));
     expect(fromClient.structuredContent).toMatchObject({ currentThreadId: null });
-
-    // A linked environment on an older version answers without the field.
-    const fromOlderPeer = yield* decodeThreadSearchResult({ matches: [] });
-    expect(fromOlderPeer).toEqual({ matches: [] });
   }).pipe(
     Effect.provide(
       McpHttpServer.layerThreadToolkit.pipe(
@@ -1209,21 +1199,6 @@ it.effect("a caller cannot rewrite a scheduled task that runs above its own mode
 
 it.effect.each([
   {
-    scenario: "explains why a webhook task cannot run manually",
-    tasks: [
-      {
-        ...Schema.decodeSync(ScheduledTask)(scheduledTask("task-webhook", "full-access")),
-        schedule: { type: "webhook" as const, signature: null },
-      },
-    ],
-    error: new ScheduledTaskError({
-      message: "Webhook tasks run when their URL receives a request.",
-      cause: new Error("private-webhook-cause"),
-    }),
-    code: "orchestration_error",
-    message: "Webhook tasks run when their URL receives a request.",
-  },
-  {
     scenario: "reports a missing task before trying to run it",
     tasks: [],
     error: new ScheduledTaskError({ message: "must not run a missing task" }),
@@ -1234,7 +1209,7 @@ it.effect.each([
   Effect.gen(function* () {
     const server = yield* McpServer.McpServer;
     const result = yield* server
-      .callTool({ name: "run_scheduled_task_now", arguments: { taskId: "task-webhook" } })
+      .callTool({ name: "run_scheduled_task_now", arguments: { taskId: "task-missing" } })
       .pipe(
         Effect.provideService(
           McpInvocationContext.McpInvocationContext,

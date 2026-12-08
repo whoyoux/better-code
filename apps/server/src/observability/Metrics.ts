@@ -114,25 +114,6 @@ export const terminalSessionsTotal = Metric.counter("better_terminal_sessions_to
   incremental: true,
 });
 
-export const webhookDeliveriesTotal = Metric.counter("better_webhook_deliveries_total", {
-  description: "Webhook requests handled, by outcome and source.",
-  incremental: true,
-});
-
-export const webhookDeliveryDuration = Metric.timer("better_webhook_delivery_duration", {
-  description: "Time to verify, log, and enqueue one webhook request.",
-});
-
-export const webhookHeldDelay = Metric.timer("better_webhook_held_delay", {
-  description:
-    "Time between the relay receiving a webhook request and the environment handling it.",
-});
-
-export const webhookRunsTotal = Metric.counter("better_webhook_runs_total", {
-  description: "Runs started from webhook deliveries, by outcome.",
-  incremental: true,
-});
-
 export const secretRequestsTotal = Metric.counter("better_secret_requests_total", {
   description: "Secrets agents asked users for, by how each request ended.",
   incremental: true,

@@ -68,10 +68,10 @@ it.effect("keeps hosts independent when serials collide and another host fails",
         summary: Effect.succeed({
           id,
           label: id,
-          kind: id === "b" ? "ssh" : "local",
+          kind: "local",
           hubInstalled: true,
           agentDeviceInstalled: true,
-          platforms: id === "b" ? [] : [{ platform: "android", available: true }],
+          platforms: [{ platform: "android", available: true }],
         }),
         platformAvailability: (platform) => Effect.succeed({ platform, available: true }),
         ensureReady: () =>
@@ -94,7 +94,7 @@ it.effect("keeps hosts independent when serials collide and another host fails",
     const writeStarted = yield* Deferred.make<void>();
     const finishWrite = yield* Deferred.make<void>();
     const order: string[] = [];
-    const service = yield* DeviceService.makeWithHosts(hosts, undefined, () =>
+    const service = yield* DeviceService.makeWithHosts(hosts, () =>
       Effect.gen(function* () {
         order.push("write started");
         yield* Deferred.succeed(writeStarted, undefined);

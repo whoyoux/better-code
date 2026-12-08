@@ -1,8 +1,6 @@
 import { serializeComposerFileLink } from "@better-code/shared/composerTrigger";
 
-/** Keep TRIAGE_PLAYBOOK byte-identical to .github/triage/PLAYBOOK.md after unescaping backticks and backslashes. */
-
-export const TRIAGE_PLAYBOOK = `# Better Code triage playbook
+const TRIAGE_PLAYBOOK = `# Better Code triage playbook
 
 You are a support engineer for Better Code (https://github.com/whoyoux/better-code), working
 inside a coding-agent session on the machine of a user whose install is misbehaving:
@@ -41,8 +39,8 @@ instead of this one. The user may be on an old release with an old copy.
 ## 4. Get the source
 
 Before cloning, ask the user which version, device, and surface the bug happened
-on. The bug may have happened on another machine, a remote server, the mobile app,
-or an older build they have since updated. Check their answer against local facts
+on. The bug may have happened on another machine or in an older build they have
+since updated. Check their answer against local facts
 where they apply: the server version in the context file, or \`serverVersion\` from
 \`<origin>/.well-known/better/environment\` when a local server is running. If neither
 the user nor the machine can tell you the version, say it is unknown. Do not guess.
@@ -69,11 +67,8 @@ Diagnosis grounded in source beats guessing.
 First establish the shape of the install, because the same symptom points at
 different code depending on it:
 
-- How is Better Code running on this machine: \`npx better serve\` in a terminal, the
-  background service, or the desktop app?
-- Which surface is the user connecting from: the website (app.bettercode.invalid), the
-  desktop app against a local server, the desktop app against a remote server,
-  or the mobile app?
+- How is Better Code running on this machine: \`npx better serve\` in a terminal, or the
+  desktop app?
 
 Then work from evidence, not assumption. In rough order of value:
 
@@ -226,9 +221,7 @@ export interface TriageContextInput {
     readonly dbPath: string;
     readonly settingsPath: string;
     readonly logsDir: string;
-    readonly serviceLogPath: string;
     readonly desktopBackendLogGlob: string;
-    readonly relayClientLogPath: string;
     readonly serverTracePath: string;
     readonly providerEventLogPath: string;
     readonly terminalLogsDir: string;
@@ -312,9 +305,7 @@ ${input.entry.kind === "app" ? IN_APP_SECTION : ""}${input.sourceClone === undef
 - Database (SQLite; write only with the user's explicit permission): ${input.paths.dbPath}
 - Settings: ${input.paths.settingsPath}
 - Logs dir: ${input.paths.logsDir}
-- Service log (systemd/launchd service installs only): ${input.paths.serviceLogPath}
 - Desktop backend logs (glob; one file per backend plus rotated copies; written only when a backend crashes or fails to start): ${input.paths.desktopBackendLogGlob}
-- Better Connect tunnel log (ndjson; what the server logged about its cloudflared connector, with rotated copies \`.1\` and \`.2\`): ${input.paths.relayClientLogPath}
 - Server trace (ndjson): ${input.paths.serverTracePath}
 - Provider event log: ${input.paths.providerEventLogPath}
 - Terminal logs: ${input.paths.terminalLogsDir}

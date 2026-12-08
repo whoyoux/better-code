@@ -28,7 +28,6 @@ import {
   type OpenedTrigger,
   type ScheduleTrigger,
   type Trigger,
-  type WebhookTrigger,
 } from "./triggers.ts";
 import type { WorkflowAgents } from "./WorkflowAgents.ts";
 import {
@@ -775,7 +774,7 @@ export const stop = (reason: string): Effect.Effect<never, WorkflowStop> =>
   Effect.fail(new WorkflowStop({ reason }));
 
 /**
- * End the run because it was not this workflow's to do: a webhook delivery it ignores, a pull
+ * End the run because it was not this workflow's to do: an issue it ignores, a pull
  * request it opened itself. It ends as `skipped`, which lists leave out unless asked. Use `stop`
  * for a run that did something and then decided to end.
  */
@@ -885,7 +884,7 @@ export interface WorkflowDefinition<P = never, A = unknown> {
   readonly returns: Schema.Codec<unknown, unknown>;
   /** How long a paused run rests before it is resumed by itself, per pause in a row. */
   readonly resumeAfter: ReadonlyArray<Duration.Input>;
-  readonly triggers: ReadonlyArray<ScheduleTrigger | WebhookTrigger | OpenedTrigger>;
+  readonly triggers: ReadonlyArray<ScheduleTrigger | OpenedTrigger>;
   /** The kinds of question it asks, each with the label a list shows, in the order to show them. */
   readonly asks: AskKinds;
   /** How many of its runs may go on at once; undefined for no limit. */

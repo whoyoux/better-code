@@ -76,7 +76,7 @@ const policies = (): ReadonlyArray<Policy> => [
   {
     id: "Clients",
     title: "Allowed clients",
-    help: "What may connect to Better Code on this machine.\n\nWithout Remote, Better Code only listens on this machine, does not create pairing links, signs out devices that paired earlier, and turns Better Connect off. Check at least one client.\n\nDisabled or Not Configured: no restriction.",
+    help: "What may connect to Better Code on this machine. Check at least one client.\n\nDisabled or Not Configured: no restriction.",
     elements: [
       {
         kind: "checkbox",
@@ -92,38 +92,13 @@ const policies = (): ReadonlyArray<Policy> => [
         label: "A browser on this machine",
         defaultChecked: true,
       },
-      {
-        kind: "checkbox",
-        list: "Clients",
-        name: "remote",
-        label: "Remote: phones, other computers, app.bettercode.invalid",
-        defaultChecked: false,
-      },
     ],
-  },
-  {
-    id: "Connect",
-    title: "Allow Better Connect",
-    help: "Disabled turns Better Connect off and unlinks this machine. Other remote access still follows Allowed clients.\n\nEnabled or Not Configured leaves Better Connect available.",
-    toggle: "Connect",
-  },
-  {
-    id: "WebhookTasks",
-    title: "Allow webhook tasks",
-    help: "Disabled stops scheduled tasks from using webhook triggers. Existing webhook tasks are kept but do not run.",
-    toggle: "WebhookTasks",
   },
   {
     id: "BrowserCookieImport",
     title: "Allow importing browser cookies",
     help: "Disabled stops users from importing cookies from another browser into Better Code's browser.",
     toggle: "BrowserCookieImport",
-  },
-  {
-    id: "PreviewTunnel",
-    title: "Allow the preview tunnel",
-    help: "Disabled stops other devices from opening this machine's local servers through Better Code: no in-app browser tabs loaded on the device, no Open on this device, no port forwarding. Browser tabs still stream from this machine.",
-    toggle: "PreviewTunnel",
   },
   {
     id: "WorktreeLayoutCommands",
@@ -134,7 +109,7 @@ const policies = (): ReadonlyArray<Policy> => [
   {
     id: "Telemetry",
     title: "Allow usage data",
-    help: "Disabled stops Better Code from sending product usage data and relay connection traces. Enabled cannot turn them on for a user who turned them off.",
+    help: "Disabled stops Better Code from sending product usage data. Enabled cannot turn it on for a user who turned them off.",
     toggle: "Telemetry",
   },
   {

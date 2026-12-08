@@ -175,7 +175,6 @@ const BETTER_CLI_COMMANDS: ReadonlyArray<string> = [
   "better workflow signal",
   "better workflow withdraw",
   "better workflow questions",
-  "better workflow hooks",
   "better workflow store",
   "better workflow store list",
   "better workflow store set",
@@ -204,13 +203,6 @@ const BETTER_CLI_COMMANDS: ReadonlyArray<string> = [
   "better policy templates",
   "better policy settings",
   "better triage",
-  "better connect",
-  "better connect link",
-  "better connect login",
-  "better connect logout",
-  "better connect publish",
-  "better connect status",
-  "better connect unlink",
 ];
 
 export type FeedbackInput = typeof FeedbackInput.Type;

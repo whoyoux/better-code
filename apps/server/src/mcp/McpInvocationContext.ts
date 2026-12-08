@@ -7,16 +7,14 @@ import {
   PreviewAutomationUnavailableError,
   type ProviderInstanceId,
   type ProviderInteractionMode,
-  type OrchestrationV2LinkedSender,
   type RuntimeMode,
   type ThreadId,
 } from "@better-code/contracts";
 import * as Context from "effect/Context";
-import type * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import type { McpToolExposureMode } from "@better-code/provider-core/server/mcpSession";
-import { formatThreadLink, hostedThreadLink } from "@better-code/shared/threadLinks";
+import { formatThreadLink } from "@better-code/shared/threadLinks";
 
 const ALL_MCP_CAPABILITIES = [
   "preview",
@@ -41,44 +39,17 @@ export interface McpClientCaller {
   readonly sessionId: string;
   readonly label: string;
   readonly access: AuthMcpClientAccess;
-  /**
-   * Another Better Code environment's peer link. What it starts here carries its
-   * session as `linkOrigin`, and it changes only that work (`linkOrigin.ts`).
-   */
-  readonly linked?: boolean | undefined;
-  /** When a peer link's session ends unless it is used again, answered as `Better-Link-Expires-At`. */
-  readonly linkExpiresAt?: DateTime.Utc | undefined;
-  /**
-   * Narrower modes the client asked for on this request (`Better-Mode-Limit`):
-   * another environment passing on the limits of the agent it calls for.
-   */
+  /** Narrower modes the client asked for on this request (`Better-Mode-Limit`). */
   readonly narrowedTo?: ClientModes | undefined;
-  /** A linked environment's thread this request is made for (`Better-Sender-Thread`). */
-  readonly senderThread?: OrchestrationV2LinkedSender | undefined;
-  /** An outside client's thread links go through this hosted app, as Copy thread's do. */
-  readonly hostedAppUrl?: string | undefined;
 }
 
 /**
  * `Better-Mode-Limit: <runtimeMode>/<interactionMode>` lets an OAuth client cap
- * a request below what it was approved with: another environment passes on
- * the limits of the agent it calls for. It can only narrow (see
+ * a request below what it was approved with, such as the limits of the agent it
+ * calls for. It can only narrow (see
  * `clientModeCeiling`), so a client gains nothing by sending a broad one.
  */
 export const MODE_LIMIT_HEADER = "better-mode-limit";
-
-/**
- * `Better-Link-Expires-At: <ISO time>` answers a peer link's request with when its
- * session now ends. Using a link renews it, so the linking side keeps this.
- */
-export const LINK_EXPIRES_AT_HEADER = "better-link-expires-at";
-
-/**
- * `Better-Sender-Thread: <environmentId>/<threadId>/<title>`, each URI-encoded: the
- * thread another environment makes a request for, so what it sends here can name
- * it. Read only from a linked client.
- */
-export const SENDER_THREAD_HEADER = "better-sender-thread";
 
 export interface ClientModes {
   readonly runtimeMode: RuntimeMode;
@@ -154,8 +125,6 @@ export interface McpInvocationScope {
   readonly requestNamespace: string;
   readonly thread: McpThreadCaller | undefined;
   readonly client: McpClientCaller | undefined;
-  /** False while the Linked environments beta is off here; `/mcp` reads it per request. */
-  readonly linkedEnvironments?: boolean;
   /** The Agent feedback mode here; `/mcp` reads it per request. Unset is off. */
   readonly agentFeedback?: AgentFeedbackMode;
   /** The broadest runtime mode an administrator lets a thread run in here. Unset is full access. */
@@ -163,8 +132,7 @@ export interface McpInvocationScope {
   /** True while Labs → Workflows is on here; `/mcp` reads it per request. Unset is off. */
   readonly workflows?: boolean;
   /**
-   * The origin this `/mcp` request reached, e.g. a Better Connect tunnel. Hosted clients cannot
-   * see the URL they were configured with, so links they must fetch carry it. Unset in-process.
+   * The origin this `/mcp` request reached, so links clients must fetch carry it. Unset in-process.
    */
   readonly origin?: string | undefined;
   /** False when the calling thread's project is on no forge Better reads; `/mcp` reads it per request. */
@@ -173,22 +141,12 @@ export interface McpInvocationScope {
   readonly toolExposure?: McpToolExposureMode | undefined;
 }
 
-/**
- * Better Code renders `better-thread://` links as thread chips. Other MCP clients cannot open them, so
- * they get the hosted link Copy thread copies, which opens the thread in either app or a browser.
- * A known `title` labels the chip for clients that cannot load this environment's threads.
- */
+/** A known `title` labels the thread chip for clients that cannot load this environment's threads. */
 export const threadLinkFor = (
-  scope: Pick<McpInvocationScope, "environmentId" | "client">,
+  scope: Pick<McpInvocationScope, "environmentId">,
   threadId: ThreadId,
   title?: string,
-): string => {
-  const hostedAppUrl = scope.client?.hostedAppUrl;
-  const ref = { environmentId: scope.environmentId, threadId };
-  return hostedAppUrl === undefined
-    ? formatThreadLink(ref, title)
-    : hostedThreadLink(ref, hostedAppUrl);
-};
+): string => formatThreadLink({ environmentId: scope.environmentId, threadId }, title);
 
 export class McpInvocationContext extends Context.Service<
   McpInvocationContext,
@@ -230,16 +188,6 @@ export const hiddenFromThreads = (): boolean => {
   const fiber = Fiber.getCurrent();
   const scope = fiber && Context.getOrUndefined(fiber.context, McpInvocationContext);
   return scope?.thread === undefined;
-};
-
-/**
- * `McpSchema.EnabledWhen` for tools one environment calls on another over a link, which no agent
- * and no other outside client is offered. Discovery only: the handler refuses the call too.
- */
-export const linkedCallersOnly = (): boolean => {
-  const fiber = Fiber.getCurrent();
-  const scope = fiber && Context.getOrUndefined(fiber.context, McpInvocationContext);
-  return scope?.client?.linked === true;
 };
 
 /** `McpSchema.EnabledWhen` for agent feedback tools, for every client including `better feedback`. */

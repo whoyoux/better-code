@@ -3704,7 +3704,7 @@ it.layer(Layer.merge(layerTest, ProviderContinuationRequests.layer))(
                 threadId: child.childThreadId,
                 stopDelegatedTasks: false,
               },
-              stopDescendants: () => Effect.void,
+              stopDescendants: Effect.void,
             });
             yield* eventSink.write({
               commandId: reconcileCommandId(`followup-command-stopped-${ending}`),
@@ -4750,7 +4750,7 @@ it.layer(Layer.merge(layerTest, ProviderContinuationRequests.layer))(
                 threadId: child.childThreadId,
                 stopDelegatedTasks: false,
               },
-              stopDescendants: () => Effect.void,
+              stopDescendants: Effect.void,
             });
           }
           yield* eventSink.write({
@@ -5816,7 +5816,7 @@ it.layer(layerTest)("delegated tasks across a server restart", (it) => {
           threadId: child.childThreadId,
           stopDelegatedTasks: false,
         },
-        stopDescendants: () => Effect.void,
+        stopDescendants: Effect.void,
       });
       const waitingRetry = yield* tracker.trackWorkspaceRetry(child.childThreadId);
       yield* cancel;
@@ -5904,7 +5904,7 @@ it.layer(layerTest)("delegated tasks across a server restart", (it) => {
           threadId: child.childThreadId,
           stopDelegatedTasks: false,
         },
-        stopDescendants: () => Effect.void,
+        stopDescendants: Effect.void,
       });
       const task = (yield* orchestrator.getThreadProjection(threadId)).subagents.find(
         (row) => row.id === child.taskId,
@@ -5972,7 +5972,7 @@ it.layer(layerTest)("delegated tasks across a server restart", (it) => {
           threadId: interrupted.childThreadId,
           stopDelegatedTasks: false,
         },
-        stopDescendants: () => Effect.void,
+        stopDescendants: Effect.void,
       });
       const interruptedTask = (yield* orchestrator.getThreadProjection(threadId)).subagents.find(
         (row) => row.id === interrupted.taskId,

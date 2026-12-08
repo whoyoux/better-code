@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off -- The service launcher starts before the CLI runtime.
+// @effect-diagnostics nodeBuiltinImport:off -- The process launcher starts before the CLI runtime.
 import * as NodeModule from "node:module";
 import * as NodeSea from "node:sea";
 import * as NodeURL from "node:url";

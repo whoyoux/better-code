@@ -277,7 +277,7 @@ it("readThread preserves caller access errors and matches shell status and lates
     });
     expect(laterPage.thread.pullRequests).toBeUndefined();
     expect(laterPage.thread.pullRequestCount).toBe(8);
-    // A read from past the tail is the newest page, which a linked environment asks for.
+    // A read from past the tail is the newest page.
     const newestPage = yield* service.readThread(makeScope(), {
       threadId: parentThreadId,
       beforePosition: Number.MAX_SAFE_INTEGER,
@@ -363,8 +363,6 @@ it("readThread preserves caller access errors and matches shell status and lates
 it("readThread pages cut-off text without splitting an emoji across pages", async () => {
   const text = "a😀bc";
   const itemId = TurnItemId.make("turn-item-mcp-reasoning");
-  const webhookToolItemId = TurnItemId.make("turn-item-mcp-webhook-tool");
-  const webhookToken = "wJalrXUtnFEMI_K7MDENG-bPxRfiCYEXAMPLEKEY1234";
   const projection = {
     thread: baseThread({
       threadId: parentThreadId,
@@ -403,27 +401,6 @@ it("readThread pages cut-off text without splitting an emoji across pages", asyn
       sourceItemId: TurnItemId.make(`turn-item-mcp-${index}`),
       item: { ...row.item, text: "x".repeat(600) },
     })),
-    {
-      ...row,
-      position: 12,
-      sourceItemId: webhookToolItemId,
-      item: {
-        ...row.item,
-        type: "dynamic_tool",
-        toolName: "schedule_task",
-        input: {
-          prompt: "Triage {{body.action}}",
-          schedule: {
-            type: "webhook",
-            signature: { header: "x-hub-signature-256", encoding: "hex", prefix: "", secret: "s3" },
-          },
-        },
-        output: {
-          webhookUrl: `https://relay.test/v1/hooks/0123456789abcdef/task-1/${webhookToken}`,
-          path: `/api/hooks/task-1/${webhookToken}`,
-        },
-      },
-    },
   ];
 
   const layer = layerOrchestratorService.pipe(
@@ -520,18 +497,6 @@ it("readThread pages cut-off text without splitting an emoji across pages", asyn
     const firstHint = JSON.stringify(firstEnvelope);
     expect(firstHint).toContain("maxCharsPerItem");
     expect(firstHint).toContain("textOffset");
-
-    const webhookTool = yield* service.readThread(makeScope(), {
-      threadId: parentThreadId,
-      view: "activity",
-      itemId: webhookToolItemId,
-      maxCharsPerItem: 2_000,
-    });
-    const webhookToolText = webhookTool.items[0]?.text ?? "";
-    expect(webhookToolText).toContain("/v1/hooks/0123456789abcdef/task-1/[withheld]");
-    expect(webhookToolText).toContain("/api/hooks/task-1/[withheld]");
-    expect(webhookToolText).not.toContain(webhookToken);
-    expect(webhookToolText).not.toContain('"s3"');
   }).pipe(Effect.provide(layer), Effect.runPromise);
 });
 
@@ -908,25 +873,11 @@ it("readThread returns the newest items that fit the response budget", async () 
       read,
     );
     const fromStart = yield* service.readThread(makeScope(), { ...read, afterPosition: -1 });
-    const linked = yield* service.readThread(
-      {
-        ...makeScope(),
-        thread: undefined,
-        client: {
-          sessionId: "laptop",
-          label: "Better Code · laptop",
-          access: "auto",
-          linked: true,
-        },
-      },
-      read,
-    );
 
     expect(pageOptions).toEqual([
       { beforePosition: Number.POSITIVE_INFINITY, limit: 100, view: "activity" },
       { beforePosition: Number.POSITIVE_INFINITY, limit: 100, view: "activity" },
       { afterPosition: -1, limit: 100, view: "activity" },
-      { beforePosition: Number.POSITIVE_INFINITY, limit: 100, view: "activity" },
     ]);
     // Claude Code saves results over ~50k chars of this JSON to a file instead of showing them.
     expect(JSON.stringify(result).length).toBeLessThan(31_000);
@@ -941,9 +892,6 @@ it("readThread returns the newest items that fit the response budget", async () 
     expect(fromStart.items[0]?.position).toBe(0);
     expect(fromStart.hasMore).toBe(true);
     expect(fromStart.nextPosition).toBe(fromStart.items.at(-1)?.position);
-    expect(linked.items.at(-1)?.position).toBe(99);
-    expect(linked.earlierPosition).toBe(linked.items[0]?.position);
-    expect(linked.hasMore).toBe(false);
   }).pipe(Effect.provide(layer), Effect.runPromise);
 });
 

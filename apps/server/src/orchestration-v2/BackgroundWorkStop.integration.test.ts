@@ -270,7 +270,7 @@ const stopEarlierBackgroundWork = ({
               completedAt: null,
               updatedAt: now,
               type: "command_execution",
-              input: "vp run dev --share",
+              input: "vp run dev",
             },
           },
         ],

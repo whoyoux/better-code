@@ -141,7 +141,6 @@ const layerDeviceServiceMock = Layer.mock(DeviceService.DeviceService)({
     ),
   screenshot: () => Effect.succeed({ device, png }),
   close: () => Effect.void,
-  testHost: () => Effect.die("not used"),
   // As for an Expo device, agent-device knows the device by a different id than Better.
   agentTarget: () =>
     Effect.succeed({
@@ -394,7 +393,7 @@ it.effect("device_open reports a failed host's setup error instead of no devices
 describe("device targeting across hosts", () => {
   const macHost = {
     id: "mac-mini",
-    kind: "ssh" as const,
+    kind: "local" as const,
     label: "Mac Mini",
     platforms: [
       { platform: "ios" as const, available: true },

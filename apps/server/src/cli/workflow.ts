@@ -1,4 +1,4 @@
-import { WorkflowHook, WorkflowRunStatus } from "@better-code/contracts";
+import { WorkflowRunStatus } from "@better-code/contracts";
 import * as HostProcess from "@better-code/shared/HostProcess";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
@@ -21,7 +21,6 @@ import {
 const RunResult = Schema.Struct({ run: WorkflowRun, steps: Schema.Array(WorkflowStep) });
 const RunsResult = Schema.Struct({ runs: Schema.Array(WorkflowRun) });
 const QuestionsResult = Schema.Struct({ questions: Schema.Array(Workflows.WorkflowQuestion) });
-const HooksResult = Schema.Struct({ hooks: Schema.Array(WorkflowHook) });
 const WithdrawResult = Schema.Struct({
   ...RunResult.fields,
   withdrawal: Schema.Literals(["withdrawn", "not_open"]),
@@ -51,9 +50,7 @@ const printRun = Effect.fn("cli.workflow.printRun")(function* (
     yield* Console.log(
       `  ${step.status.padEnd(9)}  ${step.kind.padEnd(5)}  ${step.name}${
         step.attempts > 1 ? `  (${step.attempts} tries)` : ""
-      }${step.environmentId === null ? "" : `  in ${step.environmentId}`}${
-        step.detail === null ? "" : `  ${step.detail}`
-      }`,
+      }${step.detail === null ? "" : `  ${step.detail}`}`,
     );
   }
   if (result.run.result !== null) yield* printJson(result.run.result);
@@ -384,27 +381,6 @@ const questionsCommand = Command.make("questions", {
   ),
 );
 
-const hooksCommand = Command.make("hooks", {
-  ...projectLocationFlags,
-  json: jsonFlag,
-}).pipe(
-  Command.withDescription(
-    "List the URL paths that start runs. Each holds its hook's secret; add the server's origin.",
-  ),
-  Command.withHandler((flags) =>
-    withThreadTools(
-      flags,
-      Effect.fn("cli.workflow.hooks")(function* (tools) {
-        const { hooks } = yield* tools.call("better_workflow", { action: "hooks" }, HooksResult);
-        if (flags.json) return yield* printJson(hooks);
-        for (const hook of hooks) {
-          yield* Console.log(`${hook.workflow}  ${hook.name}  ${hook.path}`);
-        }
-      }),
-    ).pipe(reportThreadErrors),
-  ),
-);
-
 const StoreResult = Schema.Struct({
   entries: Schema.Array(Schema.Struct({ key: Schema.String, value: Schema.Json })),
 });
@@ -498,7 +474,6 @@ export const workflowCommand = Command.make("workflow").pipe(
     signalCommand,
     withdrawCommand,
     questionsCommand,
-    hooksCommand,
     storeCommand,
   ]),
 );

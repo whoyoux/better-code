@@ -883,7 +883,7 @@ const decodeManagerEnvironment = Schema.decodeUnknownEffect(
   Schema.fromJsonString(Schema.Struct({ data: Schema.Array(Schema.String) })),
 );
 
-// Boot services miss the desktop environment imported later into the systemd user manager.
+// The desktop environment is imported into the systemd user manager after login, so the process environment can miss it.
 const readGraphicalSessionEnv = Effect.fn("externalLauncher.readGraphicalSessionEnv")(
   function* () {
     const hostEnv = yield* HostProcess.Environment;

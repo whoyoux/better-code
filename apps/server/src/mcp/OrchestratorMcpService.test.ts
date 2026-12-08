@@ -31,7 +31,7 @@ import {
   type ServerProvider,
 } from "@better-code/contracts";
 import { checkpointWorkspace } from "@better-code/provider-testing/replayWorkspace";
-import { formatThreadLink, hostedThreadLink } from "@better-code/shared/threadLinks";
+import { formatThreadLink } from "@better-code/shared/threadLinks";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -999,7 +999,7 @@ describe("OrchestratorMcpService", () => {
             ),
           stopDelegatedTasks: () => Effect.void,
           cancelDelegatedTask: ({ command, stopDescendants }) =>
-            stopDescendants(() => Effect.die("No remote descendants in this test")).pipe(
+            stopDescendants.pipe(
               Effect.andThen(Ref.update(dispatched, (commands) => [...commands, command])),
               Effect.andThen(
                 Effect.fail(
@@ -1104,7 +1104,7 @@ describe("OrchestratorMcpService", () => {
             ),
           stopDelegatedTasks: () => Effect.void,
           cancelDelegatedTask: ({ command, stopDescendants }) =>
-            stopDescendants(() => Effect.die("No remote descendants in this test")).pipe(
+            stopDescendants.pipe(
               Effect.andThen(Ref.update(dispatched, (commands) => [...commands, command])),
             ),
         }),
@@ -1288,7 +1288,7 @@ describe("OrchestratorMcpService", () => {
             ),
           stopDelegatedTasks: () => Effect.void,
           cancelDelegatedTask: ({ command, stopDescendants }) =>
-            stopDescendants(() => Effect.die("No remote descendants in this test")).pipe(
+            stopDescendants.pipe(
               Effect.andThen(Ref.update(dispatched, (commands) => [...commands, command])),
             ),
         }),
@@ -1456,7 +1456,7 @@ describe("OrchestratorMcpService", () => {
               Effect.as({} as never),
             ),
           cancelDelegatedTask: ({ command, stopDescendants }) =>
-            stopDescendants(() => Effect.die("No remote descendants in this test")).pipe(
+            stopDescendants.pipe(
               Effect.andThen(Ref.update(dispatched, (commands) => [...commands, command])),
             ),
           stopDelegatedTasks: () =>
@@ -4232,11 +4232,11 @@ describe("OrchestratorMcpService provider resolution", () => {
     const projectId = ProjectId.make("project:scheduled");
     const boundThreadId = ThreadId.make("thread:scheduled-bound");
     const task = (overrides: Partial<ScheduledTask>): ScheduledTask => ({
-      id: ScheduledTaskId.make("scheduled-task:webhook"),
-      title: "On push",
-      prompt: "Do {{body.instruction}}",
+      id: ScheduledTaskId.make("scheduled-task:hourly"),
+      title: "Hourly",
+      prompt: "Check the build",
       enabled: true,
-      schedule: { type: "webhook", signature: null },
+      schedule: { type: "interval", everyMs: 3_600_000 },
       projectId,
       threadId: null,
       workspaceStrategy: { type: "root" },
@@ -4252,11 +4252,6 @@ describe("OrchestratorMcpService provider resolution", () => {
       lastRunStatus: "never",
       lastRunError: null,
       runCount: 0,
-      webhook: {
-        path: "/hooks/scheduled-task/secret",
-        url: "https://better.example/hooks/secret",
-        hasSecret: false,
-      },
       ...overrides,
     });
     const supervisedClient: McpInvocationScope = {
@@ -4334,20 +4329,6 @@ describe("OrchestratorMcpService provider resolution", () => {
         ),
       );
 
-    it.effect("lists a webhook task without its URL to a caller that may run it", () =>
-      Effect.gen(function* () {
-        const upserted = yield* Ref.make(0);
-        const listed = yield* OrchestratorMcpService.OrchestratorMcpService.pipe(
-          Effect.flatMap((mcp) => mcp.listScheduledTasks(supervisedClient, { projectId })),
-          Effect.provide(service([task({})], null, upserted)),
-        );
-        assert.deepEqual(
-          listed.tasks.map((summary) => [summary.webhookUrl, summary.webhookSignature]),
-          [[undefined, "none"]],
-        );
-      }),
-    );
-
     it.effect("lists only the named task within the requested project", () =>
       Effect.gen(function* () {
         const upserted = yield* Ref.make(0);
@@ -4369,38 +4350,6 @@ describe("OrchestratorMcpService provider resolution", () => {
       }),
     );
 
-    it.effect("returns a webhook URL when creating a task, not when updating it", () =>
-      Effect.gen(function* () {
-        const upserted = yield* Ref.make(0);
-        const hook = task({});
-        const timer = task({
-          schedule: { type: "interval", everyMs: 3_600_000 },
-          webhook: undefined,
-        });
-        const created = yield* OrchestratorMcpService.OrchestratorMcpService.pipe(
-          Effect.flatMap((mcp) =>
-            mcp.scheduleTask(supervisedClient, {
-              projectId,
-              prompt: hook.prompt,
-              schedule: { type: "webhook" },
-            }),
-          ),
-          Effect.provide(service([hook], null, upserted)),
-        );
-        assert.equal(created.webhookUrl, "https://better.example/hooks/secret");
-        const converted = yield* OrchestratorMcpService.OrchestratorMcpService.pipe(
-          Effect.flatMap((mcp) =>
-            mcp.updateScheduledTask(supervisedClient, {
-              scheduledTaskId: timer.id,
-              schedule: { type: "webhook" },
-            }),
-          ),
-          Effect.provide(service([timer], null, upserted, hook)),
-        );
-        assert.equal(converted.webhookUrl, undefined);
-      }),
-    );
-
     it.effect("checks a bound task against its thread's current modes", () =>
       Effect.gen(function* () {
         const upserted = yield* Ref.make(0);
@@ -4413,8 +4362,6 @@ describe("OrchestratorMcpService provider resolution", () => {
         const mcp = yield* OrchestratorMcpService.OrchestratorMcpService.pipe(
           Effect.provide(layer),
         );
-        const listed = yield* mcp.listScheduledTasks(supervisedClient, { projectId });
-        assert.equal(listed.tasks[0]?.webhookUrl, undefined);
         const error = yield* mcp
           .updateScheduledTask(supervisedClient, {
             scheduledTaskId: bound.id,
@@ -4448,7 +4395,7 @@ describe("OrchestratorMcpService provider resolution", () => {
             mcp.scheduleTask(supervisedClient, {
               projectId,
               prompt,
-              schedule: { type: "webhook" },
+              schedule: { type: "interval", everyMs: 3_600_000 },
               freshSession: true,
               clientRequestId: "nightly",
             });
@@ -4508,7 +4455,6 @@ describe("OrchestratorMcpService provider resolution", () => {
         });
         assert.equal(yield* Ref.get(upserted), 1);
         assert.equal(updated.scheduledTaskId, bound.id);
-        assert.equal(updated.webhookUrl, undefined);
       }),
     );
   });
@@ -5746,7 +5692,6 @@ describe("OrchestratorMcpService thread lookup", () => {
     client: { sessionId: "thread-lookup", label: "Claude Code", access: "full-access" },
     capabilities: new Set(["orchestration"]),
     issuedAt: 1,
-    linkedEnvironments: false,
   };
   const service = (
     shells: ReadonlyArray<OrchestrationV2ThreadShell>,
@@ -5873,7 +5818,6 @@ describe("OrchestratorMcpService thread lookup", () => {
         for (const link of [
           `better-thread://v2/${ref.environmentId}/${ref.threadId}`,
           formatThreadLink(ref, "Delegated task"),
-          hostedThreadLink(ref),
         ]) {
           const read = yield* mcp
             .readThread(client, { threadId: ThreadId.make(link) })
@@ -5935,55 +5879,6 @@ describe("OrchestratorMcpService thread lookup", () => {
           }),
         ),
       );
-    }),
-  );
-
-  it.effect("records the linked environment's thread that sent a message", () =>
-    Effect.gen(function* () {
-      const target = liveThreadShell(ThreadId.make("thread:target"));
-      const sender = {
-        environmentId: EnvironmentId.make("environment:a"),
-        threadId: ThreadId.make("thread:orc"),
-        title: "orc lead",
-      };
-      const linked = (senderThread?: typeof sender): McpInvocationScope => ({
-        ...client,
-        client: {
-          sessionId: "link-a",
-          label: "A",
-          access: "full-access",
-          linked: true,
-          ...(senderThread === undefined ? {} : { senderThread }),
-        },
-      });
-      const sendAs = (scope: McpInvocationScope) =>
-        Effect.gen(function* () {
-          const inputs: Array<ThreadManagementService.ThreadManagementSendInput> = [];
-          const sent = yield* Ref.make(0);
-          yield* Effect.gen(function* () {
-            const mcp = yield* OrchestratorMcpService.OrchestratorMcpService;
-            yield* mcp.sendToThread(scope, { threadId: target.id, message: "hello" });
-          }).pipe(
-            Effect.provide(
-              service([target], sent, {
-                getProjectThreadRecords: () => Effect.succeed(idleThreadProjection(target)),
-                sendToThread: (input) => {
-                  inputs.push(input);
-                  return Effect.succeed({
-                    run: { id: RunId.make("run:sent"), status: "running" },
-                    delivery: "started",
-                  } as never);
-                },
-              }),
-            ),
-          );
-          return inputs[0];
-        });
-
-      const fromLink = yield* sendAs(linked(sender));
-      assert.deepStrictEqual(fromLink?.linkedSender, sender);
-      assert.isUndefined(fromLink?.senderThreadId);
-      assert.isUndefined((yield* sendAs(linked()))?.linkedSender);
     }),
   );
 
@@ -6120,7 +6015,6 @@ describe("OrchestratorMcpService thread list", () => {
               shells.map((thread) => ({
                 ...thread,
                 mayBeLive: isLiveSubagentShell(thread),
-                hasRemoteTasks: false,
               })),
             ),
           getShellSnapshot: (options) => {

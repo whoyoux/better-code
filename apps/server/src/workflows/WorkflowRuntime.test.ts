@@ -157,11 +157,11 @@ it.effect(
           'Better.workflow("banana", { version: 1, payload: Better.Tick, triggers: [Better.every("banana")] }, () => Effect.void);\n',
         );
         assert.include(banana.problems[0]?.message ?? "", 'Write one such as "5 minutes"');
-        const twoHooks = yield* definitions.save(
-          "hooks.ts",
-          'Better.workflow("hooks", { version: 1, payload: Better.WebhookRequest, triggers: [Better.webhook("in"), Better.webhook("in")] }, () => Effect.void);\n',
+        const repeated = yield* definitions.save(
+          "repeated.ts",
+          'Better.workflow("repeated", { version: 1, payload: Better.Tick, triggers: [Better.daily("09:00"), Better.daily("09:00")] }, () => Effect.void);\n',
         );
-        assert.include(twoHooks.problems[0]?.message ?? "", 'two hooks named "in"');
+        assert.include(repeated.problems[0]?.message ?? "", "lists the same schedule twice");
         assert.include((yield* definitions.remove("hold.ts")).problems[0]?.message ?? "", "hold@1");
         assert.deepStrictEqual(
           (yield* definitions.read).files.map((file) => file.name),
@@ -808,7 +808,7 @@ it.effect("cancellation stops linked launches and corrections acknowledged late"
                 .stepThread(...args)
                 .pipe(
                   Effect.tap(() =>
-                    args[4].endsWith(`/${late}`)
+                    args[3].endsWith(`/${late}`)
                       ? Deferred.succeed(recorded, undefined)
                       : Effect.void,
                   ),
@@ -824,7 +824,7 @@ it.effect("cancellation stops linked launches and corrections acknowledged late"
             (input.key.endsWith(`/${late}`)
               ? Deferred.succeed(started, undefined).pipe(Effect.andThen(Deferred.await(reply)))
               : Effect.void
-            ).pipe(Effect.as({ threadId: "thread", environment: "env-b", turnId: input.key })),
+            ).pipe(Effect.as({ threadId: "thread", turnId: input.key })),
           result: () => Effect.succeed({ ending: "completed", detail: "", reply: "" }),
           interrupt: (turn) =>
             Effect.sync(() => {
@@ -838,7 +838,7 @@ it.effect("cancellation stops linked launches and corrections acknowledged late"
       yield* fileSystem.writeFileString(
         at("helper.ts"),
         `Better.workflow("helper", { version: 1, payload: Schema.Struct({}) }, () =>
-  Effect.asVoid(Better.agent("work", { brief: "Do it.", project: "p", environment: "env-b", returns: Schema.Struct({ head: Schema.String }) })),
+  Effect.asVoid(Better.agent("work", { brief: "Do it.", project: "p", returns: Schema.Struct({ head: Schema.String }) })),
 );
 `,
       );
@@ -850,9 +850,7 @@ it.effect("cancellation stops linked launches and corrections acknowledged late"
         yield* Deferred.succeed(reply, undefined);
         yield* Deferred.await(recorded);
         yield* workflows.sweep;
-        assert.deepStrictEqual(stops, [
-          { threadId: "thread", environment: "env-b", turnId: `${runId}/${late}` },
-        ]);
+        assert.deepStrictEqual(stops, [{ threadId: "thread", turnId: `${runId}/${late}` }]);
       }).pipe(
         Effect.provide(runtime),
         Effect.scoped,
@@ -864,7 +862,7 @@ it.effect("cancellation stops linked launches and corrections acknowledged late"
 
 const linkedWorkflow = (cleanup: boolean) => `Better.workflow("linked", {
   version: 1, payload: Schema.Struct({})${cleanup ? ", onEnd: () => Effect.void" : ""}
-}, () => Effect.asVoid(Better.agent("work", { brief: "Do it.", project: "p", environment: "env-b" })));
+}, () => Effect.asVoid(Better.agent("work", { brief: "Do it.", project: "p" })));
 `;
 
 it.effect("a pending stop survives removing the last workflow definition", () =>
@@ -872,8 +870,7 @@ it.effect("a pending stop survives removing the last workflow definition", () =>
     const stopped = yield* Deferred.make<string | undefined>();
     let online = false;
     const { fileSystem, at, runtime } = yield* setup(undefined, undefined, {
-      start: (input) =>
-        Effect.succeed({ threadId: "thread", environment: "env-b", turnId: input.key }),
+      start: (input) => Effect.succeed({ threadId: "thread", turnId: input.key }),
       result: () => Effect.never,
       interrupt: (turn) =>
         Effect.suspend(() =>
@@ -928,8 +925,7 @@ it.effect("cleanup waits for the first recovery stop after cancellation is inter
       undefined,
       undefined,
       {
-        start: (input) =>
-          Effect.succeed({ threadId: "thread", environment: "env-b", turnId: input.key }),
+        start: (input) => Effect.succeed({ threadId: "thread", turnId: input.key }),
         result: () => Effect.never,
         interrupt: () =>
           Effect.suspend(() => {

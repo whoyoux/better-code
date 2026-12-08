@@ -3201,7 +3201,9 @@ it.layer(layerGitManagerTest)("GitManager", (it) => {
           updatedAt: "2026-03-01T10:00:00.000Z",
         });
         expect(listedSelectors(providerCalls).includes("upstream/effect-atom")).toBe(false);
-        expect(listedSelectors(providerCalls).includes("acmecorp:upstream/effect-atom")).toBe(false);
+        expect(listedSelectors(providerCalls).includes("acmecorp:upstream/effect-atom")).toBe(
+          false,
+        );
         expect(
           listedSelectors(providerCalls).includes("my-org/upstream:upstream/effect-atom"),
         ).toBe(false);

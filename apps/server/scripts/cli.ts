@@ -158,7 +158,7 @@ const buildExeCmd = Command.make(
           return yield* new ServerCliExecutableImportError({ bundlePath, specifiers });
         }
       }
-      // The service launcher's memory win depends on the CLI staying out of the bootstrap.
+      // The bootstrap must stay small: the CLI stays out of it.
       const bootstrapBytes = (yield* fs.stat(bootstrapPath)).size;
       if (bootstrapBytes > 1024 * 1024) {
         return yield* new ServerCliBootstrapTooLargeError({
