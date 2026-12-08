@@ -22,22 +22,6 @@ export function threadGroups<T extends Grouped>(threads: readonly T[]) {
   return groups;
 }
 
-// Each block takes its highest member's position in the normal shelf order.
-export function adjacentGroupMembers<T extends Grouped>(threads: readonly T[]): readonly T[] {
-  const groups = threadGroups(threads);
-  if (groups.size === 0) return threads;
-  const result: T[] = [];
-  for (const thread of threads) {
-    if (!thread.group) result.push(thread);
-    else {
-      const members = groups.get(thread.group.id);
-      if (members) result.push(...members);
-      groups.delete(thread.group.id);
-    }
-  }
-  return result;
-}
-
 type InboxMember = Grouped &
   Pick<
     EnvironmentThreadShell,
@@ -190,37 +174,4 @@ export function groupDifferences<T extends GroupMember>(
       (differs((t) => pullRequestIdentity(t) === pullRequest) ? 4 : 0) |
       (differs((t) => projectKey(t) === projectKey(first)) ? 8 : 0)
   ]!;
-}
-
-export interface ThreadGroupRow {
-  /** The group name and member count, on the first row of the group only. */
-  readonly heading: string | null;
-  readonly differences: GroupDifferences;
-}
-
-export function groupRowsEqual(a: ThreadGroupRow | undefined, b: ThreadGroupRow | undefined) {
-  return a === b || (a?.heading === b?.heading && a?.differences === b?.differences);
-}
-
-// Native virtual lists render a heading with the first row so that shelf offsets
-// and swipe targets still refer to individual threads. `loaded` is every loaded thread of the
-// shelf when `threads` is one page of it: a group with members below the page counts as "3+".
-export function threadGroupRows(
-  threads: readonly EnvironmentThreadShell[],
-  loaded: readonly EnvironmentThreadShell[] = threads,
-) {
-  const rows = new Map<EnvironmentThreadShell, ThreadGroupRow>();
-  const loadedGroups = loaded === threads ? null : threadGroups(loaded);
-  for (const [id, members] of threadGroups(threads)) {
-    const differences = groupDifferences(members, (t) => `${t.environmentId}:${t.projectId}`);
-    const more = (loadedGroups?.get(id)?.length ?? 0) > members.length ? "+" : "";
-    for (const thread of members) {
-      rows.set(thread, {
-        heading:
-          thread === members[0] ? `${thread.group!.name}  ·  ${members.length}${more}` : null,
-        differences,
-      });
-    }
-  }
-  return rows;
 }

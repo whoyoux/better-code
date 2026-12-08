@@ -6,7 +6,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Stream from "effect/Stream";
 
-import { T3_HOME } from "../e2e.config.ts";
+import { BETTER_HOME } from "../e2e.config.ts";
 import { rpcClient, runPromise, test, WEB } from "./better.ts";
 
 const PROBE = String.raw`import { writeFileSync } from "node:fs";
@@ -51,7 +51,7 @@ test(
       messages: ["hello"],
     });
     const terminal = { threadId: ThreadId.make(thread.threadId), terminalId: DEFAULT_TERMINAL_ID };
-    const connect = rpcClient(T3_HOME, app.baseUrl ?? "");
+    const connect = rpcClient(BETTER_HOME, app.baseUrl ?? "");
     await runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;

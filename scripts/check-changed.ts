@@ -467,10 +467,18 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
   const command = (name: string, args: ReadonlyArray<string>) => ({ name, run: vp(args) });
   const fileCommand = (name: string, args: ReadonlyArray<string>, paths: ReadonlyArray<string>) => {
     if (platform !== "win32") return command(name, [...args, ...paths]);
-    // CreateProcess limits the entire command line to 32,767 characters.
-    const batches = Array.from({ length: Math.ceil(paths.length / 50) }, (_, index) =>
-      paths.slice(index * 50, (index + 1) * 50),
-    );
+    // Leave room under CreateProcess's command-line limit for Node, Vite+, and quoted paths.
+    const batches: string[][] = [[]];
+    let length = 0;
+    for (const file of paths) {
+      const fileLength = file.length + 4;
+      if (length + fileLength > 24_000) {
+        batches.push([]);
+        length = 0;
+      }
+      batches.at(-1)!.push(file);
+      length += fileLength;
+    }
     return {
       name,
       run: Effect.forEach(batches, (batch) => vp([...args, ...batch])).pipe(
@@ -656,12 +664,11 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
     ...(vitestTests.length > 0
       ? [
           {
-            ...command(`test (${vitestTests.length} files)`, [
-              "test",
-              "run",
-              "--passWithNoTests",
-              ...vitestTests,
-            ]),
+            ...fileCommand(
+              `test (${vitestTests.length} files)`,
+              ["test", "run", "--passWithNoTests"],
+              vitestTests,
+            ),
             serial: true,
           },
         ]
