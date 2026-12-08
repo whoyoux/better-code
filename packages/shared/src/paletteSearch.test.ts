@@ -650,6 +650,13 @@ describe("scoreThreadSearch beyond Latin text and titles", () => {
       ],
     });
     expect(search("etap", thread("Fix e\u0301t app"))).toBeNull();
+    const typo = (query: string, title: string) =>
+      scoreThreadSearch(foldSearchQuery(query), thread(title), NOW, { typos: true });
+    expect(typo("resuem", nfdResume)).toMatchObject({
+      quality: 0.45,
+      ranges: [{ start: 0, end: 8 }],
+    });
+    expect(typo("edietur", "e\u0301diteur")?.ranges).toEqual([{ start: 0, end: 8 }]);
   });
 });
 
@@ -1235,15 +1242,15 @@ describe("scoreMessageMatch", () => {
         "resume draft",
         { quality: 1.25, offset: 0 },
         [
-          [0, 7],
+          [0, 8],
           [9, 14],
         ],
       ],
-      ["Open résumé", '"resume"', { quality: 1, offset: 5 }, [[5, 12]]],
-      ["Open résumé", "résumé", { quality: 1, offset: 5 }, [[5, 12]]],
+      ["Open résumé", '"resume"', { quality: 1, offset: 5 }, [[5, 13]]],
+      ["Open résumé", "résumé", { quality: 1, offset: 5 }, [[5, 13]]],
       ["résumés draft", '"resume draft"', null, []],
       ["résumés", '"resume"', null, []],
-      ["résumés", "resume", { quality: 0.8, offset: 0 }, [[0, 7]]],
+      ["résumés", "resume", { quality: 0.8, offset: 0 }, [[0, 8]]],
       ["ré́́́sume draft", '"resume draft"', { quality: 1.25, offset: 0 }, [[0, 16]]],
       // The server's index keeps this mark, so search does not read through it either.
       ["a᪰bc draft", '"abc draft"', null, []],

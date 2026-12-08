@@ -158,6 +158,7 @@ describe("HtmlRender", () => {
       for (const page of [
         "<style>main{min-height:100vh}</style>",
         "<style media=screen>main{height: calc(100dvh - 2rem)}",
+        '<style media="(width > 400px)">main{height:100vh}</style>',
         "<div style='top:.5svh'></div>",
         "<div style=height:100vh></div>",
         "<style>main{min-height:100vmax}</style>",
@@ -174,6 +175,9 @@ describe("HtmlRender", () => {
         "<style>main{min-height:1e+2vh}</style>",
         '<style>p::after{content:"\\\\"}main{height:100vh}</style>',
         "<style>/* don't */main{height:100vh}/* it's */</style>",
+        "<style>main{height:/* full */100vh}</style>",
+        "<style>p{font:14px/3vh sans-serif}</style>",
+        `<main style="height:/* full */100vh">x</main>`,
         "<style>main{background:url(https://example.com/*);height:100vh}</style>",
         "<style>.x\\'y{height:100vh;--label:'ok'}</style>",
         `<main style="--a:&quot;'&quot;;height:100vh;--b:&quot;'&quot;">x</main>`,
@@ -183,11 +187,11 @@ describe("HtmlRender", () => {
         expect(error).toBeInstanceOf(HtmlRender.HtmlRenderViewportHeightError);
       }
       yield* htmlRender.prepare(
-        '<style>main{width:100vw;height:320px}</style><img src="data:image/png;base64,AB1vh+2vh/3vhC">',
+        '<style>main{width:100vw;height:320px}</style><img src="data:image/png;base64,AB1vh+2vh/3vhC"><div style="background:url(&quot;data:image/png;base64,AB1vh+2vh/3vhC&quot;)"></div>',
         true,
       );
       yield* htmlRender.prepare(
-        '<style>.h-100vmax,.min-h-100vb,.h\\+100vh{height:200px}</style><main class="h-100vmax">hi</main>',
+        '<style>.h-100vmax,.min-h-100vb,.h\\+100vh,.h\\/100vh{height:200px}</style><main class="h-100vmax">hi</main>',
         true,
       );
       yield* htmlRender.prepare(

@@ -770,10 +770,11 @@ it.effect("a change held back by a run goes in once that run ends, with no furth
 it.live("a load that cannot find a helper counts it among the files it imports", () =>
   Effect.gen(function* () {
     const { at, fileSystem } = yield* setup();
+    const path = yield* Path.Path;
     const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
     yield* fileSystem.writeFileString(
       at("demo.ts"),
-      'import { value } from "./helpers/value.ts";\nT3.workflow("demo", { version: 1, payload: Schema.Struct({}), returns: Schema.String }, () => Effect.succeed(value));\n',
+      'import { value } from "./helpers/value.ts";\nBetter.workflow("demo", { version: 1, payload: Schema.Struct({}), returns: Schema.String }, () => Effect.succeed(value));\n',
     );
     const twice = `
       import * as NodeFS from "node:fs";
@@ -815,8 +816,8 @@ it.live("a load that cannot find a helper counts it among the files it imports",
       stdout.trim(),
       JSON.stringify([
         "WorkflowDefinitionsLoadError",
-        ["helpers/value.ts"],
-        ["helpers/value.ts"],
+        [path.join("helpers", "value.ts")],
+        [path.join("helpers", "value.ts")],
         1,
       ]),
       stderr,
@@ -1046,6 +1047,7 @@ it.effect("cleanup waits for the first recovery stop after cancellation is inter
     const recoveryEntered = yield* Deferred.make<void>();
     const release = yield* Deferred.make<void>();
     const swept = yield* Deferred.make<void>();
+    const cleaned = yield* Deferred.make<void>();
     const clock = yield* Latch.make(true);
     let first = true;
     let checking = false;
@@ -1054,6 +1056,16 @@ it.effect("cleanup waits for the first recovery stop after cancellation is inter
       Effect.map(WorkflowStore.make, (real) =>
         WorkflowStore.WorkflowStore.of({
           ...real,
+          stepEnded: (runId, name, status, detail, output) =>
+            real
+              .stepEnded(runId, name, status, detail, output)
+              .pipe(
+                Effect.tap(() =>
+                  name === "onEnd" && status === "completed"
+                    ? Deferred.succeed(cleaned, undefined)
+                    : Effect.void,
+                ),
+              ),
           pruneSkipped: (...args) =>
             real
               .pruneSkipped(...args)
@@ -1102,6 +1114,7 @@ it.effect("cleanup waits for the first recovery stop after cancellation is inter
       yield* Deferred.succeed(release, undefined);
       yield* Fiber.join(sweep);
       yield* workflows.sweep;
+      yield* Deferred.await(cleaned);
       const cleanup = (yield* workflows.get(runId)).steps.find((step) => step.name === "onEnd");
       assert.deepStrictEqual([cleanup?.status, cleanup?.attempts], ["completed", 1]);
     }).pipe(

@@ -91,6 +91,11 @@ describe("projectMonogram", () => {
     expect(projectMonogram("")).toBe("PR");
     expect(projectMonogram("—")).toBe("PR");
   });
+
+  it("shows a lone Tibetan stack once", () => {
+    expect(projectMonogram("སྒྲ")).toBe("སྒྲ");
+    expect(projectMonogram("སྐ")).toBe("སྐ");
+  });
 });
 
 describe("countProjectMonogramGraphemes", () => {
