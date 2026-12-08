@@ -4144,6 +4144,14 @@ export default function ChatView(props: ChatViewProps) {
                                     : composerBannerItems
                                 }
                                 resumeCompactionTokens={resumeCompactionTokens}
+                                spend={{
+                                  providerInstanceId: activeProviderInstanceId,
+                                  model: activeUsageModel,
+                                  providers: providerStatuses,
+                                  sources:
+                                    serverConfig?.usageLimitSources ?? EMPTY_USAGE_LIMIT_SOURCES,
+                                  cost: activeThreadCost,
+                                }}
                                 keepFullHistory={keepFullHistory}
                                 onToggleKeepFullHistory={toggleKeepFullHistoryStable}
                                 sideChatAvailable={sideChat.available}
@@ -4430,7 +4438,6 @@ export default function ChatView(props: ChatViewProps) {
                     providers: providerStatuses,
                     sources: serverConfig?.usageLimitSources ?? EMPTY_USAGE_LIMIT_SOURCES,
                     contextWindow: activeContextWindow,
-                    cost: activeThreadCost,
                   }}
                   taskList={detailsTaskList}
                 />

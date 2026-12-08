@@ -14,28 +14,20 @@ import {
   paceRemainingPercent,
   remainingPercent,
 } from "@better-code/shared/usageLimits";
-import { formatCurrencyAmount } from "@better-code/shared/usageFormat";
 import { formatDuration, limitsNotice } from "@better-code/shared/usageLimitsCopy";
 import { Link } from "@tanstack/react-router";
 import { msg, useGT, useLocale, useMessages } from "gt-react";
-import { useAtomValue } from "@effect/atom-react";
 import { useId, useState, type ReactNode } from "react";
 
 import { usePrimarySettings } from "../../hooks/useSettings";
 import { useNowMinute } from "../../hooks/useNowMinute";
-import { serverEnvironment } from "../../state/server";
 import { useEnvironmentScope } from "../../state/session";
-import { useAtomCommand } from "../../state/use-atom-command";
-import type {
-  ContextWindowSnapshot,
-  ThreadProviderCost,
-} from "@better-code/client-runtime/state/context-window";
+import type { ContextWindowSnapshot } from "@better-code/client-runtime/state/context-window";
 import { useFormattingLocale } from "../../i18n/I18nProvider";
 import { formatContextWindowTokens } from "../../lib/contextWindow";
 import { cn } from "../../lib/utils";
 import { formatUpcomingTimestamp } from "../../timestampFormat";
 import { Button } from "../ui/button";
-import { RefreshIcon } from "../ui/refresh-icon";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 import { UsageAccessDialog } from "../usage/UsageAccessDialog";
 import { formatContextWindowCompactionMessage } from "./compaction.logic";
@@ -59,7 +51,6 @@ export interface ThreadDetailsUsageInput {
   readonly providers: readonly ServerProvider[];
   readonly sources: UsageLimitSourceSnapshots;
   readonly contextWindow: ContextWindowSnapshot | null;
-  readonly cost: ReadonlyArray<ThreadProviderCost>;
 }
 
 export type UsageTone = "error" | "warning" | null;
@@ -77,7 +68,7 @@ export function ThreadDetailsUsage({
   model,
   providers,
   sources,
-}: Omit<ThreadDetailsUsageInput, "contextWindow" | "cost"> & {
+}: Omit<ThreadDetailsUsageInput, "contextWindow"> & {
   readonly environmentId: EnvironmentId;
 }) {
   const gt = useGT();
@@ -85,7 +76,14 @@ export function ThreadDetailsUsage({
   const now = Date.parse(`${nowMinute}:00Z`);
   const resolved = resolveThreadDetailsLimits(providerInstanceId, model, providers, sources, now);
   const quotas = resolveThreadHttpQuotas(providerInstanceId, sources);
-  if (!resolved && quotas.length === 0) return null;
+  // Credit shows in the composer beside the chat's cost, so windowless accounts have nothing here.
+  const empty =
+    !resolved ||
+    (resolved.kind === "instance" &&
+      !resolved.limits.needsUsageAccess &&
+      limitsNotice(resolved.limits) === null &&
+      resolved.limits.windows.length === 0);
+  if (empty && quotas.length === 0) return null;
 
   return (
     <ThreadDetailsSection
@@ -106,12 +104,7 @@ export function ThreadDetailsUsage({
         ) : (
           resolved &&
           (quotas.length === 0 || limitsNotice(resolved.limits) === null) && (
-            <InstanceRows
-              limits={resolved.limits}
-              now={now}
-              environmentId={environmentId}
-              instanceId={providerInstanceId}
-            />
+            <InstanceRows limits={resolved.limits} now={now} />
           )
         )}
         {quotas.map(({ key, accountLabel, window }) => (
@@ -125,13 +118,9 @@ export function ThreadDetailsUsage({
 function InstanceRows({
   limits,
   now,
-  environmentId,
-  instanceId,
 }: {
   readonly limits: ServerProviderUsageLimits;
   readonly now: number;
-  readonly environmentId: EnvironmentId;
-  readonly instanceId: ProviderInstanceId | null;
 }) {
   const gt = useGT();
   const m = useMessages();
@@ -149,80 +138,7 @@ function InstanceRows({
       />
     );
   }
-  return (
-    <>
-      {limits.windows.map((window) => (
-        <LimitRow key={window.id} window={window} now={now} />
-      ))}
-      {limits.balance ? (
-        <BalanceRow
-          balance={limits.balance}
-          environmentId={environmentId}
-          instanceId={instanceId}
-        />
-      ) : null}
-    </>
-  );
-}
-
-/** Prepaid credit left on the account, such as a team's shared balance. */
-function BalanceRow({
-  balance,
-  environmentId,
-  instanceId,
-}: {
-  readonly balance: NonNullable<ServerProviderUsageLimits["balance"]>;
-  readonly environmentId: EnvironmentId;
-  readonly instanceId: ProviderInstanceId | null;
-}) {
-  const gt = useGT();
-  const locale = useLocale();
-  const value = formatCurrencyAmount(balance, locale);
-  const canRefresh = useAtomValue(serverEnvironment.refreshProviders.permissionAtom(environmentId));
-  const refreshProviders = useAtomCommand(serverEnvironment.refreshProviders, {
-    label: "Refresh credits",
-  });
-  const [refreshing, setRefreshing] = useState(false);
-  const refresh = async () => {
-    if (instanceId === null || refreshing) return;
-    setRefreshing(true);
-    // The command settles to a result instead of throwing, so the button always comes back.
-    await refreshProviders({ environmentId, input: { instanceId, limitsOnly: true } });
-    setRefreshing(false);
-  };
-  return (
-    <UsageRow
-      action={
-        canRefresh && instanceId !== null ? (
-          <Button
-            variant="ghost"
-            size="icon-tiny"
-            aria-label={gt`Refresh credits`}
-            title={gt`Refresh credits`}
-            disabled={refreshing}
-            onClick={() => void refresh()}
-          >
-            <RefreshIcon refreshing={refreshing} />
-          </Button>
-        ) : undefined
-      }
-      label={gt({ context: "prepaid credit row label" })`Credits`}
-      fill={null}
-      tone={balance.amount <= 0 ? "error" : null}
-      value={value}
-      tooltip={
-        <>
-          <span className="text-foreground">{gt`Credits left: ${{ value }}`}</span>
-          {balance.label ? (
-            <span className="text-muted-foreground">
-              {gt`Account: ${{ account: balance.label }}`}
-            </span>
-          ) : null}
-        </>
-      }
-      opensUsage
-    />
-  );
+  return limits.windows.map((window) => <LimitRow key={window.id} window={window} now={now} />);
 }
 
 /** Limits that need Better to read the agent's sign-in, which the user has not allowed yet. */
@@ -274,13 +190,7 @@ function UsageAccessRow({
 }
 
 /** The thread's context window. The bar fills as context is used; the tick marks auto-compaction. */
-export function ThreadDetailsContext({
-  usage,
-  cost,
-}: {
-  readonly usage: ContextWindowSnapshot | null;
-  readonly cost: ReadonlyArray<ThreadProviderCost>;
-}) {
+export function ThreadDetailsContext({ usage }: { readonly usage: ContextWindowSnapshot }) {
   const gt = useGT();
   return (
     <ThreadDetailsSection
@@ -289,8 +199,7 @@ export function ThreadDetailsContext({
       showHeading={false}
     >
       <div className="grid grid-cols-[auto_minmax(3rem,1fr)_auto] gap-x-3 text-xs">
-        {cost.length > 0 ? <CostRow cost={cost} /> : null}
-        {usage ? <ContextRow usage={usage} /> : null}
+        <ContextRow usage={usage} />
       </div>
     </ThreadDetailsSection>
   );
@@ -342,29 +251,6 @@ function ContextRow({ usage }: { readonly usage: ContextWindowSnapshot }) {
               {formatContextWindowCompactionMessage(threshold, m)}
             </span>
           ) : null}
-        </>
-      }
-    />
-  );
-}
-
-function CostRow({ cost }: { readonly cost: ReadonlyArray<ThreadProviderCost> }) {
-  const gt = useGT();
-  const locale = useLocale();
-  const value = cost.map((entry) => formatCurrencyAmount(entry, locale)).join(" + ");
-  return (
-    <UsageRow
-      label={gt({ context: "thread cost row label" })`Cost`}
-      fill={null}
-      tone={null}
-      value={value}
-      emphasized
-      tooltip={
-        <>
-          <span className="text-foreground">{gt`Cost of this chat: ${{ value }}`}</span>
-          <span className="text-muted-foreground">
-            {gt`As reported by the agent for its sessions in this chat.`}
-          </span>
         </>
       }
     />
@@ -487,9 +373,7 @@ export function UsageRow({
   description = [],
   tooltip,
   muted = false,
-  emphasized = false,
   opensUsage = false,
-  action,
 }: {
   readonly label: string;
   /** Bar fill from 0 to 100. Null hides the bar. */
@@ -503,11 +387,7 @@ export function UsageRow({
   readonly description?: readonly string[];
   readonly tooltip: ReactNode;
   readonly muted?: boolean;
-  /** A text-only row whose value is the point of the row, such as what the chat cost. */
-  readonly emphasized?: boolean;
   readonly opensUsage?: boolean;
-  /** A control at the row's end, kept outside the row so it never nests inside its link. */
-  readonly action?: ReactNode;
 }) {
   const gt = useGT();
   const descriptionId = useId();
@@ -519,10 +399,9 @@ export function UsageRow({
       opensUsage
         ? "group cursor-pointer active:bg-black/[0.06] dark:active:bg-white/[0.12]"
         : "cursor-default",
-      action !== undefined && "pe-8",
     ),
   };
-  const row = (
+  return (
     <Tooltip>
       <TooltipTrigger
         render={
@@ -567,11 +446,9 @@ export function UsageRow({
               ? "text-error-foreground"
               : tone === "warning"
                 ? "text-warning-foreground"
-                : emphasized
-                  ? "font-semibold text-foreground"
-                  : fill === null
-                    ? "text-muted-foreground"
-                    : "text-foreground/80",
+                : fill === null
+                  ? "text-muted-foreground"
+                  : "text-foreground/80",
           )}
         >
           {value}
@@ -590,12 +467,5 @@ export function UsageRow({
         </div>
       </TooltipPopup>
     </Tooltip>
-  );
-  if (action === undefined) return row;
-  return (
-    <div className="relative col-span-3 grid grid-cols-subgrid">
-      {row}
-      <span className="absolute inset-y-0 end-1.5 flex items-center">{action}</span>
-    </div>
   );
 }

@@ -10,6 +10,7 @@ import {
   type ServerProviderUpdateState,
 } from "@better-code/contracts";
 import * as Cause from "effect/Cause";
+import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -205,6 +206,9 @@ const retainSelectDefaults = (
 };
 
 const MAX_WORKSPACE_SNAPSHOTS_PER_PROVIDER = 16;
+// A limits read can call the agent's account API (Kilo's `kilo profile`), so repeated refresh
+// clicks from the chat, the card, or the usage page reuse a recent read instead.
+const USAGE_REFRESH_COOLDOWN_MS = 30_000;
 
 function dropProviderWorkspaceSnapshot(provider: ServerProvider, cwd: string): ServerProvider {
   return provider.workspaceSnapshots?.some((snapshot) => snapshot.cwd === cwd)
@@ -1507,11 +1511,21 @@ export const layer = Layer.effect(
       }
     });
 
+    const usageRefreshedAtRef = yield* Ref.make(new Map<ProviderInstanceId, number>());
     const refreshOneUsage = Effect.fn("refreshOneUsage")(function* (
       instance: ProviderInstance,
       fresh: boolean,
     ) {
       if (!instance.enabled || !instance.snapshot.refreshUsage) return;
+      const now = yield* Clock.currentTimeMillis;
+      const recent = yield* Ref.modify(usageRefreshedAtRef, (refreshedAt) => {
+        const last = refreshedAt.get(instance.instanceId);
+        if (last !== undefined && now - last < USAGE_REFRESH_COOLDOWN_MS) {
+          return [true, refreshedAt] as const;
+        }
+        return [false, new Map(refreshedAt).set(instance.instanceId, now)] as const;
+      });
+      if (recent) return;
       const providerSource = buildSnapshotSource(instance);
       const result = yield* instance.snapshot
         .refreshUsage({ fresh })

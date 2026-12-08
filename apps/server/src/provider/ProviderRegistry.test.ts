@@ -2686,12 +2686,21 @@ it.layer(
             (entry) => entry.instanceId === first.instance.instanceId,
           );
           assert.strictEqual(refreshedFirst?.usageLimits?.checkedAt, "2026-06-10T00:05:00.000Z");
-          // Only a user's refresh lets providers skip their read interval.
           assert.deepStrictEqual(yield* first.takeUsageReads, [false]);
+          assert.deepStrictEqual(yield* second.takeUsageReads, [false]);
+          yield* TestClock.adjust("30 seconds");
           yield* registry.refreshUsageLimits(undefined, { fresh: true });
           yield* registry.refreshUsageLimits(second.instance.instanceId, { fresh: true });
           assert.deepStrictEqual(yield* first.takeUsageReads, [true]);
-          assert.deepStrictEqual(yield* second.takeUsageReads, [false, true, true]);
+          assert.deepStrictEqual(yield* second.takeUsageReads, [true]);
+
+          // Repeated clicks reuse a recent read instead of asking the agent's account again.
+          yield* registry.refreshUsageLimits(first.instance.instanceId);
+          yield* registry.refreshUsageLimits();
+          assert.deepStrictEqual(yield* first.takeUsageReads, []);
+          yield* TestClock.adjust("30 seconds");
+          yield* registry.refreshUsageLimits(first.instance.instanceId);
+          assert.deepStrictEqual(yield* first.takeUsageReads, [true]);
 
           yield* first.takeMaintenanceReads;
           yield* Ref.set(updateEvents, []);
