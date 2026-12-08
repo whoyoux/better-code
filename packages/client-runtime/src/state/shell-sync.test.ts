@@ -1268,6 +1268,13 @@ describe("environment shell cold start", () => {
     shellOlderSettled: true,
     environment: { serverVersion: "1.0.0" },
   };
+  const SHELL_WIRE_FLAGS = {
+    compactShell: true,
+    compactIds: true,
+    acceptShellDeltas: true,
+    requestCompletionMarker: true,
+  } as const;
+
   const FAMILY_FLAGS = { omitIdleSubagents: true, omitOlderSettled: true };
 
   const makeColdStart = Effect.fn("test.makeColdStartShell")(function* (
@@ -1739,7 +1746,7 @@ describe("environment shell cold start", () => {
       yield* Deferred.await(claimed);
       yield* TestClock.adjust("30 millis");
       const first = yield* Queue.take(h.subscriptions);
-      expect(first.input).toEqual({ ...FAMILY_FLAGS, requestCompletionMarker: true });
+      expect(first.input).toEqual({ ...FAMILY_FLAGS, ...SHELL_WIRE_FLAGS });
       yield* Queue.offerAll(first.events, [
         { kind: "snapshot", snapshot: { ...v2ShellSnapshot, snapshotSequence: HTTP_SEQUENCE + 1 } },
         { kind: "synchronized" },
@@ -2003,7 +2010,7 @@ describe("environment shell cold start", () => {
         const wrongConfig = yield* Deferred.make<never>();
         const wrong = yield* makeOpeningHarness(Deferred.await(wrongConfig) as never);
         const wrongSub = yield* Queue.take(wrong.subscriptions);
-        expect(wrongSub.input).toEqual({ ...FAMILY_FLAGS, requestCompletionMarker: true });
+        expect(wrongSub.input).toEqual({ ...FAMILY_FLAGS, ...SHELL_WIRE_FLAGS });
         yield* Queue.offerAll(wrongSub.events, [
           { kind: "snapshot", snapshot: { ...v2ShellSnapshot, snapshotSequence: 99 } },
           { kind: "synchronized" },
@@ -2025,7 +2032,7 @@ describe("environment shell cold start", () => {
         const lateMismatchConfig = yield* Deferred.make<never>();
         const lateMismatch = yield* makeOpeningHarness(Deferred.await(lateMismatchConfig) as never);
         const firstSub = yield* Queue.take(lateMismatch.subscriptions);
-        expect(firstSub.input).toEqual({ ...FAMILY_FLAGS, requestCompletionMarker: true });
+        expect(firstSub.input).toEqual({ ...FAMILY_FLAGS, ...SHELL_WIRE_FLAGS });
         yield* Queue.offerAll(firstSub.events, [
           { kind: "snapshot", snapshot: { ...v2ShellSnapshot, snapshotSequence: 55 } },
           { kind: "synchronized" },
@@ -2044,7 +2051,7 @@ describe("environment shell cold start", () => {
           shellOlderSettled: false,
         } as never);
         const reloadedSub = yield* Queue.take(lateMismatch.subscriptions);
-        expect(reloadedSub.input).toEqual({ requestCompletionMarker: true });
+        expect(reloadedSub.input).toEqual(SHELL_WIRE_FLAGS);
         yield* Queue.offerAll(reloadedSub.events, [
           { kind: "snapshot", snapshot: { ...v2ShellSnapshot, snapshotSequence: 56 } },
           { kind: "synchronized" },
