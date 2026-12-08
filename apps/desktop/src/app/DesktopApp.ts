@@ -15,7 +15,6 @@ import * as ElectronSafeStorage from "../electron/ElectronSafeStorage.ts";
 import { installDesktopIpcHandlers } from "../ipc/DesktopIpcHandlers.ts";
 import * as DesktopAppActivation from "./DesktopAppActivation.ts";
 import * as DesktopAppIdentity from "./DesktopAppIdentity.ts";
-import * as DesktopCliShim from "./DesktopCliShim.ts";
 import * as DesktopCliCommand from "./DesktopCliCommand.ts";
 import * as DesktopApplicationMenu from "../window/DesktopApplicationMenu.ts";
 import * as DesktopWindow from "../window/DesktopWindow.ts";
@@ -31,7 +30,7 @@ import * as DesktopLinuxUrlHandler from "./DesktopLinuxUrlHandler.ts";
 import * as DesktopObservability from "./DesktopObservability.ts";
 import * as DesktopPreReadyPlatform from "./DesktopPreReadyPlatform.ts";
 import * as DesktopShutdown from "./DesktopShutdown.ts";
-import * as DesktopServerExposure from "../backend/DesktopServerExposure.ts";
+import * as DesktopBackendEndpoint from "../backend/DesktopBackendEndpoint.ts";
 import * as DesktopAppSettings from "../settings/DesktopAppSettings.ts";
 import * as DesktopShellEnvironment from "../shell/DesktopShellEnvironment.ts";
 import * as DesktopStartupRecovery from "./DesktopStartupRecovery.ts";
@@ -220,13 +219,8 @@ const startLocalBackend = Effect.gen(function* () {
     yield* (yield* DesktopAppIdentity.DesktopAppIdentity).resolveUserDataPath,
   );
 
-  if (!settings.localEnvironmentEnabled) {
-    yield* logBootstrapInfo("bootstrap skipping local environment (disabled in settings)");
-    return false;
-  }
-
   const primaryBackend = yield* (yield* DesktopBackendPool.DesktopBackendPool).primary;
-  const serverExposure = yield* DesktopServerExposure.DesktopServerExposure;
+  const backendEndpoint = yield* DesktopBackendEndpoint.DesktopBackendEndpoint;
 
   if (environment.isDevelopment && Option.isNone(environment.configuredBackendPort)) {
     return yield* new DesktopDevelopmentBackendPortRequiredError();
@@ -262,28 +256,10 @@ const startLocalBackend = Effect.gen(function* () {
     },
   );
 
-  if (settings.serverExposureMode !== environment.defaultDesktopSettings.serverExposureMode) {
-    yield* logBootstrapInfo("bootstrap restoring persisted server exposure mode", {
-      mode: settings.serverExposureMode,
-    });
-  }
-  const serverExposureState = yield* serverExposure.configureFromSettings({ port: backendPort });
-  const backendConfig = yield* serverExposure.backendConfig;
+  const backendConfig = yield* backendEndpoint.configure(backendPort);
   yield* logBootstrapInfo("bootstrap resolved backend endpoint", {
     baseUrl: backendConfig.httpBaseUrl.href,
   });
-  if (serverExposureState.endpointUrl) {
-    yield* logBootstrapInfo("bootstrap enabled network access", {
-      endpointUrl: serverExposureState.endpointUrl,
-    });
-  } else if (
-    settings.serverExposureMode === "network-accessible" &&
-    serverExposureState.mode === "local-only"
-  ) {
-    yield* logBootstrapWarning(
-      "bootstrap fell back to local-only because no advertised network host was available",
-    );
-  }
 
   if (yield* Ref.get(state.quitting)) {
     return false;
@@ -306,16 +282,14 @@ const startLocalBackend = Effect.gen(function* () {
 const bootstrap = Effect.fn("desktop.bootstrap")(function* (backendStarted: boolean) {
   const state = yield* DesktopState.DesktopState;
   const environment = yield* DesktopEnvironment.DesktopEnvironment;
-  const desktopSettings = yield* DesktopAppSettings.DesktopAppSettings;
   const desktopWindow = yield* DesktopWindow.DesktopWindow;
   const snapShot = yield* DesktopSnapShot.DesktopSnapShot;
   const appActivation = yield* DesktopAppActivation.DesktopAppActivation;
-  const settings = yield* desktopSettings.get;
   const startAppActivation = appActivation.start.pipe(
     Effect.tap(() => logBootstrapInfo("desktop app control socket ready")),
     Effect.catch((error) => logStartupError("desktop app control socket unavailable", { error })),
   );
-  if (settings.localEnvironmentEnabled && (!backendStarted || (yield* Ref.get(state.quitting)))) {
+  if (!backendStarted || (yield* Ref.get(state.quitting))) {
     return;
   }
 
@@ -332,17 +306,6 @@ const bootstrap = Effect.fn("desktop.bootstrap")(function* (backendStarted: bool
       ),
     ),
   );
-
-  if (!settings.localEnvironmentEnabled) {
-    // The backend config refreshes the launcher when the local environment runs; an update may move the app.
-    yield* DesktopCliShim.install;
-    if (!(yield* Ref.get(state.quitting))) {
-      yield* desktopWindow.createMainIfBackendReady;
-    }
-    // `better <dir>` still reaches the renderer, which opens it on this machine's connected service.
-    yield* startAppActivation;
-    return;
-  }
 
   const primaryBackend = yield* (yield* DesktopBackendPool.DesktopBackendPool).primary;
   const config = yield* primaryBackend.currentConfig;

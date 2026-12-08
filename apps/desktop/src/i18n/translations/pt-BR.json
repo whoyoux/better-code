@@ -39,38 +39,22 @@
   "89c94368b7e1344b": "O Better Code vai usar o backend do Windows nesta execução e tentar o WSL de novo na próxima vez que o app iniciar.",
   "1d2cdba7f33a334f": "O backend do WSL não pôde iniciar",
   "c94f370b46be9d00": "Usando o backend do Windows para que o Better Code possa abrir. Reative o backend do WSL em Configurações > Compartilhamento e acesso quando a distro do WSL for corrigida.",
-  "f078d2e8708a034a": "Outro servidor do Better Code, como o serviço em segundo plano, está usando este diretório de dados, ou um serviço em segundo plano mais antigo está configurado para ele. Pare esse servidor ou tente `better update`. Se o inicializador mais antigo não conseguir atualizar, execute `better service uninstall` e, se quiser, reinstale com `better service install` a partir de uma CLI atual. Use `npx better@latest` se o `better` estiver ausente ou desatualizado e passe `--base-dir` com o Better home do serviço em cada comando. Depois, reabra o Better Code. Você também pode definir um BETTERCODE_HOME separado e parear com o servidor em execução.",
-  "37cc50e6d7218a24": [
-    "O serviço em segundo plano do Better Code está usando este Better home (PID ",
+  "e2842b865267e143": "Outro servidor do Better Code está usando este diretório de dados. Pare esse servidor e reabra o Better Code. Você também pode definir um BETTERCODE_HOME separado.",
+  "596a87d045514d2e": [
+    "Outro servidor do Better Code está usando este Better home (PID ",
     ["pid"],
     ", porta ",
     ["port"],
     ", versão ",
     ["version"],
-    "). Pare-o com `better service uninstall`, passando `--base-dir` com este Better home, e reabra o Better Code. Você também pode definir um BETTERCODE_HOME separado e parear com o servidor em execução."
+    "). Pare-o e reabra o Better Code. Você também pode definir um BETTERCODE_HOME separado."
   ],
-  "0c68f217739daa85": [
-    "O serviço em segundo plano do Better Code está usando este Better home (PID ",
+  "a1a2b1131127f7ed": [
+    "Outro servidor do Better Code está usando este Better home (PID ",
     ["pid"],
     ", porta ",
     ["port"],
-    "). Pare-o com `better service uninstall`, passando `--base-dir` com este Better home, e reabra o Better Code. Você também pode definir um BETTERCODE_HOME separado e parear com o servidor em execução."
-  ],
-  "3f2fd0db9f1be442": [
-    "Outro servidor do Better Code (por exemplo, `better serve` ou um iniciado por SSH) está usando este Better home (PID ",
-    ["pid"],
-    ", porta ",
-    ["port"],
-    ", versão ",
-    ["version"],
-    "). Se um app do Better Code em outra máquina o iniciou por SSH, esse app o reinicia: remova ou desconecte esse ambiente SSH lá ou feche esse app. Depois, pare o servidor e reabra o Better Code. Você também pode definir um BETTERCODE_HOME separado e parear com o servidor em execução."
-  ],
-  "30c0750dd005b3bf": [
-    "Outro servidor do Better Code (por exemplo, `better serve` ou um iniciado por SSH) está usando este Better home (PID ",
-    ["pid"],
-    ", porta ",
-    ["port"],
-    "). Se um app do Better Code em outra máquina o iniciou por SSH, esse app o reinicia: remova ou desconecte esse ambiente SSH lá ou feche esse app. Depois, pare o servidor e reabra o Better Code. Você também pode definir um BETTERCODE_HOME separado e parear com o servidor em execução."
+    "). Pare-o e reabra o Better Code. Você também pode definir um BETTERCODE_HOME separado."
   ],
   "90ccaf218f2b1927": "Configurar Gravação de Tela",
   "bec9cd92b8557fb9": "Configurar Acessibilidade",

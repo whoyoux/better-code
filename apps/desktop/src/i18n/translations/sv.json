@@ -43,38 +43,22 @@
   "89c94368b7e1344b": "Better Code använder Windows-backend för den här starten och försöker med WSL igen nästa gång appen startar.",
   "1d2cdba7f33a334f": "WSL-backend kunde inte starta",
   "c94f370b46be9d00": "Faller tillbaka på Windows-backend så att Better Code kan öppnas. Aktivera WSL-backend igen i Inställningar > Delning och åtkomst när WSL-distributionen är åtgärdad.",
-  "f078d2e8708a034a": "En annan Better Code-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst konfigurerad för den. Stoppa den servern eller prova `better update`. Om den äldre startaren inte kan uppdatera kör du `better service uninstall` och installerar eventuellt om med `better service install` från ett aktuellt CLI. Använd `npx better@latest` om `better` saknas eller är inaktuellt, och skicka med `--base-dir` med tjänstens Better-hemkatalog till varje kommando. Öppna sedan Better Code igen. Du kan också ange en separat BETTERCODE_HOME och parkoppla med servern som körs.",
-  "37cc50e6d7218a24": [
-    "Better Codes bakgrundstjänst använder den här Better-hemkatalogen (PID ",
+  "e2842b865267e143": "En annan Better Code-server använder den här datakatalogen. Stoppa den servern och öppna Better Code igen. Du kan också ange en separat BETTERCODE_HOME.",
+  "596a87d045514d2e": [
+    "En annan Better Code-server använder det här Better home (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Stoppa den med `better service uninstall`, med `--base-dir` satt till den här Better-hemkatalogen, och öppna Better Code igen. Du kan också ange en separat BETTERCODE_HOME och parkoppla med servern som körs."
+    "). Stoppa den och öppna Better Code igen. Du kan också ange en separat BETTERCODE_HOME."
   ],
-  "0c68f217739daa85": [
-    "Better Codes bakgrundstjänst använder den här Better-hemkatalogen (PID ",
+  "a1a2b1131127f7ed": [
+    "En annan Better Code-server använder det här Better home (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Stoppa den med `better service uninstall`, med `--base-dir` satt till den här Better-hemkatalogen, och öppna Better Code igen. Du kan också ange en separat BETTERCODE_HOME och parkoppla med servern som körs."
-  ],
-  "3f2fd0db9f1be442": [
-    "En annan Better Code-server (till exempel `better serve` eller en som startats över SSH) använder den här Better-hemkatalogen (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    ", version ",
-    ["version"],
-    "). Om en Better Code-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna Better Code igen. Du kan också ange en separat BETTERCODE_HOME och parkoppla med servern som körs."
-  ],
-  "30c0750dd005b3bf": [
-    "En annan Better Code-server (till exempel `better serve` eller en som startats över SSH) använder den här Better-hemkatalogen (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    "). Om en Better Code-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna Better Code igen. Du kan också ange en separat BETTERCODE_HOME och parkoppla med servern som körs."
+    "). Stoppa den och öppna Better Code igen. Du kan också ange en separat BETTERCODE_HOME."
   ],
   "90ccaf218f2b1927": "Konfigurera skärminspelning",
   "bec9cd92b8557fb9": "Konfigurera hjälpmedel",

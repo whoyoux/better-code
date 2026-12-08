@@ -14,8 +14,6 @@
     "@better-code/client-runtime": "workspace:*",
     "@better-code/contracts": "workspace:*",
     "@better-code/shared": "workspace:*",
-    "@better-code/ssh": "workspace:*",
-    "@better-code/tailscale": "workspace:*",
     "@crowecawcaw/xa11y": "0.15.4",
     "@effect/platform-node": "catalog:",
     "@napi-rs/keyring": "^1.3.0",

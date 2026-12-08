@@ -17,7 +17,6 @@ import { BACKEND_QUIT_STOP_TIMEOUT } from "./DesktopBackendManager.ts";
 const HomeOwnerRuntimeState = Schema.Struct({
   pid: Schema.Int,
   port: Schema.Int,
-  serviceManaged: Schema.optional(Schema.Boolean),
   serverVersion: Schema.optional(Schema.String),
 });
 export type HomeOwner = typeof HomeOwnerRuntimeState.Type;
@@ -96,7 +95,7 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>): string =>
     onNone: () =>
       m(
         msg(
-          "Another Better Code server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `better update`. If the older launcher cannot update, run `better service uninstall` and optionally reinstall with `better service install` from a current CLI. Use `npx better@latest` if `better` is missing or outdated, and pass `--base-dir` with the service's Better home to each command. Then reopen Better Code. You can also set a separate BETTERCODE_HOME and pair with the running server.",
+          "Another Better Code server is using this data directory. Stop that server and reopen Better Code. You can also set a separate BETTERCODE_HOME.",
         ),
       ),
     onSome: (owner) => {
@@ -105,21 +104,12 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>): string =>
         port: String(owner.port),
         version: owner.serverVersion ?? "",
       };
-      if (owner.serviceManaged) {
-        return owner.serverVersion
-          ? m(
-              msg`The Better Code background service is using this Better home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}, version ${{ version: variables.version }}). Stop it with \`better service uninstall\`, passing \`--base-dir\` with this Better home, and reopen Better Code. You can also set a separate BETTERCODE_HOME and pair with the running server.`,
-            )
-          : m(
-              msg`The Better Code background service is using this Better home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}). Stop it with \`better service uninstall\`, passing \`--base-dir\` with this Better home, and reopen Better Code. You can also set a separate BETTERCODE_HOME and pair with the running server.`,
-            );
-      }
       return owner.serverVersion
         ? m(
-            msg`Another Better Code server (for example \`better serve\`, or one started over SSH) is using this Better home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}, version ${{ version: variables.version }}). If a Better Code app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Better Code. You can also set a separate BETTERCODE_HOME and pair with the running server.`,
+            msg`Another Better Code server is using this Better home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}, version ${{ version: variables.version }}). Stop it and reopen Better Code. You can also set a separate BETTERCODE_HOME.`,
           )
         : m(
-            msg`Another Better Code server (for example \`better serve\`, or one started over SSH) is using this Better home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}). If a Better Code app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Better Code. You can also set a separate BETTERCODE_HOME and pair with the running server.`,
+            msg`Another Better Code server is using this Better home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}). Stop it and reopen Better Code. You can also set a separate BETTERCODE_HOME.`,
           );
     },
   });

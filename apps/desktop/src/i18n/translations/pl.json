@@ -39,38 +39,22 @@
   "89c94368b7e1344b": "Przy tym uruchomieniu Better Code użyje backendu Windows i spróbuje ponownie z WSL przy następnym starcie aplikacji.",
   "1d2cdba7f33a334f": "Nie udało się uruchomić backendu WSL",
   "c94f370b46be9d00": "Przechodzimy na backend Windows, aby Better Code mógł się otworzyć. Po naprawieniu dystrybucji WSL włącz ponownie backend WSL w Ustawienia > Udostępnianie i dostęp.",
-  "f078d2e8708a034a": "Inny serwer Better Code, na przykład usługa w tle, korzysta z tego katalogu danych albo jest dla niego skonfigurowana starsza usługa w tle. Zatrzymaj ten serwer lub wykonaj `better update`. Jeśli starszy program uruchamiający nie może się zaktualizować, wykonaj `better service uninstall`, a opcjonalnie zainstaluj ponownie poleceniem `better service install` z aktualnego interfejsu CLI. Użyj `npx better@latest`, jeśli polecenie `better` nie istnieje lub jest nieaktualne, i do każdego polecenia przekaż `--base-dir` z katalogiem domowym Better usługi. Następnie otwórz Better Code ponownie. Możesz też ustawić oddzielne BETTERCODE_HOME i sparować się z uruchomionym serwerem.",
-  "37cc50e6d7218a24": [
-    "Usługa w tle Better Code korzysta z tego katalogu domowego Better (PID ",
+  "e2842b865267e143": "Ten katalog danych jest używany przez inny serwer Better Code. Zatrzymaj ten serwer i ponownie otwórz Better Code. Możesz też ustawić osobny BETTERCODE_HOME.",
+  "596a87d045514d2e": [
+    "Ten Better home jest używany przez inny serwer Better Code (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", wersja ",
     ["version"],
-    "). Zatrzymaj ją poleceniem `better service uninstall`, przekazując `--base-dir` z tym katalogiem domowym Better, a następnie otwórz Better Code ponownie. Możesz też ustawić oddzielne BETTERCODE_HOME i sparować się z uruchomionym serwerem."
+    "). Zatrzymaj go i ponownie otwórz Better Code. Możesz też ustawić osobny BETTERCODE_HOME."
   ],
-  "0c68f217739daa85": [
-    "Usługa w tle Better Code korzysta z tego katalogu domowego Better (PID ",
+  "a1a2b1131127f7ed": [
+    "Ten Better home jest używany przez inny serwer Better Code (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Zatrzymaj ją poleceniem `better service uninstall`, przekazując `--base-dir` z tym katalogiem domowym Better, a następnie otwórz Better Code ponownie. Możesz też ustawić oddzielne BETTERCODE_HOME i sparować się z uruchomionym serwerem."
-  ],
-  "3f2fd0db9f1be442": [
-    "Inny serwer Better Code (na przykład `better serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego Better (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    ", wersja ",
-    ["version"],
-    "). Jeśli aplikacja Better Code na innym komputerze uruchomiła go przez SSH, ta aplikacja zrestartuje go ponownie: usuń lub rozłącz tam to środowisko SSH albo zamknij tę aplikację. Następnie zatrzymaj serwer i otwórz Better Code ponownie. Możesz też ustawić oddzielne BETTERCODE_HOME i sparować się z uruchomionym serwerem."
-  ],
-  "30c0750dd005b3bf": [
-    "Inny serwer Better Code (na przykład `better serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego Better (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    "). Jeśli aplikacja Better Code na innym komputerze uruchomiła go przez SSH, ta aplikacja zrestartuje go ponownie: usuń lub rozłącz tam to środowisko SSH albo zamknij tę aplikację. Następnie zatrzymaj serwer i otwórz Better Code ponownie. Możesz też ustawić oddzielne BETTERCODE_HOME i sparować się z uruchomionym serwerem."
+    "). Zatrzymaj go i ponownie otwórz Better Code. Możesz też ustawić osobny BETTERCODE_HOME."
   ],
   "90ccaf218f2b1927": "Skonfiguruj nagrywanie ekranu",
   "bec9cd92b8557fb9": "Skonfiguruj dostępność",

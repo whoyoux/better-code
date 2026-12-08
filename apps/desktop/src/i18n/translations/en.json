@@ -39,38 +39,22 @@
   "89c94368b7e1344b": "Better Code will use the Windows backend for this launch and retry WSL the next time the app starts.",
   "1d2cdba7f33a334f": "WSL backend couldn't start",
   "c94f370b46be9d00": "Falling back to the Windows backend so Better Code can open. Re-enable the WSL backend from Settings > Sharing & access once the WSL distro is fixed.",
-  "f078d2e8708a034a": "Another Better Code server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `better update`. If the older launcher cannot update, run `better service uninstall` and optionally reinstall with `better service install` from a current CLI. Use `npx better@latest` if `better` is missing or outdated, and pass `--base-dir` with the service's Better home to each command. Then reopen Better Code. You can also set a separate BETTERCODE_HOME and pair with the running server.",
-  "37cc50e6d7218a24": [
-    "The Better Code background service is using this Better home (PID ",
+  "e2842b865267e143": "Another Better Code server is using this data directory. Stop that server and reopen Better Code. You can also set a separate BETTERCODE_HOME.",
+  "596a87d045514d2e": [
+    "Another Better Code server is using this Better home (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Stop it with `better service uninstall`, passing `--base-dir` with this Better home, and reopen Better Code. You can also set a separate BETTERCODE_HOME and pair with the running server."
+    "). Stop it and reopen Better Code. You can also set a separate BETTERCODE_HOME."
   ],
-  "0c68f217739daa85": [
-    "The Better Code background service is using this Better home (PID ",
+  "a1a2b1131127f7ed": [
+    "Another Better Code server is using this Better home (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Stop it with `better service uninstall`, passing `--base-dir` with this Better home, and reopen Better Code. You can also set a separate BETTERCODE_HOME and pair with the running server."
-  ],
-  "3f2fd0db9f1be442": [
-    "Another Better Code server (for example `better serve`, or one started over SSH) is using this Better home (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    ", version ",
-    ["version"],
-    "). If a Better Code app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Better Code. You can also set a separate BETTERCODE_HOME and pair with the running server."
-  ],
-  "30c0750dd005b3bf": [
-    "Another Better Code server (for example `better serve`, or one started over SSH) is using this Better home (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    "). If a Better Code app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Better Code. You can also set a separate BETTERCODE_HOME and pair with the running server."
+    "). Stop it and reopen Better Code. You can also set a separate BETTERCODE_HOME."
   ],
   "90ccaf218f2b1927": "Set up Screen Recording",
   "bec9cd92b8557fb9": "Set up Accessibility",

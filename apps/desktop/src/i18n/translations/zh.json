@@ -26,38 +26,22 @@
   "89c94368b7e1344b": "本次启动 Better Code 将使用 Windows 后端，并在下次启动应用时重试 WSL。",
   "1d2cdba7f33a334f": "WSL 后端无法启动",
   "c94f370b46be9d00": "正在回退到 Windows 后端，以便打开 Better Code。修复 WSL 发行版后，请在“设置 > 共享与访问”中重新启用 WSL 后端。",
-  "f078d2e8708a034a": "另一个 Better Code 服务器（例如后台服务）正在使用此数据目录，或此目录已配置旧版后台服务。请停止该服务器，或尝试 `better update`。如果旧版启动器无法更新，请运行 `better service uninstall`，并可使用当前 CLI 运行 `better service install` 重新安装。如果 `better` 缺失或过旧，请使用 `npx better@latest`，并在每条命令中通过 `--base-dir` 指定该服务的 Better 主目录。然后重新打开 Better Code。你也可以设置单独的 BETTERCODE_HOME，并与正在运行的服务器配对。",
-  "37cc50e6d7218a24": [
-    "Better Code 后台服务正在使用此 Better 主目录（PID ",
+  "e2842b865267e143": "另一个 Better Code 服务器正在使用此数据目录。请停止该服务器，然后重新打开 Better Code。你也可以设置单独的 BETTERCODE_HOME。",
+  "596a87d045514d2e": [
+    "另一个 Better Code 服务器正在使用此 Better home（PID ",
     ["pid"],
     "，端口 ",
     ["port"],
     "，版本 ",
     ["version"],
-    "）。请使用 `better service uninstall` 停止它，并通过 `--base-dir` 传入此 Better 主目录，然后重新打开 Better Code。你也可以设置单独的 BETTERCODE_HOME 并与正在运行的服务器配对。"
+    "）。请停止它，然后重新打开 Better Code。你也可以设置单独的 BETTERCODE_HOME。"
   ],
-  "0c68f217739daa85": [
-    "Better Code 后台服务正在使用此 Better 主目录（PID ",
+  "a1a2b1131127f7ed": [
+    "另一个 Better Code 服务器正在使用此 Better home（PID ",
     ["pid"],
     "，端口 ",
     ["port"],
-    "）。请使用 `better service uninstall` 停止它，并通过 `--base-dir` 传入此 Better 主目录，然后重新打开 Better Code。你也可以设置单独的 BETTERCODE_HOME 并与正在运行的服务器配对。"
-  ],
-  "3f2fd0db9f1be442": [
-    "另一个 Better Code 服务器（例如 `better serve`，或通过 SSH 启动的服务器）正在使用此 Better 主目录（PID ",
-    ["pid"],
-    "，端口 ",
-    ["port"],
-    "，版本 ",
-    ["version"],
-    "）。如果是另一台机器上的 Better Code 应用通过 SSH 启动了它，该应用会重新启动它：请在那里移除或断开该 SSH 环境，或退出该应用。然后停止该服务器，并重新打开 Better Code。你也可以设置单独的 BETTERCODE_HOME 并与正在运行的服务器配对。"
-  ],
-  "30c0750dd005b3bf": [
-    "另一个 Better Code 服务器（例如 `better serve`，或通过 SSH 启动的服务器）正在使用此 Better 主目录（PID ",
-    ["pid"],
-    "，端口 ",
-    ["port"],
-    "）。如果是另一台机器上的 Better Code 应用通过 SSH 启动了它，该应用会重新启动它：请在那里移除或断开该 SSH 环境，或退出该应用。然后停止该服务器，并重新打开 Better Code。你也可以设置单独的 BETTERCODE_HOME 并与正在运行的服务器配对。"
+    "）。请停止它，然后重新打开 Better Code。你也可以设置单独的 BETTERCODE_HOME。"
   ],
   "90ccaf218f2b1927": "设置屏幕录制",
   "bec9cd92b8557fb9": "设置辅助功能",

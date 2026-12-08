@@ -1,10 +1,5 @@
 import { MAC_PERMISSION_SETTINGS_URLS } from "../permissions/MacPermission.ts";
-import {
-  isLocalEditorFileUrl,
-  REMOTE_CAPABLE_EDITOR_IDS,
-  remoteSchemeForEditor,
-  type SystemSettingsPane,
-} from "@better-code/contracts";
+import { isLocalEditorFileUrl, type SystemSettingsPane } from "@better-code/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -12,31 +7,8 @@ import * as Option from "effect/Option";
 
 import * as Electron from "electron";
 
-// Remote editor deep links and local editor file links must reach the OS handler.
+// Local editor file links must reach the OS handler.
 const SAFE_WEB_PROTOCOLS = new Set(["http:", "https:"]);
-const REMOTE_EDITOR_PROTOCOLS = new Set(
-  REMOTE_CAPABLE_EDITOR_IDS.flatMap((id) => {
-    const scheme = remoteSchemeForEditor(id);
-    return scheme === undefined ? [] : [`${scheme}:`];
-  }),
-);
-
-// Zed embeds [user@]host in the path; reject passwords and ports there.
-const ZED_SSH_PATHNAME = /^\/(?:[^/@:]+@)?[^/@:]+\/.*$/;
-
-const isRemoteEditorUrl = (url: URL) =>
-  REMOTE_EDITOR_PROTOCOLS.has(url.protocol) &&
-  url.username.length === 0 &&
-  url.password.length === 0 &&
-  (url.protocol === "zed:"
-    ? url.host === "ssh" && ZED_SSH_PATHNAME.test(url.pathname)
-    : url.protocol === "jetbrains:"
-      ? url.host === "gateway" &&
-        url.pathname === "/ssh/environment" &&
-        (url.searchParams.get("h") ?? "").length > 0
-      : url.host === "vscode-remote" &&
-        url.pathname.startsWith("/ssh-remote+") &&
-        url.pathname.length > "/ssh-remote+".length);
 
 export function parseSafeExternalUrl(rawUrl: unknown): Option.Option<string> {
   if (typeof rawUrl !== "string") {
@@ -45,9 +17,7 @@ export function parseSafeExternalUrl(rawUrl: unknown): Option.Option<string> {
 
   try {
     const url = new URL(rawUrl);
-    return SAFE_WEB_PROTOCOLS.has(url.protocol) ||
-      isRemoteEditorUrl(url) ||
-      isLocalEditorFileUrl(url)
+    return SAFE_WEB_PROTOCOLS.has(url.protocol) || isLocalEditorFileUrl(url)
       ? Option.some(url.href)
       : Option.none();
   } catch {

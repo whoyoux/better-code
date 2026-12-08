@@ -12,12 +12,12 @@ import * as Stream from "effect/Stream";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 import * as HostProcess from "@better-code/shared/HostProcess";
-import { buildRemoteNodeEnvScript } from "@better-code/ssh/tunnel";
 import { satisfiesSemverRange } from "@better-code/shared/semver";
 
 import * as DesktopEnvironment from "../app/DesktopEnvironment.ts";
 import * as DesktopManagedPolicy from "../app/DesktopManagedPolicy.ts";
 import { parseWslDistroList, type WslDistro } from "./wslPathParsing.ts";
+import { buildWslNodeEnvScript } from "./wslNodeEnvScript.ts";
 
 const PROCESS_TERMINATE_GRACE = Duration.seconds(1);
 const LIST_TIMEOUT = Duration.seconds(8);
@@ -175,7 +175,7 @@ const formatWslShellTransportFailureReason = (
 
 const buildWslNodeEnvPreamble = (
   nodeEngineRange?: string | null,
-): string => `${buildRemoteNodeEnvScript({ nodeEngineRange: nodeEngineRange ?? null })}
+): string => `${buildWslNodeEnvScript(nodeEngineRange ?? null)}
 ensure_remote_node_path || true
 `;
 

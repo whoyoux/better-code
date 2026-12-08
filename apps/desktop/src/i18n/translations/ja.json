@@ -41,38 +41,22 @@
   "89c94368b7e1344b": "今回の起動では Windows バックエンドを使用し、次回アプリの起動時に WSL を再試行します。",
   "1d2cdba7f33a334f": "WSL バックエンドを起動できませんでした",
   "c94f370b46be9d00": "Better Code を開けるように Windows バックエンドに切り替えます。WSL ディストリビューションを修正したら、設定 > 共有とアクセスで WSL バックエンドを再度有効にしてください。",
-  "f078d2e8708a034a": "バックグラウンドサービスなどの別の Better Code サーバーがこのデータディレクトリを使用しているか、古いバックグラウンドサービスがこのディレクトリ用に設定されています。そのサーバーを停止するか、`better update` を試してください。古いランチャーが更新できない場合は、`better service uninstall` を実行し、必要に応じて最新の CLI から `better service install` で再インストールしてください。`better` がない、または古い場合は `npx better@latest` を使い、各コマンドにサービスの Better ホームを指定した `--base-dir` を渡してください。その後、Better Code を開き直してください。別の BETTERCODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。",
-  "37cc50e6d7218a24": [
-    "Better Code のバックグラウンドサービスがこの Better ホームを使用しています (PID ",
+  "e2842b865267e143": "別の Better Code サーバーがこのデータディレクトリを使用しています。そのサーバーを停止してから Better Code を開き直してください。別の BETTERCODE_HOME を設定することもできます。",
+  "596a87d045514d2e": [
+    "別の Better Code サーバーがこの Better home を使用しています（PID ",
     ["pid"],
     "、ポート ",
     ["port"],
     "、バージョン ",
     ["version"],
-    ")。この Better ホームを指定した `--base-dir` を付けて `better service uninstall` で停止し、Better Code を開き直してください。別の BETTERCODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
+    "）。停止してから Better Code を開き直してください。別の BETTERCODE_HOME を設定することもできます。"
   ],
-  "0c68f217739daa85": [
-    "Better Code のバックグラウンドサービスがこの Better ホームを使用しています (PID ",
+  "a1a2b1131127f7ed": [
+    "別の Better Code サーバーがこの Better home を使用しています（PID ",
     ["pid"],
     "、ポート ",
     ["port"],
-    ")。この Better ホームを指定した `--base-dir` を付けて `better service uninstall` で停止し、Better Code を開き直してください。別の BETTERCODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
-  ],
-  "3f2fd0db9f1be442": [
-    "別の Better Code サーバー (`better serve` や SSH 経由で起動したものなど) がこの Better ホームを使用しています (PID ",
-    ["pid"],
-    "、ポート ",
-    ["port"],
-    "、バージョン ",
-    ["version"],
-    ")。別のマシンの Better Code アプリが SSH 経由で起動した場合、そのアプリが再起動します。そのアプリで SSH 環境を削除するか切断するか、アプリを終了してください。その後サーバーを停止し、Better Code を開き直してください。別の BETTERCODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
-  ],
-  "30c0750dd005b3bf": [
-    "別の Better Code サーバー (`better serve` や SSH 経由で起動したものなど) がこの Better ホームを使用しています (PID ",
-    ["pid"],
-    "、ポート ",
-    ["port"],
-    ")。別のマシンの Better Code アプリが SSH 経由で起動した場合、そのアプリが再起動します。そのアプリで SSH 環境を削除するか切断するか、アプリを終了してください。その後サーバーを停止し、Better Code を開き直してください。別の BETTERCODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
+    "）。停止してから Better Code を開き直してください。別の BETTERCODE_HOME を設定することもできます。"
   ],
   "90ccaf218f2b1927": "画面収録を設定",
   "bec9cd92b8557fb9": "アクセシビリティを設定",

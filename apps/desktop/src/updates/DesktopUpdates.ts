@@ -833,7 +833,7 @@ export const make = Effect.gen(function* () {
     .remove(updateInProgressMarkerPath, { force: true })
     .pipe(Effect.ignore);
 
-  // Failed or interrupted installs leave no replacement backend; later quits must release the tunnel.
+  // Failed or interrupted installs leave no replacement backend; later quits must release the marker.
   const removeUpdateRestartMarker = fileSystem
     .remove(updateRestartMarkerPath, { force: true })
     .pipe(Effect.ignore);
@@ -973,7 +973,7 @@ export const make = Effect.gen(function* () {
           yield* writeUpdateInProgressMarker;
           const { downloadedVersion } = yield* Ref.get(updateStateRef);
           if (downloadedVersion !== null) yield* writeInstallRecord(downloadedVersion);
-          // Stop pooled backends and SSH tunnels before quitAndInstall can outrun their scope finalizers.
+          // Stop pooled backends before quitAndInstall can outrun their scope finalizers.
           const instances = yield* pool.list;
           // stop clears desiredRunning, so retain the recovery set beforehand.
           const runningInstances = yield* Effect.filter(instances, (instance) =>

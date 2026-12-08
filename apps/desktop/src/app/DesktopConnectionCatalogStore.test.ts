@@ -1,11 +1,8 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { ConnectionCatalogDocument } from "@better-code/client-runtime/platform";
-import { EnvironmentId, type PersistedSavedEnvironmentRecord } from "@better-code/contracts";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
-import * as Base64 from "effect/encoding/Base64";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -13,24 +10,14 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as PlatformError from "effect/PlatformError";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
 
 import * as ElectronSafeStorage from "../electron/ElectronSafeStorage.ts";
-import * as DesktopSavedEnvironments from "../settings/DesktopSavedEnvironments.ts";
 import * as DesktopConfig from "./DesktopConfig.ts";
 import * as DesktopConnectionCatalogStore from "./DesktopConnectionCatalogStore.ts";
 import * as DesktopEnvironment from "./DesktopEnvironment.ts";
 
 const textDecoder = new TextDecoder();
 const textEncoder = new TextEncoder();
-const decodeConnectionCatalog = Schema.decodeEffect(
-  Schema.fromJsonString(ConnectionCatalogDocument),
-);
-const encodeLegacySavedEnvironments = Schema.encodeEffect(
-  Schema.fromJsonString(
-    Schema.Struct({ version: Schema.Literal(1), records: Schema.Array(Schema.Unknown) }),
-  ),
-);
 // `key` models Electron's os_crypt key: replacing it orphans everything encrypted before.
 function layerSafeStorageFor(available: boolean, key: Ref.Ref<string> | null = null) {
   const prefix = Effect.gen(function* () {
@@ -85,14 +72,7 @@ function layerFor(
     NodeCrypto.layer,
     fileSystemLayer,
   );
-  const layerSavedEnvironments = DesktopSavedEnvironments.layer.pipe(
-    Layer.provideMerge(layerDependencies),
-  );
-
-  return DesktopConnectionCatalogStore.layer.pipe(
-    Layer.provideMerge(layerSavedEnvironments),
-    Layer.provideMerge(layerDependencies),
-  );
+  return DesktopConnectionCatalogStore.layer.pipe(Layer.provideMerge(layerDependencies));
 }
 
 const withStore = <A, E, R>(
@@ -108,14 +88,13 @@ const withStore = <A, E, R>(
   }).pipe(Effect.provide(NodeServices.layer));
 
 describe("DesktopConnectionCatalogStore", () => {
-  const emptyCatalog =
-    '{"schemaVersion":1,"targets":[],"profiles":[],"credentials":[],"remoteDpopTokens":[],"disabledEnvironmentIds":[]}';
+  const emptyCatalog = '{"schemaVersion":1,"credentials":[]}';
 
   it.effect("persists and reads an encrypted connection catalog", () =>
     withStore(
       Effect.gen(function* () {
         const store = yield* DesktopConnectionCatalogStore.DesktopConnectionCatalogStore;
-        const catalog = '{"schemaVersion":1,"targets":[]}';
+        const catalog = '{"schemaVersion":1,"credentials":[]}';
 
         assert.isTrue(yield* store.set(catalog));
         assert.deepStrictEqual(yield* store.get, Option.some(catalog));
@@ -131,123 +110,6 @@ describe("DesktopConnectionCatalogStore", () => {
         assert.deepStrictEqual(yield* store.get, Option.none());
       }),
       false,
-    ),
-  );
-
-  it.effect("migrates legacy relay, SSH, bearer profile, and credential data", () =>
-    withStore(
-      Effect.gen(function* () {
-        const store = yield* DesktopConnectionCatalogStore.DesktopConnectionCatalogStore;
-        const environment = yield* DesktopEnvironment.DesktopEnvironment;
-        const fileSystem = yield* FileSystem.FileSystem;
-        const records: readonly PersistedSavedEnvironmentRecord[] = [
-          {
-            environmentId: EnvironmentId.make("relay-environment"),
-            label: "Relay",
-            httpBaseUrl: "https://relay.example.com/",
-            wsBaseUrl: "wss://relay.example.com/",
-            createdAt: "2026-06-01T00:00:00.000Z",
-            lastConnectedAt: null,
-            relayManaged: { relayUrl: "https://relay-control.example.com/" },
-          },
-          {
-            environmentId: EnvironmentId.make("ssh-environment"),
-            label: "SSH",
-            httpBaseUrl: "http://127.0.0.1:41773/",
-            wsBaseUrl: "ws://127.0.0.1:41773/",
-            createdAt: "2026-06-02T00:00:00.000Z",
-            lastConnectedAt: null,
-            desktopSsh: {
-              alias: "devbox",
-              hostname: "devbox.example.com",
-              username: "jordan",
-              port: 22,
-            },
-          },
-          {
-            environmentId: EnvironmentId.make("bearer-environment"),
-            label: "Bearer",
-            httpBaseUrl: "https://bearer.example.com/",
-            wsBaseUrl: "wss://bearer.example.com/",
-            createdAt: "2026-06-03T00:00:00.000Z",
-            lastConnectedAt: null,
-          },
-        ];
-        yield* fileSystem.makeDirectory(environment.stateDir, { recursive: true });
-        yield* fileSystem.writeFileString(
-          environment.savedEnvironmentRegistryPath,
-          yield* encodeLegacySavedEnvironments({
-            version: 1,
-            records: records.map((record) =>
-              record.environmentId === "bearer-environment"
-                ? {
-                    ...record,
-                    encryptedBearerToken: Base64.encode(
-                      textEncoder.encode("encrypted:legacy-token"),
-                    ),
-                  }
-                : record,
-            ),
-          }),
-        );
-
-        const migrated = yield* store.get;
-        assert.isTrue(Option.isSome(migrated));
-        if (Option.isNone(migrated)) {
-          return;
-        }
-        const catalog = yield* decodeConnectionCatalog(migrated.value);
-
-        assert.deepInclude(catalog.targets[0], {
-          _tag: "RelayConnectionTarget",
-          environmentId: EnvironmentId.make("relay-environment"),
-          label: "Relay",
-        });
-        assert.deepInclude(catalog.targets[1], {
-          _tag: "SshConnectionTarget",
-          environmentId: EnvironmentId.make("ssh-environment"),
-          label: "SSH",
-          connectionId: "ssh:ssh-environment",
-        });
-        assert.deepInclude(catalog.targets[2], {
-          _tag: "BearerConnectionTarget",
-          environmentId: EnvironmentId.make("bearer-environment"),
-          label: "Bearer",
-          connectionId: "bearer:bearer-environment",
-        });
-        assert.deepInclude(catalog.profiles[0], {
-          _tag: "SshConnectionProfile",
-          connectionId: "ssh:ssh-environment",
-          environmentId: EnvironmentId.make("ssh-environment"),
-          label: "SSH",
-          target: {
-            alias: "devbox",
-            hostname: "devbox.example.com",
-            username: "jordan",
-            port: 22,
-          },
-        });
-        assert.deepInclude(catalog.profiles[1], {
-          _tag: "BearerConnectionProfile",
-          connectionId: "bearer:bearer-environment",
-          environmentId: EnvironmentId.make("bearer-environment"),
-          label: "Bearer",
-          httpBaseUrl: "https://bearer.example.com/",
-          wsBaseUrl: "wss://bearer.example.com/",
-        });
-        assert.equal(catalog.credentials.length, 1);
-        assert.equal(catalog.credentials[0]?.connectionId, "bearer:bearer-environment");
-        assert.equal(catalog.credentials[0]?.credential._tag, "BearerConnectionCredential");
-        if (catalog.credentials[0]?.credential._tag === "BearerConnectionCredential") {
-          assert.equal(catalog.credentials[0].credential.token, "legacy-token");
-        }
-
-        yield* fileSystem.writeFileString(
-          environment.savedEnvironmentRegistryPath,
-          '{"version":1,"records":[]}',
-        );
-        assert.deepEqual(yield* store.get, migrated);
-      }),
     ),
   );
 
@@ -287,7 +149,7 @@ describe("DesktopConnectionCatalogStore", () => {
       );
       const stateDir = path.join(baseDir, "userdata");
       const catalogPath = path.join(stateDir, "connection-catalog.json");
-      assert.isTrue(yield* store.set('{"schemaVersion":1,"targets":[]}'));
+      assert.isTrue(yield* store.set('{"schemaVersion":1,"credentials":[]}'));
       const original = yield* fileSystem.readFileString(catalogPath);
       yield* Ref.set(key, "regenerated-key");
 
@@ -381,7 +243,7 @@ describe("DesktopConnectionCatalogStore", () => {
         Effect.provide(layerFor(baseDir, true, key)),
       );
       const catalogPath = path.join(baseDir, "userdata", "connection-catalog.json");
-      assert.isTrue(yield* writable.set('{"schemaVersion":1,"targets":[]}'));
+      assert.isTrue(yield* writable.set('{"schemaVersion":1,"credentials":[]}'));
       const original = yield* fileSystem.readFileString(catalogPath);
       const writeFailure = (method: string) =>
         Effect.fail(
@@ -450,11 +312,7 @@ describe("DesktopConnectionCatalogStore", () => {
         const fileSystem = yield* FileSystem.FileSystem;
         const store = yield* DesktopConnectionCatalogStore.DesktopConnectionCatalogStore;
         const catalogPath = path.join(environment.stateDir, "connection-catalog.json");
-        assert.isTrue(
-          yield* store.set(
-            '{"schemaVersion":1,"targets":[{"_tag":"FutureConnectionTarget","environmentId":"remote"}],"profiles":[],"credentials":[],"remoteDpopTokens":[],"disabledEnvironmentIds":[]}',
-          ),
-        );
+        assert.isTrue(yield* store.set('{"schemaVersion":2,"credentials":[]}'));
         const original = yield* fileSystem.readFileString(catalogPath);
 
         yield* store.get;

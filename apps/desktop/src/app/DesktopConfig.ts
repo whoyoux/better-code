@@ -14,20 +14,6 @@ export const trimmedString = (name: string) =>
 const optionalBoolean = (name: string) =>
   Config.Boolean(name).pipe(Config.option, Config.map(Option.getOrElse(() => false)));
 
-const commaSeparatedStrings = (name: string) =>
-  trimmedString(name).pipe(
-    Config.map(
-      Option.match({
-        onNone: () => [],
-        onSome: (value) =>
-          value
-            .split(",")
-            .map((entry) => entry.trim())
-            .filter((entry) => entry.length > 0),
-      }),
-    ),
-  );
-
 const compactEnv = (env: Readonly<Record<string, string | undefined>>): Record<string, string> =>
   Object.fromEntries(
     Object.entries(env).filter((entry): entry is [string, string] => entry[1] !== undefined),
@@ -40,11 +26,8 @@ export const DesktopConfig = Config.all({
   betterHome: trimmedString("BETTERCODE_HOME"),
   devServerUrl: Config.URL("VITE_DEV_SERVER_URL").pipe(Config.option),
   appUserModelIdOverride: trimmedString("BETTERCODE_DESKTOP_APP_USER_MODEL_ID"),
-  devRemoteBetterServerEntryPath: trimmedString("BETTERCODE_DEV_REMOTE_BETTER_SERVER_ENTRY_PATH"),
   configuredBackendPort: Config.Port("BETTERCODE_PORT").pipe(Config.option),
   commitHashOverride: trimmedString("BETTERCODE_COMMIT_HASH"),
-  desktopLanHostOverride: trimmedString("BETTERCODE_DESKTOP_LAN_HOST"),
-  desktopHttpsEndpointUrls: commaSeparatedStrings("BETTERCODE_DESKTOP_HTTPS_ENDPOINTS"),
   otlpTracesUrl: trimmedString("BETTERCODE_OTLP_TRACES_URL"),
   otlpMetricsUrl: trimmedString("BETTERCODE_OTLP_METRICS_URL"),
   otlpLogsUrl: trimmedString("BETTERCODE_OTLP_LOGS_URL"),
