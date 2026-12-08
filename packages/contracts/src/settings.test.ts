@@ -19,6 +19,7 @@ import {
   PROJECT_SCOPED_SERVER_SETTING_KEYS,
   requiredScopesForProjectMutation,
   resolveIdleCompaction,
+  resolvePersistedClientSettings,
   resolveProjectProviderInstanceEnabled,
   resolveProviderInstanceEnabled,
   ServerSettings,
@@ -54,6 +55,35 @@ it("drops theme defaults from a client's settings patch", () => {
       defaultAppearanceSetAt: "2026-11-13T00:00:00.000Z",
     }),
   ).toEqual({ newWorktreesStartFromOrigin: false });
+});
+
+it("updates saved chat defaults once and keeps later choices", () => {
+  const legacy = decodeClientSettings({
+    followUpBehavior: "steer",
+    inAppNotificationsEnabled: false,
+    notificationMode: "sound",
+  });
+  const upgraded = resolvePersistedClientSettings(legacy);
+  expect(upgraded).toMatchObject({
+    followUpBehavior: "queue",
+    inAppNotificationsEnabled: true,
+    notificationMode: "sound",
+  });
+  expect(
+    resolvePersistedClientSettings(
+      decodeClientSettings(
+        encodeClientSettings({
+          ...upgraded,
+          followUpBehavior: "steer",
+          inAppNotificationsEnabled: false,
+        }),
+      ),
+    ),
+  ).toMatchObject({
+    followUpBehavior: "steer",
+    inAppNotificationsEnabled: false,
+    notificationMode: "sound",
+  });
 });
 
 describe("storage cleanup settings", () => {
@@ -325,9 +355,9 @@ describe("resolveIdleCompaction", () => {
 });
 
 describe("ClientSettings notifications", () => {
-  it("requires opt-in when existing settings omit notification preferences", () => {
+  it("defaults to in-app notifications and keeps system alerts opt-in", () => {
     expect(decodeClientSettings({}).notificationMode).toBe("off");
-    expect(decodeClientSettings({}).inAppNotificationsEnabled).toBe(false);
+    expect(decodeClientSettings({}).inAppNotificationsEnabled).toBe(true);
     expect(decodeClientSettingsPatch({})).not.toHaveProperty("inAppNotificationsEnabled");
     expect(decodeClientSettingsPatch({})).not.toHaveProperty("notificationMode");
   });

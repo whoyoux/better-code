@@ -426,6 +426,7 @@ export const ClientSettingsSchema = Schema.Struct({
     Schema.withDecodingDefault(Effect.succeed("off" as const)),
   ),
   inAppNotificationsEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
+  chatDefaultsVersion: Schema.optionalKey(Schema.Int),
   diffColorScheme: DiffColorScheme.pipe(
     Schema.withDecodingDefault(Effect.succeed("red-green" as const)),
   ),
@@ -641,7 +642,24 @@ export const ClientSettingsSchema = Schema.Struct({
 });
 export type ClientSettings = typeof ClientSettingsSchema.Type;
 
-export const DEFAULT_CLIENT_SETTINGS: ClientSettings = Schema.decodeSync(ClientSettingsSchema)({});
+const CLIENT_CHAT_DEFAULTS_VERSION = 1;
+
+export const DEFAULT_CLIENT_SETTINGS: ClientSettings = Schema.decodeSync(ClientSettingsSchema)({
+  chatDefaultsVersion: CLIENT_CHAT_DEFAULTS_VERSION,
+});
+
+export function resolvePersistedClientSettings(settings: ClientSettings): ClientSettings {
+  // Older clients saved all settings, including the previous defaults, on every write.
+  if (settings.chatDefaultsVersion !== undefined)
+    return { ...DEFAULT_CLIENT_SETTINGS, ...settings };
+  return {
+    ...DEFAULT_CLIENT_SETTINGS,
+    ...settings,
+    chatDefaultsVersion: CLIENT_CHAT_DEFAULTS_VERSION,
+    followUpBehavior: DEFAULT_CLIENT_SETTINGS.followUpBehavior,
+    inAppNotificationsEnabled: DEFAULT_CLIENT_SETTINGS.inAppNotificationsEnabled,
+  };
+}
 
 const UsageModelTokenPrice = Schema.Number.check(
   Schema.isFinite(),
