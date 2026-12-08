@@ -63,7 +63,7 @@ export const ManagedUpdatesPolicy = Schema.Struct({
 export type ManagedUpdatesPolicy = typeof ManagedUpdatesPolicy.Type;
 
 /** A kind of client the server may accept, mapped onto `ServerAuthPolicy`. */
-export const ManagedPolicyClient = Schema.Literals(["desktop", "local-browser", "remote"]);
+export const ManagedPolicyClient = Schema.Literals(["desktop", "local-browser"]);
 export type ManagedPolicyClient = typeof ManagedPolicyClient.Type;
 
 /**
@@ -73,16 +73,11 @@ export type ManagedPolicyClient = typeof ManagedPolicyClient.Type;
 export const ManagedPolicyLimits = Schema.Struct({
   /** The broadest runtime mode any thread may be created in, switched to, or run turns in. */
   maxRuntimeMode: Schema.optionalKey(RuntimeMode),
-  /** Clients the server accepts. Without `remote`, nothing off this machine can pair. */
+  /** Clients the server accepts. */
   clients: Schema.optionalKey(Schema.NonEmptyArray(ManagedPolicyClient)),
-  /** `false` turns Better Connect off and unlinks this machine. */
-  connect: Schema.optionalKey(Schema.Boolean),
-  webhookTasks: Schema.optionalKey(Schema.Boolean),
   /** Can only turn product analytics off, never force it on. */
   telemetry: Schema.optionalKey(Schema.Boolean),
   browserCookieImport: Schema.optionalKey(Schema.Boolean),
-  /** `false` turns the preview tunnel off: no client reaches this machine's loopback ports. */
-  previewTunnel: Schema.optionalKey(Schema.Boolean),
   /** `false` turns a project's `worktreeLayout` commands off: none runs, approved or not. */
   worktreeLayoutCommands: Schema.optionalKey(Schema.Boolean),
   providers: Schema.optionalKey(ManagedProviderLimits),
@@ -94,12 +89,8 @@ export type ManagedPolicyLimits = typeof ManagedPolicyLimits.Type;
 export const ManagedPolicySummaryLimits = Schema.Struct({
   maxRuntimeMode: Schema.optionalKey(RuntimeMode),
   clients: Schema.optionalKey(Schema.NonEmptyArray(ManagedPolicyClient)),
-  /** `false` also when `clients` leaves out `remote`, since Connect is remote access. */
-  connect: Schema.optionalKey(Schema.Boolean),
-  webhookTasks: Schema.optionalKey(Schema.Boolean),
   telemetry: Schema.optionalKey(Schema.Boolean),
   browserCookieImport: Schema.optionalKey(Schema.Boolean),
-  previewTunnel: Schema.optionalKey(Schema.Boolean),
   worktreeLayoutCommands: Schema.optionalKey(Schema.Boolean),
   providers: Schema.optionalKey(
     Schema.Struct({
@@ -168,7 +159,7 @@ export function isManagedSettingPath(
   );
 }
 
-/** The one shape users see when policy refuses something: "Example Corp's policy does not allow webhook tasks." */
+/** The one shape users see when policy refuses something: "Example Corp's policy does not allow importing browser cookies." */
 export function managedPolicyDeniedMessage(organization: string, capability: string): string {
   return `${organization}'s policy does not allow ${capability}.`;
 }
@@ -211,11 +202,7 @@ export function clampManagedRuntimeMode(
 }
 
 const CAPABILITY_LABELS = {
-  remoteClients: "connecting from other devices",
-  connect: "Better Connect",
-  webhookTasks: "webhook tasks",
   browserCookieImport: "importing browser cookies",
-  previewTunnel: "opening this machine's local servers on other devices",
   worktreeLayoutCommands: "project worktree layout commands",
 } as const;
 
@@ -226,23 +213,9 @@ export function managedCapabilityDenial(
 ): string | undefined {
   const limits = summary?.limits;
   if (summary === undefined || limits === undefined) return undefined;
-  const denied =
-    capability === "remoteClients"
-      ? limits.clients !== undefined && !limits.clients.includes("remote")
-      : limits[capability] === false;
-  return denied
+  return limits[capability] === false
     ? managedPolicyDeniedMessage(summary.organization, CAPABILITY_LABELS[capability])
     : undefined;
-}
-
-/** Whether the preview tunnel serves: the setting is on and no policy switches it off. */
-export function allowsPreviewTunnel(config: {
-  readonly settings: { readonly enablePreviewTunnel: boolean };
-  readonly managedPolicy?: ManagedPolicySummary | undefined;
-}): boolean {
-  return (
-    config.settings.enablePreviewTunnel && config.managedPolicy?.limits?.previewTunnel !== false
-  );
 }
 
 /** Whether the policy lets `driver` run; clients name it with their own provider label. */

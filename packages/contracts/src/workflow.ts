@@ -88,8 +88,6 @@ export const WorkflowStep = Schema.Struct({
   detail: Schema.NullOr(Schema.String),
   /** The thread an agent step ran in. */
   threadId: Schema.NullOr(Schema.String),
-  /** The linked environment that thread is in; null when it is this one. */
-  environmentId: Schema.NullOr(Schema.String),
   /** What it produced: a step's value, an agent's data or reply, the answer to a question. */
   result: Schema.NullOr(Schema.Json),
   /** What an agent said in closing, when its result is data and not that reply. */
@@ -111,26 +109,16 @@ export const WorkflowQuestion = Schema.Struct({
   kind: Schema.optional(Schema.String),
   askedAt: Schema.String,
   /** The run's latest agent thread, for talking it through before answering. */
-  thread: Schema.NullOr(
-    Schema.Struct({ threadId: Schema.String, environmentId: Schema.NullOr(Schema.String) }),
-  ),
+  thread: Schema.NullOr(Schema.Struct({ threadId: Schema.String })),
 });
 export type WorkflowQuestion = typeof WorkflowQuestion.Type;
-
-/** Where a workflow takes requests. `path` holds the hook's secret. */
-export const WorkflowHook = Schema.Struct({
-  workflow: Schema.String,
-  name: Schema.String,
-  path: Schema.String,
-});
-export type WorkflowHook = typeof WorkflowHook.Type;
 
 /** What a client shows of workflows: recent runs, newest first, and the questions still open. */
 /** A workflow this server has registered, at its newest version, and what starts it. */
 export const WorkflowSummary = Schema.Struct({
   name: Schema.String,
   version: Schema.Number,
-  /** In words: "every 1h", "daily at 09:00", "webhook issues". Empty when only started by hand. */
+  /** In words: "every 1h", "daily at 09:00", "new issues in web". Empty when only started by hand. */
   triggers: Schema.Array(Schema.String),
   /** The kinds of question it declares, in that order, each with its label. Absent when none. */
   asks: Schema.optional(Schema.Array(Schema.Struct({ kind: Schema.String, label: Schema.String }))),
