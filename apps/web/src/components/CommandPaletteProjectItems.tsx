@@ -1,4 +1,4 @@
-import type { EnvironmentId, EnvironmentMachineKind } from "@better-code/contracts";
+import type { EnvironmentId } from "@better-code/contracts";
 import { groupIconFallbacks } from "@better-code/client-runtime/state/project-grouping";
 import { T, useGT } from "gt-react";
 
@@ -11,14 +11,11 @@ import {
   type CommandPaletteProject,
   ITEM_ICON_CLASS,
 } from "./CommandPalette.logic";
-import { EnvironmentMachineIcon } from "./EnvironmentMachineIcon";
 import { ProjectFavicon } from "./ProjectFavicon";
-import { COMMAND_PALETTE_META_ICON_CLASS, CommandPaletteMetaDot } from "./ThreadCommandSubtitle";
+import { CommandPaletteMetaDot } from "./ThreadCommandSubtitle";
 
 export interface CommandPaletteProjectLocation {
-  readonly kind: "local" | "remote";
   readonly label: string;
-  readonly machine: EnvironmentMachineKind;
 }
 
 interface ProjectItemsInput {
@@ -120,9 +117,7 @@ function ProjectLocationDescription(props: {
 }) {
   const gt = useGT();
   const location: CommandPaletteProjectLocation = props.location ?? {
-    kind: "remote",
-    label: gt({ context: "machine location" })`Remote`,
-    machine: "server",
+    label: gt({ context: "machine location" })`Local`,
   };
   return (
     <span className="flex min-w-0 items-center gap-1">
@@ -134,16 +129,7 @@ function ProjectLocationDescription(props: {
           <CommandPaletteMetaDot />
         </>
       ) : null}
-      <span className="inline-flex min-w-0 items-center gap-1">
-        {location.kind === "remote" ? (
-          <EnvironmentMachineIcon
-            aria-hidden
-            kind={location.machine}
-            className={COMMAND_PALETTE_META_ICON_CLASS}
-          />
-        ) : null}
-        <span className="truncate">{location.label}</span>
-      </span>
+      <span className="truncate">{location.label}</span>
       <CommandPaletteMetaDot />
       <span className="min-w-0 flex-1 truncate">{props.workspaceRoot}</span>
     </span>
