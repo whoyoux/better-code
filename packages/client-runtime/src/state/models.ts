@@ -281,7 +281,11 @@ function shellRuntime(thread: OrchestrationV2ThreadShell): ThreadRuntimeSummary 
   if (thread.latestRunId === null && !parkAtIdle) {
     return null;
   }
-  const status = parkAtIdle ? "idle" : (thread.activityRunStatus ?? thread.status);
+  const latestStatus =
+    thread.status === "idle" && thread.activeRunId === null && thread.latestRunCompletedAt != null
+      ? "completed"
+      : thread.status;
+  const status = parkAtIdle ? "idle" : (thread.activityRunStatus ?? latestStatus);
   return {
     status,
     activeRunId: thread.activeRunId,

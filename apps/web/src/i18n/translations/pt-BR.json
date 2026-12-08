@@ -7361,6 +7361,7 @@
   ],
   "2f664754d005d9a7": "Nenhuma thread ativa encontrada.",
   "6095e59daf8ac2d6": "Vinculada",
+  "2d84f2abd5fe5225": "Plano pronto",
   "957f597e50409e51": "Thread concluída",
   "641b628eee739c41": "Aprovação necessária",
   "c49b9856256d0529": "A thread falhou",
@@ -15252,7 +15253,7 @@
       "c": "Mais informações"
     }
   ],
-  "cb519566f5d0eac9": "Alertas do sistema quando uma thread termina, falha ou precisa de uma resposta ou aprovação. Vale para este dispositivo enquanto o Better Code está aberto.",
+  "2a7b5d6c969bac22": "Alertas do sistema quando um fluxo de trabalho ou uma conversa termina ou quando uma conversa falha ou precisa de resposta ou aprovação. Aplica-se a este dispositivo enquanto o Better Code estiver aberto.",
   "8f3543ce0f2efc8f": "As notificações exigem um navegador compatível via HTTPS ou o app desktop. A opção só som continua disponível.",
   "ef17f1556922239b": "As notificações não estão disponíveis neste navegador. A opção só som continua disponível.",
   "9ee6f063bf6f5ed6": "Permita notificações nas configurações do navegador ou do sistema e escolha esta opção novamente. A opção só som continua disponível.",
@@ -16692,7 +16693,7 @@
   "797e1de9bb2deae5": "Veja seus agentes e importe projetos.",
   "4caaafb5bd6e5556": "Jurídico",
   "76ffbb857ff31c48": "Avisos de dependências, recursos e ferramentas opcionais usados pelo Better Code.",
-  "cbf6a6bbc17e75e1": "Mostra um aviso quando outra thread termina, falha ou precisa de uma resposta ou aprovação enquanto o app está em foco.",
+  "bd7956720ffd5b08": "Mostra um aviso quando um plano ou um fluxo de trabalho termina ou quando outra conversa termina, falha ou precisa de resposta ou aprovação, enquanto o aplicativo estiver em foco.",
   "83ca942c7163904f": "Combina repositórios correspondentes entre ambientes.",
   "609da998ca13521e": "Ordem dos projetos no seletor da barra lateral e na paleta de comandos.",
   "b4c541137a76b351": "Agrupa as threads em andamento e em monitoramento em uma seção Trabalhando. Elas voltam ao topo da caixa de entrada quando precisam de você. A barra lateral sem graça do Labs não tem seção Trabalhando.",
@@ -19605,6 +19606,8 @@
   "e5f0a740f34abf81": "abrir execução",
   "b64bad46b0393fcc": "ler a execução",
   "8779da9f65deb1b4": "filtrar",
+  "f5da396e26d1216b": "Fluxo de trabalho concluído",
+  "6f95cfff914a50a5": "Abrir fluxo de trabalho",
   "115c69de3202f664": "Abrir",
   "a7cada74ffde72c4": [
     [

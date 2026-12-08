@@ -7335,6 +7335,7 @@
   ],
   "2f664754d005d9a7": "Inga aktiva trådar hittades.",
   "6095e59daf8ac2d6": "Länkad",
+  "2d84f2abd5fe5225": "Planen är klar",
   "957f597e50409e51": "Tråden slutfördes",
   "641b628eee739c41": "Godkännande behövs",
   "c49b9856256d0529": "Tråden misslyckades",
@@ -15165,7 +15166,7 @@
       "c": "Mer info"
     }
   ],
-  "cb519566f5d0eac9": "Systemaviseringar när en tråd blir klar, misslyckas eller behöver indata eller godkännande. Gäller den här enheten medan Better Code är öppen.",
+  "2a7b5d6c969bac22": "Systemaviseringar när ett arbetsflöde eller en tråd slutförs, eller när en tråd misslyckas eller behöver svar eller godkännande. Gäller den här enheten medan Better Code är öppet.",
   "8f3543ce0f2efc8f": "Aviseringar kräver en webbläsare som stöds via HTTPS, eller skrivbordsappen. Endast ljud är fortfarande tillgängligt.",
   "ef17f1556922239b": "Aviseringar är inte tillgängliga i den här webbläsaren. Endast ljud är fortfarande tillgängligt.",
   "9ee6f063bf6f5ed6": "Tillåt aviseringar i webbläsarens eller systemets inställningar och välj sedan det här alternativet igen. Endast ljud är fortfarande tillgängligt.",
@@ -16600,7 +16601,7 @@
   "797e1de9bb2deae5": "Se dina agenter och importera projekt.",
   "4caaafb5bd6e5556": "Juridiskt",
   "76ffbb857ff31c48": "Meddelanden för beroenden, resurser och valfria verktyg som Better Code använder.",
-  "cbf6a6bbc17e75e1": "Visa ett popup-meddelande när en annan tråd blir klar, misslyckas eller behöver indata eller godkännande medan appen har fokus.",
+  "bd7956720ffd5b08": "Visa en avisering när en plan eller ett arbetsflöde blir klart eller när en annan tråd slutförs, misslyckas eller behöver svar eller godkännande medan appen är i fokus.",
   "83ca942c7163904f": "Slå ihop matchande repon från olika miljöer.",
   "609da998ca13521e": "Ordningen på projekt i sidofältets projektväljare och kommandopaletten.",
   "b4c541137a76b351": "Fäll in arbetande och övervakande trådar i avsnittet Arbetar. De återvänder överst i inkorgen när de behöver dig. Det enkla sidofältet i Labs har inget avsnitt Arbetar.",
@@ -19486,6 +19487,8 @@
   "e5f0a740f34abf81": "öppna körning",
   "b64bad46b0393fcc": "läs körningen",
   "8779da9f65deb1b4": "filtrera",
+  "f5da396e26d1216b": "Arbetsflödet är klart",
+  "6f95cfff914a50a5": "Öppna arbetsflödet",
   "115c69de3202f664": "Öppna",
   "a7cada74ffde72c4": [
     [

@@ -7382,6 +7382,7 @@
   ],
   "2f664754d005d9a7": "Aucun fil actif trouvé.",
   "6095e59daf8ac2d6": "Associé",
+  "2d84f2abd5fe5225": "Plan prêt",
   "957f597e50409e51": "Fil terminé",
   "641b628eee739c41": "Approbation requise",
   "c49b9856256d0529": "Échec du fil",
@@ -15255,7 +15256,7 @@
       "c": "En savoir plus"
     }
   ],
-  "cb519566f5d0eac9": "Alertes système quand un fil se termine, échoue ou attend une réponse ou une approbation. S’applique à cet appareil tant que Better Code est ouvert.",
+  "2a7b5d6c969bac22": "Alertes système quand un workflow ou une conversation se termine, ou quand une conversation échoue ou attend une réponse ou une approbation. S’applique à cet appareil tant que Better Code est ouvert.",
   "8f3543ce0f2efc8f": "Les notifications nécessitent un navigateur compatible via HTTPS, ou l’app de bureau. Le son seul reste disponible.",
   "ef17f1556922239b": "Les notifications ne sont pas disponibles dans ce navigateur. Le son seul reste disponible.",
   "9ee6f063bf6f5ed6": "Autorisez les notifications dans les paramètres de votre navigateur ou de votre système, puis choisissez à nouveau cette option. Le son seul reste disponible.",
@@ -16710,7 +16711,7 @@
   "797e1de9bb2deae5": "Consultez vos agents et importez des projets.",
   "4caaafb5bd6e5556": "Mentions légales",
   "76ffbb857ff31c48": "Mentions relatives aux dépendances, ressources et outils facultatifs utilisés par Better Code.",
-  "cbf6a6bbc17e75e1": "Affiche une notification quand un autre fil se termine, échoue ou attend une réponse ou une approbation pendant que l’app est active.",
+  "bd7956720ffd5b08": "Affiche une notification quand un plan ou un workflow se termine, ou quand une autre conversation se termine, échoue ou attend une réponse ou une approbation, lorsque l’application est au premier plan.",
   "83ca942c7163904f": "Regroupe les dépôts identiques de tous les environnements.",
   "609da998ca13521e": "Ordre des projets dans le sélecteur de la barre latérale et dans la palette de commandes.",
   "b4c541137a76b351": "Regroupe les fils en cours et en surveillance dans une section En cours. Ils reviennent en haut de la boîte de réception quand ils ont besoin de vous. La barre latérale classique de Labs n’a pas de section En cours.",
@@ -19646,6 +19647,8 @@
   "e5f0a740f34abf81": "ouvrir l'exécution",
   "b64bad46b0393fcc": "lire l'exécution",
   "8779da9f65deb1b4": "filtrer",
+  "f5da396e26d1216b": "Workflow terminé",
+  "6f95cfff914a50a5": "Ouvrir le workflow",
   "115c69de3202f664": "Ouvrir",
   "a7cada74ffde72c4": [
     [

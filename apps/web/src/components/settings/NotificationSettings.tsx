@@ -27,7 +27,7 @@ export function NotificationSettings() {
       {...searchableSetting("thread-notifications")}
       description={
         permissionMessage ??
-        gt`System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while Better Code is open.`
+        gt`System alerts when a workflow or thread finishes, or a thread fails or needs input or approval. Applies to this device while Better Code is open.`
       }
       control={
         <Select

@@ -113,6 +113,8 @@ const thread = {
   hasPendingApprovals: false,
   hasPendingUserInput: false,
   pendingRequestId: "request-1",
+  hasActionableProposedPlan: false,
+  interactionMode: "default" as "default" | "plan",
   session: null as { status: string } | null,
   latestTurn: { turnId: "turn", state: "running", completedAt: null as string | null },
 };
@@ -130,7 +132,7 @@ function toV2ThreadShell(input: typeof thread) {
     providerInstanceId: "codex",
     modelSelection: { instanceId: "codex", model: "gpt-5.4" },
     runtimeMode: "full-access",
-    interactionMode: "default",
+    interactionMode: input.interactionMode,
     branch: null,
     worktreePath: null,
     activeProviderThreadId: null,
@@ -157,7 +159,7 @@ function toV2ThreadShell(input: typeof thread) {
         : null,
     latestVisibleMessage: null,
     latestUserMessageAt: null,
-    hasActionableProposedPlan: false,
+    hasActionableProposedPlan: input.hasActionableProposedPlan,
     itemCount: 0,
     visibleItemCount: 0,
     createdAt: SHELL_NOW,
@@ -288,6 +290,25 @@ it("presents completion notifications and sound as soon as the shell completes",
   );
   expect(TestNotification.sent.map((sent) => sent.title)).toEqual(["Thread completed"]);
   expect(state.sound).toHaveBeenCalledWith("completion", expect.any(Function));
+});
+
+it("announces a ready plan while its thread is open", async () => {
+  await using app = setup();
+  state.mode = "off";
+  state.inApp = true;
+  focused = true;
+  app.openThread("one", "thread");
+  app.start();
+  const completed = {
+    interactionMode: "plan" as const,
+    hasActionableProposedPlan: true,
+    latestTurn: { turnId: "turn", state: "completed", completedAt: "2026-09-13T07:00:01.000Z" },
+  };
+  state.shells.set("one", shell(completed));
+  state.shells.set("one", shell(completed));
+  expect(state.toast).toHaveBeenCalledExactlyOnceWith(
+    expect.objectContaining({ title: "Plan ready", type: "success" }),
+  );
 });
 
 it.each([

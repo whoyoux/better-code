@@ -167,9 +167,15 @@ export function startThreadNotifications(
       return;
     const { notificationMode: mode, inAppNotificationsEnabled } = getClientSettings();
     const active = activeThread();
+    const planReady =
+      kind === "completion" &&
+      thread.hasActionableProposedPlan &&
+      thread.interactionMode === "plan";
     const title =
       kind === "completion"
-        ? m(msg("Thread completed"))
+        ? planReady
+          ? m(msg("Plan ready"))
+          : m(msg("Thread completed"))
         : status === "approval"
           ? m(msg("Approval needed"))
           : status === "limited"
@@ -186,7 +192,7 @@ export function startThreadNotifications(
       inAppNotificationsEnabled &&
       document.visibilityState === "visible" &&
       document.hasFocus() &&
-      (active.environmentId !== environmentId || active.threadId !== thread.id)
+      (planReady || active.environmentId !== environmentId || active.threadId !== thread.id)
     ) {
       const toastKey = threadKey({ environmentId, threadId: thread.id });
       const toastId: ToastId = toastManager.add({
