@@ -53,7 +53,7 @@ export interface AntigravityAcpRuntimeInput extends Omit<
 > {
   readonly childProcessSpawner: ChildProcessSpawner.ChildProcessSpawner["Service"];
   readonly onAuthorizationUrl?: (url: string) => Effect.Effect<void, EffectAcpErrors.AcpError>;
-  /** Serve `fs/read_text_file` from Better instead of the agent's native reader. */
+  /** Serve `fs/read_text_file` from T3 instead of the agent's native reader. */
   readonly clientFileReads?: boolean;
   readonly clientCapabilities?: AcpSessionRuntime.AcpSessionRuntimeOptions["clientCapabilities"];
   /** Conversational sessions only; helpers and probes leave the system prompt untouched. */
@@ -128,7 +128,7 @@ export const makeAntigravityAcpRuntime = Effect.fn("makeAntigravityAcpRuntime")(
       cancelBehavior: "wait-for-prompt",
       // agy 1.5.22 advertises no mcpCapabilities but accepts the user's HTTP MCP servers.
       acceptsUnadvertisedHttpMcp: true,
-      clientInfo: { name: "better-code", title: "Better Code", version: packageJson.version },
+      clientInfo: { name: "t3-code", title: "Better Code", version: packageJson.version },
       sessionMeta: (initializeResult) =>
         antigravitySessionMeta(initializeResult, input.sessionSystemPromptAppend),
       clientCapabilities: {
@@ -171,7 +171,7 @@ export function antigravityPermissionMode(runtimeMode: RuntimeMode): string {
 
 /**
  * The agy CLI rejects `yolo` and `auto_edit`, and sessions without native Auto reject `auto`.
- * Those stay in `default`, where it asks before acting and Better answers from the live runtime
+ * Those stay in `default`, where it asks before acting and T3 answers from the live runtime
  * policy, so permission changes apply on the next turn without a restart.
  */
 export function antigravitySessionMode(
@@ -186,15 +186,15 @@ export function antigravitySessionMode(
   return modeId === "yolo" || modeId === "auto_edit" ? "default" : modeId;
 }
 
-// Only calls that name Better's server: before agy 1.5.8 "Running <tool>" names no server, so another
+// Only calls that name T3's server: before agy 1.5.8 "Running <tool>" names no server, so another
 // MCP server's tool of the same name would pass.
-const ANTIGRAVITY_BETTER_MCP_TITLE = /^Run mcp_better-code_(?<tool>[A-Za-z0-9_]+)\??$/;
+const ANTIGRAVITY_T3_MCP_TITLE = /^Run mcp_t3-code_(?<tool>[A-Za-z0-9_]+)\??$/;
 
 // call_mcp_tool is the one call whose rawInput names a server and tool; in every other call
 // rawInput is the tool's own arguments.
 const ANTIGRAVITY_PROXIED_MCP_TITLE = /^MCP Tool (?<tool>[A-Za-z0-9_]+)\??$/;
 
-const isAntigravityBetterMcpTool = (
+const isAntigravityT3McpTool = (
   tool: string,
   toolArgs: Record<string, unknown> | undefined,
 ): boolean => {
@@ -209,20 +209,20 @@ const isAntigravityBetterMcpTool = (
   );
 };
 
-function isAntigravityBetterMcpRequest(request: EffectAcpSchema.RequestPermissionRequest): boolean {
+function isAntigravityT3McpRequest(request: EffectAcpSchema.RequestPermissionRequest): boolean {
   const title = request.toolCall.title?.trim() ?? "";
   const rawInput = unknownRecord(request.toolCall.rawInput);
   const proxiedTool = ANTIGRAVITY_PROXIED_MCP_TITLE.exec(title)?.groups?.tool;
   if (proxiedTool !== undefined) {
     return (
-      rawInput?.ServerName === "better-code" &&
+      rawInput?.ServerName === "t3-code" &&
       rawInput.ToolName === proxiedTool &&
-      isAntigravityBetterMcpTool(proxiedTool, unknownRecord(rawInput.Arguments))
+      isAntigravityT3McpTool(proxiedTool, unknownRecord(rawInput.Arguments))
     );
   }
   if (typeof rawInput?.CommandLine === "string") return false;
-  const tool = ANTIGRAVITY_BETTER_MCP_TITLE.exec(title)?.groups?.tool;
-  return tool !== undefined && isAntigravityBetterMcpTool(tool, rawInput);
+  const tool = ANTIGRAVITY_T3_MCP_TITLE.exec(title)?.groups?.tool;
+  return tool !== undefined && isAntigravityT3McpTool(tool, rawInput);
 }
 
 export function antigravityPermissionDisposition(
@@ -231,11 +231,11 @@ export function antigravityPermissionDisposition(
 ) {
   const disposition = acpPermissionDisposition(policy, request);
   if (disposition === "deny") return "deny";
-  // Better authorizes its own MCP server, so Auto and Auto-accept edits run it unasked, as Claude does.
+  // T3 authorizes its own MCP server, so Auto and Auto-accept edits run it unasked, as Claude does.
   if (
     (policy.runtimeMode === "auto" || policy.runtimeMode === "auto-accept-edits") &&
     (policy.approvalPolicy === undefined || policy.approvalPolicy === "never") &&
-    isAntigravityBetterMcpRequest(request)
+    isAntigravityT3McpRequest(request)
   ) {
     return "allow";
   }
@@ -276,15 +276,12 @@ export function antigravityThinkingConfig(
 }
 
 /**
- * Runtime 1.4 lists `gemini-3.8-flash` where 1.3 listed `gemini-3.8-flash-high`. The agent
- * still accepts the old IDs, so pass them through; the current model may have no thinking option.
+ * The listed model a runtime 1.3 ID belongs to: 1.4 lists `gemini-3.8-flash` where 1.3 listed
+ * `gemini-3.8-flash-high`. The agent still accepts a saved old ID, so pass it through; the
+ * current model may have no thinking option.
  */
-function legacyAntigravityFamily(
-  configOptions: ReadonlyArray<EffectAcpSchema.SessionConfigOption>,
-  model: string,
-) {
-  return antigravityModelOptions(configOptions)
-    .map((option) => option.value)
+export function legacyAntigravityFamily(listed: ReadonlyArray<string>, model: string) {
+  return listed
     .filter((family) => model.startsWith(`${family}-`))
     .toSorted((left, right) => right.length - left.length)[0];
 }
@@ -297,12 +294,14 @@ function resolveAntigravityModel(input: {
   const modelConfig = input.configOptions.find((option) => option.id === "model");
   const current = modelConfig?.type === "select" ? modelConfig.currentValue : undefined;
   if (input.model && input.model !== ANTIGRAVITY_DEFAULT_MODEL) return input.model;
-  const options = antigravityModelOptions(input.configOptions);
-  return input.defaultModel &&
-    (options.some((option) => option.value === input.defaultModel) ||
-      legacyAntigravityFamily(input.configOptions, input.defaultModel) !== undefined)
-    ? input.defaultModel
-    : current;
+  if (!input.defaultModel) return current;
+  const listed = antigravityModelOptions(input.configOptions).map((option) => option.value);
+  // A 1.3 ID also sets a thinking level, so the alias selects the family the picker shows.
+  return (
+    (listed.includes(input.defaultModel)
+      ? input.defaultModel
+      : legacyAntigravityFamily(listed, input.defaultModel)) ?? current
+  );
 }
 
 /** Never replace a saved selection with the default returned by a cold resume. */
@@ -326,17 +325,17 @@ export const applyAntigravityAcpModelSelection = Effect.fn("applyAntigravityAcpM
     });
     const explicit = Boolean(input.model) && input.model !== ANTIGRAVITY_DEFAULT_MODEL;
     if (resolved === undefined || (!explicit && resolved === current)) return current;
-    const options = antigravityModelOptions(configOptions);
-    const legacyFamily = options.some((option) => option.value === resolved)
+    const listed = antigravityModelOptions(configOptions).map((option) => option.value);
+    const legacyFamily = listed.includes(resolved)
       ? undefined
-      : legacyAntigravityFamily(configOptions, resolved);
+      : legacyAntigravityFamily(listed, resolved);
     if (legacyFamily !== undefined) {
       yield* input.runtime
         .setConfigOption("model", resolved, { allowUnlistedValue: true })
         .pipe(Effect.mapError(input.mapError));
       return legacyFamily;
     }
-    if (!options.some((option) => option.value === resolved)) {
+    if (!listed.includes(resolved)) {
       return yield* Effect.fail(
         input.mapError(
           EffectAcpErrors.AcpRequestError.invalidParams(

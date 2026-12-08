@@ -465,6 +465,22 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
       }),
     ).pipe(Effect.catch((error) => Effect.succeed({ ok: false, output: error.message })));
   const command = (name: string, args: ReadonlyArray<string>) => ({ name, run: vp(args) });
+  const fileCommand = (name: string, args: ReadonlyArray<string>, paths: ReadonlyArray<string>) => {
+    if (platform !== "win32") return command(name, [...args, ...paths]);
+    // CreateProcess limits the entire command line to 32,767 characters.
+    const batches = Array.from({ length: Math.ceil(paths.length / 50) }, (_, index) =>
+      paths.slice(index * 50, (index + 1) * 50),
+    );
+    return {
+      name,
+      run: Effect.forEach(batches, (batch) => vp([...args, ...batch])).pipe(
+        Effect.map((results) => ({
+          ok: results.every((result) => result.ok),
+          output: results.map((result) => result.output).join("\n"),
+        })),
+      ),
+    };
+  };
 
   // Format changed files before taking the cache baseline and building the check plan so any
   // concurrent edit during formatting is still checked by every step before caching.
@@ -477,7 +493,7 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
     const initialPresent = yield* Effect.filter(files, (file) => fs.exists(inRoot(file)));
     if (initialPresent.length > 0) {
       const formatted = yield* runSteps(
-        [command("format", ["fmt", "--no-error-on-unmatched-pattern", ...initialPresent])],
+        [fileCommand("format", ["fmt", "--no-error-on-unmatched-pattern"], initialPresent)],
         { concurrency: 1, timeoutSeconds, compact: input.compact },
       );
       if (formatted.every((result) => result.outcome === "pass")) {
@@ -608,10 +624,10 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
   const steps: Array<Step<never>> = [
     ...(runPatchCheck ? [{ name: "unused patches", run: checkPatches }] : []),
     ...(preResults.length === 0 && present.length > 0
-      ? [command("format", ["fmt", "--check", "--no-error-on-unmatched-pattern", ...present])]
+      ? [fileCommand("format", ["fmt", "--check", "--no-error-on-unmatched-pattern"], present)]
       : []),
     ...(code.length > 0
-      ? [command("lint", ["lint", "--no-error-on-unmatched-pattern", ...code])]
+      ? [fileCommand("lint", ["lint", "--no-error-on-unmatched-pattern"], code)]
       : []),
     ...(runKnip ? [command("knip", ["run", "knip:check"])] : []),
     ...graphql.map((dir) =>

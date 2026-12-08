@@ -6,6 +6,7 @@ import {
 } from "@better-code/contracts";
 import * as HostProcess from "@better-code/shared/HostProcess";
 import { compareSemverVersions } from "@better-code/shared/semver";
+import { resolveSpawnCommand } from "@better-code/shared/shell";
 import { sortUsageWindows } from "@better-code/shared/usageLimits";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -168,12 +169,16 @@ export const makeAntigravityUsageProbe = Effect.fn("makeAntigravityUsageProbe")(
     yield* fs.makeDirectory(path.dirname(usageTokenPath), { recursive: true, mode: 0o700 });
     yield* fs.copyFile(tokenPath, usageTokenPath);
     yield* fs.chmod(usageTokenPath, 0o600);
+    const env = antigravityUsageEnvironment(input.environment, usageHome, caBundlePath);
+    const resolved = yield* resolveSpawnCommand(executable.executablePath, ["usage", "--json"], {
+      env,
+    });
     const child = yield* spawner.spawn(
-      ChildProcess.make(executable.executablePath, ["usage", "--json"], {
+      ChildProcess.make(resolved.command, resolved.args, {
         cwd: usageHome,
-        env: antigravityUsageEnvironment(input.environment, usageHome, caBundlePath),
+        env,
         extendEnv: false,
-        shell: false,
+        shell: resolved.shell,
         stdin: "ignore",
       }),
     );
@@ -193,7 +198,7 @@ export const makeAntigravityUsageProbe = Effect.fn("makeAntigravityUsageProbe")(
         message: SIGN_IN_MESSAGE,
       });
     }
-    // A PATH or custom executable has no known version until it rejects the subcommand.
+    // An unversioned custom or PATH executable has no known version until it rejects the subcommand.
     if (/unexpected argument "usage"/.test(stderr.text)) {
       return makeUnavailableUsageLimits({
         checkedAt,

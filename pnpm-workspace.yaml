@@ -62,8 +62,8 @@ catalog:
   tailwindcss: 4.3.3
   tldts: 7.4.2
   undici: 8.12.4
-  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
-  vite-plus: 1.8.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vite-plus: 1.9.0
   ws: 8.22.0
   yaml: ^2.9.0
   # Markdown pipeline: the server counts find matches with the same parser the
@@ -91,13 +91,13 @@ overrides:
   micromark-extension-llm-math: 3.1.0
   micromark: 4.0.2
   mdast-util-to-hast: 13.2.1
-  "@cursor/sdk": 1.5.4
+  "@cursor/sdk": 1.5.5
   "@ff-labs/fff-node": 0.11.0
   "@legendapp/list": 3.9.0
   "@pierre/diffs": 1.7.0-beta.4
   dbus-next: 0.10.2
   node-pty: 1.2.0-beta.15
-  "@vitest/browser": 5.1.1
+  "@vitest/browser": 5.1.2
   app-builder-lib: 26.16.1
   electron-updater: 6.8.9
   "@opencode-ai/sdk": 1.15.13
@@ -195,13 +195,13 @@ patchedDependencies:
   electron-updater@6.8.9: patches/electron-updater@6.8.9.patch
   # Preserve resume for runs saved before 1.5.4. Report startup phases and keep background
   # shells alive for the host. Refresh model lists on a miss and clone marketplace caches sparsely.
-  "@cursor/sdk@1.5.4": patches/@cursor__sdk@1.5.4.patch
+  "@cursor/sdk@1.5.5": patches/@cursor__sdk@1.5.5.patch
   # The MCP Events extension (SEP-3415) on effect/ai, until Effect ships it.
   effect@4.2.0: patches/effect@4.2.0.patch
   # A browser test's first tester socket can close before opening on a busy runner; the
   # reconnect then opens but the tester keeps waiting on the dead attempt and fails after 60s.
   # https://github.com/vitest-dev/vitest/issues/10166
-  "@vitest/browser@5.1.1": patches/@vitest__browser@5.1.1.patch
+  "@vitest/browser@5.1.2": patches/@vitest__browser@5.1.2.patch
   # Hermes cannot parse the computed import for optional external codecs. Built-in ZIP codecs still work.
   "@zip.js/zip.js@2.25.0": patches/@zip.js__zip.js@2.25.0.patch
   # Android: a color cache hit no longer deletes and re-adds its entry, which stalled renders of
@@ -210,7 +210,7 @@ patchedDependencies:
   # runs reported setup files and their packages unused, and a cached config ignored edits to
   # the files it imports. Config files are now loaded on every run. The cache also re-added each
   # package import on every warm run and grew without bound.
-  knip@6.34.0: patches/knip@6.34.0.patch
+  knip@6.53.0: patches/knip@6.53.0.patch
   # The v2 SSE reader rescanned its whole buffer on every chunk, so one large OpenCode event
   # (tens of MB) blocked the server's event loop for seconds; it now scans only new text.
   "@opencode-ai/sdk@1.15.13": patches/@opencode-ai__sdk@1.15.13.patch
@@ -259,12 +259,12 @@ minimumReleaseAgeExclude:
   - "@anthropic-ai/claude-agent-sdk@0.3.321"
   - "@pierre/diffs@1.7.0-beta.4"
   - "@pierre/highlights@0.5.0"
-  - "@cursor/sdk-darwin-arm64@1.5.4"
-  - "@cursor/sdk-darwin-x64@1.5.4"
-  - "@cursor/sdk-linux-arm64@1.5.4"
-  - "@cursor/sdk-linux-x64@1.5.4"
-  - "@cursor/sdk-win32-x64@1.5.4"
-  - "@cursor/sdk@1.5.4"
+  - "@cursor/sdk-darwin-arm64@1.5.5"
+  - "@cursor/sdk-darwin-x64@1.5.5"
+  - "@cursor/sdk-linux-arm64@1.5.5"
+  - "@cursor/sdk-linux-x64@1.5.5"
+  - "@cursor/sdk-win32-x64@1.5.5"
+  - "@cursor/sdk@1.5.5"
   - "@effect/atom-react@4.2.0"
   - "@effect/graphql-generator@4.2.0"
   - "@effect/openapi-generator@4.2.0"
@@ -275,16 +275,16 @@ minimumReleaseAgeExclude:
   - "@effect/sql-sqlite-do@4.2.0"
   - "@effect/vitest@4.2.0"
   - effect@4.2.0
-  - "@voidzero-dev/vite-plus-core@8.3.8001"
-  - "@voidzero-dev/vite-plus-darwin-arm64@1.8.0"
-  - "@voidzero-dev/vite-plus-darwin-x64@1.8.0"
-  - "@voidzero-dev/vite-plus-linux-arm64-gnu@1.8.0"
-  - "@voidzero-dev/vite-plus-linux-arm64-musl@1.8.0"
-  - "@voidzero-dev/vite-plus-linux-x64-gnu@1.8.0"
-  - "@voidzero-dev/vite-plus-linux-x64-musl@1.8.0"
-  - "@voidzero-dev/vite-plus-win32-arm64-msvc@1.8.0"
-  - "@voidzero-dev/vite-plus-win32-x64-msvc@1.8.0"
-  - vite-plus@1.8.0
+  - "@voidzero-dev/vite-plus-core@8.4.0"
+  - "@voidzero-dev/vite-plus-darwin-arm64@1.9.0"
+  - "@voidzero-dev/vite-plus-darwin-x64@1.9.0"
+  - "@voidzero-dev/vite-plus-linux-arm64-gnu@1.9.0"
+  - "@voidzero-dev/vite-plus-linux-arm64-musl@1.9.0"
+  - "@voidzero-dev/vite-plus-linux-x64-gnu@1.9.0"
+  - "@voidzero-dev/vite-plus-linux-x64-musl@1.9.0"
+  - "@voidzero-dev/vite-plus-win32-arm64-msvc@1.9.0"
+  - "@voidzero-dev/vite-plus-win32-x64-msvc@1.9.0"
+  - vite-plus@1.9.0
   - "@generaltranslation/api@0.7.0-samsara.4"
   - "@generaltranslation/auth@0.1.0-samsara.3"
   - "@generaltranslation/compiler@2.0.0-samsara.14"

@@ -27,6 +27,7 @@ export function BackgroundWorkDetails(props: {
   readonly tasks: ReadonlyArray<OrchestrationV2PendingBackgroundTask>;
   readonly turnItems: ThreadStructure["turnItems"];
   readonly onOpenThread: (threadId: ThreadId) => void;
+  readonly lineLabel?: string | undefined;
 }) {
   const gt = useGT();
   const kindLabel = (kind: string) => {
@@ -45,9 +46,34 @@ export function BackgroundWorkDetails(props: {
   };
   const [open, setOpen] = useState(false);
   const streamsOutput = useCommandOutputStreaming(props.environmentId);
+  const [soleTask] = props.tasks.length === 1 ? props.tasks : [];
+  const soleItem =
+    soleTask &&
+    props.turnItems.findLast((candidate) =>
+      soleTask.itemId === undefined
+        ? (candidate.nativeItemRef?.nativeId || candidate.id) ===
+          (soleTask.nativeItemId ?? soleTask.taskId)
+        : candidate.id === soleTask.itemId,
+    );
+  const soleCommand =
+    soleTask?.command ?? (soleItem?.type === "command_execution" ? soleItem.input : undefined);
+  const soleDescription = soleTask?.description?.trim();
+  const repeatsLine =
+    props.lineLabel !== undefined &&
+    soleTask !== undefined &&
+    (!soleDescription || soleDescription === props.lineLabel) &&
+    (!soleCommand || soleCommand.trim() === props.lineLabel) &&
+    !(soleTask.kind === "subagent" && soleTask.childThreadId) &&
+    !(streamsOutput && soleItem?.status === "running");
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<InlineButton />}>
+      <DialogTrigger
+        render={
+          <InlineButton
+            className={repeatsLine ? "hidden in-data-text-cut-off:inline-flex" : undefined}
+          />
+        }
+      >
         <T>Details</T>
       </DialogTrigger>
       <DialogPopup>
