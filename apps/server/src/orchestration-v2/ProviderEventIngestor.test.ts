@@ -325,8 +325,7 @@ it.effect("takes a hub's reset for an unreset usage_limit, then refreshes the sn
           },
         });
         assert.equal(stored.length, 1);
-        // Without a prepaid balance, only a usage_limit failure re-reads usage.
-        if (failureClass === "validation_error") assert.deepEqual(lookups, [instance.instanceId]);
+        if (failureClass === "validation_error") assert.deepEqual(lookups, []);
         else {
           const event = stored[0]?.event;
           assert.equal(
@@ -337,7 +336,7 @@ it.effect("takes a hub's reset for an unreset usage_limit, then refreshes the sn
           );
         }
       }
-      assert.deepEqual(lookups, [instance.instanceId, instance.instanceId, instance.instanceId]);
+      assert.deepEqual(lookups, [instance.instanceId, instance.instanceId]);
       assert.deepEqual(hubLookups, [["cursor", "http://hub.test:8317", "gpt-5.4"]]);
       yield* Deferred.await(refreshed);
     }).pipe(
@@ -350,95 +349,6 @@ it.effect("takes a hub's reset for an unreset usage_limit, then refreshes the sn
           }),
       }),
     );
-  }),
-);
-
-it.effect("re-reads a prepaid balance after any stored turn terminal", () =>
-  Effect.gen(function* () {
-    const refreshed = yield* Deferred.make<void>();
-    const adapter = yield* ProviderAdapter.ProviderAdapterV2.pipe(
-      Effect.provide(
-        Layer.mock(ProviderAdapter.ProviderAdapterV2)({
-          instanceId: ProviderInstanceId.make("kilo-team"),
-          driver: ProviderDriverKind.make("acpRegistry"),
-        }),
-      ),
-    );
-    const instance: ProviderInstance = {
-      instanceId: ProviderInstanceId.make("kilo-team"),
-      driverKind: ProviderDriverKind.make("acpRegistry"),
-      continuationIdentity: {
-        driverKind: ProviderDriverKind.make("acpRegistry"),
-        continuationKey: "kilo-team",
-      },
-      enabled: true,
-      displayName: undefined,
-      orchestrationAdapter: adapter,
-      textGeneration: {
-        generateBranchName: () => Effect.die("unused"),
-        generateCommitMessage: () => Effect.die("unused"),
-        generatePrContent: () => Effect.die("unused"),
-        generateThreadTitle: () => Effect.die("unused"),
-        generateReviewGuide: () => Effect.die("unused"),
-        generateTranscriptionPostProcessing: () => Effect.die("unused"),
-      },
-      snapshot: {
-        refreshUsage: Deferred.succeed(refreshed, undefined).pipe(Effect.asVoid),
-        getSnapshot: Effect.succeed({
-          auth: { status: "authenticated" },
-          usageLimits: {
-            checkedAt: "2026-12-08T09:00:00.000Z",
-            windows: [],
-            balance: { amount: 12.3, currency: "USD", label: "Team" },
-          },
-        } as unknown as ServerProvider),
-        refresh: Effect.die("unused"),
-        resolveMaintenance: () => Effect.die("unused"),
-        applyUsageLimits: () => Effect.die("unused"),
-        streamChanges: Stream.empty,
-      },
-    };
-    const instances = Layer.mock(ProviderInstanceRegistry.ProviderInstanceRegistry)({
-      getInstance: (id) => Effect.succeed(id === instance.instanceId ? instance : undefined),
-    });
-    yield* Effect.gen(function* () {
-      const now = yield* DateTime.now;
-      const eventSink = yield* EventSink.EventSinkV2;
-      const ingestor = yield* ProviderEventIngestor.ProviderEventIngestorV2;
-      const idAllocator = yield* IdAllocator.IdAllocatorV2;
-      const threadEvent = yield* threadCreatedEvent(now);
-      yield* eventSink.write({ events: [threadEvent] });
-      const stored = yield* ingestor.ingestNormalized({
-        providerSessionId: yield* idAllocator.allocate.providerSession({
-          providerInstanceId: instance.instanceId,
-          threadId: threadEvent.threadId,
-        }),
-        providerInstanceId: instance.instanceId,
-        threadId: threadEvent.threadId,
-        event: {
-          type: "turn.terminal",
-          driver: instance.driverKind,
-          providerThreadId: idAllocator.derive.providerThread({
-            driver: instance.driverKind,
-            nativeThreadId: "kilo-session",
-          }),
-          providerTurnId: idAllocator.derive.providerTurn({
-            driver: instance.driverKind,
-            nativeTurnId: "kilo-turn",
-          }),
-          runOrdinal: 1,
-          failureItemOrdinal: 1,
-          status: "failed",
-          failure: makeProviderFailure({
-            class: "validation_error",
-            message: "Provider rejected turn.",
-          }),
-          threadDisposition: "reusable",
-        },
-      });
-      assert.equal(stored.length, 1);
-      yield* Deferred.await(refreshed);
-    }).pipe(Effect.provide(makeLayerTest(layerTestEventSink, instances)));
   }),
 );
 

@@ -4,7 +4,27 @@ import {
   ProviderInstanceId,
   type ServerProvider,
 } from "@better-code/contracts";
-import { expect, it } from "vite-plus/test";
+import { Atom } from "effect/reactivity";
+import { page } from "vite-plus/test/browser";
+import { expect, it, vi } from "vite-plus/test";
+
+const refreshes = vi.hoisted(() => [] as unknown[]);
+vi.mock(import("../../state/server"), async (original) => {
+  const actual = await original();
+  return {
+    ...actual,
+    serverEnvironment: {
+      ...actual.serverEnvironment,
+      refreshProviders: { permissionAtom: () => Atom.make(true) } as never,
+    },
+  };
+});
+vi.mock(import("../../state/use-atom-command"), () => ({
+  useAtomCommand: (() => async (request: unknown) => {
+    refreshes.push(request);
+  }) as never,
+}));
+
 import { render } from "../../../test/render";
 import { ThreadDetailsContext, ThreadDetailsUsage } from "./ThreadDetailsUsage";
 
@@ -52,4 +72,9 @@ it("shows the credit an agent's account has left when it reports no windows", as
   const row = screen.container.querySelector('[aria-label^="Credits:"]');
   expect(row?.getAttribute("aria-label")).toBe("Credits: $1,234.50");
   expect(screen.container.textContent).not.toContain("Unavailable");
+
+  await page.getByRole("button", { name: "Refresh credits" }).click();
+  expect(refreshes).toEqual([
+    { environmentId: "environment", input: { instanceId, limitsOnly: true } },
+  ]);
 });

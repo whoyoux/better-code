@@ -18,11 +18,14 @@ import { formatCurrencyAmount } from "@better-code/shared/usageFormat";
 import { formatDuration, limitsNotice } from "@better-code/shared/usageLimitsCopy";
 import { Link } from "@tanstack/react-router";
 import { msg, useGT, useLocale, useMessages } from "gt-react";
+import { useAtomValue } from "@effect/atom-react";
 import { useId, useState, type ReactNode } from "react";
 
 import { usePrimarySettings } from "../../hooks/useSettings";
 import { useNowMinute } from "../../hooks/useNowMinute";
+import { serverEnvironment } from "../../state/server";
 import { useEnvironmentScope } from "../../state/session";
+import { useAtomCommand } from "../../state/use-atom-command";
 import type {
   ContextWindowSnapshot,
   ThreadProviderCost,
@@ -31,6 +34,7 @@ import { formatContextWindowTokens } from "../../lib/contextWindow";
 import { cn } from "../../lib/utils";
 import { formatUpcomingTimestamp } from "../../timestampFormat";
 import { Button } from "../ui/button";
+import { RefreshIcon } from "../ui/refresh-icon";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 import { UsageAccessDialog } from "../usage/UsageAccessDialog";
 import { formatContextWindowCompactionMessage } from "./compaction.logic";
@@ -100,7 +104,12 @@ export function ThreadDetailsUsage({
         ) : (
           resolved &&
           (quotas.length === 0 || limitsNotice(resolved.limits) === null) && (
-            <InstanceRows limits={resolved.limits} now={now} />
+            <InstanceRows
+              limits={resolved.limits}
+              now={now}
+              environmentId={environmentId}
+              instanceId={providerInstanceId}
+            />
           )
         )}
         {quotas.map(({ key, accountLabel, window }) => (
@@ -114,9 +123,13 @@ export function ThreadDetailsUsage({
 function InstanceRows({
   limits,
   now,
+  environmentId,
+  instanceId,
 }: {
   readonly limits: ServerProviderUsageLimits;
   readonly now: number;
+  readonly environmentId: EnvironmentId;
+  readonly instanceId: ProviderInstanceId | null;
 }) {
   const gt = useGT();
   const m = useMessages();
@@ -139,7 +152,13 @@ function InstanceRows({
       {limits.windows.map((window) => (
         <LimitRow key={window.id} window={window} now={now} />
       ))}
-      {limits.balance ? <BalanceRow balance={limits.balance} /> : null}
+      {limits.balance ? (
+        <BalanceRow
+          balance={limits.balance}
+          environmentId={environmentId}
+          instanceId={instanceId}
+        />
+      ) : null}
     </>
   );
 }
@@ -147,14 +166,44 @@ function InstanceRows({
 /** Prepaid credit left on the account, such as a team's shared balance. */
 function BalanceRow({
   balance,
+  environmentId,
+  instanceId,
 }: {
   readonly balance: NonNullable<ServerProviderUsageLimits["balance"]>;
+  readonly environmentId: EnvironmentId;
+  readonly instanceId: ProviderInstanceId | null;
 }) {
   const gt = useGT();
   const locale = useLocale();
   const value = formatCurrencyAmount(balance, locale);
+  const canRefresh = useAtomValue(serverEnvironment.refreshProviders.permissionAtom(environmentId));
+  const refreshProviders = useAtomCommand(serverEnvironment.refreshProviders, {
+    label: "Refresh credits",
+  });
+  const [refreshing, setRefreshing] = useState(false);
+  const refresh = async () => {
+    if (instanceId === null || refreshing) return;
+    setRefreshing(true);
+    // The command settles to a result instead of throwing, so the button always comes back.
+    await refreshProviders({ environmentId, input: { instanceId, limitsOnly: true } });
+    setRefreshing(false);
+  };
   return (
     <UsageRow
+      action={
+        canRefresh && instanceId !== null ? (
+          <Button
+            variant="ghost"
+            size="icon-tiny"
+            aria-label={gt`Refresh credits`}
+            title={gt`Refresh credits`}
+            disabled={refreshing}
+            onClick={() => void refresh()}
+          >
+            <RefreshIcon refreshing={refreshing} />
+          </Button>
+        ) : undefined
+      }
       label={gt({ context: "prepaid credit row label" })`Credits`}
       fill={null}
       tone={balance.amount <= 0 ? "error" : null}
@@ -435,6 +484,7 @@ export function UsageRow({
   muted = false,
   emphasized = false,
   opensUsage = false,
+  action,
 }: {
   readonly label: string;
   /** Bar fill from 0 to 100. Null hides the bar. */
@@ -451,6 +501,8 @@ export function UsageRow({
   /** A text-only row whose value is the point of the row, such as what the chat cost. */
   readonly emphasized?: boolean;
   readonly opensUsage?: boolean;
+  /** A control at the row's end, kept outside the row so it never nests inside its link. */
+  readonly action?: ReactNode;
 }) {
   const gt = useGT();
   const descriptionId = useId();
@@ -462,9 +514,10 @@ export function UsageRow({
       opensUsage
         ? "group cursor-pointer active:bg-black/[0.06] dark:active:bg-white/[0.12]"
         : "cursor-default",
+      action !== undefined && "pe-8",
     ),
   };
-  return (
+  const row = (
     <Tooltip>
       <TooltipTrigger
         render={
@@ -532,5 +585,12 @@ export function UsageRow({
         </div>
       </TooltipPopup>
     </Tooltip>
+  );
+  if (action === undefined) return row;
+  return (
+    <div className="relative col-span-3 grid grid-cols-subgrid">
+      {row}
+      <span className="absolute inset-y-0 end-1.5 flex items-center">{action}</span>
+    </div>
   );
 }

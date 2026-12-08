@@ -9472,6 +9472,7 @@
   "0424f7ef1bbd30f8": "Limits",
   "d0d793e8824e8ae5": "Guthaben",
   "2550aab17c1b9cfc": ["Verbleibendes Guthaben: ", ["value"]],
+  "7e89e1acc52e5ba7": "Guthaben aktualisieren",
   "b7f3c003eea8fe03": ["Konto: ", ["account"]],
   "4dd4656ecbf1e048": "Einrichten",
   "f70dcd91536eb023": "Kontextfenster",

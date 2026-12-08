@@ -831,17 +831,15 @@ export const layer: Layer.Layer<
             effect.pipe(
               Effect.tap((storedEvents) =>
                 Effect.gen(function* () {
-                  if (storedEvents.length === 0 || input.event.type !== "turn.terminal") return;
-                  const instance = yield* instances.getInstance(input.providerInstanceId);
-                  if (!instance?.snapshot.refreshUsage) return;
-                  const hitUsageLimit =
-                    input.event.status === "failed" && input.event.failure.class === "usage_limit";
-                  // A prepaid balance shrinks with every turn; time-window limits move too slowly to re-read per turn.
                   if (
-                    !hitUsageLimit &&
-                    (yield* instance.snapshot.getSnapshot).usageLimits?.balance === undefined
+                    storedEvents.length === 0 ||
+                    input.event.type !== "turn.terminal" ||
+                    input.event.status !== "failed" ||
+                    input.event.failure.class !== "usage_limit"
                   )
                     return;
+                  const instance = yield* instances.getInstance(input.providerInstanceId);
+                  if (!instance?.snapshot.refreshUsage) return;
                   yield* instance.snapshot.refreshUsage.pipe(
                     Effect.ignoreCause({ log: true }),
                     Effect.forkIn(scope, { startImmediately: true }),
