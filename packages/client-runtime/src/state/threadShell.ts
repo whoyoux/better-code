@@ -3,6 +3,7 @@ import type { M } from "gt-i18n";
 import type {
   EnvironmentId,
   OrchestrationV2ShellSnapshot,
+  OrchestrationV2ThreadCost,
   ProjectId,
   ScopedProjectRef,
   ScopedThreadRef,
@@ -96,6 +97,40 @@ const requestOf = (thread: OrchestrationV2ThreadShell): PendingSubagentRequest |
 // A wait only the user can end has no card and outlives the child's run; its end wakes the child.
 const waitsOnUser = (thread: OrchestrationV2ThreadShell) =>
   backgroundWorkNeedsUserAction(thread.pendingBackgroundTasks ?? []);
+
+const EMPTY_COST: OrchestrationV2ThreadCost = Object.freeze([]);
+
+/** What a thread's subagents report they cost, down the whole subagent tree, per currency. */
+export function subagentTreeCost(
+  threads: ReadonlyArray<Pick<OrchestrationV2ThreadShell, "id" | "lineage" | "cost">>,
+  threadId: ThreadId,
+): OrchestrationV2ThreadCost {
+  const children = new Map<ThreadId, Array<(typeof threads)[number]>>();
+  for (const thread of threads) {
+    const parentId = thread.lineage.parentThreadId;
+    if (thread.lineage.relationshipToParent !== "subagent" || parentId === null) continue;
+    const siblings = children.get(parentId);
+    if (siblings) siblings.push(thread);
+    else children.set(parentId, [thread]);
+  }
+  if (children.size === 0) return EMPTY_COST;
+  const totals = new Map<string, number>();
+  const seen = new Set<ThreadId>([threadId]);
+  const pending = [threadId];
+  for (const parentId of pending) {
+    for (const child of children.get(parentId) ?? []) {
+      if (seen.has(child.id)) continue;
+      seen.add(child.id);
+      pending.push(child.id);
+      for (const { currency, amount } of child.cost ?? []) {
+        totals.set(currency, (totals.get(currency) ?? 0) + amount);
+      }
+    }
+  }
+  return totals.size === 0
+    ? EMPTY_COST
+    : [...totals].map(([currency, amount]) => ({ currency, amount }));
+}
 
 /** Provider-native
     subagents ask on their parent, so they are skipped. */
@@ -560,6 +595,23 @@ export function createEnvironmentThreadShellAtoms(input: {
     }).pipe(Atom.withLabel(`environment-child-thread-inputs:${key}`));
   });
 
+  // Shell rows hold each subagent's own cost; the composer adds them to its chat's.
+  const subagentCostAtomFamily = Atom.family((key: string) => {
+    const ref = parseThreadKey(key);
+    let previous = EMPTY_COST;
+    return Atom.make((get) => {
+      const next = subagentTreeCost(get(environmentThreadsAtom(ref.environmentId)), ref.threadId);
+      const same =
+        previous.length === next.length &&
+        previous.every(
+          (entry, index) =>
+            entry.currency === next[index]?.currency && entry.amount === next[index]?.amount,
+        );
+      if (!same) previous = next;
+      return previous;
+    }).pipe(Atom.withLabel(`environment-subagent-cost:${key}`));
+  });
+
   // A parent's side chats. Rows read only ids, titles and whether one needs the user, so
   // streaming updates keep the old array.
   const sideChatsAtomFamily = Atom.family((key: string) => {
@@ -786,5 +838,6 @@ export function createEnvironmentThreadShellAtoms(input: {
     quietThreadShellAtom: (ref: ScopedThreadRef) => quietThreadShellAtomFamily(threadKey(ref)),
     childThreadInputsAtom: (ref: ScopedThreadRef) => childThreadInputsAtomFamily(threadKey(ref)),
     sideChatsAtom: (ref: ScopedThreadRef) => sideChatsAtomFamily(threadKey(ref)),
+    subagentCostAtom: (ref: ScopedThreadRef) => subagentCostAtomFamily(threadKey(ref)),
   };
 }

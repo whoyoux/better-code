@@ -4,6 +4,7 @@ import * as Schema from "effect/Schema";
 
 import {
   NodeId,
+  ProviderThreadId,
   RunAttemptId,
   RunId,
   ScheduledTaskId,
@@ -15,6 +16,7 @@ import {
   OrchestrationV2CheckpointFileSummary,
   OrchestrationV2FileSearchResult,
   repositoryRewindCheckpoint,
+  threadProviderCost,
   OrchestrationV2ProviderCapabilities,
   OrchestrationV2ProviderThread,
   OrchestrationV2ProviderThreadJson,
@@ -742,5 +744,53 @@ describe("withMessageSenderNote", () => {
     [{ createdBy: "agent", creationSource: "server" }, "Hi", "Hi"],
   ] as const)("labels %j's message %j for the provider", (message, text, expected) => {
     expect(withMessageSenderNote(message, text)).toBe(expected);
+  });
+});
+
+describe("threadProviderCost", () => {
+  const session = (
+    id: string,
+    cost: { readonly amount: number; readonly currency: string } | null,
+    forkedFrom?: string,
+  ) => ({
+    id: ProviderThreadId.make(id),
+    contextUsage: cost === null ? null : { usedTokens: 1, cost },
+    forkedFrom:
+      forkedFrom === undefined ? null : { providerThreadId: ProviderThreadId.make(forkedFrom) },
+  });
+
+  it("adds up the sessions a thread ran, per currency", () => {
+    expect(
+      threadProviderCost(
+        [
+          session("first", { amount: 0.25, currency: "USD" }),
+          session("second", { amount: 1.5, currency: "USD" }),
+          session("unreported", null),
+          session("other", { amount: 2, currency: "EUR" }),
+        ],
+        "second",
+      ),
+    ).toEqual([
+      { currency: "USD", amount: 1.75 },
+      { currency: "EUR", amount: 2 },
+    ]);
+  });
+
+  it("leaves out the active session's fork ancestors, whose cost the fork already carries", () => {
+    expect(
+      threadProviderCost(
+        [
+          session("root", { amount: 1, currency: "USD" }),
+          session("middle", { amount: 2, currency: "USD" }, "root"),
+          session("active", { amount: 3, currency: "USD" }, "middle"),
+          session("unrelated", { amount: 0.5, currency: "USD" }),
+        ],
+        "active",
+      ),
+    ).toEqual([{ currency: "USD", amount: 3.5 }]);
+  });
+
+  it("reports nothing when no session reports a cost", () => {
+    expect(threadProviderCost([session("only", null)], "only")).toEqual([]);
   });
 });

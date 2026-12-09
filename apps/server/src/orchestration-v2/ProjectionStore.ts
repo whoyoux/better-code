@@ -1,5 +1,5 @@
 import type { ProjectThreadAwarenessV2Input } from "@better-code/shared/agentAwareness";
-import { applyOrchestrationV2ThreadVisit } from "@better-code/contracts";
+import { applyOrchestrationV2ThreadVisit, threadProviderCost } from "@better-code/contracts";
 import { applyThreadPullRequestLinkUpdate } from "../sourceControl/threadPullRequests.ts";
 import { projectTurnItemForWire } from "./WireProjection.ts";
 import * as Digest from "effect/crypto/Digest";
@@ -2153,6 +2153,7 @@ export function threadShellFromProjection(
       projection.providerThreads,
       projection.thread.activeProviderThreadId,
     ),
+    ...shellCost(projection.providerThreads, projection.thread.activeProviderThreadId),
     itemCount: activeLocalTurnItems(projection).length,
     visibleItemCount: projection.visibleTurnItems.length,
     createdAt: projection.thread.createdAt,
@@ -2200,6 +2201,15 @@ function providerInstanceHistoryForShell(input: {
     }
   }
   return history;
+}
+
+// Most threads report no cost; leaving the key out keeps their rows small on the wire.
+function shellCost(
+  providerThreads: ReadonlyArray<OrchestrationV2ThreadProjection["providerThreads"][number]>,
+  activeProviderThreadId: OrchestrationV2ThreadProjection["thread"]["activeProviderThreadId"],
+): Pick<OrchestrationV2ThreadShell, "cost"> {
+  const cost = threadProviderCost(providerThreads, activeProviderThreadId);
+  return cost.length === 0 ? {} : { cost };
 }
 
 function activeProviderGoalForShell(
@@ -2282,6 +2292,7 @@ type ShellThreadState = {
   readonly runningSubagentCount: number;
   readonly providerInstanceHistory: OrchestrationV2ThreadShell["providerInstanceHistory"];
   readonly goal: OrchestrationV2ThreadShell["goal"];
+  readonly cost?: OrchestrationV2ThreadShell["cost"];
   readonly itemCount: number;
   readonly runlessItemCount: number;
   readonly updatedAt: OrchestrationV2ThreadProjection["updatedAt"];
@@ -2463,6 +2474,7 @@ function shellFromState(input: {
       : {}),
     providerInstanceHistory: input.state.providerInstanceHistory,
     goal: input.state.goal,
+    ...(input.state.cost === undefined ? {} : { cost: input.state.cost }),
     itemCount: input.state.itemCount,
     visibleItemCount: input.visibleItemCount,
     createdAt: input.state.thread.createdAt,
@@ -10342,6 +10354,10 @@ export const layer: Layer.Layer<ProjectionStoreV2, never, ProjectionStoreService
             providerThreads: providerThreadsByThreadId.get(thread.id) ?? [],
           }),
           goal: activeProviderGoalForShell(
+            providerThreadsByThreadId.get(thread.id) ?? [],
+            thread.activeProviderThreadId,
+          ),
+          ...shellCost(
             providerThreadsByThreadId.get(thread.id) ?? [],
             thread.activeProviderThreadId,
           ),

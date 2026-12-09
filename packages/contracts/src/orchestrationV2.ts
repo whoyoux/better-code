@@ -1257,6 +1257,43 @@ export const OrchestrationV2ProviderThread = Schema.Struct({
 });
 export type OrchestrationV2ProviderThread = typeof OrchestrationV2ProviderThread.Type;
 
+export const OrchestrationV2ThreadCost = Schema.Array(
+  Schema.Struct({ amount: Schema.Number, currency: Schema.String }),
+);
+export type OrchestrationV2ThreadCost = typeof OrchestrationV2ThreadCost.Type;
+
+/**
+ * What a thread's own provider sessions report they cost, per currency. ACP's `usage_update.cost`
+ * is cumulative per native session, so sessions add up, except a fork's ancestors: a native fork
+ * copies its parent's history and that history's cost into its own total. Subagents run in their
+ * own threads and report there.
+ */
+export function threadProviderCost(
+  providerThreads: ReadonlyArray<
+    Pick<OrchestrationV2ProviderThread, "id" | "contextUsage" | "forkedFrom">
+  >,
+  activeProviderThreadId: string | null | undefined,
+): OrchestrationV2ThreadCost {
+  const byId = new Map<string, (typeof providerThreads)[number]>(
+    providerThreads.map((thread) => [thread.id, thread] as const),
+  );
+  const ancestors = new Set<string>();
+  for (
+    let parent = byId.get(activeProviderThreadId ?? "")?.forkedFrom?.providerThreadId;
+    parent !== undefined && !ancestors.has(parent);
+    parent = byId.get(parent)?.forkedFrom?.providerThreadId
+  ) {
+    ancestors.add(parent);
+  }
+  const totals = new Map<string, number>();
+  for (const thread of providerThreads) {
+    const cost = thread.contextUsage?.cost;
+    if (cost === undefined || ancestors.has(thread.id) || !(cost.amount >= 0)) continue;
+    totals.set(cost.currency, (totals.get(cost.currency) ?? 0) + cost.amount);
+  }
+  return [...totals].map(([currency, amount]) => ({ currency, amount }));
+}
+
 export const OrchestrationV2HistoricalMessage = Schema.Struct({
   role: Schema.Literals(["user", "assistant"]),
   text: Schema.String,
@@ -2393,6 +2430,8 @@ export const OrchestrationV2ThreadShell = Schema.Struct({
     Schema.withDecodingDefault(Effect.succeed([])),
   ),
   goal: Schema.optional(Schema.NullOr(OrchestrationV2ProviderGoal)),
+  /** `threadProviderCost` of this thread alone, absent when nothing reported one; a chat's subagents carry their own. */
+  cost: Schema.optional(OrchestrationV2ThreadCost),
   itemCount: NonNegativeInt,
   visibleItemCount: NonNegativeInt,
   createdAt: Schema.DateTimeUtc,
@@ -2479,6 +2518,7 @@ export const OrchestrationV2ThreadShellPatch = Schema.Struct({
   runningSubagentCount: OrchestrationV2ThreadShell.fields.runningSubagentCount,
   providerInstanceHistory: Schema.optionalKey(Schema.Array(ProviderInstanceId)),
   goal: OrchestrationV2ThreadShell.fields.goal,
+  cost: OrchestrationV2ThreadShell.fields.cost,
   itemCount: Schema.optionalKey(OrchestrationV2ThreadShell.fields.itemCount),
   visibleItemCount: Schema.optionalKey(OrchestrationV2ThreadShell.fields.visibleItemCount),
   createdAt: Schema.optionalKey(OrchestrationV2ThreadShell.fields.createdAt),

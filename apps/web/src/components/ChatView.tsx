@@ -98,6 +98,7 @@ import {
   ProviderInteractionMode,
   resolveIdleCompaction,
   RuntimeMode,
+  threadProviderCost,
 } from "@better-code/contracts";
 import {
   canResumeThread,
@@ -382,11 +383,12 @@ import { useRightPanelSurfaceClose } from "../hooks/useRightPanelSurfaceClose";
 import { ComposerBannerStack, type ComposerBannerStackItem } from "./chat/ComposerBannerStack";
 import { modelFallbackBannerItem } from "./chat/ComposerUsageLimits";
 import { ComposerSurface } from "./chat/ComposerSurface";
+import { useSubagentCost } from "./chat/useSubagentCost";
 import { resolveThreadSyncPhase } from "../threadSync";
 import { hasAvailableCompactionProvider } from "./chat/compaction.logic";
 import {
   deriveLatestContextWindowSnapshot,
-  deriveThreadProviderCost,
+  sumThreadCosts,
   hasDismissedResumeCompaction,
   keptProviderTurns,
   latestProviderTurnTokenUsage,
@@ -1703,9 +1705,16 @@ export default function ChatView(props: ChatViewProps) {
     activeThreadLiveTokenUsage,
     activeProviderThread,
   );
-  const activeThreadCost = deriveThreadProviderCost(
-    serverProjection?.providerThreads ?? [],
-    serverProjection?.thread.activeProviderThreadId,
+  const subagentCost = useSubagentCost(
+    serverProjection ? activeThreadRef : null,
+    serverProjection?.subagents.some((subagent) => subagent.childThreadId !== null) ?? false,
+  );
+  const activeThreadCost = sumThreadCosts(
+    threadProviderCost(
+      serverProjection?.providerThreads ?? [],
+      serverProjection?.thread.activeProviderThreadId,
+    ),
+    subagentCost,
   );
   const pendingBackgroundTasks = deriveThreadPendingBackgroundTasks(
     serverProjection,

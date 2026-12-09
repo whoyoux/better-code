@@ -14,7 +14,7 @@ import {
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 
-import { compactBeforeSendTokens, deriveThreadProviderCost } from "./contextWindow.ts";
+import { compactBeforeSendTokens, sumThreadCosts } from "./contextWindow.ts";
 import type { ThreadStructure } from "./models.ts";
 import { v2Projection } from "./orchestrationV2TestFixtures.ts";
 
@@ -263,50 +263,19 @@ describe("compactBeforeSendTokens", () => {
   });
 });
 
-describe("deriveThreadProviderCost", () => {
-  const session = (
-    id: string,
-    cost: { readonly amount: number; readonly currency: string } | null,
-    forkedFrom?: string,
-  ) => ({
-    id: ProviderThreadId.make(id),
-    contextUsage: cost === null ? null : { usedTokens: 1, cost },
-    forkedFrom:
-      forkedFrom === undefined ? null : { providerThreadId: ProviderThreadId.make(forkedFrom) },
-  });
-
-  it("adds up the sessions a thread ran, per currency", () => {
+describe("sumThreadCosts", () => {
+  it("adds each currency across lists", () => {
     expect(
-      deriveThreadProviderCost(
+      sumThreadCosts(
+        [{ currency: "USD", amount: 1 }],
         [
-          session("first", { amount: 0.25, currency: "USD" }),
-          session("second", { amount: 1.5, currency: "USD" }),
-          session("unreported", null),
-          session("other", { amount: 2, currency: "EUR" }),
+          { currency: "EUR", amount: 2 },
+          { currency: "USD", amount: 12.5 },
         ],
-        "second",
       ),
     ).toEqual([
-      { currency: "USD", amount: 1.75 },
+      { currency: "USD", amount: 13.5 },
       { currency: "EUR", amount: 2 },
     ]);
-  });
-
-  it("leaves out the active session's fork ancestors, whose cost the fork already carries", () => {
-    expect(
-      deriveThreadProviderCost(
-        [
-          session("root", { amount: 1, currency: "USD" }),
-          session("middle", { amount: 2, currency: "USD" }, "root"),
-          session("active", { amount: 3, currency: "USD" }, "middle"),
-          session("unrelated", { amount: 0.5, currency: "USD" }),
-        ],
-        "active",
-      ),
-    ).toEqual([{ currency: "USD", amount: 3.5 }]);
-  });
-
-  it("reports nothing when no session reports a cost", () => {
-    expect(deriveThreadProviderCost([session("only", null)], "only")).toEqual([]);
   });
 });

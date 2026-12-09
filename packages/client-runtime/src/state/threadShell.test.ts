@@ -22,6 +22,7 @@ import {
   childThreadInputsTitle,
   createEnvironmentThreadShellAtoms,
   resolveListedAncestorThreadRef,
+  subagentTreeCost,
 } from "./threadShell.ts";
 
 const environmentId = EnvironmentId.make("environment-v2");
@@ -841,5 +842,43 @@ describe("runningSubagentCount", () => {
     disposeQuiet();
     disposeLive();
     registry.dispose();
+  });
+});
+
+describe("subagentTreeCost", () => {
+  const thread = (
+    id: string,
+    parentId: string | null,
+    relationshipToParent: "subagent" | "fork" | null,
+    cost: ReadonlyArray<{ readonly currency: string; readonly amount: number }>,
+  ) => ({
+    id: ThreadId.make(id),
+    lineage: {
+      rootThreadId: ThreadId.make("root"),
+      parentThreadId: parentId === null ? null : ThreadId.make(parentId),
+      relationshipToParent,
+    },
+    cost,
+  });
+
+  it("adds every subagent down the tree, but not forks or the thread itself", () => {
+    expect(
+      subagentTreeCost(
+        [
+          thread("root", null, null, [{ currency: "USD", amount: 3 }]),
+          thread("delegate", "root", "subagent", [{ currency: "USD", amount: 13 }]),
+          thread("nested", "delegate", "subagent", [
+            { currency: "USD", amount: 4 },
+            { currency: "EUR", amount: 1 },
+          ]),
+          thread("fork", "root", "fork", [{ currency: "USD", amount: 100 }]),
+          thread("fork-child", "fork", "subagent", [{ currency: "USD", amount: 100 }]),
+        ],
+        ThreadId.make("root"),
+      ),
+    ).toEqual([
+      { currency: "USD", amount: 17 },
+      { currency: "EUR", amount: 1 },
+    ]);
   });
 });

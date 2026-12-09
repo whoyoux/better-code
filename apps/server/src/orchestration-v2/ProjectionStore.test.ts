@@ -7678,6 +7678,82 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
     }),
   );
 
+  it.effect("carries the provider-reported cost of the thread's own sessions on the shell", () =>
+    Effect.gen(function* () {
+      const projectionStore = yield* ProjectionStore.ProjectionStoreV2;
+      const now = yield* DateTime.now;
+      const threadId = ThreadId.make("thread:provider-cost");
+      yield* projectionStore.apply({
+        id: EventId.make("event:provider-cost:thread"),
+        type: "thread.created",
+        threadId,
+        occurredAt: now,
+        payload: {
+          createdBy: "user",
+          creationSource: "web",
+          id: threadId,
+          projectId: ProjectId.make("project:provider-cost"),
+          title: "Provider cost",
+          providerInstanceId,
+          modelSelection,
+          runtimeMode: "full-access",
+          interactionMode: "default",
+          branch: null,
+          worktreePath: null,
+          activeProviderThreadId: null,
+          lineage: { parentThreadId: null, relationshipToParent: null, rootThreadId: threadId },
+          forkedFrom: null,
+          createdAt: now,
+          updatedAt: now,
+          archivedAt: null,
+          settledOverride: null,
+          settledAt: null,
+          lastVisitedAt: null,
+          deletedAt: null,
+        },
+      });
+      for (const [suffix, amount] of [
+        ["first", 0.5],
+        ["second", 2],
+      ] as const) {
+        yield* projectionStore.apply({
+          id: EventId.make(`event:provider-cost:${suffix}`),
+          type: "provider-thread.updated",
+          threadId,
+          driver,
+          occurredAt: now,
+          payload: {
+            id: ProviderThreadId.make(`provider-thread:provider-cost:${suffix}`),
+            driver,
+            providerInstanceId,
+            providerSessionId: null,
+            appThreadId: threadId,
+            ownerNodeId: null,
+            nativeThreadRef: null,
+            nativeConversationHeadRef: null,
+            status: "idle",
+            firstRunOrdinal: null,
+            lastRunOrdinal: null,
+            handoffIds: [],
+            forkedFrom: null,
+            contextUsage: { usedTokens: 1, cost: { amount, currency: "USD" } },
+            createdAt: now,
+            updatedAt: now,
+          },
+        });
+      }
+      const expected = [{ currency: "USD", amount: 2.5 }];
+      const snapshot = yield* projectionStore.getShellSnapshot();
+      assert.deepEqual(snapshot.threads.find((thread) => thread.id === threadId)?.cost, expected);
+      assert.deepEqual(
+        ProjectionStore.threadShellFromProjection(
+          yield* projectionStore.getThreadProjection(threadId),
+        ).cost,
+        expected,
+      );
+    }),
+  );
+
   // regression: #17141 shell snapshot decoding blocked other database reads
   it.effect("reads the shell snapshot first and decodes it in a separate step", () =>
     Effect.gen(function* () {
