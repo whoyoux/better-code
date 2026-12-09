@@ -4,13 +4,11 @@ import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
 import { EnvironmentAuthInvalidError } from "@better-code/contracts";
-import { hashTelemetryId } from "@better-code/shared/telemetryId";
 import {
   bootstrapRemoteBearerSession,
   issueRemoteWebSocketTicket,
   resolveRemoteWebSocketConnectionUrl,
 } from "./remote.ts";
-import * as ClientCapabilities from "../platform/capabilities.ts";
 import * as RpcHttp from "../rpc/http.ts";
 
 const isEnvironmentAuthInvalidError = Schema.is(EnvironmentAuthInvalidError);
@@ -129,7 +127,7 @@ describe("remote environment authorization", () => {
     }),
   );
 
-  it.effect("mints a websocket url that targets the rpc route with a short-lived ticket", () =>
+  it.effect("mints an RPC websocket URL with only a short-lived ticket", () =>
     Effect.gen(function* () {
       const fetch = recordedFetch(
         Response.json(
@@ -156,9 +154,7 @@ describe("remote environment authorization", () => {
         connectionMethod: "direct",
       }).pipe(provideRemoteHttp(fetch.fetchFn));
 
-      expect(url).toBe(
-        "wss://remote.example.com/ws?wsTicket=ws-ticket&clientSurface=mobile&clientAppVersion=1.2.3&clientDeviceType=phone&clientOs=Android&clientOsMajorVersion=15&clientDeviceModel=Pixel+9&connectionMethod=direct",
-      );
+      expect(url).toBe("wss://remote.example.com/ws?wsTicket=ws-ticket");
     }),
   );
 
@@ -185,31 +181,6 @@ describe("remote environment authorization", () => {
         headers: { authorization: "Bearer bearer-token" },
       });
       expect(Redacted.value(issued.ticket)).toBe("old-ticket");
-    }),
-  );
-
-  it.effect("names this device by hash only", () =>
-    Effect.gen(function* () {
-      const fetch = recordedFetch(
-        Response.json({ ticket: "ws-ticket", expiresAt: "2026-05-01T12:05:00.000Z" }),
-      );
-
-      const url = new URL(
-        yield* resolveRemoteWebSocketConnectionUrl({
-          wsBaseUrl: "wss://remote.example.com/",
-          httpBaseUrl: "https://remote.example.com/",
-          bearerToken: "bearer-token",
-        }).pipe(
-          provideRemoteHttp(fetch.fetchFn),
-          Effect.provideService(ClientCapabilities.AnalyticsDevice, {
-            id: Effect.succeedSome("device-1"),
-          }),
-        ),
-      );
-
-      expect(url.searchParams.get("clientOwner")).toBeNull();
-      expect(url.searchParams.get("clientDevice")).toBe(hashTelemetryId("device-1"));
-      expect(url.toString()).not.toContain("device-1");
     }),
   );
 });

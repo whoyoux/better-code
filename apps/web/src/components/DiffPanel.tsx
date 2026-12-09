@@ -8,6 +8,7 @@ import {
 } from "@better-code/client-runtime/state/runtime";
 import { safeErrorLogAttributes } from "@better-code/client-runtime/errors";
 import { scopeThreadRef } from "@better-code/client-runtime/environment";
+import type { EnvironmentThreadStructure } from "@better-code/client-runtime/state/shell";
 import {
   CHECKPOINT_DIFF_TRUNCATED_MARKER,
   type ReviewBranchCommitsResult,
@@ -427,6 +428,33 @@ export default function DiffPanel({
       orderedTurnDiffSummaries.map((summary) => summary.runId),
     );
   }, [storedDiffSelection, orderedTurnDiffSummaries, routeThreadRef]);
+
+  // A side chat's or subagent's tool call lives on its own thread, whose runs the parent lacks.
+  const toolCallThread = useQuietThreadProjection(
+    toolCallSelection && routeThreadRef && toolCallSelection.threadId !== routeThreadRef.threadId
+      ? scopeThreadRef(routeThreadRef.environmentId, toolCallSelection.threadId)
+      : null,
+  );
+  const runRolledBack = (
+    thread: EnvironmentThreadStructure | null,
+    runId: RunId | null | undefined,
+  ) =>
+    thread?.projection.runs.some((run) => run.id === runId && run.status === "rolled_back") ??
+    false;
+  const toolCallRolledBack =
+    toolCallSelection !== null &&
+    (runRolledBack(toolCallThread ?? repositoryStructure, toolCallItem?.runId) ||
+      (repositoryStructure?.projection.subagents.some(
+        (subagent) =>
+          subagent.childThreadId === toolCallSelection.threadId &&
+          runRolledBack(repositoryStructure, subagent.runId),
+      ) ??
+        false));
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- rewrites the persisted diff store selection when a rewind discards the selected tool call
+  useEffect(() => {
+    if (!routeThreadRef || !toolCallRolledBack) return;
+    useDiffPanelStore.getState().selectGitScope(routeThreadRef, "branch");
+  }, [toolCallRolledBack, routeThreadRef]);
 
   const selectedRunId = diffSelection.kind === "turn" ? diffSelection.turnId : null;
   const selectedGitScope =

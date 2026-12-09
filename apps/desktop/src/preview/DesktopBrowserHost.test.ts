@@ -116,7 +116,11 @@ const makeDebuggee = (
   });
   let destroyed = false;
   let nativeCaptures = 0;
+  let reloads = 0;
   const webContents = Object.assign(new NodeEvents.EventEmitter(), {
+    reload: () => {
+      reloads += 1;
+    },
     capturePage: () => {
       nativeCaptures += 1;
       if (options.capturesStall?.()) return new Promise(() => {});
@@ -136,6 +140,20 @@ const makeDebuggee = (
     },
     emit: (method: string, params: unknown) => emitter.emit("message", {}, method, params, ""),
     navigate: () => webContents.emit("did-navigate"),
+    reloads: () => reloads,
+    /** The page's unsaved-changes guard blocks an unload, as Electron reports it; true if let through. */
+    blockUnload: () => {
+      let prevented = false;
+      emitter.emit("message", {}, "Page.javascriptDialogOpening", { type: "beforeunload" }, "");
+      webContents.emit("will-prevent-unload", {
+        defaultPrevented: false,
+        preventDefault: () => {
+          prevented = true;
+        },
+      });
+      emitter.emit("message", {}, "Page.javascriptDialogClosed", { result: prevented }, "");
+      return prevented;
+    },
     domReady: () => webContents.emit("dom-ready"),
     destroy: () => {
       destroyed = true;

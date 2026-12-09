@@ -8,15 +8,12 @@ import { layerRemoteHttpClient } from "@better-code/client-runtime/rpc";
 import * as PrimaryEnvironmentHttpClient from "../environments/primary/httpClient";
 import * as PrimaryEnvironmentHttpLayer from "../environments/primary/httpLayer";
 
-import * as ClientTracer from "../observability/clientTracer";
-
 const layerHttpClient = layerRemoteHttpClient((input, init) => globalThis.fetch(input, init));
 
 type RuntimeLayerSource =
   | typeof layerHttpClient
   | typeof SecureRandom.layerWebCrypto
-  | typeof Socket.layerWebSocketConstructorGlobal
-  | typeof ClientTracer.layer;
+  | typeof Socket.layerWebSocketConstructorGlobal;
 
 const primaryHttpRuntime = ManagedRuntime.make(
   PrimaryEnvironmentHttpClient.layer.pipe(Layer.provide(PrimaryEnvironmentHttpLayer.layer)),
@@ -43,7 +40,6 @@ const layerRuntime = Layer.mergeAll(
   layerHttpClient,
   SecureRandom.layerWebCrypto,
   Socket.layerWebSocketConstructorGlobal,
-  ClientTracer.layer,
 );
 
 const runtime: ManagedRuntime.ManagedRuntime<

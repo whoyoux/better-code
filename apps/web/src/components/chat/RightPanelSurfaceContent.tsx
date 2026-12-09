@@ -14,6 +14,7 @@ import type {
 import { scopedThreadKey } from "@better-code/client-runtime/environment";
 import { lazy, Suspense } from "react";
 import SideThreadPane from "./SideThreadPane";
+import { ThreadRelationshipsPanel } from "./ThreadRelationshipsControl";
 import type { ComposerImageAttachment, DraftId } from "../../composerDraftStore";
 import type { ShortcutMatchContext } from "../../keybindings";
 import { trackRequiredChunkLoad } from "../../lib/chunkReloadGuard";
@@ -103,6 +104,18 @@ export function RightPanelSurfaceContent(props: {
   const gt = useGT();
   if (surface === null) return null;
   switch (surface.kind) {
+    case "subagents":
+      return (
+        <div className="min-h-0 flex-1 overflow-y-auto p-3">
+          <ThreadRelationshipsPanel
+            environmentId={threadRef.environmentId}
+            threadId={threadRef.threadId}
+            showLineage
+            showSideChats={false}
+            subagentsOnly
+          />
+        </div>
+      );
     case "preview":
       return (
         <Suspense fallback={null}>

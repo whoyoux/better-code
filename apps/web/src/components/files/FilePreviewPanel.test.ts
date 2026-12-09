@@ -612,6 +612,9 @@ O, then {\up0 level} again.}
     const longFallback = openRtf(bytes(String.raw`{\rtf1\ansi\uc11\u945abcdefghijkZ}`));
     if (longFallback.type !== "document") throw new Error("Expected document");
     expect(longFallback.pages[0]!.html).toBe("<p data-rtf-whitespace>αZ</p>");
+    const joined = openRtf(bytes(String.raw`{\rtf1\ansi kit 42-\zwnbo A}`));
+    if (joined.type !== "document") throw new Error("Expected document");
+    expect(joined.pages[0]!.html).toBe("<p data-rtf-whitespace>kit 42-\u2060A</p>");
     const escapedBreak = openRtf(bytes("{\\rtf1\\b A\\u66\\\nC\\par D}"));
     if (escapedBreak.type !== "document") throw new Error("Expected document");
     expect(escapedBreak.pages[0]!.html).toBe(
@@ -1721,6 +1724,20 @@ Third}`;
     );
   });
 
+  it("keeps ODT frame text out of the formatting of the span it sits in", async () => {
+    // Writer saves a text box anchored as a character inside the span of the text around it.
+    const archive = new JSZip().file(
+      "content.xml",
+      '<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"><office:automatic-styles><style:style style:name="T1" style:family="text"><style:text-properties fo:font-style="italic" fo:font-weight="bold"/></style:style><style:style style:name="fr1" style:family="graphic" style:parent-style-name="Frame"><style:graphic-properties style:vertical-pos="top" style:vertical-rel="baseline"/></style:style></office:automatic-styles><office:body><office:text><text:p text:style-name="Standard">Start <text:span text:style-name="T1">bold </text:span><text:span text:style-name="T1"><draw:frame draw:style-name="fr1" draw:name="Frame1" text:anchor-type="as-char" svg:width="2in" draw:z-index="0"><draw:text-box fo:min-height="0.3in"><text:p text:style-name="Standard">Inside frame</text:p></draw:text-box></draw:frame></text:span><text:span text:style-name="T1"><text:s/>after</text:span> end</text:p></office:text></office:body></office:document-content>',
+    );
+    const result = await openDocument(archive, "odt");
+    if (result.type !== "document") throw new Error("Expected document");
+    // Inside <strong> or <em>, the browser would rebuild them around the frame's own paragraph.
+    expect(result.pages[0]!.html).toBe(
+      "<p>Start <span><strong><em>bold </em></strong></span><span><p>Inside frame</p></span><span><strong><em><span data-odf-whitespace> </span>after</em></strong></span> end</p>",
+    );
+  });
+
   it("keeps ODT footnote citations inline on styled paragraphs", async () => {
     const archive = new JSZip().file(
       "content.xml",
@@ -1807,6 +1824,36 @@ Third}`;
     expect(notebook.cells[0]!.outputs).toEqual([
       { kind: "image", text: `data:image/jpeg;base64,${jpeg.toString("base64")}` },
     ]);
+  });
+
+  it("keeps EPUB data URL images and fonts that declare MIME parameters", async () => {
+    const png =
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==";
+    const archive = new JSZip()
+      .file(
+        "META-INF/container.xml",
+        '<container><rootfiles><rootfile full-path="book.opf"/></rootfiles></container>',
+      )
+      .file(
+        "book.opf",
+        '<package><manifest><item id="a" href="one.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="a"/></spine></package>',
+      )
+      .file(
+        "one.xhtml",
+        `<html><head><link rel="stylesheet" href="book.css"/></head><body><img alt="Kept" src="data:image/png;charset=utf-8;base64,${png}"/><img alt="Not base64" src="data:image/png;charset=utf-8,${png}"/><img alt="SVG" src="data:image/svg+xml;charset=utf-8;base64,PHN2Zz4="/></body></html>`,
+      )
+      .file(
+        "book.css",
+        '@font-face{src:url("data:font/woff2;charset=utf-8;base64,d09GMgAAAAAAAAAA")}',
+      );
+    const page = await (await openEpub(archive)).page(0);
+    expect(page.assets).toHaveLength(1);
+    expect(page.html).toContain(`alt="Kept" src="${page.assets[0]}"`);
+    expect(page.html).toContain("Not base64SVG");
+    expect(page.styles).toEqual([
+      { css: '@font-face{src:url("data:font/woff2;base64,d09GMgAAAAAAAAAA")}', media: "" },
+    ]);
+    URL.revokeObjectURL(page.assets[0]!);
   });
 
   it("reads EPUB chapters in spine order and removes active and remote content", async () => {

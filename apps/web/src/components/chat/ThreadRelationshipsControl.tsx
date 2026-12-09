@@ -328,6 +328,7 @@ export function ThreadRelationshipsPanel(props: {
   readonly threadId: ThreadId;
   readonly showLineage: boolean;
   readonly showSideChats: boolean;
+  readonly subagentsOnly?: boolean;
 }) {
   const gt = useGT();
   const m = useMessages();
@@ -475,7 +476,8 @@ export function ThreadRelationshipsPanel(props: {
       threadTitles.isPending ||
       Object.hasOwn(resolvedThreadTitles, threadId),
   );
-  const canDetach = projection ? canDetachThreadProviderSession(projection) : false;
+  const canDetach =
+    !props.subagentsOnly && projection !== null && canDetachThreadProviderSession(projection);
 
   const {
     related = [],
@@ -518,7 +520,7 @@ export function ThreadRelationshipsPanel(props: {
     rows: ReadonlyArray<LineageRow>;
     expanded: boolean;
   }> = [
-    { id: "related", label: null, rows: related, expanded: true },
+    { id: "related", label: null, rows: props.subagentsOnly ? [] : related, expanded: true },
     { id: "active", label: null, rows: active, expanded: true },
     {
       id: "previous",
@@ -527,24 +529,30 @@ export function ThreadRelationshipsPanel(props: {
       expanded: previousExpanded,
     },
   ];
+  const agentsWithoutThread =
+    projection?.subagents.filter((agent) => agent.childThreadId === null) ?? [];
   const runningCount =
-    (projection?.subagents.filter(
-      (agent) => agent.childThreadId === null && agent.status === "running",
-    ).length ?? 0) + active.filter(({ edge }) => edge.status === "running").length;
+    agentsWithoutThread.filter((agent) => agent.status === "running").length +
+    active.filter(({ edge }) => edge.status === "running").length;
 
   const lineageVisible =
     props.showLineage &&
-    (related.length > 0 ||
+    ((!props.subagentsOnly && related.length > 0) ||
       active.length > 0 ||
       previous.length > 0 ||
       runningCount > 0 ||
+      (props.subagentsOnly && agentsWithoutThread.length > 0) ||
       // Disconnect lives in this heading, so a thread with only side chats still shows it.
       (canDetach && sideChats.length > 0));
   const sideChatsVisible = props.showSideChats && sideChats.length > 0;
   const runningSideChats = sideChats.filter(({ edge }) => edge.status === "running").length;
 
   if (!lineageVisible && !sideChatsVisible) {
-    return null;
+    return props.subagentsOnly ? (
+      <p className="p-3 text-sm text-muted-foreground">
+        <T>No subagents</T>
+      </p>
+    ) : null;
   }
 
   // Idle children can be omitted from the shell; opening one loads its own detail.
@@ -919,14 +927,24 @@ export function ThreadRelationshipsPanel(props: {
     <TooltipProvider>
       {lineageVisible ? (
         <ThreadDetailsSection
-          headingId="thread-details-lineage-heading"
+          headingId={
+            props.subagentsOnly ? "thread-subagents-heading" : "thread-details-lineage-heading"
+          }
           title={
-            runningCount > 0
-              ? gt`Lineage · ${{ runningCount }} running`
-              : gt({ context: "thread details section: parent and child agents" })`Lineage`
+            props.subagentsOnly
+              ? gt`Subagents`
+              : runningCount > 0
+                ? gt`Lineage · ${{ runningCount }} running`
+                : gt({ context: "thread details section: parent and child agents" })`Lineage`
           }
           // A lone "Previous agents" row names itself; the heading returns for status or actions.
-          showHeading={runningCount > 0 || canDetach || related.length > 0 || active.length > 0}
+          showHeading={
+            props.subagentsOnly ||
+            runningCount > 0 ||
+            canDetach ||
+            related.length > 0 ||
+            active.length > 0
+          }
           data-thread-relationships-panel
           actions={
             canDetach ? (
@@ -954,6 +972,21 @@ export function ThreadRelationshipsPanel(props: {
             ) : null
           }
         >
+          {props.subagentsOnly && agentsWithoutThread.length > 0 ? (
+            <ul className="m-0 list-none p-0">
+              {agentsWithoutThread.map((agent) => (
+                <li key={agent.id} className="flex items-center gap-2 px-2 py-1.5 text-sm">
+                  <ThreadRelationshipIcon status={agent.status} />
+                  <span className="min-w-0 flex-1 truncate">
+                    {agent.title || agent.prompt || gt`Subagent`}
+                  </span>
+                  <span className="shrink-0 text-xs text-muted-foreground">
+                    {threadRelationshipStatusLabel(agent.status, m)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
           {groups.map((group) => (
             <ThreadLineageGroup
               key={`${threadScopeKey}:${group.id}`}

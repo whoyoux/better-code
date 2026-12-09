@@ -3,7 +3,7 @@ import { errorDisplayMessage } from "@better-code/client-runtime/errors";
 import { scopeProjectRef } from "@better-code/client-runtime/environment";
 import { squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
 import type { ProjectId, ScopedThreadRef } from "@better-code/contracts";
-import { foldLatinDiacritics } from "@better-code/shared/path";
+import { foldSearchText } from "@better-code/shared/path";
 import { T, useGT } from "gt-react";
 import { FolderXIcon, SearchIcon } from "lucide-react";
 import { useRef, useState } from "react";
@@ -96,13 +96,6 @@ export function ThreadWorkspaceDialogHost() {
   return request === null ? null : (
     <ThreadWorkspaceDialog key={request.thread.threadId + request.mode} request={request} />
   );
-}
-
-function foldSearchText(text: string) {
-  return text
-    .toLowerCase()
-    .normalize("NFC")
-    .replace(/\p{Script=Latin}\p{M}*/gu, (letter) => foldLatinDiacritics(letter));
 }
 
 function ThreadWorkspaceDialog({ request }: { readonly request: ThreadWorkspaceDialogRequest }) {

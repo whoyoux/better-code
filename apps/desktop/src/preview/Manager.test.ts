@@ -30,6 +30,7 @@ import { TestClock } from "effect/testing";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import * as DesktopEnvironment from "../app/DesktopEnvironment.ts";
+import * as ElectronDialog from "../electron/ElectronDialog.ts";
 import * as DesktopRendererHistory from "../telemetry/DesktopRendererHistory.ts";
 import * as ElectronWindow from "../electron/ElectronWindow.ts";
 import * as BrowserSession from "./BrowserSession.ts";
@@ -154,10 +155,13 @@ const {
   mkdir,
   previewSession,
   showItemInFolder,
+  showMessageBoxSync,
   webviewSend,
   writeFile,
   writeClipboard,
 } = vi.hoisted(() => ({
+  /** The Leave/Stay box; 0 is Leave. */
+  showMessageBoxSync: vi.fn((_options: Electron.MessageBoxSyncOptions) => 0),
   browserWindowConstructor: vi.fn(),
   clipboardItemConstructor: vi.fn(),
   createFromPath: vi.fn((): { readonly isEmpty: () => boolean; readonly toPNG: () => Buffer } => ({
@@ -260,6 +264,11 @@ const managerLayer = (
     ),
     Layer.provideMerge(DesktopBrowserHost.layer),
     Layer.provideMerge(layerBrowserSession),
+    Layer.provideMerge(
+      Layer.mock(ElectronDialog.ElectronDialog)({
+        showMessageBoxSync: (options) => Effect.sync(() => showMessageBoxSync(options)),
+      }),
+    ),
     Layer.provideMerge(
       Layer.mock(PreviewPasskeys.PreviewPasskeys)({
         bridgeEnabled: false,
@@ -635,6 +644,7 @@ describe("PreviewManager", () => {
     previewSession.on.mockClear();
     writeFile.mockClear();
     showItemInFolder.mockClear();
+    showMessageBoxSync.mockClear();
     clipboardItemConstructor.mockClear();
     writeClipboard.mockClear();
     createFromPath.mockClear();
@@ -720,6 +730,7 @@ describe("PreviewManager", () => {
                 attachGuest: () => () => {},
               }),
               Layer.mock(DesktopRendererHistory.DesktopRendererHistory)({}),
+              Layer.mock(ElectronDialog.ElectronDialog)({}),
               Layer.succeed(HostProcess.Platform, "linux"),
             ),
           ),
@@ -1445,14 +1456,18 @@ describe("PreviewManager", () => {
         );
         yield* manager.navigate("tab_redirect", "https://example.com/reload");
 
+        // The page blocks the unload and the person chooses Stay: no navigation and no error.
+        const stayEvent = { preventDefault: vi.fn() };
+        showMessageBoxSync.mockReturnValueOnce(1);
         preview.loadURL.mockImplementationOnce(async () => {
-          preview.listeners.get("will-prevent-unload")?.();
+          (preview.listeners.get("will-prevent-unload") as (event: typeof stayEvent) => void)(
+            stayEvent,
+          );
           throw loadError(-3, "ERR_ABORTED", "https://example.com/blocked");
         });
-        const blocked = yield* Effect.exit(
-          manager.navigate("tab_redirect", "https://example.com/blocked"),
-        );
-        expect(Exit.isFailure(blocked)).toBe(true);
+        yield* manager.navigate("tab_redirect", "https://example.com/blocked");
+        expect(showMessageBoxSync).toHaveBeenCalledTimes(1);
+        expect(stayEvent.preventDefault).not.toHaveBeenCalled();
 
         preview.loadURL.mockRejectedValueOnce(
           loadError(-105, "ERR_NAME_NOT_RESOLVED", "https://missing.invalid/"),

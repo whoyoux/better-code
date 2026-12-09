@@ -298,7 +298,7 @@ function singleGroupRenameTitle(
   return renamedTitles.length === 1 ? renamedTitles[0]! : null;
 }
 
-function deriveProjectGroupLabel(input: {
+export function deriveProjectGroupLabel(input: {
   readonly groupKey: string;
   readonly representative: Pick<EnvironmentProject, "title" | "repositoryIdentity">;
   readonly members: ReadonlyArray<

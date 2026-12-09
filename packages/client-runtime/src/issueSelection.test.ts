@@ -6,6 +6,7 @@ import {
   issuePicksAfterFailedWrite,
   issuePicksFor,
   issueWriteAfterPicks,
+  matchingIssueLabels,
   noIssuePicks,
   type IssuePicks,
 } from "./issueSelection.ts";
@@ -91,5 +92,18 @@ describe("issue picker picks", () => {
 
     const rewritten = { ...later, written: ["bug", "docs", "ui"] };
     expect(issuePicksAfterFailedWrite(rewritten, sent)).toBe(rewritten);
+  });
+
+  it("finds labels by names and descriptions typed without their accents", () => {
+    const labels = [
+      label("Priorité"),
+      { ...label("ux"), description: "Expérience utilisateur" },
+      label("bug"),
+    ];
+    const names = (query: string) => matchingIssueLabels(labels, query).map((entry) => entry.name);
+    expect(names("priorite")).toEqual(["Priorité"]);
+    expect(names("experience")).toEqual(["ux"]);
+    expect(names("ux exp")).toEqual(["ux"]);
+    expect(names("  ")).toEqual(["Priorité", "ux", "bug"]);
   });
 });

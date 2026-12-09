@@ -168,7 +168,7 @@ describe("extractTerminalLinks", () => {
     ["https://example.com/(docs)", "https://example.com/(docs)"],
     ["https://example.com/wiki/Dune_(2021)", "https://example.com/wiki/Dune_(2021)"],
     ["https://example.com/docs)}])", "https://example.com/docs"],
-    ["https://example.com/docs):", "https://example.com/docs):"],
+    ["https://example.com/docs):", "https://example.com/docs"],
     ["https://example.com/docs.)", "https://example.com/docs"],
     ["/tmp/a[b]c]", "/tmp/a[b]c"],
     ["/tmp/docs)}])", "/tmp/docs"],
@@ -403,9 +403,9 @@ describe("extractTerminalLinks", () => {
     ]);
   });
 
-  it("keeps a trailing colon on URLs", () => {
+  it("drops sentence punctuation after a URL", () => {
     expect(extractTerminalLinks("GET https://example.test/items/foo:")).toEqual([
-      { kind: "url", text: "https://example.test/items/foo:", start: 4, end: 35 },
+      { kind: "url", text: "https://example.test/items/foo", start: 4, end: 34 },
     ]);
   });
 
@@ -449,13 +449,18 @@ describe("extractTerminalLinks", () => {
     "connected to redis://127.0.0.1:6379/0",
     "connected to postgres://localhost:5432/app",
     "uploaded s3://bucket/reports/today.csv",
-    "    at main (file:///Users/jane/app/src/index.mjs:3:7)",
     "+redis://localhost:6379/0",
     "-redis://localhost:6379/0",
     "git clone git@github.com:acme/widgets.git",
     "remote: git@gitlab.com:group/sub/project.git",
   ])("does not turn part of a non-web URL into an editor link: %s", (line) => {
     expect(extractTerminalLinks(line)).toEqual([]);
+  });
+
+  it("opens a local file URL at the reported line and column", () => {
+    expect(extractTerminalLinks("    at main (file:///Users/jane/app/src/index.mjs:3:7)")).toEqual([
+      { kind: "path", text: "file:///Users/jane/app/src/index.mjs#L3C7", start: 13, end: 53 },
+    ]);
   });
 
   it("keeps file links beside a non-web URL", () => {
