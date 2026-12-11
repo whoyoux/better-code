@@ -29,7 +29,6 @@ import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
-import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import type * as Scope from "effect/Scope";
@@ -73,11 +72,25 @@ export const ACP_REGISTRY_DEFAULT_INSTANCE_ID = defaultInstanceIdForDriver(ACP_R
 const DEFAULT_ACP_REGISTRY_SETTINGS = Schema.decodeSync(AcpRegistrySettings)({});
 const isAcpRequestError = Schema.is(EffectAcpErrors.AcpRequestError);
 
+type MakeRegistryRuntime = (
+  options: AcpSessionRuntime.AcpSessionRuntimeOptions,
+) => Effect.Effect<
+  AcpSessionRuntime.AcpSessionRuntime["Service"],
+  EffectAcpErrors.AcpError,
+  ChildProcessSpawner.ChildProcessSpawner | SecureRandom.SecureRandom | Scope.Scope
+>;
+
+export type AcpRegistryRuntimeIntegration = (
+  options: AcpSessionRuntime.AcpSessionRuntimeOptions,
+  makeRuntime: MakeRegistryRuntime,
+) => ReturnType<MakeRegistryRuntime>;
+
 export interface AcpRegistryAdapterV2Options {
   readonly instanceId: Parameters<typeof makeAcpAdapterV2>[0]["instanceId"];
   readonly settings: AcpRegistrySettings;
   readonly environment: NodeJS.ProcessEnv;
   readonly selfInvocation: SelfInvocation;
+  readonly runtimeIntegration?: AcpRegistryRuntimeIntegration;
   readonly nativeLogging?: Parameters<typeof makeAcpAdapterV2>[0]["nativeLogging"];
   readonly makeRuntime?: (
     input: AcpAdapterV2RuntimeInput,
@@ -161,24 +174,23 @@ function makeAcpRegistryRuntime(
               }),
           ),
         );
-      const context = yield* Layer.build(
-        AcpSessionRuntime.layer({
-          ...runtimeInput,
-          spawn:
-            processEnvironment === undefined
-              ? resolved.spawn
-              : {
-                  ...resolved.spawn,
-                  env: { ...resolved.spawn.env, ...processEnvironment },
-                },
-          ...(options.settings.authMethodId ? { authMethodId: options.settings.authMethodId } : {}),
-          customModels: readCustomModelEntries(options.settings.customModels).map(
-            (entry) => entry.slug,
-          ),
-        }),
-      );
-      return yield* Effect.service(AcpSessionRuntime.AcpSessionRuntime).pipe(
-        Effect.provide(context),
+      const runtimeOptions: AcpSessionRuntime.AcpSessionRuntimeOptions = {
+        ...runtimeInput,
+        spawn:
+          processEnvironment === undefined
+            ? resolved.spawn
+            : {
+                ...resolved.spawn,
+                env: { ...resolved.spawn.env, ...processEnvironment },
+              },
+        ...(options.settings.authMethodId ? { authMethodId: options.settings.authMethodId } : {}),
+        customModels: readCustomModelEntries(options.settings.customModels).map(
+          (entry) => entry.slug,
+        ),
+      };
+      return yield* (
+        options.runtimeIntegration?.(runtimeOptions, AcpSessionRuntime.make) ??
+        AcpSessionRuntime.make(runtimeOptions)
       );
     });
 }
@@ -444,15 +456,16 @@ export type AcpRegistryAdapterV2DriverEnv =
   | ProviderEventLoggers.ProviderEventLoggers
   | ProviderHost.ProviderHost;
 
-export const AcpRegistryAdapterV2Driver: ProviderAdapterDriver<
-  AcpRegistrySettings,
-  AcpRegistryAdapterV2DriverEnv
-> = {
+export const AcpRegistryAdapterV2Driver = {
   driverKind: ACP_REGISTRY_PROVIDER,
   configSchema: AcpRegistrySettings,
   defaultConfig: (): AcpRegistrySettings => DEFAULT_ACP_REGISTRY_SETTINGS,
   create: Effect.fn("AcpRegistryAdapterV2Driver.create")(
-    function* (input: ProviderAdapterDriverCreateInput<AcpRegistrySettings>) {
+    function* (
+      input: ProviderAdapterDriverCreateInput<AcpRegistrySettings> & {
+        readonly runtimeIntegration?: AcpRegistryRuntimeIntegration;
+      },
+    ) {
       const hostEnvironment = yield* HostProcess.Environment;
       const selfInvocation = yield* resolveSelfInvocation();
       const providerEventLoggers = yield* ProviderEventLoggers.ProviderEventLoggers;
@@ -462,6 +475,9 @@ export const AcpRegistryAdapterV2Driver: ProviderAdapterDriver<
         settings: { ...input.config, enabled: input.enabled },
         environment: yield* mergeProviderInstanceEnvironment(input.environment, hostEnvironment),
         selfInvocation,
+        ...(input.runtimeIntegration === undefined
+          ? {}
+          : { runtimeIntegration: input.runtimeIntegration }),
         continuationRequests: yield* ProviderContinuationRequests.ProviderContinuationRequests,
         nativeLogging: (threadId) =>
           makeNativeLogger({
@@ -484,4 +500,4 @@ export const AcpRegistryAdapterV2Driver: ProviderAdapterDriver<
         ),
       ),
   ),
-};
+} satisfies ProviderAdapterDriver<AcpRegistrySettings, AcpRegistryAdapterV2DriverEnv>;

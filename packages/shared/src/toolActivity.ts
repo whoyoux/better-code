@@ -65,6 +65,15 @@ export function describeDynamicToolTitle(
   input: unknown,
   retainedTitle?: string | null,
 ): DynamicToolTitle | undefined {
+  if (toolName === "question" || toolName === "Question") {
+    const questions = asRecord(input)?.questions;
+    if (Array.isArray(questions)) {
+      for (const question of questions) {
+        const title = asTrimmedString(asRecord(question)?.question);
+        if (title) return { kind: "title", title };
+      }
+    }
+  }
   if (isJavaScriptReplTool(toolName)) {
     const title = asTrimmedString(retainedTitle);
     const meaningfulTitle =

@@ -8,6 +8,7 @@ import {
   kiloUsageReader,
   KILO_REGISTRY_AGENT_ID,
   loadKiloModelDecorator,
+  makeKiloQuestionRuntime,
   probeKiloAccount,
 } from "@better-code/provider-kilo/server";
 import { AntigravityDriver, type AntigravityDriverEnv } from "./Drivers/AntigravityDriver.ts";
@@ -41,6 +42,7 @@ const AcpRegistryDriver = makeAcpRegistryDriver({
   agentAccounts: new Map([
     [KILO_REGISTRY_AGENT_ID, { probe: probeKiloAccount, auth: kiloAccountAuth }],
   ]),
+  agentRuntimes: new Map([[KILO_REGISTRY_AGENT_ID, makeKiloQuestionRuntime]]),
   agentModels: new Map([
     [KILO_REGISTRY_AGENT_ID, { load: loadKiloModelDecorator, fallback: decorateKiloModelName }],
   ]),

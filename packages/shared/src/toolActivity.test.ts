@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { classifyToolActivity, dynamicToolSurface, mergeToolActivityData } from "./toolActivity.ts";
+import {
+  classifyToolActivity,
+  dynamicToolSurface,
+  dynamicToolTitle,
+  mergeToolActivityData,
+} from "./toolActivity.ts";
 
 describe("toolActivity", () => {
   it("classifies from kind and toolName without sniffing titles", () => {
@@ -44,5 +49,27 @@ describe("toolActivity", () => {
       expect(dynamicToolSurface(name, { code: "await fs.readFile(path);" })).toBeUndefined();
     }
     expect(dynamicToolSurface("github.js", { code: "await sky.click(app);" })).toBeUndefined();
+  });
+
+  it("uses the question text from a question tool call as its timeline title", () => {
+    const input = {
+      questions: [
+        {
+          header: "Rollout",
+          question: " How should we roll this out? ",
+          options: [
+            { label: "Staged", description: "Start with an internal rollout" },
+            { label: "Gradual", description: "Increase traffic over time" },
+            { label: "All at once", description: "Enable it for everyone" },
+          ],
+        },
+      ],
+    };
+
+    expect(dynamicToolTitle("question", input, "Question")).toBe("How should we roll this out?");
+    expect(dynamicToolTitle("Question", input, "Question")).toBe("How should we roll this out?");
+    expect(dynamicToolTitle("question", { questions: [{ question: " " }] })).toBeUndefined();
+    expect(dynamicToolTitle("question", {})).toBeUndefined();
+    expect(dynamicToolTitle("other-tool", input)).toBeUndefined();
   });
 });

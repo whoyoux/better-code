@@ -28,7 +28,11 @@ import * as Semaphore from "effect/Semaphore";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import * as ProviderHost from "@better-code/provider-core/server/ProviderHost";
-import { AcpRegistryAdapterV2Driver, type AcpRegistryAdapterV2DriverEnv } from "./adapter.ts";
+import {
+  AcpRegistryAdapterV2Driver,
+  type AcpRegistryAdapterV2DriverEnv,
+  type AcpRegistryRuntimeIntegration,
+} from "./adapter.ts";
 import { makeAcpRegistryTextGeneration } from "./textGeneration.ts";
 import { ProviderDriverError } from "@better-code/provider-core/server/errors";
 import { makeManagedServerProvider } from "@better-code/provider-core/server/managedProvider";
@@ -622,6 +626,7 @@ type ModelDecorator = (model: ServerProviderModel) => ServerProviderModel;
 
 export interface AcpRegistryDriverOptions {
   readonly agentAccounts?: ReadonlyMap<string, AcpRegistryAgentAccountIntegration>;
+  readonly agentRuntimes?: ReadonlyMap<string, AcpRegistryRuntimeIntegration>;
   readonly agentModels?: ReadonlyMap<
     string,
     {
@@ -706,6 +711,8 @@ export const makeAcpRegistryDriver = (
       environment,
       hostEnvironment,
     );
+    const runtimeIntegration =
+      config.source === "registry" ? options.agentRuntimes?.get(config.agentId.trim()) : undefined;
     const orchestrationAdapter = yield* AcpRegistryAdapterV2Driver.create({
       instanceId,
       displayName,
@@ -713,6 +720,7 @@ export const makeAcpRegistryDriver = (
       environment,
       enabled,
       config,
+      ...(runtimeIntegration === undefined ? {} : { runtimeIntegration }),
     }).pipe(
       Effect.mapError(
         (cause) =>
