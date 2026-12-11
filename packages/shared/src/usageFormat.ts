@@ -109,6 +109,28 @@ export function formatCurrencyAmount(
   }
 }
 
+/**
+ * Credit left on an account, less what this server's sessions reported spending since it was read.
+ * With such spend it is an estimate until the next read of the balance.
+ */
+export function creditLeft(balance: {
+  readonly amount: number;
+  readonly currency: string;
+  readonly spent?: number | undefined;
+}): { readonly amount: number; readonly currency: string; readonly estimated: boolean } {
+  const spent = balance.spent !== undefined && balance.spent > 0 ? balance.spent : 0;
+  return { amount: balance.amount - spent, currency: balance.currency, estimated: spent > 0 };
+}
+
+export function formatCreditLeft(
+  balance: Parameters<typeof creditLeft>[0],
+  locale?: string,
+): string {
+  const left = creditLeft(balance);
+  const value = formatCurrencyAmount(left, locale);
+  return left.estimated ? `≈ ${value}` : value;
+}
+
 export function formatCount(value: number, locale?: string): string {
   return numberFormatter(formatLocale(locale), false).format(Math.round(value));
 }
