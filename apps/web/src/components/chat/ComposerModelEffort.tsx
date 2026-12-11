@@ -28,6 +28,7 @@ import {
 } from "../ui/menu";
 import { Switch } from "../ui/switch";
 import type { ComposerControlSize } from "./ComposerControl";
+import { agentDescriptorOf } from "./ComposerAgentPicker.logic";
 import { ComposerPermissionsSection, type RuntimeModeOption } from "./ComposerFooterControls";
 import { composerFloatingLayerProps, focusCheckedPermission } from "./composerEventScope";
 import { EffortGlyph, FastBolt, resolveEffortGlyph } from "./EffortGlyph";
@@ -67,14 +68,19 @@ type ColumnControl =
   | { kind: "boolean"; descriptor: BooleanDescriptor };
 
 /**
- * The column lists the model's reasoning levels under the header that names it. Other options,
- * such as an agent's session mode, sit below as one row each.
+ * The column lists the model's reasoning levels under the header that names it. Other options sit
+ * below as one row each.
  */
 function columnControls(
   selects: ReadonlyArray<SelectDescriptor>,
   toggles: ReadonlyArray<BooleanDescriptor>,
 ) {
-  const { columnSelects, columnToggles } = splitSpeed(selects, toggles);
+  // The agent has its own control beside the model trigger.
+  const agent = agentDescriptorOf(selects);
+  const { columnSelects, columnToggles } = splitSpeed(
+    selects.filter((descriptor) => descriptor !== agent),
+    toggles,
+  );
   const controls: ReadonlyArray<ColumnControl> = [
     ...columnSelects.map((descriptor) => ({ kind: "select" as const, descriptor })),
     ...columnToggles.map((descriptor) => ({ kind: "boolean" as const, descriptor })),
@@ -143,7 +149,7 @@ export function describeComposerEffort(
               traits.reportedModelSelection,
             ) ?? (reasoning.id === "thinking" ? reasoning.label : null));
   const fast = display.speedLabel === "Fast" || display.speedLabel === "Ultrafast";
-  // Agent options such as modes live in the picker; the trigger adds only the context window.
+  // The agent has its own control beside the trigger; the trigger adds only the context window.
   const contextWindow =
     visibility.contextWindowDescriptor &&
     getProviderOptionCurrentLabel(
