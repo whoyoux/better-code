@@ -144,6 +144,54 @@ const enrichedSnapshotSecond: ServerProvider = {
 };
 
 describe("makeManagedServerProvider", () => {
+  it.effect("counts reported spend against the balance until the balance is read again", () =>
+    Effect.scoped(
+      Effect.gen(function* () {
+        const credit = (amount: number, checkedAt: string) => ({
+          checkedAt,
+          windows: [],
+          balance: { amount, currency: "USD", label: "Team" },
+        });
+        const provider = yield* makeManagedServerProvider<TestSettings>({
+          resolveMaintenance: () => Effect.die("spend must not resolve maintenance"),
+          getSettings: Effect.succeed({ enabled: true }),
+          streamSettings: Stream.empty,
+          haveSettingsChanged: () => false,
+          initialSnapshot: () =>
+            Effect.succeed({
+              ...refreshedSnapshot,
+              usageLimits: credit(10, refreshedSnapshot.checkedAt),
+            }),
+          checkProvider: Effect.succeed({
+            ...refreshedSnapshot,
+            usageLimits: credit(10, refreshedSnapshot.checkedAt),
+          }),
+          checkUsageLimits: Effect.succeed(credit(9.5, "2026-04-10T00:01:00.000Z")),
+          refreshOnInterval: false,
+        });
+        yield* provider.streamChanges.pipe(Stream.take(1), Stream.runDrain);
+
+        yield* provider.recordSpend!({ amount: 0.25, currency: "USD" });
+        yield* provider.recordSpend!({ amount: 0.25, currency: "USD" });
+        yield* provider.recordSpend!({ amount: 3, currency: "EUR" });
+        yield* provider.recordSpend!({ amount: -1, currency: "USD" });
+        assert.deepStrictEqual((yield* provider.getSnapshot).usageLimits?.balance, {
+          amount: 10,
+          currency: "USD",
+          label: "Team",
+          spent: 0.5,
+        });
+
+        yield* provider.refreshUsage!();
+        assert.deepStrictEqual((yield* provider.getSnapshot).usageLimits?.balance, {
+          amount: 9.5,
+          currency: "USD",
+          label: "Team",
+        });
+      }),
+    ).pipe(Effect.provide(layerAlwaysRunTest)),
+  );
+
   it.effect("invalidates cached usage and queues one refresh behind an in-flight refresh", () =>
     Effect.scoped(
       Effect.gen(function* () {

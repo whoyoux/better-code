@@ -1,6 +1,10 @@
 import type { ThreadProviderCost } from "@better-code/client-runtime/state/context-window";
 import type { EnvironmentId } from "@better-code/contracts";
-import { formatCurrencyAmount } from "@better-code/shared/usageFormat";
+import {
+  creditLeft,
+  formatCreditLeft,
+  formatCurrencyAmount,
+} from "@better-code/shared/usageFormat";
 import { Link } from "@tanstack/react-router";
 import { T, useGT, useLocale, useMessages } from "gt-react";
 
@@ -39,8 +43,8 @@ export function ComposerSpendChip({
 
   const costValue =
     cost.length > 0 ? cost.map((entry) => formatCurrencyAmount(entry, locale)).join(" + ") : null;
-  const creditValue = credit ? formatCurrencyAmount(credit.balance, locale) : null;
-  const outOfCredit = credit !== null && credit.balance.amount <= 0;
+  const creditValue = credit ? formatCreditLeft(credit.balance, locale) : null;
+  const outOfCredit = credit !== null && creditLeft(credit.balance).amount <= 0;
   // The minute clock can trail a read made this minute; that read is "just now".
   const checked = credit
     ? formatRelativeTimeLabel(credit.checkedAt, Math.max(now, Date.parse(credit.checkedAt)), m)

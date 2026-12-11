@@ -4,6 +4,7 @@ import {
   OrchestrationV2DomainEvent,
   OrchestrationV2StoredEvent,
   type OrchestrationV2PlanArtifact,
+  type OrchestrationV2ProviderThread,
   type OrchestrationV2Run,
   type OrchestrationV2Subagent,
   type OrchestrationV2ThreadProjection,
@@ -392,6 +393,35 @@ export const layer: Layer.Layer<
     );
 
     /** Retire rewound runs like CheckpointRollbackService; retain the reporting run and its lastRunOrdinal. */
+    // Agents such as Kilo report a session's running cost after each reply. Its growth counts
+    // against the provider's published credit balance until the balance is read again.
+    const lastReportedCost = new Map<string, number>();
+    const countProviderSpend = Effect.fnUntraced(function* (
+      providerInstanceId: ProviderInstanceId,
+      threadId: ThreadId,
+      providerThread: OrchestrationV2ProviderThread,
+    ) {
+      const cost = providerThread.contextUsage?.cost;
+      if (!cost || !(cost.amount >= 0)) return;
+      let previous = lastReportedCost.get(providerThread.id);
+      if (previous === undefined) {
+        const stored = yield* projections
+          .getThreadRecords(threadId, ["providerThreads"])
+          .pipe(Effect.orElseSucceed(() => undefined));
+        const storedCost = stored?.providerThreads.find((thread) => thread.id === providerThread.id)
+          ?.contextUsage?.cost;
+        previous = storedCost?.currency === cost.currency ? storedCost.amount : 0;
+      }
+      lastReportedCost.set(providerThread.id, cost.amount);
+      const spent = cost.amount - previous;
+      if (!(spent > 0)) return;
+      const instance = yield* instances.getInstance(providerInstanceId);
+      if (!instance?.snapshot.recordSpend) return;
+      yield* instance.snapshot
+        .recordSpend({ amount: spent, currency: cost.currency })
+        .pipe(Effect.ignoreCause({ log: true }), Effect.forkIn(scope, { startImmediately: true }));
+    });
+
     const rollBackRewoundRuns = Effect.fn("ProviderEventIngestor.rollBackRewoundRuns")(function* (
       input: ProviderEventIngestInput,
       rewind: {
@@ -537,6 +567,11 @@ export const layer: Layer.Layer<
               ];
             case "provider_thread.updated": {
               const threadId = input.event.providerThread.appThreadId ?? input.threadId;
+              yield* countProviderSpend(
+                input.providerInstanceId,
+                threadId,
+                input.event.providerThread,
+              );
               const updated = yield* makeDomainEvent(input, {
                 type: "provider-thread.updated",
                 threadId,

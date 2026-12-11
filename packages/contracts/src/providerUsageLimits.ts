@@ -56,6 +56,11 @@ export const ServerProviderUsageLimits = Schema.Struct({
       currency: TrimmedNonEmptyString,
       /** Whose credit it is, such as a team name. */
       label: Schema.optional(TrimmedNonEmptyString),
+      /**
+       * What this server's sessions reported spending since `amount` was read, so a running turn
+       * can show an estimate; the next read of the balance drops it.
+       */
+      spent: Schema.optional(Schema.Finite),
     }),
   ),
   credentialFingerprint: Schema.optional(TrimmedNonEmptyString),
