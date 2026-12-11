@@ -25,6 +25,10 @@ export function pierreTreeStyle(colorScheme: "light" | "dark"): CSSProperties {
     ["--trees-fg-override" as string]: "var(--contrast-foreground)",
     ["--trees-fg-muted-override" as string]: "var(--contrast-muted-foreground)",
     ["--trees-status-ignored-override" as string]: "var(--contrast-muted-foreground)",
+    ["--trees-status-modified-override" as string]: "var(--vcs-modified-foreground)",
+    ["--trees-status-added-override" as string]: "var(--diff-addition-foreground)",
+    ["--trees-status-untracked-override" as string]: "var(--diff-addition-foreground)",
+    ["--trees-status-deleted-override" as string]: "var(--diff-deletion-foreground)",
   };
 }
 

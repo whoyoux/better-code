@@ -41,6 +41,7 @@ import {
   trimAsciiWhitespace,
   type VcsCreateWorktreeInput,
   type VcsRef,
+  type VcsWorkingTreeFileStatus,
 } from "@better-code/contracts";
 import { splitsSurrogatePair } from "@better-code/shared/assistantCitations";
 import { createLegacyTextEncodingDetector } from "@better-code/shared/filePreview";
@@ -356,6 +357,27 @@ function indexEntriesByPath(stdout: string): Map<string, string> {
     entries.set(file, `${entries.get(file) ?? ""}${record}\0`);
   }
   return entries;
+}
+
+// A porcelain v2 record's change kind: `XY` holds the index then the worktree state.
+function porcelainStatus(record: string): VcsWorkingTreeFileStatus | null {
+  switch (record[0]) {
+    case "?":
+      return "untracked";
+    case "u":
+      return "conflicted";
+    case "2":
+      return record[2] === "C" ? "added" : "renamed";
+    case "1": {
+      const index = record[2];
+      const worktree = record[3];
+      if (index === "A") return "added";
+      if (index === "D" || worktree === "D") return "deleted";
+      return "modified";
+    }
+    default:
+      return null;
+  }
 }
 
 function parsePorcelainPath(record: string): string | null {
@@ -4182,6 +4204,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     let aheadOfDefaultCount = 0;
     let hasWorkingTreeChanges = false;
     const changedFilesWithoutNumstat = new Set<string>();
+    const statusByPath = new Map<string, VcsWorkingTreeFileStatus>();
     const untrackedRoots: string[] = [];
 
     const statusRecords = statusStdout.split("\0");
@@ -4218,15 +4241,20 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       if (line.length > 0 && !line.startsWith("#")) {
         hasWorkingTreeChanges = true;
         const pathValue = parsePorcelainPath(line);
+        const status = porcelainStatus(line);
         if (pathValue) {
           changedFilesWithoutNumstat.add(pathValue);
+          if (status) statusByPath.set(pathValue, status);
           if (line.startsWith("? ")) untrackedRoots.push(pathValue);
         }
         // A rename record is followed by its original path as a separate record. Listing it
         // keeps the deletion selectable when committing only some files.
         if (line.startsWith("2 ")) {
           const originalPath = statusRecords[++index];
-          if (originalPath) changedFilesWithoutNumstat.add(originalPath);
+          if (originalPath) {
+            changedFilesWithoutNumstat.add(originalPath);
+            if (status === "renamed") statusByPath.set(originalPath, "deleted");
+          }
         }
       }
     }
@@ -4297,12 +4325,22 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     const files = Array.from(fileStatMap.entries()).map(([filePath, stat]) => {
       insertions += stat.insertions;
       deletions += stat.deletions;
-      return { path: filePath, insertions: stat.insertions, deletions: stat.deletions };
+      return {
+        path: filePath,
+        insertions: stat.insertions,
+        deletions: stat.deletions,
+        status: statusByPath.get(filePath) ?? "modified",
+      };
     });
 
     for (const filePath of changedFilesWithoutNumstat) {
       if (fileStatMap.has(filePath)) continue;
-      files.push({ path: filePath, insertions: 0, deletions: 0 });
+      files.push({
+        path: filePath,
+        insertions: 0,
+        deletions: 0,
+        status: statusByPath.get(filePath) ?? "modified",
+      });
     }
     files.sort((a, b) => a.path.localeCompare(b.path));
 
