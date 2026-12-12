@@ -62,6 +62,7 @@ interface Seen {
 function fakeJira(
   answers: Record<string, (seen: Seen) => unknown>,
   stored: IssueTrackerCredential | null = STORED,
+  server = false,
 ) {
   const requests: Seen[] = [];
   const http = Layer.succeed(
@@ -103,13 +104,15 @@ function fakeJira(
     }),
   );
   // Every write this tracker declares is implemented; the type says so for the calls below.
-  const tracker = JiraIssueTracker.make.pipe(
+  const tracker = (server ? JiraIssueTracker.makeServer : JiraIssueTracker.make).pipe(
     Effect.map(
       (api) =>
         api as StandaloneIssueTrackerApi &
           Required<Pick<StandaloneIssueTrackerApi, "create" | "comment" | "update" | "setState">>,
     ),
-    Effect.provide(JiraApi.layer.pipe(Layer.provide(Layer.merge(http, host)))),
+    Effect.provide(
+      (server ? JiraApi.serverLayer : JiraApi.layer).pipe(Layer.provide(Layer.merge(http, host))),
+    ),
   );
   return { tracker, requests };
 }
@@ -523,4 +526,172 @@ describe("JiraIssueTracker", () => {
       expect(limited.retryAt).toBe(30_000);
     }),
   );
+});
+
+const SERVER_STORED: IssueTrackerCredential = {
+  token: "pat_stored",
+  fields: { site: "https://jira.acme.test/jira/secure/Dashboard.jspa" },
+};
+const serverUser = (name: string, displayName: string) => ({
+  name,
+  key: `JIRAUSER${name.length}`,
+  displayName,
+  emailAddress: `${name}@acme.test`,
+  avatarUrls: { "48x48": `https://jira.acme.test/avatar/${name}` },
+});
+const SERVER_TESS = serverUser("tess", "Tess");
+const serverTarget = { cwd: "/w/web", host: "jira-server", scope: "ENG" };
+
+describe("Jira Server / Data Center", () => {
+  it.effect("vets a personal access token against the site's own address", () =>
+    Effect.gen(function* () {
+      const { tracker, requests } = fakeJira(
+        {
+          "GET /jira/rest/api/2/myself": () => serverUser("jordan", "Jordan"),
+          "GET /jira/rest/api/2/project": () => [{ key: "ENG", name: "Engineering" }],
+        },
+        null,
+        true,
+      );
+      const api = yield* tracker;
+      expect(api.kind).toBe("jira-server");
+      const probe = yield* api.probeCredential({
+        token: "pat_new",
+        fields: { site: "jira.acme.test:8443/jira/browse/ENG-1" },
+      });
+      expect(probe).toEqual({
+        account: "Jordan",
+        workspace: "jira.acme.test:8443",
+        scopes: [{ key: "ENG", name: "Engineering" }],
+      });
+      expect(requests.map((request) => request.url)).toEqual([
+        "https://jira.acme.test:8443",
+        "https://jira.acme.test:8443",
+      ]);
+      expect(requests[0]?.authorization).toBe("Bearer pat_new");
+
+      const refused = yield* api
+        .probeCredential({ token: "t", fields: { site: "http://jira.acme.test" } })
+        .pipe(Effect.flip);
+      expect(refused.reason).toBe("unauthenticated");
+      expect(refused.tracker).toBe("jira-server");
+    }),
+  );
+
+  it.effect("pages a project's issues by offset and links them under the context path", () =>
+    Effect.gen(function* () {
+      const { tracker, requests } = fakeJira(
+        {
+          "POST /jira/rest/api/2/search": () => ({
+            startAt: 30,
+            total: 61,
+            issues: [issue("ENG-7", { reporter: serverUser("jordan", "Jordan") })],
+          }),
+        },
+        SERVER_STORED,
+        true,
+      );
+      const api = yield* tracker;
+      const page = yield* api.listIssues({ ...listInput, ...serverTarget, cursor: "30" });
+      expect(requests[0]?.body).toMatchObject({ startAt: 30, maxResults: 30 });
+      expect(JSON.stringify(requests[0]?.body)).toContain('project = \\"ENG\\"');
+      expect(page.items[0]).toMatchObject({
+        key: "ENG-7",
+        url: "https://jira.acme.test/jira/browse/ENG-7",
+        author: { login: "Jordan" },
+      });
+      expect(page.nextCursor).toBe("31");
+    }),
+  );
+
+  it.effect("reads wiki markup as markdown", () =>
+    Effect.gen(function* () {
+      const { tracker } = fakeJira(
+        {
+          "GET /jira/rest/api/2/issue/ENG-7": () =>
+            issue("ENG-7", { description: "h2. Why\n*Broken* on {{main}}" }, { transitions: [] }),
+          "GET /jira/rest/api/2/issue/ENG-7/comment": () => ({
+            total: 1,
+            comments: [
+              {
+                id: "9",
+                author: SERVER_TESS,
+                body: "Fixed in [PR|https://git.test/1]",
+                created: "2026-07-03T10:00:00.000+0000",
+              },
+            ],
+          }),
+          "GET /jira/rest/api/2/mypermissions": () => ({ permissions: {} }),
+          "GET /jira/rest/api/2/myself": () => SERVER_TESS,
+        },
+        SERVER_STORED,
+        true,
+      );
+      const api = yield* tracker;
+      const detail = yield* api.getIssue({ ...serverTarget, key: "ENG-7" });
+      expect(detail.body).toBe("## Why\n**Broken** on `main`");
+      expect(detail.comments[0]).toMatchObject({
+        body: "Fixed in [PR](https://git.test/1)",
+        author: { login: "Tess" },
+        url: "https://jira.acme.test/jira/browse/ENG-7?focusedCommentId=9",
+      });
+    }),
+  );
+
+  it.effect("files an issue in wiki markup and assigns a person by username", () =>
+    Effect.gen(function* () {
+      const { tracker, requests } = fakeJira(
+        {
+          "GET /jira/rest/api/2/issue/createmeta/ENG/issuetypes": () => ({
+            values: [
+              { id: "5", name: "Sub-task", subtask: true },
+              { id: "3", name: "Task", subtask: false },
+            ],
+          }),
+          "GET /jira/rest/api/2/user/assignable/search": () => [SERVER_TESS],
+          "POST /jira/rest/api/2/issue": () => ({ key: "ENG-8" }),
+        },
+        SERVER_STORED,
+        true,
+      );
+      const api = yield* tracker;
+      const created = yield* api.create({
+        ...serverTarget,
+        title: "Flaky login",
+        body: "Fails **often**",
+        labels: ["auth"],
+        assignees: ["Tess"],
+      });
+      expect(created).toEqual({
+        key: "ENG-8",
+        displayKey: "ENG-8",
+        url: "https://jira.acme.test/jira/browse/ENG-8",
+      });
+      const filed = requests.find((request) => request.path === "/jira/rest/api/2/issue");
+      expect(filed?.body).toEqual({
+        fields: {
+          project: { key: "ENG" },
+          issuetype: { id: "3" },
+          summary: "Flaky login",
+          description: "Fails *often*",
+          labels: ["auth"],
+          assignee: { name: "tess" },
+        },
+      });
+    }),
+  );
+
+  it("recognizes an issue link on a self-hosted site, context path included", () => {
+    expect(
+      JiraIssueTracker.parseJiraServerIssueUrl(
+        new URL("https://jira.acme.test/jira/browse/ENG-12"),
+      ),
+    ).toEqual({ host: "jira-server", workspace: "jira.acme.test", scope: "ENG", key: "ENG-12" });
+    expect(
+      JiraIssueTracker.parseJiraServerIssueUrl(new URL("https://acme.atlassian.net/browse/ENG-1")),
+    ).toBeNull();
+    expect(
+      JiraIssueTracker.parseJiraServerIssueUrl(new URL("http://jira.acme.test/browse/ENG-1")),
+    ).toBeNull();
+  });
 });
