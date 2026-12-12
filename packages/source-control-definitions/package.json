@@ -14,6 +14,7 @@
   "dependencies": {
     "@better-code/source-control-azure-devops": "workspace:*",
     "@better-code/source-control-bitbucket": "workspace:*",
+    "@better-code/source-control-bitbucket-server": "workspace:*",
     "@better-code/source-control-core": "workspace:*",
     "@better-code/source-control-cursor-origin": "workspace:*",
     "@better-code/source-control-forgejo": "workspace:*",

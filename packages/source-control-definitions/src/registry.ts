@@ -1,5 +1,6 @@
 import * as AzureDevOps from "@better-code/source-control-azure-devops/shared/definition";
 import * as Bitbucket from "@better-code/source-control-bitbucket/shared/definition";
+import * as BitbucketServer from "@better-code/source-control-bitbucket-server/shared/definition";
 import { makeSourceControlDefinitionRegistry } from "@better-code/source-control-core/shared/definition";
 import * as CursorOrigin from "@better-code/source-control-cursor-origin/shared/definition";
 import * as Forgejo from "@better-code/source-control-forgejo/shared/definition";
@@ -25,6 +26,7 @@ export const builtInSourceControlDefinitions = makeSourceControlDefinitionRegist
     TanStackSource.definition,
     Forgejo.definition,
     Bitbucket.definition,
+    BitbucketServer.definition,
     AzureDevOps.definition,
   ],
   {
@@ -34,6 +36,7 @@ export const builtInSourceControlDefinitions = makeSourceControlDefinitionRegist
       CursorOrigin.definition.kind,
       AzureDevOps.definition.kind,
       GitLab.definition.kind,
+      BitbucketServer.definition.kind,
     ],
     recognizeRemotesIn: [
       GitCafe.definition.kind,
@@ -43,6 +46,8 @@ export const builtInSourceControlDefinitions = makeSourceControlDefinitionRegist
       GitHub.definition.kind,
       GitLab.definition.kind,
       AzureDevOps.definition.kind,
+      // Before Bitbucket, which also claims self-hosted names but speaks only Cloud's API.
+      BitbucketServer.definition.kind,
       Bitbucket.definition.kind,
     ],
   },
