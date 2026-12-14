@@ -21,7 +21,7 @@ import {
   type ResetCreditChoice,
 } from "@better-code/shared/usageLimits";
 import { GaugeIcon, TrendingDownIcon, TrendingUpIcon } from "lucide-react";
-import { formatCurrencyAmount } from "@better-code/shared/usageFormat";
+import { formatCreditLeft } from "@better-code/shared/usageFormat";
 import { msg, T, useGT, useLocale, useMessages } from "gt-react";
 import { Fragment, useLayoutEffect, useState } from "react";
 
@@ -265,7 +265,7 @@ export function CreditBalance({
 }) {
   const gt = useGT();
   const locale = useLocale();
-  const value = formatCurrencyAmount(balance, locale);
+  const value = formatCreditLeft(balance, locale);
   if (prominent) {
     return (
       <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">

@@ -19981,5 +19981,7 @@
   "6d7f7e9d1c304fbf": "Review-Leitfaden fehlgeschlagen",
   "3c0251c48f1b09b1": "Leitfaden öffnen",
   "f105ebba00bd4f07": "Review-Leitfaden konnte nicht gestartet werden",
+  "6c669db54fd8a5cd": "Die Adresse deines Bitbucket Server oder Data Center, mit Kontextpfad, falls vorhanden.",
+  "18f770b7d35ee623": "Ein persönliches HTTP-Zugriffstoken aus deinem Bitbucket-Profil. Lesezugriff auf das Repository reicht zum Ansehen von Pull Requests; Schreibzugriff erlaubt auch Mergen, Ablehnen und Kommentieren.",
   "af161f50dfe63d57": [["option"], ": ", ["value"]]
 }
