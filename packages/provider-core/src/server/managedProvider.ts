@@ -618,6 +618,29 @@ export const makeManagedServerProvider = Effect.fn("makeManagedServerProvider")(
     );
   });
 
+  const recordSpend = Effect.fn("ManagedServerProvider.recordSpend")(function* (cost: {
+    readonly amount: number;
+    readonly currency: string;
+  }) {
+    if (!(cost.amount > 0)) return;
+    const next = yield* Ref.modify(snapshotStateRef, (state) => {
+      const limits = state.snapshot.usageLimits;
+      const balance = limits?.balance;
+      if (!limits || !balance || balance.currency !== cost.currency || !state.published) {
+        return [null, state] as const;
+      }
+      const snapshot: ServerProvider = {
+        ...state.snapshot,
+        usageLimits: {
+          ...limits,
+          balance: { ...balance, spent: (balance.spent ?? 0) + cost.amount },
+        },
+      };
+      return [snapshot, { ...state, snapshot }] as const;
+    });
+    if (next !== null) yield* PubSub.publish(changesPubSub, next);
+  });
+
   const needsUsageRecovery = (snapshot: ServerProvider) =>
     input.recoverUsageOnInterval === true &&
     snapshot.installed &&
@@ -755,6 +778,7 @@ export const makeManagedServerProvider = Effect.fn("makeManagedServerProvider")(
       .resolveMaintenance({ fresh: true })
       .pipe(Effect.andThen(refreshSnapshot), Effect.tapError(Effect.logError), Effect.orDie),
     applyUsageLimits,
+    recordSpend,
     refreshUsage: () => refreshUsage(),
     get streamChanges() {
       return Stream.fromPubSub(changesPubSub);

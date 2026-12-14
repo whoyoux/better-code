@@ -47,6 +47,9 @@ import {
 import { buildFileTreePathUpdates, shouldRebuildFileTree } from "./fileTreePathReconciliation";
 import { loadFileAncestors } from "./loadFileAncestors";
 import { useDirectoryEntries } from "./useDirectoryEntries";
+import { fileTreeGitStatus } from "./fileTreeGitStatus";
+import { useEnvironmentQuery } from "~/state/query";
+import { vcsEnvironment } from "~/state/vcs";
 import { useFileDownload } from "./useFileDownload";
 import { useProjectPathSearch } from "~/state/queries";
 import type { FileTabMode } from "~/rightPanelStore";
@@ -486,17 +489,22 @@ export default function FileBrowserPanel({
     loadExpanded();
     return model.subscribe(loadExpanded);
   }, [directoryEntries, directoryPaths, expansionRoot, load, model, pendingExpandedPaths]);
-  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- pushes ignored-file status into the imperative Pierre tree model
+  const gitStatusQuery = useEnvironmentQuery(
+    hostFolder ? null : vcsEnvironment.status({ environmentId, input: { cwd } }),
+  );
+  const workingTree = gitStatusQuery.data?.workingTree;
+  // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- pushes ignored and changed-file status into the imperative Pierre tree model
   useEffect(() => {
-    model.setGitStatus(
-      entries
+    model.setGitStatus([
+      ...entries
         .filter((entry) => entry.ignored)
         .map((entry) => ({
           path: treePath(entry),
-          status: "ignored",
+          status: "ignored" as const,
         })),
-    );
-  }, [entries, model]);
+      ...fileTreeGitStatus(cwd, workingTree, treePaths),
+    ]);
+  }, [cwd, entries, model, treePaths, workingTree]);
   // oxlint-disable-next-line bettercode/no-unreasoned-state-sync -- loads the selected file's ancestor directories and aborts on cleanup
   useEffect(() => {
     if (!selectedPath) return;

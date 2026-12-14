@@ -19970,5 +19970,7 @@
   "8a7fde7c3ead39fc": "Guía de revisión lista",
   "6d7f7e9d1c304fbf": "Falló la guía de revisión",
   "3c0251c48f1b09b1": "Abrir guía",
-  "f105ebba00bd4f07": "No se pudo iniciar una guía de revisión"
+  "f105ebba00bd4f07": "No se pudo iniciar una guía de revisión",
+  "6c669db54fd8a5cd": "La dirección de tu Bitbucket Server o Data Center, con su ruta de contexto si la tiene.",
+  "18f770b7d35ee623": "Un token de acceso HTTP personal de tu perfil de Bitbucket. Con lectura del repositorio basta para ver pull requests; la escritura también permite fusionar, rechazar y comentar."
 }

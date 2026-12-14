@@ -3,6 +3,8 @@ import { describe, expect, it, vi } from "vite-plus/test";
 import type { UsageSource } from "@better-code/contracts";
 
 import {
+  creditLeft,
+  formatCreditLeft,
   formatCurrencyAmount,
   formatDateTimeShort,
   formatHourShort,
@@ -280,5 +282,22 @@ describe("formatCurrencyAmount", () => {
     expect(formatCurrencyAmount({ amount: 0.0123, currency: "USD" })).toBe("$0.0123");
     expect(formatCurrencyAmount({ amount: 12.5, currency: "USD" })).toBe("$12.50");
     expect(formatCurrencyAmount({ amount: 3, currency: "credits" })).toBe("3.00 credits");
+  });
+});
+
+describe("creditLeft", () => {
+  it("subtracts reported spend and marks the result as an estimate", () => {
+    expect(creditLeft({ amount: 10, currency: "USD" })).toEqual({
+      amount: 10,
+      currency: "USD",
+      estimated: false,
+    });
+    expect(creditLeft({ amount: 10, currency: "USD", spent: 0.75 })).toEqual({
+      amount: 9.25,
+      currency: "USD",
+      estimated: true,
+    });
+    expect(formatCreditLeft({ amount: 10, currency: "USD", spent: 0.75 }, "en-US")).toBe("≈ $9.25");
+    expect(formatCreditLeft({ amount: 10, currency: "USD", spent: 0 }, "en-US")).toBe("$10.00");
   });
 });

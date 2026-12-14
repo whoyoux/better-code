@@ -294,6 +294,9 @@ describe("sourceControlClients.recognizeRemote", () => {
     expect(kindOfRemote("https://gitlab.github.example/o/r")).toBe("github");
     expect(kindOfRemote("https://bitbucket.gitlab.example/o/r")).toBe("gitlab");
     expect(kindOfRemote("https://bitbucket.visualstudio.com/p/_git/r")).toBe("azure-devops");
+    expect(kindOfRemote("git@bitbucket.org:acme/web.git")).toBe("bitbucket");
+    expect(kindOfRemote("https://bitbucket.acme.example/scm/eng/web.git")).toBe("bitbucket-server");
+    expect(kindOfRemote("ssh://git@git.acme.example:7999/eng/web.git")).toBe("bitbucket-server");
     expect(kindOfRemote("git@git.cafe:whoyoux/better-code.git")).toBe("gitcafe");
     expect(kindOfRemote("https://origin.cursor.com/acme/web.git")).toBe("cursor-origin");
     expect(kindOfRemote("https://source.tanstack.com/@TanStack/router.git")).toBe(

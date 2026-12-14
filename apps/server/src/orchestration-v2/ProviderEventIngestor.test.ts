@@ -33,6 +33,7 @@ import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
+import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlError from "effect/sql/SqlError";
@@ -349,6 +350,103 @@ it.effect("takes a hub's reset for an unreset usage_limit, then refreshes the sn
           }),
       }),
     );
+  }),
+);
+
+it.effect("counts the growth of a session's reported cost against the provider's balance", () =>
+  Effect.gen(function* () {
+    const spends = yield* Queue.unbounded<{ readonly amount: number; readonly currency: string }>();
+    const adapter = yield* ProviderAdapter.ProviderAdapterV2.pipe(
+      Effect.provide(
+        Layer.mock(ProviderAdapter.ProviderAdapterV2)({
+          instanceId: modelSelection.instanceId,
+          driver: CODEX_DRIVER,
+        }),
+      ),
+    );
+    const instance: ProviderInstance = {
+      instanceId: modelSelection.instanceId,
+      driverKind: CODEX_DRIVER,
+      continuationIdentity: { driverKind: CODEX_DRIVER, continuationKey: "default" },
+      enabled: true,
+      displayName: undefined,
+      orchestrationAdapter: adapter,
+      textGeneration: {
+        generateBranchName: () => Effect.die("unused"),
+        generateCommitMessage: () => Effect.die("unused"),
+        generatePrContent: () => Effect.die("unused"),
+        generateThreadTitle: () => Effect.die("unused"),
+        generateReviewGuide: () => Effect.die("unused"),
+        generateTranscriptionPostProcessing: () => Effect.die("unused"),
+      },
+      snapshot: {
+        recordSpend: (cost) => Queue.offer(spends, cost).pipe(Effect.asVoid),
+        getSnapshot: Effect.die("unused"),
+        refresh: Effect.die("unused"),
+        resolveMaintenance: () => Effect.die("unused"),
+        applyUsageLimits: () => Effect.die("unused"),
+        streamChanges: Stream.empty,
+      },
+    };
+    const instances = Layer.mock(ProviderInstanceRegistry.ProviderInstanceRegistry)({
+      getInstance: (id) => Effect.succeed(id === instance.instanceId ? instance : undefined),
+    });
+    yield* Effect.gen(function* () {
+      const now = yield* DateTime.now;
+      const eventSink = yield* EventSink.EventSinkV2;
+      const ingestor = yield* ProviderEventIngestor.ProviderEventIngestorV2;
+      const idAllocator = yield* IdAllocator.IdAllocatorV2;
+      const threadEvent = yield* threadCreatedEvent(now);
+      yield* eventSink.write({ events: [threadEvent] });
+      const providerSessionId = yield* idAllocator.allocate.providerSession({
+        providerInstanceId: instance.instanceId,
+        threadId: threadEvent.threadId,
+      });
+      const providerThread: OrchestrationV2ProviderThread = {
+        id: idAllocator.derive.providerThread({ driver: CODEX_DRIVER, nativeThreadId: "costly" }),
+        driver: CODEX_DRIVER,
+        providerInstanceId: instance.instanceId,
+        providerSessionId,
+        appThreadId: threadEvent.threadId,
+        ownerNodeId: null,
+        nativeThreadRef: { driver: CODEX_DRIVER, nativeId: "costly", strength: "strong" },
+        nativeConversationHeadRef: null,
+        status: "idle",
+        firstRunOrdinal: null,
+        lastRunOrdinal: null,
+        handoffIds: [],
+        forkedFrom: null,
+        createdAt: now,
+        updatedAt: now,
+      };
+      const reportCost = (amount: number) =>
+        ingestor.ingestNormalized({
+          providerSessionId,
+          providerInstanceId: instance.instanceId,
+          threadId: threadEvent.threadId,
+          event: {
+            type: "provider_thread.updated",
+            driver: CODEX_DRIVER,
+            providerThread: {
+              ...providerThread,
+              contextUsage: { usedTokens: 1_000, cost: { amount, currency: "USD" } },
+            },
+          },
+        });
+
+      yield* reportCost(0.1);
+      assert.deepEqual(yield* Queue.take(spends), { amount: 0.1, currency: "USD" });
+      yield* reportCost(0.25);
+      const second = yield* Queue.take(spends);
+      assert.equal(second.currency, "USD");
+      assert.closeTo(second.amount, 0.15, 1e-9);
+      // An unchanged report spends nothing more; the next growth is counted again.
+      yield* reportCost(0.25);
+      yield* reportCost(0.4);
+      const third = yield* Queue.take(spends);
+      assert.closeTo(third.amount, 0.15, 1e-9);
+      assert.equal(yield* Queue.size(spends), 0);
+    }).pipe(Effect.provide(makeLayerTest(layerTestEventSink, instances)));
   }),
 );
 
