@@ -36,4 +36,9 @@ export interface ManagedServerProvider {
    * untouched unless it sets `needsUsageAccess`.
    */
   readonly applyUsageLimits: (update: ProviderUsageLimitsReport) => Effect.Effect<void>;
+  /** Count a session's reported spend against the published credit balance until it is read again. */
+  readonly recordSpend?: (cost: {
+    readonly amount: number;
+    readonly currency: string;
+  }) => Effect.Effect<void>;
 }
