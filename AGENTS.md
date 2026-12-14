@@ -12,6 +12,11 @@ Better Code is local only: it has no accounts, no cloud services, no remote acce
 
 These are good defaults, not hard rules. The developer's preferences override anything here.
 
+## Syncing from T3 Code
+
+- Treat Better Code as the source of truth. Preserve its features and fixes even when upstream has no equivalent. If an upstream change conflicts with Better Code behavior, keep the Better Code behavior and adapt the compatible parts of the upstream change.
+- Review each upstream commit before importing it. Skip the entire commit if it adds analytics, telemetry, data collection, or a new way to send or persist data.
+
 ## Terminology
 
 - **you** = the agent reading this file. **we / us / maintainers** = the people building Better Code. **user** = person driving coding agents in Better Code. **agent** = coding agent running inside Better Code.
