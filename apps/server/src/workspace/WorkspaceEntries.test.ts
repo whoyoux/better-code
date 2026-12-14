@@ -648,6 +648,24 @@ it.layer(layerTest, { excludeTestServices: true })("WorkspaceEntries", (it) => {
       }),
     );
 
+    it.effect("excludes the .git file of a linked worktree or submodule", () =>
+      Effect.gen(function* () {
+        const cwd = yield* makeTempDir({ prefix: "t3code-workspace-gitfile-" });
+        const gitDirs = yield* makeTempDir({ prefix: "t3code-workspace-gitdirs-" });
+        yield* git(cwd, ["init", `--separate-git-dir=${gitDirs}/root`]);
+        yield* git(cwd, ["init", `--separate-git-dir=${gitDirs}/sub`, "vendor/sub"]);
+        yield* writeTextFile(cwd, ".gitmodules", "");
+        yield* writeTextFile(cwd, "vendor/sub/lib.ts", "export {};");
+
+        const result = yield* searchWorkspaceEntries({ cwd, query: "git", limit: 100 });
+        const paths = result.entries.map((entry) => entry.path);
+
+        expect(paths).toContain(".gitmodules");
+        expect(paths).not.toContain(".git");
+        expect(paths).not.toContain("vendor/sub/.git");
+      }),
+    );
+
     it.effect("indexes symlinked files and directories inside the workspace", () =>
       Effect.gen(function* () {
         if ((yield* HostProcess.Platform) === "win32") return;
@@ -1355,6 +1373,22 @@ it.layer(layerTest, { excludeTestServices: true })("WorkspaceEntries", (it) => {
         const encoded = yield* encodeProjectListEntriesResult(listed);
 
         expect(encoded.entries.map((entry) => entry.path)).toEqual(["dir /notes "]);
+      }),
+    );
+
+    it.effect("orders directories with numeric-aware names", () =>
+      Effect.gen(function* () {
+        const workspaceEntries = yield* WorkspaceEntries.WorkspaceEntries;
+        const cwd = yield* makeTempDir({ prefix: "t3code-workspace-browse-order-" });
+        yield* writeTextFile(cwd, "item10/a.txt", "");
+        yield* writeTextFile(cwd, "item2/a.txt", "");
+        yield* writeTextFile(cwd, "item1/a.txt", "");
+
+        const result = yield* workspaceEntries.browse({
+          partialPath: yield* appendSeparator(cwd),
+        });
+
+        expect(result.entries.map((entry) => entry.name)).toEqual(["item1", "item2", "item10"]);
       }),
     );
 

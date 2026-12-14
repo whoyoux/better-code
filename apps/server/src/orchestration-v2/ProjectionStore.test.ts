@@ -857,6 +857,12 @@ it.effect("idle compaction filters keep the latest run, live work and the newest
         turnItemNodeIds: [nodeId],
       })
       .pipe(Effect.withTracer(byId.tracer));
+    yield* store
+      .getThreadRecords(threadId, ["subagents"], {
+        subagentRunIds: [found.runs[0]!.id],
+        subagentStatuses: ["idle", "pending", "running", "waiting"],
+      })
+      .pipe(Effect.withTracer(byId.tracer));
     for (const [table, index] of [
       ...[
         "runs",
@@ -868,6 +874,7 @@ it.effect("idle compaction filters keep the latest run, live work and the newest
         "checkpoints",
       ].map((name) => [name, `sqlite_autoindex_orchestration_v2_projection_${name}_1`] as const),
       ["subagents", "orchestration_v2_projection_subagents_child_thread_idx"],
+      ["subagents", "orchestration_v2_projection_subagents_settled_idx (thread_id=? AND status=?)"],
       ["turn_items", "orchestration_v2_projection_turn_items_node_ordinal_idx"],
     ] as const) {
       const plans = yield* Effect.forEach(
@@ -3495,6 +3502,20 @@ it.effect("SQL shells read a subagent family and a worktree's threads", () =>
     assert.sameMembers([...(yield* family(id("root")))], tree);
     assert.sameMembers([...(yield* family(id("grandchild")))], tree);
     assert.deepEqual([...(yield* family(id("missing")))], []);
+
+    const discovery = yield* store.getPullRequestSnapshot({});
+    const sweep = yield* store.getPullRequestSnapshot({
+      excludeSubagents: true,
+      unsettledOnly: true,
+    });
+    assert.deepEqual(
+      sweep.threads,
+      discovery.threads.filter((thread) => thread.lineage.relationshipToParent !== "subagent"),
+    );
+    const child = discovery.threads.find((thread) => thread.id === id("child"));
+    assert.isDefined(child);
+    const direct = yield* store.getPullRequestSnapshot({ threadId: id("child") });
+    assert.deepEqual(direct.threads, [child]);
 
     // Includes another root's idle child on the same path, which a shell may leave out, under any
     // spelling of that path. POSIX paths keep their case.

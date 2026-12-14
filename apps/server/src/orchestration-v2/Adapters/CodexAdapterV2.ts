@@ -73,6 +73,7 @@ import { parseSemver } from "@better-code/shared/semver";
 import { quoteGitPatchPath } from "@better-code/shared/gitPatchPath";
 import { resolveSpawnCommand } from "@better-code/shared/shell";
 import { mcpToolResultOutput } from "@better-code/shared/toolOutput";
+import { terminalOutputPlainText } from "@better-code/shared/terminalOutput";
 import { oauthCallbackUrl } from "@better-code/shared/oauthCallback";
 import type {
   ChatAttachment,
@@ -5815,7 +5816,7 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
             const entryText = (kind: string) =>
               payload.run.entries
                 .filter((entry) => entry.kind === kind)
-                .map((entry) => entry.text.trim())
+                .map((entry) => terminalOutputPlainText(entry.text).trim())
                 .filter(Boolean)
                 .join("\n");
             const source = payload.run.source === undefined ? "" : ` (${payload.run.source})`;

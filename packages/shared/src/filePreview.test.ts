@@ -55,6 +55,9 @@ describe("workspace file previews", () => {
   it("previews a TypeScript file the OS labels as MPEG transport stream as text", () => {
     expect(filePreviewKind({ name: "clamp.ts", mimeType: "video/mp2t" })).toBe("text");
   });
+  it("previews shell startup files as text", () => {
+    expect(filePreviewKind({ name: "config/.bash_profile" })).toBe("text");
+  });
   it("previews a CommonJS TypeScript file that Linux labels application/typescript as text", () => {
     expect(filePreviewKind({ name: "config.cts", mimeType: "application/typescript" })).toBe(
       "text",
@@ -255,6 +258,14 @@ describe("attachment preview classification", () => {
     expect(decodeFilePreviewText(cp949).text).toBe("배정번호,건조 1존 OP\n102410,75.6648\n");
     expect(decodeFilePreviewText(cp949.subarray(4, 21)).text).toBe("번호,건조 1존 OP\n");
     expect(decodeFilePreviewText(cp949.subarray(0, 8)).text).toBe("배정번호");
+    // Common Korean words whose syllables alone must not read as Chinese.
+    for (const [text, bytes] of [
+      ["안녕하세요", [0xbe, 0xc8, 0xb3, 0xe7, 0xc7, 0xcf, 0xbc, 0xbc, 0xbf, 0xe4]],
+      ["괜찮습니다", [0xb1, 0xa6, 0xc2, 0xfa, 0xbd, 0xc0, 0xb4, 0xcf, 0xb4, 0xd9]],
+      ["쉽습니다", [0xbd, 0xb1, 0xbd, 0xc0, 0xb4, 0xcf, 0xb4, 0xd9]],
+    ] as const) {
+      expect(decodeFilePreviewText(new Uint8Array(bytes)).text).toBe(text);
+    }
   });
   it("still prefers UTF-8 when the bytes are valid UTF-8", () => {
     expect(decodeFilePreviewText(new TextEncoder().encode("// 中文注释\n")).text).toBe(

@@ -5998,7 +5998,7 @@ describe("CodexAdapterV2 post-settle continuation", () => {
                   startedAt: 1782622440,
                   completedAt: 1782622440,
                   durationMs: 16,
-                  entries: [{ kind: "warning", text: "Test hook warning" }],
+                  entries: [{ kind: "warning", text: "\u001b[33mTest hook warning\u001b[0m" }],
                 },
               },
             },
@@ -6036,6 +6036,7 @@ describe("CodexAdapterV2 post-settle continuation", () => {
         notices.some((notice) => notice.includes("Test hook warning")),
         `expected a notice carrying the hook warning, got ${JSON.stringify(notices)}`,
       );
+      assert.isFalse(notices.some((notice) => notice.includes("\u001b")));
       assert.equal(harness.terminalEvents()[0]?.status, "completed");
     }).pipe(
       Effect.scoped,

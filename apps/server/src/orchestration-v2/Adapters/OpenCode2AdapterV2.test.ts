@@ -3382,7 +3382,7 @@ it.layer(McpProviderSessions.layer)("OpenCode2 adapter", (it) => {
     }),
   );
 
-  it.effect("answers an optional multiselect with none and keeps a minimum choice required", () =>
+  it.effect("answers an optional multiselect with none and keeps the required minimum", () =>
     Effect.gen(function* () {
       const formID = "frm_0eb79ab35001fkvFECSh3wYNVE";
       const { runtime, thread } = yield* resumed([
@@ -3408,8 +3408,11 @@ it.layer(McpProviderSessions.layer)("OpenCode2 adapter", (it) => {
                 key: "targets",
                 type: "multiselect",
                 title: "Targets",
-                minItems: 1,
-                options: [{ value: "web", label: "Web" }],
+                minItems: 2,
+                options: [
+                  { value: "web", label: "Web" },
+                  { value: "desktop", label: "Desktop" },
+                ],
               },
             ],
           },
@@ -3417,7 +3420,7 @@ it.layer(McpProviderSessions.layer)("OpenCode2 adapter", (it) => {
         out("session.form.reply", {
           sessionID: SESSION,
           formID,
-          answer: { extras: [], targets: ["web"] },
+          answer: { extras: [], targets: ["web", "desktop"] },
         }),
         reply("session.form.reply", null),
         event("session.execution.succeeded", { sessionID: SESSION }),
@@ -3435,17 +3438,17 @@ it.layer(McpProviderSessions.layer)("OpenCode2 adapter", (it) => {
           : [],
       );
       assert.deepEqual(
-        questions.map((question) => [question.id, question.required]),
+        questions.map((question) => [question.id, question.required, question.minSelections]),
         [
-          ["extras", undefined],
-          ["targets", true],
+          ["extras", undefined, undefined],
+          ["targets", true, 2],
         ],
       );
       const request = events.find((event) => event.type === "runtime_request.updated");
       const terminal = yield* terminalOf(runtime).pipe(Effect.forkScoped);
       yield* runtime.respondToRuntimeRequest({
         requestId: request!.runtimeRequest.id,
-        answers: { extras: [], targets: ["web"] },
+        answers: { extras: [], targets: ["web", "desktop"] },
       });
       assert.equal((yield* Fiber.join(terminal))?.status, "completed");
     }).pipe(Effect.scoped),

@@ -26,3 +26,12 @@ it("matches dotted capital I without changing source offsets", () => {
   ]);
   expect(findThreadSearchOccurrences("Istanbul istanbul", "İSTANBUL")).toEqual([0, 9]);
 });
+
+it("reuses a query across rows and recompiles when it changes", () => {
+  expect(findThreadSearchOccurrences("xx use client and use  client", "use client")).toEqual([
+    3, 18,
+  ]);
+  expect(findThreadSearchOccurrences("use client", "use client")).toEqual([0]);
+  expect(findThreadSearchOccurrences("use client", "client")).toEqual([4]);
+  expect(findThreadSearchOccurrences("use server", "use client")).toEqual([]);
+});
