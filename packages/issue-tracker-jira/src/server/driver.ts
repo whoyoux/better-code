@@ -10,3 +10,8 @@ import * as JiraIssueTracker from "./JiraIssueTracker.ts";
 export const make = JiraIssueTracker.make.pipe(
   Effect.provideServiceEffect(JiraApi.JiraApi, JiraApi.make),
 );
+
+/** The same tracker for a self-hosted Jira Server or Data Center, signed with a personal access token. */
+export const makeServer = JiraIssueTracker.makeServer.pipe(
+  Effect.provideServiceEffect(JiraApi.JiraApi, JiraApi.makeServer),
+);
