@@ -21,6 +21,7 @@ Open files from agent file links, the file picker, or the Diff pane to read or e
 
 - Supports syntax-highlighted code/JSON, rendered and raw views for Markdown, HTML, CSV, and TSV, PDF previews, and ZIP browsing up to 50 MB.
 - Files outside the workspace open read-only.
+- The Files tree colors uncommitted changes as Git sees them: changed files orange, new and untracked files green, renamed files with an R. Folders holding changes show a dot. Deleted files have no row; find them in the Diff pane.
 
 ## Inline review comments
 
