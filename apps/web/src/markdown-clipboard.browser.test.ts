@@ -64,10 +64,10 @@ describe("restoring pasted Markdown links", () => {
     {
       case: "bare web addresses that URL normalization rewrites",
       plain:
-        "See https://github.com/whoyoux/better-code, https://de.wikipedia.org/wiki/Straße, https://Better.CODES/docs, https://github.com/whoyoux/better-code:443/docs, http://bettercode.invalid:80/docs, https://github.com/whoyoux/better-code?q=1, and https://github.com/whoyoux/better-code#top.",
-      html: '<p>See <a href="https://github.com/whoyoux/better-code">https://github.com/whoyoux/better-code</a>, <a href="https://de.wikipedia.org/wiki/Stra%C3%9Fe">https://de.wikipedia.org/wiki/Straße</a>, <a href="https://github.com/whoyoux/better-code/tree/main/docs/user">https://Better.CODES/docs</a>, <a href="https://github.com/whoyoux/better-code/tree/main/docs/user">https://github.com/whoyoux/better-code:443/docs</a>, <a href="http://bettercode.invalid/docs">http://bettercode.invalid:80/docs</a>, <a href="https://github.com/whoyoux/better-code?q=1">https://github.com/whoyoux/better-code?q=1</a>, and <a href="https://github.com/whoyoux/better-code#top">https://github.com/whoyoux/better-code#top</a>.</p>',
+        "See https://github.com/whoyoux/better-code, https://de.wikipedia.org/wiki/Straße, https://Example.ORG/docs, https://example.org:443/docs, http://bettercode.invalid:80/docs, https://github.com/whoyoux/better-code?q=1, and https://github.com/whoyoux/better-code#top.",
+      html: '<p>See <a href="https://github.com/whoyoux/better-code">https://github.com/whoyoux/better-code</a>, <a href="https://de.wikipedia.org/wiki/Stra%C3%9Fe">https://de.wikipedia.org/wiki/Straße</a>, <a href="https://example.org/docs">https://Example.ORG/docs</a>, <a href="https://example.org/docs">https://example.org:443/docs</a>, <a href="http://bettercode.invalid/docs">http://bettercode.invalid:80/docs</a>, <a href="https://github.com/whoyoux/better-code?q=1">https://github.com/whoyoux/better-code?q=1</a>, and <a href="https://github.com/whoyoux/better-code#top">https://github.com/whoyoux/better-code#top</a>.</p>',
       expected:
-        "See https://github.com/whoyoux/better-code, https://de.wikipedia.org/wiki/Straße, https://Better.CODES/docs, https://github.com/whoyoux/better-code:443/docs, http://bettercode.invalid:80/docs, https://github.com/whoyoux/better-code?q=1, and https://github.com/whoyoux/better-code#top.",
+        "See https://github.com/whoyoux/better-code, https://de.wikipedia.org/wiki/Straße, https://Example.ORG/docs, https://example.org:443/docs, http://bettercode.invalid:80/docs, https://github.com/whoyoux/better-code?q=1, and https://github.com/whoyoux/better-code#top.",
     },
     {
       case: "URL-shaped labels whose destination differs or cannot autolink bare",

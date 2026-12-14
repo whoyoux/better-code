@@ -4650,7 +4650,7 @@ describe("linked timeline resources", () => {
             runId,
             type: "dynamic_tool",
             status: "completed",
-            toolName: "t3-code.delegate_task",
+            toolName: "better-code.delegate_task",
             input: { task: taskId },
             output: { taskId },
           },
