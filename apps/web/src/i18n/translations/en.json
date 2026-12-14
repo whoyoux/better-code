@@ -5965,7 +5965,6 @@
   "f844c41fac2d339c": "Current",
   "69154433587763c0": "No matching actions.",
   "90c3a382ecefa0ce": "No matching commands, projects, or threads.",
-  "55d9530a0a1374e0": ["Settings · ", ["section"]],
   "0462710704f77d56": "System",
   "4aba6b8ab9dc0484": "Light",
   "cfa1cbe98de1978a": "Dark",
@@ -6965,6 +6964,7 @@
   "b45794e76c7f37f1": ["Workspace panel: ", ["title"]],
   "d9175a848697d7aa": "Workspace panel",
   "e11629372e332e53": "Add panel surface",
+  "b7d923328bbaa631": ["Add panel surface (", ["shortcut"], ")"],
   "eb2279b8e7b7659f": "Scroll panel tabs",
   "0a4d897ac2f3206b": "Scroll tabs left",
   "325de97987514769": "Scroll tabs right",
@@ -8920,6 +8920,7 @@
   "c8b554791f39f200": [["title"], " ", ["before"], " → ", ["after"], " tokens"],
   "be8f34b3eb795bd9": "Couldn't load work. Click to retry.",
   "af6bc7ae73374c91": "Loading work history",
+  "015a485547489ae6": "No messages yet",
   "70267e0b78c1df51": "Send a message to start the conversation.",
   "8c2d81e40e6a8454": [
     {
@@ -13561,6 +13562,7 @@
   "90084d8fffa782d8": "Linked by you",
   "d7ed527e069220cf": "Created from this thread",
   "8f6d43742110dd63": "Linked by the agent",
+  "a3d03da7c8b9912e": ["linked", " ", { "i": 1, "v": "v" }],
   "3b86a20ad2f01d95": "Found in the stack",
   "edd5611a96a67013": "Dismissed",
   "3d6039f3e56f6448": "Waiting for host state",
@@ -13591,24 +13593,11 @@
   "4b45e056cfaefaf6": "Dismiss from thread",
   "5f029a6440de2840": "Linked items unavailable",
   "f4c3f09d10b451b3": "The thread's environment is not available.",
-  "7079fde621bea037": [
-    [
-      "openCount",
-      "plural",
-      {
-        "one": [["openCount"], " open"],
-        "other": [["openCount"], " open"]
-      }
-    ],
-    " · ",
-    [
-      "linkCount",
-      "plural",
-      {
-        "one": [["linkCount"], " linked"],
-        "other": [["linkCount"], " linked"]
-      }
-    ]
+  "d2645d42c8609ac7": [
+    ["count", "plural", { "one": [["count"], " linked"], "other": [["count"], " linked"] }]
+  ],
+  "5b244ccb8a5d771e": [
+    ["count", "plural", { "one": [["count"], " open"], "other": [["count"], " open"] }]
   ],
   "106c1bf3308a8c33": "Watching: the agent wakes when checks finish, someone comments, or the branch conflicts",
   "15a560968264b0ed": "Open",
@@ -17136,6 +17125,16 @@
     ]
   ],
   "10a85bb6ce4c7947": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "day",
+        "other": "days"
+      }
+    ]
+  ],
+  "4982cc81f15d2b83": [
     [
       "count",
       "plural",

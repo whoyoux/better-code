@@ -1,3 +1,4 @@
+import { textDirection } from "~/textDirection";
 import { squashAtomCommandFailure } from "@better-code/client-runtime/state/runtime";
 import type { EnvironmentId, PullRequestDetail, PullRequestRef } from "@better-code/contracts";
 import { msg, T, useGT, select } from "gt-react";
@@ -110,6 +111,7 @@ export function PullRequestTitleEditor({
         size="sm"
         disabled={titleSaving}
         value={titleDraft}
+        dir={textDirection(titleDraft) ?? "auto"}
         aria-label={gt`${select(
           { term: changeRequestTermKind(sourceControlClients.get(detail.provider).changeRequest) },
           {

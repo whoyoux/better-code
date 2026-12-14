@@ -92,6 +92,10 @@ function odfListStart(node: XmlNode | undefined): number | undefined {
   const value = Number(start);
   return value >= 0 && value <= 2_147_483_647 ? value : undefined;
 }
+const odfMarkerlessItem = (item: XmlNode) =>
+  item.name === "text:list-item" &&
+  item.children.some((child) => child.name === "text:list") &&
+  !item.children.some((child) => child.name === "text:p" || child.name === "text:h");
 // Writer hides text whose character style sets text:display="none"; a style without it inherits from its
 // parent style, and a span whose styles set nothing inherits from the enclosing span.
 // ODF 1.3 Part 3 §19.510: parent-style-name names a common style, never an automatic one.
@@ -359,6 +363,7 @@ async function odfHtml(
     else if (html) runs.push([html, frame]);
   }
   if (paragraph && childHidden && !children) return "";
+  if (odfMarkerlessItem(node)) return children;
   const tags: Record<string, string> = {
     "text:p": "p",
     "text:h": "h2",
@@ -404,14 +409,19 @@ async function odfHtml(
     node.attrs["text:continue-list"] ??
     (node.attrs["text:continue-numbering"] === "true" ? styleKey : undefined);
   const continuedFrom = numberingLevel && continueKey ? listEnds.get(continueKey) : undefined;
-  const start =
+  let start =
     continuedFrom === undefined
       ? odfListStart(tag === "li" && inOrderedList ? node : numberingLevel)
       : continuedFrom + 1;
   if (numberingLevel) {
+    let seen = continuedFrom !== undefined;
     let last = (start ?? 1) - 1;
-    for (const item of node.children)
-      if (item.name === "text:list-item") last = odfListStart(item) ?? last + 1;
+    for (const item of node.children) {
+      if (item.name !== "text:list-item") continue;
+      if (!odfMarkerlessItem(item)) last = odfListStart(item) ?? last + 1;
+      else if (!seen) start = ++last + 1;
+      seen = true;
+    }
     listEnds.set(styleKey, last);
     if (node.attrs["xml:id"]) listEnds.set(node.attrs["xml:id"], last);
   }
@@ -798,6 +808,17 @@ const rtfCodePageLabel = (codePage: number) =>
       874: "windows-874",
       10000: "macintosh",
       10007: RTF_MAC_CYRILLIC,
+      28591: "iso-8859-1",
+      28592: "iso-8859-2",
+      28593: "iso-8859-3",
+      28594: "iso-8859-4",
+      28595: "iso-8859-5",
+      28596: "iso-8859-6",
+      28597: "iso-8859-7",
+      28598: "iso-8859-8",
+      28599: "iso-8859-9",
+      28603: "iso-8859-13",
+      28605: "iso-8859-15",
       54936: "gb18030",
     } as Record<number, string>
   )[codePage] ?? `windows-${codePage}`;

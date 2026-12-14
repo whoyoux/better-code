@@ -6088,7 +6088,6 @@
   "f844c41fac2d339c": "Aktuell",
   "69154433587763c0": "Keine passenden Aktionen.",
   "90c3a382ecefa0ce": "Keine passenden Befehle, Projekte oder Threads.",
-  "55d9530a0a1374e0": ["Einstellungen · ", ["section"]],
   "0462710704f77d56": "System",
   "4aba6b8ab9dc0484": "Hell",
   "cfa1cbe98de1978a": "Dunkel",
@@ -7099,6 +7098,7 @@
   "b45794e76c7f37f1": ["Arbeitsbereichspanel: ", ["title"]],
   "d9175a848697d7aa": "Arbeitsbereichspanel",
   "e11629372e332e53": "Ansicht zum Panel hinzufügen",
+  "b7d923328bbaa631": ["Ansicht zum Panel hinzufügen (", ["shortcut"], ")"],
   "eb2279b8e7b7659f": "Panel-Tabs scrollen",
   "0a4d897ac2f3206b": "Tabs nach links scrollen",
   "325de97987514769": "Tabs nach rechts scrollen",
@@ -9084,6 +9084,7 @@
   "c8b554791f39f200": [["title"], " ", ["before"], " → ", ["after"], " Tokens"],
   "be8f34b3eb795bd9": "Arbeit konnte nicht geladen werden. Klicke zum Wiederholen.",
   "af6bc7ae73374c91": "Arbeitsverlauf wird geladen",
+  "015a485547489ae6": "Noch keine Nachrichten",
   "70267e0b78c1df51": "Sende eine Nachricht, um die Unterhaltung zu beginnen.",
   "8c2d81e40e6a8454": [
     {
@@ -13716,6 +13717,7 @@
   "90084d8fffa782d8": "Von dir verknüpft",
   "d7ed527e069220cf": "Aus diesem Thread erstellt",
   "8f6d43742110dd63": "Vom Agenten verknüpft",
+  "a3d03da7c8b9912e": ["verknüpft", " ", { "i": 1, "v": "v" }],
   "3b86a20ad2f01d95": "Im Stack gefunden",
   "edd5611a96a67013": "Verworfen",
   "3d6039f3e56f6448": "Warte auf Status des Hosts",
@@ -13743,24 +13745,11 @@
   "4b45e056cfaefaf6": "Aus dem Thread entfernen",
   "5f029a6440de2840": "Verknüpfte Elemente nicht verfügbar",
   "f4c3f09d10b451b3": "Die Umgebung des Threads ist nicht verfügbar.",
-  "7079fde621bea037": [
-    [
-      "openCount",
-      "plural",
-      {
-        "one": [["openCount"], " offen"],
-        "other": [["openCount"], " offen"]
-      }
-    ],
-    " · ",
-    [
-      "linkCount",
-      "plural",
-      {
-        "one": [["linkCount"], " verknüpft"],
-        "other": [["linkCount"], " verknüpft"]
-      }
-    ]
+  "d2645d42c8609ac7": [
+    ["count", "plural", { "one": [["count"], " verknüpft"], "other": [["count"], " verknüpft"] }]
+  ],
+  "5b244ccb8a5d771e": [
+    ["count", "plural", { "one": [["count"], " offen"], "other": [["count"], " offen"] }]
   ],
   "106c1bf3308a8c33": "Beobachtet: Der Agent wird geweckt, wenn Checks fertig sind, jemand kommentiert oder der Branch Konflikte hat",
   "15a560968264b0ed": "Öffnen",
@@ -17309,6 +17298,16 @@
       {
         "one": "Tag",
         "other": "Tage"
+      }
+    ]
+  ],
+  "4982cc81f15d2b83": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Tag",
+        "other": "Tagen"
       }
     ]
   ],

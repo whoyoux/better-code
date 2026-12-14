@@ -1,7 +1,11 @@
 import type { FileDiffMetadata } from "@pierre/diffs";
 import { describe, expect, it } from "vite-plus/test";
 
-import { buildDiffFileTreeUpdates, diffFileTreeEntries } from "./diffFileTree.logic";
+import {
+  buildDiffFileTreeUpdates,
+  diffFileTreeEntries,
+  diffFileTreeModel,
+} from "./diffFileTree.logic";
 
 function file(type: FileDiffMetadata["type"], name: string, prevName = name): FileDiffMetadata {
   return { type, name, prevName } as FileDiffMetadata;
@@ -38,5 +42,18 @@ describe("buildDiffFileTreeUpdates", () => {
       { type: "remove", path: "src/lib/a.ts" },
       { type: "remove", path: "src/lib/", recursive: true },
     ]);
+  });
+});
+
+describe("diffFileTreeModel", () => {
+  it("keeps paths with no conflicts as they are", () => {
+    const paths = ["src/a.ts", "README.md"];
+    expect(diffFileTreeModel(paths).paths).toBe(paths);
+  });
+
+  it("avoids a case-insensitive alias collision with a file in another folder", () => {
+    const model = diffFileTreeModel(["docs", "docs/a.md", "lib/DOCS\u200b"]);
+    expect(model.paths[0]).toBe("docs\u200b\u200b");
+    expect(model.selectionPath("docs\u200b\u200b")).toBe("docs");
   });
 });

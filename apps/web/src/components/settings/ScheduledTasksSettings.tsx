@@ -1,3 +1,4 @@
+import { textDirection } from "~/textDirection";
 import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import { connectionStatusTitle } from "@better-code/client-runtime/connection";
@@ -686,7 +687,7 @@ function ScheduledTaskRow({
   };
   return (
     <SettingsRow
-      title={task.title}
+      title={<span dir={textDirection(task.title)}>{task.title}</span>}
       description={<span className="line-clamp-2">{task.prompt}</span>}
       status={
         <div className="flex flex-wrap items-center gap-2">
@@ -946,7 +947,9 @@ function ScheduledTaskDestination({
             className="w-full justify-between"
           >
             <MessageSquareIcon className="size-3.5 shrink-0 text-muted-foreground" />
-            <span className="min-w-0 flex-1 truncate text-left">{currentLabel}</span>
+            <span className="min-w-0 flex-1 truncate text-left" dir={textDirection(currentLabel)}>
+              {currentLabel}
+            </span>
             <ChevronDownIcon className="size-3.5 shrink-0 text-muted-foreground" />
           </ComboboxTrigger>
           <ComboboxPopup align="start" side="bottom" className="w-80">
@@ -1296,6 +1299,7 @@ function ScheduledTaskEditorForm({
           <Field label={gt`Name`} htmlFor="scheduled-task-title">
             <Input
               id="scheduled-task-title"
+              dir={textDirection(draft.title)}
               placeholder={gt`e.g. Check for Sentry issues`}
               value={draft.title}
               onChange={(event) =>

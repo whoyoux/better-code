@@ -94,7 +94,7 @@ import BinaryViewer from "./BinaryViewer";
 import { decodeImagePreview } from "./decodeImagePreview";
 import {
   ARCHIVE_ENTRY_MAX_BYTES,
-  formatArchiveModifiedDate,
+  createArchiveModifiedDateFormatter,
   type BinaryWorkerResult,
 } from "./binaryPreviewProtocol";
 import type { TextPreviewResult } from "./largeTextProtocol";
@@ -436,7 +436,11 @@ describe("bounded binary previews", () => {
           [...screen.container.querySelectorAll("tbody td")].map((cell) =>
             cell.textContent?.trim(),
           ),
-        ).toEqual(["docs", "3 KB", formatArchiveModifiedDate("2024-10-19T00:00:00.000")]);
+        ).toEqual([
+          "docs",
+          "3 KB",
+          createArchiveModifiedDateFormatter()("2024-10-19T00:00:00.000"),
+        ]);
       }, 10_000);
     } finally {
       URL.revokeObjectURL(src);

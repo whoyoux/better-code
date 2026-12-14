@@ -122,6 +122,32 @@ describe.each([1.25, 2.2])("renderGhosttySnapshot at a %sx device pixel ratio", 
     expect(pixelsOffBackground(context)).toBe(0);
   });
 
+  it("fills adjacent full block cells without a seam", () => {
+    const context = scaledContext(scale);
+    const block = { ...blank, text: "\u2588" };
+    const snapshot: GhosttySnapshot = {
+      cols: 2,
+      rows: 1,
+      foreground: blank.foreground,
+      background,
+      cursor: blank.foreground,
+      cursorX: -1,
+      cursorY: -1,
+      cursorVisible: false,
+      cursorBlinking: false,
+      cursorStyle: 1,
+      dirtyRows: new Set([0]),
+      rowData: [{ cells: [block, block], text: "", isWrapContinuation: false, wrapsToNext: false }],
+    };
+
+    renderGhosttySnapshot({ ...layout, context, snapshot, forceFull: true, cursorOn: false });
+
+    expect(isDarkAt(context, layout.padding + layout.metrics.width, layout.originY + 1)).toBe(true);
+    expect(isDarkAt(context, layout.padding + layout.metrics.width, layout.originY + 15)).toBe(
+      true,
+    );
+  });
+
   it("keeps concealed text and its decorations hidden, under a block cursor too", () => {
     const context = scaledContext(scale);
     const concealed = { ...blank, text: "█", invisible: true, underline: true };
