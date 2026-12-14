@@ -19865,5 +19865,7 @@
   "8a7fde7c3ead39fc": "Granskningsguiden är klar",
   "6d7f7e9d1c304fbf": "Granskningsguiden misslyckades",
   "3c0251c48f1b09b1": "Öppna guiden",
-  "f105ebba00bd4f07": "Kunde inte starta en granskningsguide"
+  "f105ebba00bd4f07": "Kunde inte starta en granskningsguide",
+  "6c669db54fd8a5cd": "Adressen till din Bitbucket Server eller Data Center, med kontextsökväg om den har en.",
+  "18f770b7d35ee623": "En personlig HTTP-åtkomsttoken från din Bitbucket-profil. Läsbehörighet till repot räcker för att visa pull requests; skrivbehörighet låter dig också merga, avböja och kommentera."
 }

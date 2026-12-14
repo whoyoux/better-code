@@ -1,5 +1,6 @@
 import * as AzureDevOpsDriver from "@better-code/source-control-azure-devops/server/driver";
 import * as BitbucketDriver from "@better-code/source-control-bitbucket/server/driver";
+import * as BitbucketServerDriver from "@better-code/source-control-bitbucket-server/server/driver";
 import * as CursorOriginDriver from "@better-code/source-control-cursor-origin/server/driver";
 import { builtInSourceControlDefinitions } from "@better-code/source-control-definitions/registry";
 import * as ForgejoDriver from "@better-code/source-control-forgejo/server/driver";
@@ -20,6 +21,7 @@ export const BUILT_IN_SOURCE_CONTROL_DRIVER_LIST = [
   TanStackSourceDriver.driver,
   ForgejoDriver.driver,
   BitbucketDriver.driver,
+  BitbucketServerDriver.driver,
   AzureDevOpsDriver.driver,
 ];
 

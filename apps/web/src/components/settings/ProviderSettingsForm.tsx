@@ -236,6 +236,16 @@ const PACKAGE_FIELD_TEXT: ReadonlyMap<string, string | Msg> = new Map([
     ),
   ],
   [
+    "Your Bitbucket Server or Data Center address, with its context path if it has one.",
+    msg("Your Bitbucket Server or Data Center address, with its context path if it has one."),
+  ],
+  [
+    "A personal HTTP access token from your Bitbucket profile. Repository read is enough to view pull requests; write also lets you merge, decline, and comment.",
+    msg(
+      "A personal HTTP access token from your Bitbucket profile. Repository read is enough to view pull requests; write also lets you merge, decline, and comment.",
+    ),
+  ],
+  [
     "A git.cafe token, used before CAFE_TOKEN and the cafe login, so GitCafe works without the CLI signed in.",
     msg(
       "A git.cafe token, used before CAFE_TOKEN and the cafe login, so GitCafe works without the CLI signed in.",
