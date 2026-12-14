@@ -1,5 +1,6 @@
 import type { ChatComposerProps } from "./ChatComposer";
 import type { PromptUltrathink } from "./TraitsPicker";
+import { ComposerAgentPicker } from "./ComposerAgentPicker";
 import type { ProviderInstanceEntry } from "../../providerInstances";
 import { type AppModelOption } from "../../modelSelection";
 import { useGT, useMessages } from "gt-react";
@@ -269,6 +270,12 @@ export function ComposerControlsBar(props: {
   ) : (
     <>
       {composerModelPicker}
+      <ComposerAgentPicker
+        traits={traitsInput}
+        size={controlSize}
+        disabled={providerCatalogPending || isSendBusy}
+        hidden={composerControlsHidden}
+      />
 
       <>
         {restingBlockDefs.map((def, index) => {

@@ -19770,5 +19770,6 @@
   "3c0251c48f1b09b1": "Open guide",
   "f105ebba00bd4f07": "Could not start a review guide",
   "6c669db54fd8a5cd": "Your Bitbucket Server or Data Center address, with its context path if it has one.",
-  "18f770b7d35ee623": "A personal HTTP access token from your Bitbucket profile. Repository read is enough to view pull requests; write also lets you merge, decline, and comment."
+  "18f770b7d35ee623": "A personal HTTP access token from your Bitbucket profile. Repository read is enough to view pull requests; write also lets you merge, decline, and comment.",
+  "af161f50dfe63d57": [["option"], ": ", ["value"]]
 }

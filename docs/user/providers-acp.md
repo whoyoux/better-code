@@ -27,7 +27,7 @@ For **Kilo Code**, click **Sign in** or **Change account**, then **Open browser*
 
 ## Models, commands, and native sessions
 
-- **Models & options**: Reported automatically by the agent in the model picker. Add unlisted model IDs under **Custom models**.
+- **Models & options**: Reported automatically by the agent in the model picker. Add unlisted model IDs under **Custom models**. An agent's session mode (Kilo's agents, for example) has its own picker beside the model in the composer.
 - **Commands & skills**: Agent slash commands appear under **Provider** in `/`; `$`-prefixed commands appear in the `$` skill menu.
 - **Native sessions**: When supported by the agent, expand its provider card, choose a project, and select **List sessions** to import existing sessions into Better Code threads.
 - **Text generation**: Select an ACP model in **Settings → Threads → Text generation model** to generate titles, commit messages, and PR descriptions.

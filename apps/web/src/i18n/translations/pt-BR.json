@@ -19987,5 +19987,6 @@
   "3c0251c48f1b09b1": "Abrir guia",
   "f105ebba00bd4f07": "Não foi possível iniciar um guia de revisão",
   "6c669db54fd8a5cd": "O endereço do seu Bitbucket Server ou Data Center, com o caminho de contexto, se houver.",
-  "18f770b7d35ee623": "Um token de acesso HTTP pessoal do seu perfil do Bitbucket. Leitura do repositório basta para ver pull requests; escrita também permite fazer merge, recusar e comentar."
+  "18f770b7d35ee623": "Um token de acesso HTTP pessoal do seu perfil do Bitbucket. Leitura do repositório basta para ver pull requests; escrita também permite fazer merge, recusar e comentar.",
+  "af161f50dfe63d57": [["option"], ": ", ["value"]]
 }

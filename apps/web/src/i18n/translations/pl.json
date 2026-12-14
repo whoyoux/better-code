@@ -21494,5 +21494,6 @@
   "3c0251c48f1b09b1": "Otwórz przewodnik",
   "f105ebba00bd4f07": "Nie udało się rozpocząć przewodnika przeglądu",
   "6c669db54fd8a5cd": "Adres Twojego Bitbucket Server lub Data Center, ze ścieżką kontekstu, jeśli ją ma.",
-  "18f770b7d35ee623": "Osobisty token dostępu HTTP z Twojego profilu Bitbucket. Do przeglądania pull requestów wystarczy odczyt repozytorium; zapis pozwala też scalać, odrzucać i komentować."
+  "18f770b7d35ee623": "Osobisty token dostępu HTTP z Twojego profilu Bitbucket. Do przeglądania pull requestów wystarczy odczyt repozytorium; zapis pozwala też scalać, odrzucać i komentować.",
+  "af161f50dfe63d57": [["option"], ": ", ["value"]]
 }
