@@ -5,6 +5,8 @@ Track token usage, cache hit rates, estimated API-equivalent costs, and pooled s
 - **Open Usage**: Click **Usage** in the sidebar, press `mod+u` (web/desktop outside terminals), or pick **Usage** on mobile.
 - **Quick shortcuts** (web/desktop on Usage): `C` (Cost), `T` (Tokens), `L` (Limits), `mod+Shift+1/2/3/4` (24h / 7d / 30d / 90d), `Esc` (back).
 
+Choose **Month to date** (`mod+Shift+5`) to see usage from the first day of the current month through today in your local time zone. In **Limits**, the period applies to estimated costs by provider. Credit balances and quotas always show the latest provider reading. They may reset on a different billing cycle.
+
 ## Understand your usage
 
 Usage aggregates history across Codex, Claude Code, Grok Build, OpenCode, Antigravity, Pi, Muse Code, and Kilo Code from your selected environments. Estimates reflect API-equivalent rates (not your subscription bill); **Premium** shows Fast/Ultrafast surcharge, and **Other** shows unsplit provider-reported costs.

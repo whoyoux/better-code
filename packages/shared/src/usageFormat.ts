@@ -374,7 +374,7 @@ export function formatRelativeHourShort(
 }
 
 export function makeWindow(
-  days: number,
+  days: number | "monthToDate",
   now = new Date(),
   resolution: UsageResolution = "day",
 ): UsageSummaryInput {
@@ -415,7 +415,9 @@ export function makeWindow(
   const [year = 0, month = 1, dayOfMonth = 1] = untilDay
     .split("-")
     .map((part) => Number.parseInt(part, 10));
-  const start = new Date(Date.UTC(year, month - 1, dayOfMonth - (days - 1)));
+  const start = new Date(
+    Date.UTC(year, month - 1, days === "monthToDate" ? 1 : dayOfMonth - (days - 1)),
+  );
   return {
     sinceDay: UsageDay.make(start.toISOString().slice(0, 10)),
     untilDay: UsageDay.make(untilDay),

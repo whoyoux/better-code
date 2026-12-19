@@ -215,6 +215,17 @@ describe("hourly usage formatting", () => {
     expect(formatHourShort(instant, "UTC", false, "es")).toBe("18:00");
   });
 
+  it.each(["2026-01-01", "2024-02-29", "2026-03-31"])(
+    "starts at local month start for %s",
+    (day) => {
+      expect(makeWindow("monthToDate", new Date(day + "T00:05:00"))).toMatchObject({
+        sinceDay: day.slice(0, 8) + "01",
+        untilDay: day,
+        resolution: "day",
+      });
+    },
+  );
+
   it("builds an exact minute-aligned 24-hour request", () => {
     const window = makeWindow(1, new Date("2026-08-11T12:37:42.123Z"), "hour");
 

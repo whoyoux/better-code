@@ -24,6 +24,11 @@ afterEach(() => {
 });
 
 describe("Usage page preferences", () => {
+  it("remembers a calendar month independently of its length", () => {
+    saveUsagePagePreferences({ metric: "limits", windowDays: "monthToDate" });
+    expect(readUsagePagePreferences().windowDays).toBe("monthToDate");
+  });
+
   it("round-trips hidden providers and reads older saves without them", () => {
     saveUsagePagePreferences({ metric: "cost", windowDays: 7, hiddenProviders: ["codex"] });
     expect(readUsagePagePreferences().hiddenProviders).toEqual(["codex"]);
