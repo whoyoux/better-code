@@ -48,7 +48,7 @@ const ENVIRONMENT_IDENTIFICATION_LABELS: Record<EnvironmentIdentificationMode, s
   none: msg("None"),
 };
 
-// The default "artwork" follows the running channel, so it is labeled as that channel's art,
+// The "artwork" mode follows the running channel, so it is labeled as that channel's art,
 // or as "None" on Latest. The other channel's art is offered as a fixed choice.
 function environmentIdentificationOptions(
   stageVariant: SidebarStageBackdropVariant | null,
