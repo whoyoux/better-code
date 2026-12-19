@@ -91,7 +91,7 @@ it("identifies a team balance before the first cost arrives", async () => {
   await expect.element(page.getByText("Credits left · Acme")).toBeVisible();
 });
 
-it("renders nothing without a cost or a credit balance", async () => {
+it("renders nothing when usage reports zero cost and there is no credit balance", async () => {
   await using screen = await render(
     <ComposerSpendChip
       environmentId={environmentId}
@@ -99,7 +99,7 @@ it("renders nothing without a cost or a credit balance", async () => {
       model={null}
       providers={[]}
       sources={[]}
-      cost={[]}
+      cost={[{ amount: 0, currency: "USD" }]}
     />,
   );
 

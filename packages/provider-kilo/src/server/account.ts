@@ -79,7 +79,11 @@ export function kiloAccountFromProfile(
     usageLimits: {
       checkedAt,
       windows: [],
-      balance: { amount: profile.balance, currency: "USD", ...(team ? { label: team } : {}) },
+      ...(organizationId || profile.balance > 0
+        ? {
+            balance: { amount: profile.balance, currency: "USD", ...(team ? { label: team } : {}) },
+          }
+        : {}),
     },
     auth: {
       status: "authenticated",

@@ -33,7 +33,7 @@ For **Kilo Code**, allow access to local session history in **Usage** or **Setti
 
 ## Chat cost
 
-When an agent reports its session cost, the status bar below the chat shows the total across sessions. A fork includes the history it copied. If the provider also reports a credit balance, it appears beside the cost. Select the amounts to see the account, refresh its balance, or open **Usage**.
+The status bar below the chat shows any cost the agent reports across sessions. A fork includes the history it copied. If the provider also reports a credit balance, it appears beside the cost. Select the amounts to see the account, refresh its balance, or open **Usage**.
 
 ## Subscription limits
 
@@ -46,7 +46,7 @@ When an agent reports its session cost, the status bar below the chat shows the 
   - **Grok Build**: Reports monthly Auto + API quotas via `CURSOR_AUTH_TOKEN` or default-endpoint sign-in/`CURSOR_API_KEY`.
   - **Antigravity**: Google sign-ins report the Gemini and Claude/GPT 5-hour and weekly limits through `agy usage`, which needs Antigravity 1.5.22 or newer. The same Google account is not matched across environments, so it can appear once per environment.
   - **Muse Code**: Reports session/weekly limits after running in a thread (not persisted across restarts).
-  - **Kilo Code** (ACP Registry): Shows the credit left on your Kilo account, or your team's shared balance when you are signed in to a team, as **Credits**. Sign in once with your Kilo account (an API key alone reports no balance); nothing else to set up. It refreshes every few minutes while Better Code is open; select the balance below the chat and click **Refresh credits** to update it now. While a turn runs, the balance drops by what Kilo reports each reply costs and shows as an estimate (`≈`) until the next refresh. A team balance does not include teammates' spend until then.
+  - **Kilo Code** (ACP Registry): Sign in to see **Credits** for your selected organization or for a personal account with available credit. It refreshes every few minutes while Better Code is open. Select the balance below the chat and click **Refresh credits** to update it now. While a turn runs, the balance drops by what Kilo reports each reply costs and shows as an estimate (`≈`) until the next refresh. A team balance does not include teammates' spend until then.
   - Pure API-key accounts generally do not report subscription limits.
 - **Mobile widget**: Add the **Subscription usage** widget on iOS or Android to monitor Codex and Claude quotas from your home screen.
 

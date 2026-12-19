@@ -39,10 +39,13 @@ export function ComposerSpendChip({
   const now = Date.parse(`${nowMinute}:00Z`);
   const credit = resolveThreadCreditBalance(providerInstanceId, model, providers, sources, now);
   const credits = useRefreshCredits(environmentId, providerInstanceId);
-  if (cost.length === 0 && credit === null) return null;
+  const charged = cost.filter((entry) => entry.amount !== 0);
+  if (charged.length === 0 && credit === null) return null;
 
   const costValue =
-    cost.length > 0 ? cost.map((entry) => formatCurrencyAmount(entry, locale)).join(" + ") : null;
+    charged.length > 0
+      ? charged.map((entry) => formatCurrencyAmount(entry, locale)).join(" + ")
+      : null;
   const creditValue = credit ? formatCreditLeft(credit.balance, locale) : null;
   const outOfCredit = credit !== null && creditLeft(credit.balance).amount <= 0;
   // The minute clock can trail a read made this minute; that read is "just now".

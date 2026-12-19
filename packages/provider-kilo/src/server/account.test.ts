@@ -12,14 +12,14 @@ const checkedAt = "2026-12-05T08:00:00.000Z";
 
 describe("kiloAccountFromProfile", () => {
   // Shape of `kilo profile --json` in Kilo CLI 7.8.32.
-  it("reads a team's balance and the signed-in member", () => {
+  it.each([0, 1234.5])("reads a team's balance of %s and the signed-in member", (balance) => {
     const stdout = JSON.stringify(
       {
         name: "Dev",
         email: "dev@example.com",
         team: "Acme",
         organizationId: "org_123",
-        balance: 1234.5,
+        balance,
       },
       null,
       2,
@@ -28,7 +28,7 @@ describe("kiloAccountFromProfile", () => {
       usageLimits: {
         checkedAt,
         windows: [],
-        balance: { amount: 1234.5, currency: "USD", label: "Acme" },
+        balance: { amount: balance, currency: "USD", label: "Acme" },
       },
       auth: {
         status: "authenticated",
@@ -39,20 +39,19 @@ describe("kiloAccountFromProfile", () => {
     });
   });
 
-  it("reads a personal account, which has no organization", () => {
+  it.each([0, 12])("only shows a personal balance of %s when funded", (balance) => {
     const stdout = JSON.stringify({
       name: null,
       email: "dev@example.com",
       team: "Personal",
       organizationId: null,
-      balance: 0,
+      balance,
     });
     const account = kiloAccountFromProfile({ code: 0, stdout, stderr: "" }, checkedAt);
-    assert.deepEqual(account.usageLimits.balance, {
-      amount: 0,
-      currency: "USD",
-      label: "Personal",
-    });
+    assert.deepEqual(
+      account.usageLimits.balance,
+      balance > 0 ? { amount: balance, currency: "USD", label: "Personal" } : undefined,
+    );
     assert.deepEqual(account.auth, {
       status: "authenticated",
       email: "dev@example.com",
