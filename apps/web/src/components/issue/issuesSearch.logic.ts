@@ -71,7 +71,7 @@ export const issueFilterProjects = (
 const projectKey = (project: { readonly id: ProjectId; readonly environmentId: EnvironmentId }) =>
   JSON.stringify([project.environmentId, project.id]);
 
-export const issueProjectKeys = (pairs: IssuesSearch["hideProjects"]): ReadonlySet<string> =>
+const issueProjectKeys = (pairs: IssuesSearch["hideProjects"]): ReadonlySet<string> =>
   new Set((pairs ?? []).map((pair) => JSON.stringify(pair)));
 
 /**

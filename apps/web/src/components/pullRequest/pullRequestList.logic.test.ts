@@ -143,7 +143,12 @@ describe("visible pull request line-count targets", () => {
   });
 
   it("matches diff stats by repository, ignoring case", () => {
-    const own = entry({ additions: 0, deletions: 0, number: 42 });
+    const own = entry({
+      repository: "acmecorp/bettercode",
+      additions: 0,
+      deletions: 0,
+      number: 42,
+    });
     const stat = { environmentId: ENV_1, projectId: "project-1", number: 42, deletions: 2 };
     const stats = mergePullRequestDiffStats(new Map(), [
       { ...stat, repository: "other/lib", additions: 120 },

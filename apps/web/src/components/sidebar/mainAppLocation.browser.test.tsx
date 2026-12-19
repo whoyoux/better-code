@@ -98,7 +98,10 @@ describe("main app return location", () => {
     };
 
     const closingUsage = await returnLocation("/usage", "Close modal");
-    const sidebarBack = await returnLocation("/pull-requests", "Back to app");
+    const sidebarBack = await returnLocation(
+      "/pull-requests?selectedEnvironmentId=environment-one&selectedProjectId=project-one&repository=a%2Fb&number=1",
+      "Back to app",
+    );
 
     expect({ closingUsage, sidebarBack }).toEqual({
       closingUsage: THREAD_PATH,

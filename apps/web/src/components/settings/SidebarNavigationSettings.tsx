@@ -24,7 +24,7 @@ export function SidebarNavigationSettings() {
         </T>
       }
       resetAction={
-        hidden.length > 0 ? (
+        hidden.includes("usage") ? (
           <SettingResetButton
             ariaLabel={gt`Show all navigation entries`}
             onClick={() => setHidden([])}

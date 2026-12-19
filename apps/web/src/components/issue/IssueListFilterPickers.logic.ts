@@ -13,7 +13,7 @@ export interface IssueAssigneeChoice {
   readonly name: string | null;
 }
 
-export function matchesIssueFilterQuery(
+function matchesIssueFilterQuery(
   needle: string,
   ...fields: ReadonlyArray<string | null | undefined>
 ): boolean {

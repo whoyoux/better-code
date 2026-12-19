@@ -2317,8 +2317,6 @@
   "ecc6d3027eee509d": "Normal",
   "4d4fa2e9cff279f9": [["label"], " an"],
   "c3ebf54d06929c29": [["label"], " aus"],
-  "b6bcd5a674924f68": "Pull Requests",
-  "b1b6544a2908aef6": "Issues",
   "883cb1fd1467ce6f": "Nutzung",
   "a4656c0da1840e7b": [
     ["names"],
@@ -2888,7 +2886,6 @@
       }
     ]
   ],
-  "12ebc88b678d7a97": "Issues dieses Hosts können noch nicht angezeigt werden.",
   "bee6095ec0820dd2": "Nicht verbunden. Füge deinen persönlichen API-Schlüssel hinzu, um die Issues aufzulisten.",
   "6c9e9697e0097edd": "Nicht verbunden. Füge dein API-Token hinzu, um die Issues aufzulisten.",
   "15054a99a0bf2e22": "Die gespeicherten Anmeldedaten wurden abgelehnt.",
@@ -5995,8 +5992,6 @@
   "8253bf01dd74b3f5": "Gehe zu Datei",
   "a98430e73239726f": "Projekt hinzufügen",
   "5e80a98bcdfca4b7": "WSL-Ordner öffnen",
-  "62b66356b58cb841": "Pull Requests öffnen",
-  "6e63446be265174c": "Issues öffnen",
   "c4a57796810f295b": "Workflows öffnen",
   "cb786d50180baabf": "Nutzung öffnen",
   "43bf8f748f083289": "Nächsten Arbeitsbereich fokussieren",
@@ -6601,6 +6596,7 @@
     ["remote"],
     "“ ist eingerichtet. Erstelle einen Commit und pushe ihn, um deinen Code zu teilen."
   ],
+  "afdcf9a76edcdcff": [["additions"], " Hinzufügungen, ", ["deletions"], " Löschungen"],
   "5a73088ccb8d2596": ["vs. ", ["ref"]],
   "9ca614fdc51fd59d": "Diese Verbindung kann die Versionskontrolle nicht ändern.",
   "dd20b2bcee55a644": "Diese Aktion ist derzeit nicht verfügbar.",
@@ -6639,7 +6635,6 @@
   "dd0d376a9100cb49": ["Git-Aktionen für ", ["name"]],
   "2baafdd458681dbe": "Git-Aktionen",
   "ef55448144914e38": "Optionen für Git-Aktionen",
-  "afdcf9a76edcdcff": [["additions"], " Hinzufügungen, ", ["deletions"], " Löschungen"],
   "8f4547d7366e4b98": "(Detached HEAD)",
   "3e3cc42a6d8bb601": "Alle Dateien einbeziehen",
   "0e45d94d1401d20c": ["(", ["selected"], " von ", ["total"], ")"],
@@ -8572,6 +8567,8 @@
   "c1bd3baa29cca071": "Weitere Steuerelemente des Eingabefelds",
   "0114626b2f60c7b9": ["Wird bei etwa ", ["tokens"], " Tokens automatisch komprimiert."],
   "6aa6204471bcf63b": "Der Kontext wird bei Bedarf automatisch komprimiert.",
+  "af161f50dfe63d57": [["option"], ": ", ["value"]],
+  "32cf7644d9c2ba41": "Standard",
   "599230b637e5b1a8": "Warte auf den Server, bevor Dateianhänge gesendet werden können",
   "68c7c2b2ff49a6a3": "Dieser Server nimmt gerade keine Dateianhänge an. Entferne die Dateien, um zu senden.",
   "3276283a85b605cb": "Bildanhang",
@@ -8610,6 +8607,7 @@
   "62e73a0258ffec13": "Sprachen durchsuchen",
   "71d8b593668d2106": "Keine passenden Sprachen.",
   "f7801b67d901b54d": "Dateien und Ordner",
+  "b6bcd5a674924f68": "Pull Requests",
   "a1959ad320a84f28": "Befehle",
   "3625049ca3119da9": "Skills",
   "8f8e68974908693e": "App",
@@ -8654,7 +8652,6 @@
   "1f7eedafdb6423d7": "Nachricht wird gesendet",
   "25c5ce0cd564a6eb": [["option"], " an"],
   "e124560813bfaf77": [["option"], " aus"],
-  "32cf7644d9c2ba41": "Standard",
   "ec8f64656b3d83a8": "An",
   "5247616dc4bf5c38": "Aus",
   "f70dcd91536eb023": "Kontextfenster",
@@ -11350,13 +11347,13 @@
   "920a5aff23fb3601": "Dieses Issue konnte nicht aktualisiert werden",
   "3ae8121f7b01bef0": "Issue-Titel",
   "133d7c7d7e275e56": "Titel bearbeiten",
+  "43fd78982dfdb01f": "Beschreibung",
+  "5409427d66947407": "Beschreibung bearbeiten",
+  "0b1272e86761a7d9": "_Keine Beschreibung angegeben._",
   "92e0c20d16914811": "Labels",
   "ceb04aa7bec4922a": "Zum Ändern von Labels ist Triage-Zugriff auf diesen Tracker nötig.",
   "d37430d49c7b81e2": "Zugewiesene Personen",
   "6c153c606975ca7d": "Zum Ändern zugewiesener Personen ist Triage-Zugriff auf diesen Tracker nötig.",
-  "43fd78982dfdb01f": "Beschreibung",
-  "5409427d66947407": "Beschreibung bearbeiten",
-  "0b1272e86761a7d9": "_Keine Beschreibung angegeben._",
   "7a35b2050efbd057": ["Aktivität (", ["count"], ")"],
   "7bab2b82defa0500": "Du kannst hier nicht kommentieren.",
   "516def6f5a881e00": "Schließt dieses Issue",
@@ -11366,74 +11363,6 @@
   "54420465784bb1bd": "Ältere Kommentare laden",
   "a315f1af55e1949b": "Kommentare konnten nicht geladen werden.",
   "9d82ebf35bfb4043": "Hier ist noch nichts passiert.",
-  "72676bb6ee0259c2": "Status",
-  "b41dac24853bef0c": "Beteiligung",
-  "5bcb1854d06fdb27": [["hidden"], " ausgeblendet"],
-  "e339f34bb2e4ad66": "Beliebig",
-  "2b234896c0ffea22": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Label"],
-        "other": [["count"], " Labels"]
-      }
-    ]
-  ],
-  "c6cd4fa0f73cfbee": "Beliebig",
-  "74f2a3cac928b01b": "Alle anzeigen",
-  "012b7628608bc604": "Keine passenden Projekte.",
-  "af7eb4f9c7f0f575": "Filter",
-  "08247dd39b0c85ff": "Zugewiesene Person",
-  "5cad5a7879c8d38c": "Keine Labels gefunden",
-  "74452d03a978e159": "Die Labels konnten nicht gelesen werden",
-  "d5f1d840bc1cacf6": "Es gibt mehr Labels, als hier aufgeführt sind.",
-  "309a68dc21af399d": "Beliebig",
-  "4dc86e84bb5ece63": "Die Personen konnten nicht gelesen werden",
-  "4103b6b8e0ff3f46": "Es gibt mehr Personen, als hier aufgeführt sind.",
-  "5e187b57c02408b8": "Mir zugewiesene Issues",
-  "0b5fd614f5e2d41c": "Offen",
-  "aafd11c2573b140b": "Geschlossen",
-  "80934a4c6acdae70": "Alle",
-  "c2e2e420465925fb": "Alle Personen",
-  "f73cafb0c66c7b0e": "Mir zugewiesen",
-  "ad695bcabf50c396": "Von mir eröffnet",
-  "8da8a448c6efc2b2": "Erwähnt mich",
-  "29d8b88c443dab1f": "Kürzlich aktualisiert",
-  "b09ad1ea73a1d76c": "Neueste",
-  "ee07a37a7d4fa36f": "Die nächste Seite konnte nicht geladen werden.",
-  "2efc3a752cd1f1d3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Projekt"],
-        "other": [["count"], " Projekte"]
-      }
-    ]
-  ],
-  "66f919cd9fe92841": "Dieser Tracker kann gerade nicht gelesen werden.",
-  "487e4bdd845ad99f": "Issue-Pfad",
-  "d1e2a4e443e39c86": "Wähle zuerst ein Issue aus",
-  "e680f3baa388d993": "Issues durchsuchen",
-  "259ecde6f0782070": "Issues sortieren",
-  "690ededdfdb226e2": "Sortieren",
-  "05853523f71247da": "Nach Tracker filtern",
-  "bae60e3f04d27020": "Issues aktualisieren",
-  "df23678c28c56593": "Alle Projekte sind ausgeblendet",
-  "2ccf231996dc89c2": "Keine Tracker zum Lesen",
-  "ffdb63a22901a1fa": "Füge ein Projekt hinzu, dessen Remote bei einem unterstützten Tracker liegt.",
-  "bde6b3c04b760b43": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " Die geladenen Issues werden angezeigt."
-  ],
-  "952ef13679903db1": "Nichts passt dazu.",
-  "50d0eefcbc70f840": "Keine Issues mit diesen Filtern.",
-  "c9cae7bac5f42342": "Mehr laden",
-  "54f59582f641cbaf": "Issues",
   "85da5e5141fa2893": "Die Verknüpfung des Issues konnte nicht aufgehoben werden",
   "8b025c5face1b204": "Das Issue konnte nicht verknüpft werden",
   "6d96e652810e6b8d": "Der Server hat es abgelehnt.",
@@ -12148,6 +12077,7 @@
   "8e9aeee24d96f240": "Check-Details können nicht geöffnet werden",
   "0b74a6dd72e244e7": "Checks werden geladen…",
   "2e27dde274c005b2": "Keine Checks gemeldet",
+  "74f2a3cac928b01b": "Alle anzeigen",
   "3f0916d8b927f5ff": ["Checks öffnen: ", ["summary"]],
   "fa82bf44ddb6ac2b": ["Checks: ", ["summary"]],
   "cb116c139cdace98": "Keine Checks gemeldet",
@@ -12809,7 +12739,6 @@
     ]
   ],
   "ed94b223bff0eb75": "Technische Details",
-  "9e3dc1ceb802ad3d": "Pull Requests werden geladen",
   "48cc5f346d634d9b": [
     [
       "term",
@@ -12890,74 +12819,9 @@
   "aa33f1bf18961089": "Review angefordert",
   "01ae2533bad86ff9": "Verfasst",
   "37305383d6d62f7a": "Andere",
-  "40aef797726fc7a7": ["Alle Hosts werden nach „", ["query"], "“ durchsucht"],
-  "0cded91bcc813e54": "Wird geprüft...",
-  "90d5841d810ade3e": "Nichts mit diesen Filtern",
-  "9c5012ffad51f359": "Keine Pull Requests",
-  "60cc693d94033735": "Erweitere den Status-, Beteiligungs- oder Projektfilter, um mehr zu sehen.",
-  "03b0426dac770d80": "Pull Requests aus allen Projekten dieses Arbeitsbereichs erscheinen hier.",
-  "a4eda188f4f06e36": "Weitere Pull Requests laden",
-  "45084f66eb18094b": "Keine Projekte in diesem Arbeitsbereich",
-  "12caa5f714eef2d1": "Füge ein Projekt hinzu, dann erscheinen hier die Pull Requests aus seinem Repository.",
-  "f93c662f9f98d7b3": [
-    "Nichts passt zu „",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "“"
-  ],
-  "335f16c766b675f9": "Die Hosts wurden danach durchsucht. Versuche weniger Wörter oder suche nach Nummer, Autor oder Branch.",
-  "3e2e4940c7332c07": "Suche leeren",
-  "904ba7dd648e09c0": "Alle",
-  "497c9e51db9e4bce": "Nur Entwürfe",
-  "2d1a5f9429b12bf0": "Entwürfe ausblenden",
-  "76182af1ca82e194": "Genehmigt",
-  "b2278352631abb42": "Änderungen angefordert",
-  "b2ba395d5f642f3f": "Review erforderlich",
-  "dc7b9a7105f8a050": "Keine Reviews",
-  "7b3f43b0c3409434": "Bestanden",
-  "b2343e2cb2022cae": "Fehlgeschlagen",
-  "6160bfe9a5c803d3": "Nicht verfügbar",
-  "301b6a247f93d3b3": "Autoren durchsuchen",
-  "1361771d4805f012": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Merge geladen"],
-        "other": [["count"], " Merges geladen"]
-      }
-    ]
-  ],
-  "f9d5107e259fc26a": "Keine Autoren gefunden",
-  "20e82b9d9020aa30": "Autoren konnten auf dem Host nicht durchsucht werden",
-  "3979310f441ddd5c": "Beliebig",
-  "d14bfd1e3c33026c": "Keine Labels gefunden",
-  "5570e40493f0df67": "Labels konnten auf dem Host nicht durchsucht werden",
-  "8738fbeb3a1cf5db": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " ausgewählt"],
-        "other": [["count"], " ausgewählt"]
-      }
-    ]
-  ],
-  "fe4d961437e66da1": "Status",
-  "336454176dc64618": "Entwurf",
-  "724d858915fac684": "Review",
-  "0437621fc311ddec": "Checks",
-  "7ae07df831e1bf38": "Host",
-  "600af0916cb5b73a": "Server",
-  "3f3beaaa9958fb00": "Projekt",
-  "be82c3e203203181": "Beliebig",
-  "fcc675dbe55a5611": "Autor",
-  "7b11edc242a29002": "Im Review",
-  "5fdab46eb9ca236f": "Verfasst",
   "bfe64d19a9ab2aa8": "Merge-Bereitschaft",
   "b6edb2d330721604": "Wartet auf mich",
+  "29d8b88c443dab1f": "Kürzlich aktualisiert",
   "331f9006b4859f9c": "Neueste angezeigt",
   "982b7558f3bba684": "Älteste angezeigt",
   "570cc7f3230efa0a": "Größte angezeigt",
@@ -12998,6 +12862,8 @@
   ],
   "1d152e8d87ec59ff": "Weitere Antworten",
   "8ad6e11f6c70f005": "Auf dem Host ansehen",
+  "76182af1ca82e194": "Genehmigt",
+  "b2278352631abb42": "Änderungen angefordert",
   "331f996f662b518c": "Wartet auf Review",
   "4fc09b0b8e318d50": ["Konflikte mit ", ["baseBranch"]],
   "d967b0104ee266d8": "Hat Konflikte",
@@ -13154,54 +13020,7 @@
   "fa14a558fc13996b": "Review-Zusammenfassung",
   "f0ca7f4a753eb8c2": "Review-Urteil",
   "befbccd4c77e201f": "Review abschicken",
-  "3625557b4fc8ba68": "In der Beschreibung gefunden",
-  "ad822604a0059e71": "in der Beschreibung gefunden",
   "536afa69113b3cdc": "PRs mit Review-Anfrage an mich",
-  "ccf87bd521a6262a": "Umfang der Pull Requests",
-  "4414a8cc89aee2a4": "Nach Status filtern",
-  "f2fd6e03515d9abc": "Nach Beteiligung filtern",
-  "e6ba20b59a594ac7": "Nach Host filtern",
-  "47d7e9df6c3317f4": "Pull-Request-Pfad",
-  "d30468c73618914d": "Nach Anbieter filtern",
-  "ab01f9bb26df7457": "Alle",
-  "b665a3402d3b6132": "Pull Requests aktualisieren",
-  "3e68dc9ebf575f54": "Pull Requests",
-  "0105dde41a49394c": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Die Zwischenablage-API ist beim Kopieren des Änderungsanfrage-Links nicht verfügbar.",
-        "mr": "Die Zwischenablage-API ist beim Kopieren des Merge-Request-Links nicht verfügbar.",
-        "other": "Die Zwischenablage-API ist beim Kopieren des Pull-Request-Links nicht verfügbar."
-      }
-    ]
-  ],
-  "107f6f2346d8a602": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Der Änderungsanfrage-Link konnte nicht in die Zwischenablage kopiert werden.",
-        "mr": "Der Merge-Request-Link konnte nicht in die Zwischenablage kopiert werden.",
-        "other": "Der Pull-Request-Link konnte nicht in die Zwischenablage kopiert werden."
-      }
-    ]
-  ],
-  "a29603c0eaad2794": "Pull Requests durchsuchen oder label:bug",
-  "15ee8bc75c1646fe": "Wähle zuerst einen Pull Request",
-  "73b5306b70c02abc": "Pull Requests werden geladen…",
-  "ccb45eb58b47a0f0": "Aktualisiere deine Better-Code-Server, um Pull Requests zu durchsuchen.",
-  "afacf4f25b6a2a2a": [["error"], " Die zuletzt geladenen Pull Requests werden angezeigt."],
-  "0dbb6316a2cd3f42": "Pull Requests werden aktualisiert",
-  "46980a32845968e2": "Weitere werden geladen",
-  "657a770e2786ada1": "Alle",
-  "3dc32bdc83646cfd": "Dieser Host konnte nicht gelesen werden.",
-  "fa32ec58bd3d6125": "Alle Server",
-  "adb95d3bb4905033": "Pull Requests sortieren",
-  "096c369a6b22480b": "Sortieren",
-  "78ed532fd774df56": "Weitere Pull Requests laden",
-  "406cdde8249ecb16": "Grenze deine Suche ein, um weitere Pull Requests zu finden.",
   "e11c623ba869d152": "Für dieses Repository ist keine Merge-Methode verfügbar.",
   "4a136718f03dfa56": "Schließen",
   "38164fb184cc3c21": ["#", ["number"], " schließen"],
@@ -13494,8 +13313,6 @@
   "13718a03e3144142": "Jede zu mergende Ebene muss offen und bereit für Review sein.",
   "012c67c7f1a99e33": "Auto-Merge für Stack",
   "4aafe1baf113088a": "Stack mergen",
-  "8fbfc09ab7f1109c": "Stack wird geladen…",
-  "eced1f84abab0149": "Dieser Pull Request ist nicht mehr in einem Stack.",
   "3c0e3770fb13d6a9": "Die Stack-Daten sind möglicherweise veraltet. Wir konnten sie nicht aktualisieren.",
   "3b020e1cfbe7b7de": "Stack wird aktualisiert… Gespeicherte Daten werden angezeigt.",
   "5a1271fb492ed596": "Kommentiert",
@@ -13717,7 +13534,6 @@
   "90084d8fffa782d8": "Von dir verknüpft",
   "d7ed527e069220cf": "Aus diesem Thread erstellt",
   "8f6d43742110dd63": "Vom Agenten verknüpft",
-  "a3d03da7c8b9912e": ["verknüpft", " ", { "i": 1, "v": "v" }],
   "3b86a20ad2f01d95": "Im Stack gefunden",
   "edd5611a96a67013": "Verworfen",
   "3d6039f3e56f6448": "Warte auf Status des Hosts",
@@ -13746,16 +13562,39 @@
   "5f029a6440de2840": "Verknüpfte Elemente nicht verfügbar",
   "f4c3f09d10b451b3": "Die Umgebung des Threads ist nicht verfügbar.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " verknüpft"], "other": [["count"], " verknüpft"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " verknüpft"],
+        "other": [["count"], " verknüpft"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " offen"], "other": [["count"], " offen"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " offen"],
+        "other": [["count"], " offen"]
+      }
+    ]
+  ],
+  "a3d03da7c8b9912e": [
+    "verknüpft",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
   ],
   "106c1bf3308a8c33": "Beobachtet: Der Agent wird geweckt, wenn Checks fertig sind, jemand kommentiert oder der Branch Konflikte hat",
   "15a560968264b0ed": "Öffnen",
   "a4e0e1e0bad3dcd8": "Keine verknüpften Pull Requests",
   "973b668999e33451": "Pull Requests, die der Agent aus diesem Thread öffnet, landen hier. Verknüpfe selbst einen über URL oder Nummer.",
   "24303a7d08e18647": "Issues",
+  "3e68dc9ebf575f54": "Pull Requests",
   "c90f05b0ffda7189": [
     "synchronisiert",
     " ",
@@ -14785,9 +14624,9 @@
   "6b3e8bc1f3ded083": "Nachricht",
   "e638ba944fde98c2": "Trace",
   "fef2638aa5e797f4": "Vollständigen Fehler anzeigen",
+  "6a328224de0502b9": "Standard",
   "66900542779613c5": ["„", ["font"], "“ ist keine Monospace-Schrift"],
   "dda62607690bac8e": "Code und Terminal brauchen eine Schrift mit fester Breite, daher wurde die aktuelle Schrift beibehalten.",
-  "6a328224de0502b9": "Standard",
   "3a6db4ed8fb7bb53": "Schriften suchen…",
   "ea08337bcadd35b4": "Keine Schriften gefunden.",
   "552e844450a93349": "Es sind keine Browser-Profildaten zum Löschen verfügbar.",
@@ -15710,6 +15549,8 @@
   "5de5b5e2925cbf52": "Auf ein Repository, Projekt oder einen Arbeitsbereich beschränkt. Erstelle es in den Bitbucket-Einstellungen dieses Elements.",
   "9e5b039959e38eb3": "Mit einem API-Token statt eines Zugriffstokens.",
   "cdeb60d92a16086a": "Erreicht jedes Repository, auf das dein Atlassian-Konto zugreifen kann. Gib ihm Lese- und Schreibzugriff auf Repositorys und Pull Requests sowie read:user:bitbucket und read:workspace:bitbucket.",
+  "6c669db54fd8a5cd": "Die Adresse deines Bitbucket Server oder Data Center, mit Kontextpfad, falls vorhanden.",
+  "18f770b7d35ee623": "Ein persönliches HTTP-Zugriffstoken aus deinem Bitbucket-Profil. Lesezugriff auf das Repository reicht zum Ansehen von Pull Requests; Schreibzugriff erlaubt auch Mergen, Ablehnen und Kommentieren.",
   "733db4a56e82c7a4": "Ein git.cafe-Token, das vor CAFE_TOKEN und dem cafe-Login verwendet wird, damit GitCafe ohne angemeldete CLI funktioniert.",
   "cac6fd72a138de86": "z. B. --chrome",
   "517b443f80c8d58e": "z. B. 300000",
@@ -16888,7 +16729,12 @@
   "13d078f8b571281a": "Jetzt löschen",
   "12c1de79bb31a6e0": "speicher bereinigung jetzt ausführen ergebnisse bericht entfernt behalten fehlgeschlagen",
   "97338960aeefa5d8": "Worktree-Bereinigung",
+  "ad35914203cbbcf8": "Automatische Worktree-Bereinigung",
   "152b32038c047f5d": "Worktrees gelöschter Threads löschen",
+  "cc60f718e80871cf": "Gemergte Worktrees löschen",
+  "bea353d916b41c16": "Inaktive Worktrees löschen",
+  "7050cd507ede0fab": "Erledigte Worktrees löschen",
+  "4b1741f3c194a123": "Unveränderte Worktrees löschen",
   "28bd74dbcf420b82": "festplatte speicher automatisch löschen gelöscht archivierte threads alt inaktiv gemergt erledigt unverändert worktrees aufbewahrung tage projekt erben aus benutzerdefiniert",
   "06488e13efb35ebc": "Worktree-Speicherort",
   "f144f369ccedfeb3": "worktree speicherort ordner verzeichnis pfad laufwerk externe festplatte",
@@ -16925,7 +16771,7 @@
   "a21b972592cbd8b3": "typografie text graustufen kantenglättung macos dünn",
   "11d55d2e33a6a8b3": "lange zeilen codeblöcke diffs dateivorschauen umbruch",
   "c545435b9a68df44": "gleiche repositorys zusammenfassen umgebungen seitenleiste",
-  "39194bef4bf64ce3": "ausblenden anzeigen Seitenleiste Tabs Pull Requests Issues Nutzung",
+  "4666c449465b247a": "ausblenden anzeigen Seitenleiste Tabs Nutzung",
   "097214df6550b5b2": "projekte sortieren seitenleiste manuell erstellt zuletzt",
   "f1057208d1899124": "zurückstellen vorlagen zeiten später heute abend morgen nächste woche erinnern",
   "79cc709a153be9b7": "nutzung kontingent rate limit zurücksetzen aufwecken wiederherstellen fortsetzen",
@@ -17288,16 +17134,6 @@
       {
         "one": "Stunde",
         "other": "Stunden"
-      }
-    ]
-  ],
-  "10a85bb6ce4c7947": [
-    [
-      "count",
-      "plural",
-      {
-        "one": "Tag",
-        "other": "Tage"
       }
     ]
   ],
@@ -17703,6 +17539,16 @@
   "d8db23c37e3b4683": "Worktree-Speicherort auf Standard zurücksetzen",
   "95e2dbc011342486": [["label"], " verringern"],
   "d3f2820b22c3cd5c": [["label"], " in Tagen"],
+  "10a85bb6ce4c7947": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Tag",
+        "other": "Tage"
+      }
+    ]
+  ],
   "878dfa56ffa95ed2": [["label"], " erhöhen"],
   "6b24800eb19dce6d": "Rotierte Logs",
   "d2ec244eb75fd586": "Browser-Artefakte",
@@ -17763,21 +17609,16 @@
   "4b2f52e1b5de48cb": "Aktualisiere die ausgewählten Umgebungen, um die Speicherbereinigung zu nutzen, oder wähle einen Rechner, der sie unterstützt.",
   "322ac4ef68a717f0": "Unterschiedlich auf den ausgewählten Rechnern",
   "5fbcb53641bf6fa4": "Aktualisiere die ausgewählten Rechner, um die Worktree-Bereinigung für Projekte zu konfigurieren.",
-  "ad35914203cbbcf8": "Automatische Worktree-Bereinigung",
   "a086e2c3cf2cb8b4": "Die Worktrees dieses Projekts behalten, bis du sie manuell löschst.",
   "aefb897336d83a00": "Diese Regeln für dieses Projekt verwenden.",
   "4b79ca149209a529": "Die Worktree-Bereinigungseinstellungen jedes Rechners verwenden.",
   "30744965b7824336": "Aus",
   "7d8ffe2859155d11": "Benutzerdefiniert",
   "b56e53355a6f79d5": "Ungenutzte Worktrees entfernen, wenn aktive oder archivierte Threads gelöscht werden. Worktrees mit lokalen Änderungen bleiben erhalten.",
-  "cc60f718e80871cf": "Gemergte Worktrees löschen",
   "a13c935d29f2427f": "Worktrees entfernen, deren Pull Request gemergt ist und deren Commits im Standard-Branch enthalten sind.",
-  "bea353d916b41c16": "Inaktive Worktrees löschen",
   "637c45d691822ab4": "Worktrees entfernen, nachdem ihre Threads so viele Tage inaktiv waren. Branches und Thread-Verlauf bleiben erhalten.",
-  "7050cd507ede0fab": "Erledigte Worktrees löschen",
   "9ecd713745bf4623": "Offline-Rechner erhalten diese Einstellung nicht",
   "3d0e295b86d9e213": "Worktrees so viele Tage nach dem Erledigen ihres Threads entfernen. Bei 0 Tagen werden sie bei der nächsten Bereinigung entfernt. Branches und Thread-Verlauf bleiben erhalten.",
-  "4b1741f3c194a123": "Unveränderte Worktrees löschen",
   "c05ccb338ab7c6a5": "Worktrees ohne Commits über den Standard-Branch hinaus entfernen.",
   "3a8efe91af5691da": "Einschließlich ignorierter Dateien, außer node_modules.",
   "57b6da999c6ba69d": "Löscht nicht versionierte und ignorierte Dateien, einschließlich .env.",
@@ -19979,8 +19820,5 @@
   "8a7fde7c3ead39fc": "Review-Leitfaden bereit",
   "6d7f7e9d1c304fbf": "Review-Leitfaden fehlgeschlagen",
   "3c0251c48f1b09b1": "Leitfaden öffnen",
-  "f105ebba00bd4f07": "Review-Leitfaden konnte nicht gestartet werden",
-  "6c669db54fd8a5cd": "Die Adresse deines Bitbucket Server oder Data Center, mit Kontextpfad, falls vorhanden.",
-  "18f770b7d35ee623": "Ein persönliches HTTP-Zugriffstoken aus deinem Bitbucket-Profil. Lesezugriff auf das Repository reicht zum Ansehen von Pull Requests; Schreibzugriff erlaubt auch Mergen, Ablehnen und Kommentieren.",
-  "af161f50dfe63d57": [["option"], ": ", ["value"]]
+  "f105ebba00bd4f07": "Review-Leitfaden konnte nicht gestartet werden"
 }

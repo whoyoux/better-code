@@ -20,7 +20,7 @@ import {
   type PullRequestPartitionsSnapshot,
 } from "./pullRequestList.logic";
 
-export const pullRequestListEntryId = (target: Parameters<typeof pullRequestSurfaceId>[0]) =>
+const pullRequestListEntryId = (target: Parameters<typeof pullRequestSurfaceId>[0]) =>
   pullRequestSurfaceId({ ...target, repository: target.repository.toLowerCase() });
 
 /** The held rows narrowed to what the reader asked for, in the groups the list shows. */

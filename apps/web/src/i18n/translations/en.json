@@ -2287,8 +2287,6 @@
   "ecc6d3027eee509d": "Normal",
   "4d4fa2e9cff279f9": [["label"], " On"],
   "c3ebf54d06929c29": [["label"], " Off"],
-  "b6bcd5a674924f68": "Pull requests",
-  "b1b6544a2908aef6": "Issues",
   "883cb1fd1467ce6f": "Usage",
   "a4656c0da1840e7b": [
     "Using ",
@@ -2828,7 +2826,6 @@
       }
     ]
   ],
-  "12ebc88b678d7a97": "Issues cannot be browsed for this host yet.",
   "bee6095ec0820dd2": "Not connected. Add your personal API key to list its issues.",
   "6c9e9697e0097edd": "Not connected. Add your API token to list its issues.",
   "15054a99a0bf2e22": "The saved credential was rejected.",
@@ -5872,8 +5869,6 @@
   "8253bf01dd74b3f5": "Go to file",
   "a98430e73239726f": "Add project",
   "5e80a98bcdfca4b7": "Open WSL folder",
-  "62b66356b58cb841": "Open pull requests",
-  "6e63446be265174c": "Open issues",
   "c4a57796810f295b": "Open workflows",
   "cb786d50180baabf": "Open usage",
   "43bf8f748f083289": "Focus Next Workspace Area",
@@ -6463,6 +6458,7 @@
     ["remote"],
     "\" is set up. Make a commit and push it to share your code."
   ],
+  "afdcf9a76edcdcff": [["additions"], " additions, ", ["deletions"], " deletions"],
   "5a73088ccb8d2596": ["vs ", ["ref"]],
   "9ca614fdc51fd59d": "This connection cannot change source control.",
   "dd20b2bcee55a644": "This action is currently unavailable.",
@@ -6504,7 +6500,6 @@
   "dd0d376a9100cb49": ["Git actions for ", ["name"]],
   "2baafdd458681dbe": "Git actions",
   "ef55448144914e38": "Git action options",
-  "afdcf9a76edcdcff": [["additions"], " additions, ", ["deletions"], " deletions"],
   "8f4547d7366e4b98": "(detached HEAD)",
   "3e3cc42a6d8bb601": "Include all files",
   "0e45d94d1401d20c": ["(", ["selected"], " of ", ["total"], ")"],
@@ -8425,6 +8420,8 @@
   "c1bd3baa29cca071": "More composer controls",
   "0114626b2f60c7b9": ["Compacts automatically at about ", ["tokens"], " tokens."],
   "6aa6204471bcf63b": "Context compacts automatically when needed.",
+  "af161f50dfe63d57": [["option"], ": ", ["value"]],
+  "32cf7644d9c2ba41": "Default",
   "599230b637e5b1a8": "Waiting for the server before file attachments can send",
   "68c7c2b2ff49a6a3": "This server does not accept file attachments right now. Remove the files to send.",
   "3276283a85b605cb": "Image attachment",
@@ -8463,6 +8460,7 @@
   "62e73a0258ffec13": "Search languages",
   "71d8b593668d2106": "No matching languages.",
   "f7801b67d901b54d": "Files and folders",
+  "b6bcd5a674924f68": "Pull requests",
   "a1959ad320a84f28": "Commands",
   "3625049ca3119da9": "Skills",
   "8f8e68974908693e": "App",
@@ -8507,7 +8505,6 @@
   "1f7eedafdb6423d7": "Sending message",
   "25c5ce0cd564a6eb": [["option"], " On"],
   "e124560813bfaf77": [["option"], " Off"],
-  "32cf7644d9c2ba41": "Default",
   "ec8f64656b3d83a8": "On",
   "5247616dc4bf5c38": "Off",
   "f70dcd91536eb023": "Context window",
@@ -11111,13 +11108,13 @@
   "920a5aff23fb3601": "Could not refresh this issue",
   "3ae8121f7b01bef0": "Issue title",
   "133d7c7d7e275e56": "Edit title",
+  "43fd78982dfdb01f": "Description",
+  "5409427d66947407": "Edit description",
+  "0b1272e86761a7d9": "_No description provided._",
   "92e0c20d16914811": "Labels",
   "ceb04aa7bec4922a": "Changing labels needs triage access on this tracker.",
   "d37430d49c7b81e2": "Assignees",
   "6c153c606975ca7d": "Changing assignees needs triage access on this tracker.",
-  "43fd78982dfdb01f": "Description",
-  "5409427d66947407": "Edit description",
-  "0b1272e86761a7d9": "_No description provided._",
   "7a35b2050efbd057": ["Activity (", ["count"], ")"],
   "7bab2b82defa0500": "You cannot comment here.",
   "516def6f5a881e00": "Closes this issue",
@@ -11127,74 +11124,6 @@
   "54420465784bb1bd": "Load older comments",
   "a315f1af55e1949b": "Comments could not be loaded.",
   "9d82ebf35bfb4043": "Nothing has happened here yet.",
-  "72676bb6ee0259c2": "State",
-  "b41dac24853bef0c": "Involvement",
-  "5bcb1854d06fdb27": [["hidden"], " hidden"],
-  "e339f34bb2e4ad66": "Any",
-  "2b234896c0ffea22": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " label"],
-        "other": [["count"], " labels"]
-      }
-    ]
-  ],
-  "c6cd4fa0f73cfbee": "Anyone",
-  "74f2a3cac928b01b": "Show all",
-  "012b7628608bc604": "No matching projects.",
-  "af7eb4f9c7f0f575": "Filters",
-  "08247dd39b0c85ff": "Assignee",
-  "5cad5a7879c8d38c": "No labels found",
-  "74452d03a978e159": "The labels could not be read",
-  "d5f1d840bc1cacf6": "More labels exist than are listed here.",
-  "309a68dc21af399d": "Anyone",
-  "4dc86e84bb5ece63": "The people could not be read",
-  "4103b6b8e0ff3f46": "More people exist than are listed here.",
-  "5e187b57c02408b8": "Issues Assigned to Me",
-  "0b5fd614f5e2d41c": "Open",
-  "aafd11c2573b140b": "Closed",
-  "80934a4c6acdae70": "All",
-  "c2e2e420465925fb": "Everyone",
-  "f73cafb0c66c7b0e": "Assigned to me",
-  "ad695bcabf50c396": "Opened by me",
-  "8da8a448c6efc2b2": "Mentioning me",
-  "29d8b88c443dab1f": "Recently updated",
-  "b09ad1ea73a1d76c": "Newest",
-  "ee07a37a7d4fa36f": "The next page failed.",
-  "2efc3a752cd1f1d3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " project"],
-        "other": [["count"], " projects"]
-      }
-    ]
-  ],
-  "66f919cd9fe92841": "This tracker cannot be read right now.",
-  "487e4bdd845ad99f": "Issues breadcrumb",
-  "d1e2a4e443e39c86": "Select an issue first",
-  "e680f3baa388d993": "Search issues",
-  "259ecde6f0782070": "Sort issues",
-  "690ededdfdb226e2": "Sort",
-  "05853523f71247da": "Filter by tracker",
-  "bae60e3f04d27020": "Refresh issues",
-  "df23678c28c56593": "Every project is hidden",
-  "2ccf231996dc89c2": "No trackers to read",
-  "ffdb63a22901a1fa": "Add a project whose remote is on a supported tracker.",
-  "bde6b3c04b760b43": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " Showing the issues that loaded."
-  ],
-  "952ef13679903db1": "Nothing matches that.",
-  "50d0eefcbc70f840": "No issues under these filters.",
-  "c9cae7bac5f42342": "Load more",
-  "54f59582f641cbaf": "Issues",
   "85da5e5141fa2893": "Could not unlink the issue",
   "8b025c5face1b204": "Could not link the issue",
   "6d96e652810e6b8d": "The server refused it.",
@@ -11926,6 +11855,7 @@
   "8e9aeee24d96f240": "Unable to open check details",
   "0b74a6dd72e244e7": "Loading checks…",
   "2e27dde274c005b2": "No checks reported",
+  "74f2a3cac928b01b": "Show all",
   "3f0916d8b927f5ff": ["Open checks: ", ["summary"]],
   "fa82bf44ddb6ac2b": ["Checks: ", ["summary"]],
   "cb116c139cdace98": "No checks reported",
@@ -12632,7 +12562,6 @@
     "."
   ],
   "ed94b223bff0eb75": "Technical details",
-  "9e3dc1ceb802ad3d": "Loading pull requests",
   "48cc5f346d634d9b": [
     "Loading ",
     [
@@ -12717,74 +12646,9 @@
   "aa33f1bf18961089": "Review requested",
   "01ae2533bad86ff9": "Authored",
   "37305383d6d62f7a": "Others",
-  "40aef797726fc7a7": ["Searching every host for “", ["query"], "”"],
-  "0cded91bcc813e54": "Checking...",
-  "90d5841d810ade3e": "Nothing under these filters",
-  "9c5012ffad51f359": "No pull requests",
-  "60cc693d94033735": "Widen the state, involvement or project filter to see more.",
-  "03b0426dac770d80": "Pull requests from every project in this workspace appear here.",
-  "a4eda188f4f06e36": "Load more pull requests",
-  "45084f66eb18094b": "No projects in this workspace",
-  "12caa5f714eef2d1": "Add a project, and the pull requests from its repository appear here.",
-  "f93c662f9f98d7b3": [
-    "Nothing matches “",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "”"
-  ],
-  "335f16c766b675f9": "The hosts were searched for it. Try fewer words, or search by number, author or branch.",
-  "3e2e4940c7332c07": "Clear search",
-  "904ba7dd648e09c0": "All",
-  "497c9e51db9e4bce": "Drafts only",
-  "2d1a5f9429b12bf0": "Hide drafts",
-  "76182af1ca82e194": "Approved",
-  "b2278352631abb42": "Changes requested",
-  "b2ba395d5f642f3f": "Review required",
-  "dc7b9a7105f8a050": "No reviews",
-  "7b3f43b0c3409434": "Passing",
-  "b2343e2cb2022cae": "Failing",
-  "6160bfe9a5c803d3": "Unavailable",
-  "301b6a247f93d3b3": "Search authors",
-  "1361771d4805f012": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " merge loaded"],
-        "other": [["count"], " merges loaded"]
-      }
-    ]
-  ],
-  "f9d5107e259fc26a": "No authors found",
-  "20e82b9d9020aa30": "Couldn't search authors on the host",
-  "3979310f441ddd5c": "Anyone",
-  "d14bfd1e3c33026c": "No labels found",
-  "5570e40493f0df67": "Couldn't search labels on the host",
-  "8738fbeb3a1cf5db": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " selected"],
-        "other": [["count"], " selected"]
-      }
-    ]
-  ],
-  "fe4d961437e66da1": "State",
-  "336454176dc64618": "Draft",
-  "724d858915fac684": "Review",
-  "0437621fc311ddec": "Checks",
-  "7ae07df831e1bf38": "Host",
-  "600af0916cb5b73a": "Server",
-  "3f3beaaa9958fb00": "Project",
-  "be82c3e203203181": "Anyone",
-  "fcc675dbe55a5611": "Author",
-  "7b11edc242a29002": "Reviewing",
-  "5fdab46eb9ca236f": "Authored",
   "bfe64d19a9ab2aa8": "Merge readiness",
   "b6edb2d330721604": "Blocked on me",
+  "29d8b88c443dab1f": "Recently updated",
   "331f9006b4859f9c": "Newest shown",
   "982b7558f3bba684": "Oldest shown",
   "570cc7f3230efa0a": "Largest shown",
@@ -12824,6 +12688,8 @@
   ],
   "1d152e8d87ec59ff": "More replies",
   "8ad6e11f6c70f005": "View on host",
+  "76182af1ca82e194": "Approved",
+  "b2278352631abb42": "Changes requested",
   "331f996f662b518c": "Awaiting review",
   "4fc09b0b8e318d50": ["Conflicts with ", ["baseBranch"]],
   "d967b0104ee266d8": "Has conflicts",
@@ -12981,58 +12847,7 @@
   "fa14a558fc13996b": "Review summary",
   "f0ca7f4a753eb8c2": "Review verdict",
   "befbccd4c77e201f": "Submit review",
-  "3625557b4fc8ba68": "Matched in the description",
-  "ad822604a0059e71": "matched in the description",
   "536afa69113b3cdc": "PRs Requesting My Review",
-  "ccf87bd521a6262a": "Pull request scope",
-  "4414a8cc89aee2a4": "Filter by state",
-  "f2fd6e03515d9abc": "Filter by involvement",
-  "e6ba20b59a594ac7": "Filter by host",
-  "47d7e9df6c3317f4": "Pull requests breadcrumb",
-  "d30468c73618914d": "Filter by provider",
-  "ab01f9bb26df7457": "All",
-  "b665a3402d3b6132": "Refresh pull requests",
-  "3e68dc9ebf575f54": "Pull requests",
-  "0105dde41a49394c": [
-    "Clipboard API is unavailable while copying ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " link."
-  ],
-  "107f6f2346d8a602": [
-    "Failed to copy ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " link to the clipboard."
-  ],
-  "a29603c0eaad2794": "Search pull requests, or label:bug",
-  "15ee8bc75c1646fe": "Select a pull request first",
-  "73b5306b70c02abc": "Loading pull requests…",
-  "ccb45eb58b47a0f0": "Update your Better Code servers to browse pull requests.",
-  "afacf4f25b6a2a2a": [["error"], " Showing the last pull requests loaded."],
-  "0dbb6316a2cd3f42": "Updating pull requests",
-  "46980a32845968e2": "Loading more",
-  "657a770e2786ada1": "All",
-  "3dc32bdc83646cfd": "This host could not be read.",
-  "fa32ec58bd3d6125": "All servers",
-  "adb95d3bb4905033": "Sort pull requests",
-  "096c369a6b22480b": "Sort",
-  "78ed532fd774df56": "Load more pull requests",
-  "406cdde8249ecb16": "Narrow your search to find more pull requests.",
   "e11c623ba869d152": "No merge method is available for this repository.",
   "4a136718f03dfa56": "Close",
   "38164fb184cc3c21": ["Close #", ["number"]],
@@ -13331,8 +13146,6 @@
   "13718a03e3144142": "Every layer being merged must be open and ready for review.",
   "012c67c7f1a99e33": "Auto-merge stack",
   "4aafe1baf113088a": "Merge stack",
-  "8fbfc09ab7f1109c": "Loading stack…",
-  "eced1f84abab0149": "This pull request is no longer in a stack.",
   "3c0e3770fb13d6a9": "Stack data may be stale. We couldn’t refresh it.",
   "3b020e1cfbe7b7de": "Refreshing stack… Showing saved data.",
   "5a1271fb492ed596": "Commented",
@@ -13562,7 +13375,6 @@
   "90084d8fffa782d8": "Linked by you",
   "d7ed527e069220cf": "Created from this thread",
   "8f6d43742110dd63": "Linked by the agent",
-  "a3d03da7c8b9912e": ["linked", " ", { "i": 1, "v": "v" }],
   "3b86a20ad2f01d95": "Found in the stack",
   "edd5611a96a67013": "Dismissed",
   "3d6039f3e56f6448": "Waiting for host state",
@@ -13594,16 +13406,39 @@
   "5f029a6440de2840": "Linked items unavailable",
   "f4c3f09d10b451b3": "The thread's environment is not available.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " linked"], "other": [["count"], " linked"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " linked"],
+        "other": [["count"], " linked"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " open"], "other": [["count"], " open"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " open"],
+        "other": [["count"], " open"]
+      }
+    ]
+  ],
+  "a3d03da7c8b9912e": [
+    "linked",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
   ],
   "106c1bf3308a8c33": "Watching: the agent wakes when checks finish, someone comments, or the branch conflicts",
   "15a560968264b0ed": "Open",
   "a4e0e1e0bad3dcd8": "No linked pull requests",
   "973b668999e33451": "Pull requests the agent opens from this thread land here. Link one yourself from a URL or a number.",
   "24303a7d08e18647": "Issues",
+  "3e68dc9ebf575f54": "Pull requests",
   "c90f05b0ffda7189": [
     "synced",
     " ",
@@ -14614,9 +14449,9 @@
   "6b3e8bc1f3ded083": "Message",
   "e638ba944fde98c2": "Trace",
   "fef2638aa5e797f4": "Show full error",
+  "6a328224de0502b9": "default",
   "66900542779613c5": ["\"", ["font"], "\" isn't monospace"],
   "dda62607690bac8e": "Code and terminal need a fixed-width font, so the current font was kept.",
-  "6a328224de0502b9": "default",
   "3a6db4ed8fb7bb53": "Search fonts…",
   "ea08337bcadd35b4": "No fonts found.",
   "552e844450a93349": "Browser profile data is not available to clear.",
@@ -15529,6 +15364,8 @@
   "5de5b5e2925cbf52": "Scoped to one repository, project, or workspace. Create it in that item's Bitbucket settings.",
   "9e5b039959e38eb3": "With an API token instead of an access token.",
   "cdeb60d92a16086a": "Reaches every repository your Atlassian account can. Give it read and write access to repositories and pull requests, plus read:user:bitbucket and read:workspace:bitbucket.",
+  "6c669db54fd8a5cd": "Your Bitbucket Server or Data Center address, with its context path if it has one.",
+  "18f770b7d35ee623": "A personal HTTP access token from your Bitbucket profile. Repository read is enough to view pull requests; write also lets you merge, decline, and comment.",
   "733db4a56e82c7a4": "A git.cafe token, used before CAFE_TOKEN and the cafe login, so GitCafe works without the CLI signed in.",
   "cac6fd72a138de86": "e.g. --chrome",
   "517b443f80c8d58e": "e.g. 300000",
@@ -16721,7 +16558,12 @@
   "13d078f8b571281a": "Delete now",
   "12c1de79bb31a6e0": "storage cleanup run now results report removed kept failed",
   "97338960aeefa5d8": "Worktree cleanup",
+  "ad35914203cbbcf8": "Automatic worktree cleanup",
   "152b32038c047f5d": "Delete worktrees with deleted threads",
+  "cc60f718e80871cf": "Delete merged worktrees",
+  "bea353d916b41c16": "Delete inactive worktrees",
+  "7050cd507ede0fab": "Delete settled worktrees",
+  "4b1741f3c194a123": "Delete unchanged worktrees",
   "28bd74dbcf420b82": "disk storage automatic delete deleted archived threads old inactive merged settled unchanged worktrees retention days project inherit off custom",
   "06488e13efb35ebc": "Worktree location",
   "f144f369ccedfeb3": "worktree location folder directory path drive external disk",
@@ -16758,7 +16600,7 @@
   "a21b972592cbd8b3": "typography text grayscale anti aliasing macos thin",
   "11d55d2e33a6a8b3": "long lines code blocks diffs file previews",
   "c545435b9a68df44": "combine matching repositories environments sidebar",
-  "39194bef4bf64ce3": "hide show sidebar tabs pull requests issues usage",
+  "4666c449465b247a": "hide show sidebar tabs usage",
   "097214df6550b5b2": "sort projects sidebar manual created recent",
   "f1057208d1899124": "snooze presets times later tonight tomorrow next week remind",
   "79cc709a153be9b7": "usage quota rate limit reset wake recover continue",
@@ -17121,16 +16963,6 @@
       {
         "one": "hour",
         "other": "hours"
-      }
-    ]
-  ],
-  "10a85bb6ce4c7947": [
-    [
-      "count",
-      "plural",
-      {
-        "one": "day",
-        "other": "days"
       }
     ]
   ],
@@ -17536,6 +17368,16 @@
   "d8db23c37e3b4683": "Reset worktree location to default",
   "95e2dbc011342486": ["Decrease ", ["label"]],
   "d3f2820b22c3cd5c": [["label"], " in days"],
+  "10a85bb6ce4c7947": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "day",
+        "other": "days"
+      }
+    ]
+  ],
   "878dfa56ffa95ed2": ["Increase ", ["label"]],
   "6b24800eb19dce6d": "Rotated logs",
   "d2ec244eb75fd586": "Browser artifacts",
@@ -17589,21 +17431,16 @@
   "4b2f52e1b5de48cb": "Update the selected environments to use storage cleanup, or choose a machine that supports it.",
   "322ac4ef68a717f0": "Mixed across selected machines",
   "5fbcb53641bf6fa4": "Update the selected machines to configure project worktree cleanup.",
-  "ad35914203cbbcf8": "Automatic worktree cleanup",
   "a086e2c3cf2cb8b4": "Keep this project's worktrees until you delete them manually.",
   "aefb897336d83a00": "Use these rules for this project.",
   "4b79ca149209a529": "Use each machine's worktree cleanup settings.",
   "30744965b7824336": "Off",
   "7d8ffe2859155d11": "Custom",
   "b56e53355a6f79d5": "Remove unused worktrees when active or archived threads are deleted. Worktrees with local changes are kept.",
-  "cc60f718e80871cf": "Delete merged worktrees",
   "a13c935d29f2427f": "Remove worktrees whose pull request is merged and whose commits are included in the default branch.",
-  "bea353d916b41c16": "Delete inactive worktrees",
   "637c45d691822ab4": "Remove worktrees after their threads have been inactive for this many days. Branches and thread history are kept.",
-  "7050cd507ede0fab": "Delete settled worktrees",
   "9ecd713745bf4623": "Offline machines will not get this setting",
   "3d0e295b86d9e213": "Remove worktrees this many days after their thread settles. Set 0 days to remove them at the next cleanup. Branches and thread history are kept.",
-  "4b1741f3c194a123": "Delete unchanged worktrees",
   "c05ccb338ab7c6a5": "Remove worktrees with no commits beyond the default branch.",
   "3a8efe91af5691da": "Includes ignored files, except node_modules.",
   "57b6da999c6ba69d": "Deletes untracked and ignored files, including .env.",
@@ -19767,8 +19604,5 @@
   "8a7fde7c3ead39fc": "Review guide ready",
   "6d7f7e9d1c304fbf": "Review guide failed",
   "3c0251c48f1b09b1": "Open guide",
-  "f105ebba00bd4f07": "Could not start a review guide",
-  "6c669db54fd8a5cd": "Your Bitbucket Server or Data Center address, with its context path if it has one.",
-  "18f770b7d35ee623": "A personal HTTP access token from your Bitbucket profile. Repository read is enough to view pull requests; write also lets you merge, decline, and comment.",
-  "af161f50dfe63d57": [["option"], ": ", ["value"]]
+  "f105ebba00bd4f07": "Could not start a review guide"
 }

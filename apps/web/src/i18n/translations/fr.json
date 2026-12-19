@@ -2311,8 +2311,6 @@
   "ecc6d3027eee509d": "Normal",
   "4d4fa2e9cff279f9": [["label"], " activé"],
   "c3ebf54d06929c29": [["label"], " désactivé"],
-  "b6bcd5a674924f68": "Pull requests",
-  "b1b6544a2908aef6": "Tickets",
   "883cb1fd1467ce6f": "Utilisation",
   "a4656c0da1840e7b": [
     ["names"],
@@ -2882,7 +2880,6 @@
       }
     ]
   ],
-  "12ebc88b678d7a97": "Les tickets de cet hôte ne peuvent pas encore être consultés.",
   "bee6095ec0820dd2": "Non connecté. Ajoutez votre clé d’API personnelle pour lister ses tickets.",
   "6c9e9697e0097edd": "Non connecté. Ajoutez votre jeton d’API pour lister ses tickets.",
   "15054a99a0bf2e22": "L’identifiant enregistré a été refusé.",
@@ -5975,8 +5972,6 @@
   "8253bf01dd74b3f5": "Aller au fichier",
   "a98430e73239726f": "Ajouter un projet",
   "5e80a98bcdfca4b7": "Ouvrir un dossier WSL",
-  "62b66356b58cb841": "Ouvrir les pull requests",
-  "6e63446be265174c": "Ouvrir les tickets",
   "c4a57796810f295b": "Ouvrir les workflows",
   "cb786d50180baabf": "Ouvrir l’utilisation",
   "43bf8f748f083289": "Activer la zone de travail suivante",
@@ -6577,6 +6572,7 @@
     ["remote"],
     " » est configuré. Faites un commit et poussez-le pour partager votre code."
   ],
+  "afdcf9a76edcdcff": [["additions"], " ajouts, ", ["deletions"], " suppressions"],
   "5a73088ccb8d2596": ["vs ", ["ref"]],
   "9ca614fdc51fd59d": "Cette connexion ne peut pas modifier la gestion de versions.",
   "dd20b2bcee55a644": "Cette action est actuellement indisponible.",
@@ -6617,7 +6613,6 @@
   "dd0d376a9100cb49": ["Actions Git pour ", ["name"]],
   "2baafdd458681dbe": "Actions Git",
   "ef55448144914e38": "Options des actions Git",
-  "afdcf9a76edcdcff": [["additions"], " ajouts, ", ["deletions"], " suppressions"],
   "8f4547d7366e4b98": "(HEAD détachée)",
   "3e3cc42a6d8bb601": "Inclure tous les fichiers",
   "0e45d94d1401d20c": ["(", ["selected"], " sur ", ["total"], ")"],
@@ -8551,6 +8546,8 @@
   "c1bd3baa29cca071": "Plus de commandes de la zone de saisie",
   "0114626b2f60c7b9": ["Compactage automatique vers ", ["tokens"], " tokens."],
   "6aa6204471bcf63b": "Le contexte est compacté automatiquement si nécessaire.",
+  "af161f50dfe63d57": [["option"], ": ", ["value"]],
+  "32cf7644d9c2ba41": "Par défaut",
   "599230b637e5b1a8": "En attente du serveur avant de pouvoir envoyer les pièces jointes",
   "68c7c2b2ff49a6a3": "Ce serveur n’accepte pas les pièces jointes pour le moment. Retirez les fichiers pour envoyer.",
   "3276283a85b605cb": "Image jointe",
@@ -8589,6 +8586,7 @@
   "62e73a0258ffec13": "Rechercher un langage",
   "71d8b593668d2106": "Aucun langage correspondant.",
   "f7801b67d901b54d": "Fichiers et dossiers",
+  "b6bcd5a674924f68": "Pull requests",
   "a1959ad320a84f28": "Commandes",
   "3625049ca3119da9": "Skills",
   "8f8e68974908693e": "App",
@@ -8633,7 +8631,6 @@
   "1f7eedafdb6423d7": "Envoi du message",
   "25c5ce0cd564a6eb": [["option"], " activé"],
   "e124560813bfaf77": [["option"], " désactivé"],
-  "32cf7644d9c2ba41": "Par défaut",
   "ec8f64656b3d83a8": "Activé",
   "5247616dc4bf5c38": "Désactivé",
   "f70dcd91536eb023": "Fenêtre de contexte",
@@ -11295,13 +11292,13 @@
   "920a5aff23fb3601": "Impossible d’actualiser ce ticket",
   "3ae8121f7b01bef0": "Titre du ticket",
   "133d7c7d7e275e56": "Modifier le titre",
+  "43fd78982dfdb01f": "Description",
+  "5409427d66947407": "Modifier la description",
+  "0b1272e86761a7d9": "_Aucune description fournie._",
   "92e0c20d16914811": "Libellés",
   "ceb04aa7bec4922a": "La modification des libellés nécessite un accès de triage sur ce gestionnaire de tickets.",
   "d37430d49c7b81e2": "Assignés",
   "6c153c606975ca7d": "La modification des assignés nécessite un accès de triage sur ce gestionnaire de tickets.",
-  "43fd78982dfdb01f": "Description",
-  "5409427d66947407": "Modifier la description",
-  "0b1272e86761a7d9": "_Aucune description fournie._",
   "7a35b2050efbd057": ["Activité (", ["count"], ")"],
   "7bab2b82defa0500": "Vous ne pouvez pas commenter ici.",
   "516def6f5a881e00": "Ferme ce ticket",
@@ -11311,74 +11308,6 @@
   "54420465784bb1bd": "Charger les commentaires plus anciens",
   "a315f1af55e1949b": "Impossible de charger les commentaires.",
   "9d82ebf35bfb4043": "Rien ne s’est encore passé ici.",
-  "72676bb6ee0259c2": "État",
-  "b41dac24853bef0c": "Participation",
-  "5bcb1854d06fdb27": [["hidden"], " masqués"],
-  "e339f34bb2e4ad66": "Tous",
-  "2b234896c0ffea22": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " libellé"],
-        "other": [["count"], " libellés"]
-      }
-    ]
-  ],
-  "c6cd4fa0f73cfbee": "N’importe qui",
-  "74f2a3cac928b01b": "Tout afficher",
-  "012b7628608bc604": "Aucun projet correspondant.",
-  "af7eb4f9c7f0f575": "Filtres",
-  "08247dd39b0c85ff": "Assigné",
-  "5cad5a7879c8d38c": "Aucun libellé trouvé",
-  "74452d03a978e159": "Les libellés n’ont pas pu être lus",
-  "d5f1d840bc1cacf6": "Il existe plus de libellés que ceux listés ici.",
-  "309a68dc21af399d": "N’importe qui",
-  "4dc86e84bb5ece63": "Les personnes n’ont pas pu être lues",
-  "4103b6b8e0ff3f46": "Il existe plus de personnes que celles listées ici.",
-  "5e187b57c02408b8": "Tickets qui me sont assignés",
-  "0b5fd614f5e2d41c": "Ouvert",
-  "aafd11c2573b140b": "Fermé",
-  "80934a4c6acdae70": "Tous",
-  "c2e2e420465925fb": "Tout le monde",
-  "f73cafb0c66c7b0e": "Assignés à moi",
-  "ad695bcabf50c396": "Ouverts par moi",
-  "8da8a448c6efc2b2": "Me mentionnant",
-  "29d8b88c443dab1f": "Mises à jour récemment",
-  "b09ad1ea73a1d76c": "Plus récents",
-  "ee07a37a7d4fa36f": "Le chargement de la page suivante a échoué.",
-  "2efc3a752cd1f1d3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " projet"],
-        "other": [["count"], " projets"]
-      }
-    ]
-  ],
-  "66f919cd9fe92841": "Ce gestionnaire de tickets ne peut pas être lu pour le moment.",
-  "487e4bdd845ad99f": "Fil d’Ariane des tickets",
-  "d1e2a4e443e39c86": "Sélectionnez d’abord un ticket",
-  "e680f3baa388d993": "Rechercher des tickets",
-  "259ecde6f0782070": "Trier les tickets",
-  "690ededdfdb226e2": "Trier",
-  "05853523f71247da": "Filtrer par gestionnaire de tickets",
-  "bae60e3f04d27020": "Actualiser les tickets",
-  "df23678c28c56593": "Tous les projets sont masqués",
-  "2ccf231996dc89c2": "Aucun gestionnaire de tickets à lire",
-  "ffdb63a22901a1fa": "Ajoutez un projet dont le remote est sur un gestionnaire de tickets pris en charge.",
-  "bde6b3c04b760b43": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " Affichage des tickets chargés."
-  ],
-  "952ef13679903db1": "Rien ne correspond.",
-  "50d0eefcbc70f840": "Aucun ticket avec ces filtres.",
-  "c9cae7bac5f42342": "Charger plus",
-  "54f59582f641cbaf": "Tickets",
   "85da5e5141fa2893": "Impossible de dissocier le ticket",
   "8b025c5face1b204": "Impossible d’associer le ticket",
   "6d96e652810e6b8d": "Le serveur l’a refusé.",
@@ -12094,6 +12023,7 @@
   "8e9aeee24d96f240": "Impossible d’ouvrir les détails du check",
   "0b74a6dd72e244e7": "Chargement des checks…",
   "2e27dde274c005b2": "Aucun check signalé",
+  "74f2a3cac928b01b": "Tout afficher",
   "3f0916d8b927f5ff": ["Ouvrir les checks : ", ["summary"]],
   "fa82bf44ddb6ac2b": ["Checks : ", ["summary"]],
   "cb116c139cdace98": "Aucun check signalé",
@@ -12794,7 +12724,6 @@
     "."
   ],
   "ed94b223bff0eb75": "Détails techniques",
-  "9e3dc1ceb802ad3d": "Chargement des pull requests",
   "48cc5f346d634d9b": [
     "Chargement de la ",
     [
@@ -12878,74 +12807,9 @@
   "aa33f1bf18961089": "Revue demandée",
   "01ae2533bad86ff9": "Créées par moi",
   "37305383d6d62f7a": "Autres",
-  "40aef797726fc7a7": ["Recherche de « ", ["query"], " » sur tous les hôtes"],
-  "0cded91bcc813e54": "Vérification...",
-  "90d5841d810ade3e": "Rien avec ces filtres",
-  "9c5012ffad51f359": "Aucune pull request",
-  "60cc693d94033735": "Élargissez le filtre d’état, de participation ou de projet pour en voir plus.",
-  "03b0426dac770d80": "Les pull requests de tous les projets de cet espace de travail apparaissent ici.",
-  "a4eda188f4f06e36": "Charger plus de pull requests",
-  "45084f66eb18094b": "Aucun projet dans cet espace de travail",
-  "12caa5f714eef2d1": "Ajoutez un projet, et les pull requests de son dépôt apparaîtront ici.",
-  "f93c662f9f98d7b3": [
-    "Rien ne correspond à « ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " »"
-  ],
-  "335f16c766b675f9": "La recherche a porté sur les hôtes. Essayez moins de mots, ou cherchez par numéro, auteur ou branche.",
-  "3e2e4940c7332c07": "Effacer la recherche",
-  "904ba7dd648e09c0": "Toutes",
-  "497c9e51db9e4bce": "Brouillons uniquement",
-  "2d1a5f9429b12bf0": "Masquer les brouillons",
-  "76182af1ca82e194": "Approuvée",
-  "b2278352631abb42": "Modifications demandées",
-  "b2ba395d5f642f3f": "Revue requise",
-  "dc7b9a7105f8a050": "Aucune revue",
-  "7b3f43b0c3409434": "Réussies",
-  "b2343e2cb2022cae": "En échec",
-  "6160bfe9a5c803d3": "Indisponible",
-  "301b6a247f93d3b3": "Rechercher des auteurs",
-  "1361771d4805f012": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " fusion chargée"],
-        "other": [["count"], " fusions chargées"]
-      }
-    ]
-  ],
-  "f9d5107e259fc26a": "Aucun auteur trouvé",
-  "20e82b9d9020aa30": "Impossible de rechercher des auteurs sur l’hôte",
-  "3979310f441ddd5c": "Tout le monde",
-  "d14bfd1e3c33026c": "Aucun label trouvé",
-  "5570e40493f0df67": "Impossible de rechercher des labels sur l’hôte",
-  "8738fbeb3a1cf5db": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " sélectionné"],
-        "other": [["count"], " sélectionnés"]
-      }
-    ]
-  ],
-  "fe4d961437e66da1": "État",
-  "336454176dc64618": "Brouillon",
-  "724d858915fac684": "Revue",
-  "0437621fc311ddec": "Vérifications",
-  "7ae07df831e1bf38": "Hôte",
-  "600af0916cb5b73a": "Serveur",
-  "3f3beaaa9958fb00": "Projet",
-  "be82c3e203203181": "Tout le monde",
-  "fcc675dbe55a5611": "Auteur",
-  "7b11edc242a29002": "En revue",
-  "5fdab46eb9ca236f": "Créées par moi",
   "bfe64d19a9ab2aa8": "Prête à fusionner",
   "b6edb2d330721604": "Bloquées par moi",
+  "29d8b88c443dab1f": "Mises à jour récemment",
   "331f9006b4859f9c": "Plus récentes affichées",
   "982b7558f3bba684": "Plus anciennes affichées",
   "570cc7f3230efa0a": "Plus grandes affichées",
@@ -12985,6 +12849,8 @@
   ],
   "1d152e8d87ec59ff": "Plus de réponses",
   "8ad6e11f6c70f005": "Voir sur l’hôte",
+  "76182af1ca82e194": "Approuvée",
+  "b2278352631abb42": "Modifications demandées",
   "331f996f662b518c": "En attente de revue",
   "4fc09b0b8e318d50": ["En conflit avec ", ["baseBranch"]],
   "d967b0104ee266d8": "A des conflits",
@@ -13141,58 +13007,7 @@
   "fa14a558fc13996b": "Résumé de la revue",
   "f0ca7f4a753eb8c2": "Verdict de la revue",
   "befbccd4c77e201f": "Soumettre la revue",
-  "3625557b4fc8ba68": "Trouvé dans la description",
-  "ad822604a0059e71": "trouvé dans la description",
   "536afa69113b3cdc": "PR qui demandent ma revue",
-  "ccf87bd521a6262a": "Portée des pull requests",
-  "4414a8cc89aee2a4": "Filtrer par état",
-  "f2fd6e03515d9abc": "Filtrer par participation",
-  "e6ba20b59a594ac7": "Filtrer par hôte",
-  "47d7e9df6c3317f4": "Fil d’Ariane des pull requests",
-  "d30468c73618914d": "Filtrer par fournisseur",
-  "ab01f9bb26df7457": "Tous",
-  "b665a3402d3b6132": "Actualiser les pull requests",
-  "3e68dc9ebf575f54": "Pull requests",
-  "0105dde41a49394c": [
-    "L’API Presse-papiers n’est pas disponible pour copier le lien de la ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "demande de modification",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    "."
-  ],
-  "107f6f2346d8a602": [
-    "Impossible de copier le lien de la ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "demande de modification",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " dans le presse-papiers."
-  ],
-  "a29603c0eaad2794": "Rechercher des pull requests, ou label:bug",
-  "15ee8bc75c1646fe": "Sélectionnez d’abord une pull request",
-  "73b5306b70c02abc": "Chargement des pull requests…",
-  "ccb45eb58b47a0f0": "Mettez à jour vos serveurs Better Code pour parcourir les pull requests.",
-  "afacf4f25b6a2a2a": [["error"], " Affichage des dernières pull requests chargées."],
-  "0dbb6316a2cd3f42": "Mise à jour des pull requests",
-  "46980a32845968e2": "Chargement d’autres éléments",
-  "657a770e2786ada1": "Tous",
-  "3dc32bdc83646cfd": "Impossible de lire cet hôte.",
-  "fa32ec58bd3d6125": "Tous les serveurs",
-  "adb95d3bb4905033": "Trier les pull requests",
-  "096c369a6b22480b": "Trier",
-  "78ed532fd774df56": "Charger plus de pull requests",
-  "406cdde8249ecb16": "Affinez votre recherche pour trouver plus de pull requests.",
   "e11c623ba869d152": "Aucune méthode de fusion n’est disponible pour ce dépôt.",
   "4a136718f03dfa56": "Fermer",
   "38164fb184cc3c21": ["Fermer #", ["number"]],
@@ -13491,8 +13306,6 @@
   "13718a03e3144142": "Chaque couche fusionnée doit être ouverte et prête pour la revue.",
   "012c67c7f1a99e33": "Fusion automatique de la pile",
   "4aafe1baf113088a": "Fusionner la pile",
-  "8fbfc09ab7f1109c": "Chargement de la pile…",
-  "eced1f84abab0149": "Cette pull request ne fait plus partie d’une pile.",
   "3c0e3770fb13d6a9": "Les données de la pile sont peut-être obsolètes. Nous n’avons pas pu les actualiser.",
   "3b020e1cfbe7b7de": "Actualisation de la pile… Affichage des données enregistrées.",
   "5a1271fb492ed596": "Commentée",
@@ -13727,7 +13540,6 @@
   "90084d8fffa782d8": "Associée par vous",
   "d7ed527e069220cf": "Créée depuis ce fil",
   "8f6d43742110dd63": "Associée par l’agent",
-  "a3d03da7c8b9912e": ["associée", " ", { "i": 1, "v": "v" }],
   "3b86a20ad2f01d95": "Trouvée dans la pile",
   "edd5611a96a67013": "Écartée",
   "3d6039f3e56f6448": "En attente de l’état de l’hôte",
@@ -13760,16 +13572,39 @@
   "5f029a6440de2840": "Éléments associés indisponibles",
   "f4c3f09d10b451b3": "L’environnement du fil n’est pas disponible.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " associée"], "other": [["count"], " associées"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " associée"],
+        "other": [["count"], " associées"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " ouverte"], "other": [["count"], " ouvertes"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " ouverte"],
+        "other": [["count"], " ouvertes"]
+      }
+    ]
+  ],
+  "a3d03da7c8b9912e": [
+    "associée",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
   ],
   "106c1bf3308a8c33": "Surveillance : l’agent se réveille quand les checks se terminent, que quelqu’un commente ou que la branche entre en conflit",
   "15a560968264b0ed": "Ouvrir",
   "a4e0e1e0bad3dcd8": "Aucune pull request associée",
   "973b668999e33451": "Les pull requests que l’agent ouvre depuis ce fil arrivent ici. Associez-en une vous-même à partir d’une URL ou d’un numéro.",
   "24303a7d08e18647": "Tickets",
+  "3e68dc9ebf575f54": "Pull requests",
   "c90f05b0ffda7189": [
     "synchronisé",
     " ",
@@ -14793,9 +14628,9 @@
   "6b3e8bc1f3ded083": "Message",
   "e638ba944fde98c2": "Trace",
   "fef2638aa5e797f4": "Afficher l’erreur complète",
+  "6a328224de0502b9": "par défaut",
   "66900542779613c5": ["« ", ["font"], " » n’est pas à chasse fixe"],
   "dda62607690bac8e": "Le code et le terminal nécessitent une police à chasse fixe, la police actuelle a donc été conservée.",
-  "6a328224de0502b9": "par défaut",
   "3a6db4ed8fb7bb53": "Rechercher des polices…",
   "ea08337bcadd35b4": "Aucune police trouvée.",
   "552e844450a93349": "Aucune donnée de profil de navigateur à effacer.",
@@ -15718,6 +15553,8 @@
   "5de5b5e2925cbf52": "Limité à un dépôt, un projet ou un espace de travail. Créez-le dans les paramètres Bitbucket de cet élément.",
   "9e5b039959e38eb3": "Avec un jeton d’API au lieu d’un jeton d’accès.",
   "cdeb60d92a16086a": "Accède à tous les dépôts accessibles à votre compte Atlassian. Accordez-lui l’accès en lecture et en écriture aux dépôts et aux pull requests, ainsi que read:user:bitbucket et read:workspace:bitbucket.",
+  "6c669db54fd8a5cd": "L’adresse de votre Bitbucket Server ou Data Center, avec son chemin de contexte s’il en a un.",
+  "18f770b7d35ee623": "Un jeton d’accès HTTP personnel de votre profil Bitbucket. La lecture du dépôt suffit pour consulter les pull requests ; l’écriture permet aussi de fusionner, refuser et commenter.",
   "733db4a56e82c7a4": "Un jeton git.cafe, utilisé avant CAFE_TOKEN et la connexion cafe, pour que GitCafe fonctionne sans connexion à la CLI.",
   "cac6fd72a138de86": "p. ex. --chrome",
   "517b443f80c8d58e": "p. ex. 300000",
@@ -16920,7 +16757,12 @@
   "13d078f8b571281a": "Supprimer maintenant",
   "12c1de79bb31a6e0": "stockage nettoyage exécuter maintenant résultats rapport supprimés conservés échecs",
   "97338960aeefa5d8": "Nettoyage des worktrees",
+  "ad35914203cbbcf8": "Nettoyage automatique des worktrees",
   "152b32038c047f5d": "Supprimer les worktrees des fils supprimés",
+  "cc60f718e80871cf": "Supprimer les worktrees fusionnés",
+  "bea353d916b41c16": "Supprimer les worktrees inactifs",
+  "7050cd507ede0fab": "Supprimer les worktrees clos",
+  "4b1741f3c194a123": "Supprimer les worktrees inchangés",
   "28bd74dbcf420b82": "disque stockage automatique supprimer supprimés fils archivés anciens inactifs fusionnés clos inchangés worktrees conservation jours projet hériter désactivé personnalisé",
   "06488e13efb35ebc": "Emplacement des worktrees",
   "f144f369ccedfeb3": "emplacement worktree dossier répertoire chemin lecteur disque externe",
@@ -16957,7 +16799,7 @@
   "a21b972592cbd8b3": "typographie texte niveaux de gris anticrénelage macos fin",
   "11d55d2e33a6a8b3": "lignes longues blocs de code diffs aperçus de fichiers",
   "c545435b9a68df44": "combiner dépôts correspondants environnements barre latérale",
-  "39194bef4bf64ce3": "masquer afficher barre latérale onglets pull requests tickets utilisation",
+  "4666c449465b247a": "masquer afficher barre latérale onglets utilisation",
   "097214df6550b5b2": "trier projets barre latérale manuel créés récents",
   "f1057208d1899124": "reporter préréglages heures plus tard ce soir demain semaine prochaine rappel",
   "79cc709a153be9b7": "utilisation quota limite de débit réinitialisation réveil récupérer continuer",
@@ -17320,16 +17162,6 @@
       {
         "one": "heure",
         "other": "heures"
-      }
-    ]
-  ],
-  "10a85bb6ce4c7947": [
-    [
-      "count",
-      "plural",
-      {
-        "one": "jour",
-        "other": "jours"
       }
     ]
   ],
@@ -17735,6 +17567,16 @@
   "d8db23c37e3b4683": "Réinitialiser l’emplacement des worktrees à la valeur par défaut",
   "95e2dbc011342486": ["Diminuer ", ["label"]],
   "d3f2820b22c3cd5c": [["label"], " en jours"],
+  "10a85bb6ce4c7947": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "jour",
+        "other": "jours"
+      }
+    ]
+  ],
   "878dfa56ffa95ed2": ["Augmenter ", ["label"]],
   "6b24800eb19dce6d": "Journaux archivés",
   "d2ec244eb75fd586": "Artefacts du navigateur",
@@ -17795,21 +17637,16 @@
   "4b2f52e1b5de48cb": "Mettez à jour les environnements sélectionnés pour utiliser le nettoyage du stockage, ou choisissez une machine qui le prend en charge.",
   "322ac4ef68a717f0": "Varie selon les machines sélectionnées",
   "5fbcb53641bf6fa4": "Mettez à jour les machines sélectionnées pour configurer le nettoyage des worktrees du projet.",
-  "ad35914203cbbcf8": "Nettoyage automatique des worktrees",
   "a086e2c3cf2cb8b4": "Conserve les worktrees de ce projet jusqu’à ce que vous les supprimiez manuellement.",
   "aefb897336d83a00": "Utilise ces règles pour ce projet.",
   "4b79ca149209a529": "Utilise les paramètres de nettoyage des worktrees de chaque machine.",
   "30744965b7824336": "Désactivé",
   "7d8ffe2859155d11": "Personnalisé",
   "b56e53355a6f79d5": "Supprime les worktrees inutilisés quand des fils actifs ou archivés sont supprimés. Les worktrees avec des modifications locales sont conservés.",
-  "cc60f718e80871cf": "Supprimer les worktrees fusionnés",
   "a13c935d29f2427f": "Supprime les worktrees dont la pull request est fusionnée et dont les commits sont inclus dans la branche par défaut.",
-  "bea353d916b41c16": "Supprimer les worktrees inactifs",
   "637c45d691822ab4": "Supprime les worktrees dont les fils sont inactifs depuis ce nombre de jours. Les branches et l’historique des fils sont conservés.",
-  "7050cd507ede0fab": "Supprimer les worktrees clos",
   "9ecd713745bf4623": "Les machines hors ligne ne recevront pas ce paramètre",
   "3d0e295b86d9e213": "Supprime les worktrees ce nombre de jours après la clôture de leur fil. Réglez sur 0 jour pour les supprimer au prochain nettoyage. Les branches et l’historique des fils sont conservés.",
-  "4b1741f3c194a123": "Supprimer les worktrees inchangés",
   "c05ccb338ab7c6a5": "Supprime les worktrees sans commits au-delà de la branche par défaut.",
   "3a8efe91af5691da": "Inclut les fichiers ignorés, sauf node_modules.",
   "57b6da999c6ba69d": "Supprime les fichiers non suivis et ignorés, y compris .env.",
@@ -20025,8 +19862,5 @@
   "8a7fde7c3ead39fc": "Guide de revue prêt",
   "6d7f7e9d1c304fbf": "Échec du guide de revue",
   "3c0251c48f1b09b1": "Ouvrir le guide",
-  "f105ebba00bd4f07": "Impossible de démarrer un guide de revue",
-  "6c669db54fd8a5cd": "L’adresse de votre Bitbucket Server ou Data Center, avec son chemin de contexte s’il en a un.",
-  "18f770b7d35ee623": "Un jeton d’accès HTTP personnel de votre profil Bitbucket. La lecture du dépôt suffit pour consulter les pull requests ; l’écriture permet aussi de fusionner, refuser et commenter.",
-  "af161f50dfe63d57": [["option"], ": ", ["value"]]
+  "f105ebba00bd4f07": "Impossible de démarrer un guide de revue"
 }

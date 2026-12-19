@@ -88,54 +88,6 @@ export function pullRequestLabelColor(color: string | null): string | null {
   return /^[0-9a-fA-F]{6}$/.test(hex) ? `#${hex}` : null;
 }
 
-export function collectPullRequestListFacets(
-  entries: ReadonlyArray<PullRequestListEntry>,
-  state: PullRequestListState,
-) {
-  const authors = new Map<string, PullRequestAuthorFacet>();
-  const labels = new Map<string, PullRequestLabelFacet>();
-  const uniqueEntries = new Map(entries.map((entry) => [pullRequestEntryKey(entry), entry]));
-  for (const entry of uniqueEntries.values()) {
-    const inState = state === "all" || entry.state === state;
-    if (entry.author !== null) {
-      const key = normalize(entry.author.login);
-      if (key !== null) {
-        const held = authors.get(key);
-        authors.set(key, {
-          actor: held?.actor ?? entry.author,
-          count: (held?.count ?? 0) + Number(inState),
-          mergedCount: (held?.mergedCount ?? 0) + Number(entry.state === "merged"),
-        });
-      }
-    }
-    if (!inState) continue;
-    for (const label of entry.labels) {
-      const key = normalize(label.name);
-      if (key === null) continue;
-      const held = labels.get(key);
-      labels.set(key, {
-        ...label,
-        name: held?.name ?? label.name,
-        color: held?.color ?? label.color,
-        count: (held?.count ?? 0) + 1,
-      });
-    }
-  }
-  return {
-    authors: [...authors.values()]
-      .filter((author) => author.count > 0)
-      .toSorted(
-        (left, right) =>
-          right.mergedCount - left.mergedCount ||
-          right.count - left.count ||
-          left.actor.login.localeCompare(right.actor.login),
-      ),
-    labels: [...labels.values()].toSorted(
-      (left, right) => right.count - left.count || left.name.localeCompare(right.name),
-    ),
-  };
-}
-
 /**
  * What a filter picker offers for `query`: the loaded rows that match keep their counts and lead,
  * then whatever the host found that no loaded row carries, so a name nobody has loaded yet is
@@ -316,22 +268,6 @@ export function filterPullRequestsByInvolvement<Entry extends ScopedEntry>(
   return entries;
 }
 
-export function narrowPullRequestsToFilters<Entry extends PullRequestListEntry>(
-  entries: ReadonlyArray<Entry>,
-  filters: {
-    readonly state: PullRequestListState;
-    readonly projectId: string | undefined;
-    readonly host: string | undefined;
-  },
-): ReadonlyArray<Entry> {
-  return entries.filter(
-    (entry) =>
-      (filters.state === "all" || entry.state === filters.state) &&
-      (filters.projectId === undefined || entry.projectId === filters.projectId) &&
-      (filters.host === undefined || entry.host === filters.host),
-  );
-}
-
 export function matchesPullRequestFilters(
   entry: PullRequestListEntry,
   filters: PullRequestListFilters,
@@ -471,7 +407,7 @@ export function pullRequestStatsBatches(
 }
 
 /** Size sorting needs all loaded rows' stats; other modes need only nearby rows. */
-export function pullRequestStatsRequestBatches({
+function pullRequestStatsRequestBatches({
   entriesByKey,
   candidateKeys,
   policy,
@@ -516,18 +452,6 @@ export function pullRequestStatsRefreshBatches({
     activeBatches: [],
     statsByRow,
     refresh: true,
-  });
-}
-
-export function retainVisiblePullRequestStatsBatches(
-  batches: ReadonlyArray<PullRequestStatsBatch>,
-  visibleKeys: ReadonlySet<string>,
-): ReadonlyArray<PullRequestStatsBatch> {
-  return batches.filter((batch) => {
-    for (const key of batch.keys) {
-      if (visibleKeys.has(key)) return true;
-    }
-    return false;
   });
 }
 
@@ -601,7 +525,7 @@ export function mergePullRequestDiffStats(
   return next;
 }
 
-export const pullRequestDiffStatKey = (row: {
+const pullRequestDiffStatKey = (row: {
   readonly environmentId: string;
   readonly projectId: string;
   readonly host?: string | undefined;
@@ -611,14 +535,14 @@ export const pullRequestDiffStatKey = (row: {
   `${row.environmentId} ${row.projectId} ${row.host?.toLowerCase() ?? ""} ${row.repository.toLowerCase()} ${row.number}`;
 
 /** Older servers send counts without a host; those stand for the repository on any host. */
-export const readPullRequestDiffStat = <Stat>(
+const readPullRequestDiffStat = <Stat>(
   statsByRow: ReadonlyMap<string, Stat>,
   row: Parameters<typeof pullRequestDiffStatKey>[0],
 ) =>
   statsByRow.get(pullRequestDiffStatKey(row)) ??
   statsByRow.get(pullRequestDiffStatKey({ ...row, host: undefined }));
 
-export const pullRequestProjectRefKey = (environmentId: EnvironmentId, projectId: ProjectId) =>
+const pullRequestProjectRefKey = (environmentId: EnvironmentId, projectId: ProjectId) =>
   JSON.stringify([environmentId, projectId]);
 
 export interface MergedPullRequestList {
@@ -721,22 +645,9 @@ export function pullRequestListAnsweredEmpty(view: {
   return view.data?.entries.length === 0 && !view.isPending && view.error === null;
 }
 
-export const pullRequestEnvironmentSetKey = (environmentIds: ReadonlyArray<string>): string =>
-  [...environmentIds].sort((left, right) => left.localeCompare(right)).join(",");
-
 export interface PullRequestPartitionsSnapshot {
   readonly authored: ReadonlyArray<EnvironmentPullRequestEntry>;
   readonly reviewing: ReadonlyArray<EnvironmentPullRequestEntry>;
-}
-
-/** Retain project scope during reconnect until projects arrive. */
-export function resolveProjectScope<Id extends string>(
-  projectId: Id | undefined,
-  projects: ReadonlyArray<{ readonly id: string }>,
-  projectsKnown: boolean,
-): Id | undefined {
-  if (projectId === undefined || !projectsKnown) return projectId;
-  return projects.some((project) => project.id === projectId) ? projectId : undefined;
 }
 
 export function findScopedProject<
@@ -784,7 +695,7 @@ export function resolveSelectedEnvironmentId<Id extends string>(
 }
 
 /** Host search also matches bodies and commits absent from visible row fields. */
-export function scorePullRequestMatch(entry: PullRequestListEntry, query: string): number {
+function scorePullRequestMatch(entry: PullRequestListEntry, query: string): number {
   const needle = foldPullRequestCompletionSearch(query.trim());
   if (needle.length === 0) return 0;
   const number = needle.replace(/^#/u, "");

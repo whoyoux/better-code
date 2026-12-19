@@ -1,11 +1,7 @@
-import * as Schema from "effect/Schema";
-import { msg } from "gt-react";
-import { SavedViewIdentity } from "@better-code/client-runtime/saved-views";
-
-import type { SavedView, SavedViewsKind } from "../SavedViewsMenu";
+import type { SavedView } from "../SavedViewsMenu";
 import {
   issueListPreferences,
-  IssueListPreferencesSchema,
+  type IssueListPreferencesSchema,
   type IssueListPreferences,
 } from "./issueListPreferences";
 
@@ -23,21 +19,3 @@ export function issueViewMatches(
   };
   return key(issueListPreferences(view.preferences)) === key(preferences);
 }
-
-export const ISSUE_SAVED_VIEWS = {
-  storageKey: "better.issues.savedViews",
-  schema: Schema.Array(
-    Schema.Struct({ ...SavedViewIdentity.fields, preferences: IssueListPreferencesSchema }),
-  ),
-  empty: [],
-  list: "issue",
-  placeholder: msg("Issues Assigned to Me"),
-  suggestedName: (preferences) =>
-    preferences.who === "assigned" ? msg("Issues Assigned to Me") : "",
-  normalize: issueListPreferences,
-  matches: issueViewMatches,
-} as const satisfies SavedViewsKind<
-  IssueListPreferences,
-  typeof IssueListPreferencesSchema.Type,
-  unknown
->;

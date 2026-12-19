@@ -115,11 +115,3 @@ export function readIssueListPreferences(): IssueListPreferences {
     return DEFAULT_ISSUE_LIST_PREFERENCES;
   }
 }
-
-export function writeIssueListPreferences(preferences: IssueListPreferences): void {
-  try {
-    storage()?.setItem(STORAGE_KEY, JSON.stringify(issueListPreferences(preferences)));
-  } catch {
-    // Storage can be full or forbidden; the page still works with defaults.
-  }
-}

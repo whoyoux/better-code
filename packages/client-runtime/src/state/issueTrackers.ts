@@ -77,13 +77,6 @@ function knownTrackerSentence(
   return known === undefined ? english : resolve(known);
 }
 
-const SERVER_TRACKER_DETAILS = [msg("Issues cannot be browsed for this host yet.")];
-
-/** A tracker's `detail` from the issue list, translated when it is a fixed server line. */
-export function issueTrackerDetailText(detail: string, resolve: M = mFallback): string {
-  return knownTrackerSentence(detail, SERVER_TRACKER_DETAILS, resolve);
-}
-
 const isConnectionError = Schema.is(IssueTrackerConnectionError);
 
 /** Why connecting failed, in the tracker's own words rather than the error's "<kind> connection failed:" prefix. */

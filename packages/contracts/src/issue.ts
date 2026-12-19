@@ -103,7 +103,7 @@ export const IssueScopeRef = Schema.Struct({
 });
 export type IssueScopeRef = typeof IssueScopeRef.Type;
 
-export const ISSUE_CANDIDATES_QUERY_MAX_LENGTH = 320;
+const ISSUE_CANDIDATES_QUERY_MAX_LENGTH = 320;
 
 export const IssueCandidatesInput = Schema.Struct({
   ...IssueScopeRef.fields,

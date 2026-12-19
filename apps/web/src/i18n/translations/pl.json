@@ -2922,8 +2922,6 @@
   "ecc6d3027eee509d": "Normalny",
   "4d4fa2e9cff279f9": [["label"], ": włączone"],
   "c3ebf54d06929c29": [["label"], ": wyłączone"],
-  "b6bcd5a674924f68": "Pull requesty",
-  "b1b6544a2908aef6": "Zgłoszenia",
   "883cb1fd1467ce6f": "Użycie",
   "a4656c0da1840e7b": [
     "Używanie ",
@@ -3502,7 +3500,6 @@
       }
     ]
   ],
-  "12ebc88b678d7a97": "Zgłoszeń tego hosta nie można jeszcze przeglądać.",
   "bee6095ec0820dd2": "Nie połączono. Dodaj swój osobisty klucz API, aby wyświetlić jego zgłoszenia.",
   "6c9e9697e0097edd": "Nie połączono. Dodaj swój token API, aby wyświetlić jego zgłoszenia.",
   "15054a99a0bf2e22": "Zapisane poświadczenie zostało odrzucone.",
@@ -6672,8 +6669,6 @@
   "8253bf01dd74b3f5": "Przejdź do pliku",
   "a98430e73239726f": "Dodaj projekt",
   "5e80a98bcdfca4b7": "Otwórz folder WSL",
-  "62b66356b58cb841": "Otwórz pull requesty",
-  "6e63446be265174c": "Otwórz zgłoszenia",
   "c4a57796810f295b": "Otwórz przepływy pracy",
   "cb786d50180baabf": "Otwórz użycie",
   "43bf8f748f083289": "Przejdź do następnego obszaru workspace",
@@ -7288,6 +7283,7 @@
     ["remote"],
     "\\\" jest skonfigurowane. Zrób commit i wypchnij go, aby udostępnić swój kod."
   ],
+  "afdcf9a76edcdcff": [["additions"], " dodanych, ", ["deletions"], " usuniętych"],
   "5a73088ccb8d2596": ["vs ", ["ref"]],
   "9ca614fdc51fd59d": "To połączenie nie może zmieniać kontroli wersji.",
   "dd20b2bcee55a644": "To działanie jest obecnie niedostępne.",
@@ -7329,7 +7325,6 @@
   "dd0d376a9100cb49": ["Działania git dla ", ["name"]],
   "2baafdd458681dbe": "Działania git",
   "ef55448144914e38": "Opcje działań git",
-  "afdcf9a76edcdcff": [["additions"], " dodanych, ", ["deletions"], " usuniętych"],
   "8f4547d7366e4b98": "(odłączony HEAD)",
   "3e3cc42a6d8bb601": "Uwzględnij wszystkie pliki",
   "0e45d94d1401d20c": ["(", ["selected"], " z ", ["total"], ")"],
@@ -9456,6 +9451,8 @@
   "c1bd3baa29cca071": "Więcej kontrolek kompozytora",
   "0114626b2f60c7b9": ["Kompaktuje automatycznie przy około ", ["tokens"], " tokenów."],
   "6aa6204471bcf63b": "Kontekst kompaktuje się automatycznie, gdy trzeba.",
+  "af161f50dfe63d57": [["option"], ": ", ["value"]],
+  "32cf7644d9c2ba41": "Domyślne",
   "599230b637e5b1a8": "Oczekiwanie na serwer, zanim będzie można wysłać załączniki plików",
   "68c7c2b2ff49a6a3": "Ten serwer nie przyjmuje teraz załączników plików. Usuń pliki, aby wysłać.",
   "3276283a85b605cb": "Załącznik obrazu",
@@ -9496,6 +9493,7 @@
   "62e73a0258ffec13": "Szukaj języków",
   "71d8b593668d2106": "Brak pasujących języków.",
   "f7801b67d901b54d": "Pliki i foldery",
+  "b6bcd5a674924f68": "Pull requesty",
   "a1959ad320a84f28": "Polecenia",
   "3625049ca3119da9": "Umiejętności",
   "8f8e68974908693e": "Aplikacja",
@@ -9542,7 +9540,6 @@
   "1f7eedafdb6423d7": "Wysyłanie wiadomości",
   "25c5ce0cd564a6eb": [["option"], ": Włączone"],
   "e124560813bfaf77": [["option"], ": Wyłączone"],
-  "32cf7644d9c2ba41": "Domyślne",
   "ec8f64656b3d83a8": "Włączone",
   "5247616dc4bf5c38": "Wyłączone",
   "f70dcd91536eb023": "Okno kontekstu",
@@ -12298,13 +12295,13 @@
   "920a5aff23fb3601": "Nie udało się odświeżyć tego zgłoszenia",
   "3ae8121f7b01bef0": "Tytuł zgłoszenia",
   "133d7c7d7e275e56": "Edytuj tytuł",
+  "43fd78982dfdb01f": "Opis",
+  "5409427d66947407": "Edytuj opis",
+  "0b1272e86761a7d9": "_Brak opisu._",
   "92e0c20d16914811": "Etykiety",
   "ceb04aa7bec4922a": "Zmiana etykiet wymaga dostępu do triage w tym trackerze.",
   "d37430d49c7b81e2": "Przypisani",
   "6c153c606975ca7d": "Zmiana przypisanych wymaga dostępu do triage w tym trackerze.",
-  "43fd78982dfdb01f": "Opis",
-  "5409427d66947407": "Edytuj opis",
-  "0b1272e86761a7d9": "_Brak opisu._",
   "7a35b2050efbd057": ["Aktywność (", ["count"], ")"],
   "7bab2b82defa0500": "Nie możesz tutaj komentować.",
   "516def6f5a881e00": "Zamyka to zgłoszenie",
@@ -12314,78 +12311,6 @@
   "54420465784bb1bd": "Wczytaj starsze komentarze",
   "a315f1af55e1949b": "Nie udało się wczytać komentarzy.",
   "9d82ebf35bfb4043": "Nic się tutaj jeszcze nie stało.",
-  "72676bb6ee0259c2": "Stan",
-  "b41dac24853bef0c": "Udział",
-  "5bcb1854d06fdb27": [["hidden"], " ukrytych"],
-  "e339f34bb2e4ad66": "Dowolny",
-  "2b234896c0ffea22": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [["count"], " etykiety"],
-        "many": [["count"], " etykiet"],
-        "one": [["count"], " etykieta"],
-        "other": [["count"], " etykiet"]
-      }
-    ]
-  ],
-  "c6cd4fa0f73cfbee": "Każdy",
-  "74f2a3cac928b01b": "Pokaż wszystkie",
-  "012b7628608bc604": "Brak pasujących projektów.",
-  "af7eb4f9c7f0f575": "Filtry",
-  "08247dd39b0c85ff": "Przypisany",
-  "5cad5a7879c8d38c": "Nie znaleziono etykiet",
-  "74452d03a978e159": "Nie udało się odczytać etykiet",
-  "d5f1d840bc1cacf6": "Istnieje więcej etykiet niż wymieniono tutaj.",
-  "309a68dc21af399d": "Każdy",
-  "4dc86e84bb5ece63": "Nie udało się odczytać osób",
-  "4103b6b8e0ff3f46": "Istnieje więcej osób niż wymieniono tutaj.",
-  "5e187b57c02408b8": "Zgłoszenia przypisane do mnie",
-  "0b5fd614f5e2d41c": "Otwarte",
-  "aafd11c2573b140b": "Zamknięte",
-  "80934a4c6acdae70": "Wszystkie",
-  "c2e2e420465925fb": "Wszyscy",
-  "f73cafb0c66c7b0e": "Przypisane do mnie",
-  "ad695bcabf50c396": "Otwarte przeze mnie",
-  "8da8a448c6efc2b2": "Wspominające mnie",
-  "29d8b88c443dab1f": "Ostatnio zaktualizowane",
-  "b09ad1ea73a1d76c": "Najnowsze",
-  "ee07a37a7d4fa36f": "Nie udało się wczytać następnej strony.",
-  "2efc3a752cd1f1d3": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [["count"], " projekty"],
-        "many": [["count"], " projektów"],
-        "one": [["count"], " projekt"],
-        "other": [["count"], " projektów"]
-      }
-    ]
-  ],
-  "66f919cd9fe92841": "Tego trackera nie można teraz odczytać.",
-  "487e4bdd845ad99f": "Ścieżka zgłoszeń",
-  "d1e2a4e443e39c86": "Najpierw wybierz zgłoszenie",
-  "e680f3baa388d993": "Szukaj zgłoszeń",
-  "259ecde6f0782070": "Sortuj zgłoszenia",
-  "690ededdfdb226e2": "Sortuj",
-  "05853523f71247da": "Filtruj według trackera",
-  "bae60e3f04d27020": "Odśwież zgłoszenia",
-  "df23678c28c56593": "Wszystkie projekty są ukryte",
-  "2ccf231996dc89c2": "Brak trackerów do odczytu",
-  "ffdb63a22901a1fa": "Dodaj projekt, którego zdalne repozytorium znajduje się na obsługiwanym trackerze.",
-  "bde6b3c04b760b43": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " Pokazywane są wczytane zgłoszenia."
-  ],
-  "952ef13679903db1": "Nic nie pasuje.",
-  "50d0eefcbc70f840": "Brak zgłoszeń przy tych filtrach.",
-  "c9cae7bac5f42342": "Wczytaj więcej",
-  "54f59582f641cbaf": "Zgłoszenia",
   "85da5e5141fa2893": "Nie udało się odlinkować zgłoszenia",
   "8b025c5face1b204": "Nie udało się podlinkować zgłoszenia",
   "6d96e652810e6b8d": "Serwer go odrzucił.",
@@ -13170,6 +13095,7 @@
   "8e9aeee24d96f240": "Nie udało się otworzyć szczegółów sprawdzeń",
   "0b74a6dd72e244e7": "Wczytywanie sprawdzeń…",
   "2e27dde274c005b2": "Brak zgłoszonych sprawdzeń",
+  "74f2a3cac928b01b": "Pokaż wszystkie",
   "3f0916d8b927f5ff": ["Otwórz sprawdzenia: ", ["summary"]],
   "fa82bf44ddb6ac2b": ["Sprawdzenia: ", ["summary"]],
   "cb116c139cdace98": "Brak zgłoszonych sprawdzeń",
@@ -13911,7 +13837,6 @@
     "."
   ],
   "ed94b223bff0eb75": "Szczegóły techniczne",
-  "9e3dc1ceb802ad3d": "Wczytywanie pull requestów",
   "48cc5f346d634d9b": [
     "Wczytywanie ",
     [
@@ -13995,78 +13920,9 @@
   "aa33f1bf18961089": "Zażądano przeglądu",
   "01ae2533bad86ff9": "Autorstwo",
   "37305383d6d62f7a": "Pozostali",
-  "40aef797726fc7a7": ["Przeszukiwanie wszystkich hostów pod kątem “", ["query"], "”"],
-  "0cded91bcc813e54": "Sprawdzanie...",
-  "90d5841d810ade3e": "Nic przy tych filtrach",
-  "9c5012ffad51f359": "Brak pull requestów",
-  "60cc693d94033735": "Poszerz filtr stanu, udziału lub projektu, aby zobaczyć więcej.",
-  "03b0426dac770d80": "Pull requesty ze wszystkich projektów w tym obszarze roboczym pojawiają się tutaj.",
-  "a4eda188f4f06e36": "Wczytaj więcej pull requestów",
-  "45084f66eb18094b": "Brak projektów w tym obszarze roboczym",
-  "12caa5f714eef2d1": "Dodaj projekt, a pull requesty z jego repozytorium pojawią się tutaj.",
-  "f93c662f9f98d7b3": [
-    "Nic nie pasuje do “",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "”"
-  ],
-  "335f16c766b675f9": "Przeszukano hosty. Spróbuj mniejszej liczby słów albo wyszukaj po numerze, autorze lub gałęzi.",
-  "3e2e4940c7332c07": "Wyczyść wyszukiwanie",
-  "904ba7dd648e09c0": "Wszystkie",
-  "497c9e51db9e4bce": "Tylko wersje robocze",
-  "2d1a5f9429b12bf0": "Ukryj wersje robocze",
-  "76182af1ca82e194": "Zatwierdzone",
-  "b2278352631abb42": "Zażądano zmian",
-  "b2ba395d5f642f3f": "Wymagany przegląd",
-  "dc7b9a7105f8a050": "Brak przeglądów",
-  "7b3f43b0c3409434": "Przechodzą",
-  "b2343e2cb2022cae": "Nie przechodzą",
-  "6160bfe9a5c803d3": "Niedostępne",
-  "301b6a247f93d3b3": "Szukaj autorów",
-  "1361771d4805f012": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Wczytano ", ["count"], " scalenia"],
-        "many": ["Wczytano ", ["count"], " scaleń"],
-        "one": ["Wczytano ", ["count"], " scalenie"],
-        "other": ["Wczytano ", ["count"], " scaleń"]
-      }
-    ]
-  ],
-  "f9d5107e259fc26a": "Nie znaleziono autorów",
-  "20e82b9d9020aa30": "Nie udało się przeszukać autorów na hoście",
-  "3979310f441ddd5c": "Każdy",
-  "d14bfd1e3c33026c": "Nie znaleziono etykiet",
-  "5570e40493f0df67": "Nie udało się przeszukać etykiet na hoście",
-  "8738fbeb3a1cf5db": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Wybrano ", ["count"]],
-        "many": ["Wybrano ", ["count"]],
-        "one": ["Wybrano ", ["count"]],
-        "other": ["Wybrano ", ["count"]]
-      }
-    ]
-  ],
-  "fe4d961437e66da1": "Stan",
-  "336454176dc64618": "Wersja robocza",
-  "724d858915fac684": "Przegląd",
-  "0437621fc311ddec": "Sprawdzenia",
-  "7ae07df831e1bf38": "Host",
-  "600af0916cb5b73a": "Serwer",
-  "3f3beaaa9958fb00": "Projekt",
-  "be82c3e203203181": "Każdy",
-  "fcc675dbe55a5611": "Autor",
-  "7b11edc242a29002": "Recenzowanie",
-  "5fdab46eb9ca236f": "Autorstwo",
   "bfe64d19a9ab2aa8": "Gotowość do scalenia",
   "b6edb2d330721604": "Czekające na mnie",
+  "29d8b88c443dab1f": "Ostatnio zaktualizowane",
   "331f9006b4859f9c": "Najnowsze",
   "982b7558f3bba684": "Najstarsze",
   "570cc7f3230efa0a": "Największe",
@@ -14108,6 +13964,8 @@
   ],
   "1d152e8d87ec59ff": "Więcej odpowiedzi",
   "8ad6e11f6c70f005": "Zobacz na hoście",
+  "76182af1ca82e194": "Zatwierdzone",
+  "b2278352631abb42": "Zażądano zmian",
   "331f996f662b518c": "Oczekujące na przegląd",
   "4fc09b0b8e318d50": ["Konflikty z ", ["baseBranch"]],
   "d967b0104ee266d8": "Z konfliktami",
@@ -14280,57 +14138,7 @@
   "fa14a558fc13996b": "Podsumowanie przeglądu",
   "f0ca7f4a753eb8c2": "Werdykt przeglądu",
   "befbccd4c77e201f": "Prześlij przegląd",
-  "3625557b4fc8ba68": "Dopasowano w opisie",
-  "ad822604a0059e71": "dopasowano w opisie",
   "536afa69113b3cdc": "Pull requesty oczekujące na mój przegląd",
-  "ccf87bd521a6262a": "Zakres pull requestów",
-  "4414a8cc89aee2a4": "Filtruj według stanu",
-  "f2fd6e03515d9abc": "Filtruj według zaangażowania",
-  "e6ba20b59a594ac7": "Filtruj według hosta",
-  "47d7e9df6c3317f4": "Ścieżka pull requestów",
-  "d30468c73618914d": "Filtruj według dostawcy",
-  "ab01f9bb26df7457": "Wszystkie",
-  "b665a3402d3b6132": "Odśwież pull requesty",
-  "3e68dc9ebf575f54": "Pull requesty",
-  "0105dde41a49394c": [
-    "API schowka jest niedostępne podczas kopiowania linku do ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ]
-  ],
-  "107f6f2346d8a602": [
-    "Nie udało się skopiować linku do ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " do schowka."
-  ],
-  "a29603c0eaad2794": "Szukaj pull requestów albo label:bug",
-  "15ee8bc75c1646fe": "Najpierw wybierz pull request",
-  "73b5306b70c02abc": "Wczytywanie pull requestów…",
-  "ccb45eb58b47a0f0": "Zaktualizuj swoje serwery Better Code, aby przeglądać pull requesty.",
-  "afacf4f25b6a2a2a": [["error"], " Pokazuję ostatnio wczytane pull requesty."],
-  "0dbb6316a2cd3f42": "Aktualizowanie pull requestów",
-  "46980a32845968e2": "Wczytywanie kolejnych",
-  "657a770e2786ada1": "Wszystkie",
-  "3dc32bdc83646cfd": "Nie udało się odczytać tego hosta.",
-  "fa32ec58bd3d6125": "Wszystkie serwery",
-  "adb95d3bb4905033": "Sortuj pull requesty",
-  "096c369a6b22480b": "Sortuj",
-  "78ed532fd774df56": "Wczytaj więcej pull requestów",
-  "406cdde8249ecb16": "Zawęź wyszukiwanie, aby znaleźć więcej pull requestów.",
   "e11c623ba869d152": "Dla tego repozytorium nie jest dostępna żadna metoda scalania.",
   "4a136718f03dfa56": "Zamknij",
   "38164fb184cc3c21": ["Zamknij #", ["number"]],
@@ -14727,8 +14535,6 @@
   "13718a03e3144142": "Każda scalana warstwa musi być otwarta i gotowa do przeglądu.",
   "012c67c7f1a99e33": "Automatyczne scalanie stacku",
   "4aafe1baf113088a": "Scal stack",
-  "8fbfc09ab7f1109c": "Wczytywanie stacku…",
-  "eced1f84abab0149": "Ten pull request nie znajduje się już w stacku.",
   "3c0e3770fb13d6a9": "Dane stacku mogą być nieaktualne. Nie udało się ich odświeżyć.",
   "3b020e1cfbe7b7de": "Odświeżanie stacku… Wyświetlam zapisane dane.",
   "5a1271fb492ed596": "Skomentowano",
@@ -14980,7 +14786,6 @@
   "90084d8fffa782d8": "Powiązane przez Ciebie",
   "d7ed527e069220cf": "Utworzone z tego wątku",
   "8f6d43742110dd63": "Powiązane przez agenta",
-  "a3d03da7c8b9912e": ["powiązano", " ", { "i": 1, "v": "v" }],
   "3b86a20ad2f01d95": "Znalezione w stacku",
   "edd5611a96a67013": "Odrzucone",
   "3d6039f3e56f6448": "Oczekiwanie na stan hosta",
@@ -15036,11 +14841,20 @@
       }
     ]
   ],
+  "a3d03da7c8b9912e": [
+    "powiązano",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "106c1bf3308a8c33": "Obserwowanie: agent budzi się, gdy sprawdzenia się zakończą, ktoś skomentuje albo gałąź wchodzi w konflikt",
   "15a560968264b0ed": "Otwarte",
   "a4e0e1e0bad3dcd8": "Brak powiązanych pull requestów",
   "973b668999e33451": "Pull requesty otwierane przez agenta z tego wątku trafiają tutaj. Powiąż sam któryś z adresu URL albo numeru.",
   "24303a7d08e18647": "Zgłoszenia",
+  "3e68dc9ebf575f54": "Pull requesty",
   "c90f05b0ffda7189": [
     "zsynchronizowano",
     " ",
@@ -16112,9 +15926,9 @@
   "6b3e8bc1f3ded083": "Wiadomość",
   "e638ba944fde98c2": "Trace",
   "fef2638aa5e797f4": "Pokaż pełny błąd",
+  "6a328224de0502b9": "domyślna",
   "66900542779613c5": ["Czcionka \"", ["font"], "\" nie jest o stałej szerokości"],
   "dda62607690bac8e": "Kod i terminal wymagają czcionki o stałej szerokości, dlatego bieżąca czcionka została zachowana.",
-  "6a328224de0502b9": "domyślna",
   "3a6db4ed8fb7bb53": "Szukaj czcionek…",
   "ea08337bcadd35b4": "Nie znaleziono czcionek.",
   "552e844450a93349": "Brak danych profilu przeglądarki do wyczyszczenia.",
@@ -17033,6 +16847,8 @@
   "5de5b5e2925cbf52": "Ograniczony do jednego repozytorium, projektu lub workspace. Utwórz go w ustawieniach Bitbucket tego elementu.",
   "9e5b039959e38eb3": "Z tokenem API zamiast tokenu dostępu.",
   "cdeb60d92a16086a": "Dociera do każdego repozytorium, do którego ma dostęp Twoje konto Atlassian. Nadaj mu dostęp do odczytu i zapisu repozytoriów oraz pull requestów, a także read:user:bitbucket i read:workspace:bitbucket.",
+  "6c669db54fd8a5cd": "Adres Twojego Bitbucket Server lub Data Center, ze ścieżką kontekstu, jeśli ją ma.",
+  "18f770b7d35ee623": "Osobisty token dostępu HTTP z Twojego profilu Bitbucket. Do przeglądania pull requestów wystarczy odczyt repozytorium; zapis pozwala też scalać, odrzucać i komentować.",
   "733db4a56e82c7a4": "Token git.cafe, używany przed CAFE_TOKEN i logowaniem cafe, dzięki czemu GitCafe działa bez zalogowanego CLI.",
   "cac6fd72a138de86": "np. --chrome",
   "517b443f80c8d58e": "np. 300000",
@@ -18243,7 +18059,12 @@
   "13d078f8b571281a": "Usuń teraz",
   "12c1de79bb31a6e0": "czyszczenie dysku uruchom teraz wyniki raport usunięte zachowane nieudane",
   "97338960aeefa5d8": "Czyszczenie worktree",
+  "ad35914203cbbcf8": "Automatyczne czyszczenie worktree",
   "152b32038c047f5d": "Usuwaj worktree z usuniętymi wątkami",
+  "cc60f718e80871cf": "Usuwaj scalone worktree",
+  "bea353d916b41c16": "Usuwaj nieaktywne worktree",
+  "7050cd507ede0fab": "Usuwaj dokończone worktree",
+  "4b1741f3c194a123": "Usuwaj niezmienione worktree",
   "28bd74dbcf420b82": "dysk pamięć automatyczne usuwanie usunięte zarchiwizowane wątki stare nieaktywne scalone dokończone niezmienione worktree przechowywanie dni projekt dziedzicz wyłącz własne",
   "06488e13efb35ebc": "Lokalizacja worktree",
   "f144f369ccedfeb3": "worktree lokalizacja folder katalog ścieżka napęd zewnętrzny dysk",
@@ -18280,7 +18101,7 @@
   "a21b972592cbd8b3": "typografia tekst skala szarości wygładzanie macos cienkie",
   "11d55d2e33a6a8b3": "długie linie bloki kodu diffy podglądy plików",
   "c545435b9a68df44": "łącz pasujące repozytoria środowiska panel boczny",
-  "39194bef4bf64ce3": "ukryj pokaż pasek boczny karty pull requesty zgłoszenia użycie",
+  "4666c449465b247a": "ukryj pokaż pasek boczny karty użycie",
   "097214df6550b5b2": "sortuj projekty panel boczny ręcznie utworzone ostatnie",
   "f1057208d1899124": "uśpij gotowe ustawienia czasy później dziś wieczorem jutro w przyszłym tygodniu przypomnij",
   "79cc709a153be9b7": "użycie limit limit zapytań reset obudź odzyskaj kontynuuj",
@@ -18646,18 +18467,6 @@
         "many": "godzin",
         "one": "godzinę",
         "other": "godzin"
-      }
-    ]
-  ],
-  "10a85bb6ce4c7947": [
-    [
-      "count",
-      "plural",
-      {
-        "few": "dni",
-        "many": "dni",
-        "one": "dzień",
-        "other": "dni"
       }
     ]
   ],
@@ -19065,6 +18874,18 @@
   "d8db23c37e3b4683": "Zresetuj lokalizację worktree do domyślnej",
   "95e2dbc011342486": ["Zmniejsz ", ["label"]],
   "d3f2820b22c3cd5c": [["label"], " w dniach"],
+  "10a85bb6ce4c7947": [
+    [
+      "count",
+      "plural",
+      {
+        "few": "dni",
+        "many": "dni",
+        "one": "dzień",
+        "other": "dni"
+      }
+    ]
+  ],
   "878dfa56ffa95ed2": ["Zwiększ ", ["label"]],
   "6b24800eb19dce6d": "Rotowane logi",
   "d2ec244eb75fd586": "Artefakty przeglądarki",
@@ -19145,21 +18966,16 @@
   "4b2f52e1b5de48cb": "Zaktualizuj wybrane środowiska, aby używały czyszczenia pamięci, albo wybierz komputer, który je obsługuje.",
   "322ac4ef68a717f0": "Mieszane na wybranych komputerach",
   "5fbcb53641bf6fa4": "Zaktualizuj wybrane komputery, aby skonfigurować czyszczenie worktree projektu.",
-  "ad35914203cbbcf8": "Automatyczne czyszczenie worktree",
   "a086e2c3cf2cb8b4": "Zachowuj worktree tego projektu, dopóki nie usuniesz ich ręcznie.",
   "aefb897336d83a00": "Użyj tych reguł dla tego projektu.",
   "4b79ca149209a529": "Użyj ustawień czyszczenia worktree każdego komputera.",
   "30744965b7824336": "Wyłączone",
   "7d8ffe2859155d11": "Niestandardowe",
   "b56e53355a6f79d5": "Usuwaj nieużywane worktree po usunięciu aktywnych lub zarchiwizowanych wątków. Worktree z lokalnymi zmianami są zachowywane.",
-  "cc60f718e80871cf": "Usuwaj scalone worktree",
   "a13c935d29f2427f": "Usuwaj worktree, których pull request został scalony, a commity weszły do domyślnej gałęzi.",
-  "bea353d916b41c16": "Usuwaj nieaktywne worktree",
   "637c45d691822ab4": "Usuwaj worktree po tylu dniach bezczynności ich wątków. Gałęzie i historia wątków są zachowywane.",
-  "7050cd507ede0fab": "Usuwaj dokończone worktree",
   "9ecd713745bf4623": "Komputery offline nie otrzymają tego ustawienia",
   "3d0e295b86d9e213": "Usuwaj worktree po tylu dniach od dokończenia ich wątku. Ustaw 0 dni, aby usuwać je przy następnym czyszczeniu. Gałęzie i historia wątków są zachowywane.",
-  "4b1741f3c194a123": "Usuwaj niezmienione worktree",
   "c05ccb338ab7c6a5": "Usuwaj worktree bez commitów poza domyślną gałęzią.",
   "3a8efe91af5691da": "Uwzględnia pliki ignorowane, poza node_modules.",
   "57b6da999c6ba69d": "Usuwa pliki nieśledzone i ignorowane, w tym .env.",
@@ -21507,8 +21323,5 @@
   "8a7fde7c3ead39fc": "Przewodnik przeglądu gotowy",
   "6d7f7e9d1c304fbf": "Przewodnik przeglądu nie powiódł się",
   "3c0251c48f1b09b1": "Otwórz przewodnik",
-  "f105ebba00bd4f07": "Nie udało się rozpocząć przewodnika przeglądu",
-  "6c669db54fd8a5cd": "Adres Twojego Bitbucket Server lub Data Center, ze ścieżką kontekstu, jeśli ją ma.",
-  "18f770b7d35ee623": "Osobisty token dostępu HTTP z Twojego profilu Bitbucket. Do przeglądania pull requestów wystarczy odczyt repozytorium; zapis pozwala też scalać, odrzucać i komentować.",
-  "af161f50dfe63d57": [["option"], ": ", ["value"]]
+  "f105ebba00bd4f07": "Nie udało się rozpocząć przewodnika przeglądu"
 }
