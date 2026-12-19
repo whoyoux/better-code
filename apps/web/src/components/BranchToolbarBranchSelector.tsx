@@ -89,7 +89,7 @@ interface BranchToolbarBranchSelectorProps {
   forceNewWorktree?: boolean;
   ref?: Ref<BranchToolbarBranchSelectorHandle>;
   className?: string;
-  displayMode?: "toolbar" | "panel";
+  displayMode?: "toolbar" | "panel" | "status";
   environmentId: EnvironmentId;
   threadId: ThreadId;
   draftId?: DraftId;
@@ -923,7 +923,7 @@ export function BranchToolbarBranchSelector({
           : undefined
       }
       popupProps={{
-        align: displayMode === "panel" ? "start" : "end",
+        align: displayMode !== "toolbar" ? "start" : "end",
         side: displayMode === "panel" ? "bottom" : "top",
         className: cn("flex flex-col", displayMode === "panel" ? "w-(--anchor-width)" : "w-80"),
         ...(displayMode === "toolbar" ? composerFloatingLayerProps : {}),
@@ -938,7 +938,12 @@ export function BranchToolbarBranchSelector({
       >
         {displayMode !== "panel" ? (
           <ThreadPullRequestBadgeControl
-            render={<ComposerControl size="xs" />}
+            render={
+              <ComposerControl
+                size="xs"
+                className={displayMode === "status" ? "grayscale" : undefined}
+              />
+            }
             badge={prBadge}
             environmentId={environmentId}
             projectId={serverThread?.projectId ?? null}
@@ -953,7 +958,7 @@ export function BranchToolbarBranchSelector({
           />
         ) : null}
         <span
-          className="flex min-w-0"
+          className={cn("flex min-w-0", displayMode === "status" && "order-first")}
           onMouseDownCapture={(event) => {
             if (event.button !== 0 || event.ctrlKey) {
               event.stopPropagation();
@@ -980,7 +985,7 @@ export function BranchToolbarBranchSelector({
                 displayMode === "panel" && THREAD_DETAILS_PANEL_ICON_CLASS,
               )}
             />
-            <ComposerContextLabel displayMode={displayMode}>
+            <ComposerContextLabel displayMode={displayMode === "status" ? "toolbar" : displayMode}>
               <MiddleTruncate
                 value={triggerLabel}
                 variant="cap-aligned"

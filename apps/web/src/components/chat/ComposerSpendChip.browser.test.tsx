@@ -74,6 +74,23 @@ it("shows the chat's cost beside the credit left and opens both with a refresh",
   ]);
 });
 
+it("identifies a team balance before the first cost arrives", async () => {
+  await using _screen = await render(
+    <ComposerSpendChip
+      environmentId={environmentId}
+      providerInstanceId={instanceId}
+      model={null}
+      providers={[kilo]}
+      sources={[]}
+      cost={[]}
+    />,
+  );
+  const chip = page.getByRole("button", { name: "Credits left: $1,234.50" });
+  await expect.element(chip).toHaveTextContent("$1,234.50 left");
+  await chip.click();
+  await expect.element(page.getByText("Credits left · Acme")).toBeVisible();
+});
+
 it("renders nothing without a cost or a credit balance", async () => {
   await using screen = await render(
     <ComposerSpendChip

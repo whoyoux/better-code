@@ -1,6 +1,7 @@
 import { thrownErrorMessage } from "@better-code/client-runtime/errors";
 import { sourceControlInstallHintText } from "@better-code/client-runtime/contract-labels";
-import { msg, T, useGT, useMessages, Var, select } from "gt-react";
+import { ComposerControl } from "./chat/ComposerControl";
+import { plural, part, msg, T, useGT, useMessages, Var, select } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
 import { changeRequestTermKind } from "./pullRequest/changeRequestTerm";
 import { ThreadDetailsControl } from "./chat/ThreadDetailsControl";
@@ -1000,6 +1001,102 @@ export const GitActionsControl = memo(function GitActionsControl(props: GitActio
   return <CheckoutGitActionsControl key={checkoutKey} {...props} />;
 });
 
+function useCheckoutChanges(
+  activeEnvironmentId: ScopedThreadRef["environmentId"] | null,
+  gitCwd: string | null,
+  gitStatusForActions: VcsStatusResult | null | undefined,
+  changesBaseRef: string | null,
+  workspaceMutationId: string | null,
+  showChanges: boolean,
+) {
+  const messages = useMessages();
+  const isRepo = gitStatusForActions?.isRepo ?? true;
+  const ignoreWhitespaceSetting = useClientSettings((settings) => settings.diffIgnoreWhitespace);
+  const ignoreWhitespace =
+    useDiffPanelSessionStore((state) => state.ignoreWhitespace) ?? ignoreWhitespaceSetting;
+  const { canReadFiles } = useFilesystemReadAccess(activeEnvironmentId, messages);
+  // Same input and workspace revision as the Diff panel's branch query, so both read one
+  // cached result, under the same status detail.
+  const changesStatusRevision = branchChangesStatusRevision(gitStatusForActions) ?? null;
+  const changesPreview = useEnvironmentQuery(
+    showChanges &&
+      isRepo &&
+      canReadFiles &&
+      changesStatusRevision !== null &&
+      activeEnvironmentId !== null &&
+      gitCwd !== null
+      ? revisionedQuery(
+          reviewEnvironment.diffPreview({
+            environmentId: activeEnvironmentId,
+            input: {
+              cwd: gitCwd,
+              ...(changesBaseRef ? { baseRef: changesBaseRef } : {}),
+              ignoreWhitespace,
+              metadataOnly: true,
+              sourceKind: "branch-range",
+            },
+          }),
+          workspaceMutationId,
+          { detail: changesStatusRevision },
+        )
+      : null,
+  );
+  const preview = changesPreview.data?.sources.find((source) => source.kind === "branch-range");
+  const totals = resolveChangesTotals(gitStatusForActions, preview);
+  const fileCount =
+    preview?.files?.length ??
+    (totals?.baseRef === null ? gitStatusForActions?.workingTree.files.length : undefined);
+  return { totals, fileCount };
+}
+
+export function ThreadStatusChanges({
+  threadRef,
+  cwd,
+  workspaceMutationId,
+  onOpen,
+}: {
+  threadRef: ScopedThreadRef;
+  cwd: string;
+  workspaceMutationId: string | null;
+  onOpen: () => void;
+}) {
+  const gt = useGT();
+  const { environmentId } = threadRef;
+  const { data } = useEnvironmentQuery(vcsEnvironment.status({ environmentId, input: { cwd } }));
+  const baseRef = useDiffPanelStore((state) => selectThreadBranchBaseRef(state, threadRef));
+  const { totals, fileCount } = useCheckoutChanges(
+    environmentId,
+    cwd,
+    data,
+    baseRef,
+    workspaceMutationId,
+    true,
+  );
+  if (!totals || (!fileCount && !totals.insertions && !totals.deletions)) return null;
+  return (
+    <ComposerControl
+      size="xs"
+      onClick={onOpen}
+      title={gt`Changes`}
+      aria-label={`${gt`Changes`} ${gt`${{ additions: totals.insertions }} additions, ${{ deletions: totals.deletions }} deletions`}`}
+      className="gap-1.5 tabular-nums"
+    >
+      <FileDiffIcon className="size-3.5" />
+      <span className="hidden @sm/status:inline">
+        {fileCount == null
+          ? gt`Changes`
+          : gt`${plural({ count: fileCount }, { one: part`${{ count: fileCount }} file`, other: part`${{ count: fileCount }} files` })}`}
+      </span>
+      <span className="text-diff-addition-foreground saturate-50">
+        +{formatDiffCount(totals.insertions)}
+      </span>
+      <span className="text-diff-deletion-foreground saturate-50">
+        −{formatDiffCount(totals.deletions)}
+      </span>
+    </ComposerControl>
+  );
+}
+
 function CheckoutGitActionsControl({
   target,
   threadRef: activeThreadRef,
@@ -1065,39 +1162,13 @@ function CheckoutGitActionsControl({
   const isRepo = gitStatus?.isRepo ?? true;
   const hasPrimaryRemote = gitStatus?.hasPrimaryRemote ?? false;
   const gitStatusForActions = gitStatus;
-  const ignoreWhitespaceSetting = useClientSettings((settings) => settings.diffIgnoreWhitespace);
-  const ignoreWhitespace =
-    useDiffPanelSessionStore((state) => state.ignoreWhitespace) ?? ignoreWhitespaceSetting;
-  const { canReadFiles } = useFilesystemReadAccess(activeEnvironmentId, messages);
-  // Same input and workspace revision as the Diff panel's branch query, so both read one
-  // cached result, under the same status detail.
-  const changesStatusRevision = branchChangesStatusRevision(gitStatusForActions) ?? null;
-  const changesPreview = useEnvironmentQuery(
-    showChanges &&
-      isRepo &&
-      canReadFiles &&
-      changesStatusRevision !== null &&
-      activeEnvironmentId !== null &&
-      gitCwd !== null
-      ? revisionedQuery(
-          reviewEnvironment.diffPreview({
-            environmentId: activeEnvironmentId,
-            input: {
-              cwd: gitCwd,
-              ...(changesBaseRef ? { baseRef: changesBaseRef } : {}),
-              ignoreWhitespace,
-              metadataOnly: true,
-              sourceKind: "branch-range",
-            },
-          }),
-          workspaceMutationId,
-          { detail: changesStatusRevision },
-        )
-      : null,
-  );
-  const resolvedChangesTotals = resolveChangesTotals(
+  const { totals: resolvedChangesTotals } = useCheckoutChanges(
+    activeEnvironmentId,
+    gitCwd,
     gitStatusForActions,
-    changesPreview.data?.sources.find((source) => source.kind === "branch-range"),
+    changesBaseRef,
+    workspaceMutationId,
+    showChanges,
   );
   const changesTotals = resolvedChangesTotals ?? { insertions: 0, deletions: 0 };
   const changesBreakdown = resolvedChangesTotals?.breakdown ?? null;

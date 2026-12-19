@@ -356,7 +356,11 @@ import {
   WorkspaceTitlebarControls,
 } from "./chat/PanelLayoutControls";
 import type { ExpandedImagePreview } from "./chat/ExpandedImagePreview";
-import { ThreadDetailsPanel } from "./chat/ThreadDetailsPanel";
+import { ThreadStatusChanges } from "./GitActionsControl";
+import { OpenInPicker } from "./chat/OpenInPicker";
+import { ComposerSpendChip } from "./chat/ComposerSpendChip";
+import { ThreadStatusContext } from "./chat/ThreadDetailsUsage";
+import { ThreadDetailsPanel, useThreadCheckout } from "./chat/ThreadDetailsPanel";
 import { NoActiveThreadState } from "./NoActiveThreadState";
 import {
   offersWorkspaceModes,
@@ -2022,6 +2026,13 @@ export default function ChatView(props: ChatViewProps) {
   }, [environmentId, gitStatusCwd, liveIsGitRepo]);
   const knownIsGitRepo = liveIsGitRepo ?? recallCheckoutIsRepo(environmentId, gitStatusCwd);
   const isGitRepo = knownIsGitRepo ?? true;
+  const { folderIsRepo } = useThreadCheckout({
+    isServerThread,
+    environmentId,
+    worktreePath: activeThread?.worktreePath ?? null,
+    isGitRepo,
+  });
+  const statusGitCwd = folderIsRepo && activeProject && !activeProjectIsScratch ? gitCwd : null;
   // A plain folder holding tracked repositories has turn diffs without being a Git repository.
   const diffAvailable =
     isGitRepo ||
@@ -3743,6 +3754,33 @@ export default function ChatView(props: ChatViewProps) {
       showThreadPanelControl={!inlineRightPanelOwnsTitleBar}
     />
   );
+  const branchToolbarProps = {
+    forceNewWorktree: multipleModelSelections !== null,
+    ref: branchToolbarRef,
+    environmentId: activeThread.environmentId,
+    threadId: activeThread.id,
+    projectId: activeThread.projectId,
+    worktreePath: activeThread.worktreePath,
+    isServerThread,
+    showGitControls: workspaceModesOffered,
+    showBranchControls: isGitRepo,
+    ...(routeKind === "draft" && draftId ? { draftId } : {}),
+    onEnvModeChange: onEnvModeChangeStable,
+    startFromOrigin,
+    onStartFromOriginChange,
+    envMode,
+    ...(canOverrideServerThreadEnvMode
+      ? {
+          activeThreadBranchOverride: activeThreadBranch,
+          onActiveThreadBranchOverrideChange: setPendingServerThreadBranch,
+        }
+      : {}),
+    envLocked,
+    onComposerFocusRequest: scheduleComposerFocusStable,
+    ...(canCheckoutPullRequestIntoThread
+      ? { onCheckoutPullRequestRequest: openPullRequestDialogStable }
+      : {}),
+  };
   const threadPanelHeaderControl = <ThreadPanelHeaderControl {...panelToggleControlProps} />;
   const panelLayoutControls = (
     <WorkspaceTitlebarControls
@@ -3769,6 +3807,7 @@ export default function ChatView(props: ChatViewProps) {
     projectId: detailsProjectId,
     worktreePath: detailsWorktreePath,
   } = activeThread;
+  const showThreadStatus = !embedded && isServerThread && activeThreadRef !== null;
   const detailsTaskList = embedded ? null : findLatestTaskList(serverProjection);
 
   const content = (
@@ -4163,14 +4202,6 @@ export default function ChatView(props: ChatViewProps) {
                                     : composerBannerItems
                                 }
                                 resumeCompactionTokens={resumeCompactionTokens}
-                                spend={{
-                                  providerInstanceId: activeProviderInstanceId,
-                                  model: activeUsageModel,
-                                  providers: providerStatuses,
-                                  sources:
-                                    serverConfig?.usageLimitSources ?? EMPTY_USAGE_LIMIT_SOURCES,
-                                  cost: activeThreadCost,
-                                }}
                                 keepFullHistory={keepFullHistory}
                                 onToggleKeepFullHistory={toggleKeepFullHistoryStable}
                                 sideChatAvailable={sideChat.available}
@@ -4285,32 +4316,7 @@ export default function ChatView(props: ChatViewProps) {
                             {showComposerContextStrip && (
                               <div className="pointer-events-auto">
                                 <BranchToolbar
-                                  forceNewWorktree={multipleModelSelections !== null}
-                                  ref={branchToolbarRef}
-                                  environmentId={activeThread.environmentId}
-                                  threadId={activeThread.id}
-                                  projectId={activeThread.projectId}
-                                  worktreePath={activeThread.worktreePath}
-                                  isServerThread={isServerThread}
-                                  showGitControls={workspaceModesOffered}
-                                  showBranchControls={isGitRepo}
-                                  {...(routeKind === "draft" && draftId ? { draftId } : {})}
-                                  onEnvModeChange={onEnvModeChangeStable}
-                                  startFromOrigin={startFromOrigin}
-                                  onStartFromOriginChange={onStartFromOriginChange}
-                                  envMode={envMode}
-                                  {...(canOverrideServerThreadEnvMode
-                                    ? {
-                                        activeThreadBranchOverride: activeThreadBranch,
-                                        onActiveThreadBranchOverrideChange:
-                                          setPendingServerThreadBranch,
-                                      }
-                                    : {})}
-                                  envLocked={envLocked}
-                                  onComposerFocusRequest={scheduleComposerFocusStable}
-                                  {...(canCheckoutPullRequestIntoThread
-                                    ? { onCheckoutPullRequestRequest: openPullRequestDialogStable }
-                                    : {})}
+                                  {...branchToolbarProps}
                                   {...(canChangeEnvironment
                                     ? { onEnvironmentChange: onEnvironmentChangeStable }
                                     : {})}
@@ -4487,6 +4493,55 @@ export default function ChatView(props: ChatViewProps) {
             onAddTerminalContext={addTerminalContextToDraftStable}
           />
         )}
+        {activeThreadRef ? (
+          <footer
+            data-thread-status-bar
+            className="@container/status flex h-7 shrink-0 items-center gap-0.5 overflow-x-auto not-has-[button]:hidden border-t border-foreground/8 bg-foreground/6 px-1.5 text-xs text-foreground/75 [scrollbar-width:none]"
+          >
+            {showThreadStatus && statusGitCwd && (
+              <>
+                {!showComposerContextStrip && (
+                  <BranchToolbar layout="status" {...branchToolbarProps} />
+                )}
+                <ThreadStatusChanges
+                  threadRef={activeThreadRef}
+                  cwd={statusGitCwd}
+                  workspaceMutationId={workspaceRevision.revision}
+                  onOpen={openChangesFromThreadPanelStable}
+                />
+              </>
+            )}
+            <div className="ms-auto flex shrink-0 items-center gap-1">
+              {showThreadStatus && showOpenInPicker && (
+                <OpenInPicker
+                  displayMode="status"
+                  environmentId={openInEnvironmentId}
+                  availableEditors={availableEditors}
+                  keybindings={keybindings}
+                  openInCwd={gitCwd}
+                  enableShortcut={false}
+                />
+              )}
+              <ComposerSpendChip
+                environmentId={environmentId}
+                providerInstanceId={activeProviderInstanceId}
+                model={activeUsageModel}
+                providers={providerStatuses}
+                sources={serverConfig?.usageLimitSources ?? EMPTY_USAGE_LIMIT_SOURCES}
+                cost={activeThreadCost}
+              />
+              {showThreadStatus && activeContextWindow && (
+                <>
+                  <span
+                    aria-hidden
+                    className="mx-0.5 h-3 w-px shrink-0 bg-foreground/12 first:hidden"
+                  />
+                  <ThreadStatusContext usage={activeContextWindow} />
+                </>
+              )}
+            </div>
+          </footer>
+        ) : null}
         {activeThreadRef && !embedded ? (
           <RightPanelTerminalReconciler threadRef={activeThreadRef} />
         ) : null}

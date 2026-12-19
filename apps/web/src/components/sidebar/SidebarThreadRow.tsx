@@ -133,6 +133,8 @@ import { ThreadSearchMatchExcerpt } from "../ThreadSearchMatch";
 import { makeWorkspaceFileDropHandlers } from "../chat/workspaceFileDrop";
 import { preloadThreadPullRequestsPanel } from "../chat/rightPanelSurfacePreload";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
+import { kiloModelVendor } from "../chat/kiloModelVendors";
+import { KiloModelVendorIcon } from "../chat/KiloModelVendorIcon";
 import { getTriggerDisplayModelName } from "../chat/providerIconUtils";
 import { shouldShowInstanceBadge, type ProviderInstanceEntry } from "../../providerInstances";
 import { useThreadRunningTerminalIds } from "../../state/terminalSessions";
@@ -259,30 +261,12 @@ const DIMMED_PROJECT_ICON_CLASS_NAME =
 
 function SidebarProviderStack(props: {
   thread: SidebarThreadSummary;
+  currentIcon: ReactNode;
   providerEntryByInstanceId: ReadonlyMap<string, SidebarProviderEntry>;
 }) {
   const stack = resolveThreadProviderStack(props.thread);
-  const currentInstanceId = stack[stack.length - 1]!;
-  const currentEntry = props.providerEntryByInstanceId.get(currentInstanceId) ?? null;
-  if (currentEntry === null) return null;
-  const showInstanceBadge = shouldShowInstanceBadge(
-    currentEntry,
-    props.providerEntryByInstanceId.values(),
-  );
-  const current = (
-    <ProviderInstanceIcon
-      driverKind={currentEntry.driverKind}
-      displayName={currentEntry.displayName}
-      accentColor={currentEntry.accentColor}
-      acpRegistryAgentId={currentEntry.acpRegistryAgentId}
-      acpRegistryIconUrl={currentEntry.acpRegistryIconUrl}
-      showBadge={showInstanceBadge}
-      size="compact"
-      iconClassName="opacity-60"
-    />
-  );
   if (stack.length === 1) {
-    return <span className="inline-flex shrink-0 items-center">{current}</span>;
+    return <span className="inline-flex shrink-0 items-center">{props.currentIcon}</span>;
   }
   return (
     <span className="inline-flex shrink-0 items-center">
@@ -303,7 +287,7 @@ function SidebarProviderStack(props: {
           />
         );
       })}
-      {current}
+      {props.currentIcon}
     </span>
   );
 }
@@ -1513,9 +1497,25 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
   const branchName = checkoutThread.branch ? (
     <MiddleTruncate value={checkoutThread.branch} showTitle={false} />
   ) : null;
+  const vendor = kiloModelVendor(providerEntry?.acpRegistryAgentId, thread.modelSelection.model);
+  const currentProviderIcon = vendor ? (
+    <KiloModelVendorIcon vendor={vendor} className="size-3.5 opacity-80" />
+  ) : providerEntry ? (
+    <ProviderInstanceIcon
+      driverKind={providerEntry.driverKind}
+      displayName={providerEntry.displayName}
+      accentColor={providerEntry.accentColor}
+      acpRegistryAgentId={providerEntry.acpRegistryAgentId}
+      acpRegistryIconUrl={providerEntry.acpRegistryIconUrl}
+      showBadge={showInstanceBadge}
+      size="compact"
+      iconClassName="opacity-60"
+    />
+  ) : null;
   const providerIcon = (
     <SidebarProviderStack
       thread={thread}
+      currentIcon={currentProviderIcon}
       providerEntryByInstanceId={props.providerEntryByInstanceId}
     />
   );

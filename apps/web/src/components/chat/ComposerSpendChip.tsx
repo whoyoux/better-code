@@ -19,11 +19,11 @@ import { ComposerControl } from "./ComposerControl";
 import type { ThreadDetailsUsageInput } from "./ThreadDetailsUsage";
 import { resolveThreadCreditBalance } from "./ThreadDetailsUsage.logic";
 
-export type ComposerSpendInput = Omit<ThreadDetailsUsageInput, "contextWindow"> & {
+type ComposerSpendInput = Omit<ThreadDetailsUsageInput, "contextWindow"> & {
   readonly cost: ReadonlyArray<ThreadProviderCost>;
 };
 
-/** What the chat cost and the account's credit left, beside the composer's other controls. */
+/** What the chat cost and the account's credit left, on the thread status bar. */
 export function ComposerSpendChip({
   environmentId,
   providerInstanceId,
@@ -63,15 +63,15 @@ export function ComposerSpendChip({
         data-composer-spend-chip
         className="tabular-nums"
       >
-        {costValue ? <span className="font-semibold text-foreground">{costValue}</span> : null}
+        {costValue ? <span className="font-medium text-foreground/90">{costValue}</span> : null}
         {costValue && creditValue ? <span aria-hidden>·</span> : null}
         {creditValue ? (
           <span className={cn(outOfCredit && "text-error-foreground")}>
-            {costValue ? gt`${{ value: creditValue }} left` : creditValue}
+            {gt`${{ value: creditValue }} left`}
           </span>
         ) : null}
       </PopoverTrigger>
-      <PopoverPopup side="top" align="start" className="w-64">
+      <PopoverPopup side="top" align="end" className="w-64">
         <div className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 text-xs">
           {costValue ? (
             <>

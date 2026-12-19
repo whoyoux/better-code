@@ -258,6 +258,7 @@ it("opens a linked Linear issue from an inactive thread's sidebar badge", async 
   });
   __setClientSettingsForTests({
     ...DEFAULT_CLIENT_SETTINGS,
+    sidebarRowLayout: { bottom: ["pullRequest", "issues"] },
     onboardingCompletedAt: "2026-01-01T00:00:00.000Z",
   });
   await page.viewport(1400, 900);
@@ -334,6 +335,7 @@ it("opens a linked Linear issue from an inactive thread's sidebar badge", async 
   await userEvent.click(page.getByRole("button", { name: issue.key, exact: true }));
   await vi.waitFor(() => expect(issueScroller().scrollTop).toBe(issueScrollTop));
   await act(() => useRightPanelStore.getState().close(scopeThreadRef(ENVIRONMENT_ID, linked.id)));
+  await page.getByRole("button", { name: "Toggle thread details panel" }).click();
   await expect
     .element(
       page.getByRole("region", { name: "Thread details" }).getByRole("link", {
@@ -1507,6 +1509,7 @@ it("a new thread on a branch with changes opens them from thread details", async
     // AppRoot brings its own router.
     router: false,
   });
+  await page.getByRole("button", { name: "Toggle thread details panel" }).click();
   const changesRow = page.getByRole("button", { name: /^Changes\s*vs main\s*150 additions/ });
   // The row already shows the branch's totals, so it has to open them.
   await expect.element(changesRow).toBeEnabled();

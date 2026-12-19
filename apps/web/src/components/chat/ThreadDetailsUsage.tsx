@@ -27,6 +27,7 @@ import { useFormattingLocale } from "../../i18n/I18nProvider";
 import { formatContextWindowTokens } from "../../lib/contextWindow";
 import { cn } from "../../lib/utils";
 import { formatUpcomingTimestamp } from "../../timestampFormat";
+import { ComposerControl } from "./ComposerControl";
 import { Button } from "../ui/button";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 import { UsageAccessDialog } from "../usage/UsageAccessDialog";
@@ -76,7 +77,7 @@ export function ThreadDetailsUsage({
   const now = Date.parse(`${nowMinute}:00Z`);
   const resolved = resolveThreadDetailsLimits(providerInstanceId, model, providers, sources, now);
   const quotas = resolveThreadHttpQuotas(providerInstanceId, sources);
-  // Credit shows in the composer beside the chat's cost, so windowless accounts have nothing here.
+  // Credit shows on the status bar beside the chat's cost, so windowless accounts have nothing here.
   const empty =
     !resolved ||
     (resolved.kind === "instance" &&
@@ -205,12 +206,51 @@ export function ThreadDetailsContext({ usage }: { readonly usage: ContextWindowS
   );
 }
 
-function ContextRow({ usage }: { readonly usage: ContextWindowSnapshot }) {
+function contextUsage(usage: ContextWindowSnapshot) {
   const maxTokens = usage.maxTokens != null && usage.maxTokens > 0 ? usage.maxTokens : null;
   const used =
     maxTokens !== null && usage.usedPercentage !== null
       ? Math.round(Math.max(0, Math.min(100, usage.usedPercentage)))
       : null;
+  return { maxTokens, used };
+}
+
+export function ThreadStatusContext({ usage }: { usage: ContextWindowSnapshot }) {
+  const gt = useGT();
+  const locale = useFormattingLocale();
+  const { maxTokens, used } = contextUsage(usage);
+  const tokens = formatContextWindowTokens(usage.usedTokens, locale);
+  return (
+    <Tooltip>
+      <TooltipTrigger render={<ComposerControl size="xs" className="gap-1.5 tabular-nums" />}>
+        {used !== null && (
+          <svg
+            viewBox="0 0 16 16"
+            className="size-3.5 -rotate-90"
+            aria-hidden
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <circle cx="8" cy="8" r="6" opacity=".22" />
+            <circle cx="8" cy="8" r="6" pathLength="100" strokeDasharray={`${used} 100`} />
+          </svg>
+        )}
+        {used === null ? tokens : `${used}%`}
+        <span className="hidden @lg/status:inline">{gt({
+          context: "context window row label",
+        })`Context`}</span>
+      </TooltipTrigger>
+      <TooltipPopup>
+        {gt`Context window`} · {tokens}
+        {maxTokens ? ` / ${formatContextWindowTokens(maxTokens, locale)}` : ""}
+      </TooltipPopup>
+    </Tooltip>
+  );
+}
+
+function ContextRow({ usage }: { readonly usage: ContextWindowSnapshot }) {
+  const { maxTokens, used } = contextUsage(usage);
   const threshold = usage.autoCompactThreshold ?? null;
   const tick =
     maxTokens !== null && threshold !== null && threshold > 0 && threshold < maxTokens

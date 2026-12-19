@@ -100,18 +100,12 @@ interface ThreadDetailsPanelProps extends Pick<
   taskList: TaskListPlan | null;
 }
 
-export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
-  const visible = useClientSettings(resolveThreadDetailsVisibility);
-  const order = useClientSettings(resolveThreadDetailsOrder);
-  const [menuPosition, setMenuPosition] = useState<{ x: number; y: number } | null>(null);
-  const betterFile = useBetterProjectFileState(
-    props.environmentId,
-    props.activeProjectScripts && visible.scripts ? props.gitCwd : null,
-  );
-  const activeThreadRef = { environmentId: props.environmentId, threadId: props.threadId };
-  const project = useProject(scopeProjectRef(props.environmentId, props.projectId));
-  const serverConfig = useServerConfigs().get(props.environmentId);
-  const tracksFolders = (project?.trackedFolders?.length ?? 0) > 0;
+export function useThreadCheckout(
+  props: Pick<
+    ThreadDetailsPanelProps,
+    "isServerThread" | "worktreePath" | "environmentId" | "isGitRepo"
+  >,
+) {
   // A worktree thread reaches tracked repositories only through its own task folder.
   const taskFolderQuery = useEnvironmentQuery(
     // Asked whatever the project tracks now: a thread keeps its task folder when that changes.
@@ -125,6 +119,22 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
   const taskFolder = taskFolderQuery.data?.taskFolder ?? null;
   // A task folder's plain project directory can sit inside someone else's repository.
   const folderIsRepo = props.isGitRepo && taskFolder?.projectIsWorktree !== false;
+  return { taskFolder, folderIsRepo, refresh: taskFolderQuery.refresh };
+}
+
+export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
+  const visible = useClientSettings(resolveThreadDetailsVisibility);
+  const order = useClientSettings(resolveThreadDetailsOrder);
+  const [menuPosition, setMenuPosition] = useState<{ x: number; y: number } | null>(null);
+  const betterFile = useBetterProjectFileState(
+    props.environmentId,
+    props.activeProjectScripts && visible.scripts ? props.gitCwd : null,
+  );
+  const activeThreadRef = { environmentId: props.environmentId, threadId: props.threadId };
+  const project = useProject(scopeProjectRef(props.environmentId, props.projectId));
+  const serverConfig = useServerConfigs().get(props.environmentId);
+  const tracksFolders = (project?.trackedFolders?.length ?? 0) > 0;
+  const { taskFolder, folderIsRepo, refresh } = useThreadCheckout(props);
   // A No project thread's folder sits inside the shared scratch root, so it must never get git.
   // Until the config and project load, a No project thread looks like any other folder.
   const offersGit =
@@ -282,7 +292,7 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
               threadCwd={props.gitCwd}
               taskFolder={taskFolder}
               reachesTracked={props.worktreePath === null ? tracksFolders : taskFolder !== null}
-              onTaskFolderChange={taskFolderQuery.refresh}
+              onTaskFolderChange={refresh}
               explainsEmpty={!folderIsRepo}
               showActions={visible.gitActions}
             />
