@@ -367,6 +367,19 @@ describe("project settings permissions", () => {
     expect(state.update).not.toHaveBeenCalled();
   });
 
+  it("discards a project rename on Escape before the field loses focus", async () => {
+    setup();
+    await using screen = await mountPanel();
+    const input = nameInput(screen);
+    const original = input.value;
+
+    await userEvent.fill(input, "Draft name");
+    await userEvent.keyboard("{Escape}{Tab}");
+
+    expect(input.value).toBe(original);
+    expect(state.update).not.toHaveBeenCalled();
+  });
+
   it("renames every member when all have project access without settings access", async () => {
     setup();
     await using screen = await mountPanel();

@@ -47,6 +47,23 @@ describe("KeybindingsSettings.logic", () => {
     ).toEqual(["chat.new"]);
   });
 
+  it("finds unconditional shortcuts by the localized Always label", () => {
+    const rows = buildKeybindingRows(
+      compileResolvedKeybindingsConfig([
+        { command: "commandPalette.toggle", key: "mod+k" },
+        { command: "chat.new", key: "mod+shift+o", when: "composerFocused" },
+      ]),
+      "Linux x86_64",
+    );
+    const resolve = ((message: string | Msg) => {
+      const source = mFallback(message);
+      return source === "Always" ? "Immer" : source;
+    }) as MessageResolver;
+    expect(
+      filterKeybindingRows(rows, "Immer", resolve, "Linux x86_64").map((row) => row.command),
+    ).toEqual(["commandPalette.toggle"]);
+  });
+
   it("finds a shortcut by its translated source badge", () => {
     const rows = buildKeybindingRows(
       compileResolvedKeybindingsConfig([

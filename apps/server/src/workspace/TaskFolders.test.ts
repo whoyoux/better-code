@@ -87,6 +87,7 @@ const create = Effect.fnUntraced(function* (
   branch: string,
   repositories?: ReadonlyArray<{ readonly path: string }>,
   baseBranch?: string,
+  startFromOrigin = false,
 ) {
   const taskFolders = yield* TaskFolders.TaskFolders;
   const plan = yield* taskFolders.plan({ projectId, repositories });
@@ -96,7 +97,7 @@ const create = Effect.fnUntraced(function* (
     branch,
     projectStart: { refName: "main", baseRefName: "main" },
     baseBranch,
-    startFromOrigin: false,
+    startFromOrigin,
     projectCommands: "permitted",
   });
 });
@@ -1016,6 +1017,23 @@ it.live("starts each repository from the base branch where it has one", () =>
         yield* head(path.join(unset.taskFolder.root, "web"), "HEAD"),
         yield* head(web, "main"),
       );
+
+      // Only the remote has published. A local branch named origin/published tracks main.
+      yield* run(web, "push", "origin", "HEAD:refs/heads/published");
+      yield* run(web, "commit", "--allow-empty", "-m", "local work after publishing");
+      yield* run(web, "branch", "--track", "origin/published", "refs/remotes/origin/main");
+      for (const fresh of [false, true]) {
+        const result = yield* create(
+          fresh ? "fresh" : "cached",
+          [{ path: web }],
+          "published",
+          fresh,
+        );
+        assert.equal(
+          yield* head(path.join(result.taskFolder.root, "web"), "HEAD"),
+          yield* head(web, "refs/remotes/origin/published"),
+        );
+      }
     }),
   ),
 );
@@ -1026,7 +1044,7 @@ it.live("gives every repository one branch name when one of them already has it"
       const { path, tmp, run, repository } = yield* fixture;
       const api = yield* repository("shop/api");
       const web = yield* repository("shop/web");
-      yield* run(web, "branch", "feature");
+      yield* run(web, "branch", "Feature");
       state.workspaceRoot = path.join(tmp, "shop");
       state.trackedFolders = tracked(api, web);
 
@@ -1074,8 +1092,8 @@ it.live("flattens a branch name whose parent path is a branch in one repository"
       const { path, tmp, run, repository } = yield* fixture;
       const api = yield* repository("shop/api");
       const web = yield* repository("shop/web");
-      yield* run(web, "branch", "dev");
-      yield* run(web, "branch", "feat");
+      yield* run(web, "branch", "Dev");
+      yield* run(web, "branch", "Feat");
       state.workspaceRoot = path.join(tmp, "shop");
       state.trackedFolders = tracked(api, web);
 

@@ -413,6 +413,7 @@ export function filterKeybindingRows(
 ): ReadonlyArray<KeybindingRow> {
   if (query.trim().length === 0) return rows;
   const matches = (text: string) => matchesSearchQuery(text, query);
+  const matchesAlways = matches(resolve(msg("Always")));
   return rows.filter((row) => {
     return (
       matches(row.command) ||
@@ -421,6 +422,7 @@ export function filterKeybindingRows(
       // The row shows the platform label ("Ctrl+K"), not the stored "mod+k".
       matches(formatShortcutLabel(row.binding.shortcut, platform)) ||
       matches(row.when) ||
+      (!row.when && matchesAlways) ||
       matches(row.source) ||
       (row.source !== "Default" && matches(resolve(KEYBINDING_SOURCE_LABELS[row.source])))
     );

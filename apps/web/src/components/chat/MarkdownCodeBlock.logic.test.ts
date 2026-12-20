@@ -59,6 +59,9 @@ describe("extractFenceTitle", () => {
     ['title="My file"', "My file"],
     ["./src/index.ts", "./src/index.ts"],
     ["../../package.json", "../../package.json"],
+    [".gitignore", ".gitignore"],
+    ["./.env", "./.env"],
+    [".NET app.cs", "app.cs"],
     ["... metadata", null],
   ])("labels %j as %j", (meta, title) => {
     expect(extractFenceTitle(meta)).toBe(title);

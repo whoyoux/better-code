@@ -262,12 +262,19 @@ it.effect.each([
     generatePath: "/v1/chat/completions",
     modelsSearch: "",
     reply: { choices: [{ message: { content: "OK" } }] },
+    model: { id: "some/model", name: null },
   },
   {
     kind: "anthropic",
     generatePath: "/v1/messages",
     modelsSearch: "?limit=1000",
-    reply: { content: [{ type: "text", text: "OK" }] },
+    reply: {
+      content: [
+        { type: "thinking", text: null },
+        { type: "text", text: "OK" },
+      ],
+    },
+    model: { id: "some/model", display_name: null },
   },
 ] as const)(
   "$kind keeps endpoints in the pathname when baseUrl ends with empty query or fragment",
@@ -284,7 +291,7 @@ it.effect.each([
           const parsed = new URL(String(url));
           seen.push({ pathname: parsed.pathname, search: parsed.search, hash: parsed.hash });
           return (init?.method ?? "GET") === "GET"
-            ? Response.json({ data: [{ id: "some/model" }] })
+            ? Response.json({ data: [api.model] })
             : Response.json(api.reply);
         });
         const config = yield* decodeTextGeneratorConfig({
