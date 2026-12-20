@@ -621,6 +621,12 @@ O, then {\up0 level} again.}
     expect(escapedBreak.pages[0]!.html).toBe(
       "<p data-rtf-whitespace><strong>ABC</strong><br><strong>D</strong></p>",
     );
+    const separators = openRtf(bytes(String.raw`{\rtf1\uc0 A\u8232 B\u8233 \pagebb C}`));
+    if (separators.type !== "document") throw new Error("Expected document");
+    expect(separators.pages.map((page) => page.html)).toEqual([
+      "<p data-rtf-whitespace>A<br>B<br></p>",
+      "<p data-rtf-whitespace>C</p>",
+    ]);
     const underlines = openRtf(
       bytes(
         String.raw`{\rtf1\ansi{\ul single} {\uldb double\uldb0  plain} {\ulw words} {\uld dotted} {\ulwave wave} {\ulc1 color}}`,
@@ -2471,5 +2477,78 @@ Third}`;
       .file("one.xhtml", `<html><head>${head}</head><body>${body}</body></html>`);
     const book = await openEpub(archive);
     expect((await book.page(0)).title).toBe(title);
+  });
+
+  it("shows each ODP slide's name for a slide name field", async () => {
+    // Impress saves the field as the placeholder "<slide-name>" and an unnamed slide as "page2".
+    const field = "<loext:page-name>&lt;slide-name&gt;</loext:page-name>";
+    const page = (name: string) =>
+      `<draw:page draw:name="${name}"><draw:frame><draw:text-box><text:p>Name ${field}</text:p></draw:text-box></draw:frame></draw:page>`;
+    const archive = new JSZip().file(
+      "content.xml",
+      `<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:loext="urn:org:documentfoundation:names:experimental:office:xmlns:loext:1.0"><office:body><office:presentation>${page("Intro")}${page("page2")}</office:presentation></office:body></office:document-content>`,
+    );
+    const result = await openDocument(archive, "odp");
+    if (result.type !== "document") throw new Error("Expected document");
+    expect(result.pages.map((page) => page.html)).toEqual([
+      "<p>Name Intro</p>",
+      "<p>Name Slide 2</p>",
+    ]);
+  });
+
+  it("shows LibreOffice's Symbol and Wingdings list bullets, however the marker names its font", () => {
+    const result = openRtf(
+      bytes(
+        String.raw`{\rtf1\ansi\deff4{\fonttbl{\f4 Calibri;}{\f6 Wingdings;}{\f8 Symbol;}}{\listtext\pard\plain \rtlch\af8 \ltrch\dbch\af8 \u61623\'3f\tab}one\par{\listtext\pard\plain  \u61607\'3f\tab}two\par{\listtext\pard\plain \f6 \u-3929\'3f\tab}three\par body \u61623\'3f}`,
+      ),
+    );
+    if (result.type !== "document") throw new Error("Expected document");
+    expect(result.pages[0]!.html).toBe(
+      "<p data-rtf-whitespace>\u2022\tone<br> \u25aa\ttwo<br>\u25aa\tthree<br>body \uf0b7</p>",
+    );
+  });
+
+  it("keeps the spaces Inkscape preserves on SVG text in EPUB pages", async () => {
+    // Inkscape marks each text element, not the drawing, with xml:space="preserve".
+    const archive = new JSZip()
+      .file(
+        "META-INF/container.xml",
+        '<container><rootfiles><rootfile full-path="book.opf"/></rootfiles></container>',
+      )
+      .file(
+        "book.opf",
+        `<package><manifest><item id="a" href="a.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="a"/></spine></package>`,
+      )
+      .file(
+        "a.xhtml",
+        `<html xmlns="http://www.w3.org/1999/xhtml"><body><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><text xml:space="preserve" x="0" y="15"><tspan x="0" y="15">Total:    42</tspan></text></svg></body></html>`,
+      );
+    const book = await openEpub(archive);
+    expect((await book.page(0)).html).toContain(
+      '<text x="0" y="15" xml:space="preserve"><tspan x="0" y="15">Total:    42</tspan></text>',
+    );
+  });
+
+  it("keeps the blank lines of empty ODT paragraphs", async () => {
+    const archive = new JSZip().file(
+      "content.xml",
+      '<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"><office:automatic-styles><style:style style:name="T1" style:family="text"><style:text-properties text:display="none"/></style:style></office:automatic-styles><office:body><office:text><text:p>Dear team,</text:p><text:p/><text:p><text:soft-page-break/></text:p><text:p><text:bookmark text:name="_GoBack"/></text:p><text:p><text:span text:style-name="T2"/></text:p><text:p><text:span text:style-name="T1">Draft</text:span></text:p><text:p>Thanks</text:p><text:h text:outline-level="1"/></office:text></office:body></office:document-content>',
+    );
+    const result = await openDocument(archive, "odt");
+    if (result.type !== "document") throw new Error("Expected document");
+    expect(result.pages[0]!.html).toBe(
+      "<p>Dear team,</p><p><br></p><p><br></p><p><br></p><p><br></p><p></p><p>Thanks</p><h1><br></h1>",
+    );
+  });
+
+  it("keeps raised and lowered numbers in ODS cells", async () => {
+    // LibreOffice Calc saves a raised or lowered character as a span with an automatic text style.
+    const archive = new JSZip().file(
+      "content.xml",
+      '<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"><office:automatic-styles><style:style style:name="T1" style:family="text"><style:text-properties style:text-position="super 58%"/></style:style><style:style style:name="T2" style:family="text"><style:text-properties style:text-position="sub 58%"/></style:style></office:automatic-styles><office:body><office:spreadsheet><table:table table:name="Units"><table:table-row><table:table-cell office:value-type="string"><text:p>10 m<text:span text:style-name="T1">2</text:span></text:p></table:table-cell><table:table-cell office:value-type="string"><text:p>H<text:span text:style-name="T2">2</text:span>O</text:p></table:table-cell></table:table-row></table:table></office:spreadsheet></office:body></office:document-content>',
+    );
+    const result = await openDocument(archive, "ods");
+    if (result.type !== "ods") throw new Error("Expected workbook");
+    expect(result.sheets[0]!.rows[0]).toEqual(["10 m²", "H₂O"]);
   });
 });

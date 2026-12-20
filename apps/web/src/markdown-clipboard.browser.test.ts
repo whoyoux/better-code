@@ -25,6 +25,12 @@ describe("restoring pasted Markdown links", () => {
       expected: "[First](https://example.com/)\n[Second](https://example.com/)",
     },
     {
+      case: "mailto links whose address has spaces",
+      plain: "Email Jane today",
+      html: '<p><a href="mailto:Jane Doe &lt;jane@example.com&gt;">Email Jane</a> today</p>',
+      expected: "[Email Jane](mailto:Jane%20Doe%20<jane@example.com>) today",
+    },
+    {
       case: "a backslash immediately before a link",
       plain: "\\Guide",
       html: '\\<a href="https://example.com/">Guide</a>',
@@ -76,6 +82,18 @@ describe("restoring pasted Markdown links", () => {
       html: '<p>Check <a href="https://example.org/other">https://github.com/whoyoux/better-code</a>, <a href="https://github.com/whoyoux/better-code/tree/main/docs/user/">https://github.com/whoyoux/better-code/tree/main/docs/user</a>, <a href="https://github.com/whoyoux/better-code">http://bettercode.invalid</a>, <a href="https://github.com/whoyoux/better-code/tree/main/docs/user.">https://Better.CODES/docs.</a>, and <a href="https://github.com/whoyoux/better-code/a%20b">https://github.com/whoyoux/better-code/a b</a>.</p>',
       expected:
         "Check [https://github.com/whoyoux/better-code](https://example.org/other), [https://github.com/whoyoux/better-code/tree/main/docs/user](https://github.com/whoyoux/better-code/tree/main/docs/user/), [http://bettercode.invalid](https://github.com/whoyoux/better-code), [https://Better.CODES/docs.](https://github.com/whoyoux/better-code/tree/main/docs/user.), and [https://github.com/whoyoux/better-code/a b](https://github.com/whoyoux/better-code/a%20b).",
+    },
+    {
+      case: "links inside a numbered list whose plain text writes the numbers",
+      plain: "1. Docs\n2. Site",
+      html: '<ol><li><a href="https://example.com/docs">Docs</a></li><li><a href="https://example.com/site">Site</a></li></ol>',
+      expected: "1. [Docs](https://example.com/docs)\n2. [Site](https://example.com/site)",
+    },
+    {
+      case: "links inside a bulleted list whose plain text writes the bullets",
+      plain: "• Docs\n• Site",
+      html: '<ul><li><a href="https://example.com/docs">Docs</a></li><li><a href="https://example.com/site">Site</a></li></ul>',
+      expected: "• [Docs](https://example.com/docs)\n• [Site](https://example.com/site)",
     },
   ])("keeps $case", ({ plain, html, expected }) => {
     expect(restorePastedMarkdownLinks(plain, html)).toBe(expected);
@@ -254,5 +272,32 @@ describe("copying rendered Markdown details", () => {
     expect(summary?.type === "element" && summary.children).toEqual([
       expect.objectContaining({ type: "text", value: "Literal <em>example</em> & more" }),
     ]);
+  });
+});
+
+describe("copying a selection with a diagram at its edge", () => {
+  const diagramSource = "```mermaid\ngraph TD\n```";
+  it.each([
+    ["ends after", "Intro\n\n" + diagramSource],
+    ["starts at", diagramSource + "\n\nAfter"],
+  ])("keeps the source of a diagram it %s", (edge, expected) => {
+    const root = document.createElement("div");
+    root.innerHTML = `<p>Intro</p><div data-language="mermaid"><div class="select-none"><button type="button">Copy</button></div><div data-markdown-mermaid="" data-markdown-copy="${diagramSource}"><button type="button"><span><svg></svg></span></button></div></div><p>After</p>`;
+    document.body.append(root);
+    const diagram = root.querySelector("[data-markdown-mermaid]")!;
+    const [intro, after] = root.querySelectorAll("p");
+    const range = document.createRange();
+    if (edge === "ends after") {
+      range.setStart(intro!.firstChild!, 0);
+      range.setEnd(diagram, diagram.childNodes.length);
+    } else {
+      range.setStart(diagram, 0);
+      range.setEnd(after!.firstChild!, 5);
+    }
+    const selection = window.getSelection()!;
+    selection.removeAllRanges();
+    selection.addRange(range);
+    expect(chatMarkdownClipboardPayload(selection)?.text).toBe(expected);
+    root.remove();
   });
 });

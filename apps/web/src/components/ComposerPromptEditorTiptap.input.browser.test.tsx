@@ -1,3 +1,5 @@
+import { createPortal } from "react-dom";
+import { OwnerWindowContext } from "~/lib/ownerWindow";
 import type { ComposerFileAttachment } from "../composerDraftStore";
 import { formatInlineContextReference } from "../lib/composerContextReferences";
 import { fileContextReference } from "../lib/composerContextRecords";
@@ -918,6 +920,43 @@ it.each([
   expect(serializeEditorDoc(editor.state.doc).value).toBe(typed);
 });
 
+it("applies a cursor-only update to a focused composer in a thread pop-out", async () => {
+  const popoutWindow = window.open("about:blank", "", "popup,width=480,height=320");
+  if (popoutWindow === null) throw new Error("expected pop-out window to open");
+  using _popout = { [Symbol.dispose]: () => popoutWindow.close() };
+  const editorRef = createRef<ComposerPromptEditorHandle>();
+  const popoutComposer = (cursor: number) =>
+    createPortal(
+      <OwnerWindowContext value={popoutWindow}>
+        <ComposerPromptEditor
+          editorRef={editorRef}
+          value="alpha beta"
+          cursor={cursor}
+          richTextEnabled={false}
+          contextRecords={new Map()}
+          skills={[]}
+          disabled={false}
+          placeholder=""
+          onChange={() => {}}
+          onPaste={() => {}}
+          onCommandKeyDown={() => false}
+        />
+      </OwnerWindowContext>,
+      popoutWindow.document.body,
+    );
+  await using screen = await render(popoutComposer(10));
+  await act(async () => {
+    editorRef.current!.focusAt(10);
+  });
+  await vi.waitFor(() =>
+    expect(popoutWindow.document.activeElement?.getAttribute("contenteditable")).toBe("true"),
+  );
+
+  await screen.rerender(popoutComposer(3));
+
+  expect(editorRef.current!.readSelectionRange()).toEqual({ start: 3, end: 3 });
+});
+
 it.each([
   { literalText: false, imports: 1 },
   { literalText: true, imports: 0 },
@@ -1766,4 +1805,42 @@ it("lets a one-line placeholder's button take clicks and passes the rest to the 
   await vi.waitFor(() => expect(editor.view.hasFocus()).toBe(true));
   await userEvent.click(screen.getByRole("button", { name: "Tab" }));
   expect(onClick).toHaveBeenCalledOnce();
+});
+
+it("detects visual start and end edges for prompt history in a thread pop-out", async () => {
+  const popoutWindow = window.open("about:blank", "", "popup,width=480,height=320");
+  if (popoutWindow === null) throw new Error("expected pop-out window to open");
+  using _popout = { [Symbol.dispose]: () => popoutWindow.close() };
+  const editorRef = createRef<ComposerPromptEditorHandle>();
+  const wrapped = "alpha beta gamma delta epsilon zeta eta theta";
+  await using _screen = await render(
+    createPortal(
+      <OwnerWindowContext value={popoutWindow}>
+        <div style={{ width: "120px", font: "14px/20px sans-serif" }}>
+          <Composer value={wrapped} richTextEnabled={false} skills={[]} editorRef={editorRef} />
+        </div>
+      </OwnerWindowContext>,
+      popoutWindow.document.body,
+    ),
+  );
+  const editorDom = popoutWindow.document.querySelector<HTMLElement>('[contenteditable="true"]');
+  if (editorDom === null) throw new Error("expected pop-out composer editor");
+
+  await act(async () => {
+    editorRef.current!.focusAt(0);
+  });
+  await vi.waitFor(() =>
+    expect(editorDom.contains(popoutWindow.document.getSelection()?.anchorNode ?? null)).toBe(true),
+  );
+  expect(editorRef.current!.isCaretOnVisualEdge("start")).toBe(true);
+  expect(editorRef.current!.isCaretOnVisualEdge("end")).toBe(false);
+
+  await act(async () => {
+    editorRef.current!.focusAtEnd();
+  });
+  await vi.waitFor(() => {
+    expect(editorDom.contains(popoutWindow.document.getSelection()?.anchorNode ?? null)).toBe(true);
+    expect(editorRef.current!.isCaretOnVisualEdge("start")).toBe(false);
+    expect(editorRef.current!.isCaretOnVisualEdge("end")).toBe(true);
+  });
 });

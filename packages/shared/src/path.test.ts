@@ -73,6 +73,9 @@ describe("path helpers", () => {
 
 describe("resolvePastedPath", () => {
   it.each([
+    ["Bash printf %q", "", "/work/Acme\\,\\ Inc", "/work/Acme, Inc"],
+    ["Bash escaped comma after three slashes", "", "///work/Acme\\,Inc", "///work/Acme,Inc"],
+    ["Bash escaped comma after the root", "", "/\\,work/repo", "/,work/repo"],
     ["Finder, a space", "", "'/Users/me/Monarch Money'", "/Users/me/Monarch Money"],
     ["Finder, an apostrophe", "", "/Users/me/Bob\\'s\\ Stuff", "/Users/me/Bob's Stuff"],
     ["Finder, a backslash", "", "/Users/me/a\\\\\\ b", "/Users/me/a\\ b"],
@@ -116,6 +119,8 @@ describe("resolvePastedPath", () => {
     ["a search ending in a quoted path", "", "find '/tmp/repo'"],
     ["a quote left open", "", "'/Users/me/My Code"],
     ["a quote inside the quotes", "", "'/Users/me/it's here'"],
+    ["mixed UNC share separator", "", "//host\\share\\team\\,notes"],
+    ["mixed UNC prefix", "", "/\\host/share/team\\,notes/repo"],
     ["Windows separators", "", "C:\\Users\\me\\code"],
     ["a Windows dot folder", "", "C:\\Users\\me\\.config"],
     ["a Windows dot folder below home", "", "~/code\\.vscode"],

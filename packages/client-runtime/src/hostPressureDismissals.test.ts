@@ -4,7 +4,7 @@ import {
   type HostPressure,
   severeHostPressureKinds,
 } from "@better-code/contracts";
-import { describe, expect, it } from "vite-plus/test";
+import { describe, expect, it, vi } from "vite-plus/test";
 
 import { hideHostPressure, shownHostPressureKinds } from "./hostPressureDismissals.ts";
 
@@ -37,6 +37,20 @@ describe("host pressure dismissals", () => {
     const hidden = hideHostPressure([], [overloaded], "tomorrow", 5_000);
     const restarted = machine({ cpu: "severe", severeSince: { cpu: 60_000 } });
     expect(shownHostPressureKinds(hidden, restarted, 70_000)).toEqual([]);
+  });
+
+  it("keeps Tomorrow on the next calendar day across Nuuk's spring DST gap", () => {
+    vi.stubEnv("TZ", "America/Nuuk");
+    try {
+      const overloaded = machine({ cpu: "severe", severeSince: { cpu: 1_000 } });
+      const lateFriday = Date.parse("2026-03-27T23:30:00");
+      const saturdayMorning = Date.parse("2026-03-28T09:00:00");
+      const hidden = hideHostPressure([], [overloaded], "tomorrow", lateFriday);
+      expect(shownHostPressureKinds(hidden, overloaded, saturdayMorning - 1)).toEqual([]);
+      expect(shownHostPressureKinds(hidden, overloaded, saturdayMorning)).toEqual(["cpu"]);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("keeps showing a different problem on the same machine", () => {

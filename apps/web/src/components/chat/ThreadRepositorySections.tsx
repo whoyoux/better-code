@@ -8,7 +8,7 @@ import {
   type ThreadRepositorySection,
   type ThreadRepositorySections as RepositorySections,
 } from "@better-code/client-runtime/state/thread-repositories";
-import { formatDiffCount } from "@better-code/client-runtime/diff-count";
+import { useFormattingLocale } from "~/i18n/I18nProvider";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
@@ -98,6 +98,7 @@ const RepositorySection = memo(function RepositorySection(props: {
   const Chevron = expanded ? ChevronDownIcon : ChevronRightIcon;
   const bodyId = `thread-repository-${props.sectionKey}`;
   const gt = useGT();
+  const formatDiffCount = new Intl.NumberFormat(useFormattingLocale()).format;
 
   return (
     <div

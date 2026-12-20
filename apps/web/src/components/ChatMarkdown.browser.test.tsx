@@ -433,6 +433,24 @@ describe("Markdown fence previews", () => {
   });
 });
 
+describe("ChatMarkdown raw HTML code block", () => {
+  it("keeps the lines of a raw HTML code block split by <br>", async () => {
+    setup();
+    await using screen = await render(
+      <ChatMarkdown cwd="/tmp/project" text={"<pre><code>npm install<br>npm test</code></pre>"} />,
+    );
+
+    await vi.waitFor(() =>
+      expect(screen.container.querySelector(".chat-markdown-shiki")?.textContent).toBe(
+        "npm install\nnpm test",
+      ),
+    );
+    using write = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined);
+    await screen.getByRole("button", { name: "Copy code" }).click();
+    expect(write).toHaveBeenCalledWith("npm install\nnpm test");
+  });
+});
+
 describe("ChatMarkdown favicon privacy", () => {
   it("suppresses private link images while preserving public links across updates", async () => {
     setup();
@@ -642,6 +660,22 @@ describe("ChatMarkdown streaming", () => {
       expect(checkboxes[0]!.checked).toBe(false);
     },
   );
+});
+
+describe("ChatMarkdown copy of a triple-clicked paragraph", () => {
+  it.each([
+    "## Next steps",
+    "> [!NOTE]\n> Check the logs.",
+    "<details><summary>More</summary>\n\nHidden body\n\n</details>",
+  ])("leaves out the block after it: %s", async (block) => {
+    setup();
+    await using screen = await renderText(`Intro words here\n\n${block}`);
+    const paragraph = screen.container.querySelector("p")!;
+    window.getSelection()?.removeAllRanges();
+    await userEvent.tripleClick(paragraph, { position: { x: 5, y: 5 } });
+
+    expect(chatMarkdownClipboardPayload(window.getSelection()!)?.text).toBe("Intro words here");
+  });
 });
 
 describe("ChatMarkdown workspace file opens", () => {
@@ -1390,6 +1424,25 @@ describe("ChatMarkdown copy", () => {
       expect(pasted.querySelectorAll("table th, table td")).toHaveLength(cells);
     },
   );
+
+  it("keeps a checkbox cell the selection ends at", async () => {
+    setup();
+    await using screen = await renderText(
+      '| Task | Done |\n| --- | --- |\n| Alpha | <input type="checkbox"> |\n| Beta | <input type="checkbox" checked> |',
+    );
+    const cells = screen.container.querySelectorAll("th, td");
+    const end = cells[3]!;
+    const range = document.createRange();
+    range.setStart(cells[0]!, 0);
+    range.setEnd(end, end.childNodes.length);
+    const selection = window.getSelection()!;
+    selection.removeAllRanges();
+    selection.addRange(range);
+
+    expect(chatMarkdownClipboardPayload(selection)?.text).toBe(
+      "| Task | Done |\n| --- | --- |\n| Alpha | [ ] |",
+    );
+  });
 });
 
 describe("ChatMarkdown file chip tooltips", () => {
@@ -1425,6 +1478,24 @@ describe("ChatMarkdown file chip tooltips", () => {
     expect(pathEnd.getBoundingClientRect().right).toBeLessThanOrEqual(
       popup.getBoundingClientRect().right,
     );
+  });
+
+  it("copies a checkbox cell selected by itself as its marker", async () => {
+    setup();
+    await using screen = await renderText(
+      '| Task | Done |\n| --- | --- |\n| Alpha | <input type="checkbox"> |\n| Beta | <input type="checkbox" checked> |',
+    );
+    const cells = screen.container.querySelectorAll("td");
+    const copied = (cell: Element) => {
+      const range = document.createRange();
+      range.selectNodeContents(cell);
+      const selection = window.getSelection()!;
+      selection.removeAllRanges();
+      selection.addRange(range);
+      return chatMarkdownClipboardPayload(selection)?.text;
+    };
+
+    expect([copied(cells[1]!), copied(cells[3]!)]).toEqual(["[ ]", "[x]"]);
   });
 });
 

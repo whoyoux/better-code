@@ -39,6 +39,10 @@ const WORD_CHARACTER_AFTER = /^[\p{L}\p{M}\p{N}_]/u;
 function literalUnderscoreRuns(text: string): Set<number> {
   const literal = new Set<number>();
   if (!text.includes("_")) return literal;
+  // Preprocessor conditions use double underscores in identifiers, not for emphasis.
+  for (const match of text.matchAll(/\bdefined\s*\(\s*__[A-Za-z0-9_]+(?=\s*\))/g)) {
+    for (const run of match[0].matchAll(/_+/g)) literal.add(match.index + run.index);
+  }
   for (const match of text.matchAll(PATH_TOKEN)) {
     const token = match[0];
     let bodyEnd = token.length;

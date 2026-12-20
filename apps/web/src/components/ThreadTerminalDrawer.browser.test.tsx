@@ -67,9 +67,10 @@ const fixture = vi.hoisted(() => ({
 }));
 
 // Every other surface method is a no-op; `then` stays undefined so awaiting the surface resolves to it.
-const fakeSurface: object = new Proxy(
+const fakeSurface = new Proxy(
   {
     input: document.createElement("textarea"),
+    focus: vi.fn(),
     write: (data: string) => fixture.messages.push(data),
     // The real surface re-reports its measured grid.
     resendSize: () => {
@@ -323,6 +324,21 @@ function setup(originalStatus: "starting" | "running" | "exited" = "exited") {
   useTerminalUiStateStore.setState(useTerminalUiStateStore.getInitialState());
   return { original, other };
 }
+
+it("accepts focus reports when a terminal finishes loading while focused", async () => {
+  const { other: threadRef } = setup();
+  await using _screen = await render(<Drawer threadRef={threadRef} onCloseTerminal={() => {}} />);
+  const mount = fixture.surfaceMounts.at(-1)!;
+  mount.focus();
+  expect(mount.ownerDocument.activeElement).toBe(mount);
+  fakeSurface.focus.mockImplementationOnce(() => fixture.typeIntoSurface?.("\u001b[I"));
+  await act(async () => {
+    fixture.pendingSurfaces.shift()?.();
+  });
+  await vi.waitFor(() =>
+    expect(fixture.writes).toContainEqual(expect.objectContaining({ data: "\u001b[I" })),
+  );
+});
 
 it("drops input until the shell runs instead of failing a write for every key", async () => {
   const { original } = setup("starting");

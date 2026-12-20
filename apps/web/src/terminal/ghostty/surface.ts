@@ -1,7 +1,11 @@
 import { resolveEventKeys } from "@better-code/shared/keybindingMatching";
 import { isMacPlatform } from "../../lib/utils";
 import { SELECTION_MULTI_CLICK_INTERVAL_MS } from "../../lib/selectionActions";
-import { collectWrappedTerminalLinkLine, extractTerminalLinks } from "../../terminal-links";
+import {
+  collectWrappedTerminalLinkLine,
+  extractTerminalLinks,
+  type TerminalLinkMatch,
+} from "../../terminal-links";
 import {
   GHOSTTY_CELL_WIDE,
   GhosttyTerminalCore,
@@ -251,8 +255,10 @@ function isSameTerminalLink(
 }
 
 function terminalColumnAtOffset(row: GhosttySnapshot["rowData"][number], offset: number): number {
+  let nextOffset = 0;
   for (let column = 0; column < row.cells.length; column += 1) {
-    const nextOffset = terminalColumnOffset(row, column + 1);
+    const cell = row.cells[column];
+    nextOffset += cell ? terminalCellText(cell).length : 1;
     if (offset < nextOffset) return column;
   }
   return Math.max(0, row.cells.length - 1);
@@ -311,25 +317,22 @@ export function terminalLinkAtPositionWithRange(
       },
     };
   };
-  for (const match of extractTerminalLinks(wrappedLine.text, folder)) {
-    if (offset >= match.start && offset < match.end) {
-      if (match.end === wrappedLine.text.length && continuesBelowViewport) return null;
-      const range = rangeOf(match.start, match.end);
-      if (!range) return null;
-      const fallbackRange =
-        match.fallback && offset < match.fallback.end
-          ? rangeOf(match.start, match.fallback.end)
-          : null;
-      return {
-        text: match.text,
-        range,
-        ...(match.fallback && fallbackRange
-          ? { fallback: { text: match.fallback.text, range: fallbackRange } }
-          : {}),
-      };
-    }
-  }
-  return null;
+  const contains = (match: { start: number; end: number }) =>
+    offset >= match.start && offset < match.end;
+  const linkOf = (match: TerminalLinkMatch): TerminalLinkWithRange | null => {
+    const range = rangeOf(match.start, match.end);
+    if (!range) return null;
+    const shorter = match.fallback
+      ? { ...match.fallback, start: match.start }
+      : match.inner?.find(contains);
+    const fallback = shorter && contains(shorter) ? linkOf({ kind: "path", ...shorter }) : null;
+    return { text: match.text, range, ...(fallback ? { fallback } : {}) };
+  };
+  const match = extractTerminalLinks(wrappedLine.text, folder, continuesBelowViewport).find(
+    contains,
+  );
+  if (!match || (match.end === wrappedLine.text.length && continuesBelowViewport)) return null;
+  return linkOf(match);
 }
 
 export function isTerminalCopyShortcut(
@@ -341,7 +344,10 @@ export function isTerminalCopyShortcut(
     return event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey;
   }
   if (!keys.has("c")) return false;
-  return isMacPlatform(platform) ? event.metaKey : event.ctrlKey;
+  if (event.altKey) return false;
+  return isMacPlatform(platform)
+    ? event.metaKey && !event.ctrlKey
+    : event.ctrlKey && !event.metaKey;
 }
 
 /** Primes native and Electron menu copy from the focused textarea; canvas has no DOM selection. */
@@ -636,6 +642,7 @@ export class GhosttyTerminalSurface {
     clickCount: number;
   } | null = null;
   private hoveredLink: TerminalLinkWithRange | null = null;
+  private explicitHoverRange: TerminalLinkWithRange | null = null;
   private hoverPointer: { x: number; y: number } | null = null;
   private linkHoverCandidate: TerminalLinkWithRange | null = null;
   private linkHoverTimer: number | null = null;
@@ -665,6 +672,8 @@ export class GhosttyTerminalSurface {
   private copyShortcutToken = 0;
   private clearSelectionAfterCopy = false;
   private primedCopySelection = "";
+  // Firefox pastes PRIMARY after a middle click the terminal already pasted or reported.
+  private middleClickHandled = false;
   private wheelRemainder = 0;
   private touchScroll: {
     pointerId: number;
@@ -1042,10 +1051,11 @@ export class GhosttyTerminalSurface {
   }
 
   // The terminal selection is the only browser-readable PRIMARY-like buffer.
-  private pasteTerminalSelection(): void {
+  private pasteTerminalSelection(): boolean {
     const selection = this.getSelection();
-    if (selection.length === 0) return;
+    if (selection.length === 0) return false;
     void this.pasteFromClipboard(() => Promise.resolve(selection));
+    return true;
   }
 
   hasSelection(): boolean {
@@ -1202,9 +1212,10 @@ export class GhosttyTerminalSurface {
         return;
       }
     }
-    if (isTerminalCopyShortcut(event) && this.hasSelection()) {
+    const copyShortcut = isTerminalCopyShortcut(event);
+    const selection = copyShortcut ? this.getSelection() : "";
+    if (selection.length > 0) {
       // WebKit can omit copy without DOM selection. Ctrl+Shift+C and Ctrl+Insert need synthesized copy events.
-      const selection = this.getSelection();
       this.primeCopy(selection);
       if (event.shiftKey || event.key.toLowerCase() === "insert") {
         event.preventDefault();
@@ -1241,7 +1252,7 @@ export class GhosttyTerminalSurface {
       primaryModifier &&
       !event.altKey &&
       (mac ? !event.shiftKey : event.shiftKey || event.key.toLowerCase() === "insert");
-    if (copyChord && isTerminalCopyShortcut(event)) {
+    if (copyChord && copyShortcut) {
       event.preventDefault();
       event.stopPropagation();
       return;
@@ -1354,7 +1365,7 @@ export class GhosttyTerminalSurface {
   }
 
   private readonly onCopyEvent = (event: ClipboardEvent) => {
-    const selection = this.hasSelection() ? this.getSelection() : this.input.value;
+    const selection = this.getSelection() || this.input.value;
     // Menu Copy skips keydown; prime the textarea even without clipboardData for the native action.
     this.primeCopy(selection);
     const result = applyTerminalCopyEvent(selection, event.clipboardData);
@@ -1452,14 +1463,14 @@ export class GhosttyTerminalSurface {
       this.mouseReportingPointerId = event.pointerId;
       this.mouseReportingButton = button;
       this.sendMouse("press", button, event);
+      this.middleClickHandled = event.button === 1;
       this.canvas.setPointerCapture(event.pointerId);
       return;
     }
     if (event.button === 1 && isMiddleClickPastePlatform()) {
       // Keep pointerdown uncancelled so compatibility mousedown activates the split pane.
-      if (window.desktopBridge?.getPrimaryPasteEnabled?.() !== false) {
-        this.pasteTerminalSelection();
-      }
+      this.middleClickHandled =
+        window.desktopBridge?.getPrimaryPasteEnabled?.() !== false && this.pasteTerminalSelection();
       return;
     }
     if (!isTerminalPrimaryPress(event)) return;
@@ -1571,7 +1582,8 @@ export class GhosttyTerminalSurface {
     const anyEventTracking = this.synchronizeMouseTrackingState();
     if (
       this.mouseReportingPointerId === event.pointerId ||
-      shouldReportTerminalMouse(anyEventTracking, event)
+      (!this.canvas.hasPointerCapture(event.pointerId) &&
+        shouldReportTerminalMouse(anyEventTracking, event))
     ) {
       event.preventDefault();
       this.hoverPointer = { x: event.clientX, y: event.clientY };
@@ -1671,7 +1683,7 @@ export class GhosttyTerminalSurface {
 
   private refreshHoveredLink(): void {
     const pointer = this.hoverPointer;
-    const link = pointer ? this.findLinkAt(pointer.x, pointer.y) : null;
+    const link = pointer ? this.findLinkAt(pointer.x, pointer.y, true) : null;
     this.updateLinkHover(link);
     this.setHoveredLink(link && this.activatableLink(link));
   }
@@ -1859,6 +1871,13 @@ export class GhosttyTerminalSurface {
     if (event.button === 1 && isMiddleClickPastePlatform()) event.preventDefault();
   };
 
+  // Cancelling auxclick is what stops Firefox's PRIMARY paste event.
+  private readonly onAuxClick = (event: MouseEvent) => {
+    if (event.button !== 1) return;
+    if (this.middleClickHandled) event.preventDefault();
+    this.middleClickHandled = false;
+  };
+
   private readonly onContextMenu = (event: MouseEvent) => {
     if (shouldReportTerminalMouse(this.core.isMouseTracking(), event)) {
       event.preventDefault();
@@ -1952,6 +1971,7 @@ export class GhosttyTerminalSurface {
     this.canvas.addEventListener("wheel", this.onWheel, { passive: false });
     this.canvas.addEventListener("mousedown", this.onMouseDown);
     this.canvas.addEventListener("mouseup", this.onMouseUp);
+    this.canvas.addEventListener("auxclick", this.onAuxClick);
     this.canvas.addEventListener("contextmenu", this.onContextMenu);
     this.scrollbar.addEventListener("wheel", this.onWheel, { passive: false });
     this.scrollbar.addEventListener("pointerdown", this.onScrollbarPointerDown);
@@ -1983,6 +2003,7 @@ export class GhosttyTerminalSurface {
     this.canvas.removeEventListener("wheel", this.onWheel);
     this.canvas.removeEventListener("mousedown", this.onMouseDown);
     this.canvas.removeEventListener("mouseup", this.onMouseUp);
+    this.canvas.removeEventListener("auxclick", this.onAuxClick);
     this.canvas.removeEventListener("contextmenu", this.onContextMenu);
     this.scrollbar.removeEventListener("wheel", this.onWheel);
     this.scrollbar.removeEventListener("pointerdown", this.onScrollbarPointerDown);
@@ -2169,6 +2190,7 @@ export class GhosttyTerminalSurface {
         ? this.snapshot.cursorY
         : null;
     if (this.scrollbarDirty) {
+      this.explicitHoverRange = null;
       this.scrollbarDirty = false;
       this.updateScrollbar();
     }
@@ -2288,7 +2310,11 @@ export class GhosttyTerminalSurface {
     return allowValidation && this.options.validateLink ? link : this.activatableLink(link);
   }
 
-  private findLinkAt(clientX: number, clientY: number): TerminalLinkWithRange | null {
+  private findLinkAt(
+    clientX: number,
+    clientY: number,
+    hover = false,
+  ): TerminalLinkWithRange | null {
     if (!this.snapshot) return null;
     const cell = terminalGridCellAt({
       bounds: this.canvas.getBoundingClientRect(),
@@ -2303,6 +2329,17 @@ export class GhosttyTerminalSurface {
     if (!cell) return null;
     const explicitHyperlink = this.core.hyperlinkAt(cell.x, cell.y);
     if (explicitHyperlink) {
+      // Wheel, resize and output dirty the viewport until its next paint.
+      // Clicks and activation checks always read the full range.
+      const cacheable = hover && !this.scrollbarDirty;
+      const cached = cacheable ? this.explicitHoverRange : null;
+      if (cached?.text === explicitHyperlink) {
+        const { start, end } = cached.range;
+        const index = cell.y * this.cols + cell.x;
+        if (start.y * this.cols + start.x <= index && index <= end.y * this.cols + end.x) {
+          return cached;
+        }
+      }
       const start = { ...cell };
       const end = { ...cell };
       while (true) {
@@ -2327,10 +2364,9 @@ export class GhosttyTerminalSurface {
         end.x = next.x;
         end.y = next.y;
       }
-      return {
-        text: explicitHyperlink,
-        range: { start, end },
-      };
+      const link = { text: explicitHyperlink, range: { start, end } };
+      if (cacheable) this.explicitHoverRange = link;
+      return link;
     }
     return terminalLinkAtPositionWithRange(
       this.snapshot.rowData,
@@ -2357,6 +2393,8 @@ export class GhosttyTerminalSurface {
       cellWidth: this.metrics.width,
       cellHeight: this.metrics.height,
       paddingLeft: CONTENT_PADDING,
+      cols: this.cols,
+      rows: this.rows,
       paddingRight: CONTENT_PADDING,
       paddingTop: this.originY,
       paddingBottom: Math.max(0, bounds.height - this.originY - this.rows * this.metrics.height),

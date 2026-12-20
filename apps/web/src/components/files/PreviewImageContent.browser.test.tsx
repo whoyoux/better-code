@@ -98,3 +98,24 @@ it("groups the image size in the app language, not the browser's", async () => {
     __resetClientSettingsPersistenceForTests();
   }
 });
+
+it("keeps every zoom control inside a narrow pane", async () => {
+  const host = document.createElement("div");
+  host.style.cssText =
+    "display:flex;flex-direction:column;width:150px;height:400px;overflow:hidden";
+  await using _screen = await render(
+    <PreviewImageContent src={png(640, 400)} name="photo.png" mimeType="image/png" />,
+    { container: host },
+  );
+  const edge = host.getBoundingClientRect().right;
+
+  await vi.waitFor(() => {
+    const buttons = [...host.querySelectorAll("button[aria-label]")].filter(
+      (button) => !button.getAttribute("aria-label")!.startsWith("Zoom photo"),
+    );
+    expect(buttons.length).toBe(4);
+    for (const button of buttons) {
+      expect(button.getBoundingClientRect().right).toBeLessThanOrEqual(edge);
+    }
+  });
+});

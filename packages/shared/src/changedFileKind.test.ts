@@ -4,6 +4,12 @@ import { classifyChangedFile } from "./changedFileKind.ts";
 
 describe("classifyChangedFile", () => {
   it.each([
+    ["README", "docs"],
+    ["packages/example/CHANGELOG", "docs"],
+    ["LICENCE", "docs"],
+    ["__fixtures__/README", "mocks"],
+    ["src/License.ts", "code"],
+    ["bin/readme-tool", "code"],
     ["App.xcworkspace/xcshareddata/swiftpm/Package.resolved", "generated"],
     ["gen/user_pb.d.ts", "generated"],
     ["proto/user_pb2_grpc.pyi", "generated"],

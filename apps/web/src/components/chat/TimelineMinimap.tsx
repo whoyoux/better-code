@@ -18,18 +18,19 @@ import { observeResize } from "~/lib/observeResize";
 
 // A release outside the window can skip `mouseup`, so the next button-free
 // `mousemove` also counts.
-function onMouseButtonsReleased(onRelease: () => void): () => void {
+function onMouseButtonsReleased(target: HTMLElement, onRelease: () => void): () => void {
+  const view = target.ownerDocument.defaultView ?? window;
   const check = (event: globalThis.MouseEvent) => {
     if (event.buttons !== 0) return;
     stop();
     onRelease();
   };
   const stop = () => {
-    window.removeEventListener("mouseup", check);
-    window.removeEventListener("mousemove", check);
+    view.removeEventListener("mouseup", check);
+    view.removeEventListener("mousemove", check);
   };
-  window.addEventListener("mouseup", check);
-  window.addEventListener("mousemove", check);
+  view.addEventListener("mouseup", check);
+  view.addEventListener("mousemove", check);
   return stop;
 }
 
@@ -149,17 +150,17 @@ export function TimelineMinimap({
             hitStripWidth > 0 && !passThrough ? "pointer-events-auto" : "pointer-events-none",
           )}
           ref={railRef}
-          onMouseDown={() => {
+          onMouseDown={(event) => {
             if (pressedOnStripRef.current) return;
             pressedOnStripRef.current = true;
-            onMouseButtonsReleased(() => {
+            onMouseButtonsReleased(event.currentTarget, () => {
               pressedOnStripRef.current = false;
             });
           }}
           onMouseMove={(event) => {
             if (event.buttons === 0 || pressedOnStripRef.current || passThrough) return;
             setPassThrough(true);
-            onMouseButtonsReleased(() => setPassThrough(false));
+            onMouseButtonsReleased(event.currentTarget, () => setPassThrough(false));
           }}
           style={{
             height: resolveTimelineMinimapHeightStyle(items.length),
@@ -180,12 +181,15 @@ export function TimelineMinimap({
             className="absolute inset-y-0 left-0 w-full cursor-pointer bg-transparent before:absolute before:inset-x-0 before:-inset-y-1 before:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/70"
             onBlur={() => setActiveIndex(null)}
             onClick={(event) => {
-              const nextIndex = resolveActiveIndexFromPointer(event);
+              const withoutPointer = event.detail === 0;
+              const nextIndex = withoutPointer
+                ? (resolvedActiveIndex ?? resolvedCurrentIndex ?? 0)
+                : resolveActiveIndexFromPointer(event);
               const selectedItem = nextIndex === null ? null : (items[nextIndex] ?? null);
               if (selectedItem) {
                 onSelect(selectedItem);
               }
-              event.currentTarget.blur();
+              if (!withoutPointer) event.currentTarget.blur();
             }}
             onFocus={() => setActiveIndex((current) => current ?? resolvedCurrentIndex ?? 0)}
             // Capture so Escape dismisses the preview before embedded side-chat bubble listeners.

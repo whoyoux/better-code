@@ -11,7 +11,17 @@ function headingText(line: string): string | null {
 }
 
 function* planHeadings(lines: readonly string[]) {
-  for (const node of planParser.parse(lines.join("\n")).children) {
+  const first = lines[0] ?? "";
+  // Only link references can need later definitions in an ATX title. The body
+  // handles ATX summaries itself, but an underlined Summary needs the parser.
+  const titleOnly =
+    headingText(first) &&
+    !first.includes("[") &&
+    lines
+      .find((line, index) => index > 0 && line.trim())
+      ?.trim()
+      .toLowerCase() !== "summary";
+  for (const node of planParser.parse(titleOnly ? first : lines.join("\n")).children) {
     if (node.type !== "heading" || !node.position) continue;
     const index = node.position.start.line - 1;
     const end = node.position.end.line - 1;
@@ -38,8 +48,9 @@ export function displayedPlanMarkdown(planMarkdown: string): {
   separatorLine?: number;
 } {
   const source = planMarkdown.replace(/^\uFEFF/, "");
-  const lines = source.trimEnd().split(/\r\n?|\n/);
-  const [title, nextHeading] = planHeadings(source.split(/\r\n?|\n/));
+  const trimmed = source.trimEnd();
+  const lines = trimmed.split(/\r\n?|\n/);
+  const [title, nextHeading] = planHeadings(trimmed === source ? lines : source.split(/\r\n?|\n/));
   let start = 0;
   let commentStart = -1;
   const preambleBlocks: Array<{ start: number; end: number }> = [];

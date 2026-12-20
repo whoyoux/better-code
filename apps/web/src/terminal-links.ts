@@ -1,6 +1,7 @@
 import { scriptPunctuationAfterAscii } from "@better-code/shared/markdownLinks";
 import { parseFileUrlHref, resolvePathLinkTarget } from "@better-code/shared/fileLinks";
 import { isMacPlatform } from "./lib/utils";
+import { unescapeShellPath } from "@better-code/shared/path";
 
 export type TerminalLinkKind = "url" | "path";
 
@@ -16,6 +17,11 @@ export interface TerminalLinkMatch {
    * holds those characters, so this stands in when `text` as a whole is not a file.
    */
   fallback?: { text: string; end: number };
+  /**
+   * The paths inside a candidate that may also include prose or a build prefix.
+   * The one under the pointer stands in when `text` is not a file.
+   */
+  inner?: TerminalLinkMatch[];
 }
 
 export interface TerminalBufferLineLike {
@@ -35,18 +41,217 @@ export interface WrappedTerminalLinkLine {
   segments: ReadonlyArray<WrappedTerminalLinkLineSegment>;
 }
 
-const URL_PATTERN = /https?:\/\/[^\s"'`<>]+/giu;
+// Typographic quotes delimit links, except for ’ between letters or digits.
+const LINK_CHAR = /(?:[^\s"'`<>“”‘’«»„‟‹›]|(?<=[\p{L}\p{N}])’(?=[\p{L}\p{N}]))/u.source;
+const URL_PATTERN = new RegExp(String.raw`https?://${LINK_CHAR}+`, "giu");
 // The default PowerShell prompt delimits its unquoted path with `PS ` and `>`.
 const POWERSHELL_PROMPT_PATH_PATTERN = /^PS ((?:[A-Za-z]:[\\/]|\\\\|\/)[^>\r\n]*)>/u;
+// Node prints unquoted locations as `at fn (path:line:col)` or `at path:line:col`. Only the
+// complete frame tells us that spaces, apostrophes and colons belong to the path. A colon before
+// a space ends a diagnostic's path and one before `//` belongs to a URL, so neither is in a path.
+// A `file:` URI has no other reading to fall back on, so its path holds no colon.
+const NODE_LOCATION = String.raw`(?:(?:\/(?!\/)|[A-Za-z]:[\\/])(?:[^:]|:(?!\s|\/\/))+|file:\/\/\/(?:[A-Za-z]:)?[^:]+):\d+:\d+`;
+const NODE_FRAME_PATTERN = new RegExp(
+  String.raw`^\s*at (?:[^(]+ \((${NODE_LOCATION})\)|(?:async )?(${NODE_LOCATION}))$`,
+  "du",
+);
+// Go prints each stack frame as a tab, an absolute path with its line and maybe a `+0x1d` offset.
+const GO_FRAME_PATTERN = /^\s+((?:\/(?!\/)|[A-Za-z]:\/)[^:]+\.go:\d+)(?: \+0x[0-9a-f]+)?$/du;
+// The zero width (non-)joiner a word may hold between letters, as Persian `گزارش‌ها` does.
+const JOINER = /(?<=[\p{L}\p{M}])[\u200C\u200D](?=[\p{L}\p{M}])/u.source;
+// A bare path keeps ’ between letters or digits, as in `docs/team’s-notes.md`.
+const BARE_CHAR = String.raw`(?:[\p{L}\p{M}\p{N}._$+@-]|(?<=[\p{L}\p{N}])’(?=[\p{L}\p{N}])|${JOINER})`;
+// GNU Make starts a fatal diagnostic with the file and line, e.g. `Makefile:2: *** missing separator`.
+// A failed recipe names it in brackets, e.g. `make: *** [Makefile:2: all] Error 1`; a sub-make's
+// `make[1]:` names a makefile in the folder it entered, so it stays unlinked.
+const MAKE_FILE = String.raw`(?:GNUmakefile|[Mm]akefile|${BARE_CHAR}+\.mk):\d+`;
+const MAKE_LOCATION = String.raw`(?:^${MAKE_FILE}(?=: \*{3} )|(?<=^g?make: (?:\*{3} )?\[)${MAKE_FILE}(?=: ))`;
+// Perl's `die` and `warn` name a script or module without a slash, e.g. `Died at app.pl line 3.`.
+const PERL_LOCATION = String.raw`(?<=\bat )${BARE_CHAR}+\.(?:p[lm]|t)(?= line \d+[.,])`;
+// GNU sed names a `-f` script as given, e.g. `sed: file fix.sed line 2: unknown option to s`.
+const SED_LOCATION = String.raw`(?<=^sed: file )${BARE_CHAR}+\.\p{L}[\p{L}\p{M}\p{N}_-]*(?= line \d+:)`;
+// gawk and mawk name a `-f` program as given, e.g. `gawk: prog.awk:3:` and `awk: prog.awk: line 3:`.
+const AWK_LOCATION = String.raw`(?<=^[gm]?awk: )${BARE_CHAR}+\.\p{L}[\p{L}\p{M}\p{N}_-]*(?::\d+(?=: )|(?=: line \d+:))`;
+// Prettier names a file as given, e.g. `[error] bad.js: SyntaxError: Unexpected token (2:11)`.
+const PRETTIER_FILE = String.raw`(?<=^\[error\] )${BARE_CHAR}+\.\p{L}[\p{L}\p{M}\p{N}_-]*(?=: SyntaxError: )`;
+// glibc names a failed `assert`'s source as compiled, after the program, e.g. `app: main.c:12: main: Assertion `x' failed.`.
+// The path runs to the line, spaces included.
+const GLIBC_ASSERT_LOCATION = String.raw`(?<=^[^\s:]+: )(?:${BARE_CHAR}|[ /])+\.\p{L}[\p{L}\p{M}\p{N}_-]*:\d+(?=: (?:[^\x60]+: )?Assertion \x60.+' failed\.$)`;
+// gcc and clang name each including file as compiled, e.g. `In file included from main.c:1:` and
+// gcc's `                 from main.c:1:` under it. The rest of the line is the path, spaces included.
+const INCLUDE_LOCATION_PATTERN = new RegExp(
+  String.raw`(?<=^(?:In file included | {17})from )(?:[A-Za-z]:)?(?:${BARE_CHAR}|[ \\/])+\.\p{L}[\p{L}\p{M}\p{N}_-]*:\d+(?=[:,]$)`,
+  "u",
+);
+// gdb names a frame's source as compiled after its arguments, e.g. `#0  f (p=0x0) at m.c:3`.
+// The path runs to the line, spaces included.
+const GDB_FRAME_LOCATION_PATTERN = new RegExp(
+  String.raw`(?<=\) at )(?:${BARE_CHAR}|[ /])+\.\p{L}[\p{L}\p{M}\p{N}_-]*:\d+$`,
+  "u",
+);
+// valgrind names a frame's source file after its function, e.g. `==12==    by 0x4018FA: main (m.c:3)`.
+const VALGRIND_FRAME_LOCATION_PATTERN = new RegExp(
+  String.raw`^==\d+== +(?:at|by) 0x[\dA-F]+: .+ \((${BARE_CHAR}+\.\p{L}[\p{L}\p{M}\p{N}_-]*:\d+)\)$`,
+  "du",
+);
+// psql names a `-f` or `\i` script as given, e.g. `psql:setup.sql:2: ERROR:  syntax error`.
+// The path runs to the line, spaces included.
+const PSQL_LOCATION_PATTERN = new RegExp(
+  String.raw`(?<=^psql:)(?:${BARE_CHAR}|[ /])+\.\p{L}[\p{L}\p{M}\p{N}_-]*:\d+(?=: )`,
+  "u",
+);
+// libxml2's xmllint names a document as given, e.g. `bad.xml:3: parser error : Opening and ending tag`.
+// The path runs to the line, spaces included.
+const XMLLINT_LOCATION_PATTERN = new RegExp(
+  String.raw`^(?! )(?:${BARE_CHAR}|[ /])+\.\p{L}[\p{L}\p{M}\p{N}_-]*:\d+(?=: (?:element [^:]+: )?(?:parser|namespace|(?:Schemas )?validity) error : )`,
+  "u",
+);
+// libxslt's xsltproc names a stylesheet as given, e.g. `compilation error: file bad.xsl line 4 element bogus`.
+const XSLTPROC_FILE_PATTERN = new RegExp(
+  String.raw`(?<=^(?:compilation|runtime) error: file )${BARE_CHAR}+\.\p{L}[\p{L}\p{M}\p{N}_-]*(?= line \d+ element )`,
+  "u",
+);
+// hadolint names a Dockerfile as given, with the rule after the line, e.g. `Dockerfile:2 DL3014 warning: ...`.
+const HADOLINT_LOCATION_PATTERN = new RegExp(
+  String.raw`^(?!-:)${BARE_CHAR}+:\d+(?= (?:DL|SC)\d{4} )`,
+  "u",
+);
+// codespell names a file as given, with the typo and its fix after the line, e.g. `README.md:1: teh ==> the`.
+const CODESPELL_LOCATION_PATTERN = new RegExp(
+  String.raw`^(?!-:)${BARE_CHAR}+:\d+(?=: [^\s:]+ ==> )`,
+  "u",
+);
+// groff's troff and tbl and mandoc name a man page or document as given, after the program, e.g.
+// `troff:ls.1:3: warning: ...`, `troff: ls.1:3: warning: ...` (groff 1.22) and `mandoc: ls.1:3:2: ERROR: ...`.
+const ROFF_LOCATION_PATTERN = new RegExp(
+  String.raw`(?<=^(?:(?:troff|tbl): ?|mandoc: ))${BARE_CHAR}+:\d+(?::\d+)?(?=: )`,
+  "u",
+);
+// ChkTeX names a LaTeX file as given, after the message number, e.g. `Warning 26 in doc.tex line 3: ...`.
+const CHKTEX_FILE_PATTERN = new RegExp(
+  String.raw`(?<=^(?:Warning|Error|Message) \d+ in )${BARE_CHAR}+\.\p{L}[\p{L}\p{M}\p{N}_-]*(?= line \d+: )`,
+  "u",
+);
+// cpplint names a C or C++ file as given, with the category and confidence at the end, e.g.
+// `bad.cc:1:  Missing space after ,  [whitespace/comma] [3]`.
+const CPPLINT_LOCATION_PATTERN = new RegExp(
+  String.raw`^(?!-:)${BARE_CHAR}+:\d+(?=: .*  \[[a-z]+\/[\w+]+\] \[[1-5]\]$)`,
+  "u",
+);
+// Google Test, Catch2 and doctest name a C or C++ test source as compiled, and tcc a C file, e.g.
+// `a_test.cc:3: Failure`, `t.cpp:4: FAILED:`, Catch2's `t.cpp:2` and `bad.c:3: error: ...`.
+const C_SOURCE_LOCATION_PATTERN = new RegExp(
+  String.raw`^${BARE_CHAR}+\.(?:c(?:c|pp|xx|\+\+)?|h(?:h|pp|xx)?):\d+(?=:? ?$|: )`,
+  "u",
+);
+// pydocstyle names a Python file as given, with the definition after the line, e.g.
+// `bad.py:1 at module level:` and `bad.py:3 in public function \`f\` (skipping D103):`.
+const PYDOCSTYLE_LOCATION_PATTERN = new RegExp(
+  String.raw`^${BARE_CHAR}+\.pyi?:\d+(?= (?:at module level|in (?:public|private) [a-z ]+ \x60[^\x60]+\x60(?: \(skipping [^)]+\))?):$)`,
+  "u",
+);
+// Docutils (rst2html, rstcheck) names a reStructuredText file as given, with the level after the line,
+// e.g. `README.rst:4: (WARNING/2) Inline interpreted text ...`, and doc8 the same with its code,
+// e.g. `README.rst:4: D001 Line too long`.
+const DOCUTILS_LOCATION_PATTERN = new RegExp(
+  String.raw`^(?!-:)${BARE_CHAR}+:\d+(?=: (?:\((?:DEBUG|INFO|WARNING|ERROR|SEVERE)\/[0-4]\)|D00[0-5]) )`,
+  "u",
+);
+// checkbashisms names a shell script as given, e.g. `possible bashism in build.sh line 3 (...):`.
+const CHECKBASHISMS_FILE_PATTERN = new RegExp(
+  String.raw`(?<=^possible bashism in )${BARE_CHAR}+(?= line \d+ \()`,
+  "u",
+);
+// SWIG names an interface file or header as given, e.g. `m2.i:2: Error: Syntax error in input(1).`
+// and `ex.i:3: Warning 401: Nothing known about base class 'Foo'. Ignored.`.
+const SWIG_LOCATION_PATTERN = new RegExp(
+  String.raw`^${BARE_CHAR}+\.\p{L}[\p{L}\p{M}\p{N}_-]*:\d+(?=: (?:Error|Warning \d+): )`,
+  "u",
+);
+// flawfinder names a C or C++ file as given, with the risk level and category after the line, e.g.
+// `bad.c:2:  [5] (buffer) gets:`.
+const FLAWFINDER_LOCATION_PATTERN = new RegExp(
+  String.raw`^(?!-:)${BARE_CHAR}+:\d+(?=:  \[[0-5]\] \([a-z]+\) )`,
+  "u",
+);
+// Icarus Verilog names a Verilog or SystemVerilog file as given, e.g. `bad.v:3: syntax error`.
+const IVERILOG_LOCATION_PATTERN = new RegExp(String.raw`^${BARE_CHAR}+\.s?vh?:\d+(?=: )`, "u");
+// Graphviz names a graph file as given, e.g. `Error: g.dot: syntax error in line 3 near '->'`.
+const GRAPHVIZ_FILE_PATTERN = new RegExp(
+  String.raw`(?<=^Error: )${BARE_CHAR}+\.\p{L}[\p{L}\p{M}\p{N}_-]*(?=: syntax error in line \d+)`,
+  "u",
+);
+// BibTeX names a database as given, after the line, e.g. `I was expecting a `,' or a `}'---line 3 of file refs.bib`.
+const BIBTEX_FILE_PATTERN = new RegExp(
+  String.raw`(?<=--line \d+ of file )${BARE_CHAR}+\.\p{L}[\p{L}\p{M}\p{N}_-]*(?=\s*$)`,
+  "u",
+);
+// Git names a config file it cannot parse after the line, e.g. `fatal: bad config line 2 in file .gitmodules`.
+const GIT_CONFIG_FILE_PATTERN = new RegExp(
+  String.raw`(?<=^(?:fatal|error): bad config line \d+ in file )${BARE_CHAR}+(?=\s*$)`,
+  "u",
+);
+// macOS `assert`, Swift runtime errors and gdb breakpoints name the source as compiled, e.g. `..., file main.c, line 12.`.
+// The path runs to the comma, spaces included.
+const RUNTIME_ERROR_FILE = String.raw`(?<=[,:] file )(?:${BARE_CHAR}|[ /])+\.\p{L}[\p{L}\p{M}\p{N}_-]*`;
+const MACOS_ASSERT_LOCATION = String.raw`${RUNTIME_ERROR_FILE}(?=, line \d+\.)`;
+// Swift's ends at the line number, which a row cut off by the viewport may not show whole.
+const SWIFT_ERROR_FILE_PATTERN = new RegExp(String.raw`${RUNTIME_ERROR_FILE}(?=, line \d+$)`, "u");
+// Raku ends each frame with its script as run, e.g. `in block <unit> at t.raku line 2`.
+const RAKU_FRAME_FILE_PATTERN = new RegExp(
+  String.raw`(?<=\bat )${BARE_CHAR}+\.raku(?= line \d+$)`,
+  "u",
+);
+// `php -l` names the file as given, e.g. `Parse error: syntax error, ... in bad.php on line 3`.
+// Anchored with the name in a group: a lookbehind over `.* in ` would rescan the row at every ` in `.
+const PHP_ERROR_PATTERN = new RegExp(
+  String.raw`^(?:PHP )?(?:Parse error|Fatal error|Warning|Notice|Deprecated): .* in (${BARE_CHAR}+\.\p{L}[\p{L}\p{M}\p{N}_-]*) on line \d+$`,
+  "du",
+);
+// The D compiler's `(12,5): Error:`, Free Pascal's `(12,5) Error:` and Nim's `(12, 5) Error:` after a path.
+const D_PASCAL_SEVERITY = String.raw`:? (?:Error|Warning|Deprecation|Fatal|Hint|Note): `;
+// The go command names a module or workspace file it cannot parse as `go.mod:4: unknown directive: x`.
+const GO_CONFIG_LOCATION_PATTERN = /^go\.(?:mod|work):\d+(?=: )/u;
+// Bash names the failing script before `: line N:` and does not quote paths with spaces.
+const BASH_SPACED_SCRIPT_PATTERN =
+  /^(?:(?:~[\\/]|\.{1,2}[\\/]|\/|[A-Za-z]:[\\/]|\\\\)(?=[^:"`<>\r\n]* )[^:"`<>\r\n]*[^\s:\\/"'`<>\r\n]|(?=[^:|[\]"`<>\r\n]*[\\/])(?=[^:|[\]"`<>\r\n]* )[\p{L}\p{M}\p{N}._$@](?:[^\s:|[\]"`<>]| (?! ))*[^\s:\\/"'`<>|[\]]|(?=[^:\r\n]* )[^:\s][^:\r\n]*\.(?:sh|bash))(?=: line \d+: )/u;
+// tsc prints unquoted paths with spaces in both pretty and plain diagnostics.
+const TSC_SPACED_LOCATION_PATTERN =
+  /^(?:[A-Za-z]:)?[^\s:"`<>]+ [^:"`<>]*\.\w+(?::\d+:\d+(?= - (?:error|warning) TS\d+:)|\(\d+,\d+\)(?=: (?:error|warning) TS\d+:))/u;
+// Its error summary names the file as `Found 1 error in a b.ts:3`, or `  2  a b.ts:3` in a table.
+const TSC_SUMMARY_LOCATION_PATTERN =
+  /(?<=^Found 1 error in |^Found \d+ errors in the same file, starting at: |^ *\d+  )(?:[A-Za-z]:)?[^\s:"`<>]+ [^:"`<>]*\.\w+:\d+$/u;
 // Bare paths start only at a segment boundary: hover detection runs this on
 // every frame, so separator-free output must not be rescanned at every suffix.
-// Parenthesized path segments need a following slash to distinguish compiler locations.
-// A bare `name.ext` needs `:line:col`, a TS location, or a line-start Bash `: line N:` after it.
-const FILE_PATH_PATTERN =
-  /(?:~[\\/]|\.{1,2}[\\/]|\/|[A-Za-z]:[\\/]|\\\\)[^\s"'`<>]+|(?<![\p{L}\p{M}\p{N}._$+@-])[\p{L}\p{M}\p{N}._$+@-]+(?:(?:[\\/](?:[\p{L}\p{M}\p{N}._$+@-]|\[{1,2}[\p{L}\p{M}\p{N}._-]+\]{1,2}|\([\p{L}\p{M}\p{N}._-]+\)(?=[\\/]))+)+|\.\p{L}[\p{L}\p{M}\p{N}_-]*(?=:\d+:\d|\(\d+,\d+\):\s+(?:error|warning) TS\d+:))(?:(?::\d+){1,2}|\(\d+,\d+\)(?=:\s+(?:error|warning) (?:TS|CS)\d+:))?|^[\p{L}\p{M}\p{N}._$+@-]+\.\p{L}[\p{L}\p{M}\p{N}_-]*(?=: line \d+:)/gu;
+// A leading Expo group like `(home,search)` needs a location after the path. Inside a path,
+// the separator after the group distinguishes it from a compiler location like `(2,9)`.
+const ROUTE_GROUP = String.raw`\([\p{L}\p{M}\p{N}.,_-]+\)(?=[\\/])`;
+// Next.js `(..)` can prefix a segment. TanStack allows `{-$param}` and `{$}`, never `${dir}`.
+const PATH_SEGMENTS = String.raw`(?:[\\/](?:\(\.{1,3}\))*(?:${BARE_CHAR}|\[{1,2}[\p{L}\p{M}\p{N}._-]+(?:=[\p{L}\p{N}_]+)?\]{1,2}|(?<!\$)\{-?\$[\p{L}\p{M}\p{N}_]*\}|${ROUTE_GROUP})+)+`;
+const PATH_LOCATION = String.raw`(?:(?::\d+){1,2}|\(\d+(?:, ?\d+)?\)(?=:\s+(?:(?:fatal )?error|warning) (?:TS|CS|FS|BC|CA|IDE|SA|C)\d+:|${D_PASCAL_SEVERITY}))`;
+// Unescaped shell operators end an unquoted shell path so pipelines keep each command's link.
+const SHELL_LINK_CHAR =
+  /(?:[^\s"'`<>“”‘’«»„‟‹›|;&]|(?<=(?<!\\)\\)[|;&]|(?<=[\p{L}\p{N}])’(?=[\p{L}\p{N}]))/u.source;
+const ESCAPED_FIRST_SEGMENT_CHAR = String.raw`(?:${BARE_CHAR}|[#,%!^~])`;
+// Shells escape spaces in unquoted POSIX paths. Keep the raw span for the terminal.
+const ESCAPED_PATH = String.raw`(?<escaped>(?:~\/|\.{1,2}\/|\/|(?<!${ESCAPED_FIRST_SEGMENT_CHAR})${BARE_CHAR}${ESCAPED_FIRST_SEGMENT_CHAR}*\/)${SHELL_LINK_CHAR}+(?:(?<=\\) ${SHELL_LINK_CHAR}+)+|(?<!${ESCAPED_FIRST_SEGMENT_CHAR}|(?<!\\)\\ )${BARE_CHAR}${ESCAPED_FIRST_SEGMENT_CHAR}*(?:\\ ${ESCAPED_FIRST_SEGMENT_CHAR}*)+\/${SHELL_LINK_CHAR}*(?:(?<=\\) ${SHELL_LINK_CHAR}+)*)`;
+// A bare `name.ext` needs `:line:col`, a GHC `:(line,col)-(line,col)` span, a TS, C# (including CA, IDE and StyleCop SA analyzers), F#, VB, MSVC, D, Free Pascal or Nim location, a Sass ` 3:10  ` after `.scss` or `.sass`, an assembler, Autoconf, Automake, zsh, COBOL, Elixir, Go, Haxe, Java, flex, Lua, M4, gettext, ninja, Python, Ruby, Scala or Texinfo `:12: ` after `.ac`, `.am`, `.asm`, `.s`, `.S`, `.sh`, `.bash`, `.zsh`, `.cob`, `.cbl`, `.ex`, `.exs`, `.go`, `.hx`, `.java`, `.l`, `.ll`, `.lua`, `.m4`, `.ninja`, `.po`, `.pot`, `.py`, `.rb`, `.erb`, `.rake`, `.scala`, `.texi`, `.texinfo` or `.txi`, a Ruby or ERB frame's `:12:in `, a CMake `:12 (` after `CMakeLists.txt` or `.cmake`, a markdownlint `:12 MD` or `:12 error MD` or mdl `:12: MD` after `.md` or `.markdown`, or at line start a Bash `: line N:` or JSHint `: line N,`, Terraform `on ... line N,`, ShellCheck `In ... line N:`, GNU Make `:N: ***`, after `at ` a Perl ` line N.`, after `sed: file ` a sed ` line N:`, or after `awk: `, `gawk: ` or `mawk: ` a gawk `:N: ` or mawk `: line N:`.
+const FILE_PATH_PATTERN = new RegExp(
+  String.raw`${MAKE_LOCATION}|${PERL_LOCATION}|${SED_LOCATION}|${AWK_LOCATION}|${PRETTIER_FILE}|${GLIBC_ASSERT_LOCATION}|${MACOS_ASSERT_LOCATION}|${ESCAPED_PATH}|(?:~[\\/]|\.{1,2}[\\/]|\/|[A-Za-z]:[\\/]|\\\\)(?:(?!\(\d+, \d+\)${D_PASCAL_SEVERITY})${LINK_CHAR})+(?:\(\d+, \d+\)(?=${D_PASCAL_SEVERITY}))?|(?<![\p{L}\p{M}\p{N}._$+@-]|[\p{L}\p{N}]’|${JOINER})(?:${ROUTE_GROUP}${PATH_SEGMENTS}${PATH_LOCATION}|${BARE_CHAR}+(?:${PATH_SEGMENTS}|\.\p{L}[\p{L}\p{M}\p{N}_-]*(?=:\d+:\d|:\(\d+,\d+\)-\(\d|\(\d+(?:,\d+)?\):\s+(?:(?:fatal )?error|warning) (?:TS|CS|FS|BC|CA|IDE|SA|C)\d+:|\(\d+(?:, ?\d+)?\)${D_PASCAL_SEVERITY}|(?<=\.s[ac]ss) \d+:\d+ {2}|(?<=\.(?:ac|am|asm|(?:ba|z)?sh|[cC][bB][lL]|[cC][oO][bB]|exs?|go|hx|java|ll?|lua|m4|ninja|pot?|pyi?|rake|e?rb|scala|t(?:exi(?:nfo)?|xi)|[sS])):\d+: |(?<=\.(?:rake|e?rb)):\d+:in |(?<=CMakeLists\.txt|\.cmake):\d+ \(|(?<=\.(?:md|markdown)):\d+(?: (?:(?:error|warning) )?MD\d+\/|: MD\d{3} )))${PATH_LOCATION}?)|^${BARE_CHAR}+\.\p{L}[\p{L}\p{M}\p{N}_-]*(?=: line \d+[:,])|(?<=^[│ ]*on )${BARE_CHAR}+\.\p{L}[\p{L}\p{M}\p{N}_-]*(?= line \d+[,:])|(?<=^In )${BARE_CHAR}+\.\p{L}[\p{L}\p{M}\p{N}_-]*(?= line \d+:)`,
+  "gu",
+);
 // Between its quotes a path may hold spaces: a root or `dir/` and the rest, or a spaced `name.ext`.
-const QUOTED_PATH_CONTENT_PATTERN =
-  /^(?:(?:~[\\/]|\.{1,2}[\\/]|\/|[A-Za-z]:[\\/]|\\\\|[\p{L}\p{M}\p{N}._ -]+[\\/])[^\r\n]*|[\p{L}\p{M}\p{N}._ -]+\.[\p{L}\p{M}\p{N}_-]+(?::\d+){0,2})$/u;
+// Its first segment keeps ' or ’ between letters or digits, as a bare path does, and `,&!` as in
+// `'Smith, John.pdf'` or `'Q&A notes/file.md'`. A name or first folder may end in the `(1)` or
+// `[draft]` that makes ls quote it, as in `'Project (1)/Report.pdf'`.
+const QUOTED_CHAR = String.raw`(?:[\p{L}\p{M}\p{N}._ ,&!-]|(?<=[\p{L}\p{N}])['’](?=[\p{L}\p{N}])|${JOINER})`;
+const QUOTED_SUFFIX = /(?:\([\p{L}\p{M}\p{N} _-]*\)|\[[\p{L}\p{M}\p{N} _-]*\])/u.source;
+const QUOTED_PATH_CONTENT_PATTERN = new RegExp(
+  String.raw`^(?:(?:~[\\/]|\.{1,2}[\\/]|\/|[A-Za-z]:[\\/]|\\\\|${QUOTED_CHAR}+${QUOTED_SUFFIX}?[\\/])[^\r\n]*|${QUOTED_CHAR}+(?:${QUOTED_SUFFIX}(?:\.[\p{L}\p{M}\p{N}_-]+)*)?\.[\p{L}\p{M}\p{N}_-]+(?::\d+){0,2})$`,
+  "u",
+);
+// A first segment with `,&!` may as well be prose, as in `"cd app && ./run.sh"`.
+const QUOTED_PROSE_PATTERN = /^[^\\/]*[,&!]/u;
 const POSITION_AFTER_QUOTE_PATTERN = /(?::\d+){0,2}/uy;
 const LATIN_WORD_CHARACTER_PATTERN = /^[\p{Script=Latin}\p{N}]$/u;
 // The prefix of a string literal, as in Python's `b'my dir/a.txt'`.
@@ -54,33 +259,114 @@ const STRING_PREFIX_PATTERN = /(?<![\p{L}\p{N}_])[bfru]{1,2}$/iu;
 // The `:line` or `:line:col` that grep, ripgrep and Ruby backtraces follow with a colon and text.
 const POSITION_BEFORE_TEXT_PATTERN = /^.+?(?::\d+){1,2}(?=:)/u;
 const POSITIONS_ONLY_PATTERN = /^(?::\d+)+$/u;
-// The `(line)` or `(line,col)` that MSBuild, MSVC and PHP stack frames put right after a file name.
-const PARENTHESIZED_POSITION_PATTERN = /(?<![\\/])\((\d+)(?:,(\d+))?\)$/u;
+const LINE_AND_COLUMN_END_PATTERN = /(?::\d+){2}$/u;
+// The file name before the text that grep prints without `-n`, as in `./src/a.js:function f() {`.
+const NAME_BEFORE_TEXT_PATTERN = /^(?:[A-Za-z]:)?[^:]+?\.[\p{L}\p{N}_-]+(?=:(?:[^\d\\/]|\/[/*]))/u;
+// The `(line)` or `(line,col)` that MSBuild, MSVC and PHP stack frames put right after a file name,
+// or the `(line:col)` of Odin.
+const PARENTHESIZED_POSITION_PATTERN = /(?<![\\/])\((\d+)(?:[,:] ?(\d+))?\)$/u;
+// The `-12-` that `grep -C` and `rg -C` put after the file name on a context line.
+const CONTEXT_LINE_POSITION_PATTERN = /^(.*?\.[\p{L}\p{N}_]+)-(\d+)-/u;
+// The `:(10,5)-(12,3)` span that GHC puts after a path for an error over several lines: kept on
+// a path that holds parentheses, or read after a bare path that stops before them.
+const SPAN_POSITION_PATTERN = /(?<![\\/]):\((\d+),(\d+)\)-\(\d+,\d+\)$/u;
+const SPAN_AFTER_PATH_PATTERN = /^:\((\d+),\d+\)-\(\d+,\d+\)/u;
 // The `:[line]` or `:[line,col]` that Maven's compiler plugin puts there instead.
 const BRACKETED_POSITION_PATTERN = /(?<![\\/]):\[(\d+)(?:,(\d+))?\]$/u;
+// The `[line]` that ksh puts right after a script's name, as in `./deploy.ksh[4]: foo: not found`.
+const KSH_POSITION_PATTERN = /(?<=\.\p{L}[\p{L}\p{N}]*)\[(\d+)\]$/u;
 // The `:line 29` that .NET stack frames put there; the candidate stops at the space, so the
 // number is read from the text after it.
 const LINE_WORD_PATTERN = /(?<![\\/]):line$/u;
 const NUMBER_AFTER_LINE_WORD_PATTERN = /^ (\d+)\b/u;
-// The `, line 12` that a Python traceback puts after the quoted file name, and the ` line: 12`
-// that Gradle puts after `Build file '...'`.
-const LINE_AFTER_QUOTE_PATTERN = /^(?:", line |' line: )(\d+)\b/u;
-// The `: line 3` of bash, the ` on line 3` of PHP and the ` line 3` of Perl after a bare path.
-const LINE_AFTER_PATH_PATTERN = /^(?::| on)? line (\d+)\b/u;
+// The `, line 12` that a Python traceback puts after the quoted file name, the ` line: 12`
+// that Gradle puts after `Build file '...'`, the `: line 12` that Ansible puts after
+// `appears to be in '...'` and the ` line 12` that Tcl puts after `(file "..."`.
+const LINE_AFTER_QUOTE_PATTERN = /^(?:",? line |' line: |': line )(\d+)\b/u;
+// The `: line 3` of bash, the ` on line 3` of PHP, the ` line 3` of Perl, the `, line 3` of
+// Swift runtime errors and macOS `assert` and the ` (line 3)` of fish after a bare path.
+const LINE_AFTER_PATH_PATTERN = /^(?:(?::| on|,)? | \((?=line \d+\)))line (\d+)\b/u;
+// The `: 3: ` of dash, read only when one of dash's own messages runs to the end of the line:
+// `grep -H` prints the same `path: 3: text` for a file line that starts with ` 3:`. Free text ends
+// in `\S` so it shares no space with the `\s*` after it; hover runs this on every frame, and a
+// long line that fails at its end must not be retried at every split of its spaces.
+const DASH_ERROR = String.raw`: (\d+): (?:(?:Syntax error: |arithmetic expression: |set: Illegal option -|exit: Illegal number: |cd: can't cd to ).*\S|Bad substitution|(?:\.: )?cannot (?:open|create) [^:]+: (?:No such file|Directory nonexistent|Permission denied)|shift: can't shift that many|local: not in a function|read: arg count|[^:]+: (?:not found|Permission denied|parameter not set(?: or null)?|is read only))\s*$`;
+const DASH_LINE_AFTER_PATH_PATTERN = new RegExp(`^${DASH_ERROR}`, "u");
+// `sh deploy.sh` names the script without a slash, so only the error after it makes it a path.
+const DASH_SCRIPT_NAME_PATTERN = new RegExp(
+  String.raw`^${BARE_CHAR}+\.\p{L}[\p{L}\p{M}\p{N}_-]*(?=${DASH_ERROR})`,
+  "u",
+);
+// The `: 3: ` of groovyc, read only when Groovy's own ` @ line 3, column 13.` repeats the line at the end.
+const GROOVY_ERROR = String.raw`: (\d+): .* @ line \1, column \d+\.\s*$`;
+const GROOVY_LINE_AFTER_PATH_PATTERN = new RegExp(`^${GROOVY_ERROR}`, "u");
+// groovyc names a script as given, e.g. `a.groovy: 3: unexpected token: = @ line 3, column 13.`.
+const GROOVY_FILE_PATTERN = new RegExp(
+  String.raw`^${BARE_CHAR}+\.\p{L}[\p{L}\p{M}\p{N}_-]*(?=${GROOVY_ERROR})`,
+  "u",
+);
 // The `(line)` that pdb follows with the function name, as in `/a.py(3)f()` or `/a.py(3)f()->None`;
 // the candidate stops at the `>`.
 const POSITION_BEFORE_FUNCTION_PATTERN = /^.+[^\\/]\(\d+\)(?=[\p{L}\p{M}\p{N}_]+\(\)-?$)/u;
+// The `(10:5)` that Babel ends `SyntaxError: /src/App.jsx: Unexpected token (10:5)` with; its
+// column counts from 0, so only the line is read.
+const BABEL_POSITION_AFTER_PATH_PATTERN = /^: .*\((\d+):\d+\)\s*$/u;
+// `SyntaxError: `, or a `[plugin:<name>] ` tag whose name is `[\w:-]+`, ending where the candidate
+// starts. Tested from the end rather than with one unanchored `$`, which makes the engine try every
+// start position in the prefix: with a candidate every few characters that is quadratic.
+const BABEL_PLUGIN_NAME_PATTERN = /^[\w:-]+$/u;
+function isBabelPrefix(before: string): boolean {
+  if (before.endsWith("SyntaxError: ")) return true;
+  if (!before.endsWith("] ")) return false;
+  const open = before.lastIndexOf("[plugin:", before.length - 2);
+  if (open === -1) return false;
+  const name = before.slice(open + "[plugin:".length, before.length - 2);
+  return name.length > 0 && BABEL_PLUGIN_NAME_PATTERN.test(name);
+}
+// The line that BibTeX (`---line 3 of file refs.bib`) and Octave (`error: parse error near line 3 of file /w/a.m`)
+// put before the file.
+const LINE_BEFORE_FILE_PATTERN = /(?:--|^error: parse error near )line (\d+) of file $/u;
+// The line that Git puts before a config file it cannot parse (`fatal: bad config line 3 in file .git/config`).
+const GIT_CONFIG_LINE_BEFORE_FILE_PATTERN = /^(?:fatal|error): bad config line (\d+) in file $/u;
+// The line that Graphviz puts after `Error: <path>`.
+const GRAPHVIZ_LINE_AFTER_PATH_PATTERN = /^: syntax error in line (\d+)\b/u;
+// The `(2:11)` that Prettier ends `[error] src/a.js: SyntaxError: Unexpected token (2:11)` with;
+// its column counts from 1, so both are read.
+const PRETTIER_POSITION_AFTER_PATH_PATTERN = /^: .*\((\d+:\d+)\)\s*$/u;
+// The ` 5:0-30` that webpack and Rspack put after the module in `ERROR in ./src/a.js 5:0-30`; its
+// columns count from 0, so only the line is read.
+const WEBPACK_POSITION_AFTER_PATH_PATTERN = /^ (\d+):\d+(?:-\d+(?::\d+)?)?\s*$/u;
+// The ` (1:9)` that Rollup puts after the module in `src/main.js (1:9): "x" is not exported`; its
+// column counts from 0, so only the line is read.
+const ROLLUP_POSITION_AFTER_PATH_PATTERN = /^ \((\d+):\d+\)(?=: |\s*$)/u;
+// The ` 1:19  ` that Sass stack frames put between a bare path and the member, as in
+// `src/_mix.scss 1:19  m()`.
+const POSITION_BEFORE_MEMBER_PATTERN = /^ (\d+:\d+)(?= {2})/u;
+// Prose runs an en or em dash into the next word, as in `/src/a.ts—the handler`; only the
+// filesystem can tell that from a name such as `draft—final.md`.
+const FILE_BEFORE_DASH_PATTERN = /^(.+?(?:\.[\p{L}\p{N}_-]+|:\d+(?::\d+)?))[\u2013\u2014][^\\/]*$/u;
 // A trailing colon goes too: compilers end `file:line:col:` with one, and logs `GET <url>: 404`.
-const TRAILING_PUNCTUATION_PATTERN = /(?<![.,;:!?])[.,;:!?]+$/;
+const TRAILING_PUNCTUATION_PATTERN = /(?<![.,;:!?…])[.,;:!?…]+$/;
 // A question mark is legal in filenames; only exclude query-bearing request targets.
 const REQUEST_ROUTE_PATTERN =
   /(?:^|[\s"'`])(?:GET|HEAD|POST|PUT|PATCH|DELETE|OPTIONS|CONNECT|TRACE|proxying)\s+["'`]?(?:\/|[A-Za-z0-9_-]+\/)[^\s?]*\?\S*/g;
 // The tail of `redis://host/0` or `file:///a.mjs` is not a path. One-letter schemes stay drives,
 // a diff's `+` or `-` may lead, and the lookbehind keeps runs from being rescanned at every suffix.
-const SCHEME_URL_PATTERN = /(?<![A-Za-z\d+.-])[+-]?[A-Za-z][A-Za-z\d+.-]+:\/\/[^\s"'`<>]+/gu;
+// A scheme never starts inside a path or file name, so `src/my_lib.rs:/// docs` from grep keeps its file.
+const SCHEME_URL_PATTERN = new RegExp(
+  String.raw`(?<![A-Za-z\d_+.\\/-])[+-]?[A-Za-z][A-Za-z\d+.-]+:\/\/${LINK_CHAR}+`,
+  "gu",
+);
 // Nor is the tail of an SCP-style Git remote such as `git@github.com:acme/widgets.git`. Only a
 // path wholly inside the tail is dropped, so `src/contact@support.vue:12:3` keeps its link.
 const SCP_REMOTE_PATTERN = /(?<![\w.@-])[\w.-]+@[\w.-]+:[^\s"'`<>]+/gu;
+
+const OPENER_BY_CLOSER = new Map([
+  [")", "("],
+  ["]", "["],
+  ["}", "{"],
+]);
+const OPENERS = new Set(OPENER_BY_CLOSER.values());
 
 function trimClosingDelimiters(rawValue: string, emphasis: string): string {
   // A URL or path that is ASCII up to a full-width mark ends there, as the chat renderer ends it.
@@ -92,25 +378,28 @@ function trimClosingDelimiters(rawValue: string, emphasis: string): string {
   const output = closesEmphasis
     ? unpunctuated.slice(0, -emphasis.length).replace(TRAILING_PUNCTUATION_PATTERN, "")
     : unpunctuated;
-  if (output.length === 0) return output;
-  const excess = new Map<string, number>(
-    (
-      [
-        ["(", ")"],
-        ["[", "]"],
-        ["{", "}"],
-      ] as const
-    ).map(([open, close]) => [close, output.split(close).length - output.split(open).length]),
-  );
-  let end = output.length;
-  // Walk the suffix in order so mixed wrappers such as `[(url)]` peel from the outside in.
-  for (let close = output.charAt(end - 1); (excess.get(close) ?? 0) > 0;) {
-    excess.set(close, (excess.get(close) ?? 0) - 1);
-    end -= 1;
-    close = output.charAt(end - 1);
+  if (!OPENER_BY_CLOSER.has(output.charAt(output.length - 1))) return output;
+  // A closer with no opener before it belongs to a wrapper, so `a)b(c)` keeps its balanced `(c)`.
+  const depth = new Map<string, number>();
+  const unmatched = new Set<number>();
+  for (let index = 0; index < output.length; index += 1) {
+    const char = output.charAt(index);
+    const open = OPENER_BY_CLOSER.get(char);
+    if (open === undefined) {
+      if (OPENERS.has(char)) depth.set(char, (depth.get(char) ?? 0) + 1);
+    } else if ((depth.get(open) ?? 0) > 0) depth.set(open, (depth.get(open) ?? 0) - 1);
+    else unmatched.add(index);
   }
-  // Peeling a closer can expose sentence punctuation, as in `(see https://example.com/docs.)`.
-  const peeled = output.slice(0, end).replace(TRAILING_PUNCTUATION_PATTERN, "");
+  let end = output.length;
+  // Walk the suffix so mixed wrappers such as `[(url)]` peel from the outside in. Peeling a
+  // closer can expose sentence punctuation, as in `(see (https://example.com/docs).)`.
+  while (
+    end > 0 &&
+    (unmatched.has(end - 1) || TRAILING_PUNCTUATION_PATTERN.test(output.charAt(end - 1)))
+  ) {
+    end -= 1;
+  }
+  const peeled = output.slice(0, end);
   // It can also expose the closing marks, as in `(**https://example.com**)`, if none went yet.
   return !closesEmphasis && end < output.length && emphasis.length > 0 && peeled.endsWith(emphasis)
     ? trimClosingDelimiters(peeled.slice(0, -emphasis.length), "")
@@ -121,18 +410,61 @@ function trimClosingDelimiters(rawValue: string, emphasis: string): string {
 // only after a space or opening bracket, as in Markdown, so `src/*.ts` and `2*3` do not; a run
 // after text closes the open run of the same length. Code spans hold no emphasis.
 function openingEmphasisBefore(line: string, start: number): string {
-  const text = line.slice(0, start).replace(/`[^`]*`/gu, (span) => " ".repeat(span.length));
+  const { backticks, runs } = emphasisRunsOf(line);
   // A backtick left open before the link and closed after it puts the link in a code span.
-  if (text.includes("`") && line.indexOf("`", start) !== -1) return "";
-  const open: string[] = [];
+  const backticksBefore = countBelow(backticks, start, (index) => index);
+  if (backticksBefore % 2 === 1 && backticksBefore < backticks.length) return "";
+  const complete = countBelow(runs, start, (run) => run.end);
+  const open = complete > 0 ? runs[complete - 1]!.open : undefined;
+  // A run cut off by the link has nothing after it, so it can only close.
+  const cut = runs[complete];
+  if (cut === undefined || cut.index >= start || cut.opensAfterSpace) return open?.value ?? "";
+  return open?.value === "*".repeat(start - cut.index)
+    ? (open.parent?.value ?? "")
+    : (open?.value ?? "");
+}
+
+type OpenEmphasis = { value: string; parent: OpenEmphasis | undefined };
+type EmphasisRun = {
+  index: number;
+  end: number;
+  opensAfterSpace: boolean;
+  open: OpenEmphasis | undefined;
+};
+
+// Links on one line all ask about the same runs, so the line is scanned once rather than once per
+// link: a line of glob paths would otherwise cost the square of its length. Code-span pairs end
+// where they do in the whole line, so each prefix sees the same runs plus at most one cut run.
+let emphasisRunsCache: { line: string; backticks: number[]; runs: EmphasisRun[] } | undefined;
+
+function emphasisRunsOf(line: string) {
+  if (emphasisRunsCache?.line === line) return emphasisRunsCache;
+  const text = line.replace(/`[^`]*`/gu, (span) => " ".repeat(span.length));
+  const backticks = Array.from(line.matchAll(/`/gu), (match) => match.index);
+  const runs: EmphasisRun[] = [];
+  let open: OpenEmphasis | undefined;
   for (const run of text.matchAll(/\*+/gu)) {
-    const before = text.charAt(run.index - 1);
-    const after = text.charAt(run.index + run[0].length);
-    if (/^[\s([{]?$/u.test(before)) {
-      if (after !== "" && !/\s/u.test(after)) open.push(run[0]);
-    } else if (open.at(-1) === run[0]) open.pop();
+    const end = run.index + run[0].length;
+    const opensAfterSpace = /^[\s([{]?$/u.test(text.charAt(run.index - 1));
+    if (opensAfterSpace) {
+      const after = text.charAt(end);
+      if (after !== "" && !/\s/u.test(after)) open = { value: run[0], parent: open };
+    } else if (open?.value === run[0]) open = open.parent;
+    runs.push({ index: run.index, end, opensAfterSpace, open });
   }
-  return open.at(-1) ?? "";
+  emphasisRunsCache = { line, backticks, runs };
+  return emphasisRunsCache;
+}
+
+function countBelow<T>(items: T[], limit: number, offset: (item: T) => number): number {
+  let low = 0;
+  let high = items.length;
+  while (low < high) {
+    const middle = (low + high) >>> 1;
+    if (offset(items[middle]!) < limit) low = middle + 1;
+    else high = middle;
+  }
+  return low;
 }
 
 function toPosition(_: string, row: string, column?: string): string {
@@ -183,19 +515,38 @@ function* quotedPathCandidates(line: string): Generator<LinkCandidate> {
   }
 }
 
-// Blanks the `](` that ends a Markdown label so a URL in the label stops there. Same length, so
+// Blanks a Markdown label's `](` and matching `)` so links stay separate. Same length, so
 // match offsets still index `line`; a `[` inside a URL (`?q[0]=1`) does not open a label.
 function separateMarkdownLinkDestinations(line: string): string {
   if (!line.includes("](")) return line;
   const labelOpeners: boolean[] = [];
   let inUrl = false;
-  return line.replace(/\\[\\[\]]|\[|\]\(?|(?:https?|file):\/\/|[\s"'`<>]+/giu, (token) => {
+  let depth = 0;
+  let inAngle = false;
+  const tokens = /\\[\\[\]<>]|\[|\](?:\([^\S\n]*<?)?|[()]|(?:https?|file):\/\/|[\s"'`<>]+/giu;
+  return line.replace(tokens, (token) => {
+    if (inAngle) {
+      if (!token.startsWith("\\") && token.includes(">")) inAngle = false;
+      return token;
+    }
     if (token === "[") {
       labelOpeners.push(!inUrl);
     } else if (token.startsWith("]")) {
-      if (labelOpeners.pop() && token === "](") {
+      const opensDestination = token.startsWith("](");
+      if (labelOpeners.pop() && opensDestination) {
         inUrl = false;
-        return "  ";
+        depth = 1;
+        inAngle = token.endsWith("<");
+        return `  ${token.slice(2)}`;
+      }
+      if (opensDestination && depth > 0) depth += 1;
+    } else if (token === "(" || token === ")") {
+      if (depth > 0) {
+        depth += token === "(" ? 1 : -1;
+        if (depth === 0) {
+          inUrl = false;
+          return " ";
+        }
       }
     } else if (!token.startsWith("\\")) {
       inUrl = token.includes("://");
@@ -204,13 +555,42 @@ function separateMarkdownLinkDestinations(line: string): string {
   });
 }
 
+// The name ends in the last segment before any `//` or `/*` comment in the source, and a colon
+// means grep's `name:text` instead. Each step scans `text` once: hover runs this every frame.
+function toContextLineLocation(text: string): string {
+  const drive = /^[A-Za-z]:/u.test(text) ? 2 : 0;
+  if (text.includes(":", drive)) return text;
+  const comment = text.search(/\/[/*]/u);
+  let end = comment === -1 ? text.length : comment;
+  while (end > 0 && (text[end - 1] === "/" || text[end - 1] === "\\")) end -= 1;
+  const head = text.slice(0, end);
+  const segment = Math.max(head.lastIndexOf("/"), head.lastIndexOf("\\")) + 1;
+  const match = CONTEXT_LINE_POSITION_PATTERN.exec(head.slice(segment));
+  return match ? `${head.slice(0, segment)}${match[1]}:${match[2]}` : text;
+}
+
 function collectMatches(
   line: string,
   kind: TerminalLinkKind,
   candidates: Iterable<LinkCandidate>,
   existing: TerminalLinkMatch[],
+  continues = false,
 ): TerminalLinkMatch[] {
   const matches: TerminalLinkMatch[] = [];
+  // Accepted matches never overlap, so sorted by `start` they are sorted by `end`: a candidate can
+  // only collide with a contiguous run, found by binary search. Candidates keep their own order, so
+  // the first one offered still wins.
+  const accepted = [...existing].sort((a, b) => a.start - b.start);
+  const firstOverlapping = (candidate: { start: number; end: number }): number => {
+    let low = 0;
+    let high = accepted.length;
+    while (low < high) {
+      const middle = (low + high) >>> 1;
+      if (accepted[middle]!.end > candidate.start) high = middle;
+      else low = middle + 1;
+    }
+    return low;
+  };
 
   for (const rawMatch of candidates) {
     const quotedPath = rawMatch.groups?.path;
@@ -236,33 +616,69 @@ function collectMatches(
       kind === "path" && quotedPath === undefined
         ? POSITION_BEFORE_TEXT_PATTERN.exec(trimmed)?.[0]
         : undefined;
-    // What follows `main.c:10` in `main.c:10:5` is its column, not text.
+    // What follows `main.c:10` in `main.c:10:5` is its column; after `:line:col`, digits are text.
     const fallback =
-      cut !== undefined && !POSITIONS_ONLY_PATTERN.test(trimmed.slice(cut.length))
+      (kind === "path" && quotedPath === undefined
+        ? FILE_BEFORE_DASH_PATTERN.exec(trimmed)?.[1]
+        : undefined) ??
+      (cut !== undefined &&
+      (!POSITIONS_ONLY_PATTERN.test(trimmed.slice(cut.length)) ||
+        LINE_AND_COLUMN_END_PATTERN.test(cut))
         ? cut
-        : undefined;
+        : undefined);
     const text =
       kind === "path" && /^:\s+(?:error|warning) TS\d+:/u.test(line.slice(start + trimmed.length))
         ? trimmed.replace(/\((\d+),(\d+)\)$/, ":$1:$2")
         : trimmed;
     const located =
       kind === "path" && quotedPath === undefined
-        ? text
-            .replace(PARENTHESIZED_POSITION_PATTERN, toPosition)
-            .replace(BRACKETED_POSITION_PATTERN, toPosition)
-            .replace(LINE_WORD_PATTERN, (word) => {
-              const row = NUMBER_AFTER_LINE_WORD_PATTERN.exec(line.slice(start + trimmed.length));
-              return row ? `:${row[1]}` : word;
-            })
+        ? toContextLineLocation(
+            text
+              .replace(SPAN_POSITION_PATTERN, ":$1:$2")
+              .replace(PARENTHESIZED_POSITION_PATTERN, toPosition)
+              .replace(BRACKETED_POSITION_PATTERN, toPosition)
+              .replace(KSH_POSITION_PATTERN, ":$1"),
+          ).replace(LINE_WORD_PATTERN, (word) => {
+            const row = NUMBER_AFTER_LINE_WORD_PATTERN.exec(line.slice(start + trimmed.length));
+            return row ? `:${row[1]}` : word;
+          })
         : text;
     const frame =
       kind === "path" && quotedPath === undefined
         ? POSITION_BEFORE_FUNCTION_PATTERN.exec(text)?.[0]
         : undefined;
+    const name =
+      kind === "path" && quotedPath === undefined
+        ? NAME_BEFORE_TEXT_PATTERN.exec(text)?.[0]
+        : undefined;
+    const afterPath = line.slice(start + trimmed.length);
+    const before = line.slice(0, start);
     const lineAfterPath =
       kind === "path" && !/:\d+(?:-\d+)?$/u.test(trimmed)
-        ? (quotedPath !== undefined ? LINE_AFTER_QUOTE_PATTERN : LINE_AFTER_PATH_PATTERN).exec(
-            line.slice(start + trimmed.length),
+        ? (quotedPath !== undefined
+            ? LINE_AFTER_QUOTE_PATTERN.exec(afterPath)
+            : (LINE_AFTER_PATH_PATTERN.exec(afterPath) ??
+              (continues ? null : DASH_LINE_AFTER_PATH_PATTERN.exec(afterPath)) ??
+              (continues ? null : GROOVY_LINE_AFTER_PATH_PATTERN.exec(afterPath)) ??
+              (!continues && isBabelPrefix(before)
+                ? BABEL_POSITION_AFTER_PATH_PATTERN.exec(afterPath)
+                : null) ??
+              (!continues && /^\[error\] $/u.test(before)
+                ? PRETTIER_POSITION_AFTER_PATH_PATTERN.exec(afterPath)
+                : null) ??
+              (before.endsWith(" of file ") ? LINE_BEFORE_FILE_PATTERN.exec(before) : null) ??
+              (before.endsWith(" in file ")
+                ? GIT_CONFIG_LINE_BEFORE_FILE_PATTERN.exec(before)
+                : null) ??
+              (!continues && before === "Error: "
+                ? GRAPHVIZ_LINE_AFTER_PATH_PATTERN.exec(afterPath)
+                : null) ??
+              (!continues && /^(?:ERROR|WARNING) in $/u.test(before)
+                ? WEBPACK_POSITION_AFTER_PATH_PATTERN.exec(afterPath)
+                : null) ??
+              (continues ? null : ROLLUP_POSITION_AFTER_PATH_PATTERN.exec(afterPath)) ??
+              SPAN_AFTER_PATH_PATTERN.exec(afterPath) ??
+              POSITION_BEFORE_MEMBER_PATTERN.exec(afterPath))
           )?.[1]
         : undefined;
     const candidate: TerminalLinkMatch = {
@@ -282,22 +698,51 @@ function collectMatches(
                   end: start + frame.length,
                 },
               }
-            : {}),
+            : name !== undefined
+              ? { fallback: { text: name, end: start + name.length } }
+              : {}),
     };
 
-    const collides = [...existing, ...matches].some((other) => overlaps(candidate, other));
+    if (rawMatch.groups?.escaped) {
+      candidate.text = unescapeShellPath(candidate.text);
+      if (candidate.fallback) candidate.fallback.text = unescapeShellPath(candidate.fallback.text);
+    }
+
+    const from = firstOverlapping(candidate);
+    let collides = false;
+    for (let index = from; index < accepted.length; index += 1) {
+      const other = accepted[index]!;
+      if (other.start >= candidate.end) break;
+      if (overlaps(candidate, other)) {
+        collides = true;
+        break;
+      }
+    }
     if (collides) continue;
 
     matches.push(candidate);
+    accepted.splice(from, 0, candidate);
   }
 
   return matches;
 }
 
+// Ends a path at the `](` that closes a Markdown label opened before it, which `separated` (the
+// same span of the line with label ends blanked) marks. Brackets opened within the path, as in
+// `foo[bar](baz).ts`, and a `]` no label opened are part of its name.
+function endAtMarkdownLabel(path: string, separated: string): string {
+  let depth = 0;
+  for (const { 0: bracket, index } of path.matchAll(/[[\]]/gu)) {
+    depth += bracket === "[" ? 1 : -1;
+    if (depth < 0 && separated.startsWith("  ", index)) return path.slice(0, index);
+  }
+  return path;
+}
+
 // A folder whose name has a space would end at it, so an unquoted path under the terminal's own
 // folder is read from that folder on. Each match starts where a bare path could and runs to the
 // next space, as other paths do.
-function* spacedFolderCandidates(line: string, folder: string): Generator<LinkCandidate> {
+function* spacedFolderCandidates(line: string, separatedLine: string, folder: string) {
   // Windows tools may print the folder with either separator, as in `C:/My App` for `C:\My App`.
   const separatorsAsEither = folder
     .replace(/[\\/]+$/u, "")
@@ -306,21 +751,61 @@ function* spacedFolderCandidates(line: string, folder: string): Generator<LinkCa
     .join("[\\\\/]");
   for (const { 0: root, index } of line.matchAll(new RegExp(separatorsAsEither, "gu"))) {
     if (/[^\s"'`<>(=:[{*]/u.test(line.charAt(index - 1))) continue;
-    const rest = /^(?:[\\/][^\s"'`<>]*)?/u.exec(line.slice(index + root.length))?.[0] ?? "";
-    const after = line.slice(index + root.length + rest.length);
+    const start = index + root.length;
+    const tail = /^(?:[\\/][^\s"'`<>]*)?/u.exec(line.slice(start))?.[0] ?? "";
+    const unlabelled = endAtMarkdownLabel(tail, separatedLine.slice(start, start + tail.length));
+    // A path that is ASCII up to a full-width mark ends there, as other paths do; the folder's
+    // space is ASCII too, and a mark in the folder's own name stays.
+    const stop = scriptPunctuationAfterAscii((root + unlabelled).replaceAll(" ", "_"));
+    const rest = stop > root.length ? unlabelled.slice(0, stop - root.length) : unlabelled;
+    const after = line.slice(start + rest.length);
     // `/my app2` and `/my app.bak` are other folders; `/my app.` ends a sentence.
     if (rest === "" && !/^(?:$|[\s"'`<>)\]}*]|[:,.;](?:$|\s))/u.test(after)) continue;
     yield { 0: root + rest, index };
   }
 }
 
-export function extractTerminalLinks(line: string, folder?: string): TerminalLinkMatch[] {
+// `continues` says the line goes on past the text given, as a wrapped row cut off by the viewport
+// does, so nothing may be read from where the text ends.
+export function extractTerminalLinks(
+  line: string,
+  folder?: string,
+  continues = false,
+): TerminalLinkMatch[] {
+  // No supported path, URL or diagnostic has only plain text and spaces.
+  if (!/[.:/\\(]/u.test(line) && !(folder && /\s/u.test(folder))) return [];
+  const frame = continues ? undefined : NODE_FRAME_PATTERN.exec(line)?.indices;
+  const location = frame?.[1] ?? frame?.[2];
+  if (!location || line.startsWith("file:", location[0])) {
+    return extractUnframedLinks(line, folder, continues, location);
+  }
+  const [start, end] = location;
+  const whole: TerminalLinkMatch = { kind: "path", text: line.slice(start, end), start, end };
+  if (whole.text.replace(/^[A-Za-z]:/u, "").split(":").length === 3) return [whole];
+  // A colon in a frame's path may instead end one location and start another, as in
+  // `at /a.js:1:2 /b.js:3:4`, so the line's own links stand in when the frame is not a file.
+  const unframed = extractUnframedLinks(line, folder, continues);
+  const inner = unframed.filter((match) => match.kind === "path" && overlaps(match, whole));
+  return [
+    { ...whole, ...(inner.length > 0 ? { inner } : {}) },
+    ...unframed.filter((match) => !overlaps(match, whole)),
+  ].toSorted((a, b) => a.start - b.start);
+}
+
+function extractUnframedLinks(
+  line: string,
+  folder: string | undefined,
+  continues: boolean,
+  location?: [number, number],
+): TerminalLinkMatch[] {
   const promptPath = POWERSHELL_PROMPT_PATH_PATTERN.exec(line)?.[1];
   const promptMatches: TerminalLinkMatch[] = promptPath
     ? [{ kind: "path", text: promptPath, start: 3, end: 3 + promptPath.length }]
     : [];
   const separatedLine = separateMarkdownLinkDestinations(line);
-  const schemes = [...separatedLine.matchAll(SCHEME_URL_PATTERN)];
+  const schemes = location
+    ? [{ 0: line.slice(...location), index: location[0] }]
+    : [...separatedLine.matchAll(SCHEME_URL_PATTERN)];
   const nonPathRanges = Array.from(
     [...line.matchAll(REQUEST_ROUTE_PATTERN), ...schemes],
     (match) => ({ start: match.index, end: match.index + match[0].length }),
@@ -329,7 +814,9 @@ export function extractTerminalLinks(line: string, folder?: string): TerminalLin
     start: match.index + match[0].indexOf(":") + 1,
     end: match.index + match[0].length,
   }));
-  const fileMatches = schemes.flatMap(({ 0: raw, index: start }): TerminalLinkMatch[] => {
+  const fileMatches = schemes.flatMap(({ 0: scheme, index }): TerminalLinkMatch[] => {
+    const raw = scheme.replace(/^[+-]/u, "");
+    const start = index + scheme.length - raw.length;
     if (!/^file:\/\/(?:localhost)?\/(?![\\/])/iu.test(raw)) return [];
     const emphasis = raw.includes("*")
       ? (/(?<!\*)\*+$/u.exec(line.slice(0, start))?.[0] ?? openingEmphasisBefore(line, start))
@@ -348,30 +835,116 @@ export function extractTerminalLinks(line: string, folder?: string): TerminalLin
     separatedLine.matchAll(URL_PATTERN),
     promptMatches,
   );
-  const quotedMatches = collectMatches(line, "path", quotedPathCandidates(line), [
+  const isPath = (match: TerminalLinkMatch) =>
+    !nonPathRanges.some((range) => overlaps(match, range)) &&
+    !remoteTails.some((tail) => match.start >= tail.start && match.end <= tail.end);
+  const quoted = [...quotedPathCandidates(line)];
+  // A quoted name inside an indented line keeps its own link rather than one Go frame around it.
+  const goFrame = continues || quoted.length > 0 ? undefined : GO_FRAME_PATTERN.exec(line)?.indices;
+  const spaced =
+    TSC_SPACED_LOCATION_PATTERN.exec(line) ??
+    TSC_SUMMARY_LOCATION_PATTERN.exec(line) ??
+    BASH_SPACED_SCRIPT_PATTERN.exec(line) ??
+    (goFrame?.[1] ? { 0: line.slice(...goFrame[1]), index: goFrame[1][0] } : null);
+  // Any space in a tsc path or Go frame may instead separate a build prefix or other paths, so
+  // its bare paths stay fallbacks.
+  const mayIncludeProse = (match: TerminalLinkMatch) =>
+    match.start === spaced?.index || QUOTED_PROSE_PATTERN.test(match.text);
+  const delimitedMatches = collectMatches(line, "path", spaced ? [spaced, ...quoted] : quoted, [
     ...promptMatches,
     ...urlMatches,
-  ]);
+  ]).filter((match) => !mayIncludeProse(match) || isPath(match));
   const folderMatches =
     folder !== undefined && /\s/u.test(folder)
-      ? collectMatches(line, "path", spacedFolderCandidates(line, folder), [
-          ...promptMatches,
-          ...urlMatches,
-          ...quotedMatches,
-        ])
+      ? collectMatches(
+          line,
+          "path",
+          spacedFolderCandidates(line, separatedLine, folder),
+          [...promptMatches, ...urlMatches],
+          continues,
+        )
       : [];
-  const pathMatches = collectMatches(line, "path", separatedLine.matchAll(FILE_PATH_PATTERN), [
-    ...promptMatches,
-    ...urlMatches,
-    ...quotedMatches,
-    ...folderMatches,
-  ]);
-  return [...promptMatches, ...urlMatches, ...quotedMatches, ...folderMatches, ...pathMatches]
+  const goConfigFile = GO_CONFIG_LOCATION_PATTERN.exec(separatedLine);
+  // A line cut off by the viewport does not show where its message ends.
+  const dashScript = continues ? null : DASH_SCRIPT_NAME_PATTERN.exec(separatedLine);
+  const swiftFile = continues ? null : SWIFT_ERROR_FILE_PATTERN.exec(separatedLine);
+  const rakuFile = continues ? null : RAKU_FRAME_FILE_PATTERN.exec(separatedLine);
+  const phpError = continues ? null : PHP_ERROR_PATTERN.exec(separatedLine);
+  const phpFile = phpError?.indices?.[1]
+    ? { 0: phpError[1] ?? "", index: phpError.indices[1][0] }
+    : null;
+  const includeFile = continues ? null : INCLUDE_LOCATION_PATTERN.exec(separatedLine);
+  const gdbFrameFile = continues ? null : GDB_FRAME_LOCATION_PATTERN.exec(separatedLine);
+  const valgrindFrame = continues ? null : VALGRIND_FRAME_LOCATION_PATTERN.exec(separatedLine);
+  const valgrindFrameFile = valgrindFrame?.indices?.[1]
+    ? { 0: valgrindFrame[1] ?? "", index: valgrindFrame.indices[1][0] }
+    : null;
+  const psqlFile = continues ? null : PSQL_LOCATION_PATTERN.exec(separatedLine);
+  const xmllintFile = continues ? null : XMLLINT_LOCATION_PATTERN.exec(separatedLine);
+  const xsltprocFile = XSLTPROC_FILE_PATTERN.exec(separatedLine);
+  const hadolintFile = HADOLINT_LOCATION_PATTERN.exec(separatedLine);
+  const codespellFile = CODESPELL_LOCATION_PATTERN.exec(separatedLine);
+  const roffFile = ROFF_LOCATION_PATTERN.exec(separatedLine);
+  const chktexFile = CHKTEX_FILE_PATTERN.exec(separatedLine);
+  const cpplintFile = continues ? null : CPPLINT_LOCATION_PATTERN.exec(separatedLine);
+  const cSourceFile = continues ? null : C_SOURCE_LOCATION_PATTERN.exec(separatedLine);
+  const pydocstyleFile = continues ? null : PYDOCSTYLE_LOCATION_PATTERN.exec(separatedLine);
+  const docutilsFile = DOCUTILS_LOCATION_PATTERN.exec(separatedLine);
+  const checkbashismsFile = CHECKBASHISMS_FILE_PATTERN.exec(separatedLine);
+  const flawfinderFile = FLAWFINDER_LOCATION_PATTERN.exec(separatedLine);
+  const iverilogFile = IVERILOG_LOCATION_PATTERN.exec(separatedLine);
+  const graphvizFile = continues ? null : GRAPHVIZ_FILE_PATTERN.exec(separatedLine);
+  const swigFile = SWIG_LOCATION_PATTERN.exec(separatedLine);
+  const bibtexFile = continues ? null : BIBTEX_FILE_PATTERN.exec(separatedLine);
+  const groovyFile = continues ? null : GROOVY_FILE_PATTERN.exec(separatedLine);
+  const gitConfigFile = continues ? null : GIT_CONFIG_FILE_PATTERN.exec(separatedLine);
+  const bareMatches = collectMatches(
+    line,
+    "path",
+    [
+      ...(goConfigFile ? [goConfigFile] : []),
+      ...(dashScript ? [dashScript] : []),
+      ...(swiftFile ? [swiftFile] : []),
+      ...(rakuFile ? [rakuFile] : []),
+      ...(phpFile ? [phpFile] : []),
+      ...(includeFile ? [includeFile] : []),
+      ...(gdbFrameFile ? [gdbFrameFile] : []),
+      ...(valgrindFrameFile ? [valgrindFrameFile] : []),
+      ...(psqlFile ? [psqlFile] : []),
+      ...(xmllintFile ? [xmllintFile] : []),
+      ...(xsltprocFile ? [xsltprocFile] : []),
+      ...(hadolintFile ? [hadolintFile] : []),
+      ...(codespellFile ? [codespellFile] : []),
+      ...(roffFile ? [roffFile] : []),
+      ...(chktexFile ? [chktexFile] : []),
+      ...(cpplintFile ? [cpplintFile] : []),
+      ...(cSourceFile ? [cSourceFile] : []),
+      ...(pydocstyleFile ? [pydocstyleFile] : []),
+      ...(docutilsFile ? [docutilsFile] : []),
+      ...(checkbashismsFile ? [checkbashismsFile] : []),
+      ...(flawfinderFile ? [flawfinderFile] : []),
+      ...(iverilogFile ? [iverilogFile] : []),
+      ...(graphvizFile ? [graphvizFile] : []),
+      ...(swigFile ? [swigFile] : []),
+      ...(bibtexFile ? [bibtexFile] : []),
+      ...(groovyFile ? [groovyFile] : []),
+      ...(gitConfigFile ? [gitConfigFile] : []),
+      ...separatedLine.matchAll(FILE_PATH_PATTERN),
+    ],
+    [...promptMatches, ...urlMatches, ...folderMatches],
+    continues,
+  );
+  const unquotedMatches: TerminalLinkMatch[] = [];
+  for (const match of [...folderMatches, ...bareMatches]) {
+    const delimited = delimitedMatches.find((other) => overlaps(match, other));
+    if (!delimited) unquotedMatches.push(match);
+    else if (mayIncludeProse(delimited) && isPath(match)) (delimited.inner ??= []).push(match);
+  }
+  return [...promptMatches, ...urlMatches, ...delimitedMatches, ...unquotedMatches]
     .filter(
       (match) =>
         (match.kind === "url" && !fileMatches.some((file) => overlaps(match, file))) ||
-        (!nonPathRanges.some((range) => overlaps(match, range)) &&
-          !remoteTails.some((tail) => match.start >= tail.start && match.end <= tail.end)),
+        isPath(match),
     )
     .concat(fileMatches)
     .toSorted((a, b) => a.start - b.start);

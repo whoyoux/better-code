@@ -353,6 +353,11 @@ describe("the list of runs", () => {
     expect(workflowChip("𠮷野-report").letters).toBe("𠮷R");
     expect(workflowChip("a𝒜b").letters).toBe("A𝒜");
   });
+
+  it("keeps a skin tone just past the limit with its emoji", () => {
+    const said = `${"字".repeat(8)}👍🏽${"字".repeat(40)}`;
+    expect(workflowSaidStart(said, 10)).toBe(`${"字".repeat(8)}…`);
+  });
 });
 
 describe("applyWorkflowRunsUpdate", () => {

@@ -250,6 +250,14 @@ const CASES: ReadonlyArray<readonly [markdown: string, html: string]> = [
     '<h3 id="x">Raw heading</h3>\n\n## Markdown heading',
     '<h3 id="user-content-x" dir="ltr">Raw heading</h3>\n<h2 id="user-content-markdown-heading" dir="ltr">Markdown heading</h2>',
   ],
+  [
+    'Open <a href="docs/safe.md" HREF="/etc/passwd">the guide</a>',
+    '<p dir="ltr">Open <a href="docs/safe.md">the guide</a></p>',
+  ],
+  [
+    "<dl><dt>Name</dt><dt>الاسم</dt><dt>العمر</dt><dd>ID</dd><dd>السن</dd><dd>المدينة</dd></dl>",
+    '<dl dir="rtl"><dt>Name</dt><dt>الاسم</dt><dt>العمر</dt><dd>ID</dd><dd>السن</dd><dd>المدينة</dd></dl>',
+  ],
 ];
 
 describe("wordsHast", () => {
@@ -608,6 +616,17 @@ describe("wordsHast", () => {
     ).toContain("<table ");
   });
 
+  it("keeps a change request's backslash-escaped brackets as text, as its forge does", () => {
+    const changeRequest = { repositoryUrl: "https://github.com/o/r", autolinks: null };
+    const html = wordsHtml("- [T-1](https://x.dev/T-1) - \\[Endpoint MFE\\] text, \\(foo bar\\)", {
+      math: true,
+      extensions: { changeRequest },
+    });
+    expect(html).not.toContain("<svg ");
+    expect(html).toContain("[Endpoint MFE] text, (foo bar)");
+    expect(wordsHtml("$x^2$", { math: true, extensions: { changeRequest } })).toContain("<svg ");
+  });
+
   it.each([
     [
       "Status ![badge](https://x.dev/b.png)\ncontinues",
@@ -852,6 +871,12 @@ describe("wordsHast", () => {
     expect(preserved).toContain("[ ]: pending");
     expect(preserved).toContain('id="user-content-user-content-fnref-1-2"');
     expect(preserved).not.toContain('id="user-content-user-content-fnref-1"');
+  });
+
+  it("loosens a list for the wide items after a directive becomes a paragraph", () => {
+    expect(wordsHtml("-      one\n-      two\n- ::artifact-template{}\n-      three")).toBe(
+      '<ul dir="ltr">\n<li>one</li>\n<li>two</li>\n<li>\n<p>::artifact-template{}</p>\n</li>\n<li>\n<p>three</p>\n</li>\n</ul>',
+    );
   });
 });
 

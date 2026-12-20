@@ -128,6 +128,7 @@ function properties(source: string | undefined, inSvg: boolean): Element["proper
   for (const match of source.matchAll(ATTRIBUTE)) {
     const name = match[1]!;
     const info = find(inSvg ? svgSchema : htmlSchema, inSvg ? name : name.toLowerCase());
+    if (Object.hasOwn(result, info.property)) continue;
     const raw = match[2] ?? match[3] ?? match[4];
     if (raw === undefined) {
       result[info.property] = info.boolean || info.overloadedBoolean ? true : "";
@@ -605,7 +606,7 @@ function stripPositions(node: ElementContent) {
  */
 function recoverIndentedCode(
   item: Element,
-  list: Root | Element,
+  loose: () => boolean,
   walk: Walk,
   inLink: boolean,
   inCode: boolean,
@@ -643,7 +644,7 @@ function recoverIndentedCode(
   blocks.forEach(stripPositions);
   let at = item.children.indexOf(code);
   let remove = 1;
-  if (!isLooseList(list, walk.source)) {
+  if (!loose()) {
     // A tight item shows its text bare, as remark-rehype unwraps its paragraphs.
     blocks = blocks.flatMap((block, index) => [
       ...(index > 0 ? [{ type: "text", value: "\n" } as Text] : []),
@@ -736,6 +737,8 @@ function linkText(value: string, walk: Walk): ElementContent[] | null {
 }
 
 function transform(node: Root | Element, walk: Walk, inLink: boolean, inCode: boolean) {
+  let loose: boolean | undefined;
+  const listIsLoose = () => (loose ??= isLooseList(node, walk.source));
   const children = node.children as ElementContent[];
   for (let index = 0; index < children.length; index++) {
     const child = children[index]!;
@@ -817,8 +820,20 @@ function transform(node: Root | Element, walk: Walk, inLink: boolean, inCode: bo
     } else if (tagName === "ol" && walk.options.extensions.userMessage) {
       keepListNumbers(child, walk.source);
     } else if (tagName === "li") {
+      // A block directive can become a paragraph during transform, making a tight list loose.
+      if (
+        loose !== undefined &&
+        child.children.some(
+          (part) => isElementNode(part) && part.properties.dataDirective !== undefined,
+        )
+      ) {
+        loose = undefined;
+      }
       const firstBlock = child.children.find(isElementNode);
-      if (isElement(firstBlock, "pre") && recoverIndentedCode(child, node, walk, inLink, inCode)) {
+      if (
+        isElement(firstBlock, "pre") &&
+        recoverIndentedCode(child, listIsLoose, walk, inLink, inCode)
+      ) {
         continue;
       }
       // Tight items put the checkbox directly in `<li>`, loose ones inside its first `<p>`.
@@ -998,7 +1013,6 @@ const MATH_SCROLL = [
   "max-w-full",
   "overflow-x-auto",
   "overflow-y-hidden",
-  "px-0.5",
   "py-0.75",
   "in-[.chat-markdown-table-container]:max-w-none",
   "in-[.chat-markdown-table-container]:overflow-visible",
@@ -1019,12 +1033,13 @@ function mathWrapper(svg: Element): Element {
       ...source,
       ...(display
         ? {
-            className: ["chat-markdown-math-display", "block", ...MATH_SCROLL],
+            className: ["chat-markdown-math-display", "block", "px-0.5", ...MATH_SCROLL],
             dataMarkdownMath: "display",
             dataMarkdownCopy: `\\[\n${tex}\n\\]\n\n`,
           }
         : {
-            className: ["inline-block", "align-middle", ...MATH_SCROLL],
+            // Fallback math fonts can overhang Words' SVG by ~0.2em, especially in headings.
+            className: ["inline-block", "align-middle", "px-[0.25em]", ...MATH_SCROLL],
             // An inherited rtl direction misplaces and clips the SVG's glyphs.
             dir: "ltr",
             dataMarkdownMath: "inline",
@@ -1371,8 +1386,9 @@ export function wordsHast(text: string, options: WordsHastOptions): Root {
   const mathEnabled = options.math && !extensions.userMessage;
   const renderOptions: RenderOptions = {
     math: mathEnabled,
-    // llm-math's `\(…\)` and `\[…\]`, which agents write as often as `$`.
-    texDelimiters: mathEnabled,
+    // llm-math's `\(…\)` and `\[…\]`, which agents write as often as `$`. Forges read them as
+    // escaped brackets, so change request bodies keep them as text.
+    texDelimiters: mathEnabled && !extensions.changeRequest,
     autolinkBoundaries: true,
     // CommonMark's flanking rules leave `**文本。**后续` unclosed; this lets CJK emphasis close.
     cjk: true,

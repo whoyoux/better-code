@@ -218,6 +218,13 @@ describe("tool image output parsing", () => {
       );
     },
   );
+
+  it.each([
+    ['{"a":1}\n\n{"b":2}', '{\n  "a": 1\n}\n\n{\n  "b": 2\n}'],
+    ['{"a":1}\nnot json\n{"b":2}', '{"a":1}\nnot json\n{"b":2}'],
+  ])("formats %j line by line only when every line is JSON", (text, expected) => {
+    expect(turnItemOutputText(toolItem({ content: [{ type: "text", text }] }))).toBe(expected);
+  });
 });
 
 describe("viewed image previews", () => {

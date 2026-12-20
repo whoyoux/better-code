@@ -116,6 +116,16 @@ const EXTENSIONLESS_FILE_NAMES: ReadonlySet<string> = new Set([
   "Jenkinsfile",
   "Podfile",
   "Fastfile",
+  "Appfile",
+  "Pipfile",
+  "Tiltfile",
+  "Earthfile",
+  "Snakefile",
+  "Dangerfile",
+  "Guardfile",
+  "Capfile",
+  "Cartfile",
+  "Berksfile",
   "BUILD",
   "WORKSPACE",
   "LICENSE",
@@ -682,7 +692,7 @@ export function extractInlineCodeSpans(text: string): string[] {
  * with that container. A full parse would be exact but costs about 100x this scan, which runs on
  * every streamed chunk.
  */
-function visitMarkdownLines(
+export function visitMarkdownLines(
   text: string,
   visit: (line: string, start: number, code: boolean, boundary?: "start" | "around") => void,
 ) {
@@ -949,7 +959,8 @@ function linkScanSource(text: string) {
     if (boundary === "around") boundaries.push(start, start + line.length);
     else if (boundary === "start") boundaries.push(start);
     if (!code) return;
-    blanked += text.slice(copied, start) + line.replace(/[^\r]/g, " ");
+    const mask = line.includes("\r") ? line.replace(/[^\r]/g, " ") : " ".repeat(line.length);
+    blanked += text.slice(copied, start) + mask;
     copied = start + line.length;
   });
   return { markdown: blanked + text.slice(copied), boundaries };
@@ -1015,6 +1026,7 @@ function visitLinkTails(
 }
 
 export function extractMarkdownLinkHrefs(text: string): string[] {
+  if (!text.includes("](")) return [];
   const hrefs: Array<{ href: string; offset: number }> = [];
   visitLinkTails(normalizeLoneCarriageReturns(text), (href, from, _to, start, image) => {
     if (image) {

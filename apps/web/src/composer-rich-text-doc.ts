@@ -44,7 +44,7 @@ import {
 import { ReplaceStep } from "@tiptap/pm/transform";
 
 import { splitPromptIntoComposerSegments } from "~/composer-editor-mentions";
-import { nextOrderedMarkerText } from "~/composer-list-continuation";
+import { contentColumn, indentWidth, nextOrderedMarkerText } from "~/composer-list-continuation";
 import {
   MARKDOWN_SOURCE_MARK,
   parseInlineMarkdown,
@@ -292,6 +292,8 @@ function markInputRuleOutsideCode(find: RegExp, type: MarkType) {
       const textStart = range.from + match[0].indexOf(content);
       const textEnd = textStart + content.length;
       if (touchesMarkdownSource(state, range.from, range.to)) return null;
+      // CommonMark, and pasted text, leave delimiters that touch whitespace inside literal.
+      if (/^\s|\s$/.test(content)) return null;
       if (
         code &&
         (state.doc.rangeHasMark(range.from + match[0].search(/\S/), textStart, code) ||
@@ -667,16 +669,23 @@ function parseListPrefix(line: string): { prefix: ListLinePrefix; markerLength: 
 
 /** Only changed top-level paragraphs can acquire a literal list prefix outside an input rule. */
 function listNormalizationPlugin(isComposing: () => boolean) {
-  let pending = new Set<number>();
-  const key = new PluginKey("composerListNormalization");
-  return new Plugin({
+  const key = new PluginKey<Set<number>>("composerListNormalization");
+  return new Plugin<Set<number>>({
     key,
+    state: {
+      init: () => new Set<number>(),
+      // Each state owns its copy because appendTransaction rewrites it in place.
+      apply(tr, value) {
+        const next = tr.getMeta(key) as Set<number> | undefined;
+        return new Set(next ?? value);
+      },
+    },
     props: {
       handleDOMEvents: {
         // ProseMirror tags the DOM flush after compositionend as composition, so nothing else would normalize.
         compositionend(view) {
           setTimeout(() => {
-            if (!view.isDestroyed && !view.composing && pending.size > 0) {
+            if (!view.isDestroyed && !view.composing && (key.getState(view.state)?.size ?? 0) > 0) {
               view.dispatch(view.state.tr);
             }
           });
@@ -685,22 +694,22 @@ function listNormalizationPlugin(isComposing: () => boolean) {
       },
     },
     appendTransaction(transactions, oldState, state) {
+      const prior = key.getState(oldState) ?? new Set<number>();
+      const pending = key.getState(state)!;
+      pending.clear();
       // Tiptap's undoInputRule (Backspace right after a rule) restores the typed text on purpose.
       const undoesInputRule = oldState.plugins.some(
         (plugin) => plugin.spec.isInputRules && plugin.getState(oldState),
       );
       if (undoesInputRule || transactions.some(isHistoryTransaction)) {
-        pending.clear();
         return null;
       }
-      if (pending.size === 0 && !transactions.some((tr) => tr.docChanged)) return null;
+      if (prior.size === 0 && !transactions.some((tr) => tr.docChanged)) return null;
       const changes = combineTransactionSteps(oldState.doc, [...transactions]);
-      pending = new Set(
-        [...pending].flatMap((pos) => {
-          const mapped = changes.mapping.mapResult(pos, 1);
-          return mapped.deleted ? [] : [mapped.pos];
-        }),
-      );
+      for (const pos of prior) {
+        const mapped = changes.mapping.mapResult(pos, 1);
+        if (!mapped.deleted) pending.add(mapped.pos);
+      }
       for (const { newRange } of getChangedRanges(changes)) {
         state.doc.nodesBetween(newRange.from, newRange.to, (node, pos) => {
           if (node.type.name !== "paragraph") return false;
@@ -776,8 +785,14 @@ function listNormalizationPlugin(isComposing: () => boolean) {
         joinCompatibleLists(tr, pos + tr.doc.nodeAt(pos)!.nodeSize);
         joinCompatibleLists(tr, pos);
       }
-      pending = new Set([...pending].map((pos) => tr.mapping.map(pos, 1)));
-      return tr.docChanged ? tr : null;
+      if (!tr.docChanged) return null;
+      const mapped = new Set(
+        [...pending].flatMap((pos) => {
+          const result = tr.mapping.mapResult(pos, 1);
+          return result.deleted ? [] : [result.pos];
+        }),
+      );
+      return tr.setMeta(key, mapped);
     },
   });
 }
@@ -1486,6 +1501,10 @@ function alignListItemWithSiblings(tr: Transaction, itemType: string): void {
     attrs.marker = index > 0 && /^\d+[.)]$/.test(marker) ? nextOrderedMarkerText(marker) : marker;
   }
   tr.setNodeMarkup($pos.before(-1), undefined, attrs);
+  // Split-off nested items move with the item, so a wider marker (`9.` to `10.`) moves them too.
+  const shift =
+    itemContentColumn(item.type.name, attrs) - itemContentColumn(item.type.name, item.attrs);
+  if (shift > 0) shiftNestedItems(tr, item, $pos.before(-1), itemIndent(attrs), shift);
   if (typeof attrs.marker === "string" && /^\d+[.)]$/.test(attrs.marker)) {
     renumberFollowingItems(tr, $pos.before(-2), index, attrs.marker);
   }
@@ -1505,10 +1524,57 @@ function renumberFollowingItems(
     if (childIndex > index) {
       previous = nextOrderedMarkerText(previous);
       if (child.attrs.marker !== previous) {
-        tr.setNodeMarkup(pos, undefined, { ...child.attrs, marker: previous });
+        const attrs = { ...child.attrs, marker: previous };
+        tr.setNodeMarkup(pos, undefined, attrs);
+        const shift =
+          itemContentColumn(child.type.name, attrs) -
+          itemContentColumn(child.type.name, child.attrs);
+        // A narrower marker leaves them in place: they still nest, and moving left can un-nest them.
+        if (shift > 0) shiftNestedItems(tr, child, pos, itemIndent(child.attrs), shift);
       }
     }
     pos += child.nodeSize;
+  });
+}
+
+function itemIndent(attrs: ProseMirrorNode["attrs"]): string {
+  return typeof attrs.indent === "string" ? attrs.indent : "";
+}
+
+function itemContentColumn(typeName: string, attrs: ProseMirrorNode["attrs"]): number {
+  const task = typeName === "taskItem";
+  const marker = !task && typeof attrs.marker === "string" && attrs.marker ? attrs.marker : "-";
+  const space = task ? attrs.markerSpace : attrs.space;
+  return contentColumn(itemIndent(attrs), marker.length, typeof space === "string" ? space : " ");
+}
+
+// A nested indent is literal whitespace, so it does not follow an ancestor's marker width.
+// Reload nests by literal prefix: every moved indent keeps `prefix` and pads the rest with spaces.
+function shiftNestedItems(
+  tr: Transaction,
+  item: ProseMirrorNode,
+  itemPos: number,
+  prefix: string,
+  shift: number,
+): void {
+  const prefixWidth = indentWidth(prefix);
+  let pos = itemPos + 1;
+  item.forEach((list) => {
+    if (LIST_NODE_NAMES.has(list.type.name)) {
+      let childPos = pos + 1;
+      list.forEach((child) => {
+        const indent = itemIndent(child.attrs);
+        const padding = indentWidth(indent) + shift - prefixWidth;
+        const attrs = { ...child.attrs, indent: prefix + " ".repeat(padding) };
+        if (attrs.indent !== indent) tr.setNodeMarkup(childPos, undefined, attrs);
+        const childShift =
+          itemContentColumn(child.type.name, attrs) -
+          itemContentColumn(child.type.name, child.attrs);
+        shiftNestedItems(tr, child, childPos, prefix, childShift);
+        childPos += child.nodeSize;
+      });
+    }
+    pos += list.nodeSize;
   });
 }
 

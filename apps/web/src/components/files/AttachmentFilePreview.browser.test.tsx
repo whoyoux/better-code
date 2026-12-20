@@ -1,3 +1,4 @@
+import { shouldTypeToFocusComposer } from "~/components/chat/composerFocusRedirect";
 import DocumentPages, { sanitizeDocumentHtml } from "./DocumentPages";
 import { act, fakeTimers, render, stubGlobal, type Screen } from "../../../test/render";
 import { EnvironmentId, ThreadId, type ClientSettings } from "@better-code/contracts";
@@ -852,7 +853,8 @@ describe("bounded binary previews", () => {
     };
     const zip = new JSZip();
     const date = new Date("2026-11-25T12:00:00Z");
-    for (let i = 0; i < 1000; i++) {
+    zip.file("root.txt", "", { date });
+    for (let i = 1; i < 1000; i++) {
       zip.file(`items/f-${i}.txt`, "", { createFolders: false, date });
     }
     const archiveSrc = URL.createObjectURL(
@@ -881,6 +883,8 @@ describe("bounded binary previews", () => {
         );
         await vi.waitFor(() => {
           expect(screen.container.textContent).toContain("1.000 Einträge");
+          const directory = screen.getByText("items", { exact: true }).element().closest("tr");
+          expect(directory?.lastElementChild?.textContent?.trim()).toBe("-");
           expect(
             [...screen.container.querySelectorAll("tbody td")].map((cell) =>
               cell.textContent?.trim(),
@@ -3515,4 +3519,50 @@ it("offers to save audio the browser cannot decode instead of a player that alwa
   );
   await expect.element(screen.getByText("No preview for this file")).toBeVisible();
   expect(screen.container.querySelector("audio")).toBeNull();
+});
+
+it("pages a rendered Markdown attachment with Space and Shift+Space instead of typing into the composer", async () => {
+  const file = new Blob(
+    [Array.from({ length: 40 }, (_, i) => `## Section ${i + 1}\n\nText.\n`).join("\n")],
+    { type: "text/markdown" },
+  );
+  const typed: string[] = [];
+  const redirect = (event: KeyboardEvent) => {
+    if (!shouldTypeToFocusComposer(event)) return;
+    event.preventDefault();
+    typed.push(event.key);
+  };
+  await using screen = await render(
+    <div data-preview-panel-mode="inline" className="flex h-[400px]">
+      <AttachmentFilePreview
+        name="long.md"
+        mimeType={file.type}
+        sizeBytes={file.size}
+        file={file}
+      />
+    </div>,
+  );
+  window.addEventListener("keydown", redirect, true);
+  using _redirect = {
+    [Symbol.dispose]: () => window.removeEventListener("keydown", redirect, true),
+  };
+  await expect.element(screen.getByText("Section 1", { exact: true })).toBeVisible();
+  const scroller = screen.container
+    .querySelector<HTMLElement>("[data-markdown-find-row]")!
+    .closest<HTMLElement>('[data-slot="scroll-area-viewport"]')!;
+  await userEvent.click(screen.getByText("Section 1", { exact: true }));
+  // Space pages with a smooth scroll; a key pressed mid-animation stops short of the edge.
+  const settled = new Promise((resolve) =>
+    scroller.addEventListener("scrollend", resolve, { once: true }),
+  );
+  await userEvent.keyboard(" ");
+  expect(typed).toEqual([]);
+  await settled;
+  const paged = scroller.scrollTop;
+  expect(paged).toBeGreaterThan(0);
+  await userEvent.keyboard("{Shift>} {/Shift}");
+  await vi.waitFor(() => expect(scroller.scrollTop).toBeLessThan(paged));
+  // Only the paging keys stay with the preview; other text still goes to the composer.
+  await userEvent.keyboard("a");
+  expect(typed).toEqual(["a"]);
 });

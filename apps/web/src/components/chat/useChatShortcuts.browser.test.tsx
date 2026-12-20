@@ -703,6 +703,21 @@ it("leaves project-script shortcuts alone inside a keybinding capture field", as
   expect(scriptsRan).toEqual(["script.build.run"]);
 });
 
+it("does not type an IME processing key into the composer before composition starts", async () => {
+  const composerKeys: string[] = [];
+  await using _screen = await render(<Chat composerKeys={composerKeys} />, options);
+  const key = new KeyboardEvent("keydown", {
+    key: "a",
+    code: "KeyA",
+    keyCode: 229,
+    bubbles: true,
+    cancelable: true,
+  });
+  document.body.dispatchEvent(key);
+  expect(key.defaultPrevented).toBe(false);
+  expect(composerKeys).toEqual([]);
+});
+
 it("closes an open menu when modelPicker.toggle opens and toggles the picker off on a second press", async () => {
   function MenuAndPicker() {
     const [open, setOpen] = useState(false);

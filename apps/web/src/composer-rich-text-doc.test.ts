@@ -1086,6 +1086,11 @@ describe("pasting into a path query", () => {
     expect(chipLast.firstChild!.lastChild!.type.name).toBe("composer-mention");
     expect(boldText(paste(chipLast, "__b__"))).toEqual(["b"]);
   });
+
+  it("sends pasted double underscores as pasted", () => {
+    const pasted = "#if defined(__i386__) || defined(__x86_64__)";
+    expect(serializeEditorDoc(paste("", pasted, false)).value).toBe(pasted);
+  });
 });
 
 describe("caret stops at styled edges", () => {
@@ -1476,6 +1481,25 @@ describe("inline code entry", () => {
       expect(marked(editor, "bold")).toEqual([]);
     },
   );
+
+  it.each(["re: *.ts and *.tsx x", "2 * 3 * 4", "**kwargs and **opts", "x ~~ y ~~ z", "*a *b"])(
+    "keeps typed delimiters beside spaces literal in %j",
+    (input) => {
+      const editor = editorFor();
+      type(editor, input);
+      expect(serializeEditorDoc(editor.state.doc).value).toBe(input);
+    },
+  );
+
+  it.each([
+    ["a *b* c", "italic", "b"],
+    ["**two words**", "bold", "two words"],
+    ["~~gone~~", "strike", "gone"],
+  ])("still formats typed %j", (input, mark, text) => {
+    const editor = editorFor();
+    type(editor, input);
+    expect(marked(editor, mark)).toEqual([text]);
+  });
 });
 
 describe("surroundSelectionWithMark", () => {

@@ -1,3 +1,4 @@
+import { base64Bytes } from "../../lib/base64";
 import { pipe } from "effect/Function";
 import { IMAGE_DIMENSIONS_HEADER_BYTES } from "@better-code/shared/imageDimensions";
 import { notebookOutputGroups, notebookStreamText } from "@better-code/shared/notebookOutput";
@@ -28,12 +29,6 @@ const NOTEBOOK_OSC_PATTERN =
 const notebookPlainText = (text: string) =>
   terminalOutputPlainText(text.replaceAll(NOTEBOOK_OSC_PATTERN, ""));
 
-function base64Bytes(base64: string) {
-  const binary = atob(base64);
-  const bytes = new Uint8Array(binary.length);
-  for (let index = 0; index < binary.length; index++) bytes[index] = binary.charCodeAt(index);
-  return bytes;
-}
 function base64ImageFits(base64: string) {
   if (
     !/^[a-z\d+/]*={0,2}$/i.test(base64) ||
@@ -74,8 +69,8 @@ async function imageData(archive: JSZip, path: string | null): Promise<string> {
 }
 let markupBytes = 0;
 const odfNotes: string[] = [];
-// Impress saves a slide number field in a slide shape as the placeholder "<number>".
 let odfSlide = 0;
+let odfPageName = "";
 // Impress marks a layer hidden on screen once in styles.xml; its objects only name the layer.
 let odfHiddenLayers = new Set<string>();
 function reserveMarkup(size: number) {
@@ -193,18 +188,28 @@ async function odfHtml(
 ): Promise<string> {
   const decorate = (value: string) =>
     decorations.reduceRight((inner, mark) => `<${mark}>${inner}</${mark}>`, value);
-  const slideNumber = node.name === "text:page-number" && odfSlide && text(node) === "<number>";
+  // Impress saves slide fields as placeholders and shows an unnamed slide's "pageN" as "Slide N".
+  const slideField = !odfSlide
+    ? undefined
+    : node.name === "text:page-number" && text(node) === "<number>"
+      ? String(odfSlide)
+      : (node.name === "loext:page-name" || node.name === "text:page-name") &&
+          text(node) === "<slide-name>"
+        ? odfPageName && odfPageName !== `page${odfSlide}`
+          ? odfPageName
+          : `Slide ${odfSlide}`
+        : undefined;
   if (
     hidden &&
-    (slideNumber ||
+    (slideField !== undefined ||
       ["#text", "text:s", "text:tab", "text:line-break", "text:note", "draw:image"].includes(
         node.name,
       ))
   )
     return "";
-  if (node.name === "#text" || slideNumber)
+  if (node.name === "#text" || slideField !== undefined)
     return pipe(
-      slideNumber ? String(odfSlide) : text(node),
+      slideField ?? text(node),
       escape,
       (value) => (value ? decorate(value) : value),
       (value) => (script && value ? `<${script}>${value}</${script}>` : value),
@@ -379,7 +384,7 @@ async function odfHtml(
   const level = node.name === "text:h" ? Number(node.attrs["text:outline-level"]) : NaN;
   const tag =
     Number.isSafeInteger(level) && level >= 1 ? `h${Math.min(level, 6)}` : tags[node.name];
-  if (tag === "span" && childHidden) return children;
+  if (tag === "span" && (childHidden || !children)) return children;
   const { marks, normalWeight, normalStyle } = style ?? {
     marks: [],
     normalWeight: false,
@@ -440,7 +445,10 @@ async function odfHtml(
       if (max > 1 && Number.isSafeInteger(span) && span > 1)
         attributes += ` ${name}="${Math.min(span, max)}"`;
     }
-  const markup = `<${tag}${attributes}>${content}</${tag}>`;
+  // Writer shows a paragraph with no text as a blank line, but hides one whose text is all hidden;
+  // an empty <p> collapses into the margins around it.
+  const blank = paragraph && !children && !text(node);
+  const markup = `<${tag}${attributes}>${blank ? "<br>" : content}</${tag}>`;
   reserveMarkup(count * markup.length - children.length);
   return markup.repeat(count);
 }
@@ -455,10 +463,32 @@ function withoutOdsDrawings(node: XmlNode): XmlNode | undefined {
   }
   return children ? { ...node, children } : node;
 }
-function odsCellText(cell: XmlNode): string {
+// Not markdownClipboard's scriptNumber: its import chain decodes entities through `document`, which workers lack.
+function odsScriptNumber(script: "sup" | "sub", value: string): string | undefined {
+  if (!/^[+−-]?\d+$/u.test(value)) return undefined;
+  const glyphs = script === "sup" ? "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻" : "₀₁₂₃₄₅₆₇₈₉₊₋";
+  return value
+    .replace("+", glyphs[10]!)
+    .replace(/[−-]/u, glyphs[11]!)
+    .replace(/\d/gu, (digit) => glyphs[+digit]!);
+}
+// Calc saves a raised or lowered run, such as the 2 of m², as a span with a text style.
+function withOdsScriptNumbers(node: XmlNode, styles: Map<string, XmlNode>): XmlNode {
+  if (node.name === "text:span") {
+    const script = odfStyleMarks(styles, "text", node.attrs["text:style-name"]).script;
+    const value = script && odsScriptNumber(script, text(node));
+    if (value) return { name: "#text", attrs: {}, children: [], text: value };
+  }
+  const children = node.children.map((child) => withOdsScriptNumbers(child, styles));
+  return children.some((child, index) => child !== node.children[index])
+    ? { ...node, children }
+    : node;
+}
+function odsCellText(cell: XmlNode, styles: Map<string, XmlNode>): string {
   const paragraphs = cell.children
     .filter((child) => child.name !== "office:annotation")
     .map(withoutOdsDrawings)
+    .map((child) => child && withOdsScriptNumbers(child, styles))
     .flatMap((child) => (!child ? [] : child.name === "text:p" ? [child] : find(child, "text:p")))
     .map(text);
   return paragraphs.some(Boolean) ? paragraphs.join("\n") : "";
@@ -490,10 +520,17 @@ export async function openDocument(
     const tables = find(root, "table:table");
     if (!tables.length || tables.length > 100) throw new PreviewError({ code: "ods-sheet-count" });
     const hidden = new Set<string>();
-    for (const style of find(root, "style:style", "office:body"))
-      if (style.attrs["style:family"] === "table" && style.attrs["style:name"])
-        if (find(style, "style:table-properties")[0]?.attrs["table:display"]?.trim() === "false")
-          hidden.add(style.attrs["style:name"]);
+    const textStyles = new Map<string, XmlNode>();
+    for (const style of find(root, "style:style", "office:body")) {
+      const name = style.attrs["style:name"];
+      if (!name) continue;
+      if (style.attrs["style:family"] === "text") textStyles.set(`auto\ntext\n${name}`, style);
+      if (
+        style.attrs["style:family"] === "table" &&
+        find(style, "style:table-properties")[0]?.attrs["table:display"]?.trim() === "false"
+      )
+        hidden.add(name);
+    }
     const visible = tables.filter((table) => !hidden.has(table.attrs["table:style-name"] ?? ""));
     if (!visible.length) throw new PreviewError({ code: "ods-sheet-count" });
     let cellBytes = 0;
@@ -541,7 +578,7 @@ export async function openDocument(
           for (const cell of row.children.filter((child) =>
             ["table:table-cell", "table:covered-table-cell"].includes(child.name),
           )) {
-            const display = odsCellText(cell);
+            const display = odsCellText(cell, textStyles);
             const value =
               cell.name === "table:covered-table-cell" ||
               // An empty display paragraph is how Calc stores a value its number format hides.
@@ -659,6 +696,7 @@ export async function openDocument(
   const rendered = [];
   for (const page of pages) {
     odfSlide = kind === "odp" ? rendered.length + 1 : 0;
+    odfPageName = page.attrs["draw:name"]?.trim() ?? "";
     const html = await odfHtml(page, archive, listStyles);
     rendered.push({
       title: page.attrs["draw:name"]?.trim() ? page.attrs["draw:name"] : undefined,
@@ -741,7 +779,11 @@ export function openNotebook(bytes: ArrayBuffer): OfficeWorkerResult {
         const html = notebookText(data["text/html"]);
         if (html.trim() && htmlImagesFit(html)) return { kind: "html" as const, text: html };
         // Jupyter writes an empty or control-only text/plain beside the Markdown it renders.
-        const plainIsBlank = !notebookPlainText(notebookText(data["text/plain"])).trim();
+        const plain = notebookPlainText(notebookText(data["text/plain"]));
+        const plainIsBlank = !plain.trim();
+        if (!plainIsBlank && output.text == null && output.output_type !== "stream") {
+          return { kind: "text" as const, text: plain };
+        }
         const raw = notebookText(
           output.text ??
             (plainIsBlank ? undefined : data["text/plain"]) ??
@@ -788,6 +830,13 @@ const RTF_CHARACTERS = new Map([
   ["zwj", "\u200d"],
   ["ltrmark", "\u200e"],
   ["rtlmark", "\u200f"],
+]);
+
+// LibreOffice writes Word's Symbol and Wingdings list bullets as private-use characters, which no
+// system font draws. It does not always name the font in the marker, so the marker decides.
+const RTF_LIST_BULLETS = new Map([
+  [0xf0b7, "\u2022"],
+  [0xf0a7, "\u25aa"],
 ]);
 
 const RTF_UNDERLINE_WORD =
@@ -846,6 +895,7 @@ export function openRtf(bytes: ArrayBuffer): OfficeWorkerResult {
     font: 0,
     fontTable: false,
     fontFile: false,
+    listText: false,
     decoder: new TextDecoder("windows-1252"),
   };
   // A font's \cpg, else its \fcharset, encodes the bytes written in that font. A \cpg inside
@@ -1135,14 +1185,18 @@ export function openRtf(bytes: ArrayBuffer): OfficeWorkerResult {
           font: defaultFont,
         };
       else if (word === "uc") state.uc = Math.max(0, arg);
+      else if (word === "listtext") state.listText = true;
       else if (word === "u") {
         fallback = 0;
-        // TextEdit writes a soft line break as U+2028, where Chromium does not break the line.
-        if (arg !== 0x2028) emit(String.fromCharCode(arg < 0 ? arg + 65536 : arg));
+        const code = arg < 0 ? arg + 65536 : arg;
+        // Chromium does not break lines at Unicode line and paragraph separators.
+        if (code !== 0x2028 && code !== 0x2029)
+          emit((state.listText && RTF_LIST_BULLETS.get(code)) || String.fromCharCode(code));
         else if (!hidden()) {
           flush();
           startParagraph();
           html += lineBreak();
+          if (arg === 0x2029) endParagraph();
         }
         fallback = state.uc;
       } else if (word === "footnote") {

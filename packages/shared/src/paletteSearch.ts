@@ -3,6 +3,7 @@
 import type { OrchestrationV2ThreadOpens } from "@better-code/contracts";
 
 import { WORKTREE_BRANCH_PREFIX } from "./git.ts";
+import { graphemeCutIndex } from "./String.ts";
 
 const ALPHANUMERIC = /[\p{L}\p{N}]/u;
 // A vowel sign or accent; variation selectors follow emoji ("⚠️"), not letters.
@@ -18,6 +19,7 @@ const COMBINING_MARKS = /\p{M}/gu;
 const COMBINING_ACCENTS = /[\u0300-\u036f]/g;
 // A decomposed accent ("e\u0301") stays in folded text; a query is folded composed, without it.
 const COMBINING_ACCENT = /[\u0300-\u036f\u1ab0-\u1aff\u1dc0-\u1dff\ufe20-\ufe2f]/;
+const KANA_VOICING_MARK = /[\u3099\u309a]/;
 const COMBINING_ACCENT_ALL = new RegExp(COMBINING_ACCENT.source, "g");
 // Emoji and other symbols can be searched for, so they start words too.
 const SYMBOL = /\p{So}/u;
@@ -157,6 +159,14 @@ function skipAccents(characters: ArrayLike<string>, from: number): number {
 
 function foldSearchField(source: string): SearchField {
   const wordStarts = new Uint8Array(source.length);
+  // ASCII without contractions splits into acronyms, camelCase words and digit runs.
+  if (!/['\u0080-\uffff]/.test(source)) {
+    const words = /[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+|[0-9]+/g;
+    for (let match = words.exec(source); match; match = words.exec(source)) {
+      wordStarts[match.index] = 1;
+    }
+    return { text: source.toLowerCase(), wordStarts, accented: false };
+  }
   const characters = Array.from(source);
   // A decomposed accent takes its letter's place, so "Cafe\u0301Tools" splits as "CaféTools" does.
   let beforePrevious = "";
@@ -176,7 +186,11 @@ function foldSearchField(source: string): SearchField {
     }
     index += character.length;
   }
-  return { text: foldInPlace(source), wordStarts, accented: COMBINING_ACCENT.test(source) };
+  return {
+    text: foldInPlace(source),
+    wordStarts,
+    accented: COMBINING_ACCENT.test(source) || KANA_VOICING_MARK.test(source),
+  };
 }
 
 function prepareSearchField(source: string): SearchField {
@@ -389,8 +403,11 @@ function matchToken(
  */
 function matchJoinedWords(field: SearchField, token: string): TokenMatch | null {
   const prefixEnd = (at: number, end: number, text: string) => {
+    // Skipped marks only lengthen a match, so a longer prefix cannot fit; checking first
+    // keeps a long query from being walked against every word of a decomposed title.
+    if (text.length > end - at) return -1;
     if (!field.accented) {
-      return text.length <= end - at && field.text.startsWith(text, at) ? at + text.length : -1;
+      return field.text.startsWith(text, at) ? at + text.length : -1;
     }
     const matchEnd = wordEndAt(field.text, text, at);
     return matchEnd !== -1 && matchEnd <= end ? matchEnd : -1;
@@ -542,6 +559,17 @@ function wordEndAt(text: string, word: string, at: number): number {
     if (word[index] !== text[end]) return -1;
     if (!COMBINING_ACCENT.test(text[end]!)) afterLetter = ALPHANUMERIC.test(text[end]!);
     end++;
+    // The query composes "ト\u3099" to "ド" before folding. Consume the mark only
+    // for pairs that actually compose, keeping the highlight in source offsets. A mark
+    // the query holds next is its own: halfwidth "ｶ" folds to "カ" but never composed.
+    if (
+      end < text.length &&
+      KANA_VOICING_MARK.test(text[end]!) &&
+      word[index + 1] !== text[end] &&
+      text.slice(end - 1, end + 1).normalize("NFC").length === 1
+    ) {
+      end++;
+    }
   }
   return afterLetter ? skipAccents(text, end) : end;
 }
@@ -743,18 +771,28 @@ export const INDEX_DROPPED_ACCENTS =
 const DROPPED_ACCENT = new RegExp(`[${INDEX_DROPPED_ACCENTS}]`);
 const inside = `(?:(?<=[\\p{L}\\p{N}])${DROPPED_ACCENT.source}+)?`;
 
-// `word` as a pattern that also reads it with dropped accents on its letters.
-function accentedWordPattern(word: string): string {
-  return Array.from(word, (character) => character.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(
-    inside,
-  );
+// `word` as a pattern that also reads it with dropped accents on its letters, and
+// with decomposed kana voicing marks when `voiced`. As in `wordEndAt`, a mark
+// belongs to a kana only when the pair composes: "カ\u309a" is not "カ".
+function accentedWordPattern(word: string, voiced = false): string {
+  return Array.from(word, (character) => {
+    const escaped = character.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const marks = voiced
+      ? ["\u3099", "\u309a"].filter((mark) => (character + mark).normalize("NFC").length === 1)
+      : [];
+    return marks.length > 0 ? `${escaped}[${marks.join("")}]?` : escaped;
+  }).join(inside);
 }
 
 // An exact pattern leaves word boundaries to `findPhrase`.
-function wordsTogether(words: ReadonlyArray<string>, exact: boolean): RegExp | null {
+function wordsTogether(
+  words: ReadonlyArray<string>,
+  exact: boolean,
+  voiced = false,
+): RegExp | null {
   // A word that folds to nothing would match anywhere.
   if (words.length < 2 || words.some((word) => word.length === 0)) return null;
-  const escaped = words.map(accentedWordPattern);
+  const escaped = words.map((word) => accentedWordPattern(word, voiced));
   return exact
     ? new RegExp(`${escaped.join(`${between}\\s{1,${EXACT_PHRASE_GAP}}`)}${accents("")}`, "giu")
     : new RegExp(
@@ -1056,6 +1094,15 @@ function shortestSpan(places: ReadonlyArray<ReadonlyArray<number>>): {
   readonly start: number;
   readonly length: number;
 } {
+  if (places.length > 0 && places.every((at) => at.length === 1)) {
+    let start = Infinity;
+    let end = -Infinity;
+    for (const at of places) {
+      start = Math.min(start, at[0]!);
+      end = Math.max(end, at[0]!);
+    }
+    return { start, length: end - start };
+  }
   const hits = places
     .flatMap((at, word) => at.map((index) => ({ index, word })))
     .sort((left, right) => left.index - right.index);
@@ -1092,9 +1139,10 @@ export function findSearchTokenRanges(text: string, query: string): SearchRange[
     const folded = words.map((word) => foldInPlace(word));
     const bare = folded.map(stripCombiningAccents);
     const searched = foldInPlace(text);
+    const voiced = KANA_VOICING_MARK.test(text);
     const ranges: SearchRange[] = [];
     for (const phraseWords of bare.join(" ") === folded.join(" ") ? [folded] : [folded, bare]) {
-      const phrase = wordsTogether(phraseWords, true);
+      const phrase = wordsTogether(phraseWords, true, voiced);
       if (phrase === null) continue;
       for (
         let found = findPhrase(text, searched, phrase);
@@ -1119,7 +1167,9 @@ export function findSearchTokenRanges(text: string, query: string): SearchRange[
   }
   if (tokens.size === 0) return [];
   const field = foldSearchField(text);
-  const decomposed = DROPPED_ACCENT.test(text);
+  // Titles match decomposed kana ("ト\u3099" for "ド"), so their highlights read through the mark.
+  const voiced = KANA_VOICING_MARK.test(text);
+  const decomposed = voiced || DROPPED_ACCENT.test(text);
   const ranges: SearchRange[] = [];
   for (const [token, needsWordStart] of tokens) {
     const isInteriorHexHit = makeInteriorHexHitCheck(text);
@@ -1127,17 +1177,17 @@ export function findSearchTokenRanges(text: string, query: string): SearchRange[
     // A token that opens with punctuation brings its own boundary, as in scoring.
     const ownBoundary = !ALPHANUMERIC.test(token[0]!) && !SYMBOL.test(token[0]!);
     let lit = 0;
-    const searched = decomposed ? new RegExp(accentedWordPattern(token), "gu") : token;
+    const searched = decomposed ? new RegExp(accentedWordPattern(token, voiced), "gu") : token;
     for (const { start, end } of tokenHits(field.text, searched)) {
       if (start < lit) continue;
-      // An exact single word lights up only as a whole word, as it matches.
-      const skipped = exact
-        ? !startsWordAt(text, start) || !endsWordAt(end)
-        : needsWordStart && !ownBoundary && !field.wordStarts[start];
-      if (skipped || isInteriorHexHit(start, end)) continue;
       // Keep trailing decomposed accents inside the highlight so splitSearchText never detaches them.
       const matchEnd =
         end > start && ALPHANUMERIC.test(text[end - 1] ?? "") ? skipAccents(text, end) : end;
+      // An exact single word lights up only as a whole word, as it matches.
+      const skipped = exact
+        ? !startsWordAt(text, start) || !endsWordAt(matchEnd)
+        : needsWordStart && !ownBoundary && !field.wordStarts[start];
+      if (skipped || isInteriorHexHit(start, end)) continue;
       ranges.push({ start, end: matchEnd });
       lit = matchEnd;
     }
@@ -1163,19 +1213,60 @@ export interface SearchTextPart {
   readonly start: number;
 }
 
+interface GraphemeOffsets {
+  readonly characters: string[];
+  /** UTF-16 offset where each code point starts, plus the text length. */
+  readonly offsets: Uint32Array;
+}
+
+function buildGraphemeOffsets(text: string): GraphemeOffsets {
+  const characters = Array.from(text);
+  const offsets = new Uint32Array(characters.length + 1);
+  for (let i = 0; i < characters.length; i += 1) {
+    offsets[i + 1] = offsets[i]! + characters[i]!.length;
+  }
+  return { characters, offsets };
+}
+
+// A bold part is shaped alone, so a cut inside किताबें or 👍🏽 draws a dotted circle or a lone swatch.
+function graphemeBoundary(
+  text: string,
+  index: number,
+  forward: boolean,
+  getTable: () => GraphemeOffsets,
+): number {
+  if (index <= 0 || index >= text.length || text.charCodeAt(index) < 0x80) return index;
+  const { characters, offsets } = getTable();
+  let cut = 0;
+  let high = characters.length;
+  while (cut < high) {
+    const mid = (cut + high) >>> 1;
+    if (offsets[mid]! < index) cut = mid + 1;
+    else high = mid;
+  }
+  if (!forward) cut = graphemeCutIndex(characters, cut);
+  while (forward && cut < characters.length && graphemeCutIndex(characters, cut) < cut) cut += 1;
+  return offsets[cut]!;
+}
+
 /** `text` cut into plain and highlighted parts at sorted, non-overlapping `ranges`. */
 export function splitSearchText(
   text: string,
   ranges: ReadonlyArray<SearchRange>,
 ): SearchTextPart[] {
   const parts: SearchTextPart[] = [];
+  let table: GraphemeOffsets | undefined;
+  const getTable = () => (table ??= buildGraphemeOffsets(text));
   let cursor = 0;
   for (const range of ranges) {
-    if (range.start > cursor) {
-      parts.push({ text: text.slice(cursor, range.start), highlighted: false, start: cursor });
+    const start = Math.max(cursor, graphemeBoundary(text, range.start, false, getTable));
+    const end = graphemeBoundary(text, range.end, true, getTable);
+    if (end <= start) continue;
+    if (start > cursor) {
+      parts.push({ text: text.slice(cursor, start), highlighted: false, start: cursor });
     }
-    parts.push({ text: text.slice(range.start, range.end), highlighted: true, start: range.start });
-    cursor = range.end;
+    parts.push({ text: text.slice(start, end), highlighted: true, start });
+    cursor = end;
   }
   if (cursor < text.length || parts.length === 0) {
     parts.push({ text: text.slice(cursor), highlighted: false, start: cursor });

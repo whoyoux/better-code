@@ -233,3 +233,16 @@ describe("delimited file previews", () => {
     ).toHaveLength(3000);
   });
 });
+
+it("respects a standalone sep=; first line without dropping it from the preview", () => {
+  expect(parseDelimitedPreview('"sep=;"\nItem;Qty;Price\nTea;2;2,50', ",").rows).toEqual([
+    ["sep=;"],
+    ["Item", "Qty", "Price"],
+    ["Tea", "2", "2,50"],
+  ]);
+  const detector = createCsvPreviewDetector();
+  expect(detector.push("\ufeffse")).toBeUndefined();
+  expect(detector.push("p=;")).toBeUndefined();
+  expect(detector.push("\r\nItem;Qty;Price\r\n")).toBe(";");
+  expect(parseDelimitedPreview('"sep=;",price\nTea,2', ",").rows[1]).toEqual(["Tea", "2"]);
+});

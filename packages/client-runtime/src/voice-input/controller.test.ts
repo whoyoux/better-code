@@ -255,6 +255,10 @@ describe("environment voice input", () => {
 
 describe("resolveTranscriptCommit", () => {
   it.each([
+    ["पहले", "कोड देखो", "पहले कोड देखो"],
+    ["मैं ठीक हूँ।", "आप कैसे हैं", "मैं ठीक हूँ। आप कैसे हैं"],
+    ["مرحبا", "كيف حالك", "مرحبا كيف حالك"],
+    ["كيف حالك؟", "أنا بخير", "كيف حالك؟ أنا بخير"],
     ["Hello", "world", "Hello world"],
     ["Hello", "世界", "Hello世界"],
     ["Hello", "𝟚", "Hello 𝟚"],
@@ -277,6 +281,13 @@ describe("resolveTranscriptCommit", () => {
     ["a supplementary letter", "𞤀", 2, "𞤦", "ff-Adlm", "𞤀 𞤦"],
     ["a trailing combining mark", "नमस्ते", 6, "दुनिया", "hi-IN", "नमस्ते दुनिया"],
     ["a non-ASCII word after the caret", "Änderungen", 0, "Weitere", "de_DE", "Weitere Änderungen"],
+    ["Hindi after the caret", "कोड देखो", 0, "पहले", "auto", "पहले कोड देखो"],
+    ["Hindi after a double danda", "श्लोक॥", 6, "अगला", "hi-IN", "श्लोक॥ अगला"],
+    ["Arabic after the caret", "كيف حالك", 0, "مرحبا", "auto", "مرحبا كيف حالك"],
+    ["Urdu after a full stop", "ٹھیک ہے۔", 8, "آپ کیسے ہیں", "ur-PK", "ٹھیک ہے۔ آپ کیسے ہیں"],
+    ["Urdu before a full stop", "ٹھیک ۔", 5, "تھا", "auto", "ٹھیک تھا۔"],
+    ["Urdu full stop dictated alone", "ٹھیک ہے", 7, "۔", "auto", "ٹھیک ہے۔"],
+    ["Bangla after the caret", "কোডটা", 0, "আগে", "auto", "আগে কোডটা"],
     ["an accented word after the caret in auto", "école", 0, "une", "auto", "une école"],
     ["a decomposed transcript in auto", "ouvert", 0, "ferme\u0301", "auto", "ferme\u0301 ouvert"],
     ["spaceless Japanese", "修正キャッシュ", 7, "テストも", "ja-JP", "修正キャッシュテストも"],

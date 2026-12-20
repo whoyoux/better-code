@@ -501,6 +501,8 @@ describe("provider projection", () => {
 
   it("keeps fenced context link examples literal while projecting prose references", () => {
     const link = "[example](better-context://v1/file/demo)";
+    const crlf = `\`\`\`md\r\n${link}\r\n${link}\r\n\`\`\``;
+    expect(projectComposerContextForProvider({ text: crlf, records: [] })).toBe(crlf);
     const fenced = `\`\`\`md\n${link}\n\`\`\``;
     expect(projectComposerContextForProvider({ text: fenced, records: [] })).toBe(fenced);
     const withControl = `${fenced}\n${link}`;

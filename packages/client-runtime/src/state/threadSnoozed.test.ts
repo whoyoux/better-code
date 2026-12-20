@@ -4,7 +4,7 @@ import { RunId, RuntimeRequestId } from "@better-code/contracts";
 import { ThreadId } from "@better-code/contracts";
 import { TurnId } from "@better-code/contracts";
 import type { SnoozePresetSetting } from "@better-code/contracts/settings";
-import { describe, expect, it } from "vite-plus/test";
+import { describe, expect, it, vi } from "vite-plus/test";
 
 import {
   canSnooze,
@@ -256,6 +256,18 @@ describe("threadRaisedHandWhileSnoozed", () => {
       ),
     ).toBe(true);
   });
+
+  it("keeps Tomorrow on the next calendar day across Nuuk's spring DST gap", () => {
+    vi.stubEnv("TZ", "America/Nuuk");
+    try {
+      const presets = resolveSnoozePresets(localDate(2026, 3, 27, 23, 30));
+      expect(presets.find((preset) => preset.id === "at:tomorrow:09:00")?.snoozedUntil).toBe(
+        localDate(2026, 3, 28, 9).toISOString(),
+      );
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
 });
 
 describe("canSnooze", () => {
@@ -406,7 +418,7 @@ describe("resolveSnoozePresets", () => {
   const formatTime = (date: Date) =>
     `${date.getHours()}:${String(date.getMinutes()).padStart(2, "0")}`;
   const menu = (now: Date, presets?: ReadonlyArray<SnoozePresetSetting>) =>
-    resolveSnoozePresets(now, { formatTime, ...(presets ? { presets } : {}) })
+    resolveSnoozePresets(now, { locale: "en-US", formatTime, ...(presets ? { presets } : {}) })
       .filter((preset) => preset.id !== "indefinite")
       .map((preset) => `${preset.label} ${preset.whenLabel}`);
 
@@ -433,6 +445,15 @@ describe("resolveSnoozePresets", () => {
         { kind: "after", minutes: 180 },
       ]),
     ).toEqual(["In 3 hours 23:00", "In 6 hours Thu 2:00", "Tomorrow 21:00", "Next week Mon 18:00"]);
+  });
+
+  it("shows a date for a duration a week away", () => {
+    const [preset] = resolveSnoozePresets(localDate(2026, 4, 8, 20), {
+      locale: "en-US",
+      formatTime,
+      presets: [{ kind: "after", minutes: 7 * 24 * 60 }],
+    });
+    expect(preset?.whenLabel).toBe("Apr 15 20:00");
   });
 
   it("uses the German weekday with the caller's clock format", () => {
