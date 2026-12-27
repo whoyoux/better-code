@@ -19,6 +19,15 @@ Better Code works with Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigra
 - **Every agent in one place.** Change models in the middle of a thread. Let Claude hand a task to Codex.
 - **Local only.** Everything runs on your computer. Better Code has no accounts, no cloud services, and no telemetry.
 - **Git built in.** Each thread can work in its own worktree. Review the diff, then commit, push, and open a pull request with one button.
+- **AI Factory.** Plan a bigger piece of work in a chat, then let several agents build, test, and review it while you follow along on a board.
+
+## AI Factory
+
+![AI Factory board with tasks moving from To do to Done, next to an open task with review comments](./docs/images/ai-factory.png)
+
+An orchestrator splits the work into stages and tasks. One agent builds each task and another one tests it. You choose the models, set a cost limit, and see what every task cost. The result waits on its own Git branch until you merge it.
+
+Turn on **Factory** under the message box, or ask the agent you are already talking to. See the [AI Factory guide](./docs/user/factory.md).
 
 ## Install
 
