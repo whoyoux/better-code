@@ -422,6 +422,16 @@ import {
   WorkflowRunsSubscribeInput,
 } from "./workflow.ts";
 import {
+  FactoriesSubscribeInput,
+  FactoriesUpdate,
+  FactoryActionError,
+  FactoryCommandInput,
+  FactoryModelUnavailableError,
+  FactoryNotFoundError,
+  FactorySubscribeInput,
+  FactoryViewUpdate,
+} from "./factory.ts";
+import {
   ScheduledTaskDeleteInput,
   ScheduledTaskDeleteResult,
   ScheduledTaskError,
@@ -620,6 +630,10 @@ export const WS_METHODS = {
   workflowsGetDefinition: "workflows.getDefinition",
   workflowsSaveDefinition: "workflows.saveDefinition",
   workflowsDeleteDefinition: "workflows.deleteDefinition",
+
+  factoriesSubscribe: "factories.subscribe",
+  factorySubscribe: "factory.subscribe",
+  factoryCommand: "factory.command",
 
   scheduledTasksSubscribe: "scheduledTasks.subscribe",
   scheduledTasksUpsert: "scheduledTasks.upsert",
@@ -2290,6 +2304,31 @@ const WsSubscribeServerLifecycleRpc = Rpc.make(WS_METHODS.subscribeServerLifecyc
   stream: true,
 });
 
+const WsFactoriesSubscribeRpc = Rpc.make(WS_METHODS.factoriesSubscribe, {
+  payload: FactoriesSubscribeInput,
+  success: FactoriesUpdate,
+  error: EnvironmentAuthorizationError,
+  stream: true,
+});
+
+const WsFactorySubscribeRpc = Rpc.make(WS_METHODS.factorySubscribe, {
+  payload: FactorySubscribeInput,
+  success: FactoryViewUpdate,
+  error: Schema.Union([FactoryNotFoundError, EnvironmentAuthorizationError]),
+  stream: true,
+});
+
+const WsFactoryCommandRpc = Rpc.make(WS_METHODS.factoryCommand, {
+  payload: FactoryCommandInput,
+  error: Schema.Union([
+    FactoryActionError,
+    FactoryNotFoundError,
+    FactoryModelUnavailableError,
+    ServerSettingsError,
+    EnvironmentAuthorizationError,
+  ]),
+});
+
 const WsWorkflowsSubscribeRpc = Rpc.make(WS_METHODS.workflowsSubscribe, {
   payload: WorkflowRunsSubscribeInput,
   success: WorkflowRunsUpdate,
@@ -2485,6 +2524,9 @@ export const WsRpcGroup = RpcGroup.make(
   WsWorkflowsGetDefinitionRpc,
   WsWorkflowsSaveDefinitionRpc,
   WsWorkflowsDeleteDefinitionRpc,
+  WsFactoriesSubscribeRpc,
+  WsFactorySubscribeRpc,
+  WsFactoryCommandRpc,
   WsScheduledTasksSubscribeRpc,
   WsScheduledTasksUpsertRpc,
   WsScheduledTasksSetEnabledRpc,

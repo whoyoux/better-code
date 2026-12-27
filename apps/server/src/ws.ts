@@ -127,6 +127,7 @@ import * as ThreadLaunchService from "./orchestration-v2/ThreadLaunchService.ts"
 import * as ThreadMessageIntake from "./orchestration-v2/ThreadMessageIntake.ts";
 import * as DocumentText from "./provider/DocumentText.ts";
 import * as ScheduledTasks from "./scheduledTasks/ScheduledTaskService.ts";
+import * as FactoryFeed from "./factory/FactoryFeed.ts";
 import * as Workflows from "./workflows/Workflows.ts";
 import * as WorkflowRuntime from "./workflows/WorkflowRuntime.ts";
 import * as SecretRequests from "./secrets/SecretRequests.ts";
@@ -1469,6 +1470,7 @@ export const layerWsRpc = (
       const threadViewers = yield* ThreadViewers.ThreadViewers;
       const providerSessionManager = yield* ProviderSessionManager.ProviderSessionManagerV2;
       const scheduledTasks = yield* ScheduledTasks.ScheduledTaskService;
+      const factoryFeed = yield* FactoryFeed.FactoryFeed;
       const workflows = yield* Workflows.Workflows;
       const workflowDefinitions = yield* WorkflowRuntime.WorkflowDefinitions;
       // The service's messages are built from its own attributes, so they are safe to send.
@@ -2194,8 +2196,23 @@ export const layerWsRpc = (
                 ),
             ),
           ),
-        [ORCHESTRATION_V2_WS_METHODS.launchThread]: (input) =>
-          Effect.annotateCurrentSpan({
+        [ORCHESTRATION_V2_WS_METHODS.launchThread]: ({ factory, ...launch }) => {
+          // A factory works in checkouts of its own, and its orchestrator changes no files.
+          const input =
+            factory === true ? { ...launch, workspaceStrategy: { type: "root" as const } } : launch;
+          const asOrchestrator = <A, E, R>(thread: Effect.Effect<A, E, R>) =>
+            factory !== true || input.threadId === undefined
+              ? thread
+              : factoryFeed.launch(
+                  {
+                    projectId: input.projectId,
+                    orchestratorThreadId: input.threadId,
+                    title: input.title,
+                    goal: input.initialMessage?.text.trim() || input.title,
+                  },
+                  thread,
+                );
+          return Effect.annotateCurrentSpan({
             "orchestration_v2.command_id": input.commandId,
             "orchestration_v2.project_id": input.projectId,
           }).pipe(
@@ -2245,6 +2262,7 @@ export const layerWsRpc = (
                         creationSource: input.creationSource ?? "web",
                       }),
                     ),
+                    asOrchestrator,
                     Effect.provide(intakeContext),
                   ),
                 )
@@ -2254,6 +2272,20 @@ export const layerWsRpc = (
                     projection: projectThreadProjectionForWire(result.projection),
                   })),
                   Effect.catchTags({
+                    FactoryActionError: (cause) =>
+                      new OrchestrationV2ThreadLaunchError({
+                        commandId: input.commandId,
+                        projectId: input.projectId,
+                        message: cause.message,
+                        cause,
+                      }),
+                    ServerSettingsError: (cause) =>
+                      new OrchestrationV2ThreadLaunchError({
+                        commandId: input.commandId,
+                        projectId: input.projectId,
+                        message: cause.message,
+                        cause,
+                      }),
                     AttachmentClaimError: (cause) =>
                       new OrchestrationV2ThreadLaunchError({
                         commandId: input.commandId,
@@ -2330,7 +2362,8 @@ export const layerWsRpc = (
                   }),
                 ),
             ),
-          ),
+          );
+        },
         [ORCHESTRATION_V2_WS_METHODS.subscribeShell]: (input) =>
           Stream.unwrap(subscribeOrchestrationV2Shell(input)),
         [ORCHESTRATION_V2_WS_METHODS.subscribeThread]: (input) =>
@@ -2348,6 +2381,9 @@ export const layerWsRpc = (
           ),
         [ORCHESTRATION_V2_WS_METHODS.subscribePromptSuggestion]: (input) =>
           providerSessionManager.subscribePromptSuggestion(input.threadId),
+        [WS_METHODS.factoriesSubscribe]: (_input) => factoryFeed.watchAll,
+        [WS_METHODS.factorySubscribe]: (input) => factoryFeed.watch(input.factoryId),
+        [WS_METHODS.factoryCommand]: (input) => factoryFeed.command(input.factoryId, input.command),
         [WS_METHODS.workflowsSubscribe]: (input) =>
           input.changes === true ? workflows.watch : Workflows.wholeLists(workflows.watch),
         [WS_METHODS.workflowsCounts]: (_input) => workflows.counts,

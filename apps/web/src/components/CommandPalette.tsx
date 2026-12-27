@@ -70,6 +70,7 @@ import {
   CheckIcon,
   ChevronRightIcon,
   CornerLeftUpIcon,
+  FactoryIcon,
   FileSearchIcon,
   FolderGit2Icon,
   FolderIcon,
@@ -131,6 +132,7 @@ import { useAtomCommand } from "../state/use-atom-command";
 import { useOrchestrationCommand } from "../state/use-orchestration-command";
 import { useAtomQueryRunner } from "../state/use-atom-query-runner";
 import { useScratchProject } from "../hooks/useScratchProject";
+import { useFactoryEnvironmentIds } from "./factory/factoryState";
 import { useWorkflowEnvironmentIds } from "./workflows/useWorkflowEnvironmentIds";
 import { useStartTriage } from "../hooks/useStartTriage";
 import { pickTriageEnvironment } from "../lib/triageTarget";
@@ -554,6 +556,7 @@ function OpenCommandPaletteDialog(props: {
         : null;
   const openPanelPullRequestUrl = useOpenPanelPullRequestUrl(referenceThreadRef);
   const workflowsReachable = useWorkflowEnvironmentIds().length > 0;
+  const factoryReachable = useFactoryEnvironmentIds().length > 0;
   const activeThreadServerConfig = useServerConfigs().get(
     activeThread?.environmentId ?? ("" as EnvironmentId),
   );
@@ -1740,6 +1743,20 @@ function OpenCommandPaletteDialog(props: {
   actionItems.push(changeAppearanceItem);
 
   actionItems.push(themeEditorItem);
+
+  if (factoryReachable) {
+    actionItems.push({
+      kind: "action",
+      value: "action:factory",
+      searchTerms: ["ai factory", "factories", "orchestrator", "board", "tasks", "plan", "agents"],
+      title: gt`Open AI Factory`,
+      icon: <FactoryIcon className={ITEM_ICON_CLASS} />,
+      shortcutCommand: "factory.open",
+      run: async () => {
+        await navigate({ to: "/factory" });
+      },
+    });
+  }
 
   if (workflowsReachable) {
     actionItems.push({

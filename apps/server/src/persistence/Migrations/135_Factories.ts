@@ -10,6 +10,8 @@ export default Effect.gen(function* () {
       orchestrator_thread_id TEXT NOT NULL,
       created_at TEXT NOT NULL,
       ended_at TEXT,
+      -- Set when its thread is deleted. Its agents are still stopped by what is stored.
+      deleted_at TEXT,
       payload_json TEXT NOT NULL
     )
   `;

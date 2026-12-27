@@ -23,10 +23,9 @@ import {
   resolveFactoryTaskModel,
   ThreadId,
 } from "@better-code/contracts";
-import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 
-import { commandFactory } from "./factoryTransitions.ts";
+import { factoryStartProblem } from "./factoryTransitions.ts";
 
 /** Named as `orchestrator_capabilities` names it and as the factory tools take it. */
 const Model = Schema.Struct({
@@ -151,14 +150,7 @@ export function factoryBoard(input: {
   const { easy, medium, hard, tester, reviewer } = factory.modelRules;
   const rule = (selection: ModelSelection | undefined) =>
     selection === undefined ? null : modelOf(selection);
-  const start =
-    factory.status === "planning"
-      ? commandFactory(snapshot, [{ type: "factory.start" }], {
-          actor: "user",
-          at: factory.updatedAt,
-          parallelLimit: factory.maxParallelTasks,
-        })
-      : undefined;
+  const startProblem = factoryStartProblem(snapshot);
 
   const taskOf = (task: FactoryTask) => {
     const attempts = snapshot.attempts.filter(({ taskNumber }) => taskNumber === task.number);
@@ -213,9 +205,7 @@ export function factoryBoard(input: {
     goal: factory.goal,
     status: factory.status,
     problem: factory.problem,
-    ...(start !== undefined && Result.isFailure(start)
-      ? { cannotStart: start.failure.message }
-      : {}),
+    ...(startProblem === null ? {} : { cannotStart: startProblem.message }),
     autonomy: factory.autonomy,
     reviewMode: factory.reviewMode,
     maxParallelTasks: factory.maxParallelTasks,

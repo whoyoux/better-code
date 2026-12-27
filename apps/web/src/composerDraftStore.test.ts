@@ -3022,6 +3022,21 @@ describe("composerDraftStore checkout pull request", () => {
     expect(store().getDraftSession(draftId)?.worktreeRepositories).toBeUndefined();
   });
 
+  it("keeps a draft a factory until it is turned off, also after a restart", () => {
+    const saved = () =>
+      partializeComposerDraftStoreState(store()).draftThreadsByThreadKey[draftId]?.factory;
+    store().setProjectDraftThreadId(projectRef, draftId, { threadId });
+    expect(saved()).toBeUndefined();
+
+    store().setDraftThreadContext(draftId, { factory: true });
+    store().setDraftThreadContext(draftId, { envMode: "worktree" });
+    expect(saved()).toBe(true);
+
+    store().setDraftThreadContext(draftId, { factory: false });
+    expect(store().getDraftSession(draftId)).not.toHaveProperty("factory");
+    expect(saved()).toBeUndefined();
+  });
+
   it("persists the pull request and still restores drafts saved without one", async () => {
     vi.useFakeTimers();
     try {

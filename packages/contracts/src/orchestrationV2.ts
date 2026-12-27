@@ -4224,6 +4224,8 @@ export const OrchestrationV2ThreadLaunchInput = Schema.Struct({
       attachments: Schema.Array(ChatAttachment),
     }),
   ),
+  /** The new thread plans and runs a factory, with its first message as the goal. */
+  factory: Schema.optional(Schema.Boolean),
 });
 export type OrchestrationV2ThreadLaunchInput = typeof OrchestrationV2ThreadLaunchInput.Type;
 

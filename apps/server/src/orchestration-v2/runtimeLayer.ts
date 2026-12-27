@@ -69,6 +69,7 @@ import * as FeedbackStore from "../feedback/FeedbackStore.ts";
 import * as FactoryCheckouts from "../factory/FactoryCheckouts.ts";
 import * as FactoryRequestReactor from "../factory/FactoryRequestReactor.ts";
 import * as FactoryRunner from "../factory/FactoryRunner.ts";
+import * as FactoryFeed from "../factory/FactoryFeed.ts";
 import * as FactoryService from "../factory/FactoryService.ts";
 import * as FactoryStore from "../factory/FactoryStore.ts";
 import * as FactoryUsage from "../factory/FactoryUsage.ts";
@@ -350,6 +351,7 @@ const layerFactoryProvided = Layer.effectDiscard(
 ).pipe(
   Layer.provide(Layer.merge(FactoryRunner.layer, FactoryRequestReactor.layer)),
   Layer.provide(Layer.merge(FactoryCheckouts.layer, WorkflowAgentThreads.layer)),
+  Layer.merge(FactoryFeed.layer),
   Layer.provideMerge(Layer.merge(layerFactoryServiceProvided, layerFactoryUsageProvided)),
   Layer.provide(
     Layer.mergeAll(

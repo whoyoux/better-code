@@ -5,6 +5,7 @@ import { asLaunchingThread } from "@better-code/client-runtime/state/thread-inbo
 import { ThreadHoverCard, ThreadHoverCardTrigger } from "../ThreadHoverCard";
 import { ThreadTerminalStatusButton } from "../ThreadStatusIndicators";
 import { discardComposerDraft } from "../../lib/discardComposerDraft";
+import { useThreadFactory } from "../factory/factoryState";
 import { formatWorktreePathForDisplay } from "../../worktreeCleanup";
 import { contextMenuSourceOf } from "../../contextMenuSource";
 import { requestCustomSnooze } from "../customSnoozeDialogStore";
@@ -104,6 +105,7 @@ import {
   resolveSidebarRowAccessibility,
   type SidebarDropVerb,
   resolveSidebarRowStatus,
+  sidebarFactoryStatus,
   resolveThreadLastVisitedAt,
   shouldRecedeSidebarThread,
   resolveWorkingStartedAt,
@@ -914,68 +916,84 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
     wokeAtDate !== null &&
     (lastVisitedDate === null || lastVisitedDate < wokeAtDate) &&
     thread.settledOverride !== "settled";
-  const shouldRecede = shouldRecedeSidebarThread({
-    status,
-    isUnread,
-    isWoke,
-    isActive: props.isActive,
-    isSelected,
-  });
+  const factory = useThreadFactory(threadRef);
+  const factoryStatus = sidebarFactoryStatus(factory, status);
+  const shouldRecede =
+    factoryStatus === null &&
+    shouldRecedeSidebarThread({
+      status,
+      isUnread,
+      isWoke,
+      isActive: props.isActive,
+      isSelected,
+    });
   const runStatus =
-    status === "preparing" || status === "working"
-      ? {
-          label:
-            status === "preparing"
-              ? gt`Setting up`
-              : thread.goal?.status === "active"
-                ? gt({ context: "thread status: working on a goal" })`Goal`
-                : gt({ context: "thread status" })`Working`,
-          icon: "working" as const,
-          className: "text-info-foreground",
-        }
-      : status === "waiting"
+    factoryStatus !== null && factory !== null
+      ? factoryStatus === "waiting"
         ? {
-            label: gt({ context: "thread status" })`Waiting`,
-            icon: "waiting" as const,
-            className: "text-muted-foreground",
+            label: gt({ context: "thread status: an AI Factory needs the user" })`Your turn`,
+            icon: "approval" as const,
+            className: "text-warning-foreground",
           }
-        : status === "approval"
+        : {
+            label: `${factory.doneTasks}/${factory.totalTasks}`,
+            icon: "working" as const,
+            className: "text-info-foreground",
+          }
+      : status === "preparing" || status === "working"
+        ? {
+            label:
+              status === "preparing"
+                ? gt`Setting up`
+                : thread.goal?.status === "active"
+                  ? gt({ context: "thread status: working on a goal" })`Goal`
+                  : gt({ context: "thread status" })`Working`,
+            icon: "working" as const,
+            className: "text-info-foreground",
+          }
+        : status === "waiting"
           ? {
-              label: gt({ context: "thread status: needs approval" })`Approval`,
-              icon: "approval" as const,
-              className: "text-warning-foreground",
+              label: gt({ context: "thread status" })`Waiting`,
+              icon: "waiting" as const,
+              className: "text-muted-foreground",
             }
-          : status === "input"
+          : status === "approval"
             ? {
-                label: gt({ context: "thread status: needs user input" })`Input`,
-                icon: "input" as const,
-                className: "text-indigo-600 dark:text-indigo-300",
+                label: gt({ context: "thread status: needs approval" })`Approval`,
+                icon: "approval" as const,
+                className: "text-warning-foreground",
               }
-            : status === "limited"
+            : status === "input"
               ? {
-                  label: gt({ context: "thread status: usage limited" })`Limited`,
-                  icon: "failed" as const,
-                  className: "text-warning-foreground",
+                  label: gt({ context: "thread status: needs user input" })`Input`,
+                  icon: "input" as const,
+                  className: "text-indigo-600 dark:text-indigo-300",
                 }
-              : status === "failed"
+              : status === "limited"
                 ? {
-                    label: gt({ context: "thread status" })`Failed`,
+                    label: gt({ context: "thread status: usage limited" })`Limited`,
                     icon: "failed" as const,
-                    className: "text-error-foreground",
+                    className: "text-warning-foreground",
                   }
-                : isWoke
+                : status === "failed"
                   ? {
-                      label: gt({ context: "thread status: woke from snooze" })`Woke`,
-                      icon: "woke" as const,
-                      className: "text-warning-foreground",
+                      label: gt({ context: "thread status" })`Failed`,
+                      icon: "failed" as const,
+                      className: "text-error-foreground",
                     }
-                  : isUnread
+                  : isWoke
                     ? {
-                        label: gt({ context: "thread status" })`Done`,
-                        icon: "done" as const,
-                        className: "text-success-foreground",
+                        label: gt({ context: "thread status: woke from snooze" })`Woke`,
+                        icon: "woke" as const,
+                        className: "text-warning-foreground",
                       }
-                    : null;
+                    : isUnread
+                      ? {
+                          label: gt({ context: "thread status" })`Done`,
+                          icon: "done" as const,
+                          className: "text-success-foreground",
+                        }
+                      : null;
   const topStatus =
     status === "connecting" || status === "reconnecting" || status === "offline"
       ? {

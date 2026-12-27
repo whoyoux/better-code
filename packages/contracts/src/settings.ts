@@ -1440,8 +1440,8 @@ const WorkflowSkippedRunsKept = Schema.Int.check(
   Schema.isBetween({ minimum: 0, maximum: MAX_WORKFLOW_SKIPPED_RUNS_KEPT }),
 );
 
-const DEFAULT_FACTORY_MAX_PARALLEL_TASKS = 4;
-const MAX_FACTORY_MAX_PARALLEL_TASKS = 16;
+export const DEFAULT_FACTORY_MAX_PARALLEL_TASKS = 4;
+export const MAX_FACTORY_MAX_PARALLEL_TASKS = 16;
 const FactoryMaxParallelTasks = Schema.Int.check(
   Schema.isBetween({ minimum: 1, maximum: MAX_FACTORY_MAX_PARALLEL_TASKS }),
 );

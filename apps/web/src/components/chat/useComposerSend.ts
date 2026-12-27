@@ -242,6 +242,8 @@ interface ComposerSendInput {
   readonly phase: SessionPhase;
   readonly runtimeMode: RuntimeMode;
   readonly sendEnvMode: DraftThreadEnvMode;
+  /** The new thread runs an AI Factory. */
+  readonly startsFactory: boolean;
   /** Tracked repositories a new worktree takes; undefined leaves the choice to the server. */
   readonly worktreeRepositories: ReadonlyArray<{ readonly path: string }> | undefined;
   readonly startFromOrigin: boolean;
@@ -346,6 +348,7 @@ export function useComposerSend(input: ComposerSendInput) {
     phase,
     runtimeMode,
     sendEnvMode,
+    startsFactory,
     worktreeRepositories,
     startFromOrigin,
     localCheckoutBranchMismatch,
@@ -1615,8 +1618,12 @@ export function useComposerSend(input: ComposerSendInput) {
                       modelSelection: threadCreateModelSelection,
                       runtimeMode,
                       interactionMode: DEFAULT_INTERACTION_MODE,
-                      branch: activeThreadBranch,
-                      worktreePath: activeThread.worktreePath,
+                      ...(startsFactory
+                        ? { branch: null, worktreePath: null, factory: true as const }
+                        : {
+                            branch: activeThreadBranch,
+                            worktreePath: activeThread.worktreePath,
+                          }),
                       createdAt: activeThread.createdAt,
                       ...(sendGroup ? { group: sendGroup } : {}),
                     },

@@ -12,6 +12,8 @@ import ChatView from "./ChatView";
 import { PoppedOutThreadState } from "./ThreadPopoutHost";
 import { WorkspacePageHeader } from "./WorkspacePageHeader";
 import { BackgroundThreadContext, HiddenThreadContext } from "./chat/backgroundThread";
+import { FactoryScreen } from "./factory/FactoryScreen";
+import { useThreadFactory } from "./factory/factoryState";
 import { Button } from "./ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "./ui/empty";
 import { SidebarInset } from "./ui/sidebar";
@@ -98,6 +100,7 @@ export function ThreadRouteView({
   );
   const serverThreadRef = target.kind === "server" ? target.threadRef : null;
   const serverThreadShell = useQuietThreadShell(serverThreadRef);
+  const factory = useThreadFactory(serverThreadRef);
   // One view per thread: its own window has the chat, so this one offers the way back.
   const poppedOut = useThreadPopout(serverThreadRef) !== undefined;
   const shellStatus = useEnvironmentShellStatus(serverThreadRef?.environmentId ?? null);
@@ -261,6 +264,11 @@ export function ThreadRouteView({
         <PoppedOutThreadState threadRef={target.threadRef} />
       </>
     );
+  } else if (
+    factory !== null &&
+    (renderState === "ready" || (renderState === "loading" && serverThreadShell !== null))
+  ) {
+    view = <FactoryScreen key={factory.id} threadRef={target.threadRef} summary={factory} />;
   } else if (renderState === "ready" || (renderState === "loading" && serverThreadShell !== null)) {
     view = (
       <ChatView

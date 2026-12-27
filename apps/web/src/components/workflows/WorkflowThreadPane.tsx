@@ -27,17 +27,20 @@ function useOpenThreadPage(): (
  * An agent step's thread beside its run: the same chat as anywhere, composer included, so a
  * person can read what the agent did and talk to it without leaving the run.
  */
-export default function WorkflowThreadPane({ threadRef }: { readonly threadRef: ScopedThreadRef }) {
-  return <ConnectedWorkflowThreadPane threadRef={threadRef} />;
-}
-
-function ConnectedWorkflowThreadPane({ threadRef }: { readonly threadRef: ScopedThreadRef }) {
+export default function WorkflowThreadPane({
+  threadRef,
+  onOpenFull,
+}: {
+  readonly threadRef: ScopedThreadRef;
+  /** Shows the full thread view some other way than by going to the thread's page. */
+  readonly onOpenFull?: () => void;
+}) {
   const gt = useGT();
   const openThreadPage = useOpenThreadPage();
   const shell = useQuietThreadShell(threadRef);
   const snapshotLoaded = useEnvironmentShellHasSnapshot(threadRef.environmentId);
   const poppedOut = useThreadPopout(threadRef) !== undefined;
-  const openFull = () => openThreadPage(threadRef);
+  const openFull = onOpenFull ?? (() => openThreadPage(threadRef));
   // The diff panel and the terminal drawer belong to the full thread view, so both lead there.
   const panel: SideChatParentPanel = {
     hostRef: threadRef,

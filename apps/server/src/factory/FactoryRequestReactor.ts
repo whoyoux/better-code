@@ -9,6 +9,7 @@ import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import type * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
@@ -17,7 +18,7 @@ import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
 import { forkParked } from "../serverActivation.ts";
 import * as FactoryService from "./FactoryService.ts";
 
-/** Shows on the board what the factory's agents wait for. */
+/** Shows on the board what the factory's agents wait for, and ends a factory with its thread. */
 export class FactoryRequestReactor extends Context.Service<
   FactoryRequestReactor,
   {
@@ -65,8 +66,13 @@ const make = Effect.gen(function* () {
     Effect.logWarning("Could not show what a factory agent waits for", { cause }),
   );
 
-  // Runs for every domain event; all but requests return before any work.
+  // Runs for every domain event; all but these two return before any work.
   const handle: FactoryRequestReactor["Service"]["handle"] = Effect.fnUntraced(function* (event) {
+    if (event.type === "thread.deleted") {
+      const factory = yield* factories.forThread(event.threadId);
+      if (Option.isSome(factory)) yield* factories.remove(factory.value.id);
+      return;
+    }
     if (event.type !== "runtime-request.updated") return;
     const thread = yield* projections.getThread(event.threadId);
     if (thread.factory !== undefined) {

@@ -39,6 +39,7 @@ import {
   resolveSidebarFolderDot,
   sidebarFolderExpansionKeys,
   withoutRemovedCheckout,
+  sidebarFactoryStatus,
 } from "./Sidebar.logic";
 import { scopeThreadRef, scopedThreadKey } from "@better-code/client-runtime/environment";
 import {
@@ -1880,5 +1881,18 @@ describe("filterSidebarProjectScopeItems", () => {
 
     expect(filter("")).toEqual([ADD_PROJECT_SCOPE_ITEM_VALUE, "all", "p1"]);
     expect(filter("project")).toEqual(["p1"]);
+  });
+});
+
+describe("sidebarFactoryStatus", () => {
+  it("puts the thread's own request first, then what the factory waits for", () => {
+    const running = { status: "running", waiting: 0 } as const;
+    const waiting = { status: "running", waiting: 2 } as const;
+
+    expect(sidebarFactoryStatus(null, "working")).toBeNull();
+    expect(sidebarFactoryStatus(waiting, "approval")).toBeNull();
+    expect(sidebarFactoryStatus(waiting, "working")).toBe("waiting");
+    expect(sidebarFactoryStatus(running, "ready")).toBe("running");
+    expect(sidebarFactoryStatus({ status: "completed", waiting: 0 }, "ready")).toBeNull();
   });
 });

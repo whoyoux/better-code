@@ -613,6 +613,22 @@ export const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("beta workflow durable runs automation steps schedule webhook folder")],
   },
   {
+    id: "factory-beta",
+    title: msg("AI Factory"),
+    to: "/settings/labs",
+    scope: "environment",
+    searchTerms: [msg("beta factory orchestrator board plan stages tasks agents test review")],
+  },
+  {
+    id: "factory-parallel-tasks",
+    title: msg("Tasks at the same time"),
+    to: "/settings/labs",
+    // Shown only while the factory is on, so search lands on the switch that turns it on.
+    targetId: "factory-beta",
+    scope: "environment",
+    searchTerms: [msg("factory parallel tasks agents limit concurrency")],
+  },
+  {
     id: "workflow-skipped-runs",
     title: msg("Skipped runs kept"),
     to: "/settings/labs",

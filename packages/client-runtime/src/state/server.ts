@@ -17,7 +17,11 @@ import {
   type ServerLifecycleStreamReadyEvent,
   type ServerProviderWorkspaceSnapshot,
   ServerSelfUpdateError,
+  applyFactoriesUpdate,
+  applyFactoryViewUpdate,
   applyWorkflowRunsUpdate,
+  type FactorySummary,
+  type FactoryView,
   type ServerSelfUpdateProgressEvent,
   type ServerSelfUpdateResult,
   resolveProviderInstanceEnabled,
@@ -1521,6 +1525,32 @@ export function createServerEnvironmentAtoms<R, E>(
         ),
       ),
   });
+  const factoriesLive = createEnvironmentSubscriptionAtomFamily(runtime, {
+    label: "environment-data:server:factories:live",
+    subscribe: (input: EnvironmentRpcInput<typeof WS_METHODS.factoriesSubscribe>) =>
+      subscribe(WS_METHODS.factoriesSubscribe, input).pipe(
+        Stream.mapAccum(
+          (): ReadonlyArray<FactorySummary> => [],
+          (held, update) => {
+            const next = applyFactoriesUpdate(held, update);
+            return [next, [next]] as const;
+          },
+        ),
+      ),
+  });
+  const factoryLive = createEnvironmentSubscriptionAtomFamily(runtime, {
+    label: "environment-data:server:factory:live",
+    subscribe: (input: EnvironmentRpcInput<typeof WS_METHODS.factorySubscribe>) =>
+      subscribe(WS_METHODS.factorySubscribe, input).pipe(
+        Stream.mapAccum(
+          (): FactoryView | undefined => undefined,
+          (held, update) => {
+            const next = applyFactoryViewUpdate(held, update);
+            return [next, [next]] as const;
+          },
+        ),
+      ),
+  });
   const liveWorkflowSnapshot = (environmentId: EnvironmentId) => {
     const live = workflowsLive({ environmentId, input: {} });
     return (get: Atom.AtomContext) => Option.getOrUndefined(AsyncResult.value(get(live)));
@@ -1735,6 +1765,8 @@ export function createServerEnvironmentAtoms<R, E>(
       refreshIntervalMs: 5_000,
       idleTtlMs: 0,
     }),
+    factoriesLive,
+    factoryLive,
     workflowsLive,
     workflowsLiveAcross,
     workflowRun: createEnvironmentRpcQueryAtomFamily(runtime, {
@@ -2084,6 +2116,15 @@ export function createServerEnvironmentAtoms<R, E>(
       label: "environment-data:server:workflows:cancel",
       tag: WS_METHODS.workflowsCancel,
       concurrency: workflowRunConcurrency,
+    }),
+    // One after another, so an edit never overtakes the one before it.
+    factoryCommand: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:factory:command",
+      tag: WS_METHODS.factoryCommand,
+      concurrency: {
+        mode: "serial",
+        key: ({ environmentId, input }) => JSON.stringify([environmentId, input.factoryId]),
+      },
     }),
     // Saves and deletes of one file go one after another: each carries its own text.
     saveWorkflowDefinition: createEnvironmentRpcCommand(runtime, {

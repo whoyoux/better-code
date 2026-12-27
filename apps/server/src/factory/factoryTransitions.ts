@@ -1144,3 +1144,15 @@ export const commandFactory = finish(
   }),
 );
 export const reportFactory = finish(applyReport);
+
+/** Why the user could not start the plan as it is. Null once it has started. */
+export function factoryStartProblem(snapshot: FactorySnapshot): FactoryActionError | null {
+  const { factory } = snapshot;
+  if (factory.status !== "planning") return null;
+  const started = commandFactory(snapshot, [{ type: "factory.start" }], {
+    actor: "user",
+    at: factory.updatedAt,
+    parallelLimit: factory.maxParallelTasks,
+  });
+  return Result.isFailure(started) ? started.failure : null;
+}

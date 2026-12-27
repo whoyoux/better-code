@@ -46,6 +46,8 @@ export class FactoryStore extends Context.Service<
   FactoryStore,
   {
     readonly get: (factoryId: FactoryId) => Effect.Effect<Option.Option<FactorySnapshot>>;
+    /** Every factory that was not removed. */
+    readonly all: Effect.Effect<ReadonlyArray<Factory>>;
     /** Newest first. */
     readonly list: (projectId: ProjectId) => Effect.Effect<ReadonlyArray<Factory>>;
     /** The factory a thread orchestrates or, once that has ended, the last one it did. */
@@ -54,6 +56,9 @@ export class FactoryStore extends Context.Service<
     readonly open: Effect.Effect<ReadonlyArray<Factory>>;
     /** Open factories, and those that ended after `since`. */
     readonly openSince: (since: string) => Effect.Effect<ReadonlyArray<Factory>>;
+    /** Leaves it out of every list. `get` still finds it. */
+    readonly remove: (factoryId: FactoryId, at: string) => Effect.Effect<void>;
+    readonly isRemoved: (factoryId: FactoryId) => Effect.Effect<boolean>;
     readonly events: (factoryId: FactoryId) => Effect.Effect<ReadonlyArray<FactoryEvent>>;
     /** Writes what differs from `previous`, which must be what is stored. */
     readonly save: (
@@ -114,7 +119,7 @@ const make = Effect.gen(function* () {
     return yield* factories.decodeAll(
       yield* sql<PayloadRow>`
         SELECT payload_json FROM factories
-        WHERE project_id = ${projectId} ORDER BY created_at DESC, rowid DESC
+        WHERE project_id = ${projectId} AND deleted_at IS NULL ORDER BY created_at DESC, rowid DESC
       `,
     );
   }, Effect.orDie);
@@ -123,7 +128,7 @@ const make = Effect.gen(function* () {
     const [factory] = yield* factories.decodeAll(
       yield* sql<PayloadRow>`
         SELECT payload_json FROM factories
-        WHERE orchestrator_thread_id = ${threadId}
+        WHERE orchestrator_thread_id = ${threadId} AND deleted_at IS NULL
         ORDER BY ended_at IS NULL DESC, created_at DESC, rowid DESC LIMIT 1
       `,
     );
@@ -133,6 +138,23 @@ const make = Effect.gen(function* () {
   const open = sql<PayloadRow>`
     SELECT payload_json FROM factories WHERE ended_at IS NULL ORDER BY created_at
   `.pipe(Effect.flatMap(factories.decodeAll), Effect.orDie, Effect.withSpan("FactoryStore.open"));
+
+  const all = sql<PayloadRow>`SELECT payload_json FROM factories WHERE deleted_at IS NULL`.pipe(
+    Effect.flatMap(factories.decodeAll),
+    Effect.orDie,
+    Effect.withSpan("FactoryStore.all"),
+  );
+
+  const remove = Effect.fn("FactoryStore.remove")(function* (factoryId: FactoryId, at: string) {
+    yield* sql`UPDATE factories SET deleted_at = ${at} WHERE factory_id = ${factoryId}`;
+  }, Effect.orDie);
+
+  const isRemoved = Effect.fn("FactoryStore.isRemoved")(function* (factoryId: FactoryId) {
+    const rows = yield* sql`
+      SELECT 1 FROM factories WHERE factory_id = ${factoryId} AND deleted_at IS NOT NULL
+    `;
+    return rows.length > 0;
+  }, Effect.orDie);
 
   const openSince = Effect.fn("FactoryStore.openSince")(function* (since: string) {
     return yield* factories.decodeAll(
@@ -243,7 +265,10 @@ const make = Effect.gen(function* () {
 
   return FactoryStore.of({
     get,
+    all,
     list,
+    remove,
+    isRemoved,
     forThread,
     open,
     openSince,

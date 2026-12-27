@@ -1,5 +1,7 @@
 import {
+  DEFAULT_FACTORY_MAX_PARALLEL_TASKS,
   DEFAULT_WORKFLOW_SKIPPED_RUNS_KEPT,
+  MAX_FACTORY_MAX_PARALLEL_TASKS,
   MAX_WORKFLOW_SKIPPED_RUNS_KEPT,
 } from "@better-code/contracts";
 import { useGT } from "gt-react";
@@ -33,6 +35,8 @@ export function LabsSettingsPanel() {
         <BoringSidebarRow />
         <ThreadGroupsRow />
         {threadPopoutsSupported ? <ThreadPopoutWindowsRow /> : null}
+        <FactoryRow />
+        <FactoryParallelTasksRow />
         <WorkflowsRow />
         <WorkflowSkippedRunsRow />
         <PromptSuggestionsRow />
@@ -133,6 +137,79 @@ function ThreadPopoutWindowsRow() {
           onCheckedChange={(checked) => updateSettings({ threadPopoutWindowsEnabled: checked })}
           aria-label={gt`Thread pop-out windows`}
         />
+      }
+    />
+  );
+}
+
+function FactoryRow() {
+  const searchableSetting = useSearchableSetting();
+  const settings = useScopedSettings();
+  const updateSettings = useUpdateScopedSettings();
+  const gt = useGT();
+  return (
+    <SettingsRow
+      serverScoped
+      {...searchableSetting("factory-beta")}
+      settingKeys={["factoryEnabled"]}
+      description={gt`Turn on Factory under the message box of a new thread, and an orchestrator plans the work in stages and tasks. After you approve the plan, agents build, test and review each task on a board. Needs a Git project.`}
+      control={
+        <ScopedSwitch
+          settingKeys={["factoryEnabled"]}
+          checked={settings.factoryEnabled}
+          onCheckedChange={(checked) => updateSettings({ factoryEnabled: Boolean(checked) })}
+          aria-label={gt`AI Factory`}
+        />
+      }
+    />
+  );
+}
+
+function FactoryParallelTasksRow() {
+  const searchableSetting = useSearchableSetting();
+  const settings = useScopedSettings();
+  const updateSettings = useUpdateScopedSettings();
+  const mixed = useScopedSettingsMixed(["factoryMaxParallelTasks"]);
+  const gt = useGT();
+  if (!settings.factoryEnabled) return null;
+  const limit = settings.factoryMaxParallelTasks;
+  return (
+    <SettingsRow
+      serverScoped
+      {...searchableSetting("factory-parallel-tasks")}
+      settingKeys={["factoryMaxParallelTasks"]}
+      description={gt`The most tasks one factory works on at once. More finish sooner, and use your plan faster.`}
+      resetAction={
+        mixed || limit !== DEFAULT_FACTORY_MAX_PARALLEL_TASKS ? (
+          <SettingResetButton
+            ariaLabel={gt`Reset tasks at the same time to default`}
+            onClick={() =>
+              updateSettings({ factoryMaxParallelTasks: DEFAULT_FACTORY_MAX_PARALLEL_TASKS })
+            }
+          />
+        ) : null
+      }
+      control={
+        <div className="w-24">
+          <NumberField
+            value={mixed ? null : limit}
+            min={1}
+            max={MAX_FACTORY_MAX_PARALLEL_TASKS}
+            size="sm"
+            onValueCommitted={(value) => {
+              if (value === null || !Number.isInteger(value) || (!mixed && value === limit)) return;
+              updateSettings({ factoryMaxParallelTasks: value });
+            }}
+          >
+            <NumberFieldGroup>
+              <NumberFieldInput
+                aria-label={gt`Tasks at the same time`}
+                placeholder={mixed ? gt`Mixed` : undefined}
+                onKeyDown={commitNumberFieldOnEnter}
+              />
+            </NumberFieldGroup>
+          </NumberField>
+        </div>
       }
     />
   );

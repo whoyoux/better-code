@@ -29,6 +29,7 @@ import {
 import {
   type ContextMenuItem,
   type EnvironmentId,
+  type FactorySummary,
   type ProjectId,
   type ResolvedKeybindingsConfig,
   type ScopedProjectRef,
@@ -1163,6 +1164,16 @@ type SidebarThreadStatusInput = Pick<
 > & {
   readonly pendingBackgroundTasks?: SidebarThreadSummary["pendingBackgroundTasks"];
 };
+
+/** What a factory adds to its thread's row. A thread that asks something itself says so instead. */
+export function sidebarFactoryStatus(
+  factory: Pick<FactorySummary, "status" | "waiting"> | null,
+  threadStatus: SidebarThreadStatus,
+): "waiting" | "running" | null {
+  if (factory === null || threadStatus === "approval" || threadStatus === "input") return null;
+  if (factory.waiting > 0) return "waiting";
+  return factory.status === "running" ? "running" : null;
+}
 
 export function resolveSidebarThreadStatus(thread: SidebarThreadStatusInput): SidebarThreadStatus {
   if (thread.hasPendingApprovals || thread.pendingSubagentRequest === "approval") {

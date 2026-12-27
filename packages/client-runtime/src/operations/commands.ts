@@ -195,6 +195,8 @@ interface StartThreadBootstrap {
     readonly createdAt: string;
     /** The group the new thread starts in. */
     readonly group?: ThreadGroup;
+    /** The thread runs an AI Factory. */
+    readonly factory?: true;
   };
   readonly prepareWorktree?: {
     readonly requireWorktree?: boolean;
@@ -862,6 +864,7 @@ export const startThreadTurn = Effect.fn("EnvironmentCommands.startThreadTurn")(
       interactionMode: input.interactionMode,
       workspaceStrategy,
       ...(bootstrap?.group === undefined ? {} : { group: bootstrap.group }),
+      ...(bootstrap?.factory === true ? { factory: true } : {}),
       initialMessage: {
         messageId: input.message.messageId,
         text: input.message.text,

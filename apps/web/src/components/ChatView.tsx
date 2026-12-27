@@ -429,6 +429,7 @@ import { useOrchestrationCommand } from "../state/use-orchestration-command";
 import { useAtomQueryRunner } from "../state/use-atom-query-runner";
 import { observeResize } from "~/lib/observeResize";
 import { ThreadVisitWatermark } from "./chat/ThreadVisitWatermark";
+import { ComposerFactoryToggle } from "./factory/ComposerFactoryToggle";
 import { ChatTerminalDrawers } from "./chat/ChatTerminalDrawers";
 import { RightPanelTerminalReconciler } from "./PersistentThreadTerminals";
 import { ChatRightPanel } from "./chat/ChatRightPanel";
@@ -2555,8 +2556,16 @@ export default function ChatView(props: ChatViewProps) {
     tracksGitRepositories: worktreeRepositoryChoices.tracksGitRepositories,
   });
   const rememberedWorktreeRepositories = useRememberedWorktreeRepositories(activeProject ?? null);
+  const canStartFactory =
+    settings.factoryEnabled &&
+    isLocalDraftThread &&
+    isGitRepo &&
+    !activeProjectIsScratch &&
+    multipleModelSelections === null;
+  const startsFactory = canStartFactory && draftThread?.factory === true;
   const sendEnvMode = resolveSendEnvMode({
-    requestedEnvMode: envMode,
+    // A factory makes its own worktrees from what the project has checked out.
+    requestedEnvMode: startsFactory ? "local" : envMode,
     isGitRepo,
     tracksGitRepositories: worktreeRepositoryChoices.tracksGitRepositories,
   });
@@ -3318,6 +3327,9 @@ export default function ChatView(props: ChatViewProps) {
     scrollToEnd,
     setThreadError,
   });
+  const onFactoryChangeStable = useStableCallback((factory: boolean) =>
+    setDraftThreadContext(composerDraftTarget, { factory }),
+  );
   const { onSend, captureDetachedSend } = useComposerSend({
     environmentId,
     workspaceMissing: missingWorkspace !== null,
@@ -3339,6 +3351,7 @@ export default function ChatView(props: ChatViewProps) {
     phase,
     runtimeMode,
     sendEnvMode,
+    startsFactory,
     worktreeRepositories,
     startFromOrigin,
     localCheckoutBranchMismatch,
@@ -3762,8 +3775,8 @@ export default function ChatView(props: ChatViewProps) {
     projectId: activeThread.projectId,
     worktreePath: activeThread.worktreePath,
     isServerThread,
-    showGitControls: workspaceModesOffered,
-    showBranchControls: isGitRepo,
+    showGitControls: workspaceModesOffered && !startsFactory,
+    showBranchControls: isGitRepo && !startsFactory,
     ...(routeKind === "draft" && draftId ? { draftId } : {}),
     onEnvModeChange: onEnvModeChangeStable,
     startFromOrigin,
@@ -4334,21 +4347,29 @@ export default function ChatView(props: ChatViewProps) {
                                     ? {}
                                     : {
                                         trailing: (
-                                          <ComposerContextPermissions
-                                            environmentId={environmentId}
-                                            runtimeMode={runtimeMode}
-                                            supportedRuntimeModes={draftSupportedRuntimeModes(
-                                              activeProviderStatus?.supportedRuntimeModes,
-                                              multipleModelSelections,
-                                              providerStatuses,
-                                            )}
-                                            instanceId={draftRuntimeModeLimitsInstance(
-                                              activeProviderStatus?.instanceId,
-                                              multipleModelSelections,
-                                            )}
-                                            cwd={gitCwd}
-                                            onRuntimeModeChange={handleRuntimeModeChangeStable}
-                                          />
+                                          <>
+                                            {canStartFactory ? (
+                                              <ComposerFactoryToggle
+                                                pressed={startsFactory}
+                                                onPressedChange={onFactoryChangeStable}
+                                              />
+                                            ) : null}
+                                            <ComposerContextPermissions
+                                              environmentId={environmentId}
+                                              runtimeMode={runtimeMode}
+                                              supportedRuntimeModes={draftSupportedRuntimeModes(
+                                                activeProviderStatus?.supportedRuntimeModes,
+                                                multipleModelSelections,
+                                                providerStatuses,
+                                              )}
+                                              instanceId={draftRuntimeModeLimitsInstance(
+                                                activeProviderStatus?.instanceId,
+                                                multipleModelSelections,
+                                              )}
+                                              cwd={gitCwd}
+                                              onRuntimeModeChange={handleRuntimeModeChangeStable}
+                                            />
+                                          </>
                                         ),
                                       })}
                                 />

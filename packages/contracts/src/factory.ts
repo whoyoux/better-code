@@ -315,14 +315,15 @@ export const FactoryThreadUsage = Schema.Struct({
 });
 export type FactoryThreadUsage = typeof FactoryThreadUsage.Type;
 
-export interface FactoryCost {
+export const FactoryCost = Schema.Struct({
   /** One amount per currency. */
-  readonly amounts: ReadonlyArray<{ readonly currency: string; readonly amount: number }>;
+  amounts: Schema.Array(Schema.Struct({ currency: Schema.String, amount: Schema.Number })),
   /** Some usage has no price or no record, so the amounts are the least it cost. */
-  readonly atLeast: boolean;
+  atLeast: Schema.Boolean,
   /** Some of it was worked out from a price list instead of being reported by the provider. */
-  readonly approximate: boolean;
-}
+  approximate: Schema.Boolean,
+});
+export type FactoryCost = typeof FactoryCost.Type;
 
 /** The only place factory costs are added up, for the total and for any part of it. */
 export function factoryCost(
@@ -595,3 +596,213 @@ export function resolveFactoryCheckerModel(
 ): ModelSelection | null {
   return factory.modelRules[role] ?? factory.checkerPicks[role] ?? null;
 }
+
+export class FactoryModelUnavailableError extends Schema.TaggedError<FactoryModelUnavailableError>()(
+  "FactoryModelUnavailableError",
+  { model: Schema.String },
+) {
+  override get message(): string {
+    return `${this.model} cannot be used in this project right now.`;
+  }
+}
+
+/** Something only the user can move on. */
+export type FactoryWaiting =
+  | { readonly kind: "plan" }
+  | { readonly kind: "stage_approval"; readonly stageNumber: number }
+  | { readonly kind: "problem"; readonly detail: string }
+  | {
+      readonly kind: "request";
+      readonly request: FactoryRequest;
+      readonly stageNumber: number | null;
+      readonly taskNumber: number | null;
+    }
+  | {
+      readonly kind: "attention";
+      readonly attention: FactoryAttention;
+      readonly taskNumber: number;
+    };
+
+/** What waits for the user. A question the orchestrator has not passed on is still the orchestrator's. */
+export function factoryWaiting({
+  factory,
+  stages,
+  tasks,
+  attempts,
+}: Pick<
+  FactorySnapshot,
+  "factory" | "stages" | "tasks" | "attempts"
+>): ReadonlyArray<FactoryWaiting> {
+  if (factory.endedAt !== null) return [];
+  const waiting: Array<FactoryWaiting> = [];
+  const forUser = (request: FactoryRequest | null): request is FactoryRequest =>
+    request !== null && (request.kind === "approval" || request.proposal !== null);
+  for (const { request, taskNumber } of attempts) {
+    if (forUser(request)) waiting.push({ kind: "request", request, stageNumber: null, taskNumber });
+  }
+  for (const { request, number } of stages) {
+    if (forUser(request)) {
+      waiting.push({ kind: "request", request, stageNumber: number, taskNumber: null });
+    }
+  }
+  for (const { attention, number } of tasks) {
+    if (attention?.audience === "user") {
+      waiting.push({ kind: "attention", attention, taskNumber: number });
+    }
+  }
+  if (factory.problem !== null) waiting.push({ kind: "problem", detail: factory.problem });
+  if (factory.status === "planning" && tasks.length > 0) waiting.push({ kind: "plan" });
+  if (factory.status === "awaiting_approval") {
+    const last = stages.findLast(({ status }) => status === "done");
+    if (last !== undefined) waiting.push({ kind: "stage_approval", stageNumber: last.number });
+  }
+  return waiting;
+}
+
+/** A factory in a list: enough for its row, without its tasks. */
+export const FactorySummary = Schema.Struct({
+  id: FactoryId,
+  projectId: ProjectId,
+  orchestratorThreadId: ThreadId,
+  title: TrimmedNonEmptyString,
+  status: FactoryStatus,
+  createdAt: IsoDateTime,
+  endedAt: Schema.NullOr(IsoDateTime),
+  doneTasks: NonNegativeInt,
+  totalTasks: NonNegativeInt,
+  waiting: NonNegativeInt,
+  cost: FactoryCost,
+});
+export type FactorySummary = typeof FactorySummary.Type;
+
+export const FactoriesSubscribeInput = Schema.Struct({});
+
+/** The factories that changed since the last frame, or all of them when `reset` is set. */
+export const FactoriesUpdate = Schema.Struct({
+  reset: Schema.Boolean,
+  factories: Schema.Array(FactorySummary),
+  removed: Schema.Array(FactoryId),
+});
+export type FactoriesUpdate = typeof FactoriesUpdate.Type;
+
+/** Newest first. */
+export function applyFactoriesUpdate(
+  held: ReadonlyArray<FactorySummary>,
+  update: FactoriesUpdate,
+): ReadonlyArray<FactorySummary> {
+  return [...replaced(update.reset ? [] : held, update.factories, ({ id }) => id)]
+    .filter(({ id }) => !update.removed.includes(id))
+    .sort((a, b) => (a.createdAt === b.createdAt ? 0 : a.createdAt < b.createdAt ? 1 : -1));
+}
+
+/** Why the plan cannot start as it is. */
+export const FactoryStartProblem = Schema.Struct({
+  reason: FactoryActionReason,
+  taskNumbers: Schema.Array(PositiveInt),
+});
+export type FactoryStartProblem = typeof FactoryStartProblem.Type;
+
+/** One factory with everything its board shows. */
+export interface FactoryView extends FactorySnapshot {
+  readonly usage: ReadonlyArray<FactoryThreadUsage>;
+  /** Null when the plan can start, or already has. */
+  readonly startProblem: FactoryStartProblem | null;
+}
+
+export const FactorySubscribeInput = Schema.Struct({ factoryId: FactoryId });
+
+/** What changed since the last frame, or the whole factory when `reset` is set. */
+export const FactoryViewUpdate = Schema.Struct({
+  reset: Schema.Boolean,
+  factory: Factory,
+  startProblem: Schema.NullOr(FactoryStartProblem),
+  stages: Schema.Array(FactoryStage),
+  tasks: Schema.Array(FactoryTask),
+  attempts: Schema.Array(FactoryAttempt),
+  findings: Schema.Array(FactoryFinding),
+  usage: Schema.Array(FactoryThreadUsage),
+  /** A saved plan can have fewer stages than the one before it. */
+  stageCount: NonNegativeInt,
+  removedTasks: Schema.Array(PositiveInt),
+});
+export type FactoryViewUpdate = typeof FactoryViewUpdate.Type;
+
+/** What identifies each entry of a factory's lists. */
+const VIEW_KEYS = {
+  stage: ({ number }: FactoryStage) => number,
+  task: ({ number }: FactoryTask) => number,
+  attempt: ({ taskNumber, ordinal }: FactoryAttempt) => `${taskNumber}/${ordinal}`,
+  finding: ({ number }: FactoryFinding) => number,
+  usage: ({ threadId }: FactoryThreadUsage) => threadId,
+} as const;
+
+/** The first frame when `held` is null, and otherwise only what differs from it. */
+export function factoryViewUpdate(
+  held: FactoryView | null,
+  next: FactoryView,
+  isSame: (a: unknown, b: unknown) => boolean,
+): FactoryViewUpdate {
+  const changed = <A>(
+    before: ReadonlyArray<A> | undefined,
+    after: ReadonlyArray<A>,
+    key: (entry: A) => string | number,
+  ) => {
+    const known = new Map(before?.map((entry) => [key(entry), entry]));
+    return after.filter((entry) => !isSame(known.get(key(entry)), entry));
+  };
+  const live = new Set(next.tasks.map(({ number }) => number));
+  return {
+    reset: held === null,
+    factory: next.factory,
+    startProblem: next.startProblem,
+    stages: changed(held?.stages, next.stages, VIEW_KEYS.stage),
+    tasks: changed(held?.tasks, next.tasks, VIEW_KEYS.task),
+    attempts: changed(held?.attempts, next.attempts, VIEW_KEYS.attempt),
+    findings: changed(held?.findings, next.findings, VIEW_KEYS.finding),
+    usage: changed(held?.usage, next.usage, VIEW_KEYS.usage),
+    stageCount: next.stages.length,
+    removedTasks: (held?.tasks ?? [])
+      .filter(({ number }) => !live.has(number))
+      .map(({ number }) => number),
+  };
+}
+
+export function applyFactoryViewUpdate(
+  held: FactoryView | undefined,
+  update: FactoryViewUpdate,
+): FactoryView {
+  const base = update.reset ? undefined : held;
+  return {
+    factory: update.factory,
+    startProblem: update.startProblem,
+    stages: replaced(base?.stages ?? [], update.stages, VIEW_KEYS.stage).slice(
+      0,
+      update.stageCount,
+    ),
+    tasks: replaced(base?.tasks ?? [], update.tasks, VIEW_KEYS.task).filter(
+      ({ number }) => !update.removedTasks.includes(number),
+    ),
+    attempts: replaced(base?.attempts ?? [], update.attempts, VIEW_KEYS.attempt),
+    findings: replaced(base?.findings ?? [], update.findings, VIEW_KEYS.finding),
+    usage: replaced(base?.usage ?? [], update.usage, VIEW_KEYS.usage),
+  };
+}
+
+/** `held` with `changed` in place of the entries of the same key, and new entries at the end. */
+function replaced<A>(
+  held: ReadonlyArray<A>,
+  changed: ReadonlyArray<A>,
+  key: (entry: A) => string | number,
+): ReadonlyArray<A> {
+  if (changed.length === 0) return held;
+  const entries = new Map(held.map((entry) => [key(entry), entry]));
+  for (const entry of changed) entries.set(key(entry), entry);
+  return [...entries.values()];
+}
+
+/** A command of the user. The orchestrator sends its own through its tools. */
+export const FactoryCommandInput = Schema.Struct({
+  factoryId: FactoryId,
+  command: FactoryCommand,
+});
+export type FactoryCommandInput = typeof FactoryCommandInput.Type;

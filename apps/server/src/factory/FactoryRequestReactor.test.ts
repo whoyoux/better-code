@@ -1,4 +1,5 @@
 import {
+  type Factory,
   FactoryId,
   type OrchestrationV2DomainEvent,
   type OrchestrationV2RuntimeRequest,
@@ -9,6 +10,7 @@ import { assert, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as PubSub from "effect/PubSub";
 
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
@@ -85,6 +87,35 @@ it.effect("passes a subagent's approval on, but leaves its question to the agent
       waiting(subagent, "approval"),
     ]);
     assert.deepEqual(yield* run({ subagent: "user_input" }, [subagent]), []);
+  }),
+);
+
+it.effect("removes a factory whose thread is deleted", () =>
+  Effect.gen(function* () {
+    const removed: Array<FactoryId> = [];
+    const layer = FactoryRequestReactor.layer.pipe(
+      Layer.provide(
+        Layer.mergeAll(
+          Layer.mock(Orchestrator.OrchestratorV2)({}),
+          Layer.mock(ProjectionStore.ProjectionStoreV2)({}),
+          Layer.mock(FactoryService.FactoryService)({
+            changes: yield* PubSub.unbounded<FactoryId>(),
+            forThread: (threadId) =>
+              Effect.succeed(
+                threadId === agent ? Option.some({ id: factoryId } as Factory) : Option.none(),
+              ),
+            remove: (id) => Effect.sync(() => void removed.push(id)),
+          }),
+        ),
+      ),
+    );
+    yield* Effect.gen(function* () {
+      const reactor = yield* FactoryRequestReactor.FactoryRequestReactor;
+      for (const threadId of [stranger, agent]) {
+        yield* reactor.handle({ type: "thread.deleted", threadId } as OrchestrationV2DomainEvent);
+      }
+    }).pipe(Effect.provide(layer));
+    assert.deepEqual(removed, [factoryId]);
   }),
 );
 
