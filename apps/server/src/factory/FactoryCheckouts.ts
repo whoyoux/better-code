@@ -1,6 +1,8 @@
 import {
   type Factory,
   type FactoryId,
+  FactoryMergeError,
+  type FactoryMergeProblem,
   type FactoryWorkspace,
   type GitCommandError,
   type ProjectId,
@@ -69,6 +71,12 @@ export class FactoryCheckouts extends Context.Service<
       readonly commitSha: string;
       readonly subject: string;
     }) => Effect.Effect<Merged, GitCommandError>;
+    /** Merges the factory branch into the user's own checkout and names it, or leaves it as it was. */
+    readonly deliver: (
+      factory: Factory,
+      /** The orchestrator's checkout, as for `plan`. */
+      cwd: string | null,
+    ) => Effect.Effect<string, FactoryMergeError>;
     readonly exists: (cwd: string) => Effect.Effect<boolean>;
   }
 >()("better-code/factory/FactoryCheckouts") {}
@@ -104,13 +112,18 @@ const make = Effect.gen(function* () {
     return project.value.workspaceRoot;
   });
 
+  /** Where the user works: what the factory starts from and, in the end, goes back to. */
+  const homeOf = Effect.fnUntraced(function* (factory: Factory, cwd: string | null) {
+    return cwd !== null && (yield* exists(cwd)) ? cwd : yield* rootOf(factory.projectId);
+  });
+
   // The project's hooks are for people's commits; a task's checkout may not even have them set up.
   const withoutHooks = Effect.provideService(GitVcsDriver.RepositoryHooks, { _tag: "none" });
 
   return FactoryCheckouts.of({
     exists,
     plan: Effect.fn("FactoryCheckouts.plan")(function* (factory, cwd) {
-      const from = cwd !== null && (yield* exists(cwd)) ? cwd : yield* rootOf(factory.projectId);
+      const from = yield* homeOf(factory, cwd);
       const { commitSha } = yield* git.resolveCommit({ cwd: from, revision: "HEAD" });
       const { worktreesDirectory } = yield* settings.getSettings;
       const directory =
@@ -118,6 +131,7 @@ const make = Effect.gen(function* () {
       return {
         branch: branchName(factory.title, factory.id),
         worktreePath: path.join(directory, "factories", factory.id),
+        baseBranch: yield* git.readCurrentBranch(from),
         baseCommit: commitSha,
         headCommit: commitSha,
       };
@@ -130,6 +144,7 @@ const make = Effect.gen(function* () {
           cwd,
           branch: workspace.branch,
           startPoint: workspace.headCommit,
+          baseBranch: workspace.baseBranch,
         });
       }
       // Git still knows a checkout whose folder was deleted, and would refuse to make it again.
@@ -166,6 +181,40 @@ const make = Effect.gen(function* () {
       return merged.conflictedPaths.length === 0
         ? { commitSha: merged.commitSha }
         : { conflict: conflictNote(merged.conflictedPaths) };
+    }, withoutHooks),
+    deliver: Effect.fn("FactoryCheckouts.deliver")(function* (factory, cwd) {
+      const { workspace } = factory;
+      const refuse = (problem: FactoryMergeProblem, files: ReadonlyArray<string> = []) =>
+        new FactoryMergeError({ problem, branch: workspace?.baseBranch ?? null, files });
+      if (workspace === null || workspace.headCommit === workspace.baseCommit) {
+        return yield* refuse("nothing_to_merge");
+      }
+      if (workspace.baseBranch === null) return yield* refuse("no_base_branch");
+      const { home, branch } = yield* Effect.gen(function* () {
+        const home = yield* homeOf(factory, cwd);
+        return { home, branch: yield* git.readCurrentBranch(home) };
+      }).pipe(
+        Effect.tapError((error) =>
+          Effect.logWarning("Could not read where a factory goes back to", { error }),
+        ),
+        Effect.mapError(() => refuse("unreadable")),
+      );
+      if (branch !== workspace.baseBranch) return yield* refuse("other_branch");
+      // Undoing our own merge would throw away the one the user has not finished.
+      if (yield* Effect.isSuccess(git.resolveCommit({ cwd: home, revision: "MERGE_HEAD" }))) {
+        return yield* refuse("merge_in_progress");
+      }
+      const { conflictedPaths } = yield* git
+        .mergeRef({
+          cwd: home,
+          ref: workspace.branch,
+          message: `Merge ${workspace.branch}`,
+          onConflict: "abort",
+          alwaysCommit: true,
+        })
+        .pipe(Effect.catchTags({ GitCommandError: () => refuse("refused") }));
+      if (conflictedPaths.length > 0) return yield* refuse("conflict", conflictedPaths);
+      return home;
     }, withoutHooks),
   });
 });

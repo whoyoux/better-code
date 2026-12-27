@@ -1,13 +1,19 @@
 import type {
   FactoryCommand,
+  FactoryEvent,
   FactoryId,
   FactorySummary,
   FactoryView,
 } from "@better-code/contracts";
-import type { EnvironmentId, ScopedThreadRef } from "@better-code/contracts";
+import type {
+  EnvironmentId,
+  OrchestrationV2ThreadShell,
+  ScopedThreadRef,
+} from "@better-code/contracts";
 import { useAtomValue } from "@effect/atom-react";
+import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
-import { AsyncResult, Atom } from "effect/reactivity";
+import { AsyncResult, Atom, type AtomRegistry } from "effect/reactivity";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
@@ -60,6 +66,23 @@ export function useThreadFactory(threadRef: ScopedThreadRef | null): FactorySumm
   );
 }
 
+/** Whether the thread's latest turn answers the factory, not something the user wrote. */
+export function isFactoryWakeTurn(
+  registry: AtomRegistry.AtomRegistry,
+  environmentId: EnvironmentId,
+  thread: Pick<
+    OrchestrationV2ThreadShell,
+    "id" | "latestUserAuthoredMessageAt" | "latestUserMessageAt"
+  >,
+): boolean {
+  const factory = registry
+    .get(factoriesAtom(environmentId))
+    .find(({ orchestratorThreadId }) => orchestratorThreadId === thread.id);
+  if (factory === undefined || factory.status === "planning") return false;
+  const { latestUserAuthoredMessageAt: written, latestUserMessageAt: latest } = thread;
+  return latest !== null && (written == null || DateTime.isLessThan(written, latest));
+}
+
 export interface ListedFactory extends FactorySummary {
   readonly environmentId: EnvironmentId;
 }
@@ -93,6 +116,18 @@ export function useFactoryView(
   const messages = useMessages();
   return useEnvironmentQuery(
     serverEnvironment.factoryLive({ environmentId, input: { factoryId } }),
+    messages,
+  );
+}
+
+/** Oldest first. */
+export function useFactoryTimeline(
+  environmentId: EnvironmentId,
+  factoryId: FactoryId,
+): { readonly data: ReadonlyArray<FactoryEvent> | null; readonly error: string | null } {
+  const messages = useMessages();
+  return useEnvironmentQuery(
+    serverEnvironment.factoryTimelineLive({ environmentId, input: { factoryId } }),
     messages,
   );
 }

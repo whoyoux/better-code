@@ -20163,5 +20163,173 @@
   "71909f4f243403ba": "Gleichzeitige Aufgaben",
   "6c5f55c356d101ce": "beta factory orchestrator board plan stages tasks agents test review",
   "d47d89be68d6b522": "factory parallel tasks agents limit concurrency",
-  "9078c4c8617f7b48": "Du bist dran"
+  "9078c4c8617f7b48": "Du bist dran",
+  "5e5edfcb75bdf1b8": [["spent"], " von ", ["limit"]],
+  "c2e74428caf6a4ab": "Kostenlimit in US-Dollar",
+  "887eaea8f4511fa6": "Keins",
+  "d1051707c702ee3b": "Neues Kostenlimit in US-Dollar",
+  "9508645260d7b19b": "Kostenlimit",
+  "f5c114629e832fc2": [
+    "Das Limit zählt ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " nicht mit: Der Preis ist unbekannt."
+  ],
+  "09ef283d1b493b2a": "Limit erhöhen",
+  "6476f5de3b9ae3e1": "Nicht erledigt",
+  "7c00be911f9610f9": "Offene Review-Anmerkungen",
+  "8483aee5dd6781b9": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " von ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " Aufgaben erledigt"
+  ],
+  "6b0b57f6769491ba": [
+    "Dauer: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "1c247496ad74d457": [
+    "Getestet: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "d9bd647d229ceee0": [
+    "Die gesamte Phase: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "387052011e2cf35d": "Entfernt",
+  "adb55f1dd57e64cb": "Nicht abgeschlossen",
+  "61f1e5c6794691fe": "Das Ergebnis wurde nicht gemergt",
+  "1a3962726749abcc": [
+    [
+      "term",
+      "select",
+      {
+        "cr": "Änderungsanfrage",
+        "mr": "Merge Request",
+        "other": "Pull Request"
+      }
+    ],
+    " #",
+    ["number"],
+    " öffnen"
+  ],
+  "317283e7caa24c00": [
+    [
+      "term",
+      "select",
+      {
+        "cr": "Änderungsanfrage",
+        "mr": "Merge Request",
+        "other": "Pull Request"
+      }
+    ],
+    " erstellen"
+  ],
+  "175f4c538f455605": "Änderungen ansehen",
+  "3673741d632e738b": [
+    "In ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " mergen"
+  ],
+  "87d0c6c75aa06c32": [
+    "Auf diesem Computer in ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " gemergt."
+  ],
+  "dc71350dfb648515": [
+    "Das Ergebnis liegt auf dem Branch ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ". Deine eigenen Dateien sind unverändert."
+  ],
+  "df4ffdb39a751c1b": "Was von der beendeten Factory angezeigt wird",
+  "35035642b8dc1f58": "Zeitleiste",
+  "d2b0cce93ae3e996": "Bericht",
+  "b23d605e8e64f396": "Board",
+  "8e6193de91353e75": "Zeitleiste wird geladen…",
+  "ce846c509eee1d7f": "Du",
+  "89f97ee46b17e393": "Orchestrator",
+  "be306b50bd2dcacc": "Das Kostenlimit ist erreicht",
+  "ef66ed64de940674": "Laufende Aufgaben werden beendet. Nichts Neues startet, bis du das Limit erhöhst.",
+  "ccf44dd134b41e43": "Der Agent hat eine Frage",
+  "311cb6fa0b8dbef3": "Der Agent braucht deine Erlaubnis",
+  "03aaf54747fd8541": "Verworfen",
+  "358b639c5c589228": "Jetzt eine Aufgabe",
+  "655189743716aeaf": "Factory erstellt",
+  "742319eaf305cf01": "Plan gespeichert",
+  "59da08855797d20c": "Optionen geändert",
+  "2a70d74123f99fc2": "Factory gestartet",
+  "4efde61528e6128f": "Factory pausiert",
+  "50b886190860ca82": "Factory fortgesetzt",
+  "016fbb98113e5b6e": "Factory abgeschlossen",
+  "27bb57d17fd3bfb1": "Factory abgebrochen",
+  "c9deb3425b0f6b42": "Ergebnis gemergt",
+  "769a45e560db6546": "Kostenlimit erreicht",
+  "da71d3f42da17c08": "Phase hinzugefügt",
+  "79bda08b4d436145": "Phase gestartet",
+  "e48f1f74202450ca": "Gesamte Phase wird getestet",
+  "fbba21ba79beea71": "Die Phase als Ganzes hat nicht bestanden",
+  "f714d467a496e4e1": "Wartet darauf, dass du die nächste Phase startest",
+  "3f70d80429547ee7": "Phase erledigt",
+  "fa337e5980435648": "Aufgabe hinzugefügt",
+  "abe4df2995d05532": "Aufgabe bearbeitet",
+  "31b1f18fdda13bf1": "Aufgabe entfernt",
+  "5b086b0231d82ce1": "Arbeit an einer Aufgabe gestartet",
+  "ef08578ddf9d1ee6": "Test gestartet",
+  "dd34523bd7749fdc": "Test fehlgeschlagen",
+  "30972d2e926b7797": "Test bestanden, Review gestartet",
+  "1e383ae2c29aec20": "Im Review abgelehnt",
+  "970947102c9a47a3": "Aufgabe zurückgegeben",
+  "f2ca6683a7ec4b5b": "Aufgabe angenommen",
+  "fa9802040e9e4e55": "Konflikt mit fertiger Arbeit",
+  "3e1a536a57315cad": "Braucht eine Entscheidung",
+  "62dfabf22eacc49e": "Aufgabe gestoppt",
+  "46b973fc1f415e18": "Aufgabe erneut versucht",
+  "0ad5d19e9bddd814": "Aufgabe erledigt",
+  "1c1ace03e53c0531": "Review-Anmerkung geklärt",
+  "c33813cc6df155f5": "Frage an dich weitergegeben",
+  "4c1783d00032f2cb": "Die Factory hat noch nichts fertiggestellt.",
+  "f32e86b9dedd5540": "Das Projekt war auf keinem Branch, als die Factory startete.",
+  "0f152a51738345f1": [
+    "Im Projekt ist ein anderer Branch ausgecheckt. Wechsle zu ",
+    ["branch"],
+    " und versuche es erneut."
+  ],
+  "b84dc1c326bf80b0": "Im Projekt läuft gerade ein anderer Merge. Schließe ihn zuerst ab.",
+  "a024e0faf869c68b": [
+    "Konflikt mit dem aktuellen Stand von ",
+    ["branch"],
+    " in: ",
+    ["files"],
+    ". Deine Dateien sind unverändert."
+  ],
+  "7a403325cc0877ab": "Der Projektordner konnte nicht gelesen werden.",
+  "b43416d6119fbdb8": "Git hat abgelehnt, meist weil nicht committete Änderungen dieselben Dateien betreffen.",
+  "07e92ab5726ee497": "Factory wartet auf dich",
+  "96253050f8c68b61": "Factory öffnen"
 }

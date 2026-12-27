@@ -20,6 +20,7 @@ import {
   applyFactoriesUpdate,
   applyFactoryViewUpdate,
   applyWorkflowRunsUpdate,
+  type FactoryEvent,
   type FactorySummary,
   type FactoryView,
   type ServerSelfUpdateProgressEvent,
@@ -1551,6 +1552,20 @@ export function createServerEnvironmentAtoms<R, E>(
         ),
       ),
   });
+  const factoryTimelineLive = createEnvironmentSubscriptionAtomFamily(runtime, {
+    label: "environment-data:server:factory:timeline",
+    subscribe: (input: EnvironmentRpcInput<typeof WS_METHODS.factoryTimeline>) =>
+      subscribe(WS_METHODS.factoryTimeline, input).pipe(
+        Stream.mapAccum(
+          (): ReadonlyArray<FactoryEvent> => [],
+          (held, events) => {
+            // A reconnected subscription starts over from the first event.
+            const next = events[0]?.sequence === 1 ? events : [...held, ...events];
+            return [next, [next]] as const;
+          },
+        ),
+      ),
+  });
   const liveWorkflowSnapshot = (environmentId: EnvironmentId) => {
     const live = workflowsLive({ environmentId, input: {} });
     return (get: Atom.AtomContext) => Option.getOrUndefined(AsyncResult.value(get(live)));
@@ -1767,6 +1782,7 @@ export function createServerEnvironmentAtoms<R, E>(
     }),
     factoriesLive,
     factoryLive,
+    factoryTimelineLive,
     workflowsLive,
     workflowsLiveAcross,
     workflowRun: createEnvironmentRpcQueryAtomFamily(runtime, {
@@ -2123,6 +2139,14 @@ export function createServerEnvironmentAtoms<R, E>(
       tag: WS_METHODS.factoryCommand,
       concurrency: {
         mode: "serial",
+        key: ({ environmentId, input }) => JSON.stringify([environmentId, input.factoryId]),
+      },
+    }),
+    factoryMerge: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:factory:merge",
+      tag: WS_METHODS.factoryMerge,
+      concurrency: {
+        mode: "singleFlight",
         key: ({ environmentId, input }) => JSON.stringify([environmentId, input.factoryId]),
       },
     }),

@@ -3,6 +3,7 @@ import {
   type FactoryPlanInput,
   type FactorySettingsPatch,
   type FactorySnapshot,
+  type FactoryThreadUsage,
   type ModelSelection,
   type OrchestrationV2FactoryOrigin,
   type OrchestrationV2ServerCommand,
@@ -34,6 +35,7 @@ import * as FactoryCheckouts from "./FactoryCheckouts.ts";
 import * as FactoryRunner from "./FactoryRunner.ts";
 import * as FactoryService from "./FactoryService.ts";
 import * as FactoryStore from "./FactoryStore.ts";
+import * as FactoryUsage from "./FactoryUsage.ts";
 
 type StartInput = Parameters<WorkflowAgents.WorkflowAgents["Service"]["start"]>[0];
 type Role = OrchestrationV2FactoryOrigin["role"];
@@ -55,6 +57,8 @@ class Stage extends Context.Service<
     readonly wakes: Queue.Queue<
       Extract<OrchestrationV2ServerCommand, { type: "message.dispatch" }>
     >;
+    /** Says what the factory cost so far. */
+    readonly spend: (factoryId: FactoryId, usd: number) => Effect.Effect<void>;
     readonly git: (cwd: string, ...args: ReadonlyArray<string>) => Effect.Effect<string>;
     readonly write: (cwd: string, file: string, text: string) => Effect.Effect<void>;
   }
@@ -170,8 +174,25 @@ const layerStage = Layer.effectContext(
     const projects = Layer.mock(ProjectService.ProjectService)({
       getById: () => Effect.succeedSome({ workspaceRoot: root } as never),
     });
+    let spent: ReadonlyArray<FactoryThreadUsage> = [];
+    const costs = yield* PubSub.unbounded<FactoryId>();
+    const spend = Effect.fnUntraced(function* (factoryId: FactoryId, usd: number) {
+      const row = { amount: usd, currency: "USD", costSource: "providerReported" };
+      // Only the amounts are read.
+      spent = [{ gap: null, rows: [row] } as unknown as FactoryThreadUsage];
+      yield* PubSub.publish(costs, factoryId);
+    });
     return Context.mergeAll(
-      Stage.context({ root, turns, interrupted, wakes, git, write }),
+      Stage.context({ root, turns, interrupted, wakes, spend, git, write }),
+      FactoryUsage.FactoryUsage.context(
+        FactoryUsage.FactoryUsage.of({
+          changes: costs,
+          get: () => Effect.sync(() => spent),
+          collect: () => Effect.void,
+          unpriced: () => Effect.succeed([]),
+          start: Effect.void,
+        }),
+      ),
       WorkflowAgents.WorkflowAgents.context(agents),
       yield* Layer.build(Layer.merge(threads, projects)),
     );
@@ -307,9 +328,12 @@ describe("FactoryRunner", () => {
       );
       // The user's own checkout is not touched.
       assert.equal(yield* f.git(f.root, "log", "--format=%s", "main"), "base");
-      assert.equal(
-        (yield* Queue.take(f.wakes)).notification?.summary,
-        "The factory finished its plan",
+      const wake = yield* Queue.take(f.wakes);
+      assert.equal(wake.notification?.summary, "The factory finished its plan");
+      // The engine refuses a notification that says anything else.
+      assert.deepEqual(
+        [wake.createdBy, wake.creationSource, wake.dispatchMode?.type],
+        ["agent", "server", "queue_after_active"],
       );
     }));
 
@@ -465,6 +489,97 @@ describe("FactoryRunner", () => {
       const { stages } = yield* f.until(({ stages }) => stages[0]!.problem !== null);
       assert.equal(stages[0]?.problem, "Duplicated code");
       assert.include((yield* Queue.take(f.wakes)).text, "Duplicated code");
+    }));
+
+  test("starts nothing new at the cost limit, but finishes the task in hand", () =>
+    Effect.gen(function* () {
+      const f = yield* run([[task(1), task(2, { dependsOn: [1] })]], { costLimitUsd: 5 });
+      const worker = yield* f.turn("worker", 1);
+      yield* f.spend(f.id, 5);
+      yield* f.until(({ factory }) => factory.costLimitReached);
+
+      yield* worker.submit(done);
+      yield* f.pass("tester", 1);
+      yield* f.pass("reviewer", 1);
+      yield* f.until(({ tasks }) => tasks[0]!.column === "done");
+
+      // A limit that is still too low changes nothing.
+      const raise = (costLimitUsd: number | null) =>
+        f.service.command(f.id, "user", { type: "settings.update", patch: { costLimitUsd } });
+      yield* raise(4);
+      yield* raise(20);
+      yield* f.turn("worker", 2);
+      const { factory } = yield* f.service.get(f.id);
+      assert.isFalse(factory.costLimitReached);
+      const events = yield* f.service.events(f.id);
+      assert.lengthOf(
+        events.filter(({ kind }) => kind === "cost_limit_reached"),
+        1,
+      );
+      assert.equal(yield* Queue.size(f.turns), 0);
+    }));
+
+  test("redoes a failed task only after the limit is raised", () =>
+    Effect.gen(function* () {
+      const f = yield* run([[task(1)]], { costLimitUsd: 5 });
+      yield* (yield* f.turn("worker", 1)).submit(done);
+      const tester = yield* f.turn("tester", 1);
+      yield* f.spend(f.id, 6);
+      yield* f.until(({ factory }) => factory.costLimitReached);
+      yield* tester.submit({ passed: false, summary: "Broken" });
+      yield* f.until(({ attempts }) => attempts.length === 2);
+      assert.equal(yield* Queue.size(f.turns), 0);
+      yield* f.service.command(f.id, "user", {
+        type: "settings.update",
+        patch: { costLimitUsd: null },
+      });
+      assert.include((yield* f.turn("worker", 1)).prompt, "Broken");
+    }));
+
+  test("merges the result into the branch it started from, or leaves the checkout alone", () =>
+    Effect.gen(function* () {
+      const checkouts = yield* FactoryCheckouts.FactoryCheckouts;
+      const f = yield* run([[task(1)]], { reviewMode: "off" });
+      const worker = yield* f.turn("worker", 1);
+      yield* f.write(worker.cwd, "shared.txt", "factory\n");
+      yield* worker.submit(done);
+      yield* f.pass("tester", 1);
+      yield* f.pass("tester", null);
+      const { factory } = yield* f.until(({ factory }) => factory.status === "completed");
+      const merge = checkouts.deliver(factory, null);
+      const refusal = Effect.map(Effect.flip(merge), ({ problem, files }) => [problem, ...files]);
+      const commit = (branch: string, text: string) =>
+        Effect.gen(function* () {
+          yield* f.git(f.root, "checkout", "-B", branch, "main");
+          yield* f.write(f.root, "shared.txt", text);
+          yield* f.git(f.root, "commit", "-am", branch);
+        });
+
+      yield* commit("theirs", "theirs\n");
+      assert.deepEqual(yield* refusal, ["other_branch"]);
+
+      yield* f.git(f.root, "checkout", "main");
+      yield* f.write(f.root, "shared.txt", "not committed\n");
+      assert.deepEqual(yield* refusal, ["refused"]);
+      assert.equal(yield* f.git(f.root, "diff", "--name-only"), "shared.txt");
+      yield* f.git(f.root, "checkout", "shared.txt");
+
+      // Someone else's merge, resolved but not committed, must survive.
+      yield* f.git(f.root, "merge", "--no-ff", "--no-commit", "theirs");
+      assert.deepEqual(yield* refusal, ["merge_in_progress"]);
+      yield* f.git(f.root, "rev-parse", "--verify", "MERGE_HEAD");
+      yield* f.git(f.root, "commit", "-m", "theirs");
+
+      assert.deepEqual(yield* refusal, ["conflict", "shared.txt"]);
+      assert.equal(yield* f.git(f.root, "status", "--porcelain"), "");
+
+      yield* f.git(f.root, "reset", "--hard", factory.workspace!.baseCommit);
+      assert.equal(yield* merge, f.root);
+      assert.equal(yield* f.git(f.root, "show", "main:shared.txt"), "factory");
+      assert.equal(
+        yield* f.git(f.root, "config", `branch.${factory.workspace!.branch}.bettercode-merge-base`),
+        "main",
+      );
     }));
 
   test("pauses a factory whose project has no commit to start from", () =>

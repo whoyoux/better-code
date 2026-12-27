@@ -78,6 +78,7 @@ export const FactoryBoard = Schema.Struct({
     atLeast: Schema.Boolean,
     approximate: Schema.Boolean,
     limitUsd: Schema.NullOr(Schema.Number),
+    limitReached: Schema.Boolean,
   }),
   stages: Schema.Array(
     Schema.Struct({
@@ -222,7 +223,7 @@ export function factoryBoard(input: {
       tester: checker("tester"),
       reviewer: checker("reviewer"),
     },
-    cost: { ...input.cost, limitUsd: factory.costLimitUsd },
+    cost: { ...input.cost, limitUsd: factory.costLimitUsd, limitReached: factory.costLimitReached },
     stages: snapshot.stages.map((stage) => ({
       number: stage.number,
       title: stage.title,

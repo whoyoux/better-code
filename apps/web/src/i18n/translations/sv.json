@@ -20044,5 +20044,172 @@
   "71909f4f243403ba": "Samtidiga uppgifter",
   "6c5f55c356d101ce": "beta factory orchestrator board plan stages tasks agents test review",
   "d47d89be68d6b522": "factory parallel tasks agents limit concurrency",
-  "9078c4c8617f7b48": "Din tur"
+  "9078c4c8617f7b48": "Din tur",
+  "5e5edfcb75bdf1b8": [["spent"], " av ", ["limit"]],
+  "c2e74428caf6a4ab": "Kostnadsgräns i US-dollar",
+  "887eaea8f4511fa6": "Ingen",
+  "d1051707c702ee3b": "Ny kostnadsgräns i US-dollar",
+  "9508645260d7b19b": "Kostnadsgräns",
+  "f5c114629e832fc2": [
+    "Gränsen räknar inte med ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ": priset är okänt."
+  ],
+  "09ef283d1b493b2a": "Höj gränsen",
+  "6476f5de3b9ae3e1": "Inte gjort",
+  "7c00be911f9610f9": "Öppna granskningskommentarer",
+  "8483aee5dd6781b9": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " av ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " uppgifter klara"
+  ],
+  "6b0b57f6769491ba": [
+    "Tid: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "1c247496ad74d457": [
+    "Testat: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "d9bd647d229ceee0": [
+    "Hela etappen: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "387052011e2cf35d": "Borttagen",
+  "adb55f1dd57e64cb": "Inte slutförd",
+  "61f1e5c6794691fe": "Resultatet mergades inte",
+  "1a3962726749abcc": [
+    "Öppna ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "ändringsbegäran",
+        "mr": "merge request",
+        "other": "pull request"
+      }
+    ],
+    " #",
+    ["number"]
+  ],
+  "317283e7caa24c00": [
+    "Skapa ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "ändringsbegäran",
+        "mr": "merge request",
+        "other": "pull request"
+      }
+    ]
+  ],
+  "175f4c538f455605": "Visa ändringar",
+  "3673741d632e738b": [
+    "Merga till ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "87d0c6c75aa06c32": [
+    "Mergat till ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " på den här datorn."
+  ],
+  "dc71350dfb648515": [
+    "Resultatet finns på branchen ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ". Dina egna filer är oförändrade."
+  ],
+  "df4ffdb39a751c1b": "Vad som ska visas av den avslutade fabriken",
+  "35035642b8dc1f58": "Tidslinje",
+  "d2b0cce93ae3e996": "Rapport",
+  "b23d605e8e64f396": "Tavla",
+  "8e6193de91353e75": "Läser in tidslinjen…",
+  "ce846c509eee1d7f": "Du",
+  "89f97ee46b17e393": "Orkestrerare",
+  "be306b50bd2dcacc": "Kostnadsgränsen är nådd",
+  "ef66ed64de940674": "Pågående uppgifter slutförs. Inget nytt startar förrän du höjer gränsen.",
+  "ccf44dd134b41e43": "Agenten har en fråga",
+  "311cb6fa0b8dbef3": "Agenten behöver din tillåtelse",
+  "03aaf54747fd8541": "Avfärdad",
+  "358b639c5c589228": "Nu en uppgift",
+  "655189743716aeaf": "Fabrik skapad",
+  "742319eaf305cf01": "Plan sparad",
+  "59da08855797d20c": "Alternativ ändrade",
+  "2a70d74123f99fc2": "Fabrik startad",
+  "4efde61528e6128f": "Fabrik pausad",
+  "50b886190860ca82": "Fabrik återupptagen",
+  "016fbb98113e5b6e": "Fabrik slutförd",
+  "27bb57d17fd3bfb1": "Fabrik avbruten",
+  "c9deb3425b0f6b42": "Resultat mergat",
+  "769a45e560db6546": "Kostnadsgräns nådd",
+  "da71d3f42da17c08": "Etapp tillagd",
+  "79bda08b4d436145": "Etapp startad",
+  "e48f1f74202450ca": "Testar hela etappen",
+  "fbba21ba79beea71": "Etappen som helhet godkändes inte",
+  "f714d467a496e4e1": "Väntar på att du startar nästa etapp",
+  "3f70d80429547ee7": "Etapp klar",
+  "fa337e5980435648": "Uppgift tillagd",
+  "abe4df2995d05532": "Uppgift redigerad",
+  "31b1f18fdda13bf1": "Uppgift borttagen",
+  "5b086b0231d82ce1": "Arbete med en uppgift startat",
+  "ef08578ddf9d1ee6": "Test startat",
+  "dd34523bd7749fdc": "Test misslyckades",
+  "30972d2e926b7797": "Test godkänt, granskning startad",
+  "1e383ae2c29aec20": "Avvisat i granskningen",
+  "970947102c9a47a3": "Uppgift tillbakaskickad",
+  "f2ca6683a7ec4b5b": "Uppgift accepterad",
+  "fa9802040e9e4e55": "Konflikt med färdigt arbete",
+  "3e1a536a57315cad": "Behöver ett beslut",
+  "62dfabf22eacc49e": "Uppgift stoppad",
+  "46b973fc1f415e18": "Uppgift provad igen",
+  "0ad5d19e9bddd814": "Uppgift klar",
+  "1c1ace03e53c0531": "Granskningskommentar avklarad",
+  "c33813cc6df155f5": "Fråga skickad vidare till dig",
+  "4c1783d00032f2cb": "Fabriken har inte slutfört något än.",
+  "f32e86b9dedd5540": "Projektet var inte på någon branch när fabriken startade.",
+  "0f152a51738345f1": [
+    "Projektet har en annan branch utcheckad. Byt till ",
+    ["branch"],
+    " och försök igen."
+  ],
+  "b84dc1c326bf80b0": "En annan merge pågår i projektet. Avsluta den först.",
+  "a024e0faf869c68b": [
+    "Det krockar med vad ",
+    ["branch"],
+    " innehåller nu, i: ",
+    ["files"],
+    ". Dina filer är som de var."
+  ],
+  "7a403325cc0877ab": "Det gick inte att läsa projektets mapp.",
+  "b43416d6119fbdb8": "Git vägrade, oftast för att ändringar du inte har committat rör samma filer.",
+  "07e92ab5726ee497": "Fabriken väntar på dig",
+  "96253050f8c68b61": "Öppna fabriken"
 }

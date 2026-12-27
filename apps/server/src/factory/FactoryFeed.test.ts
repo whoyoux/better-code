@@ -24,8 +24,10 @@ import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
 
 import Migration0135 from "../persistence/Migrations/135_Factories.ts";
+import * as ThreadManagement from "../orchestration-v2/ThreadManagementService.ts";
 import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
 import * as ServerSettings from "../serverSettings.ts";
+import * as FactoryCheckouts from "./FactoryCheckouts.ts";
 import * as FactoryFeed from "./FactoryFeed.ts";
 import * as FactoryService from "./FactoryService.ts";
 import * as FactoryStore from "./FactoryStore.ts";
@@ -66,6 +68,7 @@ const layerUsage = Layer.effect(
       changes,
       get: () => Effect.succeed([]),
       collect: () => Effect.void,
+      unpriced: (selections) => Effect.succeed(selections.map(({ model }) => model)),
       start: Effect.void,
     });
   }),
@@ -73,6 +76,14 @@ const layerUsage = Layer.effect(
 const layerTest = FactoryFeed.layer.pipe(
   Layer.provideMerge(Layer.merge(FactoryService.layer, layerUsage)),
   Layer.provide(FactoryStore.layer),
+  Layer.provide(
+    Layer.merge(
+      Layer.mock(FactoryCheckouts.FactoryCheckouts)({ deliver: () => Effect.succeed("/project") }),
+      Layer.mock(ThreadManagement.ThreadManagementService)({
+        getThreadShell: () => Effect.succeed(null),
+      }),
+    ),
+  ),
   Layer.provide(Layer.effectDiscard(Migration0135)),
   Layer.provide(NodeSqliteClient.layer({ filename: ":memory:" })),
   Layer.provide(
@@ -143,7 +154,30 @@ it.layer(layerTest)("FactoryFeed", (it) => {
         ...(yield* factories.get(factory.id)),
         usage: [],
         startProblem: { reason: "model_missing", taskNumbers: [] },
+        unpricedModels: ["small"],
       });
+    }),
+  );
+
+  it.effect("sends the past of a factory once, then each event as it happens", () =>
+    Effect.gen(function* () {
+      const factories = yield* FactoryService.FactoryService;
+      const feed = yield* FactoryFeed.FactoryFeed;
+      const { factory } = yield* factories.create({
+        ...input,
+        orchestratorThreadId: ThreadId.make("timeline"),
+      });
+      yield* factories.command(factory.id, "orchestrator", { type: "plan.save", plan: plan(1) });
+      const next = yield* follow(feed.timeline(factory.id));
+      const kinds = Effect.map(next, (events) => events.map(({ kind }) => kind));
+      assert.deepEqual(yield* kinds, ["factory_created", "plan_saved"]);
+
+      // A merge is told after the factory has ended too.
+      yield* feed.command(factory.id, { type: "factory.cancel" });
+      assert.deepEqual(yield* kinds, ["factory_cancelled"]);
+      assert.equal(yield* feed.merge(factory.id), "/project");
+      assert.deepEqual(yield* kinds, ["factory_merged"]);
+      assert.isNotNull((yield* factories.get(factory.id)).factory.mergedAt);
     }),
   );
 

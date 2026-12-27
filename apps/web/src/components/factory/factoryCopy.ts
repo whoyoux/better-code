@@ -6,6 +6,11 @@ import type {
   FactoryAttentionKind,
   FactoryColumn,
   FactoryDifficulty,
+  FactoryEventKind,
+  FactoryFindingStatus,
+  FactoryMergeError,
+  FactoryMergeProblem,
+  FactoryRequest,
   FactoryStageStatus,
   FactoryStatus,
   FactoryUsageRole,
@@ -84,6 +89,81 @@ export const FACTORY_ROLE_LABELS: Record<FactoryUsageRole, Copy> = {
   tester: msg({ context: "role of an agent, the one that tests the code" })`Test`,
   reviewer: msg({ context: "role of an agent, the one that reviews the code" })`Review`,
 };
+
+export const FACTORY_REQUEST_LABELS: Record<FactoryRequest["kind"], Copy> = {
+  question: msg("The agent has a question"),
+  approval: msg("The agent needs your permission"),
+};
+
+export const FACTORY_FINDING_RESULT_LABELS: Record<
+  Extract<FactoryFindingStatus, "dismissed" | "converted">,
+  Copy
+> = {
+  dismissed: msg({ context: "state of a code review comment" })`Dismissed`,
+  converted: msg({ context: "state of a code review comment" })`Now a task`,
+};
+
+export const FACTORY_EVENT_LABELS: Record<FactoryEventKind, Copy> = {
+  factory_created: msg("Factory created"),
+  plan_saved: msg("Plan saved"),
+  settings_changed: msg("Options changed"),
+  factory_started: msg("Factory started"),
+  factory_paused: msg("Factory paused"),
+  factory_resumed: msg("Factory resumed"),
+  factory_completed: msg("Factory completed"),
+  factory_cancelled: msg("Factory cancelled"),
+  factory_merged: msg("Result merged"),
+  cost_limit_reached: msg("Cost limit reached"),
+  stage_added: msg("Stage added"),
+  stage_started: msg("Stage started"),
+  stage_check_started: msg("Testing the whole stage"),
+  stage_failed: msg("The stage as a whole did not pass"),
+  stage_approval_needed: msg("Waiting for you to start the next stage"),
+  stage_done: msg("Stage done"),
+  task_added: msg("Task added"),
+  task_edited: msg("Task edited"),
+  task_removed: msg("Task removed"),
+  task_started: msg("Work on a task started"),
+  task_test_started: msg("Test started"),
+  task_test_failed: msg("Test failed"),
+  task_review_started: msg("Test passed, review started"),
+  task_review_rejected: msg("Rejected in review"),
+  task_sent_back: msg("Task sent back"),
+  task_accepted: msg("Task accepted"),
+  task_merge_conflict: msg("Conflict with finished work"),
+  task_attention: msg("Needs a decision"),
+  task_stopped: msg("Task stopped"),
+  task_retried: msg("Task tried again"),
+  task_done: msg("Task done"),
+  finding_resolved: msg("Review comment settled"),
+  question_passed_on: msg("Question passed on to you"),
+};
+
+const MERGE_PROBLEM_LABELS: Record<FactoryMergeProblem, (branch: string, files: string) => Copy> = {
+  nothing_to_merge: () => msg("The factory has not finished anything yet."),
+  no_base_branch: () => msg("The project was on no branch when the factory started."),
+  other_branch: (branch) =>
+    msg`The project has another branch checked out. Switch it to ${{ branch }} and try again.`,
+  merge_in_progress: () => msg("The project is in the middle of another merge. Finish that first."),
+  conflict: (branch, files) =>
+    msg`It conflicts with what ${{ branch }} has now, in: ${{ files }}. Your files are as they were.`,
+  unreadable: () => msg("The project's folder could not be read."),
+  refused: () =>
+    msg("Git refused, usually because changes you have not committed touch the same files."),
+};
+
+export function factoryMergeErrorText(error: unknown, messages: MessageResolver): string {
+  if (
+    typeof error === "object" &&
+    error !== null &&
+    "_tag" in error &&
+    error._tag === "FactoryMergeError"
+  ) {
+    const { branch, files, problem } = error as FactoryMergeError;
+    return messages(MERGE_PROBLEM_LABELS[problem](branch ?? "", files.join(", ")));
+  }
+  return errorDisplayMessage(error, messages) ?? messages(msg("An error occurred."));
+}
 
 const REASON_LABELS: Record<FactoryActionReason, Copy> = {
   factory_disabled: msg("AI Factory is turned off in Settings."),

@@ -21670,5 +21670,172 @@
   "71909f4f243403ba": "Zadania naraz",
   "6c5f55c356d101ce": "beta factory orchestrator board plan stages tasks agents test review",
   "d47d89be68d6b522": "factory parallel tasks agents limit concurrency",
-  "9078c4c8617f7b48": "Twoja kolej"
+  "9078c4c8617f7b48": "Twoja kolej",
+  "5e5edfcb75bdf1b8": [["spent"], " z ", ["limit"]],
+  "c2e74428caf6a4ab": "Limit kosztu w dolarach",
+  "887eaea8f4511fa6": "Brak",
+  "d1051707c702ee3b": "Nowy limit kosztu w dolarach",
+  "9508645260d7b19b": "Limit kosztu",
+  "f5c114629e832fc2": [
+    "Limit nie obejmuje ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ": cena jest nieznana."
+  ],
+  "09ef283d1b493b2a": "Podnieś limit",
+  "6476f5de3b9ae3e1": "Niezrobione",
+  "7c00be911f9610f9": "Nierozwiązane uwagi z przeglądu",
+  "8483aee5dd6781b9": [
+    "Gotowe zadania: ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " z ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "6b0b57f6769491ba": [
+    "Czas pracy: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "1c247496ad74d457": [
+    "Testy: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "d9bd647d229ceee0": [
+    "Cały etap: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "387052011e2cf35d": "Usunięte",
+  "adb55f1dd57e64cb": "Nieukończone",
+  "61f1e5c6794691fe": "Wynik nie został scalony",
+  "1a3962726749abcc": [
+    "Otwórz ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "change request",
+        "mr": "merge request",
+        "other": "pull request"
+      }
+    ],
+    " #",
+    ["number"]
+  ],
+  "317283e7caa24c00": [
+    "Utwórz ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "change request",
+        "mr": "merge request",
+        "other": "pull request"
+      }
+    ]
+  ],
+  "175f4c538f455605": "Pokaż zmiany",
+  "3673741d632e738b": [
+    "Scal z ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "87d0c6c75aa06c32": [
+    "Scalono z ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " na tym komputerze."
+  ],
+  "dc71350dfb648515": [
+    "Wynik jest na branchu ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ". Twoje pliki są bez zmian."
+  ],
+  "df4ffdb39a751c1b": "Co pokazać z zakończonej fabryki",
+  "35035642b8dc1f58": "Oś czasu",
+  "d2b0cce93ae3e996": "Raport",
+  "b23d605e8e64f396": "Tablica",
+  "8e6193de91353e75": "Wczytywanie osi czasu…",
+  "ce846c509eee1d7f": "Ty",
+  "89f97ee46b17e393": "Orkiestrator",
+  "be306b50bd2dcacc": "Osiągnięto limit kosztu",
+  "ef66ed64de940674": "Zadania w toku zostaną dokończone. Nic nowego nie ruszy, dopóki nie podniesiesz limitu.",
+  "ccf44dd134b41e43": "Agent ma pytanie",
+  "311cb6fa0b8dbef3": "Agent potrzebuje Twojej zgody",
+  "03aaf54747fd8541": "Odrzucone",
+  "358b639c5c589228": "Teraz jako zadanie",
+  "655189743716aeaf": "Utworzono fabrykę",
+  "742319eaf305cf01": "Zapisano plan",
+  "59da08855797d20c": "Zmieniono opcje",
+  "2a70d74123f99fc2": "Uruchomiono fabrykę",
+  "4efde61528e6128f": "Wstrzymano fabrykę",
+  "50b886190860ca82": "Wznowiono fabrykę",
+  "016fbb98113e5b6e": "Fabryka ukończona",
+  "27bb57d17fd3bfb1": "Anulowano fabrykę",
+  "c9deb3425b0f6b42": "Scalono wynik",
+  "769a45e560db6546": "Osiągnięto limit kosztu",
+  "da71d3f42da17c08": "Dodano etap",
+  "79bda08b4d436145": "Rozpoczęto etap",
+  "e48f1f74202450ca": "Testowanie całego etapu",
+  "fbba21ba79beea71": "Etap jako całość nie przeszedł",
+  "f714d467a496e4e1": "Czeka, aż rozpoczniesz następny etap",
+  "3f70d80429547ee7": "Etap gotowy",
+  "fa337e5980435648": "Dodano zadanie",
+  "abe4df2995d05532": "Zmieniono zadanie",
+  "31b1f18fdda13bf1": "Usunięto zadanie",
+  "5b086b0231d82ce1": "Rozpoczęto pracę nad zadaniem",
+  "ef08578ddf9d1ee6": "Rozpoczęto testy",
+  "dd34523bd7749fdc": "Testy nie przeszły",
+  "30972d2e926b7797": "Testy przeszły, rozpoczęto przegląd",
+  "1e383ae2c29aec20": "Odrzucona w przeglądzie",
+  "970947102c9a47a3": "Odesłano zadanie do poprawy",
+  "f2ca6683a7ec4b5b": "Zaakceptowano zadanie",
+  "fa9802040e9e4e55": "Konflikt z ukończoną pracą",
+  "3e1a536a57315cad": "Potrzebna decyzja",
+  "62dfabf22eacc49e": "Zatrzymano zadanie",
+  "46b973fc1f415e18": "Ponowiono zadanie",
+  "0ad5d19e9bddd814": "Zadanie gotowe",
+  "1c1ace03e53c0531": "Rozstrzygnięto uwagę z przeglądu",
+  "c33813cc6df155f5": "Przekazano Ci pytanie",
+  "4c1783d00032f2cb": "Fabryka niczego jeszcze nie ukończyła.",
+  "f32e86b9dedd5540": "Projekt nie był na żadnym branchu, gdy fabryka ruszała.",
+  "0f152a51738345f1": [
+    "W projekcie jest teraz inny branch. Przełącz go na ",
+    ["branch"],
+    " i spróbuj ponownie."
+  ],
+  "b84dc1c326bf80b0": "W projekcie trwa inne scalanie. Najpierw je dokończ.",
+  "a024e0faf869c68b": [
+    "Wynik jest w konflikcie z obecnym stanem ",
+    ["branch"],
+    " w: ",
+    ["files"],
+    ". Twoje pliki są takie, jakie były."
+  ],
+  "7a403325cc0877ab": "Nie udało się odczytać folderu projektu.",
+  "b43416d6119fbdb8": "Git odmówił, zwykle dlatego, że niezacommitowane zmiany dotyczą tych samych plików.",
+  "07e92ab5726ee497": "Fabryka czeka na Ciebie",
+  "96253050f8c68b61": "Otwórz fabrykę"
 }

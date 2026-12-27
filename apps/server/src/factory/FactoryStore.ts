@@ -59,7 +59,10 @@ export class FactoryStore extends Context.Service<
     /** Leaves it out of every list. `get` still finds it. */
     readonly remove: (factoryId: FactoryId, at: string) => Effect.Effect<void>;
     readonly isRemoved: (factoryId: FactoryId) => Effect.Effect<boolean>;
-    readonly events: (factoryId: FactoryId) => Effect.Effect<ReadonlyArray<FactoryEvent>>;
+    readonly events: (
+      factoryId: FactoryId,
+      since?: number,
+    ) => Effect.Effect<ReadonlyArray<FactoryEvent>>;
     /** Writes what differs from `previous`, which must be what is stored. */
     readonly save: (
       previous: FactorySnapshot | null,
@@ -186,10 +189,11 @@ const make = Effect.gen(function* () {
     Effect.orDie,
   );
 
-  const readEvents = Effect.fn("FactoryStore.events")(function* (factoryId: FactoryId) {
+  const readEvents = Effect.fn("FactoryStore.events")(function* (factoryId: FactoryId, since = 0) {
     return yield* events.decodeAll(
       yield* sql<PayloadRow>`
-        SELECT payload_json FROM factory_events WHERE factory_id = ${factoryId} ORDER BY sequence
+        SELECT payload_json FROM factory_events
+        WHERE factory_id = ${factoryId} AND sequence > ${since} ORDER BY sequence
       `,
     );
   }, Effect.orDie);

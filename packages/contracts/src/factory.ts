@@ -62,6 +62,8 @@ export const FactoryCostLimitUsd = Schema.Number.check(Schema.isFinite(), Schema
 export const FactoryWorkspace = Schema.Struct({
   branch: TrimmedNonEmptyString,
   worktreePath: TrimmedNonEmptyString,
+  /** The branch the project was on when the factory started. Null when it was on none. */
+  baseBranch: Schema.NullOr(TrimmedNonEmptyString),
   /** What the project had checked out when the factory started. */
   baseCommit: TrimmedNonEmptyString,
   headCommit: TrimmedNonEmptyString,
@@ -96,12 +98,16 @@ export const Factory = Schema.Struct({
   modelRules: FactoryModelRules,
   checkerPicks: FactoryCheckerPicks,
   costLimitUsd: Schema.NullOr(FactoryCostLimitUsd),
+  /** Nothing new starts until the user raises the limit. What runs goes on to the end of its task. */
+  costLimitReached: Schema.Boolean,
   maxParallelTasks: PositiveInt,
   /** Task numbers are never reused once a factory runs. */
   nextTaskNumber: PositiveInt,
   createdAt: IsoDateTime,
   updatedAt: IsoDateTime,
   endedAt: Schema.NullOr(IsoDateTime),
+  /** When the user last merged the result into the base branch from here. */
+  mergedAt: Schema.NullOr(IsoDateTime),
 });
 export type Factory = typeof Factory.Type;
 
@@ -124,6 +130,8 @@ export const FactoryStage = Schema.Struct({
   problem: Schema.NullOr(Schema.String),
   /** Counts checks of the stage, so a verdict of an earlier check is not taken for this one's. */
   check: NonNegativeInt,
+  /** How the stage as a whole was tested, once that passed. */
+  checkSummary: Schema.NullOr(Schema.String),
   testerThreadId: Schema.NullOr(ThreadId),
   reviewerThreadId: Schema.NullOr(ThreadId),
   request: Schema.NullOr(FactoryRequest),
@@ -225,6 +233,8 @@ export const FactoryAttempt = Schema.Struct({
   /** The work under test, with the factory branch merged in. */
   commitSha: Schema.NullOr(TrimmedNonEmptyString),
   request: Schema.NullOr(FactoryRequest),
+  /** How the work was tested, once that passed. */
+  testSummary: Schema.NullOr(Schema.String),
   /** What the last check said, or what the user wrote when sending it back. */
   note: Schema.NullOr(Schema.String),
   /** Null while the phase that needs the thread has not been launched. */
@@ -347,6 +357,12 @@ export function factoryCost(
   };
 }
 
+/** Only dollars count towards the limit; other currencies and unknown costs cannot. */
+export function isFactoryCostLimitReached(limitUsd: number | null, cost: FactoryCost): boolean {
+  const spent = cost.amounts.find(({ currency }) => currency === "USD")?.amount ?? 0;
+  return limitUsd !== null && spent >= limitUsd;
+}
+
 export const FactoryEventKind = Schema.Literals([
   "factory_created",
   "plan_saved",
@@ -356,6 +372,8 @@ export const FactoryEventKind = Schema.Literals([
   "factory_resumed",
   "factory_completed",
   "factory_cancelled",
+  "factory_merged",
+  "cost_limit_reached",
   "stage_added",
   "stage_started",
   "stage_check_started",
@@ -611,6 +629,7 @@ export type FactoryWaiting =
   | { readonly kind: "plan" }
   | { readonly kind: "stage_approval"; readonly stageNumber: number }
   | { readonly kind: "problem"; readonly detail: string }
+  | { readonly kind: "cost_limit" }
   | {
       readonly kind: "request";
       readonly request: FactoryRequest;
@@ -651,6 +670,7 @@ export function factoryWaiting({
     }
   }
   if (factory.problem !== null) waiting.push({ kind: "problem", detail: factory.problem });
+  if (factory.costLimitReached) waiting.push({ kind: "cost_limit" });
   if (factory.status === "planning" && tasks.length > 0) waiting.push({ kind: "plan" });
   if (factory.status === "awaiting_approval") {
     const last = stages.findLast(({ status }) => status === "done");
@@ -707,6 +727,8 @@ export interface FactoryView extends FactorySnapshot {
   readonly usage: ReadonlyArray<FactoryThreadUsage>;
   /** Null when the plan can start, or already has. */
   readonly startProblem: FactoryStartProblem | null;
+  /** Chosen models whose work a cost limit does not see, because nothing says what they cost. */
+  readonly unpricedModels: ReadonlyArray<string>;
 }
 
 export const FactorySubscribeInput = Schema.Struct({ factoryId: FactoryId });
@@ -716,6 +738,7 @@ export const FactoryViewUpdate = Schema.Struct({
   reset: Schema.Boolean,
   factory: Factory,
   startProblem: Schema.NullOr(FactoryStartProblem),
+  unpricedModels: Schema.Array(Schema.String),
   stages: Schema.Array(FactoryStage),
   tasks: Schema.Array(FactoryTask),
   attempts: Schema.Array(FactoryAttempt),
@@ -755,6 +778,7 @@ export function factoryViewUpdate(
     reset: held === null,
     factory: next.factory,
     startProblem: next.startProblem,
+    unpricedModels: next.unpricedModels,
     stages: changed(held?.stages, next.stages, VIEW_KEYS.stage),
     tasks: changed(held?.tasks, next.tasks, VIEW_KEYS.task),
     attempts: changed(held?.attempts, next.attempts, VIEW_KEYS.attempt),
@@ -775,6 +799,7 @@ export function applyFactoryViewUpdate(
   return {
     factory: update.factory,
     startProblem: update.startProblem,
+    unpricedModels: update.unpricedModels,
     stages: replaced(base?.stages ?? [], update.stages, VIEW_KEYS.stage).slice(
       0,
       update.stageCount,
@@ -806,3 +831,41 @@ export const FactoryCommandInput = Schema.Struct({
   command: FactoryCommand,
 });
 export type FactoryCommandInput = typeof FactoryCommandInput.Type;
+
+export const FactoryTimelineInput = Schema.Struct({ factoryId: FactoryId });
+
+/** Everything that happened first, then what happens next. Oldest first. */
+export const FactoryTimelineUpdate = Schema.Array(FactoryEvent);
+export type FactoryTimelineUpdate = typeof FactoryTimelineUpdate.Type;
+
+export const FactoryMergeInput = Schema.Struct({ factoryId: FactoryId });
+export type FactoryMergeInput = typeof FactoryMergeInput.Type;
+
+const FACTORY_MERGE_MESSAGES = {
+  nothing_to_merge: "The factory has finished nothing yet.",
+  no_base_branch: "The project was on no branch when the factory started.",
+  other_branch: "The project has another branch checked out.",
+  merge_in_progress: "The project's checkout is in the middle of another merge.",
+  conflict: "The result conflicts with what the branch has now.",
+  unreadable: "The project's checkout could not be read.",
+  refused: "Git refused the merge, usually because uncommitted changes touch the same files.",
+} as const;
+
+export const FactoryMergeProblem = Schema.Literals(
+  Object.keys(FACTORY_MERGE_MESSAGES) as Array<keyof typeof FACTORY_MERGE_MESSAGES>,
+);
+export type FactoryMergeProblem = typeof FactoryMergeProblem.Type;
+
+/** The merge did not happen, and the checkout is as it was. */
+export class FactoryMergeError extends Schema.TaggedError<FactoryMergeError>()(
+  "FactoryMergeError",
+  {
+    problem: FactoryMergeProblem,
+    branch: Schema.NullOr(Schema.String),
+    files: Schema.Array(Schema.String),
+  },
+) {
+  override get message(): string {
+    return FACTORY_MERGE_MESSAGES[this.problem];
+  }
+}

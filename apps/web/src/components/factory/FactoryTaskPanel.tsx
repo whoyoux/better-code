@@ -399,6 +399,9 @@ function Attempt({
       {attempt.workSummary === null ? null : (
         <p className="line-clamp-4 text-sm wrap-anywhere">{attempt.workSummary}</p>
       )}
+      {attempt.testSummary === null || attempt.testSummary === attempt.note ? null : (
+        <p className="line-clamp-4 text-muted-foreground wrap-anywhere">{attempt.testSummary}</p>
+      )}
       {attempt.note === null ? null : (
         <p className="line-clamp-4 text-muted-foreground wrap-anywhere">{attempt.note}</p>
       )}

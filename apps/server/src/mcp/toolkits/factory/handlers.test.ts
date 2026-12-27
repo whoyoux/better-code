@@ -286,6 +286,7 @@ describe("factory tools", () => {
         atLeast: false,
         approximate: false,
         limitUsd: null,
+        limitReached: false,
       });
       yield* user({
         type: "task.edit",

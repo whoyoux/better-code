@@ -34,6 +34,10 @@ export type FactoryReport =
   | { readonly type: "factory.workspace"; readonly workspace: FactoryWorkspace }
   /** The factory cannot go on at all. */
   | { readonly type: "factory.failed"; readonly detail: string }
+  /** Whether what the factory cost so far is at the user's limit. */
+  | { readonly type: "factory.costLimit"; readonly reached: boolean }
+  /** The user merged the result into the base branch. */
+  | { readonly type: "factory.merged" }
   /** What a thread the factory started waits for now, itself or through a subagent. */
   | {
       readonly type: "thread.request";
@@ -264,7 +268,7 @@ export function readyFactoryTasks(
   snapshot: FactorySnapshot,
   parallelLimit: number,
 ): ReadonlyArray<FactoryTask> {
-  if (snapshot.factory.status !== "running") return [];
+  if (snapshot.factory.status !== "running" || snapshot.factory.costLimitReached) return [];
   const stage = snapshot.stages.find((stage) => stage.status === "active");
   if (stage === undefined) return [];
   // A task waiting for the user's look runs nothing, so it holds no place.
@@ -324,6 +328,7 @@ const newStage = (number: number, title: string, goal: string): FactoryStage => 
   status: "pending",
   problem: null,
   check: 0,
+  checkSummary: null,
   testerThreadId: null,
   reviewerThreadId: null,
   request: null,
@@ -451,6 +456,7 @@ function beginStageCheck(draft: Draft, stage: FactoryStage) {
     status: "checking",
     problem: null,
     check: stage.check + 1,
+    checkSummary: null,
     testerThreadId: null,
     reviewerThreadId: null,
     request: null,
@@ -601,6 +607,7 @@ function beginAttempt(
     workSummary: null,
     commitSha: null,
     request: null,
+    testSummary: null,
     note: null,
     workerThreadId: null,
     testerThreadId: null,
@@ -988,6 +995,10 @@ const stageIn = step(function* (
 });
 
 const applyReport = step(function* (draft: Draft, report: FactoryReport) {
+  if (report.type === "factory.merged") {
+    draft.setFactory({ mergedAt: draft.at });
+    return draft.log("factory_merged", { detail: draft.factory.workspace?.baseBranch });
+  }
   yield* requireOpen(draft);
   switch (report.type) {
     case "factory.workspace":
@@ -996,6 +1007,9 @@ const applyReport = step(function* (draft: Draft, report: FactoryReport) {
       if (draft.factory.status !== "running") return yield* refuse("wrong_status");
       draft.setFactory({ status: "paused", problem: report.detail });
       return draft.log("factory_paused", { detail: report.detail });
+    case "factory.costLimit":
+      draft.setFactory({ costLimitReached: report.reached });
+      return report.reached ? draft.log("cost_limit_reached") : undefined;
     case "thread.request":
       return yield* recordRequest(draft, report.threadId, report.request);
     case "task.start": {
@@ -1051,7 +1065,7 @@ const applyReport = step(function* (draft: Draft, report: FactoryReport) {
         draft.log("task_test_failed", { task: report.taskNumber, detail: report.summary });
         return yield* redo(draft, attempt, "test_failed", report.summary);
       }
-      draft.setAttempt(attempt, { note: report.summary });
+      draft.setAttempt(attempt, { testSummary: report.summary, note: report.summary });
       if (draft.factory.reviewMode !== "per_task") return yield* passChecks(draft, attempt);
       draft.setAttempt(attempt, { phase: "reviewing", request: null });
       draft.setTask(report.taskNumber, { column: "review" });
@@ -1113,6 +1127,7 @@ const applyReport = step(function* (draft: Draft, report: FactoryReport) {
     case "stage.checked":
       yield* stageIn(draft, report, "checking");
       if (!report.passed) return failStage(draft, report.stageNumber, report.summary);
+      draft.setStage(report.stageNumber, { checkSummary: report.summary });
       if (draft.factory.reviewMode !== "per_stage") return finishStage(draft, report.stageNumber);
       return draft.setStage(report.stageNumber, { status: "reviewing", request: null });
     case "stage.reviewed":

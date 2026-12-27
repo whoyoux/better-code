@@ -52,7 +52,11 @@ export class FactoryService extends Context.Service<
     readonly isRemoved: (factoryId: FactoryId) => Effect.Effect<boolean>;
     /** The factory a thread orchestrates or, once that has ended, the last one it did. */
     readonly forThread: (threadId: ThreadId) => Effect.Effect<Option.Option<Factory>>;
-    readonly events: (factoryId: FactoryId) => Effect.Effect<ReadonlyArray<FactoryEvent>>;
+    /** Oldest first, after `since` when it is given. */
+    readonly events: (
+      factoryId: FactoryId,
+      since?: number,
+    ) => Effect.Effect<ReadonlyArray<FactoryEvent>>;
     /** Several commands are applied in order, all of them or none. */
     readonly command: (
       factoryId: FactoryId,
@@ -113,11 +117,13 @@ const make = Effect.gen(function* () {
             modelRules: last?.modelRules ?? {},
             checkerPicks: {},
             costLimitUsd: null,
+            costLimitReached: false,
             maxParallelTasks: factoryMaxParallelTasks,
             nextTaskNumber: 1,
             createdAt: at,
             updatedAt: at,
             endedAt: null,
+            mergedAt: null,
           },
           stages: [],
           tasks: [],

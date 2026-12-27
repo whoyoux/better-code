@@ -426,9 +426,13 @@ import {
   FactoriesUpdate,
   FactoryActionError,
   FactoryCommandInput,
+  FactoryMergeError,
+  FactoryMergeInput,
   FactoryModelUnavailableError,
   FactoryNotFoundError,
   FactorySubscribeInput,
+  FactoryTimelineInput,
+  FactoryTimelineUpdate,
   FactoryViewUpdate,
 } from "./factory.ts";
 import {
@@ -633,7 +637,9 @@ export const WS_METHODS = {
 
   factoriesSubscribe: "factories.subscribe",
   factorySubscribe: "factory.subscribe",
+  factoryTimeline: "factory.timeline",
   factoryCommand: "factory.command",
+  factoryMerge: "factory.merge",
 
   scheduledTasksSubscribe: "scheduledTasks.subscribe",
   scheduledTasksUpsert: "scheduledTasks.upsert",
@@ -2318,6 +2324,23 @@ const WsFactorySubscribeRpc = Rpc.make(WS_METHODS.factorySubscribe, {
   stream: true,
 });
 
+const WsFactoryTimelineRpc = Rpc.make(WS_METHODS.factoryTimeline, {
+  payload: FactoryTimelineInput,
+  success: FactoryTimelineUpdate,
+  error: Schema.Union([FactoryNotFoundError, EnvironmentAuthorizationError]),
+  stream: true,
+});
+
+const WsFactoryMergeRpc = Rpc.make(WS_METHODS.factoryMerge, {
+  payload: FactoryMergeInput,
+  error: Schema.Union([
+    FactoryMergeError,
+    FactoryNotFoundError,
+    ServerSettingsError,
+    EnvironmentAuthorizationError,
+  ]),
+});
+
 const WsFactoryCommandRpc = Rpc.make(WS_METHODS.factoryCommand, {
   payload: FactoryCommandInput,
   error: Schema.Union([
@@ -2526,7 +2549,9 @@ export const WsRpcGroup = RpcGroup.make(
   WsWorkflowsDeleteDefinitionRpc,
   WsFactoriesSubscribeRpc,
   WsFactorySubscribeRpc,
+  WsFactoryTimelineRpc,
   WsFactoryCommandRpc,
+  WsFactoryMergeRpc,
   WsScheduledTasksSubscribeRpc,
   WsScheduledTasksUpsertRpc,
   WsScheduledTasksSetEnabledRpc,

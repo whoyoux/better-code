@@ -2383,7 +2383,10 @@ export const layerWsRpc = (
           providerSessionManager.subscribePromptSuggestion(input.threadId),
         [WS_METHODS.factoriesSubscribe]: (_input) => factoryFeed.watchAll,
         [WS_METHODS.factorySubscribe]: (input) => factoryFeed.watch(input.factoryId),
+        [WS_METHODS.factoryTimeline]: (input) => factoryFeed.timeline(input.factoryId),
         [WS_METHODS.factoryCommand]: (input) => factoryFeed.command(input.factoryId, input.command),
+        [WS_METHODS.factoryMerge]: (input) =>
+          factoryFeed.merge(input.factoryId).pipe(Effect.flatMap(refreshGitStatus)),
         [WS_METHODS.workflowsSubscribe]: (input) =>
           input.changes === true ? workflows.watch : Workflows.wholeLists(workflows.watch),
         [WS_METHODS.workflowsCounts]: (_input) => workflows.counts,

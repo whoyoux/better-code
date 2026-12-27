@@ -1,5 +1,4 @@
 import {
-  type FactoryTask,
   type FactoryView,
   type FactoryWaiting as Waiting,
   factoryWaiting,
@@ -11,6 +10,7 @@ import type { ReactNode } from "react";
 
 import { Button } from "../ui/button";
 import { FACTORY_ATTENTION_LABELS } from "./factoryCopy";
+import { RaiseFactoryCostLimit } from "./FactoryCostLimit";
 import type { SendFactoryCommand } from "./factoryState";
 
 /** Everything only the user can move on, above the board. The plan has its own bar. */
@@ -39,7 +39,7 @@ export function FactoryWaiting({
         <WaitingRow
           key={waitingKey(item)}
           item={item}
-          tasks={view.tasks}
+          view={view}
           canCommand={canCommand}
           send={send}
           onOpenThread={onOpenThread}
@@ -65,14 +65,14 @@ function waitingKey(item: Waiting): string {
 
 function WaitingRow({
   item,
-  tasks,
+  view,
   canCommand,
   send,
   onOpenThread,
   onOpenTask,
 }: {
   readonly item: Waiting;
-  readonly tasks: ReadonlyArray<FactoryTask>;
+  readonly view: FactoryView;
   readonly canCommand: boolean;
   readonly send: SendFactoryCommand;
   readonly onOpenThread: (threadId: ThreadId) => void;
@@ -81,7 +81,7 @@ function WaitingRow({
   const gt = useGT();
   const messages = useMessages();
   const taskName = (number: number) =>
-    `#${number} ${tasks.find((task) => task.number === number)?.title ?? ""}`.trim();
+    `#${number} ${view.tasks.find((task) => task.number === number)?.title ?? ""}`.trim();
   switch (item.kind) {
     case "plan":
       return null;
@@ -113,6 +113,23 @@ function WaitingRow({
             >
               <T context="continue a paused factory">Resume</T>
             </Button>
+          }
+        />
+      );
+    case "cost_limit":
+      return (
+        <Row
+          title={gt`The cost limit is reached`}
+          detail={
+            <T>Tasks in progress are finished. Nothing new starts until you raise the limit.</T>
+          }
+          action={
+            <RaiseFactoryCostLimit
+              key={view.factory.costLimitUsd}
+              view={view}
+              canCommand={canCommand}
+              send={send}
+            />
           }
         />
       );

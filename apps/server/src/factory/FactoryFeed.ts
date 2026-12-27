@@ -5,9 +5,12 @@ import {
   factoryCost,
   type FactoryCreateInput,
   type FactoryId,
+  type FactoryMergeError,
   FactoryModelUnavailableError,
   type FactoryNotFoundError,
+  type FactorySnapshot,
   type FactorySummary,
+  type FactoryTimelineUpdate,
   type FactoryView,
   factoryViewUpdate,
   type FactoryViewUpdate,
@@ -15,6 +18,8 @@ import {
   isProviderAvailable,
   type ModelSelection,
   type ProjectId,
+  resolveFactoryCheckerModel,
+  resolveFactoryTaskModel,
   type ServerSettingsError,
 } from "@better-code/contracts";
 import { resolveProjectProviderInstanceEnabled } from "@better-code/contracts/settings";
@@ -27,7 +32,9 @@ import * as PubSub from "effect/PubSub";
 import * as Stream from "effect/Stream";
 
 import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
+import * as ThreadManagement from "../orchestration-v2/ThreadManagementService.ts";
 import * as ServerSettings from "../serverSettings.ts";
+import * as FactoryCheckouts from "./FactoryCheckouts.ts";
 import * as FactoryService from "./FactoryService.ts";
 import { factoryStartProblem } from "./factoryTransitions.ts";
 import * as FactoryUsage from "./FactoryUsage.ts";
@@ -42,6 +49,14 @@ export class FactoryFeed extends Context.Service<
     readonly watch: (
       factoryId: FactoryId,
     ) => Stream.Stream<FactoryViewUpdate, FactoryNotFoundError>;
+    /** Every event of the factory now, then each new one. */
+    readonly timeline: (
+      factoryId: FactoryId,
+    ) => Stream.Stream<FactoryTimelineUpdate, FactoryNotFoundError>;
+    /** Merges the result into the branch the factory started from, and tells in which checkout. */
+    readonly merge: (
+      factoryId: FactoryId,
+    ) => Effect.Effect<string, FactoryMergeError | FactoryNotFoundError | ServerSettingsError>;
     /** Applies what the user did, once every model it names is known to run in the project. */
     readonly command: (
       factoryId: FactoryId,
@@ -76,11 +91,24 @@ function modelsOf(command: FactoryCommand): ReadonlyArray<ModelSelection | null 
   }
 }
 
+/** Every model the plan would use as it stands. */
+function chosenModels({ factory, tasks }: FactorySnapshot): ReadonlyArray<ModelSelection> {
+  return [
+    ...tasks
+      .filter(({ cancelled, column }) => !cancelled && column !== "done")
+      .map((task) => resolveFactoryTaskModel(factory, task)?.selection),
+    resolveFactoryCheckerModel(factory, "tester"),
+    factory.reviewMode === "off" ? null : resolveFactoryCheckerModel(factory, "reviewer"),
+  ].filter((selection) => selection !== null && selection !== undefined);
+}
+
 const make = Effect.gen(function* () {
   const factories = yield* FactoryService.FactoryService;
   const usage = yield* FactoryUsage.FactoryUsage;
   const providers = yield* ProviderRegistry.ProviderRegistry;
   const settings = yield* ServerSettings.ServerSettingsService;
+  const checkouts = yield* FactoryCheckouts.FactoryCheckouts;
+  const threads = yield* ThreadManagement.ThreadManagementService;
 
   /** Taken before the first read, so nothing falls between the two. */
   const subscribe = Effect.gen(function* () {
@@ -142,6 +170,8 @@ const make = Effect.gen(function* () {
       usage: yield* usage.get(factoryId),
       startProblem:
         problem === null ? null : { reason: problem.reason, taskNumbers: problem.taskNumbers },
+      unpricedModels:
+        snapshot.factory.endedAt === null ? yield* usage.unpriced(chosenModels(snapshot)) : [],
     };
     return view;
   });
@@ -182,6 +212,47 @@ const make = Effect.gen(function* () {
           (held, view) => [view, [factoryViewUpdate(held, view, Equal.equals)]] as const,
         ),
       ),
+    timeline: (factoryId) =>
+      Stream.unwrap(
+        Effect.gen(function* () {
+          const changes = yield* PubSub.subscribe(factories.changes);
+          yield* factories.get(factoryId);
+          return Stream.concat(
+            Stream.make(factoryId),
+            Stream.fromSubscription(changes).pipe(Stream.filter((id) => id === factoryId)),
+          );
+        }),
+      ).pipe(
+        Stream.mapAccumEffect(
+          () => 0,
+          (since, id) =>
+            factories
+              .events(id, since)
+              .pipe(
+                Effect.map(
+                  (events) =>
+                    [
+                      events.at(-1)?.sequence ?? since,
+                      events.length === 0 ? [] : [events],
+                    ] as const,
+                ),
+              ),
+        ),
+      ),
+    merge: Effect.fn("FactoryFeed.merge")(function* (factoryId) {
+      const { factory } = yield* factories.get(factoryId);
+      const shell = yield* threads
+        .getThreadShell(factory.orchestratorThreadId)
+        .pipe(Effect.orElseSucceed(() => null));
+      const cwd = yield* checkouts.deliver(factory, shell?.worktreePath ?? null);
+      yield* (
+        factories
+          .report(factoryId, { type: "factory.merged" })
+          // This report is never refused.
+          .pipe(Effect.catchTags({ FactoryActionError: Effect.die }))
+      );
+      return cwd;
+    }),
     command: Effect.fn("FactoryFeed.command")(function* (factoryId, command) {
       const { factory } = yield* factories.get(factoryId);
       const kept = new Set(Object.values(factory.modelRules));

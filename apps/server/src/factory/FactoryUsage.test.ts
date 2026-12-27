@@ -214,7 +214,13 @@ const setup = Effect.gen(function* () {
   yield* service.command(id, "user", { type: "factory.start" });
   yield* service.report(id, {
     type: "factory.workspace",
-    workspace: { branch: "factory", worktreePath: "/tmp/f", baseCommit: "a", headCommit: "a" },
+    workspace: {
+      branch: "factory",
+      worktreePath: "/tmp/f",
+      baseBranch: "main",
+      baseCommit: "a",
+      headCommit: "a",
+    },
   });
   const work = Effect.fnUntraced(function* (taskNumber: number, ordinal: number, thread: string) {
     yield* service.report(id, { type: "task.start", taskNumber });
@@ -445,6 +451,20 @@ describe("FactoryUsage", () => {
       world.asked.length = 0;
       yield* collect;
       assert.deepEqual(world.asked, [["orchestrator"]]);
+    }),
+  );
+
+  test(
+    "names the models that no cost limit can count",
+    Effect.gen(function* () {
+      const usage = yield* FactoryUsage.FactoryUsage;
+      const on = (instanceId: string, model: string) => ({
+        instanceId: ProviderInstanceId.make(instanceId),
+        model,
+      });
+      // Kilo has no price list here because it reports what it cost.
+      const selections = [on("codex", "listed"), on("codex", "new"), on("kilo", "new-at-kilo")];
+      assert.deepEqual(yield* usage.unpriced([...selections, ...selections]), ["new"]);
     }),
   );
 });

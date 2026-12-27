@@ -5,6 +5,7 @@ import type {
   FactoryUsageGap,
   FactoryUsageRole,
   FactoryUsageRow,
+  ModelSelection,
   OrchestrationV2ProviderThread,
   OrchestrationV2ProviderTurn,
   OrchestrationV2Run,
@@ -44,6 +45,10 @@ export class FactoryUsage extends Context.Service<
     readonly get: (factoryId: FactoryId) => Effect.Effect<ReadonlyArray<FactoryThreadUsage>>;
     /** Reads again whatever may have changed since the last time. */
     readonly collect: (factoryId: FactoryId) => Effect.Effect<void>;
+    /** The models among these whose use has no price, so no cost limit counts it. */
+    readonly unpriced: (
+      selections: ReadonlyArray<ModelSelection>,
+    ) => Effect.Effect<ReadonlyArray<string>>;
     readonly start: Effect.Effect<void, never, Scope.Scope>;
   }
 >()("better-code/factory/FactoryUsage") {}
@@ -491,6 +496,42 @@ const make = Effect.gen(function* () {
     changes,
     get: store.usage,
     collect,
+    unpriced: Effect.fn("FactoryUsage.unpriced")(
+      function* (selections) {
+        const { providerInstances } = yield* settings.getSettings;
+        const records = selections.flatMap(({ instanceId, model }): ReadonlyArray<UsageRecord> => {
+          const driver = providerInstances[instanceId]?.driver ?? instanceId;
+          const provider = UsageService.usageProviderOf(driver);
+          // Agents without a price list, Kilo among them, report what they cost themselves.
+          if (provider === undefined) return [];
+          return [
+            {
+              provider,
+              timestampMs: 0,
+              model,
+              sessionId: "",
+              totals: { ...EMPTY_TOTALS, uncachedInputTokens: 1, outputTokens: 1 },
+              reportedCostUsd: null,
+              speed: "standard",
+              dedupeKey: null,
+            },
+          ];
+        });
+        const priced = yield* usage.price(records);
+        return [
+          ...new Set(
+            priced.flatMap(({ costSource }, index) =>
+              costSource === "unpriced" ? [records[index]!.model] : [],
+            ),
+          ),
+        ];
+      },
+      Effect.catchCause((cause) =>
+        Effect.logWarning("Could not look up the prices of a factory's models", { cause }).pipe(
+          Effect.as([]),
+        ),
+      ),
+    ),
     start: Effect.gen(function* () {
       const factoryChanges = yield* PubSub.subscribe(factories.changes);
       yield* forkParked(

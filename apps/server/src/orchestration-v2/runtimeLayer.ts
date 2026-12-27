@@ -350,8 +350,8 @@ const layerFactoryProvided = Layer.effectDiscard(
   }),
 ).pipe(
   Layer.provide(Layer.merge(FactoryRunner.layer, FactoryRequestReactor.layer)),
-  Layer.provide(Layer.merge(FactoryCheckouts.layer, WorkflowAgentThreads.layer)),
   Layer.merge(FactoryFeed.layer),
+  Layer.provide(Layer.merge(FactoryCheckouts.layer, WorkflowAgentThreads.layer)),
   Layer.provideMerge(Layer.merge(layerFactoryServiceProvided, layerFactoryUsageProvided)),
   Layer.provide(
     Layer.mergeAll(

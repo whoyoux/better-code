@@ -12,6 +12,7 @@ import {
   ArrowLeftIcon,
   EllipsisIcon,
   FactoryIcon,
+  HistoryIcon,
   MessagesSquareIcon,
   PauseIcon,
   PlayIcon,
@@ -40,6 +41,7 @@ import {
 } from "../ui/dialog";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "../ui/empty";
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../ui/menu";
+import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
 import WorkflowThreadPane from "../workflows/WorkflowThreadPane";
 import { WorkspacePageHeader } from "../WorkspacePageHeader";
 import { currentStageNumber } from "./factoryBoard.logic";
@@ -48,13 +50,16 @@ import { FACTORY_STAGE_STATUS_LABELS, FACTORY_STATUS_LABELS } from "./factoryCop
 import { FactoryCostButton } from "./FactoryCost";
 import { FactoryFindings } from "./FactoryFindings";
 import { FactoryOptionsButton, FactoryRunBar } from "./FactoryOptions";
+import { FactoryReport } from "./FactoryReport";
 import { type SendFactoryCommand, useFactoryCommand, useFactoryView } from "./factoryState";
 import { FactoryTaskForm } from "./FactoryTaskForm";
 import { FactoryTaskPanel } from "./FactoryTaskPanel";
+import { FactoryTimeline } from "./FactoryTimeline";
 import { FactoryWaiting } from "./FactoryWaiting";
 
 type Side =
   | { readonly kind: "chat" }
+  | { readonly kind: "timeline" }
   | { readonly kind: "task"; readonly number: number }
   /** An agent's conversation, over the task it was opened from. */
   | { readonly kind: "thread"; readonly threadId: ThreadId; readonly from: number | null };
@@ -177,6 +182,7 @@ function FactoryLayout({
         send={send}
         onOpenFullChat={onOpenFullChat}
         onOpenThread={openThreadPage}
+        onOpenTimeline={() => setSide({ kind: "timeline" })}
       />
       <div className="flex min-h-0 flex-1">
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
@@ -222,6 +228,8 @@ function FactoryLayout({
                   <T>
                     Task #<Var>{shown.number}</Var>
                   </T>
+                ) : shown.kind === "timeline" ? (
+                  <T context="everything that happened in a factory">Timeline</T>
                 ) : (
                   <T>Agent's conversation</T>
                 )
@@ -238,6 +246,14 @@ function FactoryLayout({
                   key={shown.threadId}
                   threadRef={scopeThreadRef(environmentId, shown.threadId)}
                 />
+              ) : shown.kind === "timeline" ? (
+                view === null ? null : (
+                  <FactoryTimeline
+                    view={view}
+                    environmentId={environmentId}
+                    onOpenTask={(number) => setSide({ kind: "task", number })}
+                  />
+                )
               ) : view === null || selectedTask === undefined ? null : (
                 <FactoryTaskPanel
                   key={selectedTask.number}
@@ -357,6 +373,7 @@ function FactoryHeader({
   send,
   onOpenFullChat,
   onOpenThread,
+  onOpenTimeline,
 }: {
   readonly threadRef: ScopedThreadRef;
   readonly summary: FactorySummary;
@@ -365,6 +382,7 @@ function FactoryHeader({
   readonly send: SendFactoryCommand;
   readonly onOpenFullChat: () => void;
   readonly onOpenThread: (threadId: ThreadId) => void;
+  readonly onOpenTimeline: () => void;
 }) {
   const gt = useGT();
   const messages = useMessages();
@@ -405,7 +423,13 @@ function FactoryHeader({
             </T>
           </span>
         )}
-        {view === null ? null : <FactoryCostButton usage={view.usage} tasks={view.tasks} />}
+        {view === null ? null : (
+          <FactoryCostButton
+            usage={view.usage}
+            tasks={view.tasks}
+            limitUsd={view.factory.costLimitUsd}
+          />
+        )}
         {status === "running" ? (
           <Menu>
             <MenuTrigger render={<Button size="xs" variant="outline" disabled={!canCommand} />}>
@@ -446,6 +470,10 @@ function FactoryHeader({
             <EllipsisIcon />
           </MenuTrigger>
           <MenuPopup align="end">
+            <MenuItem onClick={onOpenTimeline}>
+              <HistoryIcon />
+              <T context="everything that happened in a factory">Timeline</T>
+            </MenuItem>
             <MenuItem onClick={onOpenFullChat}>
               <MessagesSquareIcon />
               <T>Show the chat only</T>
@@ -483,6 +511,8 @@ function FactoryBoardArea({
   readonly onOpenThread: (threadId: ThreadId) => void;
 }) {
   const [picked, setPicked] = useState<number | null>(null);
+  const [showBoard, setShowBoard] = useState(false);
+  const gt = useGT();
   const { factory, stages } = view;
   const current = currentStageNumber(stages);
   const stageNumber = stages.some(({ number }) => number === picked) ? picked : current;
@@ -533,8 +563,41 @@ function FactoryBoardArea({
       </>
     );
   }
+  const ended = factory.endedAt !== null;
+  const switcher = ended ? (
+    <div className="shrink-0 px-4 pt-3">
+      <ToggleGroup
+        aria-label={gt`What to show of the finished factory`}
+        value={[showBoard ? "board" : "report"]}
+        onValueChange={([next]) => {
+          if (next !== undefined) setShowBoard(next === "board");
+        }}
+      >
+        <ToggleGroupItem value="report">
+          <T context="summary of what a finished factory did">Report</T>
+        </ToggleGroupItem>
+        <ToggleGroupItem value="board">
+          <T context="the board with the tasks of a factory">Board</T>
+        </ToggleGroupItem>
+      </ToggleGroup>
+    </div>
+  ) : null;
+  if (ended && !showBoard) {
+    return (
+      <>
+        {switcher}
+        <FactoryReport
+          view={view}
+          environmentId={environmentId}
+          send={send}
+          onOpenTask={onSelectTask}
+        />
+      </>
+    );
+  }
   return (
     <>
+      {switcher}
       <FactoryStageBoard {...board} stageNumber={stageNumber} onSelectStage={setPicked} />
       <StageFooter
         view={view}

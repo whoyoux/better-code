@@ -20205,5 +20205,172 @@
   "71909f4f243403ba": "Tâches simultanées",
   "6c5f55c356d101ce": "beta factory orchestrator board plan stages tasks agents test review",
   "d47d89be68d6b522": "factory parallel tasks agents limit concurrency",
-  "9078c4c8617f7b48": "À vous"
+  "9078c4c8617f7b48": "À vous",
+  "5e5edfcb75bdf1b8": [["spent"], " sur ", ["limit"]],
+  "c2e74428caf6a4ab": "Limite de coût en dollars",
+  "887eaea8f4511fa6": "Aucune",
+  "d1051707c702ee3b": "Nouvelle limite de coût en dollars",
+  "9508645260d7b19b": "Limite de coût",
+  "f5c114629e832fc2": [
+    "La limite ne compte pas ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " : son prix est inconnu."
+  ],
+  "09ef283d1b493b2a": "Relever la limite",
+  "6476f5de3b9ae3e1": "Non fait",
+  "7c00be911f9610f9": "Commentaires de revue encore ouverts",
+  "8483aee5dd6781b9": [
+    "Tâches terminées : ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " sur ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "6b0b57f6769491ba": [
+    "Durée : ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "1c247496ad74d457": [
+    "Tests : ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "d9bd647d229ceee0": [
+    "L’étape entière : ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "387052011e2cf35d": "Supprimé",
+  "adb55f1dd57e64cb": "Non terminée",
+  "61f1e5c6794691fe": "Le résultat n’a pas été fusionné",
+  "1a3962726749abcc": [
+    "Ouvrir la ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "demande de modification",
+        "mr": "merge request",
+        "other": "pull request"
+      }
+    ],
+    " #",
+    ["number"]
+  ],
+  "317283e7caa24c00": [
+    "Créer une ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "demande de modification",
+        "mr": "merge request",
+        "other": "pull request"
+      }
+    ]
+  ],
+  "175f4c538f455605": "Voir les modifications",
+  "3673741d632e738b": [
+    "Fusionner dans ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "87d0c6c75aa06c32": [
+    "Fusionné dans ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " sur cet ordinateur."
+  ],
+  "dc71350dfb648515": [
+    "Le résultat est sur la branche ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ". Vos propres fichiers sont inchangés."
+  ],
+  "df4ffdb39a751c1b": "Ce qu’il faut afficher de la fabrique terminée",
+  "35035642b8dc1f58": "Chronologie",
+  "d2b0cce93ae3e996": "Rapport",
+  "b23d605e8e64f396": "Tableau",
+  "8e6193de91353e75": "Chargement de la chronologie…",
+  "ce846c509eee1d7f": "Vous",
+  "89f97ee46b17e393": "Orchestrateur",
+  "be306b50bd2dcacc": "La limite de coût est atteinte",
+  "ef66ed64de940674": "Les tâches en cours se terminent. Rien de nouveau ne démarre tant que vous n’avez pas relevé la limite.",
+  "ccf44dd134b41e43": "L’agent a une question",
+  "311cb6fa0b8dbef3": "L’agent a besoin de votre autorisation",
+  "03aaf54747fd8541": "Écartée",
+  "358b639c5c589228": "Devenu une tâche",
+  "655189743716aeaf": "Fabrique créée",
+  "742319eaf305cf01": "Plan enregistré",
+  "59da08855797d20c": "Options modifiées",
+  "2a70d74123f99fc2": "Fabrique démarrée",
+  "4efde61528e6128f": "Fabrique en pause",
+  "50b886190860ca82": "Fabrique reprise",
+  "016fbb98113e5b6e": "Fabrique terminée",
+  "27bb57d17fd3bfb1": "Fabrique annulée",
+  "c9deb3425b0f6b42": "Résultat fusionné",
+  "769a45e560db6546": "Limite de coût atteinte",
+  "da71d3f42da17c08": "Étape ajoutée",
+  "79bda08b4d436145": "Étape démarrée",
+  "e48f1f74202450ca": "Test de toute l’étape",
+  "fbba21ba79beea71": "L’étape dans son ensemble n’est pas validée",
+  "f714d467a496e4e1": "Attend que vous démarriez l’étape suivante",
+  "3f70d80429547ee7": "Étape terminée",
+  "fa337e5980435648": "Tâche ajoutée",
+  "abe4df2995d05532": "Tâche modifiée",
+  "31b1f18fdda13bf1": "Tâche retirée",
+  "5b086b0231d82ce1": "Travail sur une tâche démarré",
+  "ef08578ddf9d1ee6": "Test démarré",
+  "dd34523bd7749fdc": "Test échoué",
+  "30972d2e926b7797": "Test réussi, revue démarrée",
+  "1e383ae2c29aec20": "Rejetée en revue",
+  "970947102c9a47a3": "Tâche renvoyée",
+  "f2ca6683a7ec4b5b": "Tâche acceptée",
+  "fa9802040e9e4e55": "Conflit avec du travail terminé",
+  "3e1a536a57315cad": "Une décision est nécessaire",
+  "62dfabf22eacc49e": "Tâche arrêtée",
+  "46b973fc1f415e18": "Nouvel essai de la tâche",
+  "0ad5d19e9bddd814": "Tâche terminée",
+  "1c1ace03e53c0531": "Commentaire de revue réglé",
+  "c33813cc6df155f5": "Question transmise à vous",
+  "4c1783d00032f2cb": "La fabrique n’a encore rien terminé.",
+  "f32e86b9dedd5540": "Le projet n’était sur aucune branche au démarrage de la fabrique.",
+  "0f152a51738345f1": [
+    "Une autre branche est active dans le projet. Passez à ",
+    ["branch"],
+    " et réessayez."
+  ],
+  "b84dc1c326bf80b0": "Une autre fusion est en cours dans le projet. Terminez-la d’abord.",
+  "a024e0faf869c68b": [
+    "Conflit avec l’état actuel de ",
+    ["branch"],
+    " dans : ",
+    ["files"],
+    ". Vos fichiers sont tels qu’ils étaient."
+  ],
+  "7a403325cc0877ab": "Impossible de lire le dossier du projet.",
+  "b43416d6119fbdb8": "Git a refusé, le plus souvent parce que des modifications non commitées touchent les mêmes fichiers.",
+  "07e92ab5726ee497": "La fabrique vous attend",
+  "96253050f8c68b61": "Ouvrir la fabrique"
 }

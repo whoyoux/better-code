@@ -7057,6 +7057,13 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
   )(function* (input) {
     yield* refuseOptionLikeRefName("GitVcsDriver.createBranch", input.cwd, input.startPoint);
     yield* createBranchAt("GitVcsDriver.createBranch", input, "git branch create failed");
+    if (input.baseBranch) {
+      yield* writeConfigValue({
+        cwd: input.cwd,
+        key: branchBaseConfigKey(input.branch),
+        value: input.baseBranch,
+      });
+    }
   });
 
   const readBranchBase: GitVcsDriver.GitVcsDriver["Service"]["readBranchBase"] = Effect.fn(

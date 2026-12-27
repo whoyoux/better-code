@@ -329,6 +329,8 @@ export interface GitCreateBranchInput {
   readonly cwd: string;
   readonly branch: string;
   readonly startPoint: string;
+  /** Recorded as what the branch is compared with and goes back to. */
+  readonly baseBranch?: string | null;
 }
 
 export interface GitMergeRefInput {

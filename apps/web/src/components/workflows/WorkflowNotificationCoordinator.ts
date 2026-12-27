@@ -5,13 +5,8 @@ import { msg } from "gt-react";
 
 import { getClientSettings, subscribeClientSettings } from "../../hooks/useSettings";
 import { m } from "../../i18n/messages";
+import { presentAppNotification } from "../../lib/appNotification";
 import { serverEnvironment } from "../../state/server";
-import {
-  hasDesktopNotifications,
-  hasNotificationSound,
-  playNotificationSound,
-} from "../../threadNotifications";
-import { toastManager } from "../ui/toast";
 import { workflowEnvironmentIdsAtom } from "./useWorkflowEnvironmentIds";
 
 export function createWorkflowCompletionObserver(
@@ -61,52 +56,15 @@ export function createWorkflowCompletionObserver(
 export function startWorkflowNotifications(registry: AtomRegistry.AtomRegistry, router: AnyRouter) {
   const watchers = new Map<EnvironmentId, () => void>();
   const present = (environmentId: EnvironmentId, run: WorkflowRun) => {
-    const { notificationMode, inAppNotificationsEnabled } = getClientSettings();
-    const focused = document.visibilityState === "visible" && document.hasFocus();
-    const title = m(msg("Workflow completed"));
-    const open = () =>
-      void router.navigate({ to: "/workflows", search: { env: environmentId, run: run.runId } });
-    if (hasNotificationSound(notificationMode)) {
-      void playNotificationSound("completion", () =>
-        hasNotificationSound(getClientSettings().notificationMode),
-      );
-    }
-    if (focused && inAppNotificationsEnabled) {
-      const id: ReturnType<typeof toastManager.add> = toastManager.add({
-        type: "success",
-        title,
-        description: run.title,
-        data: { hideCopyButton: true },
-        actionProps: {
-          children: m(msg("Open workflow")),
-          onClick: () => {
-            toastManager.close(id);
-            open();
-          },
-        },
-      });
-    } else if (
-      !focused &&
-      hasDesktopNotifications(notificationMode) &&
-      typeof Notification !== "undefined" &&
-      Notification.permission === "granted"
-    ) {
-      try {
-        const notification = new Notification(title, {
-          body: run.title,
-          tag: `workflow-${environmentId}-${run.runId}`,
-          silent: true,
-        });
-        notification.addEventListener("click", () => {
-          notification.close();
-          window.focus();
-          void window.desktopBridge?.revealWindow().catch(() => undefined);
-          open();
-        });
-      } catch {
-        // Some browsers expose Notification but reject desktop presentation.
-      }
-    }
+    presentAppNotification({
+      kind: "completion",
+      title: m(msg("Workflow completed")),
+      body: run.title,
+      tag: `workflow-${environmentId}-${run.runId}`,
+      actionLabel: m(msg("Open workflow")),
+      open: () =>
+        void router.navigate({ to: "/workflows", search: { env: environmentId, run: run.runId } }),
+    });
   };
 
   const sync = () => {

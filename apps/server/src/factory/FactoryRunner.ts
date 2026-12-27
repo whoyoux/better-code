@@ -1,9 +1,11 @@
 import {
   CommandId,
   type FactoryAttempt,
+  factoryCost,
   type FactoryId,
   type FactorySnapshot,
   type FactoryWorkspace,
+  isFactoryCostLimitReached,
   MessageId,
   type ModelSelection,
   type OrchestrationV2FactoryOrigin,
@@ -49,6 +51,7 @@ import {
 } from "./factoryPrompts.ts";
 import * as FactoryService from "./FactoryService.ts";
 import { type FactoryReport, readyFactoryTasks } from "./factoryTransitions.ts";
+import * as FactoryUsage from "./FactoryUsage.ts";
 
 /** Keeps the work of every open factory going, from the stored state alone. */
 export class FactoryRunner extends Context.Service<
@@ -96,6 +99,7 @@ const make = Effect.gen(function* () {
   const agents = yield* WorkflowAgents.WorkflowAgents;
   const threads = yield* ThreadManagement.ThreadManagementService;
   const settings = yield* ServerSettings.ServerSettingsService;
+  const usage = yield* FactoryUsage.FactoryUsage;
   const scope = yield* Effect.scope;
   const running = yield* FiberMap.make<string>();
   /** The turn each running job waits for, which is stopped with the job. */
@@ -512,7 +516,8 @@ const make = Effect.gen(function* () {
           notification: { source: { kind: "system" }, outcome: "updated", summary },
           attachments: [],
           dispatchMode: { type: "queue_after_active" },
-          createdBy: "system",
+          // The engine refuses a notification from anyone else.
+          createdBy: "agent",
           creationSource: "server",
         })
         .pipe(
@@ -524,9 +529,21 @@ const make = Effect.gen(function* () {
     }
   });
 
+  /** Looks at the cost before anything starts, so a limit that was not raised far enough holds. */
+  const checkCostLimit = Effect.fnUntraced(function* (snapshot: FactorySnapshot) {
+    const { id, status, endedAt, costLimitUsd, costLimitReached } = snapshot.factory;
+    if (status === "planning" || endedAt !== null) return snapshot;
+    const reached =
+      costLimitUsd !== null &&
+      isFactoryCostLimitReached(costLimitUsd, factoryCost(yield* usage.get(id)));
+    return reached === costLimitReached
+      ? snapshot
+      : yield* factories.report(id, { type: "factory.costLimit", reached });
+  });
+
   /** Makes what runs match what the stored state says should. */
   const reconcile = Effect.fn("FactoryRunner.reconcile")(function* (factoryId: FactoryId) {
-    let snapshot = yield* factories.get(factoryId);
+    let snapshot = yield* checkCostLimit(yield* factories.get(factoryId));
     const { factoryEnabled, factoryMaxParallelTasks } = yield* settings.getSettings;
     const keyOf = (name: string) => `factory/${factoryId}/${name}`;
     const open = new Set(openFactoryJobs(snapshot).map((job) => keyOf(job.key)));
@@ -562,6 +579,9 @@ const make = Effect.gen(function* () {
       if (isRunning) continue;
       if (!job.started) {
         if (!mayStart) continue;
+        // At the limit a task that is already worked on still gets its test and review.
+        const isNewWork = job.type === "stage" || job.role === "worker";
+        if (isNewWork && snapshot.factory.costLimitReached) continue;
         if (job.type === "attempt" && room-- <= 0) continue;
       }
       yield* FiberMap.run(running, key, perform(key, snapshot, job), { onlyIfMissing: true });
@@ -581,19 +601,24 @@ const make = Effect.gen(function* () {
   return FactoryRunner.of({
     start: Effect.gen(function* () {
       const changes = yield* PubSub.subscribe(factories.changes);
+      const costs = yield* PubSub.subscribe(usage.changes);
       const settingsChanges = yield* settings.subscribeChanges;
       yield* forkParked(
         attendAll.pipe(
           Effect.andThen(
-            Stream.merge(
-              Stream.fromSubscription(changes).pipe(Stream.map(attend)),
-              settingsChanges.pipe(
-                Stream.map(({ factoryEnabled, factoryMaxParallelTasks }) =>
-                  [factoryEnabled, factoryMaxParallelTasks].join(),
+            Stream.mergeAll(
+              [
+                Stream.fromSubscription(changes).pipe(Stream.map(attend)),
+                Stream.fromSubscription(costs).pipe(Stream.map(attend)),
+                settingsChanges.pipe(
+                  Stream.map(({ factoryEnabled, factoryMaxParallelTasks }) =>
+                    [factoryEnabled, factoryMaxParallelTasks].join(),
+                  ),
+                  Stream.changes,
+                  Stream.map(() => attendAll),
                 ),
-                Stream.changes,
-                Stream.map(() => attendAll),
-              ),
+              ],
+              { concurrency: "unbounded" },
             ).pipe(Stream.runForEach((attention) => attention)),
           ),
         ),

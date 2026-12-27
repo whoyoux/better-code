@@ -74,6 +74,7 @@ Better Code is an open-source control plane for coding agents. It gives the codi
 - [Settings and project overrides](./project-settings.md) — Scope inheritance, pinning/archiving projects, worktree cleanup, and scheduled tasks.
 - [Project configuration (`bettercode.json`) and actions](./better-json.md) — Checked-in repo config, setup/dev/settle scripts, and schema reference.
 - [Projects with several repositories](./multi-repo-projects.md) — Multi-repo folders, external folders, submodules, and custom worktree layouts.
+- [AI Factory](./factory.md) — An orchestrator plans larger work, and agents build, test and review it on a board (Labs).
 - [Workflows](./workflows.md) — Durable multi-stage TypeScript workflows (Labs) with schedules and approvals.
 - [Text generation models](./text-generation.md) — Fast/cheap API models for titles, commits, PR descriptions, and voice cleanup.
 - [MCP servers and skills](./tools.md) — Adding MCP servers to agent sessions and hiding skills, in `settings.json`.

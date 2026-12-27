@@ -63,7 +63,7 @@ const Rule = Schema.optionalKey(Schema.NullOr(Model));
 // Claude Code cuts a tool description at 2 KB, which a test checks for these tools.
 const FactoryReadTool = Tool.make("factory_read", {
   description:
-    "The board of the factory this thread orchestrates: stages, tasks, their models, what needs attention, open review findings, cost, and in `userChanges` what the user changed. Pass the `cursor` of your last read as `since` to get only later changes. `tasks` adds the description and attempts of those tasks, with the threads of their agents, which `better_thread_read` opens. Attention with audience `orchestrator` is yours to settle; with audience `user` only the user can, on the board. `cannotStart` says what the plan still lacks. An `atLeast` cost is incomplete, an `approximate` one is worked out from list prices.",
+    "The board of the factory this thread orchestrates: stages, tasks, their models, what needs attention, open review findings, cost, and in `userChanges` what the user changed. Pass the `cursor` of your last read as `since` to get only later changes. `tasks` adds the description and attempts of those tasks, with the threads of their agents, which `better_thread_read` opens. Attention with audience `orchestrator` is yours to settle; with audience `user` only the user can, on the board. `cannotStart` says what the plan still lacks. An `atLeast` cost is incomplete, an `approximate` one is worked out from list prices. At `limitReached` no new task starts until the user raises the limit on the board.",
   parameters: Schema.Struct({
     since: Schema.optionalKey(NonNegativeInt),
     tasks: Schema.optionalKey(Schema.Array(PositiveInt)),

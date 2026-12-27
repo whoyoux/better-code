@@ -20164,5 +20164,172 @@
   "71909f4f243403ba": "Tarefas simultâneas",
   "6c5f55c356d101ce": "beta factory orchestrator board plan stages tasks agents test review",
   "d47d89be68d6b522": "factory parallel tasks agents limit concurrency",
-  "9078c4c8617f7b48": "Sua vez"
+  "9078c4c8617f7b48": "Sua vez",
+  "5e5edfcb75bdf1b8": [["spent"], " de ", ["limit"]],
+  "c2e74428caf6a4ab": "Limite de custo em dólares",
+  "887eaea8f4511fa6": "Nenhum",
+  "d1051707c702ee3b": "Novo limite de custo em dólares",
+  "9508645260d7b19b": "Limite de custo",
+  "f5c114629e832fc2": [
+    "O limite não conta ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ": o preço é desconhecido."
+  ],
+  "09ef283d1b493b2a": "Aumentar o limite",
+  "6476f5de3b9ae3e1": "Não feito",
+  "7c00be911f9610f9": "Comentários de revisão em aberto",
+  "8483aee5dd6781b9": [
+    "Tarefas concluídas: ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " de ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "6b0b57f6769491ba": [
+    "Duração: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "1c247496ad74d457": [
+    "Testes: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "d9bd647d229ceee0": [
+    "A etapa inteira: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "387052011e2cf35d": "Removido",
+  "adb55f1dd57e64cb": "Não concluída",
+  "61f1e5c6794691fe": "O resultado não foi mesclado",
+  "1a3962726749abcc": [
+    "Abrir ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "a solicitação de alteração",
+        "mr": "o merge request",
+        "other": "o pull request"
+      }
+    ],
+    " #",
+    ["number"]
+  ],
+  "317283e7caa24c00": [
+    "Criar ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "solicitação de alteração",
+        "mr": "merge request",
+        "other": "pull request"
+      }
+    ]
+  ],
+  "175f4c538f455605": "Ver alterações",
+  "3673741d632e738b": [
+    "Mesclar em ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "87d0c6c75aa06c32": [
+    "Mesclado em ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " neste computador."
+  ],
+  "dc71350dfb648515": [
+    "O resultado está no branch ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ". Seus arquivos não mudaram."
+  ],
+  "df4ffdb39a751c1b": "O que mostrar da fábrica encerrada",
+  "35035642b8dc1f58": "Linha do tempo",
+  "d2b0cce93ae3e996": "Relatório",
+  "b23d605e8e64f396": "Quadro",
+  "8e6193de91353e75": "Carregando a linha do tempo…",
+  "ce846c509eee1d7f": "Você",
+  "89f97ee46b17e393": "Orquestrador",
+  "be306b50bd2dcacc": "O limite de custo foi atingido",
+  "ef66ed64de940674": "As tarefas em andamento são concluídas. Nada novo começa até você aumentar o limite.",
+  "ccf44dd134b41e43": "O agente tem uma pergunta",
+  "311cb6fa0b8dbef3": "O agente precisa da sua permissão",
+  "03aaf54747fd8541": "Dispensado",
+  "358b639c5c589228": "Agora é uma tarefa",
+  "655189743716aeaf": "Fábrica criada",
+  "742319eaf305cf01": "Plano salvo",
+  "59da08855797d20c": "Opções alteradas",
+  "2a70d74123f99fc2": "Fábrica iniciada",
+  "4efde61528e6128f": "Fábrica pausada",
+  "50b886190860ca82": "Fábrica retomada",
+  "016fbb98113e5b6e": "Fábrica concluída",
+  "27bb57d17fd3bfb1": "Fábrica cancelada",
+  "c9deb3425b0f6b42": "Resultado mesclado",
+  "769a45e560db6546": "Limite de custo atingido",
+  "da71d3f42da17c08": "Etapa adicionada",
+  "79bda08b4d436145": "Etapa iniciada",
+  "e48f1f74202450ca": "Testando a etapa inteira",
+  "fbba21ba79beea71": "A etapa como um todo não passou",
+  "f714d467a496e4e1": "Aguardando você iniciar a próxima etapa",
+  "3f70d80429547ee7": "Etapa concluída",
+  "fa337e5980435648": "Tarefa adicionada",
+  "abe4df2995d05532": "Tarefa editada",
+  "31b1f18fdda13bf1": "Tarefa removida",
+  "5b086b0231d82ce1": "Trabalho em uma tarefa iniciado",
+  "ef08578ddf9d1ee6": "Teste iniciado",
+  "dd34523bd7749fdc": "Teste falhou",
+  "30972d2e926b7797": "Teste aprovado, revisão iniciada",
+  "1e383ae2c29aec20": "Rejeitada na revisão",
+  "970947102c9a47a3": "Tarefa devolvida",
+  "f2ca6683a7ec4b5b": "Tarefa aceita",
+  "fa9802040e9e4e55": "Conflito com trabalho concluído",
+  "3e1a536a57315cad": "Precisa de uma decisão",
+  "62dfabf22eacc49e": "Tarefa interrompida",
+  "46b973fc1f415e18": "Nova tentativa da tarefa",
+  "0ad5d19e9bddd814": "Tarefa concluída",
+  "1c1ace03e53c0531": "Comentário de revisão resolvido",
+  "c33813cc6df155f5": "Pergunta repassada a você",
+  "4c1783d00032f2cb": "A fábrica ainda não concluiu nada.",
+  "f32e86b9dedd5540": "O projeto não estava em nenhum branch quando a fábrica começou.",
+  "0f152a51738345f1": [
+    "O projeto está em outro branch. Mude para ",
+    ["branch"],
+    " e tente de novo."
+  ],
+  "b84dc1c326bf80b0": "O projeto está no meio de outro merge. Conclua-o primeiro.",
+  "a024e0faf869c68b": [
+    "Há conflito com o que ",
+    ["branch"],
+    " tem agora, em: ",
+    ["files"],
+    ". Seus arquivos estão como estavam."
+  ],
+  "7a403325cc0877ab": "Não foi possível ler a pasta do projeto.",
+  "b43416d6119fbdb8": "O Git recusou, geralmente porque alterações sem commit afetam os mesmos arquivos.",
+  "07e92ab5726ee497": "A fábrica espera por você",
+  "96253050f8c68b61": "Abrir fábrica"
 }

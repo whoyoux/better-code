@@ -20149,5 +20149,172 @@
   "71909f4f243403ba": "Tareas simultáneas",
   "6c5f55c356d101ce": "beta factory orchestrator board plan stages tasks agents test review",
   "d47d89be68d6b522": "factory parallel tasks agents limit concurrency",
-  "9078c4c8617f7b48": "Tu turno"
+  "9078c4c8617f7b48": "Tu turno",
+  "5e5edfcb75bdf1b8": [["spent"], " de ", ["limit"]],
+  "c2e74428caf6a4ab": "Límite de coste en dólares",
+  "887eaea8f4511fa6": "Ninguno",
+  "d1051707c702ee3b": "Nuevo límite de coste en dólares",
+  "9508645260d7b19b": "Límite de coste",
+  "f5c114629e832fc2": [
+    "El límite no cuenta ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ": no se conoce su precio."
+  ],
+  "09ef283d1b493b2a": "Subir el límite",
+  "6476f5de3b9ae3e1": "Sin hacer",
+  "7c00be911f9610f9": "Comentarios de revisión pendientes",
+  "8483aee5dd6781b9": [
+    "Tareas terminadas: ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " de ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "6b0b57f6769491ba": [
+    "Duración: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "1c247496ad74d457": [
+    "Pruebas: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "d9bd647d229ceee0": [
+    "La etapa completa: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "387052011e2cf35d": "Eliminado",
+  "adb55f1dd57e64cb": "Sin terminar",
+  "61f1e5c6794691fe": "El resultado no se fusionó",
+  "1a3962726749abcc": [
+    "Abrir la ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "solicitud de cambios",
+        "mr": "merge request",
+        "other": "pull request"
+      }
+    ],
+    " #",
+    ["number"]
+  ],
+  "317283e7caa24c00": [
+    "Crear ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "solicitud de cambios",
+        "mr": "merge request",
+        "other": "pull request"
+      }
+    ]
+  ],
+  "175f4c538f455605": "Ver cambios",
+  "3673741d632e738b": [
+    "Fusionar en ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "87d0c6c75aa06c32": [
+    "Fusionado en ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " en este equipo."
+  ],
+  "dc71350dfb648515": [
+    "El resultado está en la rama ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ". Tus archivos no han cambiado."
+  ],
+  "df4ffdb39a751c1b": "Qué mostrar de la fábrica terminada",
+  "35035642b8dc1f58": "Cronología",
+  "d2b0cce93ae3e996": "Informe",
+  "b23d605e8e64f396": "Tablero",
+  "8e6193de91353e75": "Cargando la cronología…",
+  "ce846c509eee1d7f": "Tú",
+  "89f97ee46b17e393": "Orquestador",
+  "be306b50bd2dcacc": "Se alcanzó el límite de coste",
+  "ef66ed64de940674": "Las tareas en curso se terminan. No empieza nada nuevo hasta que subas el límite.",
+  "ccf44dd134b41e43": "El agente tiene una pregunta",
+  "311cb6fa0b8dbef3": "El agente necesita tu permiso",
+  "03aaf54747fd8541": "Descartada",
+  "358b639c5c589228": "Ahora es una tarea",
+  "655189743716aeaf": "Fábrica creada",
+  "742319eaf305cf01": "Plan guardado",
+  "59da08855797d20c": "Opciones cambiadas",
+  "2a70d74123f99fc2": "Fábrica iniciada",
+  "4efde61528e6128f": "Fábrica en pausa",
+  "50b886190860ca82": "Fábrica reanudada",
+  "016fbb98113e5b6e": "Fábrica completada",
+  "27bb57d17fd3bfb1": "Fábrica cancelada",
+  "c9deb3425b0f6b42": "Resultado fusionado",
+  "769a45e560db6546": "Límite de coste alcanzado",
+  "da71d3f42da17c08": "Etapa añadida",
+  "79bda08b4d436145": "Etapa iniciada",
+  "e48f1f74202450ca": "Probando toda la etapa",
+  "fbba21ba79beea71": "La etapa en su conjunto no pasó",
+  "f714d467a496e4e1": "Espera a que inicies la siguiente etapa",
+  "3f70d80429547ee7": "Etapa terminada",
+  "fa337e5980435648": "Tarea añadida",
+  "abe4df2995d05532": "Tarea editada",
+  "31b1f18fdda13bf1": "Tarea eliminada",
+  "5b086b0231d82ce1": "Trabajo en una tarea iniciado",
+  "ef08578ddf9d1ee6": "Prueba iniciada",
+  "dd34523bd7749fdc": "Prueba fallida",
+  "30972d2e926b7797": "Prueba superada, revisión iniciada",
+  "1e383ae2c29aec20": "Rechazado en la revisión",
+  "970947102c9a47a3": "Tarea devuelta",
+  "f2ca6683a7ec4b5b": "Tarea aceptada",
+  "fa9802040e9e4e55": "Conflicto con trabajo terminado",
+  "3e1a536a57315cad": "Necesita una decisión",
+  "62dfabf22eacc49e": "Tarea detenida",
+  "46b973fc1f415e18": "Tarea reintentada",
+  "0ad5d19e9bddd814": "Tarea terminada",
+  "1c1ace03e53c0531": "Comentario de revisión resuelto",
+  "c33813cc6df155f5": "Pregunta trasladada a ti",
+  "4c1783d00032f2cb": "La fábrica aún no ha terminado nada.",
+  "f32e86b9dedd5540": "El proyecto no estaba en ninguna rama cuando empezó la fábrica.",
+  "0f152a51738345f1": [
+    "El proyecto tiene otra rama activa. Cámbialo a ",
+    ["branch"],
+    " e inténtalo de nuevo."
+  ],
+  "b84dc1c326bf80b0": "El proyecto está en medio de otra fusión. Termínala primero.",
+  "a024e0faf869c68b": [
+    "Entra en conflicto con lo que ",
+    ["branch"],
+    " tiene ahora, en: ",
+    ["files"],
+    ". Tus archivos están como estaban."
+  ],
+  "7a403325cc0877ab": "No se pudo leer la carpeta del proyecto.",
+  "b43416d6119fbdb8": "Git se negó, normalmente porque hay cambios sin confirmar en los mismos archivos.",
+  "07e92ab5726ee497": "La fábrica te espera",
+  "96253050f8c68b61": "Abrir fábrica"
 }

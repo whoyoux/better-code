@@ -41,14 +41,29 @@ export function useFactoryCostText(): (cost: FactoryCost) => string {
 export function FactoryCostButton({
   usage,
   tasks,
+  limitUsd,
 }: {
   readonly usage: ReadonlyArray<FactoryThreadUsage>;
   readonly tasks: ReadonlyArray<FactoryTask>;
+  readonly limitUsd: number | null;
 }) {
   const gt = useGT();
+  const locale = useLocale();
   const costText = useFactoryCostText();
   const [open, setOpen] = useState(false);
-  const cost = costText(factoryCost(usage));
+  const total = factoryCost(usage);
+  const spent = costText(total);
+  // An unknown cost says nothing about the limit.
+  const limit =
+    limitUsd === null || (total.amounts.length === 0 && total.atLeast)
+      ? null
+      : formatCurrencyAmount({ amount: limitUsd, currency: "USD" }, locale);
+  const cost =
+    limit === null
+      ? spent
+      : gt({
+          context: "money spent, out of the most that may be spent",
+        })`${{ spent }} of ${{ limit }}`;
   return (
     <>
       <SharedTooltipTrigger

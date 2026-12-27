@@ -34,6 +34,7 @@ import {
   unlockNotificationAudio,
 } from "../threadNotifications";
 import { resolveBackgroundThreadRequest } from "./backgroundThreadAnnouncement";
+import { isFactoryWakeTurn } from "./factory/factoryState";
 import { resolveSidebarThreadStatus, type SidebarThreadStatus } from "./Sidebar.logic";
 import {
   createThreadNotificationGate,
@@ -337,7 +338,10 @@ export function startThreadNotifications(
     for (const [prior, state] of changed) {
       entry.gate.observe(state.thread.id, prior, state, {
         archived: state.thread.archivedAt !== null,
-        quiet: state.raw.latestRunStopRequested === true,
+        // A factory says itself what needs the user; its orchestrator's turns in between do not.
+        quiet:
+          state.raw.latestRunStopRequested === true ||
+          isFactoryWakeTurn(registry, environmentId, state.raw),
         snoozed: isSnoozedForNotification(state.thread, state.completedAt, now),
       });
     }

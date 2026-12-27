@@ -19948,5 +19948,173 @@
   "71909f4f243403ba": "Tasks at the same time",
   "6c5f55c356d101ce": "beta factory orchestrator board plan stages tasks agents test review",
   "d47d89be68d6b522": "factory parallel tasks agents limit concurrency",
-  "9078c4c8617f7b48": "Your turn"
+  "9078c4c8617f7b48": "Your turn",
+  "5e5edfcb75bdf1b8": [["spent"], " of ", ["limit"]],
+  "c2e74428caf6a4ab": "Cost limit in US dollars",
+  "887eaea8f4511fa6": "None",
+  "d1051707c702ee3b": "New cost limit in US dollars",
+  "9508645260d7b19b": "Cost limit",
+  "f5c114629e832fc2": [
+    "The limit does not count",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ": no price is known."
+  ],
+  "09ef283d1b493b2a": "Raise the limit",
+  "6476f5de3b9ae3e1": "Not done",
+  "7c00be911f9610f9": "Review comments left open",
+  "8483aee5dd6781b9": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " of ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " tasks done"
+  ],
+  "6b0b57f6769491ba": [
+    "Took ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "1c247496ad74d457": [
+    "Tested: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "d9bd647d229ceee0": [
+    "The whole stage: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "387052011e2cf35d": "Removed",
+  "adb55f1dd57e64cb": "Not finished",
+  "61f1e5c6794691fe": "The result was not merged",
+  "1a3962726749abcc": [
+    "Open ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "change request",
+        "mr": "merge request",
+        "other": "pull request"
+      }
+    ],
+    " #",
+    ["number"]
+  ],
+  "317283e7caa24c00": [
+    "Create ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "change request",
+        "mr": "merge request",
+        "other": "pull request"
+      }
+    ]
+  ],
+  "175f4c538f455605": "View changes",
+  "3673741d632e738b": [
+    "Merge into ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "87d0c6c75aa06c32": [
+    "Merged into ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " on this computer."
+  ],
+  "dc71350dfb648515": [
+    "The result is on the branch ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ". Your own files are unchanged."
+  ],
+  "df4ffdb39a751c1b": "What to show of the finished factory",
+  "35035642b8dc1f58": "Timeline",
+  "d2b0cce93ae3e996": "Report",
+  "b23d605e8e64f396": "Board",
+  "8e6193de91353e75": "Loading the timeline…",
+  "ce846c509eee1d7f": "You",
+  "89f97ee46b17e393": "Orchestrator",
+  "be306b50bd2dcacc": "The cost limit is reached",
+  "ef66ed64de940674": "Tasks in progress are finished. Nothing new starts until you raise the limit.",
+  "ccf44dd134b41e43": "The agent has a question",
+  "311cb6fa0b8dbef3": "The agent needs your permission",
+  "03aaf54747fd8541": "Dismissed",
+  "358b639c5c589228": "Now a task",
+  "655189743716aeaf": "Factory created",
+  "742319eaf305cf01": "Plan saved",
+  "59da08855797d20c": "Options changed",
+  "2a70d74123f99fc2": "Factory started",
+  "4efde61528e6128f": "Factory paused",
+  "50b886190860ca82": "Factory resumed",
+  "016fbb98113e5b6e": "Factory completed",
+  "27bb57d17fd3bfb1": "Factory cancelled",
+  "c9deb3425b0f6b42": "Result merged",
+  "769a45e560db6546": "Cost limit reached",
+  "da71d3f42da17c08": "Stage added",
+  "79bda08b4d436145": "Stage started",
+  "e48f1f74202450ca": "Testing the whole stage",
+  "fbba21ba79beea71": "The stage as a whole did not pass",
+  "f714d467a496e4e1": "Waiting for you to start the next stage",
+  "3f70d80429547ee7": "Stage done",
+  "fa337e5980435648": "Task added",
+  "abe4df2995d05532": "Task edited",
+  "31b1f18fdda13bf1": "Task removed",
+  "5b086b0231d82ce1": "Work on a task started",
+  "ef08578ddf9d1ee6": "Test started",
+  "dd34523bd7749fdc": "Test failed",
+  "30972d2e926b7797": "Test passed, review started",
+  "1e383ae2c29aec20": "Rejected in review",
+  "970947102c9a47a3": "Task sent back",
+  "f2ca6683a7ec4b5b": "Task accepted",
+  "fa9802040e9e4e55": "Conflict with finished work",
+  "3e1a536a57315cad": "Needs a decision",
+  "62dfabf22eacc49e": "Task stopped",
+  "46b973fc1f415e18": "Task tried again",
+  "0ad5d19e9bddd814": "Task done",
+  "1c1ace03e53c0531": "Review comment settled",
+  "c33813cc6df155f5": "Question passed on to you",
+  "4c1783d00032f2cb": "The factory has not finished anything yet.",
+  "f32e86b9dedd5540": "The project was on no branch when the factory started.",
+  "0f152a51738345f1": [
+    "The project has another branch checked out. Switch it to ",
+    ["branch"],
+    " and try again."
+  ],
+  "b84dc1c326bf80b0": "The project is in the middle of another merge. Finish that first.",
+  "a024e0faf869c68b": [
+    "It conflicts with what ",
+    ["branch"],
+    " has now, in: ",
+    ["files"],
+    ". Your files are as they were."
+  ],
+  "7a403325cc0877ab": "The project's folder could not be read.",
+  "b43416d6119fbdb8": "Git refused, usually because changes you have not committed touch the same files.",
+  "07e92ab5726ee497": "Factory waits for you",
+  "96253050f8c68b61": "Open factory"
 }

@@ -13,6 +13,7 @@ import { Popover, PopoverPopup, PopoverTrigger } from "../ui/popover";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
 import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
 import { factoryReasonText } from "./factoryCopy";
+import { FactoryCostLimitField, FactoryCostLimitNote } from "./FactoryCostLimit";
 import { FactoryModelsDialog } from "./FactoryModelsDialog";
 import type { SendFactoryCommand } from "./factoryState";
 
@@ -99,6 +100,7 @@ function FactoryOptionControls({ view, environmentId, canCommand, send }: Factor
           </SelectPopup>
         </Select>
       </div>
+      <FactoryCostLimitField view={view} canCommand={canCommand} send={send} />
     </>
   );
 }
@@ -116,6 +118,7 @@ export function FactoryOptionsButton(props: FactoryOptionsProps) {
       <PopoverPopup align="end">
         <div className="flex flex-col items-start gap-3">
           <FactoryOptionControls {...props} />
+          <FactoryCostLimitNote view={props.view} />
         </div>
       </PopoverPopup>
     </Popover>
@@ -145,6 +148,7 @@ export function FactoryRunBar(props: FactoryOptionsProps) {
           </Button>
         </div>
       </div>
+      <FactoryCostLimitNote view={props.view} />
       <p className="text-xs text-muted-foreground">
         {startProblem === null ? (
           <T>
