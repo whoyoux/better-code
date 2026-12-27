@@ -392,7 +392,13 @@ const make = Effect.gen(function* () {
         const cached = tokens.cachedInputTokens ?? 0;
         const written = tokens.cacheCreationTokens ?? 0;
         // Only the main agent is counted here, and not always all of it.
-        if (tokens.usageStatus !== "complete" || tokens.hasSubagents || tokens.otherUsage) {
+        const { inputTokens: otherInput = 0, outputTokens: otherOutput = 0 } =
+          tokens.otherUsage ?? {};
+        if (
+          tokens.usageStatus !== "complete" ||
+          tokens.hasSubagents ||
+          otherInput + otherOutput > 0
+        ) {
           gaps.add("no_data");
         }
         records.push({
@@ -408,6 +414,9 @@ const make = Effect.gen(function* () {
             outputTokens: tokens.outputTokens ?? 0,
             reasoningTokens: tokens.reasoningTokens ?? 0,
           },
+          ...(tokens.cacheCreation1hTokens === undefined
+            ? {}
+            : { cacheCreation1hTokens: tokens.cacheCreation1hTokens }),
           reportedCostUsd: null,
           speed: "standard",
           dedupeKey: null,

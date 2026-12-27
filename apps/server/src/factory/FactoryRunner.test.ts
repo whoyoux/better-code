@@ -471,6 +471,23 @@ describe("FactoryRunner", () => {
       assert.equal(yield* Queue.take(f.interrupted), two.threadId);
     }));
 
+  test("tells the check of a stage what later stages are for", () =>
+    Effect.gen(function* () {
+      const f = yield* run([[task(1)], [task(2)]], {
+        reviewMode: "off",
+        autonomy: "run_to_end",
+      });
+      yield* (yield* f.turn("worker", 1)).submit(done);
+      yield* f.pass("tester", 1);
+      const first = yield* f.turn("tester", null);
+      assert.include(first.prompt, "Judge this stage alone");
+      assert.include(first.prompt, "- Stage 2: Stage 2");
+      yield* first.submit({ passed: true, summary: "ok" });
+      yield* (yield* f.turn("worker", 2)).submit(done);
+      yield* f.pass("tester", 2);
+      assert.notInclude((yield* f.turn("tester", null)).prompt, "Judge this stage alone");
+    }));
+
   test("reviews a whole stage once and keeps to the number of parallel tasks", () =>
     Effect.gen(function* () {
       const f = yield* run([[task(1), task(2)]], { reviewMode: "per_stage", maxParallelTasks: 1 });

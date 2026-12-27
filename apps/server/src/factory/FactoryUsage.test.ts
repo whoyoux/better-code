@@ -51,8 +51,15 @@ class World extends Context.Service<
 
 const kilo = ProviderInstanceId.make("kilo");
 const orchestrator = ThreadId.make("orchestrator");
-const rates = createOverrideRateTable({
-  listed: { inputCostPerMillionTokens: 1_000, outputCostPerMillionTokens: 2_000 },
+const rates = new Map(
+  createOverrideRateTable({
+    listed: { inputCostPerMillionTokens: 1_000, outputCostPerMillionTokens: 2_000 },
+  }),
+);
+rates.set("cached", {
+  ...rates.get("listed")!,
+  cacheCreationCostPerToken: 0.001_25,
+  cacheCreation1hCostPerToken: 0.002,
 });
 
 const layerWorld = Layer.effectContext(
@@ -431,6 +438,40 @@ describe("FactoryUsage", () => {
       assert.equal(worker?.gap, null);
       assert.equal(worker?.rows[0]?.tokens?.uncachedInputTokens, 40);
       assert.isTrue(factoryCost([worker!]).approximate);
+    }),
+  );
+
+  test(
+    "prices hour-long cache writes and takes a turn without other work as complete",
+    Effect.gen(function* () {
+      const { collect, thread, work, world } = yield* setup;
+      world.history.status = "unsupported";
+      yield* work(1, 1, "worker");
+      thread("worker", {
+        driver: "claudeAgent",
+        turns: [
+          {
+            providerThreadId: "worker" as never,
+            status: "completed",
+            completedAt: DateTime.makeUnsafe(2_000),
+            model: "cached",
+            turnTokenUsage: {
+              usageScope: "main_agent",
+              usageStatus: "complete",
+              hasSubagents: false,
+              inputTokens: 100,
+              cacheCreationTokens: 100,
+              cacheCreation1hTokens: 60,
+              outputTokens: 0,
+              otherUsage: { inputTokens: 0, outputTokens: 0 },
+            },
+          },
+        ],
+      });
+      const [worker] = ofTask(yield* collect, 1);
+      assert.equal(worker?.gap, null);
+      // 40 at 1.25 and 60 at 2 dollars per thousand.
+      assert.closeTo(worker?.rows[0]?.amount ?? 0, 0.17, 1e-9);
     }),
   );
 

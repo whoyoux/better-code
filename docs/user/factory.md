@@ -38,7 +38,7 @@ A model you set on a single task wins over both.
 The factory shows what all its agents cost together, the orchestrator included. Click the amount to see which tasks and models it went to.
 
 - **≈** means that Better Code worked out part of the cost from a price list.
-- **At least** means that part of the use has no known price, so the real cost is higher.
+- **At least** means that some use could not be counted, such as a model without a known price or an interrupted turn, so the real cost is higher.
 
 Set a **Cost limit** to stop new work at an amount in US dollars. When the factory reaches it, tasks in progress still get finished, tested and reviewed, so the final cost can be somewhat higher than the limit. Raise the limit to go on.
 

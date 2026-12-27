@@ -147,8 +147,9 @@ export const reviewerPrompt = (
   );
 };
 
-const stageBrief = (snapshot: FactorySnapshot, stage: FactoryStage) =>
-  lines(
+const stageBrief = (snapshot: FactorySnapshot, stage: FactoryStage) => {
+  const later = snapshot.stages.filter(({ number }) => number > stage.number);
+  return lines(
     `Goal of the whole project: ${snapshot.factory.goal}`,
     `Stage ${stage.number}: ${stage.title}`,
     stage.goal,
@@ -156,7 +157,15 @@ const stageBrief = (snapshot: FactorySnapshot, stage: FactoryStage) =>
       .filter((task) => task.stageNumber === stage.number && !task.cancelled)
       .map((task) => `- #${task.number} ${task.title}: ${task.acceptanceCriteria.join("; ")}`)
       .join("\n")}`,
+    later.length > 0 &&
+      `Judge this stage alone. Later stages, not started yet, do the rest of the project, so what they are for is not missing here:\n${later
+        .map(
+          ({ goal, number, title }) =>
+            `- Stage ${number}: ${title}${goal === "" ? "" : `. ${goal}`}`,
+        )
+        .join("\n")}`,
   );
+};
 
 const stageDiff = (stage: FactoryStage, workspace: FactoryWorkspace) =>
   `git diff ${stage.baseCommit ?? workspace.baseCommit} HEAD`;

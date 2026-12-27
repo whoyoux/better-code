@@ -106,6 +106,26 @@ describe("billable native turn usage", () => {
     });
   });
 
+  it("tells which Claude cache writes last an hour, over every segment", () => {
+    const segment = (written: number, hour: number) => ({
+      input_tokens: 1,
+      output_tokens: 1,
+      cache_creation_input_tokens: written,
+      cache_creation: {
+        ephemeral_1h_input_tokens: hour,
+        ephemeral_5m_input_tokens: written - hour,
+      },
+    });
+    expect(
+      normalizeClaudeTurnTokenUsage(
+        { subtype: "success", usage: segment(100, 80) },
+        false,
+        "completed",
+        [segment(50, 50)],
+      ),
+    ).toMatchObject({ cacheCreationTokens: 150, cacheCreation1hTokens: 130 });
+  });
+
   it("does not turn a zeroed Claude crash result into a measured zero-cost turn", () => {
     expect(
       normalizeClaudeTurnTokenUsage(
