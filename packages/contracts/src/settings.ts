@@ -1582,7 +1582,7 @@ export const ServerSettings = Schema.Struct({
     Schema.withDecodingDefault(Effect.succeed(DEFAULT_WORKFLOW_SKIPPED_RUNS_KEPT)),
   ),
   /** Beta: an orchestrator plans tasks and the server runs them on a board. Off creates no factory. */
-  factoryEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
+  factoryEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
   /** The most tasks one factory works on at once, whatever its orchestrator asks for. */
   factoryMaxParallelTasks: FactoryMaxParallelTasks.pipe(
     Schema.withDecodingDefault(Effect.succeed(DEFAULT_FACTORY_MAX_PARALLEL_TASKS)),

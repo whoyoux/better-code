@@ -255,11 +255,13 @@ const makeMcpAuthMiddleware = Effect.gen(function* () {
       agentFeedback: "off" as const,
       workflows: settings.workflowsEnabled,
       threadGroups: settings.threadGroupsEnabled,
+      factoryEnabled: settings.factoryEnabled,
     })),
     Effect.orElseSucceed(() => ({
       agentFeedback: "off" as const,
       workflows: false,
       threadGroups: false,
+      factoryEnabled: false,
     })),
   );
   const pullRequests = yield* Effect.serviceOption(PullRequestService.PullRequestService);
@@ -332,7 +334,7 @@ const makeMcpAuthMiddleware = Effect.gen(function* () {
     const asked = withModeLimit(invocation, request);
     if (asked === undefined) return invalidModeLimit;
     const limited = McpInvocationContext.withRuntimeModeCeiling(asked, runtimeModeCeiling);
-    const { agentFeedback, workflows, threadGroups } = yield* settingsFlags;
+    const { agentFeedback, workflows, threadGroups, factoryEnabled } = yield* settingsFlags;
     const origin = Option.getOrUndefined(Option.map(requestUrl(request), (url) => url.origin));
     // A hung forge CLI must not hold the request past the client's connect timeout, and an
     // abandoned wait must not interrupt the lookup, or every retry starts it over.
@@ -346,16 +348,17 @@ const makeMcpAuthMiddleware = Effect.gen(function* () {
             Effect.map(Option.getOrUndefined),
           );
     const factory =
-      limited.thread !== undefined &&
-      Option.isSome(factories) &&
-      Option.isSome(yield* factories.value.forThread(limited.thread.threadId));
+      limited.thread === undefined || Option.isNone(factories)
+        ? undefined
+        : Option.getOrUndefined(yield* factories.value.forThread(limited.thread.threadId));
     const toolExposure = parseMcpToolExposureMode(request.headers[MCP_TOOL_EXPOSURE_HEADER]);
     return {
       ...limited,
       agentFeedback,
       workflows,
       threadGroups,
-      factory,
+      factory: factory !== undefined,
+      factoryAvailable: factoryEnabled && (factory === undefined || factory.endedAt !== null),
       origin,
       ...(forge === undefined ? {} : { forge }),
       ...(toolExposure === undefined ? {} : { toolExposure }),
@@ -1482,7 +1485,46 @@ const layerWorkflowToolkit = toolkitRegistration(WorkflowToolkit, WorkflowHandle
 
 export const layerMessageToolkit = toolkitRegistration(MessageToolkit, MessageHandlers.layer);
 
-export const layerFactoryToolkit = toolkitRegistration(FactoryToolkit, FactoryHandlers.layer);
+const enabledWhenFallbackClient = {
+  protocolVersion: "2025-06-18",
+  capabilities: {},
+  clientInfo: { name: "better-code", version: packageJson.version },
+} as const;
+
+const isToolRegistrationEnabled = (
+  annotations: Context.Context<never>,
+  initializePayload?: (typeof McpSchema.Initialize.payloadSchema)["Type"],
+): boolean => {
+  const enabledWhen = Context.getOrUndefined(annotations, McpSchema.EnabledWhen);
+  if (enabledWhen === undefined) return true;
+  if (initializePayload !== undefined) return enabledWhen(initializePayload);
+  const fiber = Fiber.getCurrent();
+  const client = fiber
+    ? Context.getOrUndefined(fiber.context, McpSchema.McpServerClient)
+    : undefined;
+  return enabledWhen(client?.initializePayload ?? enabledWhenFallbackClient);
+};
+
+const layerToolExposure = Layer.effect(
+  McpToolExposure.McpToolExposure,
+  Effect.gen(function* () {
+    const server = yield* McpServer.McpServer;
+    return McpToolExposure.make(
+      () =>
+        server.tools.map(({ tool, annotations }) => ({
+          name: tool.name,
+          description: tool.description ?? "",
+          inputSchema: tool.inputSchema,
+          isEnabled: () => isToolRegistrationEnabled(annotations),
+        })),
+      () => server.notifications["notifications/tools/list_changed"]({}),
+    );
+  }),
+);
+
+export const layerFactoryToolkit = toolkitRegistration(FactoryToolkit, FactoryHandlers.layer).pipe(
+  Layer.provide(layerToolExposure),
+);
 
 const layerWorktreeToolkitRegistration = toolkitRegistration(
   WorktreeToolkit,
@@ -1591,43 +1633,6 @@ export const layerTools = Layer.mergeAll(
   layerHtmlToolkit,
   layerMessageToolkit,
   layerFactoryToolkit.pipe(Layer.provide(OrchestratorMcpService.layer)),
-);
-
-const enabledWhenFallbackClient = {
-  protocolVersion: "2025-06-18",
-  capabilities: {},
-  clientInfo: { name: "better-code", version: packageJson.version },
-} as const;
-
-const isToolRegistrationEnabled = (
-  annotations: Context.Context<never>,
-  initializePayload?: (typeof McpSchema.Initialize.payloadSchema)["Type"],
-): boolean => {
-  const enabledWhen = Context.getOrUndefined(annotations, McpSchema.EnabledWhen);
-  if (enabledWhen === undefined) return true;
-  if (initializePayload !== undefined) return enabledWhen(initializePayload);
-  const fiber = Fiber.getCurrent();
-  const client = fiber
-    ? Context.getOrUndefined(fiber.context, McpSchema.McpServerClient)
-    : undefined;
-  return enabledWhen(client?.initializePayload ?? enabledWhenFallbackClient);
-};
-
-const layerToolExposure = Layer.effect(
-  McpToolExposure.McpToolExposure,
-  Effect.gen(function* () {
-    const server = yield* McpServer.McpServer;
-    return McpToolExposure.make(
-      () =>
-        server.tools.map(({ tool, annotations }) => ({
-          name: tool.name,
-          description: tool.description ?? "",
-          inputSchema: tool.inputSchema,
-          isEnabled: () => isToolRegistrationEnabled(annotations),
-        })),
-      () => server.notifications["notifications/tools/list_changed"]({}),
-    );
-  }),
 );
 
 const isMcpInternalError = Schema.is(McpSchema.InternalError);

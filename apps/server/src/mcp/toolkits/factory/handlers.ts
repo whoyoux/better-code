@@ -5,6 +5,7 @@ import {
   type FactoryId,
   type FactoryModelRules,
   type FactorySettingsPatch,
+  isListedThreadLineage,
   type ModelSelection,
   OrchestratorMcpFailure,
 } from "@better-code/contracts";
@@ -13,12 +14,15 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
 import { factoryBoard } from "../../../factory/factoryBoard.ts";
+import * as FactoryCheckouts from "../../../factory/FactoryCheckouts.ts";
+import { factoryCreatedNote } from "../../../factory/factoryPrompts.ts";
 import * as FactoryService from "../../../factory/FactoryService.ts";
 import * as FactoryUsage from "../../../factory/FactoryUsage.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as McpToolAccess from "../../McpToolAccess.ts";
+import * as McpToolExposure from "../../McpToolExposure.ts";
 import * as OrchestratorMcpService from "../../OrchestratorMcpService.ts";
-import { unavailable } from "../../threadAccess.ts";
+import { loadCaller, unavailable } from "../../threadAccess.ts";
 import {
   type FactoryPlanToolInput,
   FactoryToolkit,
@@ -39,7 +43,10 @@ const ownFactory = Effect.gen(function* () {
   const factories = yield* FactoryService.FactoryService;
   const factory =
     thread === undefined ? Option.none() : yield* factories.forThread(thread.threadId);
-  if (Option.isNone(factory)) return yield* invalid("This thread does not orchestrate a factory.");
+  if (Option.isNone(factory))
+    return yield* invalid(
+      "This thread does not orchestrate a factory. If the user asked for one, call `factory_create` first.",
+    );
   return factory.value;
 });
 
@@ -142,6 +149,35 @@ const settingsPatch = Effect.fnUntraced(function* (
 });
 
 export const layer = McpToolAccess.toLayer(FactoryToolkit, {
+  factory_create: McpToolAccess.actsAsCaller((input) =>
+    Effect.gen(function* () {
+      const { caller } = yield* loadCaller();
+      const factories = yield* FactoryService.FactoryService;
+      const checkouts = yield* FactoryCheckouts.FactoryCheckouts;
+      if (caller === undefined || !isListedThreadLineage(caller.lineage)) {
+        return yield* invalid("Only a thread of the user's own can orchestrate a factory.");
+      }
+      if (!(yield* checkouts.hasCommit(caller.projectId, caller.worktreePath))) {
+        return yield* invalid(
+          "A factory needs a project that is a Git repository with at least one commit.",
+        );
+      }
+      const { factory } = yield* factories
+        .create({ ...input, projectId: caller.projectId, orchestratorThreadId: caller.id })
+        .pipe(
+          Effect.catchTags({
+            FactoryActionError: ({ message }) => Effect.fail(invalid(message)),
+            ServerSettingsError: () => Effect.fail(unavailable()),
+          }),
+        );
+      // The factory's other tools are listed to this thread from here on.
+      yield* (yield* McpToolExposure.McpToolExposure).announceListChanged();
+      return {
+        instructions: factoryCreatedNote(factory),
+        board: yield* readBoard(factory.id, null),
+      };
+    }),
+  ),
   factory_read: McpToolAccess.readsAsCaller((input) =>
     Effect.gen(function* () {
       return yield* readBoard((yield* ownFactory).id, input);

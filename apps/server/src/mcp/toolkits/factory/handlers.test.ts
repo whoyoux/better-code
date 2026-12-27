@@ -16,15 +16,18 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as PubSub from "effect/PubSub";
 import * as Schema from "effect/Schema";
 import { McpSchema, McpServer } from "effect/ai";
 
 import { FactoryBoard } from "../../../factory/factoryBoard.ts";
+import * as FactoryCheckouts from "../../../factory/FactoryCheckouts.ts";
 import * as FactoryService from "../../../factory/FactoryService.ts";
 import * as FactoryStore from "../../../factory/FactoryStore.ts";
 import * as FactoryUsage from "../../../factory/FactoryUsage.ts";
 import Migration0135 from "../../../persistence/Migrations/135_Factories.ts";
+import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
 import * as ServerSettings from "../../../serverSettings.ts";
 import * as McpHttpServer from "../../McpHttpServer.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
@@ -68,9 +71,28 @@ const usage: ReadonlyArray<FactoryThreadUsage> = [
   },
 ];
 
+const withoutGit = ThreadId.make("without-git");
+const factoryAgent = ThreadId.make("factory-agent");
+
 const layerTest = McpHttpServer.layerFactoryToolkit.pipe(
   Layer.provideMerge(McpHttpServer.layerInProcessMcpServer),
-  Layer.provide(McpToolAccessTestkit.liveThreadsLayer),
+  Layer.provide(
+    Layer.mock(ThreadManagementService.ThreadManagementService)({
+      getThreadShell: (threadId) => {
+        const shell = McpToolAccessTestkit.liveThreadShell(threadId);
+        return Effect.succeed({
+          ...shell,
+          worktreePath: threadId,
+          lineage: { ...shell.lineage, workflowStep: threadId === factoryAgent },
+        });
+      },
+    }),
+  ),
+  Layer.provide(
+    Layer.mock(FactoryCheckouts.FactoryCheckouts)({
+      hasCommit: (_project, cwd) => Effect.succeed(cwd !== withoutGit),
+    }),
+  ),
   Layer.provide(
     Layer.mock(OrchestratorMcpService.OrchestratorMcpService)({
       resolveModel: (_scope, target) =>
@@ -137,7 +159,8 @@ const callAs = Effect.fnUntraced(function* (
       client: undefined,
       issuedAt: 0,
       capabilities: new Set(["orchestration"] as const),
-      factory: true,
+      factory: name !== "factory_create",
+      factoryAvailable: true,
     }),
     Effect.provideService(McpSchema.McpServerClient, client),
   );
@@ -207,11 +230,36 @@ describe("factory tools", () => {
       const { tools } = yield* McpServer.McpServer;
       assert.deepStrictEqual(
         tools.map(({ tool }) => tool.name),
-        ["factory_read", "factory_plan", "factory_task", "factory_ask"],
+        ["factory_create", "factory_read", "factory_plan", "factory_task", "factory_ask"],
       );
       for (const { tool } of tools) {
         assert.isAtMost(Buffer.byteLength(tool.description ?? ""), 2048, tool.name);
       }
+    }).pipe(Effect.provide(layerTest)),
+  );
+
+  it.effect("turn a chat into a factory that the next call can plan", () =>
+    Effect.gen(function* () {
+      const goal = "Export invoices as CSV, without a new dependency";
+      const created = yield* callAs(orchestrator, "factory_create", { title: "Invoices", goal });
+      assert.notStrictEqual(created.isError, true, JSON.stringify(created.content));
+      const factories = yield* FactoryService.FactoryService;
+      const factory = Option.getOrThrow(yield* factories.forThread(orchestrator));
+      assert.deepInclude(factory, { title: "Invoices", goal, status: "planning" });
+      assert.strictEqual((yield* call("factory_plan", plan(task(1)))).stages.length, 1);
+      assert.include(
+        yield* refusal("factory_create", { title: "Again", goal }),
+        "already runs a factory",
+      );
+    }).pipe(Effect.provide(layerTest)),
+  );
+
+  it.effect("make no factory without a commit to start from, or for another factory's agent", () =>
+    Effect.gen(function* () {
+      const input = { title: "Invoices", goal: "Export invoices" };
+      assert.include(yield* refusal("factory_create", input, withoutGit), "at least one commit");
+      assert.include(yield* refusal("factory_create", input, factoryAgent), "the user's own");
+      assert.deepEqual(yield* (yield* FactoryService.FactoryService).all, []);
     }).pipe(Effect.provide(layerTest)),
   );
 

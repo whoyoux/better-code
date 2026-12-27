@@ -21,6 +21,7 @@ Ordinary coding tasks need no Better tools.
 - In your reply, mention a thread by its \`link\`, verbatim, never a plain title or bare id.
 - A login, token, PIN, pairing code or sudo password only the user can give: call \`request_secret\`, not a chat ask or a handoff. Not for access you have. Sudo: if \`sudo -n <cmd>\` needs a password, use \`delivery: "file"\` and run \`sudo -S -p '' <cmd> < "$file"\`; the password takes stdin, so give other input as a file argument. Asked only to schedule: \`schedule_task\` without running its prompt.
 - Adding or changing an MCP server for Better Code's agents: \`better_mcp_server_update\`, never settings.json.
+- The user asks to turn on, set up or use the factory ("włącz fabrykę"), in any language: that is Better Code's AI Factory. Call \`factory_create\` and do not do the work yourself. If it is absent, say it is turned on in Settings → Labs.
 - Better tools may load late. Try the name once before you call it absent.`,
   `### Visuals and preview
 

@@ -21663,7 +21663,6 @@
   "d9890e837392794e": ["Wyczyść wybór: ", ["label"]],
   "8abdac935dc0017a": "Fabryka tego nie przyjęła",
   "e7443d4395d7c465": "AI Factory: Otwórz",
-  "592ef21b585bd2a1": "Włącz Factory pod polem wiadomości w nowym wątku, a orkiestrator zaplanuje pracę w etapach i zadaniach. Gdy zatwierdzisz plan, agenci zbudują, przetestują i sprawdzą każde zadanie na tablicy. Wymaga projektu Git.",
   "5ab262a8144cb0e3": "AI Factory",
   "43cbcaad6c9cce53": "Ile zadań jedna fabryka może robić naraz. Większa liczba kończy pracę szybciej, ale szybciej zużywa Twój plan.",
   "21e24db40b14e564": "Przywróć domyślną liczbę zadań naraz",
@@ -21837,5 +21836,20 @@
   "7a403325cc0877ab": "Nie udało się odczytać folderu projektu.",
   "b43416d6119fbdb8": "Git odmówił, zwykle dlatego, że niezacommitowane zmiany dotyczą tych samych plików.",
   "07e92ab5726ee497": "Fabryka czeka na Ciebie",
-  "96253050f8c68b61": "Otwórz fabrykę"
+  "96253050f8c68b61": "Otwórz fabrykę",
+  "0d548e233c9b07bb": "Włącz Factory pod polem wiadomości w nowym wątku albo poproś o fabrykę na czacie, a orkiestrator zaplanuje pracę w etapach i zadaniach. Gdy zatwierdzisz plan, agenci zbudują, przetestują i sprawdzą każde zadanie na tablicy. Wymaga projektu Git.",
+  "5a2d4a3798b3d46e": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Utworzono fabrykę",
+        "declined": "Odrzucono tworzenie fabryki",
+        "failed": "Nie udało się utworzyć fabryki",
+        "inProgress": "Tworzenie fabryki",
+        "other": "Tworzenie fabryki",
+        "stopped": "Zatrzymano tworzenie fabryki"
+      }
+    ]
+  ]
 }

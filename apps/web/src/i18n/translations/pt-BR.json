@@ -20157,7 +20157,6 @@
   "d9890e837392794e": ["Limpar a escolha: ", ["label"]],
   "8abdac935dc0017a": "A fábrica não aceitou isso",
   "e7443d4395d7c465": "AI Factory: Abrir",
-  "592ef21b585bd2a1": "Ative Factory abaixo da caixa de mensagem de uma nova thread, e um orquestrador planeja o trabalho em etapas e tarefas. Depois que você aprova o plano, os agentes constroem, testam e revisam cada tarefa em um quadro. Requer um projeto Git.",
   "5ab262a8144cb0e3": "AI Factory",
   "43cbcaad6c9cce53": "O máximo de tarefas em que uma fábrica trabalha ao mesmo tempo. Com mais, termina antes e usa seu plano mais rápido.",
   "21e24db40b14e564": "Restaurar o padrão de tarefas simultâneas",
@@ -20331,5 +20330,20 @@
   "7a403325cc0877ab": "Não foi possível ler a pasta do projeto.",
   "b43416d6119fbdb8": "O Git recusou, geralmente porque alterações sem commit afetam os mesmos arquivos.",
   "07e92ab5726ee497": "A fábrica espera por você",
-  "96253050f8c68b61": "Abrir fábrica"
+  "96253050f8c68b61": "Abrir fábrica",
+  "0d548e233c9b07bb": "Ative Factory abaixo da caixa de mensagem de uma nova thread, ou peça uma fábrica em um chat, e um orquestrador planeja o trabalho em etapas e tarefas. Depois que você aprova o plano, os agentes constroem, testam e revisam cada tarefa em um quadro. Requer um projeto Git.",
+  "5a2d4a3798b3d46e": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Configurou uma AI Factory",
+        "declined": "Recusou-se a configurar uma AI Factory",
+        "failed": "Falha ao configurar uma AI Factory",
+        "inProgress": "Configurando uma AI Factory",
+        "other": "Configurando uma AI Factory",
+        "stopped": "Parou de configurar uma AI Factory"
+      }
+    ]
+  ]
 }

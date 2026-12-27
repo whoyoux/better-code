@@ -20037,7 +20037,6 @@
   "d9890e837392794e": ["Rensa valet: ", ["label"]],
   "8abdac935dc0017a": "Fabriken godtog inte detta",
   "e7443d4395d7c465": "AI Factory: Öppna",
-  "592ef21b585bd2a1": "Slå på Factory under meddelanderutan i en ny tråd så planerar en orkestrerare arbetet i etapper och uppgifter. När du har godkänt planen bygger, testar och granskar agenter varje uppgift på en tavla. Kräver ett Git-projekt.",
   "5ab262a8144cb0e3": "AI Factory",
   "43cbcaad6c9cce53": "Så många uppgifter en fabrik arbetar med samtidigt som mest. Fler blir klara snabbare och förbrukar din plan snabbare.",
   "21e24db40b14e564": "Återställ samtidiga uppgifter till standard",
@@ -20211,5 +20210,20 @@
   "7a403325cc0877ab": "Det gick inte att läsa projektets mapp.",
   "b43416d6119fbdb8": "Git vägrade, oftast för att ändringar du inte har committat rör samma filer.",
   "07e92ab5726ee497": "Fabriken väntar på dig",
-  "96253050f8c68b61": "Öppna fabriken"
+  "96253050f8c68b61": "Öppna fabriken",
+  "0d548e233c9b07bb": "Slå på Factory under meddelanderutan i en ny tråd, eller be om en fabrik i en chatt, så planerar en orkestrerare arbetet i etapper och uppgifter. När du har godkänt planen bygger, testar och granskar agenter varje uppgift på en tavla. Kräver ett Git-projekt.",
+  "5a2d4a3798b3d46e": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Skapade en AI Factory",
+        "declined": "Avböjde att skapa en AI Factory",
+        "failed": "Kunde inte skapa en AI Factory",
+        "inProgress": "Skapar en AI Factory",
+        "other": "Skapar en AI Factory",
+        "stopped": "Slutade skapa en AI Factory"
+      }
+    ]
+  ]
 }

@@ -10,11 +10,13 @@ const DIRECT_TOOLS: ReadonlySet<string> = new Set([
   "orchestrator_capabilities",
   "delegate_task",
   "task_status",
-  // Listed only to a thread that orchestrates a factory, which needs them in every turn.
+  // Listed to these clients only once the thread orchestrates a factory, which needs them in every turn.
   "factory_read",
   "factory_plan",
   "factory_task",
   "factory_ask",
+  // Listed only where a factory can be made, for a user who asks for one in the middle of a chat.
+  "factory_create",
   TOOL_SEARCH,
 ]);
 
@@ -53,6 +55,8 @@ export class McpToolExposure extends Context.Service<
       tool: string,
       mode?: McpToolExposureMode,
     ) => boolean;
+    /** Has clients list their tools again, after something else changed what they are offered. */
+    readonly announceListChanged: () => Effect.Effect<void>;
   }
 >()("better-code/mcp/McpToolExposure") {}
 
@@ -95,6 +99,7 @@ export const make = (
     }
   };
   return McpToolExposure.of({
+    announceListChanged,
     search: Effect.fn("McpToolExposure.search")(function* (providerSessionId, query, options) {
       const terms = query
         .toLowerCase()

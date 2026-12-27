@@ -152,7 +152,7 @@ function FactoryRow() {
       serverScoped
       {...searchableSetting("factory-beta")}
       settingKeys={["factoryEnabled"]}
-      description={gt`Turn on Factory under the message box of a new thread, and an orchestrator plans the work in stages and tasks. After you approve the plan, agents build, test and review each task on a board. Needs a Git project.`}
+      description={gt`Turn on Factory under the message box of a new thread, or ask for a factory in a chat, and an orchestrator plans the work in stages and tasks. After you approve the plan, agents build, test and review each task on a board. Needs a Git project.`}
       control={
         <ScopedSwitch
           settingKeys={["factoryEnabled"]}

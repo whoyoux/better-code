@@ -198,6 +198,14 @@ export const stageReviewerPrompt = (
   );
 };
 
+/** For the turn in which a chat becomes a factory, which `orchestratorNote` came too late for. */
+export const factoryCreatedNote = (factory: Pick<Factory, "title" | "status">) =>
+  lines(
+    orchestratorNote(factory),
+    "Now save the plan: turn what you and the user already agreed on into stages and tasks, and ask only about what is still open. Agents cannot see this chat, so put what they need from it in the task descriptions.",
+    "Agents start from the last commit of this checkout. If work they need is not committed yet, tell the user to commit it before pressing Run.",
+  );
+
 /** Follows every message to the orchestrator, so it holds after its context was compacted. */
 export const orchestratorNote = ({ title, status }: Pick<Factory, "title" | "status">) =>
   lines(

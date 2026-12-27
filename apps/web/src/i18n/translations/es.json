@@ -20142,7 +20142,6 @@
   "d9890e837392794e": ["Borrar la elección: ", ["label"]],
   "8abdac935dc0017a": "La fábrica no aceptó esto",
   "e7443d4395d7c465": "AI Factory: Abrir",
-  "592ef21b585bd2a1": "Activa Factory bajo el cuadro de mensaje de un hilo nuevo y un orquestador planificará el trabajo en etapas y tareas. Cuando apruebes el plan, los agentes construirán, probarán y revisarán cada tarea en un tablero. Necesita un proyecto Git.",
   "5ab262a8144cb0e3": "AI Factory",
   "43cbcaad6c9cce53": "El máximo de tareas en las que trabaja una fábrica a la vez. Con más se termina antes y se gasta tu plan más rápido.",
   "21e24db40b14e564": "Restablecer las tareas simultáneas",
@@ -20316,5 +20315,20 @@
   "7a403325cc0877ab": "No se pudo leer la carpeta del proyecto.",
   "b43416d6119fbdb8": "Git se negó, normalmente porque hay cambios sin confirmar en los mismos archivos.",
   "07e92ab5726ee497": "La fábrica te espera",
-  "96253050f8c68b61": "Abrir fábrica"
+  "96253050f8c68b61": "Abrir fábrica",
+  "0d548e233c9b07bb": "Activa Factory bajo el cuadro de mensaje de un hilo nuevo, o pide una fábrica en un chat, y un orquestador planificará el trabajo en etapas y tareas. Cuando apruebes el plan, los agentes construirán, probarán y revisarán cada tarea en un tablero. Necesita un proyecto Git.",
+  "5a2d4a3798b3d46e": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Configuró una AI Factory",
+        "declined": "Se rechazó configurar una AI Factory",
+        "failed": "No se pudo configurar una AI Factory",
+        "inProgress": "Configurando una AI Factory",
+        "other": "Configurando una AI Factory",
+        "stopped": "Se dejó de configurar una AI Factory"
+      }
+    ]
+  ]
 }

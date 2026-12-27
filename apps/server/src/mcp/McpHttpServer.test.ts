@@ -1,3 +1,4 @@
+import * as FactoryCheckouts from "../factory/FactoryCheckouts.ts";
 import * as FactoryService from "../factory/FactoryService.ts";
 import * as FactoryUsage from "../factory/FactoryUsage.ts";
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
@@ -2132,7 +2133,7 @@ it.effect(
     ).pipe(Effect.provide(NodeHttpServer.layerTest)),
 );
 
-it.effect("lists factory tools only to the thread that orchestrates a factory", () =>
+it.effect("lists factory tools to its orchestrator, and to chats that may become one", () =>
   Effect.scoped(
     Effect.gen(function* () {
       const changes = yield* PubSub.unbounded<FactoryId>();
@@ -2148,6 +2149,7 @@ it.effect("lists factory tools only to the thread that orchestrates a factory", 
                   threadId: ThreadId.make(token),
                   providerSessionId: token,
                   providerInstanceId: ProviderInstanceId.make("codex"),
+                  subagent: token === "subagent",
                 },
                 client: undefined,
                 capabilities: new Set(["orchestration"] as const),
@@ -2160,11 +2162,14 @@ it.effect("lists factory tools only to the thread that orchestrates a factory", 
             McpToolAccessTestkit.liveThreadsLayer,
             Layer.mock(OrchestratorMcpService.OrchestratorMcpService)({}),
             Layer.mock(FactoryUsage.FactoryUsage)({ changes }),
+            Layer.mock(FactoryCheckouts.FactoryCheckouts)({}),
             Layer.mock(FactoryService.FactoryService)({
               changes,
               forThread: (threadId) =>
                 Effect.succeed(
-                  threadId === "orchestrator" ? Option.some({} as Factory) : Option.none(),
+                  threadId === "orchestrator"
+                    ? Option.some({ endedAt: null } as Factory)
+                    : Option.none(),
                 ),
             }),
             NodeServices.layer,
@@ -2176,7 +2181,7 @@ it.effect("lists factory tools only to the thread that orchestrates a factory", 
         Layer.build,
       );
       const httpClient = yield* HttpClient.HttpClient;
-      const listed = Effect.fnUntraced(function* (token: string) {
+      const listed = Effect.fnUntraced(function* (token: string, clientName = "probe") {
         const headers = {
           accept: "application/json, text/event-stream",
           authorization: `Bearer ${token}`,
@@ -2184,7 +2189,7 @@ it.effect("lists factory tools only to the thread that orchestrates a factory", 
         const initialize = yield* httpClient.post("/mcp", {
           headers,
           body: HttpBody.text(
-            `{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"probe","version":"1.0.0"}}}`,
+            `{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"${clientName}","version":"1.0.0"}}}`,
             "application/json",
           ),
         });
@@ -2204,13 +2209,15 @@ it.effect("lists factory tools only to the thread that orchestrates a factory", 
         };
         return body.result.tools.map((tool) => tool.name);
       });
-      expect(yield* listed("orchestrator")).toEqual([
-        "factory_read",
-        "factory_plan",
-        "factory_task",
-        "factory_ask",
+      const orchestration = ["factory_read", "factory_plan", "factory_task", "factory_ask"];
+      expect(yield* listed("orchestrator")).toEqual(orchestration);
+      // Codex lists its tools once, before the chat becomes a factory.
+      expect(yield* listed("chat", "codex-mcp-client")).toEqual([
+        "factory_create",
+        ...orchestration,
       ]);
-      expect(yield* listed("worker")).toEqual([]);
+      expect(yield* listed("chat")).toEqual(["factory_create"]);
+      expect(yield* listed("subagent")).toEqual([]);
     }),
   ).pipe(Effect.provide(NodeHttpServer.layerTest)),
 );

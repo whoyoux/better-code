@@ -13,10 +13,12 @@ import * as Schema from "effect/Schema";
 import { McpSchema, Tool, Toolkit } from "effect/ai";
 
 import { FactoryBoard } from "../../../factory/factoryBoard.ts";
+import * as FactoryCheckouts from "../../../factory/FactoryCheckouts.ts";
 import * as FactoryService from "../../../factory/FactoryService.ts";
 import * as FactoryUsage from "../../../factory/FactoryUsage.ts";
 import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
+import * as McpToolExposure from "../../McpToolExposure.ts";
 import * as OrchestratorMcpService from "../../OrchestratorMcpService.ts";
 
 const shared = {
@@ -60,6 +62,29 @@ export type FactoryToolTask = typeof Task.Type;
 const Stage = Schema.Struct({ title: TrimmedNonEmptyString, goal: Schema.String });
 const Rule = Schema.optionalKey(Schema.NullOr(Model));
 
+const FactoryCreateTool = Tool.make("factory_create", {
+  description:
+    "Make this thread the orchestrator of an AI Factory: other agents build, test and review the work of a plan on a board, and this thread plans and decides. Use it only when the user asks for a factory, also in the middle of a chat about a plan. Then save the plan with `factory_plan`. Nothing runs until the user presses Run on the board.",
+  parameters: Schema.Struct({
+    title: TrimmedNonEmptyString.annotate({ description: "A few words, in the user's language." }),
+    goal: TrimmedNonEmptyString.annotate({
+      description:
+        "What to build, with the decisions and limits agreed on in this chat that hold for every task. Each agent sees it.",
+    }),
+  }),
+  success: Schema.Struct({ instructions: Schema.String, board: FactoryBoard }),
+  failure: OrchestratorMcpFailure,
+  failureMode: "return",
+  dependencies: [
+    ...shared.dependencies,
+    FactoryCheckouts.FactoryCheckouts,
+    McpToolExposure.McpToolExposure,
+  ],
+})
+  .annotate(Tool.Title, "Create a factory")
+  .annotate(Tool.Destructive, false)
+  .annotate(McpSchema.EnabledWhen, McpInvocationContext.hiddenUnlessFactoryAvailable);
+
 // Claude Code cuts a tool description at 2 KB, which a test checks for these tools.
 const FactoryReadTool = Tool.make("factory_read", {
   description:
@@ -73,7 +98,7 @@ const FactoryReadTool = Tool.make("factory_read", {
   .annotate(Tool.Title, "Read the factory")
   .annotate(Tool.Readonly, true)
   .annotate(Tool.Destructive, false)
-  .annotate(McpSchema.EnabledWhen, McpInvocationContext.hiddenFromAllButOrchestrators)
+  .annotate(McpSchema.EnabledWhen, McpInvocationContext.hiddenWithoutFactory)
   .annotate(Tool.Meta, { "anthropic/alwaysLoad": true });
 
 const FactoryPlanTool = Tool.make("factory_plan", {
@@ -129,7 +154,7 @@ Models: \`userRules\` holds the user's own choices. Change it only when the user
 })
   .annotate(Tool.Title, "Change the factory plan")
   .annotate(Tool.Destructive, true)
-  .annotate(McpSchema.EnabledWhen, McpInvocationContext.hiddenFromAllButOrchestrators)
+  .annotate(McpSchema.EnabledWhen, McpInvocationContext.hiddenWithoutFactory)
   .annotate(Tool.Meta, { "anthropic/alwaysLoad": true });
 
 export type FactoryPlanToolInput = typeof FactoryPlanTool.parametersSchema.Type;
@@ -158,7 +183,7 @@ const FactoryTaskTool = Tool.make("factory_task", {
 })
   .annotate(Tool.Title, "Decide about factory work")
   .annotate(Tool.Destructive, true)
-  .annotate(McpSchema.EnabledWhen, McpInvocationContext.hiddenFromAllButOrchestrators)
+  .annotate(McpSchema.EnabledWhen, McpInvocationContext.hiddenWithoutFactory)
   .annotate(Tool.Meta, { "anthropic/alwaysLoad": true });
 
 const FactoryAskTool = Tool.make("factory_ask", {
@@ -172,10 +197,11 @@ const FactoryAskTool = Tool.make("factory_ask", {
 })
   .annotate(Tool.Title, "Ask the user for an agent")
   .annotate(Tool.Destructive, false)
-  .annotate(McpSchema.EnabledWhen, McpInvocationContext.hiddenFromAllButOrchestrators)
+  .annotate(McpSchema.EnabledWhen, McpInvocationContext.hiddenWithoutFactory)
   .annotate(Tool.Meta, { "anthropic/alwaysLoad": true });
 
 export const FactoryToolkit = Toolkit.make(
+  FactoryCreateTool,
   FactoryReadTool,
   FactoryPlanTool,
   FactoryTaskTool,

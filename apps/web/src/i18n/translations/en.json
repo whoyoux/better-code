@@ -19941,7 +19941,6 @@
   "d9890e837392794e": ["Clear the choice: ", ["label"]],
   "8abdac935dc0017a": "The factory did not accept this",
   "e7443d4395d7c465": "AI Factory: Open",
-  "592ef21b585bd2a1": "Turn on Factory under the message box of a new thread, and an orchestrator plans the work in stages and tasks. After you approve the plan, agents build, test and review each task on a board. Needs a Git project.",
   "5ab262a8144cb0e3": "AI Factory",
   "43cbcaad6c9cce53": "The most tasks one factory works on at once. More finish sooner, and use your plan faster.",
   "21e24db40b14e564": "Reset tasks at the same time to default",
@@ -20116,5 +20115,20 @@
   "7a403325cc0877ab": "The project's folder could not be read.",
   "b43416d6119fbdb8": "Git refused, usually because changes you have not committed touch the same files.",
   "07e92ab5726ee497": "Factory waits for you",
-  "96253050f8c68b61": "Open factory"
+  "96253050f8c68b61": "Open factory",
+  "5a2d4a3798b3d46e": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Set up an AI Factory",
+        "declined": "Declined to set up an AI Factory",
+        "failed": "Failed to set up an AI Factory",
+        "inProgress": "Setting up an AI Factory",
+        "other": "Setting up an AI Factory",
+        "stopped": "Stopped setting up an AI Factory"
+      }
+    ]
+  ],
+  "0d548e233c9b07bb": "Turn on Factory under the message box of a new thread, or ask for a factory in a chat, and an orchestrator plans the work in stages and tasks. After you approve the plan, agents build, test and review each task on a board. Needs a Git project."
 }

@@ -20198,7 +20198,6 @@
   "d9890e837392794e": ["Effacer le choix : ", ["label"]],
   "8abdac935dc0017a": "La fabrique n’a pas accepté",
   "e7443d4395d7c465": "AI Factory : Ouvrir",
-  "592ef21b585bd2a1": "Activez Factory sous la zone de message d’un nouveau fil, et un orchestrateur planifie le travail en étapes et en tâches. Une fois le plan approuvé, des agents construisent, testent et relisent chaque tâche sur un tableau. Nécessite un projet Git.",
   "5ab262a8144cb0e3": "AI Factory",
   "43cbcaad6c9cce53": "Le nombre maximal de tâches qu’une fabrique traite à la fois. Plus il est élevé, plus vite elle finit et plus vite votre forfait se consomme.",
   "21e24db40b14e564": "Rétablir le nombre de tâches simultanées par défaut",
@@ -20372,5 +20371,20 @@
   "7a403325cc0877ab": "Impossible de lire le dossier du projet.",
   "b43416d6119fbdb8": "Git a refusé, le plus souvent parce que des modifications non commitées touchent les mêmes fichiers.",
   "07e92ab5726ee497": "La fabrique vous attend",
-  "96253050f8c68b61": "Ouvrir la fabrique"
+  "96253050f8c68b61": "Ouvrir la fabrique",
+  "0d548e233c9b07bb": "Activez Factory sous la zone de message d’un nouveau fil, ou demandez-la dans un chat, et un orchestrateur planifie le travail en étapes et en tâches. Une fois le plan approuvé, des agents construisent, testent et relisent chaque tâche sur un tableau. Nécessite un projet Git.",
+  "5a2d4a3798b3d46e": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "AI Factory mise en place",
+        "declined": "Refus de mettre en place une AI Factory",
+        "failed": "Impossible de mettre en place une AI Factory",
+        "inProgress": "Mise en place d’une AI Factory",
+        "other": "Mise en place d’une AI Factory",
+        "stopped": "Arrêt de la mise en place d’une AI Factory"
+      }
+    ]
+  ]
 }

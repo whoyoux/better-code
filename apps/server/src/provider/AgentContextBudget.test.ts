@@ -15,6 +15,7 @@ import { AssetSigner } from "../assets/AssetSigner.ts";
 import { ServerSecretStore } from "../auth/ServerSecretStore.ts";
 import { ServerConfig } from "../config.ts";
 import { DeviceService } from "../device/DeviceService.ts";
+import { FactoryCheckouts } from "../factory/FactoryCheckouts.ts";
 import { FactoryService } from "../factory/FactoryService.ts";
 import { FactoryUsage } from "../factory/FactoryUsage.ts";
 import { ServerEnvironment } from "../environment/ServerEnvironment.ts";
@@ -63,7 +64,11 @@ import budget from "./agentContextBudget.json" with { type: "json" };
 
 const layerFactories = Layer.unwrap(
   Effect.map(PubSub.unbounded<FactoryId>(), (changes) =>
-    Layer.mergeAll(Layer.mock(FactoryService)({ changes }), Layer.mock(FactoryUsage)({ changes })),
+    Layer.mergeAll(
+      Layer.mock(FactoryService)({ changes }),
+      Layer.mock(FactoryUsage)({ changes }),
+      Layer.mock(FactoryCheckouts)({}),
+    ),
   ),
 );
 // Registration only stores tool definitions, so the handlers' services are never called.
@@ -178,12 +183,13 @@ it.effect("agent context matches the committed budget", () =>
       mcpToolListJsonBytes: utf8Bytes(
         JSON.stringify(
           mcp.tools
-            // No agent in a thread is offered the first, and only a factory's orchestrator the second.
+            // No agent in a thread is offered the first. The second go to a factory's orchestrator
+            // and to Codex, which keeps their schemas out of its context until it searches.
             .filter(({ annotations }) => {
               const enabledWhen = Context.getOrUndefined(annotations, McpSchema.EnabledWhen);
               return (
                 enabledWhen !== McpInvocationContext.hiddenFromThreads &&
-                enabledWhen !== McpInvocationContext.hiddenFromAllButOrchestrators
+                enabledWhen !== McpInvocationContext.hiddenWithoutFactory
               );
             })
             .map(({ tool }) => ({

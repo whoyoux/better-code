@@ -78,6 +78,8 @@ export class FactoryCheckouts extends Context.Service<
       cwd: string | null,
     ) => Effect.Effect<string, FactoryMergeError>;
     readonly exists: (cwd: string) => Effect.Effect<boolean>;
+    /** Whether there is a commit to start a factory from. */
+    readonly hasCommit: (projectId: ProjectId, cwd: string | null) => Effect.Effect<boolean>;
   }
 >()("better-code/factory/FactoryCheckouts") {}
 
@@ -113,8 +115,8 @@ const make = Effect.gen(function* () {
   });
 
   /** Where the user works: what the factory starts from and, in the end, goes back to. */
-  const homeOf = Effect.fnUntraced(function* (factory: Factory, cwd: string | null) {
-    return cwd !== null && (yield* exists(cwd)) ? cwd : yield* rootOf(factory.projectId);
+  const homeOf = Effect.fnUntraced(function* (projectId: ProjectId, cwd: string | null) {
+    return cwd !== null && (yield* exists(cwd)) ? cwd : yield* rootOf(projectId);
   });
 
   // The project's hooks are for people's commits; a task's checkout may not even have them set up.
@@ -122,8 +124,15 @@ const make = Effect.gen(function* () {
 
   return FactoryCheckouts.of({
     exists,
+    hasCommit: Effect.fn("FactoryCheckouts.hasCommit")(
+      function* (projectId, cwd) {
+        yield* git.resolveCommit({ cwd: yield* homeOf(projectId, cwd), revision: "HEAD" });
+        return true;
+      },
+      Effect.orElseSucceed(() => false),
+    ),
     plan: Effect.fn("FactoryCheckouts.plan")(function* (factory, cwd) {
-      const from = yield* homeOf(factory, cwd);
+      const from = yield* homeOf(factory.projectId, cwd);
       const { commitSha } = yield* git.resolveCommit({ cwd: from, revision: "HEAD" });
       const { worktreesDirectory } = yield* settings.getSettings;
       const directory =
@@ -191,7 +200,7 @@ const make = Effect.gen(function* () {
       }
       if (workspace.baseBranch === null) return yield* refuse("no_base_branch");
       const { home, branch } = yield* Effect.gen(function* () {
-        const home = yield* homeOf(factory, cwd);
+        const home = yield* homeOf(factory.projectId, cwd);
         return { home, branch: yield* git.readCurrentBranch(home) };
       }).pipe(
         Effect.tapError((error) =>

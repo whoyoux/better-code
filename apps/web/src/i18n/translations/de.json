@@ -20156,7 +20156,6 @@
   "d9890e837392794e": ["Auswahl löschen: ", ["label"]],
   "8abdac935dc0017a": "Die Factory hat das nicht angenommen",
   "e7443d4395d7c465": "AI Factory: Öffnen",
-  "592ef21b585bd2a1": "Schalte Factory unter dem Nachrichtenfeld eines neuen Threads ein, und ein Orchestrator plant die Arbeit in Phasen und Aufgaben. Nachdem du den Plan freigegeben hast, bauen, testen und prüfen Agenten jede Aufgabe auf einem Board. Benötigt ein Git-Projekt.",
   "5ab262a8144cb0e3": "AI Factory",
   "43cbcaad6c9cce53": "So viele Aufgaben bearbeitet eine Factory höchstens gleichzeitig. Mehr sind schneller fertig und verbrauchen deinen Tarif schneller.",
   "21e24db40b14e564": "Gleichzeitige Aufgaben auf Standard zurücksetzen",
@@ -20331,5 +20330,20 @@
   "7a403325cc0877ab": "Der Projektordner konnte nicht gelesen werden.",
   "b43416d6119fbdb8": "Git hat abgelehnt, meist weil nicht committete Änderungen dieselben Dateien betreffen.",
   "07e92ab5726ee497": "Factory wartet auf dich",
-  "96253050f8c68b61": "Factory öffnen"
+  "96253050f8c68b61": "Factory öffnen",
+  "0d548e233c9b07bb": "Schalte Factory unter dem Nachrichtenfeld eines neuen Threads ein oder bitte in einem Chat darum, und ein Orchestrator plant die Arbeit in Phasen und Aufgaben. Nachdem du den Plan freigegeben hast, bauen, testen und prüfen Agenten jede Aufgabe auf einem Board. Benötigt ein Git-Projekt.",
+  "5a2d4a3798b3d46e": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "AI Factory eingerichtet",
+        "declined": "Einrichten einer AI Factory abgelehnt",
+        "failed": "AI Factory konnte nicht eingerichtet werden",
+        "inProgress": "AI Factory wird eingerichtet",
+        "other": "AI Factory wird eingerichtet",
+        "stopped": "Einrichten einer AI Factory abgebrochen"
+      }
+    ]
+  ]
 }

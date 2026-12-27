@@ -8,13 +8,18 @@ Use a normal thread for a single change. Use a factory when the work splits into
 
 You need a project that is a Git repository with at least one commit.
 
-1. Turn on **Settings → Labs → AI Factory**.
-2. Start a new thread and turn on **Factory** under the message box, or choose **New factory** on the AI Factory page.
-3. Describe what you want to build. The orchestrator writes a plan of stages and tasks. A small piece of work may have a single stage.
-4. Change the plan until you agree with it: ask the orchestrator in the chat, or edit the tasks yourself.
-5. Press **Run**. Nothing starts before that.
+1. Start a new thread and turn on **Factory** under the message box, or choose **New factory** on the AI Factory page.
+2. Describe what you want to build. The orchestrator writes a plan of stages and tasks. A small piece of work may have a single stage.
+3. Change the plan until you agree with it: ask the orchestrator in the chat, or edit the tasks yourself.
+4. Press **Run**. Nothing starts before that.
+
+You can also start from a chat you already have. Work out a plan with the agent as usual, then ask it, for example "turn on the factory and set this up". The agent becomes the orchestrator, puts the plan on the board, and the board opens next to the chat. You still press **Run** yourself.
+
+Agents start from the last commit, so commit changes they need before you press **Run**.
 
 The factory works on its own Git branch, in its own folder. The files you have open do not change.
+
+If you do not want factories, turn off **Settings → Labs → AI Factory**.
 
 ## Follow the board
 

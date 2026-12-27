@@ -27,6 +27,10 @@ const ALL_MCP_CAPABILITIES = [
 ] as const;
 export type McpCapability = (typeof ALL_MCP_CAPABILITIES)[number];
 
+interface McpClientProfile {
+  readonly clientInfo?: { readonly name: string } | undefined;
+}
+
 export interface McpThreadCaller {
   readonly threadId: ThreadId;
   readonly providerSessionId: string;
@@ -139,6 +143,8 @@ export interface McpInvocationScope {
   readonly origin?: string | undefined;
   /** True for the thread that orchestrates a factory; `/mcp` reads it per request. */
   readonly factory?: boolean;
+  /** True where AI Factory is on and the calling thread runs none; `/mcp` reads it per request. */
+  readonly factoryAvailable?: boolean;
   /** False when the calling thread's project is on no forge Better reads; `/mcp` reads it per request. */
   readonly forge?: boolean;
   /** Set from `better-tool-exposure` when an ACP client defers optional Better MCP tools. */
@@ -187,11 +193,28 @@ export const hiddenWithoutBackgroundWait = (): boolean => {
   );
 };
 
-/** `McpSchema.EnabledWhen` for factory tools, which only a factory's orchestrator is offered. */
-export const hiddenFromAllButOrchestrators = (): boolean => {
+/** `McpSchema.EnabledWhen` for the tool that makes the calling thread a factory's orchestrator. */
+export const hiddenUnlessFactoryAvailable = (): boolean => {
   const fiber = Fiber.getCurrent();
   const scope = fiber && Context.getOrUndefined(fiber.context, McpInvocationContext);
-  return scope?.thread !== undefined && scope.factory === true;
+  return (
+    scope?.thread !== undefined && scope.thread.subagent !== true && scope.factoryAvailable === true
+  );
+};
+
+/**
+ * `McpSchema.EnabledWhen` for the tools of a factory's orchestrator. A chat can become one in the
+ * middle of a session, after which clients list their tools again. Codex does not, so it is offered
+ * them from the start.
+ */
+export const hiddenWithoutFactory = (client: McpClientProfile): boolean => {
+  const fiber = Fiber.getCurrent();
+  const scope = fiber && Context.getOrUndefined(fiber.context, McpInvocationContext);
+  if (scope?.thread === undefined) return false;
+  return (
+    scope.factory === true ||
+    (client.clientInfo?.name === "codex-mcp-client" && hiddenUnlessFactoryAvailable())
+  );
 };
 
 /** `McpSchema.EnabledWhen` for tools only a client outside a thread drives, such as the CLI. */

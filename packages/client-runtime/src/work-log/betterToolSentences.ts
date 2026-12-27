@@ -1672,6 +1672,23 @@ const BETTER_TOOL_SENTENCES: ReadonlyMap<string, BetterToolSentence> = new Map<
     },
   ],
   [
+    "Set up\nSetting up\nSet up\nan AI Factory",
+    {
+      detail: ({ status }: { status: string }) =>
+        msg`${select(
+          { status },
+          {
+            inProgress: "Setting up an AI Factory",
+            completed: "Set up an AI Factory",
+            failed: "Failed to set up an AI Factory",
+            declined: "Declined to set up an AI Factory",
+            stopped: "Stopped setting up an AI Factory",
+            other: "Setting up an AI Factory",
+          },
+        )}`,
+    },
+  ],
+  [
     "Read\nReading\nRead\nthe factory board",
     {
       detail: ({ status }: { status: string }) =>
