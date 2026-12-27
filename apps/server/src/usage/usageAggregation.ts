@@ -126,6 +126,21 @@ export function resolveModelAliases(
   return resolved;
 }
 
+/** Aliases use the target's rate. Only an unpriced target goes through the provider's own rate naming. */
+export function aliasUsageRecord(
+  record: UsageRecord,
+  options: Pick<AggregateOptions, "modelAliases" | "rateModel" | "rates">,
+): UsageRecord {
+  const model = options.modelAliases?.get(record.model);
+  if (model === undefined) return record;
+  const { rateModel: _rateModel, ...rest } = record;
+  const rateModel =
+    lookupRate(options.rates, model) === null
+      ? options.rateModel?.(record.provider, model)
+      : undefined;
+  return rateModel === undefined ? { ...rest, model } : { ...rest, model, rateModel };
+}
+
 /** Matches original IDs, so an alias cannot pull excluded usage into a kept model. */
 function keepsUsageRecord(filter: UsageModelFilter | undefined, record: UsageRecord): boolean {
   if (filter === undefined) return true;
@@ -211,19 +226,7 @@ export function preAggregateFileRecords(
     if (day === null) continue;
     rawDays.add(day);
     if (!keepsUsageRecord(options.modelFilter, input)) continue;
-    const aliasedModel = options.modelAliases?.get(input.model);
-    let record = input;
-    if (aliasedModel !== undefined) {
-      const { rateModel: _rateModel, ...rest } = input;
-      const rateModel =
-        lookupRate(options.rates, aliasedModel) === null
-          ? options.rateModel?.(input.provider, aliasedModel)
-          : undefined;
-      record =
-        rateModel === undefined
-          ? { ...rest, model: aliasedModel }
-          : { ...rest, model: aliasedModel, rateModel };
-    }
+    const record = aliasUsageRecord(input, options);
     const key = `${day}\u0000${record.provider}\u0000${record.model}`;
     let entry = buckets.get(key);
     if (entry === undefined) {
@@ -444,7 +447,7 @@ export class UsageAggregator {
 
   add(input: UsageRecord, sourcePath?: string): boolean {
     if (!keepsUsageRecord(this.#options.modelFilter, input)) return false;
-    const record = this.#mapModel(input);
+    const record = aliasUsageRecord(input, this.#options);
     if (record.dedupeKey !== null) {
       const held = this.#seen.get(record.dedupeKey);
       if (held !== undefined) {
@@ -539,18 +542,6 @@ export class UsageAggregator {
 
   #accumulate(bucket: MutableBucket, record: UsageRecord): void {
     accumulateRecord(bucket, record, this.#options.rates, this.#options.priceOverrides);
-  }
-
-  // Aliases use the target's rate. Only an unpriced target goes through the provider's own rate naming.
-  #mapModel(record: UsageRecord): UsageRecord {
-    const model = this.#options.modelAliases?.get(record.model);
-    if (model === undefined) return record;
-    const { rateModel: _rateModel, ...rest } = record;
-    const rateModel =
-      lookupRate(this.#options.rates, model) === null
-        ? this.#options.rateModel?.(record.provider, model)
-        : undefined;
-    return rateModel === undefined ? { ...rest, model } : { ...rest, model, rateModel };
   }
 
   // Time-ordered records usually reuse the previous bucket; avoid rebuilding its key.

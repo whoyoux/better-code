@@ -3146,6 +3146,94 @@ describe("UsageService", () => {
     }),
   );
 
+  it.effect("reads single Kilo sessions as Cost counts them", () =>
+    Effect.gen(function* () {
+      const { home, settings } = yield* setup;
+      const filename = NodePath.join(home, "kilo-sessions.db");
+      yield* Effect.sync(() => {
+        using db = new NodeSqlite.DatabaseSync(filename);
+        db.exec(`CREATE TABLE session (id TEXT, parent_id TEXT);
+          CREATE TABLE message (id TEXT, session_id TEXT, time_created INTEGER, data TEXT);
+          CREATE TABLE part (id TEXT, message_id TEXT, session_id TEXT, time_created INTEGER, data TEXT);
+          INSERT INTO session VALUES ('root', NULL), ('child', 'root');`);
+        const at = Date.parse("2026-08-01T10:00:00Z");
+        for (const [session, model, own, shown] of [
+          ["root", "vendor/dear", 0.3, 0.5],
+          ["child", "vendor/cheap", 0.2, 0.2],
+        ] as const) {
+          db.prepare("INSERT INTO message VALUES (?, ?, ?, ?)").run(
+            session,
+            session,
+            at,
+            JSON.stringify({ role: "assistant", providerID: "kilo", modelID: model, cost: shown }),
+          );
+          db.prepare("INSERT INTO part VALUES (?, ?, ?, ?, ?)").run(
+            `${session}-step`,
+            session,
+            session,
+            at,
+            JSON.stringify({ type: "step-finish", cost: own, tokens: { input: 20, output: 5 } }),
+          );
+        }
+      });
+      yield* Effect.gen(function* () {
+        const settingsService = yield* ServerSettings.ServerSettingsService;
+        const { providerInstances } = yield* settingsService.getSettings;
+        const instanceId = ProviderInstanceId.make("acpRegistry_kilo");
+        const allow = (usageAccess: "allowed" | "denied") =>
+          settingsService.updateSettings({
+            usageModelAliases: { "vendor/dear": "Dear" },
+            providerInstances: {
+              ...providerInstances,
+              [instanceId]: {
+                driver: ProviderDriverKind.make("acpRegistry"),
+                enabled: true,
+                config: { agentId: "kilo" },
+                environment: [{ name: "KILO_DB", value: filename, sensitive: false }],
+                usageAccess,
+              },
+            },
+          });
+        const service = yield* UsageService.make;
+        yield* allow("denied");
+        const ask = { instanceId, sessionIds: ["root"] };
+        assert.deepStrictEqual(yield* service.readSessions(ask), { status: "access_needed" });
+        assert.deepStrictEqual(
+          yield* service.readSessions({
+            ...ask,
+            instanceId: ProviderInstanceId.make("claudeAgent"),
+          }),
+          { status: "unsupported" },
+        );
+
+        yield* allow("allowed");
+        const usage = yield* service.readSessions(ask);
+        assert(usage.status === "read");
+        assert.deepStrictEqual(
+          usage.records.map(({ model, costUsd, costSource }) => [model, costUsd, costSource]),
+          [
+            ["vendor/cheap", 0.2, "providerReported"],
+            ["Dear", 0.3, "providerReported"],
+          ],
+        );
+        const summary = yield* service.readSummary(WINDOW);
+        assert.deepStrictEqual(
+          summary.buckets
+            .filter((bucket) => bucket.provider === "kilo")
+            .map(({ model, costUsd }) => [model, costUsd])
+            .toSorted(),
+          [
+            ["Dear", 0.3],
+            ["vendor/cheap", 0.2],
+          ],
+        );
+      }).pipe(
+        Effect.scoped,
+        Effect.provide(layerService({ prefix: "usage-kilo-sessions", home, settings })),
+      );
+    }),
+  );
+
   it.effect(
     "uses explicit account settings before environment and default homes, then refreshes them",
     () =>

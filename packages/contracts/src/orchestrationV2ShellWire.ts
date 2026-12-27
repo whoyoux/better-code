@@ -72,6 +72,7 @@ export const THREAD_SHELL_WIRE_POLICY = {
   activeProviderThreadId: "null",
   historyOrigin: "keep",
   workflowRun: "keep",
+  factory: "keep",
   latestRunId: "null",
   latestRunRequestedAt: "null",
   latestRunStartedAt: "null",

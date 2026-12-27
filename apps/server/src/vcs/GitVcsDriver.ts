@@ -331,6 +331,31 @@ export interface GitCreateBranchInput {
   readonly startPoint: string;
 }
 
+export interface GitMergeRefInput {
+  readonly cwd: string;
+  /** Merged into whatever `cwd` has checked out. */
+  readonly ref: string;
+  readonly message: string;
+  /** `leave` keeps the conflicted merge in the checkout for someone to resolve; `abort` undoes it. */
+  readonly onConflict: "leave" | "abort";
+  /** Records a merge commit even when the checkout could just move forward. */
+  readonly alwaysCommit?: boolean;
+}
+
+export interface GitMergeRefResult {
+  /** The checkout's commit after the call. */
+  readonly commitSha: string;
+  /** Empty when the merge went through. */
+  readonly conflictedPaths: ReadonlyArray<string>;
+}
+
+export interface GitResetCheckoutInput {
+  readonly cwd: string;
+  readonly commit: string;
+  /** Checked out again first when the checkout was moved off it. */
+  readonly branch: string;
+}
+
 export interface GitWriteConfigValueInput {
   readonly cwd: string;
   readonly key: string;
@@ -583,6 +608,15 @@ export class GitVcsDriver extends Context.Service<
     ) => Effect.Effect<void, GitCommandError>;
     /** Tracks the start point like `git branch` does. */
     readonly createBranch: (input: GitCreateBranchInput) => Effect.Effect<void, GitCommandError>;
+    readonly mergeRef: (
+      input: GitMergeRefInput,
+    ) => Effect.Effect<GitMergeRefResult, GitCommandError>;
+    /** Files of an unfinished merge that still hold conflict markers. */
+    readonly listUnresolvedConflicts: (
+      cwd: string,
+    ) => Effect.Effect<ReadonlyArray<string>, GitCommandError>;
+    /** Throws away commits, edits and untracked files. Ignored files stay. */
+    readonly resetCheckout: (input: GitResetCheckoutInput) => Effect.Effect<void, GitCommandError>;
     readonly writeConfigValue: (
       input: GitWriteConfigValueInput,
     ) => Effect.Effect<void, GitCommandError>;

@@ -1,6 +1,7 @@
 import * as WorktreeBranchSync from "./WorktreeBranchSync.ts";
 import * as UsageLimitRecoveryWorker from "./UsageLimitRecoveryWorker.ts";
 import * as Scheduler from "../scheduling/Scheduler.ts";
+import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
 import * as OrchestrationCommandReceipts from "../persistence/OrchestrationCommandReceipts.ts";
@@ -56,6 +57,7 @@ import * as ResourceCleanupService from "./ResourceCleanupService.ts";
 import * as RuntimePolicy from "./RuntimePolicy.ts";
 import * as RuntimeRequestService from "./RuntimeRequestService.ts";
 import * as ThreadManagementService from "./ThreadManagementService.ts";
+import * as WorkflowAgentThreads from "../workflows/WorkflowAgentThreads.ts";
 import * as WorkflowRuntime from "../workflows/WorkflowRuntime.ts";
 import * as ThreadIssueService from "./ThreadIssueService.ts";
 import * as ThreadLaunchService from "./ThreadLaunchService.ts";
@@ -64,6 +66,12 @@ import * as TurnItemPositionStore from "./TurnItemPositionStore.ts";
 import * as ScheduledTaskService from "../scheduledTasks/ScheduledTaskService.ts";
 import * as SecretRequests from "../secrets/SecretRequests.ts";
 import * as FeedbackStore from "../feedback/FeedbackStore.ts";
+import * as FactoryCheckouts from "../factory/FactoryCheckouts.ts";
+import * as FactoryRequestReactor from "../factory/FactoryRequestReactor.ts";
+import * as FactoryRunner from "../factory/FactoryRunner.ts";
+import * as FactoryService from "../factory/FactoryService.ts";
+import * as FactoryStore from "../factory/FactoryStore.ts";
+import * as FactoryUsage from "../factory/FactoryUsage.ts";
 import * as WorkspaceFolders from "../workspace/WorkspaceFolders.ts";
 import * as TaskFolderStore from "../workspace/TaskFolderStore.ts";
 
@@ -325,6 +333,32 @@ const layerWorkflowsProvided = WorkflowRuntime.layer.pipe(
     ).pipe(Layer.provideMerge(layerProjectService)),
   ),
 );
+const layerFactoryServiceProvided = FactoryService.layer.pipe(Layer.provide(FactoryStore.layer));
+const layerFactoryUsageProvided = FactoryUsage.layer.pipe(
+  Layer.provide(
+    Layer.mergeAll(layerFactoryServiceProvided, FactoryStore.layer, ProjectionStore.layer),
+  ),
+);
+const layerFactoryProvided = Layer.effectDiscard(
+  Effect.gen(function* () {
+    yield* (yield* FactoryRunner.FactoryRunner).start;
+    yield* (yield* FactoryRequestReactor.FactoryRequestReactor).start;
+    yield* (yield* FactoryUsage.FactoryUsage).start;
+  }),
+).pipe(
+  Layer.provide(Layer.merge(FactoryRunner.layer, FactoryRequestReactor.layer)),
+  Layer.provide(Layer.merge(FactoryCheckouts.layer, WorkflowAgentThreads.layer)),
+  Layer.provideMerge(Layer.merge(layerFactoryServiceProvided, layerFactoryUsageProvided)),
+  Layer.provide(
+    Layer.mergeAll(
+      layerThreadLaunchProvided,
+      layerThreadManagementProvided,
+      layerOrchestratorProvided,
+      ProjectionStore.layer,
+      ThreadIssueService.layer.pipe(Layer.provide(layerOrchestratorProvided)),
+    ).pipe(Layer.provideMerge(Layer.merge(layerProjectService, GitVcsDriver.layer))),
+  ),
+);
 const layerSecretRequestsProvided = SecretRequests.layer.pipe(
   Layer.provide(layerThreadManagementProvided),
 );
@@ -447,6 +481,7 @@ export const layerProduction = Layer.mergeAll(
   layerThreadLaunchProvided,
   layerScheduledTaskProvided,
   layerWorkflowsProvided,
+  layerFactoryProvided,
   layerThreadWorkspaceServiceProvided,
   layerSecretRequestsProvided,
   layerFeedbackStoreProvided,

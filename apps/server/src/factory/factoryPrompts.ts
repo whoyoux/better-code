@@ -1,0 +1,189 @@
+import {
+  type FactoryAttempt,
+  FactoryFindingInput,
+  type FactorySnapshot,
+  type FactoryStage,
+  type FactoryTask,
+  type FactoryWorkspace,
+  PositiveInt,
+} from "@better-code/contracts";
+import * as Schema from "effect/Schema";
+
+import type * as WorkflowAgents from "../workflows/WorkflowAgents.ts";
+
+/** What an agent of the factory hands back, and the JSON Schema it is asked for. */
+const result = <A, I>(schema: Schema.Codec<A, I>) => {
+  const { schema: json, definitions } = Schema.toJsonSchemaDocument(schema);
+  return {
+    decode: Schema.decodeUnknownOption(schema),
+    outputSchema: {
+      ...json,
+      ...(Object.keys(definitions).length === 0 ? {} : { $defs: definitions }),
+    } as NonNullable<
+      Parameters<WorkflowAgents.WorkflowAgents["Service"]["start"]>[0]["outputSchema"]
+    >,
+  };
+};
+
+export const workerResult = result(
+  Schema.Struct({
+    status: Schema.Literals(["done", "needs_help"]),
+    summary: Schema.String,
+  }),
+);
+export const testerResult = result(
+  Schema.Struct({ passed: Schema.Boolean, summary: Schema.String }),
+);
+export const reviewerResult = result(
+  Schema.Struct({
+    summary: Schema.String,
+    findings: Schema.Array(FactoryFindingInput),
+    fixedFindings: Schema.Array(PositiveInt),
+  }),
+);
+
+export const missingResult =
+  "Your turn ended without an accepted result. Do not redo the work: call `better_submit_output` now with the result of what you did.";
+
+const lines = (...parts: ReadonlyArray<string | null | false>) =>
+  parts.filter((part) => part !== null && part !== false && part !== "").join("\n\n");
+
+const brief = (snapshot: FactorySnapshot, task: FactoryTask) =>
+  lines(
+    `Goal of the whole project: ${snapshot.factory.goal}`,
+    `Your task is #${task.number}: ${task.title}`,
+    task.description,
+    `Acceptance criteria:\n${task.acceptanceCriteria.map((item) => `- ${item}`).join("\n")}`,
+  );
+
+const openFindings = (
+  snapshot: FactorySnapshot,
+  about: { readonly stageNumber: number; readonly taskNumber: number | null },
+) =>
+  snapshot.findings
+    .filter(
+      (finding) =>
+        finding.status === "open" &&
+        finding.stageNumber === about.stageNumber &&
+        finding.taskNumber === about.taskNumber,
+    )
+    .map(
+      (finding) =>
+        `- Finding ${finding.number} (${finding.severity}), ${finding.file}${finding.line === null ? "" : `:${finding.line}`}: ${finding.text}`,
+    )
+    .join("\n");
+
+const whatChanged = (snapshot: FactorySnapshot, task: FactoryTask, attempt: FactoryAttempt) => {
+  const asked = attempt.instructions;
+  if (asked === null) return null;
+  // An attempt stopped halfway passes on what it was asked, so the reason can be further back.
+  const reason = snapshot.attempts.findLast(
+    ({ taskNumber, note }) => taskNumber === task.number && note !== null && asked.startsWith(note),
+  );
+  switch (reason?.outcome) {
+    case "test_failed":
+      return `The last attempt did not pass its test:\n\n${asked}`;
+    case "review_rejected":
+      return lines(
+        `The review sent the last attempt back:\n\n${asked}`,
+        `Fix the blocking findings. If you are sure one is wrong, do not change the code for it: finish with status needs_help and say why.\n${openFindings(snapshot, { stageNumber: task.stageNumber, taskNumber: task.number })}`,
+      );
+    case "human_rejected":
+      return `The user looked at the last attempt and sent it back:\n\n${asked}`;
+    case "merge_conflict":
+      return `Other tasks were finished meanwhile and conflict with yours. The merge is in progress in this checkout. Resolve the conflict markers so that both changes keep working, and do not abort the merge.\n\n${asked}`;
+    default:
+      return asked;
+  }
+};
+
+export const workerPrompt = (
+  snapshot: FactorySnapshot,
+  task: FactoryTask,
+  attempt: FactoryAttempt,
+  /** Who does this attempt: the agent of the last one, someone after it, or the first one. */
+  worker: "same" | "next" | "first",
+) =>
+  lines(
+    worker === "same" ? `Go on with task #${task.number}: ${task.title}` : brief(snapshot, task),
+    worker === "next" && "Someone began this task before you. Their work is in this checkout.",
+    whatChanged(snapshot, task, attempt),
+    worker !== "same" &&
+      "Other agents do the other tasks at the same time, so change only what this task needs. Work in this checkout. Leave committing, merging, pushing and switching branches to the factory. Your work is tested against the criteria and then reviewed by others.",
+    "Submit status done with a short summary of what you changed and how you checked it. Submit needs_help with the question when you cannot go on without a decision.",
+  );
+
+export const testerPrompt = (
+  snapshot: FactorySnapshot,
+  task: FactoryTask,
+  attempt: FactoryAttempt,
+) =>
+  lines(
+    "Someone else did the task below. Check whether it works.",
+    brief(snapshot, task),
+    attempt.workSummary !== null && `What they say they did:\n\n${attempt.workSummary}`,
+    `See the change with \`git diff ${snapshot.factory.workspace?.branch}...HEAD\`. Verify every criterion by running something: the tests that cover it, or the program itself. Do not judge style, and do not fix anything, since your changes are thrown away.`,
+    "Submit passed true only when every criterion holds and nothing that worked before broke. In the summary, say what you ran and, for a failure, how to see it.",
+  );
+
+const REVIEW_RULES =
+  "Look for bugs that tests miss, security problems, breaches of the project's own rules (AGENTS.md, CLAUDE.md) and architecture, needless complexity and duplication. Do not change the code. A finding is blocking only when the work should not be merged with it; anything else is minor. Report no finding you are unsure of.";
+
+export const reviewerPrompt = (
+  snapshot: FactorySnapshot,
+  task: FactoryTask,
+  attempt: FactoryAttempt,
+) => {
+  const open = openFindings(snapshot, { stageNumber: task.stageNumber, taskNumber: task.number });
+  return lines(
+    "Someone else did the task below and it passed its test. Review the code.",
+    brief(snapshot, task),
+    attempt.workSummary !== null && `What they say they did:\n\n${attempt.workSummary}`,
+    `Review only the change: \`git diff ${snapshot.factory.workspace?.branch}...HEAD\`.`,
+    REVIEW_RULES,
+    open !== "" &&
+      `Earlier reviews left these findings open. Put the numbers of those that are fixed in fixedFindings, and do not report the others again:\n${open}`,
+  );
+};
+
+const stageBrief = (snapshot: FactorySnapshot, stage: FactoryStage) =>
+  lines(
+    `Goal of the whole project: ${snapshot.factory.goal}`,
+    `Stage ${stage.number}: ${stage.title}`,
+    stage.goal,
+    `Its tasks:\n${snapshot.tasks
+      .filter((task) => task.stageNumber === stage.number && !task.cancelled)
+      .map((task) => `- #${task.number} ${task.title}: ${task.acceptanceCriteria.join("; ")}`)
+      .join("\n")}`,
+  );
+
+const stageDiff = (stage: FactoryStage, workspace: FactoryWorkspace) =>
+  `git diff ${stage.baseCommit ?? workspace.baseCommit} HEAD`;
+
+export const stageTesterPrompt = (
+  snapshot: FactorySnapshot,
+  stage: FactoryStage,
+  workspace: FactoryWorkspace,
+) =>
+  lines(
+    "Every task of the stage below was done and tested on its own. Check whether they work together.",
+    stageBrief(snapshot, stage),
+    `See the change with \`${stageDiff(stage, workspace)}\`. Run the project's checks that cover it and go through what the stage delivers. Do not fix anything, since your changes are thrown away.`,
+    "Submit passed true only when the stage reaches its goal and nothing that worked before broke. In the summary, say what you ran and, for a failure, how to see it.",
+  );
+
+export const stageReviewerPrompt = (
+  snapshot: FactorySnapshot,
+  stage: FactoryStage,
+  workspace: FactoryWorkspace,
+) => {
+  const open = openFindings(snapshot, { stageNumber: stage.number, taskNumber: null });
+  return lines(
+    "Every task of the stage below was done and tested. Review the stage's code as a whole.",
+    stageBrief(snapshot, stage),
+    `Review only the change: \`${stageDiff(stage, workspace)}\`.`,
+    REVIEW_RULES,
+    open !== "" &&
+      `Earlier reviews left these findings open. Put the numbers of those that are fixed in fixedFindings, and do not report the others again:\n${open}`,
+  );
+};

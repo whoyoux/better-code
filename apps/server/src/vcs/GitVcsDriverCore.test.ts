@@ -8399,6 +8399,94 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
     );
   });
 
+  describe("merge operations", () => {
+    const divergedRepo = Effect.gen(function* () {
+      const cwd = yield* makeTmpDir();
+      const { initialBranch } = yield* initRepoWithCommit(cwd);
+      yield* writeTextFile(cwd, "shared [1].txt", "base\n");
+      yield* git(cwd, ["add", "-A"]);
+      yield* git(cwd, ["commit", "-m", "base"]);
+      yield* git(cwd, ["checkout", "-b", "task"]);
+      yield* writeTextFile(cwd, "shared [1].txt", "task\n");
+      yield* git(cwd, ["commit", "-am", "task"]);
+      yield* git(cwd, ["checkout", initialBranch]);
+      yield* writeTextFile(cwd, "shared [1].txt", "main\n");
+      yield* git(cwd, ["commit", "-am", "main"]);
+      const head = yield* git(cwd, ["rev-parse", "HEAD"]);
+      return { cwd, initialBranch, head };
+    });
+
+    it.effect("leaves a conflict to resolve, then commits the resolved merge", () =>
+      Effect.gen(function* () {
+        const { cwd, head } = yield* divergedRepo;
+        const driver = yield* GitVcsDriver.GitVcsDriver;
+
+        const merged = yield* driver.mergeRef({
+          cwd,
+          ref: "task",
+          message: "Merge task",
+          onConflict: "leave",
+        });
+        assert.deepEqual(merged, { commitSha: head, conflictedPaths: ["shared [1].txt"] });
+        assert.deepEqual(yield* driver.listUnresolvedConflicts(cwd), ["shared [1].txt"]);
+
+        yield* writeTextFile(cwd, "shared [1].txt", "both\n");
+        assert.deepEqual(yield* driver.listUnresolvedConflicts(cwd), []);
+        yield* driver.commit(cwd, "Resolve", "", { stage: {} });
+        assert.equal(
+          yield* git(cwd, ["rev-parse", "HEAD^2"]),
+          yield* git(cwd, ["rev-parse", "task"]),
+        );
+      }).pipe(Effect.provide(layerTest)),
+    );
+
+    it.effect("aborts a conflict on request and leaves the checkout as it was", () =>
+      Effect.gen(function* () {
+        const { cwd, head } = yield* divergedRepo;
+        const driver = yield* GitVcsDriver.GitVcsDriver;
+
+        const merged = yield* driver.mergeRef({
+          cwd,
+          ref: "task",
+          message: "Merge task",
+          onConflict: "abort",
+        });
+        assert.deepEqual(merged, { commitSha: head, conflictedPaths: ["shared [1].txt"] });
+        assert.equal(yield* git(cwd, ["status", "--porcelain"]), "");
+        assert.isTrue(
+          Result.isFailure(
+            yield* Effect.result(
+              driver.mergeRef({ cwd, ref: "missing", message: "x", onConflict: "abort" }),
+            ),
+          ),
+        );
+      }).pipe(Effect.provide(layerTest)),
+    );
+
+    it.effect("resets a checkout that was moved, committed to and littered", () =>
+      Effect.gen(function* () {
+        const { cwd, initialBranch, head } = yield* divergedRepo;
+        const driver = yield* GitVcsDriver.GitVcsDriver;
+        yield* writeTextFile(cwd, ".git/info/exclude", "ignored.txt\n");
+        yield* writeTextFile(cwd, "ignored.txt", "kept");
+        yield* git(cwd, ["commit", "--allow-empty", "-m", "stray"]);
+        yield* git(cwd, ["checkout", "task"]);
+        yield* writeTextFile(cwd, "shared [1].txt", "edited");
+        yield* writeTextFile(cwd, "extra/file.txt", "litter");
+        const taskHead = yield* git(cwd, ["rev-parse", "task"]);
+
+        yield* driver.resetCheckout({ cwd, branch: initialBranch, commit: head });
+
+        assert.equal(yield* git(cwd, ["branch", "--show-current"]), initialBranch);
+        assert.equal(yield* git(cwd, ["rev-parse", "HEAD"]), head);
+        assert.equal(yield* git(cwd, ["rev-parse", "task"]), taskHead);
+        assert.equal(yield* git(cwd, ["status", "--porcelain"]), "");
+        const fileSystem = yield* FileSystem.FileSystem;
+        assert.isTrue(yield* fileSystem.exists(`${cwd}/ignored.txt`));
+      }).pipe(Effect.provide(layerTest)),
+    );
+  });
+
   describe("worktree operations", () => {
     it.effect.each(["current", "legacy"] as const)(
       "preserves another creator's worktree on its new branch at the same path (%s)",

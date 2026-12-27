@@ -240,7 +240,9 @@ const make = Effect.gen(function* () {
           initialMessage: { messageId, text: input.prompt, attachments: [], ...outputSchema },
           createdBy: "system",
           creationSource: "server",
-          workflowRun: { environmentId: here, ...input.origin },
+          ...("factoryId" in input.origin
+            ? { factory: input.origin }
+            : { workflowRun: { environmentId: here, ...input.origin } }),
         })
         .pipe(Effect.mapError(failed("Could not start the thread")));
       const run = launched.projection.runs.find(
@@ -346,7 +348,7 @@ const make = Effect.gen(function* () {
           commandId: CommandId.make(
             `workflow:interrupt:${thread}:${target.turnId ?? ""}:${yield* Clock.currentTimeMillis}`,
           ),
-          reason: "Its workflow run was cancelled",
+          reason: "The work it was started for was stopped",
           ...(target.turnId === undefined
             ? {}
             : { runId: target.turnId as RunId, followRestart: true }),

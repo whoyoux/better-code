@@ -41,12 +41,14 @@ import type { ProviderDriver } from "@better-code/provider-core/server/driver";
 import { mergeProviderInstanceEnvironment } from "@better-code/provider-core/server/instanceEnvironment";
 import { expandHomePath } from "@better-code/provider-core/server/pathExpansion";
 import type {
+  ProviderSessionUsage,
   ProviderUsageInstance,
   TranscriptUsageFormat,
   UsageRecord,
 } from "@better-code/provider-core/server/usage";
 import { grokUsageFormat } from "./grokTranscriptUsage.ts";
 import {
+  aliasUsageRecord,
   canonicalModelFilter,
   makeUsageDayFormatter,
   preAggregateFileRecords,
@@ -59,6 +61,8 @@ import {
   createOverrideRateTable,
   isUnlistedModel,
   parseRateTable,
+  type PricedUsage,
+  priceUsage,
   type RateTable,
 } from "./usagePricing.ts";
 import { piLaunchSessionDir } from "@better-code/provider-pi/server/usage";
@@ -116,6 +120,9 @@ const providerRateModels = new Map(
     usage?.rateModel === undefined ? [] : [[usage.provider, usage.rateModel] as const],
   ),
 );
+
+export const usageProviderOf = (driver: string): UsageProviderKind | undefined =>
+  BUILT_IN_USAGE_DRIVERS.find(({ driverKind }) => driverKind === driver)?.usage?.provider;
 
 const transcriptFormats = new Map(
   transcriptReaders.map(({ reader }) => [reader.provider, reader.format] as const),
@@ -296,11 +303,33 @@ const decodeCachedSources = Schema.decodeUnknownOption(
   }),
 );
 
+/** One request, under the model it counts as and priced as the Usage page prices it. */
+export type PricedUsageRecord = UsageRecord & Pick<PricedUsage, "costUsd" | "costSource">;
+
+export type SessionUsage =
+  /** This provider keeps no history that can be read by session. */
+  | { readonly status: "unsupported" }
+  /** The user has not allowed Better to read it. */
+  | { readonly status: "access_needed" }
+  | { readonly status: "unreadable" }
+  | (Omit<ProviderSessionUsage, "records"> & {
+      readonly status: "read";
+      readonly records: ReadonlyArray<PricedUsageRecord>;
+    });
+
 export class UsageService extends Context.Service<
   UsageService,
   {
     readonly readSummary: (input: UsageSummaryInput) => Effect.Effect<UsageSummary, UsageReadError>;
     readonly refreshRates: Effect.Effect<UsagePricing>;
+    /** Every request of these native sessions, however old, and whatever models Usage leaves out. */
+    readonly readSessions: (input: {
+      readonly instanceId: ProviderInstanceId;
+      readonly sessionIds: ReadonlyArray<string>;
+    }) => Effect.Effect<SessionUsage, UsageReadError>;
+    readonly price: (
+      records: ReadonlyArray<UsageRecord>,
+    ) => Effect.Effect<ReadonlyArray<PricedUsageRecord>, UsageReadError>;
   }
 >()("better-code/usage/UsageService") {}
 
@@ -680,7 +709,7 @@ export const make = Effect.gen(function* () {
   const usageInstances = Effect.fn("UsageService.usageInstances")(function* <Config>(
     driver: ProviderDriver<Config, unknown, unknown>,
     settings: ServerSettingsValue,
-    access: "allowed" | "unasked" = "allowed",
+    access: "allowed" | "unasked" | "any" = "allowed",
   ) {
     const entries = Object.entries(settings.providerInstances).filter(
       ([, instance]) => instance.driver === driver.driverKind,
@@ -697,9 +726,8 @@ export const make = Effect.gen(function* () {
       entries.filter(
         ([, instance]) =>
           resolveProviderInstanceEnabled(instance) &&
-          (access === "allowed"
-            ? instance.usageAccess === "allowed"
-            : instance.usageAccess === undefined),
+          (access === "any" ||
+            instance.usageAccess === (access === "allowed" ? "allowed" : undefined)),
       ),
       Effect.fnUntraced(function* ([id, instance]) {
         const instanceConfig: ProviderUsageInstance<Config> = {
@@ -2377,7 +2405,53 @@ export const make = Effect.gen(function* () {
     return yield* Deferred.await(deferred);
   });
 
-  return { readSummary, refreshRates, awaitPersisted } as const;
+  const price = Effect.fn("UsageService.price")(function* (records: ReadonlyArray<UsageRecord>) {
+    if (records.length === 0) return [];
+    const settings = yield* readSettings;
+    yield* ensureRates(false);
+    const priceOverrides = createOverrideRateTable(settings.usagePriceOverrides);
+    const options = {
+      rates,
+      modelAliases: resolveModelAliases(settings.usageModelAliases),
+      rateModel: (provider: UsageProviderKind, model: string) =>
+        providerRateModels.get(provider)?.(model),
+    };
+    return records.map((input): PricedUsageRecord => {
+      const record = aliasUsageRecord(input, options);
+      const { costUsd, costSource } = priceUsage(options.rates, record, priceOverrides);
+      return { ...record, costUsd, costSource };
+    });
+  });
+
+  const readSessions = Effect.fn("UsageService.readSessions")(function* (input: {
+    readonly instanceId: ProviderInstanceId;
+    readonly sessionIds: ReadonlyArray<string>;
+  }) {
+    const settings = yield* readSettings;
+    for (const { driver, reader } of scanReaders) {
+      if (reader.sessions === undefined) continue;
+      const instance = (yield* usageInstances(driver, settings, "any")).find(
+        ({ instanceId }) => instanceId === input.instanceId,
+      );
+      if (instance === undefined) continue;
+      if (settings.providerInstances[input.instanceId]?.usageAccess !== "allowed") {
+        return { status: "access_needed" } satisfies SessionUsage;
+      }
+      const usage = yield* reader
+        .sessions({ instance, sessionIds: input.sessionIds })
+        .pipe(Effect.provide(readerContext));
+      if (usage === null) return { status: "unreadable" } satisfies SessionUsage;
+      return {
+        status: "read",
+        found: usage.found,
+        unfinished: usage.unfinished,
+        records: yield* price(usage.records),
+      } satisfies SessionUsage;
+    }
+    return { status: "unsupported" } satisfies SessionUsage;
+  });
+
+  return { readSummary, refreshRates, readSessions, price, awaitPersisted } as const;
 });
 
 export const layer = Layer.effect(UsageService, make);

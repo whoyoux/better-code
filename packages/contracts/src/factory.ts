@@ -6,10 +6,12 @@ import {
   NonNegativeInt,
   PositiveInt,
   ProjectId,
+  RuntimeRequestId,
   ThreadId,
   TrimmedNonEmptyString,
 } from "./baseSchemas.ts";
 import { ModelSelection } from "./modelSelection.ts";
+import { UsageCostSource, UsageTokenTotals } from "./usage.ts";
 
 /** `system` is the server itself, such as a test verdict moving a card. */
 export const FactoryActor = Schema.Literals(["user", "orchestrator", "system"]);
@@ -56,6 +58,25 @@ export type FactoryCheckerPicks = typeof FactoryCheckerPicks.Type;
 
 export const FactoryCostLimitUsd = Schema.Number.check(Schema.isFinite(), Schema.isGreaterThan(0));
 
+/** Where finished tasks are put together. The branch stays checked out in the factory's worktree. */
+export const FactoryWorkspace = Schema.Struct({
+  branch: TrimmedNonEmptyString,
+  worktreePath: TrimmedNonEmptyString,
+  /** What the project had checked out when the factory started. */
+  baseCommit: TrimmedNonEmptyString,
+  headCommit: TrimmedNonEmptyString,
+});
+export type FactoryWorkspace = typeof FactoryWorkspace.Type;
+
+/** Something a working agent waits for. A question may be answered for the user, an approval never. */
+export const FactoryRequest = Schema.Struct({
+  /** The thread that asks, which can be a subagent of the one the factory started. */
+  threadId: ThreadId,
+  requestId: RuntimeRequestId,
+  kind: Schema.Literals(["question", "approval"]),
+});
+export type FactoryRequest = typeof FactoryRequest.Type;
+
 export const Factory = Schema.Struct({
   id: FactoryId,
   projectId: ProjectId,
@@ -63,6 +84,10 @@ export const Factory = Schema.Struct({
   title: TrimmedNonEmptyString,
   goal: TrimmedNonEmptyString,
   status: FactoryStatus,
+  /** Why the factory paused itself. */
+  problem: Schema.NullOr(Schema.String),
+  /** Null until the first task is about to start. */
+  workspace: Schema.NullOr(FactoryWorkspace),
   autonomy: FactoryAutonomy,
   reviewMode: FactoryReviewMode,
   modelProfile: FactoryModelProfile,
@@ -99,6 +124,9 @@ export const FactoryStage = Schema.Struct({
   check: NonNegativeInt,
   testerThreadId: Schema.NullOr(ThreadId),
   reviewerThreadId: Schema.NullOr(ThreadId),
+  request: Schema.NullOr(FactoryRequest),
+  /** The factory branch before the stage. Null in a stage that starts from the factory's base. */
+  baseCommit: Schema.NullOr(TrimmedNonEmptyString),
 });
 export type FactoryStage = typeof FactoryStage.Type;
 
@@ -112,6 +140,8 @@ export const FactoryAttentionKind = Schema.Literals([
   "stopped",
   /** The run broke, which says nothing about the quality of the work. */
   "run_failed",
+  /** The worker cannot go on without a decision, or disagrees with what it was told to change. */
+  "help_needed",
   /** No model is chosen for the next attempt. */
   "model_needed",
   /** Two attempts failed and no stronger model may be taken without asking. */
@@ -149,6 +179,8 @@ export const FactoryTask = Schema.Struct({
   orchestratorPick: Schema.NullOr(FactoryModelPick),
   /** Kept from the last attempt, so a rule changed since does not change a started task. */
   retryModel: Schema.NullOr(ModelSelection),
+  /** What whoever retried the task wants the next attempt to know. */
+  retryNote: Schema.NullOr(Schema.String),
   needsHumanReview: Schema.Boolean,
   column: FactoryColumn,
   attention: Schema.NullOr(FactoryAttention),
@@ -173,6 +205,7 @@ export const FactoryAttemptOutcome = Schema.Literals([
   "human_rejected",
   "merge_conflict",
   "run_failed",
+  "needs_help",
   "stopped",
 ]);
 export type FactoryAttemptOutcome = typeof FactoryAttemptOutcome.Type;
@@ -183,6 +216,13 @@ export const FactoryAttempt = Schema.Struct({
   model: ModelSelection,
   phase: FactoryAttemptPhase,
   outcome: Schema.NullOr(FactoryAttemptOutcome),
+  /** What this attempt was asked beyond the task itself, such as what the last one got wrong. */
+  instructions: Schema.NullOr(Schema.String),
+  /** What the worker says it did. */
+  workSummary: Schema.NullOr(Schema.String),
+  /** The work under test, with the factory branch merged in. */
+  commitSha: Schema.NullOr(TrimmedNonEmptyString),
+  request: Schema.NullOr(FactoryRequest),
   /** What the last check said, or what the user wrote when sending it back. */
   note: Schema.NullOr(Schema.String),
   /** Null while the phase that needs the thread has not been launched. */
@@ -226,6 +266,83 @@ export const FactorySnapshot = Schema.Struct({
   findings: Schema.Array(FactoryFinding),
 });
 export type FactorySnapshot = typeof FactorySnapshot.Type;
+
+export const FactoryUsageRole = Schema.Literals(["orchestrator", "worker", "tester", "reviewer"]);
+export type FactoryUsageRole = typeof FactoryUsageRole.Type;
+
+/** What one model used in one native session, for one attempt. */
+export const FactoryUsageRow = Schema.Struct({
+  sessionId: TrimmedNonEmptyString,
+  /** Null for the orchestrator and for checks of a whole stage. */
+  attempt: Schema.NullOr(PositiveInt),
+  /** The model that answered, which can differ from the one that was asked for. */
+  model: TrimmedNonEmptyString,
+  /** Null when only a price is known. */
+  tokens: Schema.NullOr(UsageTokenTotals),
+  /** Not rounded. Zero when `costSource` is `unpriced`, which is not free. */
+  amount: Schema.Number.check(Schema.isFinite()),
+  currency: TrimmedNonEmptyString,
+  costSource: UsageCostSource,
+});
+export type FactoryUsageRow = typeof FactoryUsageRow.Type;
+
+export const FactoryUsageGap = Schema.Literals([
+  /** The provider's history knows more, but the user has not allowed reading it. */
+  "access_needed",
+  /** Nothing says what some of the work cost. */
+  "no_data",
+  /** A reply was cut off, and the provider did not write down what it cost. */
+  "interrupted",
+]);
+export type FactoryUsageGap = typeof FactoryUsageGap.Type;
+
+/** What one thread used for the factory. Each amount comes from a single source and is absolute. */
+export const FactoryThreadUsage = Schema.Struct({
+  threadId: ThreadId,
+  /** The factory's agent this thread works for: itself, or the one that delegated to it. */
+  agentThreadId: ThreadId,
+  role: FactoryUsageRole,
+  taskNumber: Schema.NullOr(PositiveInt),
+  stageNumber: Schema.NullOr(PositiveInt),
+  /** Best first: the provider's history, the session's own total, or tokens of whole turns. */
+  source: Schema.Literals(["history", "session", "turns"]),
+  rows: Schema.Array(FactoryUsageRow),
+  gap: Schema.NullOr(FactoryUsageGap),
+  /** Everything up to here is counted. */
+  readAt: IsoDateTime,
+});
+export type FactoryThreadUsage = typeof FactoryThreadUsage.Type;
+
+export interface FactoryCost {
+  /** One amount per currency. */
+  readonly amounts: ReadonlyArray<{ readonly currency: string; readonly amount: number }>;
+  /** Some usage has no price or no record, so the amounts are the least it cost. */
+  readonly atLeast: boolean;
+  /** Some of it was worked out from a price list instead of being reported by the provider. */
+  readonly approximate: boolean;
+}
+
+/** The only place factory costs are added up, for the total and for any part of it. */
+export function factoryCost(
+  usage: ReadonlyArray<Pick<FactoryThreadUsage, "gap" | "rows">>,
+): FactoryCost {
+  const amounts = new Map<string, number>();
+  let atLeast = false;
+  let approximate = false;
+  for (const { gap, rows } of usage) {
+    if (gap !== null) atLeast = true;
+    for (const { amount, costSource, currency } of rows) {
+      if (costSource === "unpriced") atLeast = true;
+      else amounts.set(currency, (amounts.get(currency) ?? 0) + amount);
+      if (costSource === "modelPriced") approximate = true;
+    }
+  }
+  return {
+    amounts: [...amounts].map(([currency, amount]) => ({ currency, amount })),
+    atLeast,
+    approximate,
+  };
+}
 
 export const FactoryEventKind = Schema.Literals([
   "factory_created",
@@ -353,7 +470,11 @@ export const FactoryCommand = Schema.Union([
   Schema.Struct({ type: Schema.Literal("plan.save"), plan: FactoryPlanInput }),
   Schema.Struct({ type: Schema.Literal("settings.update"), patch: FactorySettingsPatch }),
   Schema.Struct({ type: Schema.Literal("factory.start") }),
-  Schema.Struct({ type: Schema.Literal("factory.pause") }),
+  /** Running agents finish their turn unless they are told to stop. Resuming starts those again. */
+  Schema.Struct({
+    type: Schema.Literal("factory.pause"),
+    stopRunning: Schema.optionalKey(Schema.Boolean),
+  }),
   Schema.Struct({ type: Schema.Literal("factory.resume") }),
   Schema.Struct({ type: Schema.Literal("factory.cancel") }),
   Schema.Struct({ type: Schema.Literal("stage.add"), stage: FactoryStageInput }),
@@ -375,6 +496,7 @@ export const FactoryCommand = Schema.Union([
     type: Schema.Literal("task.retry"),
     taskNumber: PositiveInt,
     model: Schema.optionalKey(ModelSelection),
+    note: Schema.optionalKey(TrimmedNonEmptyString),
   }),
   Schema.Struct({ type: Schema.Literal("task.accept"), taskNumber: PositiveInt }),
   Schema.Struct({

@@ -8729,6 +8729,95 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     return empty && (yield* removeEmptyDirectory(target));
   });
 
+  const readUnmergedPaths = (cwd: string) =>
+    runGitStdout("GitVcsDriver.readUnmergedPaths", cwd, [
+      "-c",
+      "diff.relative=false",
+      "diff",
+      "--name-only",
+      "--diff-filter=U",
+      "-z",
+    ]).pipe(Effect.map((stdout) => stdout.split("\0").filter((file) => file !== "")));
+
+  const mergeRef: GitVcsDriver.GitVcsDriver["Service"]["mergeRef"] = Effect.fn(
+    "GitVcsDriver.mergeRef",
+  )(function* (input) {
+    const operation = "GitVcsDriver.mergeRef";
+    yield* refuseOptionLikeRefName(operation, input.cwd, input.ref);
+    const args = [
+      // A remembered resolution would hide the conflict without anyone having looked at it.
+      "-c",
+      "rerere.enabled=false",
+      "merge",
+      "--no-edit",
+      input.alwaysCommit === true ? "--no-ff" : "--ff",
+      "-m",
+      input.message,
+      input.ref,
+    ];
+    const result = yield* executeGit(operation, input.cwd, args, {
+      allowNonZeroExit: true,
+      timeoutMs: WORKTREE_REMOVE_TIMEOUT_MS,
+    });
+    const conflictedPaths = result.exitCode === 0 ? [] : yield* readUnmergedPaths(input.cwd);
+    if (result.exitCode !== 0 && (conflictedPaths.length === 0 || input.onConflict === "abort")) {
+      // Without a conflict the merge may not have begun, and there is nothing to abort.
+      yield* runGit(operation, input.cwd, ["merge", "--abort"], {
+        allowNonZeroExit: conflictedPaths.length === 0,
+      });
+    }
+    if (result.exitCode !== 0 && conflictedPaths.length === 0) {
+      return yield* new GitCommandError({
+        ...gitCommandContext({ operation, cwd: input.cwd, args }),
+        detail: "git merge failed without a conflict.",
+        ...(result.exitCode === null ? {} : { exitCode: result.exitCode }),
+        stdoutLength: result.stdout.length,
+        stderrLength: result.stderr.length,
+      });
+    }
+    const head = yield* runGitStdout(operation, input.cwd, ["rev-parse", "--verify", "HEAD"]);
+    return { commitSha: head.trim(), conflictedPaths };
+  });
+
+  const listUnresolvedConflicts: GitVcsDriver.GitVcsDriver["Service"]["listUnresolvedConflicts"] =
+    Effect.fn("GitVcsDriver.listUnresolvedConflicts")(function* (cwd) {
+      const unmerged = yield* readUnmergedPaths(cwd);
+      if (unmerged.length === 0) return [];
+      const root = (yield* readWorktreeRoot(cwd)) ?? cwd;
+      const marked = yield* executeGit(
+        "GitVcsDriver.listUnresolvedConflicts",
+        root,
+        [
+          "--literal-pathspecs",
+          "grep",
+          "--name-only",
+          "-z",
+          "-I",
+          "-E",
+          "^(<<<<<<<|>>>>>>>) ",
+          "--",
+          ...unmerged,
+        ],
+        { allowNonZeroExit: true },
+      );
+      // One path is listed once per conflicted stage.
+      return [...new Set(marked.stdout.split("\0").filter((file) => file !== ""))];
+    });
+
+  const resetCheckout: GitVcsDriver.GitVcsDriver["Service"]["resetCheckout"] = Effect.fn(
+    "GitVcsDriver.resetCheckout",
+  )(function* ({ cwd, branch, commit }) {
+    const operation = "GitVcsDriver.resetCheckout";
+    yield* refuseOptionLikeRefName(operation, cwd, branch);
+    yield* refuseOptionLikeRefName(operation, cwd, commit);
+    if ((yield* readCurrentBranch(operation, cwd)) !== branch) {
+      yield* runGit(operation, cwd, ["reset", "--hard", "--quiet"]);
+      yield* runGit(operation, cwd, ["checkout", "--force", "--quiet", branch, "--"]);
+    }
+    yield* runGit(operation, cwd, ["reset", "--hard", "--quiet", commit]);
+    yield* runGit(operation, cwd, ["clean", "-fd", "--quiet"]);
+  });
+
   const removeWorktree: GitVcsDriver.GitVcsDriver["Service"]["removeWorktree"] = Effect.fn(
     "removeWorktree",
   )(function* (input) {
@@ -9311,6 +9400,13 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     }),
     createBranch: Effect.fnUntraced(function* (input) {
       return yield* withListRefsInvalidation(input.cwd, createBranch(input));
+    }),
+    mergeRef: Effect.fnUntraced(function* (input) {
+      return yield* withListRefsInvalidation(input.cwd, mergeRef(input));
+    }),
+    listUnresolvedConflicts,
+    resetCheckout: Effect.fnUntraced(function* (input) {
+      return yield* withListRefsInvalidation(input.cwd, resetCheckout(input));
     }),
     writeConfigValue,
     removeWorktree: Effect.fnUntraced(function* (input) {

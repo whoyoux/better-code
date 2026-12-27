@@ -99,9 +99,10 @@ export const layer: Layer.Layer<ThreadForkServiceV2> = Layer.succeed(
           cause: forkableSourceRunStatusError(sourceRun),
         });
       }
-      // A fork is not a step of the run its source was one of.
+      // A fork is not an agent of the run or factory its source worked for.
       const {
         workflowRun: _workflowRun,
+        factory: _factory,
         group: _group,
         ...inherited
       } = input.sourceProjection.thread;

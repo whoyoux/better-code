@@ -96,6 +96,8 @@ const make = Effect.gen(function* () {
             ...input,
             id,
             status: "planning",
+            problem: null,
+            workspace: null,
             autonomy: "stop_after_stage",
             reviewMode: "per_task",
             modelProfile: last?.modelProfile ?? "balanced",

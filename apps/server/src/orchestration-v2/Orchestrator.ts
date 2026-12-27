@@ -4339,11 +4339,14 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
       activeProviderThreadId: null,
       pullRequests: [],
       ...(command.workflowRun === undefined ? {} : { workflowRun: command.workflowRun }),
+      ...(command.factory === undefined ? {} : { factory: command.factory }),
       lineage: {
         parentThreadId: null,
         relationshipToParent: null,
         rootThreadId: command.threadId,
-        ...(command.workflowRun === undefined ? {} : { workflowStep: true }),
+        ...(command.workflowRun === undefined && command.factory === undefined
+          ? {}
+          : { workflowStep: true }),
       },
       forkedFrom: null,
       createdAt: now,

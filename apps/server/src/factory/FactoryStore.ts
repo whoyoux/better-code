@@ -7,6 +7,7 @@ import {
   type FactorySnapshot,
   FactoryStage,
   FactoryTask,
+  FactoryThreadUsage,
   type ProjectId,
   type ThreadId,
 } from "@better-code/contracts";
@@ -38,6 +39,7 @@ const tasks = codec(FactoryTask);
 const attempts = codec(FactoryAttempt);
 const findings = codec(FactoryFinding);
 const events = codec(FactoryEvent);
+const usage = codec(FactoryThreadUsage);
 
 /** Rows as written by this store. A failure to read or write one is a defect. */
 export class FactoryStore extends Context.Service<
@@ -50,12 +52,20 @@ export class FactoryStore extends Context.Service<
     readonly openForThread: (threadId: ThreadId) => Effect.Effect<Option.Option<Factory>>;
     /** Factories that have not ended, for picking work up after a restart. */
     readonly open: Effect.Effect<ReadonlyArray<Factory>>;
+    /** Open factories, and those that ended after `since`. */
+    readonly openSince: (since: string) => Effect.Effect<ReadonlyArray<Factory>>;
     readonly events: (factoryId: FactoryId) => Effect.Effect<ReadonlyArray<FactoryEvent>>;
     /** Writes what differs from `previous`, which must be what is stored. */
     readonly save: (
       previous: FactorySnapshot | null,
       next: FactorySnapshot,
       events: ReadonlyArray<NewFactoryEvent>,
+    ) => Effect.Effect<void>;
+    readonly usage: (factoryId: FactoryId) => Effect.Effect<ReadonlyArray<FactoryThreadUsage>>;
+    /** Replaces what is stored for each of these threads. */
+    readonly saveUsage: (
+      factoryId: FactoryId,
+      threads: ReadonlyArray<FactoryThreadUsage>,
     ) => Effect.Effect<void>;
     readonly transaction: <A, E>(effect: Effect.Effect<A, E>) => Effect.Effect<A, E>;
   }
@@ -122,6 +132,36 @@ const make = Effect.gen(function* () {
   const open = sql<PayloadRow>`
     SELECT payload_json FROM factories WHERE ended_at IS NULL ORDER BY created_at
   `.pipe(Effect.flatMap(factories.decodeAll), Effect.orDie, Effect.withSpan("FactoryStore.open"));
+
+  const openSince = Effect.fn("FactoryStore.openSince")(function* (since: string) {
+    return yield* factories.decodeAll(
+      yield* sql<PayloadRow>`
+        SELECT payload_json FROM factories
+        WHERE ended_at IS NULL OR ended_at > ${since} ORDER BY created_at
+      `,
+    );
+  }, Effect.orDie);
+
+  const readUsage = Effect.fn("FactoryStore.usage")(function* (factoryId: FactoryId) {
+    return yield* usage.decodeAll(
+      yield* sql<PayloadRow>`
+        SELECT payload_json FROM factory_usage WHERE factory_id = ${factoryId} ORDER BY thread_id
+      `,
+    );
+  }, Effect.orDie);
+
+  const saveUsage = Effect.fn("FactoryStore.saveUsage")(
+    function* (factoryId: FactoryId, threads: ReadonlyArray<FactoryThreadUsage>) {
+      for (const thread of threads) {
+        yield* sql`
+          INSERT OR REPLACE INTO factory_usage (factory_id, thread_id, payload_json)
+          VALUES (${factoryId}, ${thread.threadId}, ${yield* usage.encode(thread)})
+        `;
+      }
+    },
+    (effect) => sql.withTransaction(effect),
+    Effect.orDie,
+  );
 
   const readEvents = Effect.fn("FactoryStore.events")(function* (factoryId: FactoryId) {
     return yield* events.decodeAll(
@@ -205,8 +245,11 @@ const make = Effect.gen(function* () {
     list,
     openForThread,
     open,
+    openSince,
     events: readEvents,
+    usage: readUsage,
     save,
+    saveUsage,
     transaction,
   });
 });

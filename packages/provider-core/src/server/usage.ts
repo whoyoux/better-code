@@ -113,6 +113,15 @@ export interface ProviderUsageScanInput<Config> {
   readonly stateDir?: string;
 }
 
+/** What single sessions used. Each covers its native subagents, under the session asked for. */
+export interface ProviderSessionUsage {
+  readonly records: readonly UsageRecord[];
+  /** Sessions the history knows, even with nothing used yet. */
+  readonly found: ReadonlySet<string>;
+  /** Requests whose usage is not written: still running, or cut off for good. */
+  readonly unfinished: readonly Pick<UsageRecord, "sessionId" | "timestampMs">[];
+}
+
 interface ProviderUsageReaderOptions<Config> {
   readonly matchesInstance?: (instance: ProviderUsageInstance<Config>) => boolean;
   /**
@@ -151,6 +160,11 @@ export type ProviderUsageReader<Config, R> =
       readonly scan: (
         input: ProviderUsageScanInput<Config>,
       ) => Effect.Effect<ReadonlyArray<ProviderUsageScan>, UsageReadError, R>;
+      /** Reads only these sessions, whenever they ran. Null when the history cannot be read. */
+      readonly sessions?: (input: {
+        readonly instance: ProviderUsageInstance<Config>;
+        readonly sessionIds: ReadonlyArray<string>;
+      }) => Effect.Effect<ProviderSessionUsage | null, never, R>;
       /** Flushes any debounced disk cache associated with this scan reader. */
       readonly awaitPersisted?: (stateDir: string) => Effect.Effect<void, never, R>;
     });

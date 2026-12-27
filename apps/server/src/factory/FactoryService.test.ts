@@ -95,7 +95,12 @@ const openFactory = Effect.fnUntraced(function* (
     return { taskNumber, ordinal: (yield* latest(taskNumber)).ordinal };
   });
   const toTest = Effect.fnUntraced(function* (taskNumber: number) {
-    return yield* report({ type: "attempt.worked", ...(yield* about(taskNumber)) });
+    return yield* report({
+      type: "attempt.worked",
+      ...(yield* about(taskNumber)),
+      summary: "done",
+      result: { commitSha: "work" },
+    });
   });
   const tested = Effect.fnUntraced(function* (taskNumber: number, passed: boolean) {
     yield* toTest(taskNumber);
@@ -110,7 +115,7 @@ const openFactory = Effect.fnUntraced(function* (
     return yield* report({
       type: "attempt.merged",
       ...(yield* about(taskNumber)),
-      conflict,
+      result: conflict === null ? { headCommit: "merged" } : { conflict },
     });
   });
   yield* user({ type: "plan.save", plan });
@@ -579,7 +584,15 @@ it.effect("editing is for waiting tasks, and a removed task frees what depended 
     assert.deepEqual(taskIn(removed, 2).dependsOn, []);
     // The worker's result arrives after the task is gone.
     assert.equal(
-      yield* reasonOf(f.report({ type: "attempt.worked", taskNumber: 1, ordinal })),
+      yield* reasonOf(
+        f.report({
+          type: "attempt.worked",
+          taskNumber: 1,
+          ordinal,
+          summary: "done",
+          result: { commitSha: "work" },
+        }),
+      ),
       "attempt_moved_on",
     );
     const deleted = yield* f.user({ type: "task.remove", taskNumber: 3 });

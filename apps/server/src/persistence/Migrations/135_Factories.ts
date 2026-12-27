@@ -60,4 +60,12 @@ export default Effect.gen(function* () {
       PRIMARY KEY (factory_id, sequence)
     ) WITHOUT ROWID
   `;
+  yield* sql`
+    CREATE TABLE factory_usage (
+      factory_id TEXT NOT NULL,
+      thread_id TEXT NOT NULL,
+      payload_json TEXT NOT NULL,
+      PRIMARY KEY (factory_id, thread_id)
+    ) WITHOUT ROWID
+  `;
 });

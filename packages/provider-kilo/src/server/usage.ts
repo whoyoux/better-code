@@ -57,7 +57,10 @@ function usageRecord(row: UsageRow): UsageRecord | null {
   };
 }
 
-export const readKiloUsage = Effect.fn("KiloUsage.read")(function* (sinceMs: number) {
+/** Which requests to read: a stretch of history, or sessions with every subagent under them. */
+type KiloUsageScope = { readonly sinceMs: number } | { readonly sessionIds: ReadonlyArray<string> };
+
+export const readKiloUsage = Effect.fn("KiloUsage.read")(function* (scope: KiloUsageScope) {
   const sql = yield* SqlClient.SqlClient;
   yield* sql.unsafe("PRAGMA busy_timeout = 100");
   const tables = new Set(
@@ -69,40 +72,149 @@ export const readKiloUsage = Effect.fn("KiloUsage.read")(function* (sinceMs: num
   const messageTables = (["session_message", "message"] as const).filter((table) =>
     tables.has(table),
   );
+  /** Limits a table to the scope; `owner` is the session its rows are reported under. */
+  const within = (alias: "message" | "part", table: string = alias) => {
+    if ("sinceMs" in scope) {
+      return {
+        with: "",
+        from: `${table} AS ${alias}`,
+        owner: `${alias}.session_id`,
+        where: `${alias}.time_created >= ?`,
+        values: [scope.sinceMs],
+      };
+    }
+    const asked = `SELECT value AS id, value AS root FROM json_each(?)`;
+    return {
+      with: `WITH RECURSIVE tree(id, root) AS (${asked}${
+        tables.has("session")
+          ? " UNION SELECT session.id, tree.root FROM session JOIN tree ON session.parent_id = tree.id"
+          : ""
+      })`,
+      // CROSS JOIN keeps SQLite from scanning every step it ever recorded.
+      from: `tree CROSS JOIN ${table} AS ${alias} ON ${alias}.session_id = tree.id`,
+      owner: "tree.root",
+      where: "1",
+      values: [JSON.stringify(scope.sessionIds)],
+    };
+  };
+  const add = (rows: ReadonlyArray<UsageRow>) => {
+    for (const row of rows) {
+      // A session asked for together with its parent is in both trees.
+      if (records.has(row.id)) continue;
+      const record = usageRecord(row);
+      if (record !== null) records.set(row.id, record);
+    }
+  };
+  const model = (data: string) =>
+    `COALESCE(${data} ->> '$.model.id', ${data} ->> '$.model.modelID', ${data} ->> '$.modelID')`;
+  const providerId =
+    "COALESCE(message.data ->> '$.model.providerID', message.data ->> '$.providerID')";
+  const tokens = (data: string) =>
+    `${data} ->> '$.tokens.input' AS input, ${data} ->> '$.tokens.output' AS output,
+     ${data} ->> '$.tokens.reasoning' AS reasoning, ${data} ->> '$.tokens.cache.read' AS cacheRead,
+     ${data} ->> '$.tokens.cache.write' AS cacheWrite, ${data} ->> '$.cost' AS cost`;
+  // Spelled as in Kilo's own partial index, which SQLite uses only for the same expression.
+  const isStep = (part: string) =>
+    `json_valid(${part}.data) AND json_extract(${part}.data, '$.type') = 'step-finish'`;
+
+  const hasSteps = tables.has("message") && tables.has("part");
+  if (hasSteps) {
+    // A message keeps the tokens of its last step only, and Kilo adds a subagent's cost to it.
+    const limit = within("part");
+    add(
+      yield* sql.unsafe<UsageRow>(
+        `${limit.with}
+         SELECT part.id, ${limit.owner} AS sessionId, part.time_created AS timestampMs,
+                COALESCE(NULLIF(TRIM(part.data ->> '$.model.modelID'), ''),
+                         ${model("message.data")}) AS model,
+                ${providerId} AS providerId, ${tokens("part.data")}
+           FROM ${limit.from} JOIN message ON message.id = part.message_id
+          WHERE ${limit.where} AND ${isStep("part")} AND json_valid(message.data)
+          ORDER BY part.time_created, part.id`,
+        limit.values,
+      ),
+    );
+  }
   for (const table of messageTables) {
     const role =
       table === "message"
         ? "message.data ->> '$.role' = 'assistant'"
         : "message.type IN ('assistant', 'compaction')";
-    // Kilo can add a subagent's cost to a parent's message. Step costs exclude that carried total.
-    const stepCost =
-      table === "message" && tables.has("part")
-        ? `(SELECT SUM(CASE WHEN json_valid(part.data) AND part.data ->> '$.type' = 'step-finish'
-                  THEN part.data ->> '$.cost' END)
-            FROM part WHERE part.message_id = message.id)`
-        : "NULL";
-    const rows = yield* sql.unsafe<UsageRow>(
-      `SELECT message.id, message.session_id AS sessionId, message.time_created AS timestampMs,
-              COALESCE(message.data ->> '$.model.id', message.data ->> '$.model.modelID',
-                       message.data ->> '$.modelID') AS model,
-              COALESCE(message.data ->> '$.model.providerID', message.data ->> '$.providerID') AS providerId,
-              message.data ->> '$.tokens.input' AS input, message.data ->> '$.tokens.output' AS output,
-              message.data ->> '$.tokens.reasoning' AS reasoning,
-              message.data ->> '$.tokens.cache.read' AS cacheRead,
-              message.data ->> '$.tokens.cache.write' AS cacheWrite,
-              COALESCE(${stepCost}, message.data ->> '$.cost') AS cost
-         FROM ${table} AS message
-        WHERE message.time_created >= ? AND CASE WHEN json_valid(message.data) THEN ${role} END`,
-      [sinceMs],
+    // Without a step, a cost with no tokens is what subagents of an interrupted reply spent.
+    const unstepped =
+      table === "message" && hasSteps
+        ? `AND message.data ->> '$.tokens.output' > 0 AND NOT EXISTS (
+             SELECT 1 FROM part WHERE part.message_id = message.id AND ${isStep("part")})`
+        : "";
+    const limit = within("message", table);
+    add(
+      yield* sql.unsafe<UsageRow>(
+        `${limit.with}
+         SELECT message.id, ${limit.owner} AS sessionId, message.time_created AS timestampMs,
+                ${model("message.data")} AS model, ${providerId} AS providerId,
+                ${tokens("message.data")}
+           FROM ${limit.from}
+          WHERE ${limit.where} AND CASE WHEN json_valid(message.data) THEN ${role} ${unstepped} END`,
+        limit.values,
+      ),
     );
-    for (const row of rows) {
-      if (records.has(row.id)) continue;
-      const record = usageRecord(row);
-      if (record !== null) records.set(row.id, record);
+  }
+
+  const found = new Set<string>();
+  let unfinished: ReadonlyArray<Pick<UsageRecord, "sessionId" | "timestampMs">> = [];
+  if ("sessionIds" in scope) {
+    for (const table of messageTables) {
+      const limit = within("message", table);
+      for (const row of yield* sql.unsafe<{ sessionId: string }>(
+        `${limit.with} SELECT DISTINCT ${limit.owner} AS sessionId FROM ${limit.from}`,
+        limit.values,
+      )) {
+        found.add(row.sessionId);
+      }
+    }
+    if (hasSteps) {
+      const limit = within("part");
+      unfinished = yield* sql.unsafe<{ sessionId: string; timestampMs: number }>(
+        `${limit.with}
+         SELECT ${limit.owner} AS sessionId, MAX(part.time_created) AS timestampMs
+           FROM ${limit.from}
+          WHERE json_valid(part.data)
+            AND json_extract(part.data, '$.type') IN ('step-start', 'step-finish')
+          GROUP BY ${limit.owner}, part.message_id
+         HAVING SUM(json_extract(part.data, '$.type') = 'step-start')
+              > SUM(json_extract(part.data, '$.type') = 'step-finish')`,
+        limit.values,
+      );
     }
   }
-  return { records: [...records.values()], readable: messageTables.length > 0 };
+  return { records: [...records.values()], readable: messageTables.length > 0, found, unfinished };
 });
+
+const databasesOf = Effect.fn("KiloUsage.databases")(function* (
+  instances: ReadonlyArray<{ readonly environment: NodeJS.ProcessEnv }>,
+) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const home = yield* HostProcess.HomeDirectory;
+  const databases = new Set<string>();
+  for (const { environment } of instances) {
+    const override = environment.KILO_DB?.trim() || "kilo.db";
+    if (override === ":memory:") continue;
+    const dataHome = expandHomePath(
+      environment.XDG_DATA_HOME?.trim() || path.join(home, ".local", "share"),
+      home,
+    );
+    const filename = path.resolve(dataHome, "kilo", expandHomePath(override, home));
+    databases.add(yield* fs.realPath(filename).pipe(Effect.orElseSucceed(() => filename)));
+  }
+  return databases;
+});
+
+const readDatabase = (filename: string, scope: KiloUsageScope) =>
+  readKiloUsage(scope).pipe(
+    NodeSqliteClient.readOnly,
+    Effect.provide(NodeSqliteClient.layer({ filename, readonly: true, readerWorker: true })),
+  );
 
 export const kiloUsageReader: ProviderUsageReader<
   AcpRegistrySettings,
@@ -114,18 +226,7 @@ export const kiloUsageReader: ProviderUsageReader<
   scan: Effect.fn("KiloUsage.scan")(function* ({ instances, windowStartMs }) {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const home = yield* HostProcess.HomeDirectory;
-    const databases = new Set<string>();
-    for (const { environment } of instances) {
-      const override = environment.KILO_DB?.trim() || "kilo.db";
-      if (override === ":memory:") continue;
-      const dataHome = expandHomePath(
-        environment.XDG_DATA_HOME?.trim() || path.join(home, ".local", "share"),
-        home,
-      );
-      const filename = path.resolve(dataHome, "kilo", expandHomePath(override, home));
-      databases.add(yield* fs.realPath(filename).pipe(Effect.orElseSucceed(() => filename)));
-    }
+    const databases = yield* databasesOf(instances);
     return yield* Effect.forEach(
       databases,
       (filename) =>
@@ -133,11 +234,7 @@ export const kiloUsageReader: ProviderUsageReader<
           const dir = path.dirname(filename);
           const exists = yield* fs.exists(filename).pipe(Effect.orElseSucceed(() => false));
           if (!exists) return { dir, files: null };
-          return yield* readKiloUsage(windowStartMs).pipe(
-            NodeSqliteClient.readOnly,
-            Effect.provide(
-              NodeSqliteClient.layer({ filename, readonly: true, readerWorker: true }),
-            ),
+          return yield* readDatabase(filename, { sinceMs: windowStartMs }).pipe(
             Effect.map(({ records, readable }) =>
               readable
                 ? { dir, files: [{ path: filename, records }] }
@@ -160,6 +257,16 @@ export const kiloUsageReader: ProviderUsageReader<
           );
         }),
       { concurrency: 2 },
+    );
+  }),
+  sessions: Effect.fn("KiloUsage.sessions")(function* ({ instance, sessionIds }) {
+    const fs = yield* FileSystem.FileSystem;
+    const [filename] = yield* databasesOf([instance]);
+    if (filename === undefined) return null;
+    if (!(yield* fs.exists(filename).pipe(Effect.orElseSucceed(() => false)))) return null;
+    return yield* readDatabase(filename, { sessionIds }).pipe(
+      Effect.map((usage) => (usage.readable ? usage : null)),
+      Effect.catchTags({ SqlError: () => Effect.succeed(null) }),
     );
   }),
 };

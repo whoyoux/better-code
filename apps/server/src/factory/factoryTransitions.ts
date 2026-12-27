@@ -13,12 +13,14 @@ import {
   type FactoryFinding,
   type FactoryFindingInput,
   type FactoryPlanInput,
+  type FactoryRequest,
   type FactorySettingsPatch,
   type FactorySnapshot,
   type FactoryStage,
   type FactoryTask,
   type FactoryTaskInput,
   type FactoryTaskPatch,
+  type FactoryWorkspace,
   type ModelSelection,
   resolveFactoryCheckerModel,
   resolveFactoryTaskModel,
@@ -29,6 +31,15 @@ import * as Result from "effect/Result";
 
 /** What the server learned while running tasks. Never accepted from a client or an agent. */
 export type FactoryReport =
+  | { readonly type: "factory.workspace"; readonly workspace: FactoryWorkspace }
+  /** The factory cannot go on at all. */
+  | { readonly type: "factory.failed"; readonly detail: string }
+  /** What a thread the factory started waits for now, itself or through a subagent. */
+  | {
+      readonly type: "thread.request";
+      readonly threadId: ThreadId;
+      readonly request: FactoryRequest | null;
+    }
   | { readonly type: "task.start"; readonly taskNumber: number }
   | {
       readonly type: "attempt.thread";
@@ -37,7 +48,21 @@ export type FactoryReport =
       readonly role: "worker" | "tester" | "reviewer";
       readonly threadId: ThreadId;
     }
-  | { readonly type: "attempt.worked"; readonly taskNumber: number; readonly ordinal: number }
+  | {
+      readonly type: "attempt.worked";
+      readonly taskNumber: number;
+      readonly ordinal: number;
+      readonly summary: string;
+      readonly result: { readonly commitSha: string } | { readonly conflict: string };
+    }
+  | {
+      readonly type: "attempt.needsHelp";
+      readonly taskNumber: number;
+      readonly ordinal: number;
+      readonly detail: string;
+    }
+  /** Someone stopped the agent in its own thread. */
+  | { readonly type: "attempt.stopped"; readonly taskNumber: number; readonly ordinal: number }
   | {
       readonly type: "attempt.tested";
       readonly taskNumber: number;
@@ -54,7 +79,7 @@ export type FactoryReport =
       readonly type: "attempt.merged";
       readonly taskNumber: number;
       readonly ordinal: number;
-      readonly conflict: string | null;
+      readonly result: { readonly headCommit: string } | { readonly conflict: string };
     }
   | {
       readonly type: "attempt.runFailed";
@@ -68,6 +93,12 @@ export type FactoryReport =
       readonly check: number;
       readonly role: "tester" | "reviewer";
       readonly threadId: ThreadId;
+    }
+  | {
+      readonly type: "stage.runFailed";
+      readonly stageNumber: number;
+      readonly check: number;
+      readonly detail: string;
     }
   | {
       readonly type: "stage.checked";
@@ -295,14 +326,17 @@ const newStage = (number: number, title: string, goal: string): FactoryStage => 
   check: 0,
   testerThreadId: null,
   reviewerThreadId: null,
+  request: null,
+  baseCommit: null,
 });
 
 const newTask = (
-  fields: Omit<FactoryTask, "retryModel" | "column" | "attention" | "cancelled">,
+  fields: Omit<FactoryTask, "retryModel" | "retryNote" | "column" | "attention" | "cancelled">,
 ): FactoryTask => ({
   ...fields,
   dependsOn: [...new Set(fields.dependsOn)],
   retryModel: null,
+  retryNote: null,
   column: "todo",
   attention: null,
   cancelled: false,
@@ -392,7 +426,10 @@ function startNextStage(draft: Draft) {
     draft.log("factory_completed");
     return;
   }
-  draft.setStage(next.number, { status: "active" });
+  draft.setStage(next.number, {
+    status: "active",
+    baseCommit: draft.factory.workspace?.headCommit ?? null,
+  });
   draft.log("stage_started", { stage: next.number });
   settleStage(draft);
 }
@@ -416,12 +453,13 @@ function beginStageCheck(draft: Draft, stage: FactoryStage) {
     check: stage.check + 1,
     testerThreadId: null,
     reviewerThreadId: null,
+    request: null,
   });
   draft.log("stage_check_started", { stage: stage.number });
 }
 
 function finishStage(draft: Draft, number: number) {
-  draft.setStage(number, { status: "done", problem: null });
+  draft.setStage(number, { status: "done", problem: null, request: null });
   draft.log("stage_done", { stage: number });
   const more = draft.snapshot.stages.some((stage) => stage.status === "pending");
   if (more && draft.factory.autonomy === "stop_after_stage") {
@@ -433,7 +471,7 @@ function finishStage(draft: Draft, number: number) {
 }
 
 function failStage(draft: Draft, number: number, problem: string) {
-  draft.setStage(number, { status: "active", problem });
+  draft.setStage(number, { status: "active", problem, request: null });
   draft.log("stage_failed", { stage: number, detail: problem });
 }
 
@@ -441,7 +479,9 @@ function failStage(draft: Draft, number: number, problem: string) {
 const reopenStage = step(function* (draft: Draft, number: number) {
   const stage = yield* draft.stage(number);
   if (stage.status === "done") return yield* refuse("stage_done");
-  if (stage.status !== "pending") draft.setStage(number, { status: "active", problem: null });
+  if (stage.status !== "pending") {
+    draft.setStage(number, { status: "active", problem: null, request: null });
+  }
 });
 
 const addTask = step(function* (draft: Draft, input: FactoryTaskInput) {
@@ -514,7 +554,7 @@ function endAttempt(
   outcome: FactoryAttemptOutcome,
   note: string | null = attempt.note,
 ) {
-  draft.setAttempt(attempt, { phase: "ended", outcome, note, endedAt: draft.at });
+  draft.setAttempt(attempt, { phase: "ended", outcome, note, request: null, endedAt: draft.at });
 }
 
 const removeTask = step(function* (draft: Draft, number: number) {
@@ -545,13 +585,22 @@ const removeTask = step(function* (draft: Draft, number: number) {
   settleStage(draft);
 });
 
-function beginAttempt(draft: Draft, task: FactoryTask, model: ModelSelection) {
+function beginAttempt(
+  draft: Draft,
+  task: FactoryTask,
+  model: ModelSelection,
+  instructions: string | null,
+) {
   const attempt: FactoryAttempt = {
     taskNumber: task.number,
     ordinal: draft.attemptsOf(task.number).length + 1,
     model,
     phase: "working",
     outcome: null,
+    instructions,
+    workSummary: null,
+    commitSha: null,
+    request: null,
     note: null,
     workerThreadId: null,
     testerThreadId: null,
@@ -560,7 +609,12 @@ function beginAttempt(draft: Draft, task: FactoryTask, model: ModelSelection) {
     endedAt: null,
   };
   draft.snapshot = { ...draft.snapshot, attempts: [...draft.snapshot.attempts, attempt] };
-  draft.setTask(task.number, { column: "in_progress", attention: null, retryModel: null });
+  draft.setTask(task.number, {
+    column: "in_progress",
+    attention: null,
+    retryModel: null,
+    retryNote: null,
+  });
   draft.log("task_started", { stage: task.stageNumber, task: task.number, detail: model.model });
 }
 
@@ -600,10 +654,16 @@ const redo = step(function* (
   const task = yield* draft.task(attempt.taskNumber);
   const previous = draft.attemptsOf(task.number).at(-2)?.outcome;
   endAttempt(draft, attempt, outcome, note);
-  draft.setTask(task.number, { column: "in_progress", retryModel: attempt.model });
-  if (outcome === "human_rejected") return beginAttempt(draft, task, attempt.model);
+  draft.setTask(task.number, {
+    column: "in_progress",
+    retryModel: attempt.model,
+    retryNote: note,
+  });
+  if (outcome === "human_rejected") {
+    return beginAttempt(draft, task, attempt.model, note);
+  }
   if (outcome === "merge_conflict") {
-    if (previous !== "merge_conflict") return beginAttempt(draft, task, attempt.model);
+    if (previous !== "merge_conflict") return beginAttempt(draft, task, attempt.model, note);
     return needAttention(draft, task, {
       kind: "merge_conflict",
       audience: "orchestrator",
@@ -613,7 +673,9 @@ const redo = step(function* (
   const failures = draft
     .attemptsOf(task.number)
     .filter(({ outcome }) => outcome === "test_failed" || outcome === "review_rejected").length;
-  if (failures < ATTEMPTS_BEFORE_STRONGER_MODEL) return beginAttempt(draft, task, attempt.model);
+  if (failures < ATTEMPTS_BEFORE_STRONGER_MODEL) {
+    return beginAttempt(draft, task, attempt.model, note);
+  }
   if (failures > ATTEMPTS_BEFORE_STRONGER_MODEL) {
     return needAttention(draft, task, {
       kind: "attempts_exhausted",
@@ -623,7 +685,7 @@ const redo = step(function* (
   }
   const stronger = strongerModel(draft, task, attempt.model);
   if ("kind" in stronger) needAttention(draft, task, stronger);
-  else beginAttempt(draft, task, stronger);
+  else beginAttempt(draft, task, stronger, note);
 });
 
 const stopTask = step(function* (draft: Draft, number: number) {
@@ -635,6 +697,7 @@ const stopTask = step(function* (draft: Draft, number: number) {
   draft.setTask(number, {
     column: "todo",
     retryModel: attempt.model,
+    retryNote: attempt.instructions,
     attention: {
       kind: "stopped",
       audience: draft.actor === "orchestrator" ? "orchestrator" : "user",
@@ -644,7 +707,11 @@ const stopTask = step(function* (draft: Draft, number: number) {
   draft.log("task_stopped", { stage: task.stageNumber, task: number });
 });
 
-const retryTask = step(function* (draft: Draft, number: number, model: ModelSelection | undefined) {
+const retryTask = step(function* (
+  draft: Draft,
+  number: number,
+  { model, note }: { readonly model?: ModelSelection; readonly note?: string },
+) {
   yield* requireOpen(draft);
   const task = yield* draft.task(number);
   if (task.attention === null || draft.openAttempt(number) !== undefined) {
@@ -661,6 +728,10 @@ const retryTask = step(function* (draft: Draft, number: number, model: ModelSele
     ...task,
     column: "todo",
     attention: null,
+    retryNote:
+      task.retryNote === null || note === undefined
+        ? (note ?? task.retryNote)
+        : `${task.retryNote}\n\n${note}`,
     ...(model === undefined
       ? {}
       : byUser
@@ -685,8 +756,8 @@ const waitingForUser = step(function* (draft: Draft, number: number) {
 /** Every check passed: the user looks at it, or it goes straight to the factory branch. */
 const passChecks = step(function* (draft: Draft, attempt: FactoryAttempt) {
   const task = yield* draft.task(attempt.taskNumber);
-  if (!task.needsHumanReview) return draft.setAttempt(attempt, { phase: "merging" });
-  draft.setAttempt(attempt, { phase: "awaiting_human" });
+  if (!task.needsHumanReview) return draft.setAttempt(attempt, { phase: "merging", request: null });
+  draft.setAttempt(attempt, { phase: "awaiting_human", request: null });
   needAttention(draft, task, { kind: "human_review", audience: "user", detail: null });
 });
 
@@ -761,6 +832,50 @@ const convertFinding = step(function* (
   settleFinding(draft, finding, "converted");
 });
 
+/** Leaves everything ready to start again by itself once the factory resumes. */
+function stopRunning(draft: Draft) {
+  for (const attempt of draft.snapshot.attempts) {
+    if (!["working", "testing", "reviewing"].includes(attempt.phase)) continue;
+    endAttempt(draft, attempt, "stopped");
+    draft.setTask(attempt.taskNumber, {
+      column: "todo",
+      retryModel: attempt.model,
+      retryNote: attempt.instructions,
+    });
+    draft.log("task_stopped", { task: attempt.taskNumber });
+  }
+  for (const stage of draft.snapshot.stages) {
+    if (stage.status === "checking" || stage.status === "reviewing") beginStageCheck(draft, stage);
+  }
+}
+
+const recordRequest = step(function* (
+  draft: Draft,
+  threadId: ThreadId,
+  request: FactoryRequest | null,
+) {
+  const attempt = draft.snapshot.attempts.find(
+    ({ phase, workerThreadId, testerThreadId, reviewerThreadId }) =>
+      (phase === "working" && workerThreadId === threadId) ||
+      (phase === "testing" && testerThreadId === threadId) ||
+      (phase === "reviewing" && reviewerThreadId === threadId),
+  );
+  const stage = draft.snapshot.stages.find(
+    ({ status, testerThreadId, reviewerThreadId }) =>
+      (status === "checking" && testerThreadId === threadId) ||
+      (status === "reviewing" && reviewerThreadId === threadId),
+  );
+  if (attempt !== undefined) draft.setAttempt(attempt, { request });
+  else if (stage !== undefined) draft.setStage(stage.number, { request });
+  else return yield* refuse("attempt_moved_on");
+  if (request === null) return;
+  draft.log("task_attention", {
+    stage: stage?.number,
+    task: attempt?.taskNumber,
+    detail: request.kind,
+  });
+});
+
 const applyCommand = step(function* (draft: Draft, command: FactoryCommand) {
   if (draft.actor !== "user" && USER_COMMANDS.has(command.type)) return yield* refuse("user_only");
   const { status } = draft.factory;
@@ -774,10 +889,11 @@ const applyCommand = step(function* (draft: Draft, command: FactoryCommand) {
     case "factory.pause":
       if (status !== "running") return yield* refuse("wrong_status");
       draft.setFactory({ status: "paused" });
+      if (command.stopRunning === true) stopRunning(draft);
       return draft.log("factory_paused");
     case "factory.resume":
       if (status !== "paused") return yield* refuse("wrong_status");
-      draft.setFactory({ status: "running" });
+      draft.setFactory({ status: "running", problem: null });
       return draft.log("factory_resumed");
     case "factory.cancel":
       yield* requireOpen(draft);
@@ -820,7 +936,7 @@ const applyCommand = step(function* (draft: Draft, command: FactoryCommand) {
     case "task.stop":
       return yield* stopTask(draft, command.taskNumber);
     case "task.retry":
-      return yield* retryTask(draft, command.taskNumber, command.model);
+      return yield* retryTask(draft, command.taskNumber, command);
     case "task.accept": {
       const attempt = yield* waitingForUser(draft, command.taskNumber);
       draft.setAttempt(attempt, { phase: "merging" });
@@ -853,13 +969,21 @@ const stageIn = step(function* (
 const applyReport = step(function* (draft: Draft, report: FactoryReport) {
   yield* requireOpen(draft);
   switch (report.type) {
+    case "factory.workspace":
+      return draft.setFactory({ workspace: report.workspace });
+    case "factory.failed":
+      if (draft.factory.status !== "running") return yield* refuse("wrong_status");
+      draft.setFactory({ status: "paused", problem: report.detail });
+      return draft.log("factory_paused", { detail: report.detail });
+    case "thread.request":
+      return yield* recordRequest(draft, report.threadId, report.request);
     case "task.start": {
       const task = readyFactoryTasks(draft.snapshot, draft.parallelLimit).find(
         (task) => task.number === report.taskNumber,
       );
       if (task === undefined) return yield* refuse("task_not_ready", report.taskNumber);
       const model = resolveFactoryTaskModel(draft.factory, task);
-      if (model !== null) return beginAttempt(draft, task, model.selection);
+      if (model !== null) return beginAttempt(draft, task, model.selection, task.retryNote);
       return needAttention(draft, task, {
         kind: "model_needed",
         audience: "orchestrator",
@@ -875,10 +999,31 @@ const applyReport = step(function* (draft: Draft, report: FactoryReport) {
     }
     case "attempt.worked": {
       const attempt = yield* draft.attemptIn(report, "working");
-      draft.setAttempt(attempt, { phase: "testing" });
+      draft.setAttempt(attempt, { workSummary: report.summary });
+      if ("conflict" in report.result) {
+        const { conflict } = report.result;
+        draft.log("task_merge_conflict", { task: report.taskNumber, detail: conflict });
+        return yield* redo(draft, attempt, "merge_conflict", conflict);
+      }
+      const { commitSha } = report.result;
+      draft.setAttempt(attempt, { phase: "testing", commitSha, request: null });
       draft.setTask(report.taskNumber, { column: "test" });
       return draft.log("task_test_started", { task: report.taskNumber });
     }
+    case "attempt.needsHelp": {
+      const attempt = yield* draft.attemptIn(report, "working");
+      const task = yield* draft.task(report.taskNumber);
+      endAttempt(draft, attempt, "needs_help", report.detail);
+      draft.setTask(task.number, { retryModel: attempt.model });
+      return needAttention(draft, task, {
+        kind: "help_needed",
+        audience: "orchestrator",
+        detail: report.detail,
+      });
+    }
+    case "attempt.stopped":
+      yield* draft.attemptIn(report, "working", "testing", "reviewing");
+      return yield* stopTask(draft, report.taskNumber);
     case "attempt.tested": {
       const attempt = yield* draft.attemptIn(report, "testing");
       if (!report.passed) {
@@ -887,7 +1032,7 @@ const applyReport = step(function* (draft: Draft, report: FactoryReport) {
       }
       draft.setAttempt(attempt, { note: report.summary });
       if (draft.factory.reviewMode !== "per_task") return yield* passChecks(draft, attempt);
-      draft.setAttempt(attempt, { phase: "reviewing" });
+      draft.setAttempt(attempt, { phase: "reviewing", request: null });
       draft.setTask(report.taskNumber, { column: "review" });
       return draft.log("task_review_started", { task: report.taskNumber });
     }
@@ -903,9 +1048,15 @@ const applyReport = step(function* (draft: Draft, report: FactoryReport) {
     }
     case "attempt.merged": {
       const attempt = yield* draft.attemptIn(report, "merging");
-      if (report.conflict !== null) {
-        draft.log("task_merge_conflict", { task: report.taskNumber, detail: report.conflict });
-        return yield* redo(draft, attempt, "merge_conflict", report.conflict);
+      if ("conflict" in report.result) {
+        const { conflict } = report.result;
+        draft.log("task_merge_conflict", { task: report.taskNumber, detail: conflict });
+        return yield* redo(draft, attempt, "merge_conflict", conflict);
+      }
+      const { workspace } = draft.factory;
+      if (workspace !== null) {
+        const { headCommit } = report.result;
+        draft.setFactory({ workspace: { ...workspace, headCommit } });
       }
       endAttempt(draft, attempt, "passed");
       draft.setTask(report.taskNumber, { column: "done" });
@@ -916,7 +1067,10 @@ const applyReport = step(function* (draft: Draft, report: FactoryReport) {
       const attempt = yield* draft.attemptIn(report, "working", "testing", "reviewing", "merging");
       const task = yield* draft.task(report.taskNumber);
       endAttempt(draft, attempt, "run_failed", report.detail);
-      draft.setTask(task.number, { retryModel: attempt.model });
+      draft.setTask(task.number, {
+        retryModel: attempt.model,
+        retryNote: attempt.instructions,
+      });
       return needAttention(draft, task, {
         kind: "run_failed",
         audience: "orchestrator",
@@ -928,11 +1082,18 @@ const applyReport = step(function* (draft: Draft, report: FactoryReport) {
       yield* stageIn(draft, report, phase);
       return draft.setStage(report.stageNumber, { [`${report.role}ThreadId`]: report.threadId });
     }
+    case "stage.runFailed":
+      yield* stageIn(
+        draft,
+        report,
+        (yield* draft.stage(report.stageNumber)).status === "reviewing" ? "reviewing" : "checking",
+      );
+      return failStage(draft, report.stageNumber, report.detail);
     case "stage.checked":
       yield* stageIn(draft, report, "checking");
       if (!report.passed) return failStage(draft, report.stageNumber, report.summary);
       if (draft.factory.reviewMode !== "per_stage") return finishStage(draft, report.stageNumber);
-      return draft.setStage(report.stageNumber, { status: "reviewing" });
+      return draft.setStage(report.stageNumber, { status: "reviewing", request: null });
     case "stage.reviewed":
       yield* stageIn(draft, report, "reviewing");
       return recordReview(draft, { stageNumber: report.stageNumber, taskNumber: null }, report)
