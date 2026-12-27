@@ -77,6 +77,8 @@ import {
 import { isProviderCommand, outputInstructions } from "./runOutput.ts";
 import * as ProviderAdapter from "@better-code/provider-core/server/ProviderAdapter";
 import * as IdAllocator from "@better-code/provider-core/server/IdAllocator";
+import * as FactoryService from "../factory/FactoryService.ts";
+import { orchestratorNote } from "../factory/factoryPrompts.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import { unsentManualContinuationSource } from "@better-code/shared/orchestrationV2ManualContinuation";
 import * as ProviderSessionManager from "./ProviderSessionManager.ts";
@@ -400,6 +402,7 @@ export const layer: Layer.Layer<
   ProviderTurnStartServiceV2,
   never,
   | EventSink.EventSinkV2
+  | FactoryService.FactoryService
   | ContextHandoffService.ContextHandoffServiceV2
   | IdAllocator.IdAllocatorV2
   | FileSystem.FileSystem
@@ -431,6 +434,7 @@ export const layer: Layer.Layer<
     const providerAuth = yield* ProviderAuthService.ProviderAuthService;
     const projectionStore = yield* ProjectionStore.ProjectionStoreV2;
     const providerSessions = yield* ProviderSessionManager.ProviderSessionManagerV2;
+    const factories = yield* FactoryService.FactoryService;
     const runExecution = yield* RunExecutionService.RunExecutionServiceV2;
     const runtimePolicy = yield* RuntimePolicy.RuntimePolicyV2;
     const restoreMissingWorktree = yield* makeRestoreMissingWorktree;
@@ -1416,11 +1420,19 @@ export const layer: Layer.Layer<
         session.driver === "claudeAgent" ||
         session.providerSession.capabilities.turns.supportsNativeGoals === true;
       const goalCommand = goalDriver && parseGoalCommand(providerMessage) !== null;
+      const factory = Option.getOrUndefined(yield* factories.forThread(projection.thread.id));
       // Part of the user text, so every way a turn starts carries it, after the user's own words.
       const userText =
-        run.outputSchema === undefined || goalCommand || isProviderCommand(providerMessage)
+        goalCommand || isProviderCommand(providerMessage)
           ? messageText
-          : `${messageText}\n\n${outputInstructions(run.outputSchema)}`;
+          : [
+              messageText,
+              ...(run.outputSchema === undefined ? [] : [outputInstructions(run.outputSchema)]),
+              // A provider's own command would take the note for its arguments.
+              ...(factory?.endedAt === null && !messageText.trimStart().startsWith("/")
+                ? [orchestratorNote(factory)]
+                : []),
+            ].join("\n\n");
       // The provider turn marks cancellation work delivered; restart continuations use their own text or resume natively.
       const noteContinuation = isRestartNoteContinuation(
         run,

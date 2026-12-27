@@ -18792,5 +18792,67 @@
   "8a7fde7c3ead39fc": "검토 가이드 준비됨",
   "6d7f7e9d1c304fbf": "검토 가이드 실패",
   "3c0251c48f1b09b1": "가이드 열기",
-  "f105ebba00bd4f07": "검토 가이드를 시작할 수 없습니다"
+  "f105ebba00bd4f07": "검토 가이드를 시작할 수 없습니다",
+  "7c8ed1cab32f5794": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Factory 보드 읽기 완료",
+        "declined": "Factory 보드 읽기 거부됨",
+        "failed": "Factory 보드 읽기 실패",
+        "inProgress": "Factory 보드 읽기 중",
+        "other": "Factory 보드 읽기 중",
+        "stopped": "Factory 보드 읽기 중지됨"
+      }
+    ]
+  ],
+  "29b47906ec759806": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Factory 계획 변경 완료",
+        "declined": "Factory 계획 변경 거부됨",
+        "failed": "Factory 계획 변경 실패",
+        "inProgress": "Factory 계획 변경 중",
+        "other": "Factory 계획 변경 중",
+        "stopped": "Factory 계획 변경 중지됨"
+      }
+    ]
+  ],
+  "622688103bd85c9d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Factory 작업 결정 완료",
+        "declined": "Factory 작업 결정 거부됨",
+        "failed": "Factory 작업 결정 실패",
+        "inProgress": "Factory 작업 결정 중",
+        "other": "Factory 작업 결정 중",
+        "stopped": "Factory 작업 결정 중지됨"
+      }
+    ]
+  ],
+  "872761a4e45c006c": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Factory 에이전트 질문 전달 완료",
+        "declined": "Factory 에이전트 질문 전달 거부됨",
+        "failed": "Factory 에이전트 질문 전달 실패",
+        "inProgress": "Factory 에이전트 질문 전달 중",
+        "other": "Factory 에이전트 질문 전달 중",
+        "stopped": "Factory 에이전트 질문 전달 중지됨"
+      }
+    ]
+  ],
+  "b4a934694f004334": [
+    ["count", "plural", { "other": ["Factory 보드를 ", ["count"], "번 사용함"] }]
+  ],
+  "b44b57f2c886e60b": [
+    ["count", "plural", { "other": ["Factory 보드 사용을 ", ["count"], "번 시도함"] }]
+  ]
 }

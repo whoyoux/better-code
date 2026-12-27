@@ -19866,5 +19866,81 @@
   "8a7fde7c3ead39fc": "Guide de revue prêt",
   "6d7f7e9d1c304fbf": "Échec du guide de revue",
   "3c0251c48f1b09b1": "Ouvrir le guide",
-  "f105ebba00bd4f07": "Impossible de démarrer un guide de revue"
+  "f105ebba00bd4f07": "Impossible de démarrer un guide de revue",
+  "7c8ed1cab32f5794": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Tableau de Factory lu",
+        "declined": "Refus de lire le tableau de Factory",
+        "failed": "Impossible de lire le tableau de Factory",
+        "inProgress": "Lecture du tableau de Factory",
+        "other": "Lecture du tableau de Factory",
+        "stopped": "Arrêt de la lecture du tableau de Factory"
+      }
+    ]
+  ],
+  "29b47906ec759806": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Plan de Factory modifié",
+        "declined": "Refus de modifier le plan de Factory",
+        "failed": "Impossible de modifier le plan de Factory",
+        "inProgress": "Modification du plan de Factory",
+        "other": "Modification du plan de Factory",
+        "stopped": "Arrêt de la modification du plan de Factory"
+      }
+    ]
+  ],
+  "622688103bd85c9d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Décision prise sur le travail de Factory",
+        "declined": "Refus de décider du travail de Factory",
+        "failed": "Impossible de décider du travail de Factory",
+        "inProgress": "Décision en cours sur le travail de Factory",
+        "other": "Décision en cours sur le travail de Factory",
+        "stopped": "Arrêt de la décision sur le travail de Factory"
+      }
+    ]
+  ],
+  "872761a4e45c006c": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Question d’un agent de Factory transmise",
+        "declined": "Refus de transmettre une question d’un agent de Factory",
+        "failed": "Impossible de transmettre une question d’un agent de Factory",
+        "inProgress": "Transmission d’une question d’un agent de Factory",
+        "other": "Transmission d’une question d’un agent de Factory",
+        "stopped": "Arrêt de la transmission d’une question d’un agent de Factory"
+      }
+    ]
+  ],
+  "b4a934694f004334": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tableau de Factory utilisé ", ["count"], " fois"],
+        "other": ["Tableau de Factory utilisé ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "b44b57f2c886e60b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative d’utilisation du tableau de Factory : ", ["count"], " fois"],
+        "other": ["Tentatives d’utilisation du tableau de Factory : ", ["count"], " fois"]
+      }
+    ]
+  ]
 }

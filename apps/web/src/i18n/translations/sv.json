@@ -19705,5 +19705,81 @@
   "8a7fde7c3ead39fc": "Granskningsguiden är klar",
   "6d7f7e9d1c304fbf": "Granskningsguiden misslyckades",
   "3c0251c48f1b09b1": "Öppna guiden",
-  "f105ebba00bd4f07": "Kunde inte starta en granskningsguide"
+  "f105ebba00bd4f07": "Kunde inte starta en granskningsguide",
+  "7c8ed1cab32f5794": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Läste Factory-tavlan",
+        "declined": "Avböjde att läsa Factory-tavlan",
+        "failed": "Kunde inte läsa Factory-tavlan",
+        "inProgress": "Läser Factory-tavlan",
+        "other": "Läser Factory-tavlan",
+        "stopped": "Slutade läsa Factory-tavlan"
+      }
+    ]
+  ],
+  "29b47906ec759806": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Ändrade Factory-planen",
+        "declined": "Avböjde att ändra Factory-planen",
+        "failed": "Kunde inte ändra Factory-planen",
+        "inProgress": "Ändrar Factory-planen",
+        "other": "Ändrar Factory-planen",
+        "stopped": "Slutade ändra Factory-planen"
+      }
+    ]
+  ],
+  "622688103bd85c9d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Tog beslut om Factory-arbetet",
+        "declined": "Avböjde att ta beslut om Factory-arbetet",
+        "failed": "Kunde inte ta beslut om Factory-arbetet",
+        "inProgress": "Tar beslut om Factory-arbetet",
+        "other": "Tar beslut om Factory-arbetet",
+        "stopped": "Slutade ta beslut om Factory-arbetet"
+      }
+    ]
+  ],
+  "872761a4e45c006c": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Vidarebefordrade en fråga från en Factory-agent",
+        "declined": "Avböjde att vidarebefordra en fråga från en Factory-agent",
+        "failed": "Kunde inte vidarebefordra en fråga från en Factory-agent",
+        "inProgress": "Vidarebefordrar en fråga från en Factory-agent",
+        "other": "Vidarebefordrar en fråga från en Factory-agent",
+        "stopped": "Slutade vidarebefordra en fråga från en Factory-agent"
+      }
+    ]
+  ],
+  "b4a934694f004334": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Använde Factory-tavlan ", ["count"], " gång"],
+        "other": ["Använde Factory-tavlan ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "b44b57f2c886e60b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte använda Factory-tavlan ", ["count"], " gång"],
+        "other": ["Försökte använda Factory-tavlan ", ["count"], " gånger"]
+      }
+    ]
+  ]
 }

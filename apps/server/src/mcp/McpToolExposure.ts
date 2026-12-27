@@ -10,6 +10,11 @@ const DIRECT_TOOLS: ReadonlySet<string> = new Set([
   "orchestrator_capabilities",
   "delegate_task",
   "task_status",
+  // Listed only to a thread that orchestrates a factory, which needs them in every turn.
+  "factory_read",
+  "factory_plan",
+  "factory_task",
+  "factory_ask",
   TOOL_SEARCH,
 ]);
 

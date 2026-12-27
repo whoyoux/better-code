@@ -74,6 +74,8 @@ export const FactoryRequest = Schema.Struct({
   threadId: ThreadId,
   requestId: RuntimeRequestId,
   kind: Schema.Literals(["question", "approval"]),
+  /** The answer the orchestrator suggests. Null until it has passed the question on to the user. */
+  proposal: Schema.NullOr(TrimmedNonEmptyString),
 });
 export type FactoryRequest = typeof FactoryRequest.Type;
 
@@ -375,6 +377,7 @@ export const FactoryEventKind = Schema.Literals([
   "task_retried",
   "task_done",
   "finding_resolved",
+  "question_passed_on",
 ]);
 export type FactoryEventKind = typeof FactoryEventKind.Type;
 
@@ -510,6 +513,12 @@ export const FactoryCommand = Schema.Union([
     findingNumber: PositiveInt,
     difficulty: FactoryDifficulty,
   }),
+  /** Leaves an agent's question to the user. */
+  Schema.Struct({
+    type: Schema.Literal("question.passOn"),
+    requestId: RuntimeRequestId,
+    proposal: TrimmedNonEmptyString,
+  }),
 ]);
 export type FactoryCommand = typeof FactoryCommand.Type;
 
@@ -541,6 +550,7 @@ const FACTORY_ACTION_MESSAGES = {
   model_missing: "No model is chosen.",
   parallel_limit: "The number of parallel tasks is above the limit in Settings.",
   attempt_moved_on: "The attempt is no longer in this phase.",
+  question_missing: "No agent of the factory waits for an answer to this question.",
   finding_missing: "The finding does not exist or is already resolved.",
 } as const;
 

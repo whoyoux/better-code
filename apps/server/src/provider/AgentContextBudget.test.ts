@@ -1,12 +1,13 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@better-code/contracts";
+import { type FactoryId, ProviderInstanceId } from "@better-code/contracts";
 import { McpProviderSessions } from "@better-code/provider-core/server/McpProviderSessions";
 import * as ThreadViewers from "../orchestration-v2/ThreadViewers.ts";
 import * as NodeSqliteClient from "@better-code/shared/nodeSqliteClient";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as PubSub from "effect/PubSub";
 import * as Layer from "effect/Layer";
 import { McpSchema, McpServer } from "effect/ai";
 
@@ -14,6 +15,8 @@ import { AssetSigner } from "../assets/AssetSigner.ts";
 import { ServerSecretStore } from "../auth/ServerSecretStore.ts";
 import { ServerConfig } from "../config.ts";
 import { DeviceService } from "../device/DeviceService.ts";
+import { FactoryService } from "../factory/FactoryService.ts";
+import { FactoryUsage } from "../factory/FactoryUsage.ts";
 import { ServerEnvironment } from "../environment/ServerEnvironment.ts";
 import { GitManager } from "../git/GitManager.ts";
 import { GitWorkflowService } from "../git/GitWorkflowService.ts";
@@ -58,12 +61,18 @@ import { EnvironmentThemeService } from "../environmentTheme.ts";
 import { ProviderRegistry } from "./ProviderRegistry.ts";
 import budget from "./agentContextBudget.json" with { type: "json" };
 
+const layerFactories = Layer.unwrap(
+  Effect.map(PubSub.unbounded<FactoryId>(), (changes) =>
+    Layer.mergeAll(Layer.mock(FactoryService)({ changes }), Layer.mock(FactoryUsage)({ changes })),
+  ),
+);
 // Registration only stores tool definitions, so the handlers' services are never called.
 const toolHandlerServices = Layer.mergeAll(
   Layer.mock(AnalyticsService)({}),
   Layer.mock(AssetSigner)({}),
   Layer.mock(DeviceService)({}),
   Layer.mock(DocumentText)({}),
+  layerFactories,
   Layer.mock(EnvironmentThemeService)({}),
   Layer.mock(GitVcsDriver)({}),
   Layer.mock(GitWorkflowService)({}),
@@ -137,7 +146,7 @@ const layerAdvertisedTools = McpHttpServer.layerTools.pipe(
 
 // Claude Code loads these tools up front instead of behind ToolSearch, outside this budget.
 it.effect(
-  "only better_background_wait, request_secret, and send_to_user ask Claude Code to load them up front",
+  "only better_background_wait, request_secret, send_to_user, and factory tools ask Claude Code to load them up front",
   () =>
     Effect.gen(function* () {
       const mcp = yield* McpServer.McpServer;
@@ -148,6 +157,11 @@ it.effect(
         ["better_background_wait", { "anthropic/alwaysLoad": true }],
         ["request_secret", { "anthropic/alwaysLoad": true }],
         ["send_to_user", { "anthropic/alwaysLoad": true }],
+        // Listed only to a thread that orchestrates a factory.
+        ["factory_read", { "anthropic/alwaysLoad": true }],
+        ["factory_plan", { "anthropic/alwaysLoad": true }],
+        ["factory_task", { "anthropic/alwaysLoad": true }],
+        ["factory_ask", { "anthropic/alwaysLoad": true }],
       ]);
     }).pipe(Effect.provide(layerAdvertisedTools)),
 );
@@ -164,10 +178,13 @@ it.effect("agent context matches the committed budget", () =>
       mcpToolListJsonBytes: utf8Bytes(
         JSON.stringify(
           mcp.tools
-            // No agent in a thread is offered these, so they cost no agent any context.
+            // No agent in a thread is offered the first, and only a factory's orchestrator the second.
             .filter(({ annotations }) => {
               const enabledWhen = Context.getOrUndefined(annotations, McpSchema.EnabledWhen);
-              return enabledWhen !== McpInvocationContext.hiddenFromThreads;
+              return (
+                enabledWhen !== McpInvocationContext.hiddenFromThreads &&
+                enabledWhen !== McpInvocationContext.hiddenFromAllButOrchestrators
+              );
             })
             .map(({ tool }) => ({
               name: tool.name,

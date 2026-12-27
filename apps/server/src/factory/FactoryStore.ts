@@ -48,8 +48,8 @@ export class FactoryStore extends Context.Service<
     readonly get: (factoryId: FactoryId) => Effect.Effect<Option.Option<FactorySnapshot>>;
     /** Newest first. */
     readonly list: (projectId: ProjectId) => Effect.Effect<ReadonlyArray<Factory>>;
-    /** The factory a thread orchestrates now. */
-    readonly openForThread: (threadId: ThreadId) => Effect.Effect<Option.Option<Factory>>;
+    /** The factory a thread orchestrates or, once that has ended, the last one it did. */
+    readonly forThread: (threadId: ThreadId) => Effect.Effect<Option.Option<Factory>>;
     /** Factories that have not ended, for picking work up after a restart. */
     readonly open: Effect.Effect<ReadonlyArray<Factory>>;
     /** Open factories, and those that ended after `since`. */
@@ -119,11 +119,12 @@ const make = Effect.gen(function* () {
     );
   }, Effect.orDie);
 
-  const openForThread = Effect.fn("FactoryStore.openForThread")(function* (threadId: ThreadId) {
+  const forThread = Effect.fn("FactoryStore.forThread")(function* (threadId: ThreadId) {
     const [factory] = yield* factories.decodeAll(
       yield* sql<PayloadRow>`
         SELECT payload_json FROM factories
-        WHERE orchestrator_thread_id = ${threadId} AND ended_at IS NULL
+        WHERE orchestrator_thread_id = ${threadId}
+        ORDER BY ended_at IS NULL DESC, created_at DESC, rowid DESC LIMIT 1
       `,
     );
     return Option.fromUndefinedOr(factory);
@@ -243,7 +244,7 @@ const make = Effect.gen(function* () {
   return FactoryStore.of({
     get,
     list,
-    openForThread,
+    forThread,
     open,
     openSince,
     events: readEvents,

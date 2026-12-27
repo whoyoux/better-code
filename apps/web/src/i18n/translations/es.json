@@ -19810,5 +19810,81 @@
   "8a7fde7c3ead39fc": "Guía de revisión lista",
   "6d7f7e9d1c304fbf": "Falló la guía de revisión",
   "3c0251c48f1b09b1": "Abrir guía",
-  "f105ebba00bd4f07": "No se pudo iniciar una guía de revisión"
+  "f105ebba00bd4f07": "No se pudo iniciar una guía de revisión",
+  "7c8ed1cab32f5794": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Leyó el tablero de Factory",
+        "declined": "Se rechazó leer el tablero de Factory",
+        "failed": "No se pudo leer el tablero de Factory",
+        "inProgress": "Leyendo el tablero de Factory",
+        "other": "Leyendo el tablero de Factory",
+        "stopped": "Se dejó de leer el tablero de Factory"
+      }
+    ]
+  ],
+  "29b47906ec759806": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Cambió el plan de Factory",
+        "declined": "Se rechazó cambiar el plan de Factory",
+        "failed": "No se pudo cambiar el plan de Factory",
+        "inProgress": "Cambiando el plan de Factory",
+        "other": "Cambiando el plan de Factory",
+        "stopped": "Se dejó de cambiar el plan de Factory"
+      }
+    ]
+  ],
+  "622688103bd85c9d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Decidió sobre el trabajo de Factory",
+        "declined": "Se rechazó decidir sobre el trabajo de Factory",
+        "failed": "No se pudo decidir sobre el trabajo de Factory",
+        "inProgress": "Decidiendo sobre el trabajo de Factory",
+        "other": "Decidiendo sobre el trabajo de Factory",
+        "stopped": "Se dejó de decidir sobre el trabajo de Factory"
+      }
+    ]
+  ],
+  "872761a4e45c006c": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Transmitió una pregunta de un agente de Factory",
+        "declined": "Se rechazó transmitir una pregunta de un agente de Factory",
+        "failed": "No se pudo transmitir una pregunta de un agente de Factory",
+        "inProgress": "Transmitiendo una pregunta de un agente de Factory",
+        "other": "Transmitiendo una pregunta de un agente de Factory",
+        "stopped": "Se dejó de transmitir una pregunta de un agente de Factory"
+      }
+    ]
+  ],
+  "b4a934694f004334": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Usó el tablero de Factory ", ["count"], " vez"],
+        "other": ["Usó el tablero de Factory ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "b44b57f2c886e60b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó usar el tablero de Factory ", ["count"], " vez"],
+        "other": ["Intentó usar el tablero de Factory ", ["count"], " veces"]
+      }
+    ]
+  ]
 }

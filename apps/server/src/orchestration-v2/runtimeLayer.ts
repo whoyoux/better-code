@@ -190,6 +190,8 @@ const layerRunExecutionServiceProvided = RunExecutionService.layer.pipe(
   ),
 );
 
+const layerFactoryServiceProvided = FactoryService.layer.pipe(Layer.provide(FactoryStore.layer));
+
 const layerProviderTurnStartServiceProvided = ProviderTurnStartService.layer.pipe(
   Layer.provide(
     Layer.mergeAll(
@@ -203,6 +205,7 @@ const layerProviderTurnStartServiceProvided = ProviderTurnStartService.layer.pip
       layerRuntimePolicyProvided,
       TurnItemPositionStore.layer,
       layerThreadWorktreeRestore,
+      layerFactoryServiceProvided,
     ),
   ),
 );
@@ -333,7 +336,6 @@ const layerWorkflowsProvided = WorkflowRuntime.layer.pipe(
     ).pipe(Layer.provideMerge(layerProjectService)),
   ),
 );
-const layerFactoryServiceProvided = FactoryService.layer.pipe(Layer.provide(FactoryStore.layer));
 const layerFactoryUsageProvided = FactoryUsage.layer.pipe(
   Layer.provide(
     Layer.mergeAll(layerFactoryServiceProvided, FactoryStore.layer, ProjectionStore.layer),

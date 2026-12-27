@@ -54,6 +54,7 @@ export type BetterMcpToolSummaryAction =
   | "environment-update"
   | "theme-read"
   | "theme-set"
+  | "factory"
   | "mcp-server-list"
   | "mcp-server-update"
   | "mcp-server-remove"
@@ -481,6 +482,13 @@ const BETTER_MCP_TOOLS: Readonly<Record<string, BetterMcpToolDefinition>> = {
   ),
   html_preview: tool(["Preview", "Previewing", "Previewed", "an HTML page"], "html-preview"),
   html_render: tool(["Render", "Rendering", "Rendered", "an HTML page"], "html-render"),
+  factory_read: tool(["Read", "Reading", "Read", "the factory board"], "factory"),
+  factory_plan: tool(["Change", "Changing", "Changed", "the factory plan"], "factory"),
+  factory_task: tool(["Settle", "Settling", "Settled", "factory work"], "factory"),
+  factory_ask: tool(
+    ["Pass on", "Passing on", "Passed on", "a question from a factory agent"],
+    "factory",
+  ),
   send_to_user: tool(["Send", "Sending", "Sent", "a message"], "send-to-user"),
 };
 

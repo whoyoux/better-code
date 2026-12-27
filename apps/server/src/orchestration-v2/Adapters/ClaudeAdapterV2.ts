@@ -3018,6 +3018,7 @@ export const CLAUDE_READ_ONLY_BETTER_MCP_ALLOWED_TOOLS: ReadonlyArray<string> = 
   "mcp__better-code__html_preview",
   "mcp__better-code__html_render",
   "mcp__better-code__send_to_user",
+  "mcp__better-code__factory_read",
   "mcp__better-code__better_submit_output",
 ];
 

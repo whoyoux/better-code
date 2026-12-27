@@ -1672,6 +1672,74 @@ const BETTER_TOOL_SENTENCES: ReadonlyMap<string, BetterToolSentence> = new Map<
     },
   ],
   [
+    "Read\nReading\nRead\nthe factory board",
+    {
+      detail: ({ status }: { status: string }) =>
+        msg`${select(
+          { status },
+          {
+            inProgress: "Reading the factory board",
+            completed: "Read the factory board",
+            failed: "Failed to read the factory board",
+            declined: "Declined to read the factory board",
+            stopped: "Stopped reading the factory board",
+            other: "Reading the factory board",
+          },
+        )}`,
+    },
+  ],
+  [
+    "Change\nChanging\nChanged\nthe factory plan",
+    {
+      detail: ({ status }: { status: string }) =>
+        msg`${select(
+          { status },
+          {
+            inProgress: "Changing the factory plan",
+            completed: "Changed the factory plan",
+            failed: "Failed to change the factory plan",
+            declined: "Declined to change the factory plan",
+            stopped: "Stopped changing the factory plan",
+            other: "Changing the factory plan",
+          },
+        )}`,
+    },
+  ],
+  [
+    "Settle\nSettling\nSettled\nfactory work",
+    {
+      detail: ({ status }: { status: string }) =>
+        msg`${select(
+          { status },
+          {
+            inProgress: "Settling factory work",
+            completed: "Settled factory work",
+            failed: "Failed to settle factory work",
+            declined: "Declined to settle factory work",
+            stopped: "Stopped settling factory work",
+            other: "Settling factory work",
+          },
+        )}`,
+    },
+  ],
+  [
+    "Pass on\nPassing on\nPassed on\na question from a factory agent",
+    {
+      detail: ({ status }: { status: string }) =>
+        msg`${select(
+          { status },
+          {
+            inProgress: "Passing on a question from a factory agent",
+            completed: "Passed on a question from a factory agent",
+            failed: "Failed to pass on a question from a factory agent",
+            declined: "Declined to pass on a question from a factory agent",
+            stopped: "Stopped passing on a question from a factory agent",
+            other: "Passing on a question from a factory agent",
+          },
+        )}`,
+    },
+  ],
+  [
     "List\nListing\nListed\nMCP servers",
     {
       detail: ({ status }: { status: string }) =>

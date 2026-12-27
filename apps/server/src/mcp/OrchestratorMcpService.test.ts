@@ -5602,6 +5602,85 @@ describe("OrchestratorMcpService provider resolution", () => {
     }),
   );
 
+  it.effect("chooses a model for later work by its own defaults, and only one that can run", () =>
+    Effect.gen(function* () {
+      const effort = {
+        id: "effort",
+        label: "Effort",
+        type: "select",
+        options: [
+          { id: "low", label: "Low" },
+          { id: "high", label: "High" },
+        ],
+      } as const;
+      const turnedOff = ProviderInstanceId.make("codex-off");
+      const snapshot = (instanceId: ProviderInstanceId) => ({
+        ...providerSnapshot({ instanceId, driver: ProviderDriverKind.make("codex") }),
+        models: [
+          {
+            slug: "gpt-5.4",
+            name: "gpt-5.4",
+            isCustom: false,
+            capabilities: {
+              optionDescriptors: [
+                effort,
+                { id: "fastMode", label: "Fast", type: "boolean" as const },
+              ],
+            },
+          },
+        ],
+      });
+      const parent = parentProjection([]);
+      const dependencies = Layer.mergeAll(
+        NodeServices.layer,
+        NodeCrypto.layer,
+        Layer.mock(ThreadManagementService.ThreadManagementService)({
+          isProviderInstanceEnabledForProject: ({ instanceId }) =>
+            Effect.succeed(instanceId !== turnedOff),
+          getThreadRecords: () =>
+            Effect.succeed({
+              ...parent,
+              thread: {
+                ...parent.thread,
+                modelSelection: {
+                  instanceId: codexInstanceId,
+                  model: "gpt-5.4",
+                  options: [{ id: "fastMode", value: true }],
+                },
+              },
+            }),
+        }),
+        ServerSettings.layerTest(),
+        providerRegistryLayer([snapshot(codexInstanceId), snapshot(turnedOff)]),
+        adapterRegistryLayer([codexInstanceId, turnedOff]),
+        Layer.mock(ProjectService.ProjectService)({ getById: () => Effect.succeedNone }),
+        Layer.mock(SecretRequests.SecretRequests)({}),
+        Layer.mock(ScheduledTaskService.ScheduledTaskService)({}),
+      );
+      yield* Effect.gen(function* () {
+        const service = yield* OrchestratorMcpService.OrchestratorMcpService;
+        const low = [{ id: "effort", value: "low" }];
+        const choose = (instance: ProviderInstanceId, model: string, options = low) =>
+          service.resolveModel(scope, { providerInstanceId: instance, model, options });
+        assert.deepStrictEqual(yield* choose(codexInstanceId, "gpt-5.4"), {
+          instanceId: codexInstanceId,
+          model: "gpt-5.4",
+          options: low,
+        });
+        const refusals = yield* Effect.all([
+          choose(codexInstanceId, "gpt-0").pipe(Effect.flip),
+          choose(codexInstanceId, "gpt-5.4", [{ id: "effort", value: "max" }]).pipe(Effect.flip),
+          choose(turnedOff, "gpt-5.4").pipe(Effect.flip),
+        ]);
+        assert.deepStrictEqual(
+          refusals.map(({ code }) => code),
+          ["model_unavailable", "invalid_request", "provider_unavailable"],
+        );
+        assert.include(refusals[1].message, "low, high");
+      }).pipe(Effect.provide(layerOrchestratorService.pipe(Layer.provide(dependencies))));
+    }),
+  );
+
   it.effect("validates options against the model a target names by alias", () =>
     Effect.gen(function* () {
       const dependencies = Layer.mergeAll(

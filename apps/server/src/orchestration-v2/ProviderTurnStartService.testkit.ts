@@ -1,7 +1,13 @@
-import { SourceControlProviderError, SourceControlProviderKind } from "@better-code/contracts";
+import {
+  type Factory,
+  type FactoryId,
+  SourceControlProviderError,
+  SourceControlProviderKind,
+} from "@better-code/contracts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as ServerConfig from "../config.ts";
+import * as FactoryService from "../factory/FactoryService.ts";
 import * as GitManager from "../git/GitManager.ts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
 import * as VcsDriverRegistry from "../vcs/VcsDriverRegistry.ts";
@@ -17,6 +23,8 @@ import * as ProjectStore from "./ProjectStore.ts";
 import * as PullRequestService from "../pullRequest/PullRequestService.ts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
+import * as PubSub from "effect/PubSub";
 
 import * as GitWorkflow from "../git/GitWorkflowService.ts";
 import * as ProjectService from "../project/ProjectService.ts";
@@ -27,6 +35,17 @@ export const layerNoTaskFolders = Layer.mock(TaskFolders.TaskFolders)({
   plan: () => Effect.succeed(null),
   find: () => Effect.succeed(null),
 });
+
+/** Every thread orchestrates `factory`, or none does. */
+export const layerFactories = (factory?: Factory) =>
+  Layer.unwrap(
+    Effect.map(PubSub.unbounded<FactoryId>(), (changes) =>
+      Layer.mock(FactoryService.FactoryService)({
+        changes,
+        forThread: () => Effect.succeed(Option.fromUndefinedOr(factory)),
+      }),
+    ),
+  );
 
 export const layer = Layer.mergeAll(
   Layer.mock(ProjectSetupScriptRunner.ProjectSetupScriptRunner)({

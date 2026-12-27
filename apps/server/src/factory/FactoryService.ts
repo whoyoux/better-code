@@ -44,12 +44,14 @@ export class FactoryService extends Context.Service<
     readonly get: (factoryId: FactoryId) => Effect.Effect<FactorySnapshot, FactoryNotFoundError>;
     readonly list: (projectId: ProjectId) => Effect.Effect<ReadonlyArray<Factory>>;
     readonly open: Effect.Effect<ReadonlyArray<Factory>>;
-    readonly openForThread: (threadId: ThreadId) => Effect.Effect<Option.Option<Factory>>;
+    /** The factory a thread orchestrates or, once that has ended, the last one it did. */
+    readonly forThread: (threadId: ThreadId) => Effect.Effect<Option.Option<Factory>>;
     readonly events: (factoryId: FactoryId) => Effect.Effect<ReadonlyArray<FactoryEvent>>;
+    /** Several commands are applied in order, all of them or none. */
     readonly command: (
       factoryId: FactoryId,
       actor: Exclude<FactoryActor, "system">,
-      command: FactoryCommand,
+      ...commands: readonly [FactoryCommand, ...ReadonlyArray<FactoryCommand>]
     ) => Effect.Effect<
       FactorySnapshot,
       FactoryActionError | FactoryNotFoundError | ServerSettingsError
@@ -87,7 +89,8 @@ const make = Effect.gen(function* () {
     const at = yield* now;
     const snapshot = yield* store.transaction(
       Effect.gen(function* () {
-        if (Option.isSome(yield* store.openForThread(input.orchestratorThreadId))) {
+        const current = yield* store.forThread(input.orchestratorThreadId);
+        if (Option.isSome(current) && current.value.endedAt === null) {
           return yield* new FactoryActionError({ reason: "thread_has_factory", taskNumbers: [] });
         }
         const [last] = yield* store.list(input.projectId);
@@ -163,11 +166,11 @@ const make = Effect.gen(function* () {
     get,
     list: store.list,
     open: store.open,
-    openForThread: store.openForThread,
+    forThread: store.forThread,
     events: store.events,
-    command: Effect.fn("FactoryService.command")(function* (factoryId, actor, command) {
+    command: Effect.fn("FactoryService.command")(function* (factoryId, actor, ...commands) {
       return yield* change(factoryId, actor, (snapshot, context) =>
-        commandFactory(snapshot, command, context),
+        commandFactory(snapshot, commands, context),
       );
     }),
     report: Effect.fn("FactoryService.report")(function* (factoryId, report) {

@@ -92,7 +92,7 @@ export function factoryWakes(snapshot: FactorySnapshot): ReadonlyArray<FactoryWa
     wakes.push({
       key: `request/${request.requestId}`,
       summary: `${who} has a question`,
-      text: `${who} asked a question and waits for the answer. Read it with better_pending_request action read, threadId ${request.threadId}, and requestId ${request.requestId}. Answer it with action respond when the answer follows from the plan or the user's instructions; otherwise ask the user, then answer it. If it is no longer pending, it was answered or dismissed.`,
+      text: `${who} asked a question and waits for the answer. Read it with better_pending_request action read, threadId ${request.threadId}, and requestId ${request.requestId}. Answer it with action respond when the answer follows from the plan or the user's instructions; otherwise pass it on with factory_ask. If it is no longer pending, it was answered or dismissed.`,
     });
   };
   for (const attempt of attempts) asks(`Task #${attempt.taskNumber}`, attempt.request);
@@ -128,7 +128,7 @@ export function factoryWakes(snapshot: FactorySnapshot): ReadonlyArray<FactoryWa
     wakes.push({
       key: "completed",
       summary: "The factory finished its plan",
-      text: "Every stage of the plan is done. Tell the user what was done, how it was checked, and what was left out.",
+      text: "Every stage of the plan is done. Read the outcome with factory_read, then tell the user what was done, how it was checked, and what was left out.",
     });
   }
   return wakes;

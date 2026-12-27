@@ -1,3 +1,5 @@
+import * as FactoryService from "../factory/FactoryService.ts";
+import * as FactoryUsage from "../factory/FactoryUsage.ts";
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
 import * as ThreadManagementService from "../orchestration-v2/ThreadManagementService.ts";
@@ -9,6 +11,8 @@ import {
   DeviceId,
   DeviceOperationError,
   EnvironmentId,
+  type Factory,
+  type FactoryId,
   OrchestratorMcpFailure,
   PreviewTabId,
   ProjectId,
@@ -18,6 +22,8 @@ import {
   ThreadId,
 } from "@better-code/contracts";
 import * as Clock from "effect/Clock";
+import * as Option from "effect/Option";
+import * as PubSub from "effect/PubSub";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -2124,6 +2130,89 @@ it.effect(
         ).toEqual([]);
       }),
     ).pipe(Effect.provide(NodeHttpServer.layerTest)),
+);
+
+it.effect("lists factory tools only to the thread that orchestrates a factory", () =>
+  Effect.scoped(
+    Effect.gen(function* () {
+      const changes = yield* PubSub.unbounded<FactoryId>();
+      const serverLayer = McpHttpServer.layerMcpTransport(McpHttpServer.layerFactoryToolkit).pipe(
+        Layer.provide(ServerSettings.layerTest()),
+        Layer.provide(
+          Layer.mock(McpSessionRegistry.McpSessionRegistry)({
+            resolve: (token) =>
+              Effect.succeed({
+                environmentId,
+                requestNamespace: token,
+                thread: {
+                  threadId: ThreadId.make(token),
+                  providerSessionId: token,
+                  providerInstanceId: ProviderInstanceId.make("codex"),
+                },
+                client: undefined,
+                capabilities: new Set(["orchestration"] as const),
+                issuedAt: 1,
+              }),
+          }),
+        ),
+        Layer.provide(
+          Layer.mergeAll(
+            McpToolAccessTestkit.liveThreadsLayer,
+            Layer.mock(OrchestratorMcpService.OrchestratorMcpService)({}),
+            Layer.mock(FactoryUsage.FactoryUsage)({ changes }),
+            Layer.mock(FactoryService.FactoryService)({
+              changes,
+              forThread: (threadId) =>
+                Effect.succeed(
+                  threadId === "orchestrator" ? Option.some({} as Factory) : Option.none(),
+                ),
+            }),
+            NodeServices.layer,
+            NodeCrypto.layer,
+          ),
+        ),
+      );
+      yield* HttpRouter.serve(serverLayer, { disableListenLog: true, disableLogger: true }).pipe(
+        Layer.build,
+      );
+      const httpClient = yield* HttpClient.HttpClient;
+      const listed = Effect.fnUntraced(function* (token: string) {
+        const headers = {
+          accept: "application/json, text/event-stream",
+          authorization: `Bearer ${token}`,
+        };
+        const initialize = yield* httpClient.post("/mcp", {
+          headers,
+          body: HttpBody.text(
+            `{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"probe","version":"1.0.0"}}}`,
+            "application/json",
+          ),
+        });
+        const response = yield* httpClient.post("/mcp", {
+          headers: {
+            ...headers,
+            "mcp-session-id": initialize.headers["mcp-session-id"]!,
+            "mcp-protocol-version": "2025-06-18",
+          },
+          body: HttpBody.text(
+            `{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}`,
+            "application/json",
+          ),
+        });
+        const body = (yield* response.json) as {
+          readonly result: { readonly tools: ReadonlyArray<{ readonly name: string }> };
+        };
+        return body.result.tools.map((tool) => tool.name);
+      });
+      expect(yield* listed("orchestrator")).toEqual([
+        "factory_read",
+        "factory_plan",
+        "factory_task",
+        "factory_ask",
+      ]);
+      expect(yield* listed("worker")).toEqual([]);
+    }),
+  ).pipe(Effect.provide(NodeHttpServer.layerTest)),
 );
 
 // Claude retries an MCP request after 5 seconds and gives up on the server after 30.

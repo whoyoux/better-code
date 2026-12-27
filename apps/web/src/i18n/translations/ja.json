@@ -18861,5 +18861,67 @@
   "8a7fde7c3ead39fc": "レビューガイドの準備ができました",
   "6d7f7e9d1c304fbf": "レビューガイドの作成に失敗しました",
   "3c0251c48f1b09b1": "ガイドを開く",
-  "f105ebba00bd4f07": "レビューガイドを開始できませんでした"
+  "f105ebba00bd4f07": "レビューガイドを開始できませんでした",
+  "7c8ed1cab32f5794": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Factory のボードを読み取りました",
+        "declined": "Factory のボードの読み取りは拒否されました",
+        "failed": "Factory のボードを読み取れませんでした",
+        "inProgress": "Factory のボードを読み取っています",
+        "other": "Factory のボードを読み取っています",
+        "stopped": "Factory のボードの読み取りを中止しました"
+      }
+    ]
+  ],
+  "29b47906ec759806": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Factory の計画を変更しました",
+        "declined": "Factory の計画の変更は拒否されました",
+        "failed": "Factory の計画を変更できませんでした",
+        "inProgress": "Factory の計画を変更しています",
+        "other": "Factory の計画を変更しています",
+        "stopped": "Factory の計画の変更を中止しました"
+      }
+    ]
+  ],
+  "622688103bd85c9d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Factory の作業について決定しました",
+        "declined": "Factory の作業についての決定は拒否されました",
+        "failed": "Factory の作業について決定できませんでした",
+        "inProgress": "Factory の作業について決定しています",
+        "other": "Factory の作業について決定しています",
+        "stopped": "Factory の作業についての決定を中止しました"
+      }
+    ]
+  ],
+  "872761a4e45c006c": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Factory エージェントの質問を伝えました",
+        "declined": "Factory エージェントの質問の伝達は拒否されました",
+        "failed": "Factory エージェントの質問を伝えられませんでした",
+        "inProgress": "Factory エージェントの質問を伝えています",
+        "other": "Factory エージェントの質問を伝えています",
+        "stopped": "Factory エージェントの質問の伝達を中止しました"
+      }
+    ]
+  ],
+  "b4a934694f004334": [
+    ["count", "plural", { "other": ["Factory のボードを ", ["count"], " 回使用しました"] }]
+  ],
+  "b44b57f2c886e60b": [
+    ["count", "plural", { "other": ["Factory のボードを ", ["count"], " 回使用しようとしました"] }]
+  ]
 }

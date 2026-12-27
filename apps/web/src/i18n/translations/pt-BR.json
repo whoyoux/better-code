@@ -19825,5 +19825,81 @@
   "8a7fde7c3ead39fc": "Guia de revisão pronto",
   "6d7f7e9d1c304fbf": "O guia de revisão falhou",
   "3c0251c48f1b09b1": "Abrir guia",
-  "f105ebba00bd4f07": "Não foi possível iniciar um guia de revisão"
+  "f105ebba00bd4f07": "Não foi possível iniciar um guia de revisão",
+  "7c8ed1cab32f5794": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Leu o quadro do Factory",
+        "declined": "Recusou-se a ler o quadro do Factory",
+        "failed": "Falha ao ler o quadro do Factory",
+        "inProgress": "Lendo o quadro do Factory",
+        "other": "Lendo o quadro do Factory",
+        "stopped": "Parou de ler o quadro do Factory"
+      }
+    ]
+  ],
+  "29b47906ec759806": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Alterou o plano do Factory",
+        "declined": "Recusou-se a alterar o plano do Factory",
+        "failed": "Falha ao alterar o plano do Factory",
+        "inProgress": "Alterando o plano do Factory",
+        "other": "Alterando o plano do Factory",
+        "stopped": "Parou de alterar o plano do Factory"
+      }
+    ]
+  ],
+  "622688103bd85c9d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Decidiu sobre o trabalho do Factory",
+        "declined": "Recusou-se a decidir sobre o trabalho do Factory",
+        "failed": "Falha ao decidir sobre o trabalho do Factory",
+        "inProgress": "Decidindo sobre o trabalho do Factory",
+        "other": "Decidindo sobre o trabalho do Factory",
+        "stopped": "Parou de decidir sobre o trabalho do Factory"
+      }
+    ]
+  ],
+  "872761a4e45c006c": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Repassou uma pergunta de um agente do Factory",
+        "declined": "Recusou-se a repassar uma pergunta de um agente do Factory",
+        "failed": "Falha ao repassar uma pergunta de um agente do Factory",
+        "inProgress": "Repassando uma pergunta de um agente do Factory",
+        "other": "Repassando uma pergunta de um agente do Factory",
+        "stopped": "Parou de repassar uma pergunta de um agente do Factory"
+      }
+    ]
+  ],
+  "b4a934694f004334": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Usou o quadro do Factory ", ["count"], " vez"],
+        "other": ["Usou o quadro do Factory ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "b44b57f2c886e60b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou usar o quadro do Factory ", ["count"], " vez"],
+        "other": ["Tentou usar o quadro do Factory ", ["count"], " vezes"]
+      }
+    ]
+  ]
 }

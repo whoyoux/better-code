@@ -19608,5 +19608,81 @@
   "8a7fde7c3ead39fc": "Review guide ready",
   "6d7f7e9d1c304fbf": "Review guide failed",
   "3c0251c48f1b09b1": "Open guide",
-  "f105ebba00bd4f07": "Could not start a review guide"
+  "f105ebba00bd4f07": "Could not start a review guide",
+  "7c8ed1cab32f5794": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Read the factory board",
+        "declined": "Declined to read the factory board",
+        "failed": "Failed to read the factory board",
+        "inProgress": "Reading the factory board",
+        "other": "Reading the factory board",
+        "stopped": "Stopped reading the factory board"
+      }
+    ]
+  ],
+  "29b47906ec759806": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Changed the factory plan",
+        "declined": "Declined to change the factory plan",
+        "failed": "Failed to change the factory plan",
+        "inProgress": "Changing the factory plan",
+        "other": "Changing the factory plan",
+        "stopped": "Stopped changing the factory plan"
+      }
+    ]
+  ],
+  "622688103bd85c9d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Settled factory work",
+        "declined": "Declined to settle factory work",
+        "failed": "Failed to settle factory work",
+        "inProgress": "Settling factory work",
+        "other": "Settling factory work",
+        "stopped": "Stopped settling factory work"
+      }
+    ]
+  ],
+  "872761a4e45c006c": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Passed on a question from a factory agent",
+        "declined": "Declined to pass on a question from a factory agent",
+        "failed": "Failed to pass on a question from a factory agent",
+        "inProgress": "Passing on a question from a factory agent",
+        "other": "Passing on a question from a factory agent",
+        "stopped": "Stopped passing on a question from a factory agent"
+      }
+    ]
+  ],
+  "b4a934694f004334": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Used the factory board ", ["count"], " time"],
+        "other": ["Used the factory board ", ["count"], " times"]
+      }
+    ]
+  ],
+  "b44b57f2c886e60b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to use the factory board ", ["count"], " time"],
+        "other": ["Tried to use the factory board ", ["count"], " times"]
+      }
+    ]
+  ]
 }

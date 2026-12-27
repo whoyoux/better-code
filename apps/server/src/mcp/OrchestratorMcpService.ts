@@ -206,6 +206,11 @@ export interface OrchestratorMcpServiceShape {
     scope: McpInvocationScope,
     input?: OrchestratorMcpCapabilitiesInput,
   ) => Effect.Effect<OrchestratorMcpCapabilitiesResult, OrchestratorMcpFailure>;
+  /** The selection a model gets, once it is known to run here. */
+  readonly resolveModel: (
+    scope: McpInvocationScope,
+    target: OrchestratorMcpTarget,
+  ) => Effect.Effect<ModelSelection, OrchestratorMcpFailure>;
   readonly delegateTask: (
     scope: McpInvocationScope,
     input: OrchestratorMcpDelegateTaskInput,
@@ -1790,6 +1795,8 @@ const make = Effect.gen(function* () {
     readonly providers: ReadonlyArray<ServerProvider>;
     /** Receipt replays bypass current settings because they start no work. Dispatch must reuse the checked command ID. */
     readonly skipProjectEnablementFilter?: boolean;
+    /** False starts from the model's own defaults instead of what the caller runs on. */
+    readonly inheritOptions?: boolean;
     /** A retry replays its accepted command; refusing it here would lose that replay. */
     readonly skipAgentModeRefusal?: boolean;
   }): Effect.fn.Return<ResolvedTarget, OrchestratorMcpFailure> {
@@ -1911,6 +1918,7 @@ const make = Effect.gen(function* () {
     }
 
     const inheritsOptions =
+      input.inheritOptions !== false &&
       instanceId === inheritedSelection.instanceId &&
       (advertised?.slug ?? model) ===
         (advertisedModel(provider, inheritedSelection.model)?.slug ?? inheritedSelection.model);
@@ -2911,6 +2919,27 @@ const make = Effect.gen(function* () {
         },
       };
     }),
+    resolveModel: Effect.fn("OrchestratorMcpService.resolveModel")(function* (scope, target) {
+      const { parent } = yield* loadThreadCaller(scope, "Choosing a model");
+      const { modelSelection } = yield* resolveTargetRechecking({
+        parent,
+        target,
+        providers: yield* loadProviders,
+        cwd: yield* parentWorkspaceCwd(parent),
+        inheritOptions: false,
+      });
+      const enabled = yield* threadManagement.isProviderInstanceEnabledForProject({
+        projectId: parent.thread.projectId,
+        instanceId: modelSelection.instanceId,
+      });
+      return enabled
+        ? modelSelection
+        : yield* failure(
+            "provider_unavailable",
+            `Provider ${modelSelection.instanceId} is turned off for this project.`,
+          );
+    }),
+
     delegateTask: Effect.fn("OrchestratorMcpService.delegateTask")(function* (callerScope, input) {
       const title = firstLineTitle(input.title);
       const { scope, parent } = yield* loadThreadCaller(callerScope, "delegate_task");

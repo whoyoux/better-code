@@ -19824,5 +19824,81 @@
   "8a7fde7c3ead39fc": "Review-Leitfaden bereit",
   "6d7f7e9d1c304fbf": "Review-Leitfaden fehlgeschlagen",
   "3c0251c48f1b09b1": "Leitfaden öffnen",
-  "f105ebba00bd4f07": "Review-Leitfaden konnte nicht gestartet werden"
+  "f105ebba00bd4f07": "Review-Leitfaden konnte nicht gestartet werden",
+  "7c8ed1cab32f5794": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Factory-Board gelesen",
+        "declined": "Lesen des Factory-Boards abgelehnt",
+        "failed": "Factory-Board konnte nicht gelesen werden",
+        "inProgress": "Factory-Board wird gelesen",
+        "other": "Factory-Board wird gelesen",
+        "stopped": "Lesen des Factory-Boards abgebrochen"
+      }
+    ]
+  ],
+  "29b47906ec759806": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Factory-Plan geändert",
+        "declined": "Änderung des Factory-Plans abgelehnt",
+        "failed": "Factory-Plan konnte nicht geändert werden",
+        "inProgress": "Factory-Plan wird geändert",
+        "other": "Factory-Plan wird geändert",
+        "stopped": "Änderung des Factory-Plans abgebrochen"
+      }
+    ]
+  ],
+  "622688103bd85c9d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Entscheidung zur Factory-Arbeit getroffen",
+        "declined": "Entscheidung zur Factory-Arbeit abgelehnt",
+        "failed": "Entscheidung zur Factory-Arbeit fehlgeschlagen",
+        "inProgress": "Entscheidung zur Factory-Arbeit wird getroffen",
+        "other": "Entscheidung zur Factory-Arbeit wird getroffen",
+        "stopped": "Entscheidung zur Factory-Arbeit abgebrochen"
+      }
+    ]
+  ],
+  "872761a4e45c006c": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Frage eines Factory-Agenten weitergegeben",
+        "declined": "Weitergabe der Frage eines Factory-Agenten abgelehnt",
+        "failed": "Frage eines Factory-Agenten konnte nicht weitergegeben werden",
+        "inProgress": "Frage eines Factory-Agenten wird weitergegeben",
+        "other": "Frage eines Factory-Agenten wird weitergegeben",
+        "stopped": "Weitergabe der Frage eines Factory-Agenten abgebrochen"
+      }
+    ]
+  ],
+  "b4a934694f004334": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Factory-Board ", ["count"], " Mal verwendet"],
+        "other": ["Factory-Board ", ["count"], " Mal verwendet"]
+      }
+    ]
+  ],
+  "b44b57f2c886e60b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Factory-Board: ", ["count"], " Verwendungsversuch"],
+        "other": ["Factory-Board: ", ["count"], " Verwendungsversuche"]
+      }
+    ]
+  ]
 }

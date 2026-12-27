@@ -1,4 +1,5 @@
 import {
+  type Factory,
   type FactoryAttempt,
   FactoryFindingInput,
   type FactorySnapshot,
@@ -187,3 +188,13 @@ export const stageReviewerPrompt = (
       `Earlier reviews left these findings open. Put the numbers of those that are fixed in fixedFindings, and do not report the others again:\n${open}`,
   );
 };
+
+/** Follows every message to the orchestrator, so it holds after its context was compacted. */
+export const orchestratorNote = ({ title, status }: Pick<Factory, "title" | "status">) =>
+  lines(
+    `[Better Code AI Factory: this thread orchestrates the factory "${title}", now ${status}.]`,
+    "You plan and decide. The factory's own agents write, test and review the code, so do not change project files, and start no subagents or threads for its work. Before you plan, change or report anything, call `factory_read`: the board moves and the user edits it between your turns. If the factory tools are not listed, find them with `tool_search`.",
+    status === "planning"
+      ? "The plan is still a draft and nothing runs. Read the code, ask the user what would change the plan, and save it with `factory_plan`. Then say in a few sentences what you planned and what the user should decide. Only the user starts it, on the board."
+      : "End your turn when nothing needs a decision. You are woken when something does, so do not wait or poll.",
+  );

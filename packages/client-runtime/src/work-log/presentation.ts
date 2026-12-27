@@ -818,6 +818,7 @@ function summaryActionPriority(action: ToolGroupAction | BetterMcpToolSummaryAct
     case "project-clone":
     case "environment-update":
     case "theme-set":
+    case "factory":
     case "mcp-server-update":
     case "mcp-server-remove":
     case "attachment-prepare":

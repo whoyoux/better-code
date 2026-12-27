@@ -137,6 +137,8 @@ export interface McpInvocationScope {
    * The origin this `/mcp` request reached, so links clients must fetch carry it. Unset in-process.
    */
   readonly origin?: string | undefined;
+  /** True for the thread that orchestrates a factory; `/mcp` reads it per request. */
+  readonly factory?: boolean;
   /** False when the calling thread's project is on no forge Better reads; `/mcp` reads it per request. */
   readonly forge?: boolean;
   /** Set from `better-tool-exposure` when an ACP client defers optional Better MCP tools. */
@@ -183,6 +185,13 @@ export const hiddenWithoutBackgroundWait = (): boolean => {
   return (
     scope === undefined || (scope.thread !== undefined && scope.capabilities.has("background-wait"))
   );
+};
+
+/** `McpSchema.EnabledWhen` for factory tools, which only a factory's orchestrator is offered. */
+export const hiddenFromAllButOrchestrators = (): boolean => {
+  const fiber = Fiber.getCurrent();
+  const scope = fiber && Context.getOrUndefined(fiber.context, McpInvocationContext);
+  return scope?.thread !== undefined && scope.factory === true;
 };
 
 /** `McpSchema.EnabledWhen` for tools only a client outside a thread drives, such as the CLI. */

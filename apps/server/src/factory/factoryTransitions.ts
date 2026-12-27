@@ -38,7 +38,7 @@ export type FactoryReport =
   | {
       readonly type: "thread.request";
       readonly threadId: ThreadId;
-      readonly request: FactoryRequest | null;
+      readonly request: Omit<FactoryRequest, "proposal"> | null;
     }
   | { readonly type: "task.start"; readonly taskNumber: number }
   | {
@@ -852,7 +852,7 @@ function stopRunning(draft: Draft) {
 const recordRequest = step(function* (
   draft: Draft,
   threadId: ThreadId,
-  request: FactoryRequest | null,
+  request: Omit<FactoryRequest, "proposal"> | null,
 ) {
   const attempt = draft.snapshot.attempts.find(
     ({ phase, workerThreadId, testerThreadId, reviewerThreadId }) =>
@@ -865,15 +865,34 @@ const recordRequest = step(function* (
       (status === "checking" && testerThreadId === threadId) ||
       (status === "reviewing" && reviewerThreadId === threadId),
   );
-  if (attempt !== undefined) draft.setAttempt(attempt, { request });
-  else if (stage !== undefined) draft.setStage(stage.number, { request });
-  else return yield* refuse("attempt_moved_on");
+  const waiting = attempt ?? stage;
+  if (waiting === undefined) return yield* refuse("attempt_moved_on");
+  if (request !== null && waiting.request?.requestId === request.requestId) return;
+  const next = request === null ? null : { ...request, proposal: null };
+  if (attempt !== undefined) draft.setAttempt(attempt, { request: next });
+  else if (stage !== undefined) draft.setStage(stage.number, { request: next });
   if (request === null) return;
   draft.log("task_attention", {
     stage: stage?.number,
     task: attempt?.taskNumber,
     detail: request.kind,
   });
+});
+
+const passQuestionOn = step(function* (
+  draft: Draft,
+  { requestId, proposal }: Extract<FactoryCommand, { type: "question.passOn" }>,
+) {
+  yield* requireOpen(draft);
+  const asks = ({ request }: Pick<FactoryAttempt, "request">) =>
+    request?.kind === "question" && request.requestId === requestId;
+  const attempt = draft.snapshot.attempts.find(asks);
+  const stage = draft.snapshot.stages.find(asks);
+  const request = (attempt ?? stage)?.request;
+  if (!request) return yield* refuse("question_missing");
+  if (attempt !== undefined) draft.setAttempt(attempt, { request: { ...request, proposal } });
+  else if (stage !== undefined) draft.setStage(stage.number, { request: { ...request, proposal } });
+  draft.log("question_passed_on", { stage: stage?.number, task: attempt?.taskNumber });
 });
 
 const applyCommand = step(function* (draft: Draft, command: FactoryCommand) {
@@ -952,6 +971,8 @@ const applyCommand = step(function* (draft: Draft, command: FactoryCommand) {
       return settleFinding(draft, yield* openFinding(draft, command.findingNumber), "dismissed");
     case "finding.convert":
       return yield* convertFinding(draft, command.findingNumber, command.difficulty);
+    case "question.passOn":
+      return yield* passQuestionOn(draft, command);
   }
 });
 
@@ -1116,5 +1137,10 @@ const finish =
     });
   };
 
-export const commandFactory = finish(applyCommand);
+/** Applies the commands in order. When one is refused, none of them counts. */
+export const commandFactory = finish(
+  step(function* (draft: Draft, commands: ReadonlyArray<FactoryCommand>) {
+    for (const command of commands) yield* applyCommand(draft, command);
+  }),
+);
 export const reportFactory = finish(applyReport);

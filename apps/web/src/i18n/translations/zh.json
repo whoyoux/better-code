@@ -18551,5 +18551,67 @@
   "8a7fde7c3ead39fc": "审查导览已就绪",
   "6d7f7e9d1c304fbf": "审查导览生成失败",
   "3c0251c48f1b09b1": "打开导览",
-  "f105ebba00bd4f07": "无法开始生成审查导览"
+  "f105ebba00bd4f07": "无法开始生成审查导览",
+  "7c8ed1cab32f5794": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "已读取 Factory 看板",
+        "declined": "已拒绝读取 Factory 看板",
+        "failed": "读取 Factory 看板失败",
+        "inProgress": "正在读取 Factory 看板",
+        "other": "正在读取 Factory 看板",
+        "stopped": "已停止读取 Factory 看板"
+      }
+    ]
+  ],
+  "29b47906ec759806": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "已更改 Factory 计划",
+        "declined": "已拒绝更改 Factory 计划",
+        "failed": "更改 Factory 计划失败",
+        "inProgress": "正在更改 Factory 计划",
+        "other": "正在更改 Factory 计划",
+        "stopped": "已停止更改 Factory 计划"
+      }
+    ]
+  ],
+  "622688103bd85c9d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "已对 Factory 工作作出决定",
+        "declined": "已拒绝对 Factory 工作作出决定",
+        "failed": "对 Factory 工作作出决定失败",
+        "inProgress": "正在对 Factory 工作作出决定",
+        "other": "正在对 Factory 工作作出决定",
+        "stopped": "已停止对 Factory 工作作出决定"
+      }
+    ]
+  ],
+  "872761a4e45c006c": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "已转达 Factory 智能体的问题",
+        "declined": "已拒绝转达 Factory 智能体的问题",
+        "failed": "转达 Factory 智能体的问题失败",
+        "inProgress": "正在转达 Factory 智能体的问题",
+        "other": "正在转达 Factory 智能体的问题",
+        "stopped": "已停止转达 Factory 智能体的问题"
+      }
+    ]
+  ],
+  "b4a934694f004334": [
+    ["count", "plural", { "other": ["已使用 Factory 看板 ", ["count"], " 次"] }]
+  ],
+  "b44b57f2c886e60b": [
+    ["count", "plural", { "other": ["已尝试使用 Factory 看板 ", ["count"], " 次"] }]
+  ]
 }

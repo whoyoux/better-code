@@ -1596,6 +1596,29 @@ export function summarizeBetterToolCalls(
           );
       break;
     }
+    case "factory": {
+      const count = selected.length;
+      label = done
+        ? resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Used the factory board ${{ count }} time`,
+                other: part`Used the factory board ${{ count }} times`,
+              },
+            )}`,
+          )
+        : resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Tried to use the factory board ${{ count }} time`,
+                other: part`Tried to use the factory board ${{ count }} times`,
+              },
+            )}`,
+          );
+      break;
+    }
     case "browser": {
       const count = selected.length;
       label = done

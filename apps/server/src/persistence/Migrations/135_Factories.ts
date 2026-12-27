@@ -14,6 +14,7 @@ export default Effect.gen(function* () {
     )
   `;
   yield* sql`CREATE INDEX factories_project ON factories (project_id, created_at)`;
+  yield* sql`CREATE INDEX factories_thread ON factories (orchestrator_thread_id)`;
   // A thread orchestrates one factory at a time.
   yield* sql`
     CREATE UNIQUE INDEX factories_open_thread ON factories (orchestrator_thread_id)

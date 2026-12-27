@@ -10,6 +10,7 @@ import { expect, it, vi } from "vite-plus/test";
 import { it as effectIt } from "@effect/vitest";
 import {
   CheckpointScopeId,
+  type Factory,
   CommandId,
   ContextHandoffId,
   ContextTransferId,
@@ -66,7 +67,11 @@ import {
   ThreadWorktreeRestore,
 } from "../workspace/restoreMissingWorktree.ts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
-import { layerNoTaskFolders, layerRealGit } from "./ProviderTurnStartService.testkit.ts";
+import {
+  layerFactories,
+  layerNoTaskFolders,
+  layerRealGit,
+} from "./ProviderTurnStartService.testkit.ts";
 import * as ProjectService from "../project/ProjectService.ts";
 import * as ProjectSetupScriptRunner from "../project/ProjectSetupScriptRunner.ts";
 import * as ProviderAuthService from "../provider/ProviderAuthService.ts";
@@ -218,6 +223,7 @@ function startWithMissingWorktree(
           },
         }),
         layerWorktreeLocation(),
+        layerFactories(),
         layerNoTaskFolders,
         Layer.mock(GitWorkflow.GitWorkflowService)({
           pruneWorktrees,
@@ -715,6 +721,7 @@ it.each([
 });
 
 function makeLocalCommandHarness(input: {
+  readonly factory?: Factory;
   readonly text: string;
   readonly manualContinuation?: boolean;
   readonly nativeResumeUnsupported?: boolean;
@@ -1654,6 +1661,7 @@ function makeLocalCommandHarness(input: {
           input.worktreesDir,
           input.fileSystem === undefined ? Path.layer : NodePath.layer,
         ),
+        layerFactories(input.factory),
         layerNoTaskFolders,
         input.fileSystem === undefined
           ? FileSystem.layerNoop({ exists: () => Effect.succeed(true) })
@@ -3291,6 +3299,32 @@ effectIt.effect.each(
       harness.tryHandlePromptCommand.mockReturnValue(Effect.succeed(false));
       yield* harness.start;
       expect(harness.startTurn.mock.calls[0]?.[0].message.text).toBe("/goal all tests pass");
+    }),
+);
+
+effectIt.effect.each([
+  { text: "Split it into two stages", ended: false, noted: true },
+  { text: "/review", ended: false, noted: false },
+  { text: "Thanks", ended: true, noted: false },
+])(
+  "tells the orchestrator of an open factory its role after $text, factory ended: $ended",
+  ({ text, ended, noted }) =>
+    Effect.gen(function* () {
+      const at = "2026-12-27T10:00:00.000Z";
+      const harness = makeLocalCommandHarness({
+        text,
+        sideChat: { contextRun: "failed", switchedProvider: true },
+        factory: {
+          title: "Invoices",
+          status: ended ? "completed" : "planning",
+          endedAt: ended ? at : null,
+        } as Factory,
+      });
+      harness.tryHandlePromptCommand.mockReturnValue(Effect.succeed(false));
+      yield* harness.start;
+      const sent = harness.startTurn.mock.calls[0]?.[0].message.text ?? "";
+      expect(sent).toContain(text);
+      expect(sent.indexOf("factory_read") > sent.indexOf(text)).toBe(noted);
     }),
 );
 
