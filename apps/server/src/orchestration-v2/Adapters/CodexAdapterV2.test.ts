@@ -3359,7 +3359,10 @@ describe("CodexAdapterV2 post-settle continuation", () => {
             "mcp_servers.better-code-direct": {
               url: "http://127.0.0.1:43123/mcp",
               tool_timeout_sec: 3_900,
-              http_headers: { Authorization: "Bearer secret-codex-token" },
+              http_headers: {
+                Authorization: "Bearer secret-codex-token",
+                "better-direct-tools": "1",
+              },
               enabled_tools: ["better_thread_wait", "delegate_task"],
               omit_tools_from: ["code_mode", "deferred"],
             },

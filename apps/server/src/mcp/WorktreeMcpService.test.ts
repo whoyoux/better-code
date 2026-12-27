@@ -698,6 +698,7 @@ describe("better_worktree_status", () => {
         branch: "feature/existing",
       },
       projectNewWorktreesStartFromOrigin: true,
+      git: { currentBranch: () => Effect.succeed("feature/existing") },
     });
     return Effect.gen(function* () {
       const result = yield* runStatus(harness);

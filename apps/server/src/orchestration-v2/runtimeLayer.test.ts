@@ -6936,8 +6936,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         watch: {
           ...started,
           headSha: "abc1234def",
-          passed: true,
-          passedChecks: ["lint"],
+          awaitingBaseline: undefined,
           wakes: PULL_REQUEST_WATCH_WAKE_LIMIT - 1,
         },
       });

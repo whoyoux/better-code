@@ -2573,7 +2573,9 @@ describe("AcpRegistryAdapterV2", () => {
           },
         ],
       );
-      const { threadId, modelSelection, runtimePolicy } = session.turnInput(1);
+      const { modelSelection, runtimePolicy } = session.turnInput(1);
+      // Only another thread gets a new process; the same one keeps its agent running.
+      const threadId = ThreadId.make("hermes-replacement-thread");
       const replaceThread = {
         threadId,
         modelSelection,
@@ -2583,7 +2585,7 @@ describe("AcpRegistryAdapterV2", () => {
       const pendingWork = session.runtime.hasPendingBackgroundWork ?? Effect.succeed(false);
       assert.isFalse(yield* pendingWork);
       const providerThread = yield* session.runtime.ensureThread(replaceThread);
-      yield* session.runtime.startTurn({ ...session.turnInput(1), providerThread });
+      yield* session.runtime.startTurn({ ...session.turnInput(1), threadId, providerThread });
       assert.equal((yield* session.terminal).status, "completed");
 
       gate.release("process-exit");

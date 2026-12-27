@@ -5873,7 +5873,7 @@ describe("AcpAdapterV2", () => {
         patterns: ["better code"],
         results: [
           { url: "https://github.com/whoyoux/better-code" },
-          { url: "https://github.com/whoyoux/better-code" },
+          { url: "https://github.com/whoyoux/better-code/releases" },
         ],
       });
       assert.deepEqual(webItem("antigravity-web-search", "completed"), {
@@ -8758,7 +8758,7 @@ describe("AcpAdapterV2", () => {
   );
 
   it.effect(
-    "resends Better notes after rollback when the replaced runtime's prompt settles late",
+    "resends Better notes after rollback when the replaced session's prompt settles late",
     () =>
       Effect.gen(function* () {
         const childProcessSpawner = yield* ChildProcessSpawner.ChildProcessSpawner;
@@ -8786,26 +8786,33 @@ describe("AcpAdapterV2", () => {
             makeRuntime: makeMockRuntime({
               childProcessSpawner,
               mockAgentPath,
-              wrapRuntime: (runtime, runtimeOrdinal) =>
-                runtimeOrdinal === 1
-                  ? {
-                      ...runtime,
-                      handleSessionUpdate: (handler) =>
-                        Effect.sync(() => {
-                          firstSessionUpdate = handler;
-                        }).pipe(Effect.andThen(runtime.handleSessionUpdate(handler))),
-                      prompt: () => Deferred.await(firstPromptGate),
-                    }
-                  : {
-                      ...runtime,
-                      prompt: (payload, options) =>
-                        Deferred.succeed(
-                          replacementPromptText,
-                          payload.prompt
-                            .flatMap((block) => (block.type === "text" ? [block.text] : []))
-                            .join("\n"),
-                        ).pipe(Effect.andThen(runtime.prompt(payload, options))),
-                    },
+              wrapRuntime: (runtime) => {
+                let prompts = 0;
+                return {
+                  ...runtime,
+                  // The mock agent gives every session one id; real agents give each its own.
+                  newSession: (options) =>
+                    runtime
+                      .newSession(options)
+                      .pipe(Effect.map((started) => ({ ...started, sessionId: "mock-session-2" }))),
+                  handleSessionUpdate: (handler) =>
+                    Effect.sync(() => {
+                      firstSessionUpdate = handler;
+                    }).pipe(Effect.andThen(runtime.handleSessionUpdate(handler))),
+                  prompt: (payload, options) =>
+                    Effect.suspend(() => {
+                      prompts += 1;
+                      return prompts === 1
+                        ? Deferred.await(firstPromptGate)
+                        : Deferred.succeed(
+                            replacementPromptText,
+                            payload.prompt
+                              .flatMap((block) => (block.type === "text" ? [block.text] : []))
+                              .join("\n"),
+                          ).pipe(Effect.andThen(runtime.prompt(payload, options)));
+                    }),
+                };
+              },
             }),
           },
           selfInvocation,
@@ -8866,7 +8873,7 @@ describe("AcpAdapterV2", () => {
             appRunOrdinal: 0,
           },
         });
-        // The replaced runtime's prompt settles late. A successful result would record delivery
+        // The replaced session's prompt settles late. A successful result would record delivery
         // without the generation check; a cancelled one never records it, so it proves nothing.
         // Its completion callback must finish before the next turn reads delivery state.
         yield* Deferred.succeed(firstPromptGate, { stopReason: "end_turn" });
@@ -8999,8 +9006,12 @@ describe("AcpAdapterV2", () => {
         runtimePolicy,
       });
 
+      // Only another thread's rollback replaces the process; the same one keeps its agent running.
       yield* runtime.rollbackThread({
-        providerThread,
+        providerThread: {
+          ...providerThread,
+          appThreadId: ThreadId.make("thread-acp-rollback-retry-replacement"),
+        },
         providerThreadTurns: [],
         target: {
           type: "thread_start",

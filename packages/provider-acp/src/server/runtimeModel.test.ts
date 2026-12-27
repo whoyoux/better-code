@@ -1662,33 +1662,33 @@ describe("extractMcpToolCallIdentity", () => {
     });
   });
 
-  it("recovers T3 identity from fx calls titled with a display name", () => {
+  it("recovers Better identity from fx calls titled with a display name", () => {
     // fx 0.0.20 names the call in `name` and `_meta.fx.toolCall.mcp`; `title` is for display.
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
-      toolCallId: "mcp_t3-code_html_render-1796988930686612895-11",
-      name: "mcp_t3-code_html_render",
+      toolCallId: "mcp_better-code_html_render-1796988930686612895-11",
+      name: "mcp_better-code_html_render",
       kind: "other",
       title: "Render HTML",
       status: "pending",
       rawInput: { path: "/tmp/demo.html", height: 720, title: "Demo" },
       _meta: {
-        fx: { toolCall: { internal: false, mcp: { server: "t3-code", tool: "html_render" } } },
+        fx: { toolCall: { internal: false, mcp: { server: "better-code", tool: "html_render" } } },
       },
     } as EffectAcpSchema.SessionNotification["update"]);
 
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "t3-code",
+      server: "better-code",
       tool: "html_render",
     });
   });
 
-  it("unwraps fx tool_call proxy calls to the T3 tool they run", () => {
-    // Captured from fx 0.0.20 when it loads T3's tools lazily through tool_search.
+  it("unwraps fx tool_call proxy calls to the Better tool they run", () => {
+    // Captured from fx 0.0.20 when it loads Better's tools lazily through tool_search.
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
-      toolCallId: "mcp_t3-code_tool_call-1796988930686612895-11",
-      name: "mcp_t3-code_tool_call",
+      toolCallId: "mcp_better-code_tool_call-1796988930686612895-11",
+      name: "mcp_better-code_tool_call",
       kind: "other",
       title: "tool_call",
       status: "pending",
@@ -1697,12 +1697,12 @@ describe("extractMcpToolCallIdentity", () => {
         name: "html_render",
       },
       _meta: {
-        fx: { toolCall: { internal: false, mcp: { server: "t3-code", tool: "tool_call" } } },
+        fx: { toolCall: { internal: false, mcp: { server: "better-code", tool: "tool_call" } } },
       },
     } as EffectAcpSchema.SessionNotification["update"]);
 
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "t3-code",
+      server: "better-code",
       tool: "html_render",
       input: { height: 109, title: "Counter Demo 2", path: "/tmp/demo2.html" },
     });

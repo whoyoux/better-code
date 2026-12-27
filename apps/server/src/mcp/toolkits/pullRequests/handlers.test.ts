@@ -356,10 +356,10 @@ describe("pull request toolkit handlers", () => {
           ]) {
             const harness = yield* makeHarness({ project });
             const result = yield* harness.call("link_pull_request", target);
-            const url = `https://${host}/whoyoux/better-code/pulls/21353`;
+            const url = `https://${host}/acmecorp/bettercode/pulls/21353`;
             expect(result).toMatchObject({
               host,
-              repository: "whoyoux/better-code",
+              repository: "acmecorp/bettercode",
               number: 21353,
               url,
             });
@@ -367,7 +367,7 @@ describe("pull request toolkit handlers", () => {
               {
                 type: "thread.pull-request.link",
                 host,
-                repository: "whoyoux/better-code",
+                repository: "acmecorp/bettercode",
                 number: 21353,
                 url,
               },

@@ -1386,7 +1386,7 @@ const program = Effect.gen(function* () {
                 query: "better code",
                 sources: [
                   { type: "url", url: "https://github.com/whoyoux/better-code" },
-                  { type: "url", url: "https://github.com/whoyoux/better-code" },
+                  { type: "url", url: "https://github.com/whoyoux/better-code/releases" },
                   { type: "url", url: "https://github.com/whoyoux/better-code" },
                 ],
               },
