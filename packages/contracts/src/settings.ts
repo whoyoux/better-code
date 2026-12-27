@@ -1440,6 +1440,12 @@ const WorkflowSkippedRunsKept = Schema.Int.check(
   Schema.isBetween({ minimum: 0, maximum: MAX_WORKFLOW_SKIPPED_RUNS_KEPT }),
 );
 
+const DEFAULT_FACTORY_MAX_PARALLEL_TASKS = 4;
+const MAX_FACTORY_MAX_PARALLEL_TASKS = 16;
+const FactoryMaxParallelTasks = Schema.Int.check(
+  Schema.isBetween({ minimum: 1, maximum: MAX_FACTORY_MAX_PARALLEL_TASKS }),
+);
+
 const UsageHistoryRetentionDays = Schema.Union([
   Schema.Int.check(Schema.isGreaterThan(0)),
   Schema.Literal("unlimited"),
@@ -1574,6 +1580,12 @@ export const ServerSettings = Schema.Struct({
   /** Skipped top-level runs kept per workflow; older ones are deleted. */
   workflowSkippedRunsKept: WorkflowSkippedRunsKept.pipe(
     Schema.withDecodingDefault(Effect.succeed(DEFAULT_WORKFLOW_SKIPPED_RUNS_KEPT)),
+  ),
+  /** Beta: an orchestrator plans tasks and the server runs them on a board. Off creates no factory. */
+  factoryEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
+  /** The most tasks one factory works on at once, whatever its orchestrator asks for. */
+  factoryMaxParallelTasks: FactoryMaxParallelTasks.pipe(
+    Schema.withDecodingDefault(Effect.succeed(DEFAULT_FACTORY_MAX_PARALLEL_TASKS)),
   ),
   /** Beta: Claude and Codex predict the next prompt after completed turns. Codex follows a change at once; open Claude threads after they restart. */
   promptSuggestionsEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
@@ -2017,6 +2029,8 @@ export const ServerSettingsPatch = Schema.Struct({
   threadGroupsEnabled: Schema.optionalKey(Schema.Boolean),
   workflowsEnabled: Schema.optionalKey(Schema.Boolean),
   workflowSkippedRunsKept: Schema.optionalKey(WorkflowSkippedRunsKept),
+  factoryEnabled: Schema.optionalKey(Schema.Boolean),
+  factoryMaxParallelTasks: Schema.optionalKey(FactoryMaxParallelTasks),
   promptSuggestionsEnabled: Schema.optionalKey(Schema.Boolean),
   mcpGatewayEnabled: Schema.optionalKey(Schema.Boolean),
   backgroundActivity: Schema.optionalKey(

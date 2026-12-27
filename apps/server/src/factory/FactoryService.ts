@@ -1,0 +1,179 @@
+import {
+  type Factory,
+  FactoryActionError,
+  type FactoryActor,
+  type FactoryCommand,
+  type FactoryCreateInput,
+  type FactoryEvent,
+  FactoryId,
+  FactoryNotFoundError,
+  type FactorySnapshot,
+  type ProjectId,
+  type ServerSettingsError,
+  type ThreadId,
+} from "@better-code/contracts";
+import * as Context from "effect/Context";
+import * as DateTime from "effect/DateTime";
+import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
+import * as PubSub from "effect/PubSub";
+import type * as Result from "effect/Result";
+import * as SecureRandom from "effect/crypto/SecureRandom";
+
+import * as ServerSettings from "../serverSettings.ts";
+import * as FactoryStore from "./FactoryStore.ts";
+import {
+  commandFactory,
+  type FactoryReport,
+  reportFactory,
+  type Transition,
+  type TransitionContext,
+} from "./factoryTransitions.ts";
+
+/** The only place a factory changes. The UI and the orchestrator send the same commands. */
+export class FactoryService extends Context.Service<
+  FactoryService,
+  {
+    /** Ids of factories that changed, after the change is stored. */
+    readonly changes: PubSub.PubSub<FactoryId>;
+    /** Starts from the model rules and profile of the project's last factory. */
+    readonly create: (
+      input: FactoryCreateInput,
+    ) => Effect.Effect<FactorySnapshot, FactoryActionError | ServerSettingsError>;
+    readonly get: (factoryId: FactoryId) => Effect.Effect<FactorySnapshot, FactoryNotFoundError>;
+    readonly list: (projectId: ProjectId) => Effect.Effect<ReadonlyArray<Factory>>;
+    readonly open: Effect.Effect<ReadonlyArray<Factory>>;
+    readonly openForThread: (threadId: ThreadId) => Effect.Effect<Option.Option<Factory>>;
+    readonly events: (factoryId: FactoryId) => Effect.Effect<ReadonlyArray<FactoryEvent>>;
+    readonly command: (
+      factoryId: FactoryId,
+      actor: Exclude<FactoryActor, "system">,
+      command: FactoryCommand,
+    ) => Effect.Effect<
+      FactorySnapshot,
+      FactoryActionError | FactoryNotFoundError | ServerSettingsError
+    >;
+    /** For the server's own runner: what happened to the work it started. */
+    readonly report: (
+      factoryId: FactoryId,
+      report: FactoryReport,
+    ) => Effect.Effect<
+      FactorySnapshot,
+      FactoryActionError | FactoryNotFoundError | ServerSettingsError
+    >;
+  }
+>()("better-code/factory/FactoryService") {}
+
+const make = Effect.gen(function* () {
+  const store = yield* FactoryStore.FactoryStore;
+  const settings = yield* ServerSettings.ServerSettingsService;
+  const random = yield* SecureRandom.SecureRandom;
+  const changes = yield* PubSub.unbounded<FactoryId>();
+  const now = Effect.map(DateTime.now, DateTime.formatIso);
+
+  const get = Effect.fn("FactoryService.get")(function* (factoryId: FactoryId) {
+    const snapshot = yield* store.get(factoryId);
+    if (Option.isNone(snapshot)) return yield* new FactoryNotFoundError({ factoryId });
+    return snapshot.value;
+  });
+
+  const create = Effect.fn("FactoryService.create")(function* (input: FactoryCreateInput) {
+    const { factoryEnabled, factoryMaxParallelTasks } = yield* settings.getSettings;
+    if (!factoryEnabled) {
+      return yield* new FactoryActionError({ reason: "factory_disabled", taskNumbers: [] });
+    }
+    const id = FactoryId.make(yield* random.uuidV4().pipe(Effect.orDie));
+    const at = yield* now;
+    const snapshot = yield* store.transaction(
+      Effect.gen(function* () {
+        if (Option.isSome(yield* store.openForThread(input.orchestratorThreadId))) {
+          return yield* new FactoryActionError({ reason: "thread_has_factory", taskNumbers: [] });
+        }
+        const [last] = yield* store.list(input.projectId);
+        const created: FactorySnapshot = {
+          factory: {
+            ...input,
+            id,
+            status: "planning",
+            autonomy: "stop_after_stage",
+            reviewMode: "per_task",
+            modelProfile: last?.modelProfile ?? "balanced",
+            modelRules: last?.modelRules ?? {},
+            checkerPicks: {},
+            costLimitUsd: null,
+            maxParallelTasks: factoryMaxParallelTasks,
+            nextTaskNumber: 1,
+            createdAt: at,
+            updatedAt: at,
+            endedAt: null,
+          },
+          stages: [],
+          tasks: [],
+          attempts: [],
+          findings: [],
+        };
+        yield* store.save(null, created, [
+          {
+            occurredAt: at,
+            actor: "user",
+            kind: "factory_created",
+            stageNumber: null,
+            taskNumber: null,
+            detail: null,
+          },
+        ]);
+        return created;
+      }),
+    );
+    yield* PubSub.publish(changes, id);
+    return snapshot;
+  });
+
+  const change = Effect.fnUntraced(function* (
+    factoryId: FactoryId,
+    actor: FactoryActor,
+    transition: (
+      snapshot: FactorySnapshot,
+      context: TransitionContext,
+    ) => Result.Result<Transition, FactoryActionError>,
+  ) {
+    const { factoryMaxParallelTasks } = yield* settings.getSettings;
+    const at = yield* now;
+    const snapshot = yield* store.transaction(
+      Effect.gen(function* () {
+        const previous = yield* get(factoryId);
+        const next = yield* Effect.fromResult(
+          transition(previous, { actor, at, parallelLimit: factoryMaxParallelTasks }),
+        );
+        yield* store.save(previous, next.snapshot, next.events);
+        return next.snapshot;
+      }),
+    );
+    yield* PubSub.publish(changes, factoryId);
+    return snapshot;
+    // A commit whose change is never announced would leave the runner and the board behind.
+  }, Effect.uninterruptible);
+
+  return FactoryService.of({
+    changes,
+    create,
+    get,
+    list: store.list,
+    open: store.open,
+    openForThread: store.openForThread,
+    events: store.events,
+    command: Effect.fn("FactoryService.command")(function* (factoryId, actor, command) {
+      return yield* change(factoryId, actor, (snapshot, context) =>
+        commandFactory(snapshot, command, context),
+      );
+    }),
+    report: Effect.fn("FactoryService.report")(function* (factoryId, report) {
+      return yield* change(factoryId, "system", (snapshot, context) =>
+        reportFactory(snapshot, report, context),
+      );
+    }),
+  });
+});
+
+export const layer = Layer.effect(FactoryService, make);
