@@ -23,7 +23,7 @@ If you do not want factories, turn off **Settings → Labs → AI Factory**.
 
 ## Follow the board
 
-A task moves from **To do** through **In progress**, **Test** and **Review** to **Done**. The agent that tests a task is never the one that built it. Work that fails its test or review goes back with the reasons, and after repeated failures to a stronger model when one is available.
+A task moves from **To do** through **In progress**, **Test** and **Review** to **Done**. The agent that tests a task is never the one that built it. Work that fails its test or review goes back with the reasons, and after repeated failures to a stronger model when one is available. If a task still fails after four attempts, the orchestrator decides how to go on. After six, the factory asks you.
 
 You can edit, add or remove tasks that have not started, and message the orchestrator at any time. The orchestrator answers questions from other agents when it can. What only you can decide appears above the board, and as a notification if you have notifications turned on.
 

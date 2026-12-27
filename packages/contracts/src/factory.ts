@@ -154,8 +154,9 @@ export const FactoryAttentionKind = Schema.Literals([
   "help_needed",
   /** No model is chosen for the next attempt. */
   "model_needed",
-  /** Two attempts failed and no stronger model may be taken without asking. */
+  /** Two attempts failed and no rule names a stronger model. */
   "stronger_model_needed",
+  /** Failed again and again. The orchestrator decides first, then the user. */
   "attempts_exhausted",
   "merge_conflict",
 ]);

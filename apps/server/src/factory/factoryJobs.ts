@@ -82,6 +82,9 @@ export interface FactoryWake {
 /** Starts the id of every message that wakes the orchestrator for this factory. */
 export const factoryWakePrefix = (factoryId: FactoryId) => `factory-wake:${factoryId}:`;
 
+const REPEATED_FAILURE =
+  "It keeps being sent back, so find out why before you retry it: say in the note what to do differently, choose another model, or dismiss the findings that are wrong or not worth another attempt.";
+
 /** What the orchestrator has to hear about. Moves of a card it can read on its next turn are not. */
 export function factoryWakes(snapshot: FactorySnapshot): ReadonlyArray<FactoryWake> {
   const { factory, stages, tasks, attempts } = snapshot;
@@ -103,7 +106,7 @@ export function factoryWakes(snapshot: FactorySnapshot): ReadonlyArray<FactoryWa
     wakes.push({
       key: `task/${task.number}/${tries}/${task.attention.kind}`,
       summary: `Task #${task.number} needs a decision`,
-      text: `Task #${task.number} "${task.title}" stopped and needs your decision: ${task.attention.kind}.${detail}`,
+      text: `Task #${task.number} "${task.title}" stopped and needs your decision: ${task.attention.kind}.${task.attention.kind === "attempts_exhausted" ? ` ${REPEATED_FAILURE}` : ""}${detail}`,
     });
   }
   for (const stage of stages) {

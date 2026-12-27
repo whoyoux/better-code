@@ -139,7 +139,10 @@ const USER_SETTINGS = ["autonomy", "reviewMode", "costLimitUsd"] as const satisf
   keyof FactorySettingsPatch
 >;
 const DIFFICULTIES: ReadonlyArray<FactoryDifficulty> = ["easy", "medium", "hard"];
-const ATTEMPTS_BEFORE_STRONGER_MODEL = 2;
+const FAILURES_BEFORE_STRONGER_MODEL = 2;
+const FAILURES_BEFORE_ORCHESTRATOR = 4;
+/** Ends the spending on a task that neither its agents nor the orchestrator get done. */
+const FAILURES_BEFORE_USER = 6;
 
 const refuse = (reason: FactoryActionReason, ...taskNumbers: ReadonlyArray<number>) =>
   Result.fail(new FactoryActionError({ reason, taskNumbers }));
@@ -634,21 +637,19 @@ function needAttention(draft: Draft, task: FactoryTask, attention: FactoryAttent
   });
 }
 
-/** The rule of the next level up that names another model, or who has to decide instead. */
+/** The rule of the next level up that names another model. Undefined when that level has no rule. */
 function strongerModel(
   draft: Draft,
   task: FactoryTask,
   current: ModelSelection,
-): ModelSelection | FactoryAttention {
-  const ask: FactoryAttention = { kind: "stronger_model_needed", audience: "user", detail: null };
-  if (task.cardModel !== null) return ask;
+): ModelSelection | null | undefined {
+  if (task.cardModel !== null) return null;
   const above = DIFFICULTIES.slice(DIFFICULTIES.indexOf(task.difficulty) + 1);
   for (const level of above) {
     const rule = draft.factory.modelRules[level];
-    if (rule === undefined) return { ...ask, audience: "orchestrator" };
-    if (!Equal.equals(rule, current)) return rule;
+    if (rule === undefined || !Equal.equals(rule, current)) return rule;
   }
-  return ask;
+  return null;
 }
 
 /** Ends an attempt that has to be done again, and starts the next one or asks what to do. */
@@ -680,19 +681,26 @@ const redo = step(function* (
   const failures = draft
     .attemptsOf(task.number)
     .filter(({ outcome }) => outcome === "test_failed" || outcome === "review_rejected").length;
-  if (failures < ATTEMPTS_BEFORE_STRONGER_MODEL) {
-    return beginAttempt(draft, task, attempt.model, note);
-  }
-  if (failures > ATTEMPTS_BEFORE_STRONGER_MODEL) {
+  if (failures >= FAILURES_BEFORE_ORCHESTRATOR) {
     return needAttention(draft, task, {
       kind: "attempts_exhausted",
-      audience: "user",
+      audience: failures < FAILURES_BEFORE_USER ? "orchestrator" : "user",
       detail: note,
     });
   }
+  if (failures < FAILURES_BEFORE_STRONGER_MODEL) {
+    return beginAttempt(draft, task, attempt.model, note);
+  }
   const stronger = strongerModel(draft, task, attempt.model);
-  if ("kind" in stronger) needAttention(draft, task, stronger);
-  else beginAttempt(draft, task, stronger, note);
+  if (stronger === undefined && failures === FAILURES_BEFORE_STRONGER_MODEL) {
+    return needAttention(draft, task, {
+      kind: "stronger_model_needed",
+      audience: "orchestrator",
+      detail: note,
+    });
+  }
+  // With nothing stronger to take, the reasons it was sent back are what the next attempt gains.
+  beginAttempt(draft, task, stronger ?? attempt.model, note);
 });
 
 const stopTask = step(function* (draft: Draft, number: number) {

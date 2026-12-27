@@ -21,6 +21,7 @@ import Migration0135 from "../persistence/Migrations/135_Factories.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as FactoryService from "./FactoryService.ts";
 import * as FactoryStore from "./FactoryStore.ts";
+import { factoryWakes } from "./factoryJobs.ts";
 import { type FactoryReport, readyFactoryTasks } from "./factoryTransitions.ts";
 
 const model = (name: string): ModelSelection => ({
@@ -373,20 +374,42 @@ describe("models", () => {
     }).pipe(Effect.provide(layerTest())),
   );
 
-  it.effect("the second failure takes the next level's model and the third asks the user", () =>
+  const fail = Effect.fnUntraced(function* (
+    f: Effect.Success<ReturnType<typeof openFactory>>,
+    times: number,
+  ) {
+    for (let time = 1; time < times; time++) yield* f.tested(1, false);
+    return taskIn(yield* f.tested(1, false), 1);
+  });
+
+  it.effect("goes on by itself, then asks the orchestrator, and at last the user", () =>
     Effect.gen(function* () {
       const f = yield* openFactory(planOf([planTask(1)]));
+      const retry = { type: "task.retry", taskNumber: 1 } as const;
+      const wakes = new Set<string>();
       yield* f.run;
       yield* f.start(1);
-      yield* f.tested(1, false);
+      yield* fail(f, 1);
       assert.equal((yield* f.latest(1)).model.model, "middle");
-      yield* f.tested(1, false);
+      yield* fail(f, 1);
       assert.equal((yield* f.latest(1)).model.model, "large");
-      const asked = taskIn(yield* f.tested(1, false), 1);
-      assert.equal(asked.attention?.kind, "attempts_exhausted");
+      assert.isNull((yield* fail(f, 1)).attention);
+      assert.equal((yield* f.latest(1)).model.model, "large");
+      for (const _failure of [4, 5]) {
+        const asked = yield* fail(f, 1);
+        assert.deepInclude(asked.attention, {
+          kind: "attempts_exhausted",
+          audience: "orchestrator",
+        });
+        for (const wake of factoryWakes(yield* f.service.get(f.id))) wakes.add(wake.key);
+        yield* f.orchestrator({ ...retry, note: "Try it another way." });
+        yield* f.start(1);
+      }
+      assert.equal(wakes.size, 2);
+      const asked = yield* fail(f, 1);
+      assert.deepInclude(asked.attention, { kind: "attempts_exhausted", audience: "user" });
       assert.equal(asked.column, "in_progress");
-      assert.equal((yield* f.latest(1)).ordinal, 3);
-      const retry = { type: "task.retry", taskNumber: 1 } as const;
+      assert.equal((yield* f.latest(1)).ordinal, 6);
       assert.equal(yield* reasonOf(f.orchestrator(retry)), "user_only");
       yield* f.user({ ...retry, model: model("mine") });
       yield* f.start(1);
@@ -395,34 +418,46 @@ describe("models", () => {
   );
 
   it.effect.each([
-    ["the card's model was chosen by hand", "medium", rules, model("mine"), "user"],
-    ["there is no level above", "hard", rules, null, "user"],
+    ["the card's model was chosen by hand", "medium", rules, model("mine"), "mine"],
+    ["there is no level above", "hard", rules, null, "large"],
     [
       "the levels above use the same model",
       "medium",
       { ...rules, hard: model("middle") },
       null,
-      "user",
-    ],
-    [
-      "the level above has no rule",
-      "medium",
-      { medium: model("middle"), tester: model("tester") },
-      null,
-      "orchestrator",
+      "middle",
     ],
   ] as const)(
-    "asks instead of taking a stronger model when %s",
-    ([, difficulty, modelRules, cardModel, audience]) =>
+    "tries again with the same model when %s",
+    ([, difficulty, modelRules, cardModel, expected]) =>
       Effect.gen(function* () {
         const f = yield* openFactory(planOf([planTask(1, { difficulty })]), { modelRules });
         yield* f.user({ type: "task.edit", taskNumber: 1, patch: { cardModel } });
         yield* f.run;
         yield* f.start(1);
-        yield* f.tested(1, false);
-        const task = taskIn(yield* f.tested(1, false), 1);
-        assert.deepInclude(task.attention, { kind: "stronger_model_needed", audience });
+        assert.isNull((yield* fail(f, 2)).attention);
+        const latest = yield* f.latest(1);
+        assert.equal(latest.ordinal, 3);
+        assert.equal(latest.model.model, expected);
       }).pipe(Effect.provide(layerTest())),
+  );
+
+  it.effect("the orchestrator names the stronger model when the level above has no rule", () =>
+    Effect.gen(function* () {
+      const f = yield* openFactory(planOf([planTask(1)]), {
+        modelRules: { medium: model("middle"), tester: model("tester") },
+      });
+      yield* f.run;
+      yield* f.start(1);
+      assert.deepInclude((yield* fail(f, 2)).attention, {
+        kind: "stronger_model_needed",
+        audience: "orchestrator",
+      });
+      yield* f.orchestrator({ type: "task.retry", taskNumber: 1, model: model("picked") });
+      yield* f.start(1);
+      assert.isNull((yield* fail(f, 1)).attention);
+      assert.equal((yield* f.latest(1)).model.model, "picked");
+    }).pipe(Effect.provide(layerTest())),
   );
 
   it.effect("a task added without a model waits until something names one", () =>

@@ -58,7 +58,7 @@ export const FACTORY_ATTENTION_LABELS: Record<FactoryAttentionKind, Copy> = {
   run_failed: msg("The agent's run broke"),
   help_needed: msg("The agent needs a decision"),
   model_needed: msg("Needs a model"),
-  stronger_model_needed: msg("Failed twice, a stronger model needs your OK"),
+  stronger_model_needed: msg("Failed twice, a stronger model is needed"),
   attempts_exhausted: msg("Out of attempts"),
   merge_conflict: msg("Conflicts with finished work"),
 };

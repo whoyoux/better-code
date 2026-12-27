@@ -19897,7 +19897,7 @@
   "449eeb52167d906d": "The agent's run broke",
   "d8f49cccf8e3750c": "The agent needs a decision",
   "2f23a7d408bb747a": "Needs a model",
-  "e8f0544dd3345d59": "Failed twice, a stronger model needs your OK",
+  "b054e12c51bca47f": "Failed twice, a stronger model is needed",
   "7ec88e6782043ac0": "Out of attempts",
   "1d13a880e835e21b": "Conflicts with finished work",
   "fb276778355aa4aa": "Working",
