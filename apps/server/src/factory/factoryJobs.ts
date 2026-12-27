@@ -83,7 +83,7 @@ export interface FactoryWake {
 export const factoryWakePrefix = (factoryId: FactoryId) => `factory-wake:${factoryId}:`;
 
 const REPEATED_FAILURE =
-  "It keeps being sent back, so find out why before you retry it: say in the note what to do differently, choose another model, or dismiss the findings that are wrong or not worth another attempt.";
+  "It keeps being sent back, so find out why before you retry it: say in the note what to do differently, or choose another model. When only review findings hold it back, the work passed its test and every further attempt costs a new test and review: retry only for a finding a user would really run into. Dismiss or convert the others, and once no blocking one is open the task goes on by itself, without a retry.";
 
 /** What the orchestrator has to hear about. Moves of a card it can read on its next turn are not. */
 export function factoryWakes(snapshot: FactorySnapshot): ReadonlyArray<FactoryWake> {

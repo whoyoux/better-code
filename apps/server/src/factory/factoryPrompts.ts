@@ -87,7 +87,7 @@ const whatChanged = (snapshot: FactorySnapshot, task: FactoryTask, attempt: Fact
     case "review_rejected":
       return lines(
         `The review sent the last attempt back:\n\n${asked}`,
-        `Fix the blocking findings. If you are sure one is wrong, do not change the code for it: finish with status needs_help and say why.\n${openFindings(snapshot, { stageNumber: task.stageNumber, taskNumber: task.number })}`,
+        `Fix the blocking findings with the smallest change that does it, and leave the minor ones. A new guard or mechanism brings findings of its own, so prefer to simplify or remove the code a finding is about. If you are sure one is wrong, do not change the code for it: finish with status needs_help and say why.\n${openFindings(snapshot, { stageNumber: task.stageNumber, taskNumber: task.number })}`,
       );
     case "human_rejected":
       return `The user looked at the last attempt and sent it back:\n\n${asked}`;
@@ -114,21 +114,44 @@ export const workerPrompt = (
     "Submit status done with a short summary of what you changed and how you checked it. Submit needs_help with the question when you cannot go on without a decision.",
   );
 
+/** The last attempt that got through a check, when nothing failed that check since. */
+const lastChecked = (
+  snapshot: FactorySnapshot,
+  attempt: FactoryAttempt,
+  verdict: (other: FactoryAttempt) => boolean | null,
+) => {
+  const last = snapshot.attempts.findLast(
+    (other) =>
+      other.taskNumber === attempt.taskNumber &&
+      other.ordinal < attempt.ordinal &&
+      other.commitSha !== null &&
+      verdict(other) !== null,
+  );
+  return last !== undefined && verdict(last) === true ? last : null;
+};
+
 export const testerPrompt = (
   snapshot: FactorySnapshot,
   task: FactoryTask,
   attempt: FactoryAttempt,
-) =>
-  lines(
+) => {
+  const passed = lastChecked(snapshot, attempt, ({ outcome, testSummary }) =>
+    testSummary !== null ? true : outcome === "test_failed" ? false : null,
+  );
+  return lines(
     "Someone else did the task below. Check whether it works.",
     brief(snapshot, task),
     attempt.workSummary !== null && `What they say they did:\n\n${attempt.workSummary}`,
-    `See the change with \`git diff ${snapshot.factory.workspace?.branch}...HEAD\`. Verify every criterion by running something: the tests that cover it, or the program itself. Do not judge style, and do not fix anything, since your changes are thrown away.`,
+    passed === null
+      ? `See the change with \`git diff ${snapshot.factory.workspace?.branch}...HEAD\`. Verify every criterion by running something: the tests that cover it, or the program itself.`
+      : `An earlier version, ${passed.commitSha}, passed this test:\n\n${passed.testSummary}\n\nSee what changed since with \`git diff ${passed.commitSha} HEAD\`. Run the tests that cover those changes, and verify again only the criteria they could have broken. The others still hold.`,
+    "Do not judge style, and do not fix anything, since your changes are thrown away.",
     "Submit passed true only when every criterion holds and nothing that worked before broke. In the summary, say what you ran and, for a failure, how to see it.",
   );
+};
 
 const REVIEW_RULES =
-  "Look for bugs that tests miss, security problems, breaches of the project's own rules (AGENTS.md, CLAUDE.md) and architecture, needless complexity and duplication. Do not change the code. A finding is blocking only when the work should not be merged with it; anything else is minor. Report no finding you are unsure of.";
+  "Look for bugs that tests miss, security problems, breaches of the project's own rules (AGENTS.md, CLAUDE.md) and architecture, needless complexity and duplication. Do not change the code. A finding is blocking only when an acceptance criterion is not met, or when someone using the project normally would run into a bug, lose data or be exposed to an attack. A case that takes unusual timing, a crafted file or a rare setup is minor, and so is everything about style and structure. A blocking finding costs a whole new attempt and test, so name in its text who runs into it and how. Report no finding you are unsure of.";
 
 export const reviewerPrompt = (
   snapshot: FactorySnapshot,
@@ -136,11 +159,16 @@ export const reviewerPrompt = (
   attempt: FactoryAttempt,
 ) => {
   const open = openFindings(snapshot, { stageNumber: task.stageNumber, taskNumber: task.number });
+  const reviewed = lastChecked(snapshot, attempt, ({ outcome }) =>
+    outcome === "review_rejected" ? true : null,
+  );
   return lines(
     "Someone else did the task below and it passed its test. Review the code.",
     brief(snapshot, task),
     attempt.workSummary !== null && `What they say they did:\n\n${attempt.workSummary}`,
-    `Review only the change: \`git diff ${snapshot.factory.workspace?.branch}...HEAD\`.`,
+    reviewed === null
+      ? `Review only the change: \`git diff ${snapshot.factory.workspace?.branch}...HEAD\`.`
+      : `The whole change was reviewed at ${reviewed.commitSha}, so do not review it again. Check whether the open findings are fixed, and review only what changed since: \`git diff ${reviewed.commitSha} HEAD\`. Work of other tasks can be merged in there, which is not yours to review.`,
     REVIEW_RULES,
     open !== "" &&
       `Earlier reviews left these findings open. Put the numbers of those that are fixed in fixedFindings, and do not report the others again:\n${open}`,

@@ -141,6 +141,8 @@ const USER_SETTINGS = ["autonomy", "reviewMode", "costLimitUsd"] as const satisf
 const DIFFICULTIES: ReadonlyArray<FactoryDifficulty> = ["easy", "medium", "hard"];
 const FAILURES_BEFORE_STRONGER_MODEL = 2;
 const FAILURES_BEFORE_ORCHESTRATOR = 4;
+/** Lower, as a reviewer always finds something more, and only a decision ends that. */
+const REVIEWS_BEFORE_ORCHESTRATOR = 2;
 /** Ends the spending on a task that neither its agents nor the orchestrator get done. */
 const FAILURES_BEFORE_USER = 6;
 
@@ -678,10 +680,14 @@ const redo = step(function* (
       detail: note,
     });
   }
-  const failures = draft
-    .attemptsOf(task.number)
-    .filter(({ outcome }) => outcome === "test_failed" || outcome === "review_rejected").length;
-  if (failures >= FAILURES_BEFORE_ORCHESTRATOR) {
+  const countOf = (counted: FactoryAttemptOutcome) =>
+    draft.attemptsOf(task.number).filter(({ outcome }) => outcome === counted).length;
+  const reviews = countOf("review_rejected");
+  const failures = reviews + countOf("test_failed");
+  if (
+    failures >= FAILURES_BEFORE_ORCHESTRATOR ||
+    (outcome === "review_rejected" && reviews >= REVIEWS_BEFORE_ORCHESTRATOR)
+  ) {
     return needAttention(draft, task, {
       kind: "attempts_exhausted",
       audience: failures < FAILURES_BEFORE_USER ? "orchestrator" : "user",
@@ -776,16 +782,21 @@ const passChecks = step(function* (draft: Draft, attempt: FactoryAttempt) {
   needAttention(draft, task, { kind: "human_review", audience: "user", detail: null });
 });
 
+interface Reviewed {
+  readonly stageNumber: number;
+  readonly taskNumber: number | null;
+}
+const isOpenAbout = (finding: FactoryFinding, about: Reviewed) =>
+  finding.status === "open" &&
+  finding.stageNumber === about.stageNumber &&
+  finding.taskNumber === about.taskNumber;
+const blocks = (finding: FactoryFinding, about: Reviewed) =>
+  isOpenAbout(finding, about) && finding.severity === "blocking";
+
 /** Takes a reviewer's findings in. True when nothing it or an earlier review found still blocks. */
-function recordReview(
-  draft: Draft,
-  about: { readonly stageNumber: number; readonly taskNumber: number | null },
-  verdict: ReviewVerdict,
-): boolean {
-  const isAbout = (finding: FactoryFinding) =>
-    finding.stageNumber === about.stageNumber && finding.taskNumber === about.taskNumber;
+function recordReview(draft: Draft, about: Reviewed, verdict: ReviewVerdict): boolean {
   draft.setFindings((finding) =>
-    isAbout(finding) && finding.status === "open" && verdict.fixedFindings.includes(finding.number)
+    isOpenAbout(finding, about) && verdict.fixedFindings.includes(finding.number)
       ? { ...finding, status: "fixed" }
       : finding,
   );
@@ -802,10 +813,30 @@ function recordReview(
       })),
     ],
   };
-  return !draft.snapshot.findings.some(
-    (finding) => isAbout(finding) && finding.status === "open" && finding.severity === "blocking",
-  );
+  return !draft.snapshot.findings.some((finding) => blocks(finding, about));
 }
+
+/** Work that passed its test goes on without another attempt once no finding holds it back. */
+const passSettledReview = step(function* (draft: Draft, taskNumber: number | null) {
+  const task = draft.snapshot.tasks.find((task) => task.number === taskNumber && isLive(task));
+  if (task?.attention?.kind !== "attempts_exhausted") return;
+  const attempt = draft.attemptsOf(task.number).at(-1);
+  if (attempt?.outcome !== "review_rejected") return;
+  if (
+    draft.snapshot.findings.some((finding) =>
+      blocks(finding, { stageNumber: task.stageNumber, taskNumber }),
+    )
+  )
+    return;
+  draft.setTask(task.number, {
+    column: "review",
+    attention: null,
+    retryModel: null,
+    retryNote: null,
+  });
+  draft.setAttempt(attempt, { outcome: null, endedAt: null });
+  yield* passChecks(draft, attempt);
+});
 
 const openFinding = step(function* (draft: Draft, number: number) {
   yield* requireOpen(draft);
@@ -813,14 +844,19 @@ const openFinding = step(function* (draft: Draft, number: number) {
   return finding?.status === "open" ? finding : yield* refuse("finding_missing");
 });
 
-function settleFinding(draft: Draft, finding: FactoryFinding, status: "dismissed" | "converted") {
+const settleFinding = step(function* (
+  draft: Draft,
+  finding: FactoryFinding,
+  status: "dismissed" | "converted",
+) {
   draft.setFindings((other) => (other.number === finding.number ? { ...other, status } : other));
   draft.log("finding_resolved", {
     stage: finding.stageNumber,
     task: finding.taskNumber ?? undefined,
     detail: status,
   });
-}
+  yield* passSettledReview(draft, finding.taskNumber);
+});
 
 const convertFinding = step(function* (
   draft: Draft,
@@ -833,18 +869,21 @@ const convertFinding = step(function* (
   );
   if (stage === undefined) return yield* refuse("stage_missing");
   const place = finding.line === null ? finding.file : `${finding.file}:${finding.line}`;
+  const unfinished =
+    finding.taskNumber !== null && (yield* draft.task(finding.taskNumber)).column !== "done";
   yield* addTask(draft, {
     stageNumber: stage.number,
     title: finding.text.split("\n", 1)[0]!.slice(0, 120),
     description: `${place}\n\n${finding.text}`,
     acceptanceCriteria: [finding.text],
-    dependsOn: [],
+    // The code it is about is not on the factory branch before that task is done.
+    dependsOn: unfinished ? [finding.taskNumber] : [],
     difficulty,
     needsHumanReview: false,
     cardModel: null,
     orchestratorPick: null,
   });
-  settleFinding(draft, finding, "converted");
+  yield* settleFinding(draft, finding, "converted");
 });
 
 /** Leaves everything ready to start again by itself once the factory resumes. */
@@ -983,7 +1022,11 @@ const applyCommand = step(function* (draft: Draft, command: FactoryCommand) {
       return yield* redo(draft, attempt, "human_rejected", command.note);
     }
     case "finding.dismiss":
-      return settleFinding(draft, yield* openFinding(draft, command.findingNumber), "dismissed");
+      return yield* settleFinding(
+        draft,
+        yield* openFinding(draft, command.findingNumber),
+        "dismissed",
+      );
     case "finding.convert":
       return yield* convertFinding(draft, command.findingNumber, command.difficulty);
     case "question.passOn":

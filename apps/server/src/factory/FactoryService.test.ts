@@ -518,7 +518,14 @@ it.effect("a blocking finding rejects until it is fixed, and a minor one can bec
     assert.equal(rejected.attempts[0]?.outcome, "review_rejected");
     yield* f.tested(1, true);
     // The reviewer says nothing about the blocking finding, so it still stands.
-    assert.equal((yield* review([], [])).attempts[1]?.outcome, "review_rejected");
+    const again = yield* review([], []);
+    assert.equal(again.attempts[1]?.outcome, "review_rejected");
+    assert.deepInclude(taskIn(again, 1).attention, {
+      kind: "attempts_exhausted",
+      audience: "orchestrator",
+    });
+    yield* f.orchestrator({ type: "task.retry", taskNumber: 1 });
+    yield* f.start(1);
     yield* f.tested(1, true);
     const passed = yield* review([], [1]);
     assert.deepEqual(
@@ -539,6 +546,40 @@ it.effect("a blocking finding rejects until it is fixed, and a minor one can bec
     );
     // The stage now waits for the new task instead of being checked.
     assert.equal((yield* f.merged(1)).stages[0]?.status, "active");
+  }).pipe(Effect.provide(layerTest())),
+);
+
+it.effect("work held back only by its review goes on once the findings are settled", () =>
+  Effect.gen(function* () {
+    const f = yield* openFactory(planOf([planTask(1)]), { reviewMode: "per_task" });
+    yield* f.run;
+    yield* f.start(1);
+    for (const text of ["Races", "Trusts the file"]) {
+      yield* f.tested(1, true);
+      yield* f.report({
+        type: "attempt.reviewed",
+        ...(yield* f.about(1)),
+        summary: text,
+        findings: [{ file: "src/a.ts", line: null, text, severity: "blocking" }],
+        fixedFindings: [],
+      });
+    }
+    const held = yield* f.orchestrator({ type: "finding.dismiss", findingNumber: 1 });
+    assert.equal(taskIn(held, 1).attention?.kind, "attempts_exhausted");
+    const going = yield* f.orchestrator({
+      type: "finding.convert",
+      findingNumber: 2,
+      difficulty: "easy",
+    });
+    assert.deepInclude(taskIn(going, 1), { column: "review", attention: null });
+    assert.deepEqual(taskIn(going, 2).dependsOn, [1]);
+    assert.deepInclude(yield* f.latest(1), { ordinal: 2, phase: "merging", outcome: null });
+    const merged = yield* f.merged(1);
+    assert.equal(taskIn(merged, 1).column, "done");
+    assert.deepEqual(
+      readyFactoryTasks(merged, 4).map((task) => task.number),
+      [2],
+    );
   }).pipe(Effect.provide(layerTest())),
 );
 

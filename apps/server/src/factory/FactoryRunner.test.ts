@@ -364,6 +364,16 @@ describe("FactoryRunner", () => {
       assert.equal(third.model?.model, "large");
       assert.equal(third.cwd, first.cwd);
       assert.include(third.prompt, "a.ts:3: Leaks a handle");
+
+      // The checks after a review look only at what changed since.
+      const reviewed = yield* f.git(third.cwd, "rev-parse", "HEAD");
+      yield* f.write(third.cwd, "fix.txt", "fix\n");
+      yield* third.submit(done);
+      const retest = yield* f.turn("tester", 1);
+      assert.include(retest.prompt, `git diff ${reviewed} HEAD`);
+      assert.equal(yield* f.git(retest.cwd, "diff", "--name-only", reviewed, "HEAD"), "fix.txt");
+      yield* retest.submit({ passed: true, summary: "ok" });
+      assert.include((yield* f.turn("reviewer", 1)).prompt, `git diff ${reviewed} HEAD`);
     }));
 
   test("asks a silent tester once more, then asks the orchestrator what to do", () =>
