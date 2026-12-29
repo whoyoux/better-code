@@ -11,7 +11,7 @@
   <a href="./docs/README.md">Docs</a>
 </p>
 
-Better Code works with Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any [ACP](./docs/user/providers-acp.md) agent. If an agent is set up on your computer, Better Code can control it.
+Better Code works with Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Kilo, Pi, Muse Code, fx, and any [ACP](./docs/user/providers-acp.md) agent. If an agent is set up on your computer, Better Code can control it.
 
 ## What you get
 
